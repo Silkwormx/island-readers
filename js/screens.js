@@ -67,8 +67,10 @@
       }, day.label || ('Day ' + day.day))));
   }
   IR.dayMenu = dayMenu;
-  function gearButton() {
-    const b = h('button', { class: 'gear', type: 'button', 'aria-label': 'Parent and Teacher Materials. Press and hold to open.' }, icon('gear'));
+  function gearButton(opts) {
+    const label = opts && opts.label;
+    const b = h('button', { class: label ? 'grownwrap' : 'gear', type: 'button', 'aria-label': 'Parent and Teacher Materials. Press and hold to open.' },
+      label ? h('span', { class: 'grownlab' }, label) : null, icon('gear'));
     let t = null;
     const start = () => { b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openGrownups(); }, 800); };
     const stop = () => { b.classList.remove('holding'); clearTimeout(t); };
@@ -636,7 +638,7 @@
       trailBtn, sightDrop, tab('#/find', 'Find It', 'search'));
     /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
-      h('div', { class: 'grownwrap' }, h('span', { class: 'grownlab' }, 'Parent and Teacher Materials'), IR.ui.gearButton()));
+      IR.ui.gearButton({ label: 'Parent and Teacher Materials' }));
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
     function readAloudBtn() {
       const TEXT = 'Learn to read with Zip and Frill. Ring every bell by learning its sounds. Start here to find your first bell.';
