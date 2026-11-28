@@ -69,8 +69,9 @@
   IR.dayMenu = dayMenu;
   function gearButton(opts) {
     const label = opts && opts.label;
+    const lines = label ? String(label).split('\n') : [];
     const b = h('button', { class: label ? 'grownwrap' : 'gear', type: 'button', 'aria-label': 'Parent and Teacher Materials. Press and hold to open.' },
-      label ? h('span', { class: 'grownlab' }, label) : null, icon('gear'));
+      lines.length ? h('span', { class: 'grownlab' }, ...lines.flatMap((line, i) => i ? [h('br'), line] : [line])) : null, icon('gear'));
     let t = null;
     const start = () => { b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openGrownups(); }, 800); };
     const stop = () => { b.classList.remove('holding'); clearTimeout(t); };
@@ -638,7 +639,7 @@
       trailBtn, sightDrop, tab('#/find', 'Find It', 'search'));
     /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
-      IR.ui.gearButton({ label: 'Parent and Teacher Materials' }));
+      IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
     function readAloudBtn() {
       const TEXT = 'Learn to read with Zip and Frill. Ring every bell by learning its sounds. Start here to find your first bell.';
@@ -983,6 +984,20 @@
         lbl.style.top = top + 'px';
         lbl.style.bottom = 'auto';
         lbl.style.transform = 'none';
+      });
+      /* Keep every sign inside the trail frame, including the right-hand ones such as Unit 5. */
+      const inset = narrow ? 12 : 10;
+      const inner = trail.clientWidth;
+      const fitW = Math.min(boxW, Math.max(96, inner - inset * 2));
+      seats.forEach((s) => {
+        const lbl = s.lbl;
+        if (fitW !== boxW) lbl.style.width = fitW + 'px';
+        const stopLeft = s.el.offsetLeft;
+        let x = stopLeft + (parseFloat(lbl.style.left) || 0);
+        const limit = Math.max(inset, inner - fitW - inset);
+        if (x < inset) x = inset;
+        if (x > limit) x = limit;
+        lbl.style.left = Math.round(x - stopLeft) + 'px';
       });
     }
     function heightRoom(rowH, narrow, avail) {
