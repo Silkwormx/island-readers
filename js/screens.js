@@ -664,7 +664,7 @@
         h('div', { class: 'zfhead' }, h('h2', { class: 'zfline' }, 'Learn to read with Zip and Frill'), readAloudBtn()),
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
-    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, aboutDrop, hero, tabs), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
+    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, aboutDrop, h('div', { class: 'homepanel' }, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
     if (ledgesHome) standOnTrail(grid, hereUnit, null, null, null, null, null);
     else standOnTrail(grid, hereUnit, zipFig, frillFig, zipImg, frillImg, paintIntoScene);
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');

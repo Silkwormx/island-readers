@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261128z';
+const CACHE = 'ir-20261128aa';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -592,6 +592,8 @@ const ASSETS = [
  "./fonts/Andika-Bold.woff2",
  "./fonts/Andika-OFL-NOTE.txt",
  "./fonts/Andika-Regular.woff2",
+ "./fonts/Fredoka-OFL-NOTE.txt",
+ "./fonts/Fredoka-SemiBold.woff2",
  "./img/apple-touch-icon.png",
  "./img/bell_lit.png",
  "./img/bell_unlit.png",
