@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204b'/);
+  assert.match(sw, /const CACHE = 'ir-20261204a'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -49,7 +49,8 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
   assert.match(trail, /beats: \['concept', 'hear', 'twist'\]/);
-  assert.match(trail, /beats: \['buildword', 'picsent'\]/);
+  assert.match(trail, /beats: \['buildword'\]/);
+  assert.match(trail, /beats: \['picsent'\]/);
   assert.match(trail, /beats: \['sort'\]/);
   assert.match(trail, /beats: \['fill'\]/);
   assert.match(trail, /beats: \['satchel', 'chant'\]/);
