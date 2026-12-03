@@ -292,9 +292,11 @@
   justify-content:flex-start;
   gap:.3rem;
   padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
-  background:transparent
+  background:transparent;
+  pointer-events:none
 }
 .gtrail .u11t-nav .ir-btn{
+  pointer-events:auto;
   flex:0 0 auto;
   min-width:2.75rem;
   max-width:none;
