@@ -133,7 +133,7 @@
 .gt-buddy img{height:clamp(4.5rem,13vh,7rem);width:auto}
 .gt-buddy-say{margin-bottom:2.2rem;padding:.25rem .6rem;border-radius:.8rem;background:#fff;border:3px solid var(--bell);font:700 1.1rem/1 Andika,sans-serif;color:#2B2540}
 .gt-buddy.is-frill{flex-direction:row}
-@media (max-width:899px){.gt-buddy{bottom:auto;top:3.4rem;right:.3rem}.gt-buddy img{height:4rem}.gt-buddy-say{margin-bottom:1.4rem;font-size:.95rem}}
+@media (max-width:899px){.gt-buddy{top:auto;bottom:calc(.3rem + env(safe-area-inset-bottom));right:.3rem}.gt-buddy-say{margin-bottom:1.5rem;font-size:.95rem}}
 
 /* Gem earned: sparkle, then fly into the pouch */
 .gt-celebrate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:100%}
@@ -211,7 +211,7 @@
 }
 /* ---- Zip and Frill never look pasted (Dec 4 2026) ---- */
 /* Pop-up cheers: painted inside a soft vignette that melts into the cream page. */
-.gt-buddy img{height:clamp(5.5rem,16vh,8.5rem)!important;width:auto;border-radius:50%}
+.gt-buddy img{height:clamp(4.6rem,13vh,6.4rem)!important;width:auto;border-radius:50%}
 .gt-buddy-say{margin-bottom:3rem}
 .gt-meet .gt-who{border-radius:50%}
 .u11t-who.gt-whov{border:0;border-radius:50%;height:4.6rem;width:4.6rem;object-fit:contain;background:transparent}
@@ -237,15 +237,11 @@
   .gt-cheerscene .gt-gemspot{width:14rem;height:9rem}
   .gt-cheerscene .u11t-line{width:14rem;text-align:center}
 }
-.gt-bells{transition:transform .9s ease}
-.gt-endcard.is-allrung .gt-bells{transform:scale(.6);transform-origin:50% 0}
-.gt-endcard.is-allrung>.u11t-prompt{visibility:hidden;height:0;margin:0;padding:0}
 
 /* Unit 1 short a games get the same painted buddy cheer */
 .u11trail .gt-buddy-say{border-color:#CD7F32}
-/* Story question: Frill's painted vignette a little bigger, end bells clear of the cheering pair */
+/* Story question: Frill's painted vignette a little bigger */
 .u11t-who.gt-whov{height:5.6rem!important;width:5.6rem!important}
-.gt-endcard.is-allrung .gt-bells{transform:scale(.52)}
 /* Labels near the board edge stay on the board */
 .gt-stoplabel.is-left{left:-.4rem;transform:translate(0,.35rem)}
 .gt-stoplabel.is-right{left:auto;right:-.4rem;transform:translate(0,.35rem)}
@@ -253,5 +249,100 @@
 .u11t-lib{justify-content:flex-start;overflow-y:auto;padding:.2rem .1rem 1rem}
 .u11t-librow{grid-template-columns:6rem minmax(0,1fr) auto;flex:none}
 .u11t-librow img{width:6rem;height:4rem;object-fit:cover;border-radius:.6rem}
-/* Wide screens: the buddy cheers from the bottom corner, never over an answer */
-@media (min-width:900px){.gt-buddy{bottom:.4rem;right:.8rem}.gt-buddy img{height:clamp(5rem,13vh,7rem)!important}}
+
+/* Feedback ('Yes. flag') has its own strip, never tucked under the '1 of 6' counter */
+.gtrail .u11t-stage:has(> .u11t-status){flex-direction:column;align-items:center;padding-bottom:.1rem}
+.gtrail .u11t-stage:has(> .u11t-status) > .u11t-card{flex:1 1 auto;min-height:0;width:min(100%,100%)}
+.gtrail .u11t-stage > .u11t-status{
+  flex:none;width:100%;min-height:1.8rem;margin:0;padding:.2rem .5rem .35rem;
+  background:#FFF8E7;font:700 1.15rem/1.25 Andika,sans-serif;color:#2B2540;text-align:center;z-index:4
+}
+
+/* After every bell is rung: bells stay large along the top, the painted pair cheers below */
+.gt-endcard.is-allrung{justify-content:flex-start!important;padding-top:.5rem!important}
+.gt-endcard.is-allrung > .u11t-prompt{visibility:hidden;height:0;margin:0;padding:0}
+.gt-endcard.is-allrung .gt-bells{flex:none;transform:none;z-index:2}
+.gt-endcard.is-allrung .gt-bellcheer{margin-top:auto;margin-bottom:.45rem}
+@media (min-width:900px){
+  /* Desktop: large bells and the cheer line stay up top; the pair fills the space below, covering the trail Frill. */
+  .gt-endcard.is-allrung{background-position:center 8%!important}
+  .gt-endcard.is-allrung .gt-bellcheer{margin-top:auto;margin-bottom:.4rem;z-index:3}
+  .gt-endcard.is-allrung .gt-cheerbg{
+    top:40%;
+    background-size:cover;
+    background-position:center 56%;
+    background-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
+  }
+}
+@media (max-width:640px){
+  /* Five bells must all stay on the phone card, still clearly bigger than the old shrunk row. */
+  .gt-endcard .gt-bells{gap:.18rem;flex-wrap:nowrap;width:100%;max-width:100%;box-sizing:border-box}
+  .gt-endcard .gt-bell{flex:1 1 0;min-width:0;padding:.18rem .06rem .12rem!important}
+  .gt-endcard .gt-bell img{width:100%!important;max-width:3.5rem;height:auto}
+  .gt-endcard .gt-bell .u11t-bellword{font-size:clamp(.95rem,4.2vw,1.2rem)}
+  .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
+}
+
+/* Quiet Repeat and Next on gem-trail screens. Tucked in the bottom-left corner, soft outline.
+   Zip and Frill cheer from the bottom-right, so they never cover the title, picture, answers, or these buttons.
+   Repeat and Next stay visible for everyone. */
+.gtrail .u11t-nav{
+  justify-content:flex-start;
+  gap:.3rem;
+  padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
+  background:transparent
+}
+.gtrail .u11t-nav .ir-btn{
+  flex:0 0 auto;
+  min-width:2.75rem;
+  max-width:none;
+  height:2.75rem;
+  min-height:2.75rem;
+  margin:0;
+  padding:.15rem .7rem;
+  border:2px solid #d3c6aa;
+  border-radius:999px;
+  background:rgba(255,248,231,.94);
+  color:#6a6356;
+  box-shadow:none;
+  font-size:.88rem;
+  font-weight:700
+}
+.gtrail .u11t-nav .ir-btn .ico{width:.95rem;height:.95rem}
+.gtrail .u11t-nav .ir-forward{display:inline-flex}
+.gtrail .u11t-nav .ir-forward.u11t-ready{
+  border-color:var(--bell);
+  background:var(--bellSoft);
+  color:var(--bellDark);
+  box-shadow:none
+}
+
+/* Reaction lives in the bottom-right corner on every size, painted vignette, not a sticker.
+   The say-bubble sits above their head so a longer line never pushes them over Repeat or Next. */
+.gtrail .gt-buddy,
+.gtrail .gt-buddy.is-frill{
+  top:auto!important;
+  left:auto;
+  right:.4rem;
+  bottom:calc(.25rem + env(safe-area-inset-bottom));
+  z-index:8;
+  flex-direction:column-reverse;
+  align-items:flex-end;
+  gap:.15rem
+}
+.gtrail .gt-buddy img{height:clamp(4.4rem,12vh,5.8rem)!important}
+.gtrail .gt-buddy-say{margin-bottom:0;font-size:.95rem}
+@media (min-width:900px){
+  .gtrail .gt-buddy{right:.7rem;bottom:.35rem}
+  .gtrail .gt-buddy img{height:clamp(5rem,13vh,6.8rem)!important}
+  .gtrail .gt-buddy-say{font-size:1.05rem}
+  .gtrail .u11t-nav{padding-right:8.6rem}
+}
+
+@media (max-width:899px){
+  /* While Zip or Frill cheers, the status and count stay to their left, never under the vignette. */
+  .gtrail.gt-cheering .u11t-stage > .u11t-status,
+  .gtrail.gt-cheering .qcount{padding-right:7.2rem;box-sizing:border-box}
+}
