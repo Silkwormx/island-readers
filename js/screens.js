@@ -261,7 +261,7 @@
   /* ---------- HOME map (Banyan grid, Oct 31 2026; mockup full_mockup/a_map): rows [Unit, Unit, Sight words box], last row ends with Finish.
      Full-bleed tree art per unit (img/map_tN.webp), Unit 3 = the user's own painting (img/map_u3.webp). Gem box strip opens #/gems. ---------- */
   const UCOL = { 1: '#C8202A', 2: '#F27A7D', 3: '#F28C00', 4: '#F5D020', 5: '#3FA055', 6: '#7CCCEB', 7: '#1F3E9E', 8: '#8A4FC8', 9: '#E0559B', 10: '#C9A227' };
-  const GEMS = [['ruby', 'Ruby', '#C8302C'], ['coral', 'Coral', '#F07A62'], ['amber', 'Amber', '#E8731C'], ['topaz', 'Topaz', '#C9A227'], ['emerald', 'Emerald', '#2E8B57'],
+  const GEMS = [['ruby', 'Ruby', '#C8302C'], ['fireopal', 'Fire opal', '#E8502A'], ['amber', 'Amber', '#E8731C'], ['topaz', 'Topaz', '#C9A227'], ['emerald', 'Emerald', '#2E8B57'],
     ['aquamarine', 'Aquamarine', '#3BA3C4'], ['sapphire', 'Sapphire', '#1F3E9E'], ['amethyst', 'Amethyst', '#8A4FC8'], ['rosequartz', 'Rose quartz', '#E0559B'], ['gold', 'Gold', '#B8901C']];
   const gemSrc = (i) => 'img/gem_' + String(i + 1).padStart(2, '0') + '_' + GEMS[i][0] + '.webp';
   /* sample rules: Units 1-2 count as done; the amber gem is earned when Unit 3 is finished (ng + nk + review) */
@@ -512,7 +512,7 @@
       if (img.complete && img.naturalWidth) paint();
       else img.addEventListener('load', paint, { once: true });
     }
-    const GEMN = ['ruby', 'coral', 'amber', 'topaz', 'emerald', 'aquamarine', 'sapphire', 'amethyst', 'rosequartz', 'gold'];
+    const GEMN = ['ruby', 'fireopal', 'amber', 'topaz', 'emerald', 'aquamarine', 'sapphire', 'amethyst', 'rosequartz', 'gold'];
     function skyStop(opts) {
       const gem = opts.done && opts.n
         ? h('img', { class: 'skygem', src: 'img/gem_' + String(((opts.n - 1) % 10) + 1).padStart(2, '0') + '_' + GEMN[(opts.n - 1) % 10] + '.webp', alt: '' })
