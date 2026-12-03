@@ -488,6 +488,7 @@
         label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length;
         ctx.progress(p / pages.length);
         if (ctx.setRepeat) ctx.setRepeat(() => Snd.play(pageAudio()));
+        if (IR.readPage) IR.readPage(pageAudio());
       }
       st.append(h('div', { class: 'activity story' }, h('div', { class: 'panelwrap' }, pic), h('div', { class: 'sentrow' }, sent), label));
       ctx.setBack(() => { if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });

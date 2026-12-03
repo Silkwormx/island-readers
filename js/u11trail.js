@@ -74,7 +74,7 @@
   const TWIST_LINES = [
     { line: 'Sam sat at a mat.', art: 'img/u11-sam-sat.jpg' },
     { line: 'Pam sat at a mat.', art: 'img/u11-pam-sat.jpg' },
-    { line: 'A fat man sat at a mat.', art: 'img/u11-man-sat.jpg' }
+    { line: 'A man sat at a mat.', art: 'img/u11-man-sat.jpg' }
   ];
   const CHANT_LINES = [
     { line: 'Mat. Map. Man.', art: 'img/u11-man.jpg' },
@@ -108,8 +108,8 @@
         { line: 'I nap at a mat.', art: 'img/u11-sam-nap.jpg', alt: 'Sam naps at a mat' }
       ],
       ask: [
-        { line: 'I tap a map.', choices: ['map', 'mat', 'man'], answer: 'map' },
-        { line: 'Sam sat at a mat.', choices: ['mat', 'pan', 'fan'], answer: 'mat' }
+        { q: 'What does Sam tap?', line: 'I tap a map.', who: 'img/u11-sam-hello.jpg', choices: ['map', 'mat', 'man'], answer: 'map' },
+        { q: 'What does Sam sit on?', line: 'Sam sat at a mat.', who: 'img/u11-sam-hello.jpg', choices: ['mat', 'pan', 'fan'], answer: 'mat' }
       ]
     },
     {
@@ -119,14 +119,14 @@
         { line: 'I am Pam.', art: 'img/u11-pam-hello.jpg', hello: true, alt: 'Pam waves hello to Zip and Frill' },
         { line: 'I tap a fan.', art: 'img/u11-pam-fan.jpg', alt: 'Pam taps a fan' },
         { line: 'Pam sat at a mat.', art: 'img/u11-pam-sat.jpg', alt: 'Pam sat at a mat' },
-        { line: 'A fat man sat.', art: 'img/u11-man-sat.jpg', alt: 'A fat man sat' },
+        { line: 'A man sat.', art: 'img/u11-man-sat.jpg', alt: 'A man sat' },
         { line: 'Pat sat at a mat.', art: 'img/u11-pat-sat.jpg', alt: 'Pat sat at a mat' },
         { line: 'Pam sat. Sam sat.', art: 'img/u11-sam-pam.jpg', alt: 'Pam and Sam sat' },
         { line: 'I nap.', art: 'img/u11-pam-nap.jpg', alt: 'Pam naps' }
       ],
       ask: [
-        { line: 'I tap a fan.', choices: ['fan', 'pan', 'map'], answer: 'fan' },
-        { line: 'Pam sat at a mat.', choices: ['mat', 'pan', 'map'], answer: 'mat' }
+        { q: 'What does Pam tap?', line: 'I tap a fan.', who: 'img/u11-pam-hello.jpg', choices: ['fan', 'pan', 'map'], answer: 'fan' },
+        { q: 'What does Pam sit on?', line: 'Pam sat at a mat.', who: 'img/u11-pam-hello.jpg', choices: ['mat', 'pan', 'map'], answer: 'mat' }
       ]
     },
     {
@@ -141,8 +141,8 @@
         { line: 'I sat at a mat.', art: 'img/u11-pat-sat.jpg', alt: 'Pat sat at a mat' }
       ],
       ask: [
-        { line: 'I tap a map.', choices: ['map', 'mat', 'pan'], answer: 'map' },
-        { line: 'A man sat at a mat.', choices: ['mat', 'pan', 'fan'], answer: 'mat' }
+        { q: 'Pat taps a map. What else does Pat tap?', line: 'I tap a pan.', who: 'img/u11-pat-sat.jpg', choices: ['pan', 'fan', 'mat'], answer: 'pan' },
+        { q: 'What does Pat sit on?', line: 'Pat sat at a mat.', who: 'img/u11-pat-sat.jpg', choices: ['mat', 'map', 'fan'], answer: 'mat' }
       ]
     }
   ];
@@ -151,17 +151,16 @@
     satchel: {
       title: 'Pack the satchel', scene: 'satchel', done: 'Packed.',
       steps: [
-        { line: 'I tap a map.', say: 'I tap a map.', choices: ['map', 'man', 'nap'], answer: 'map', part: 'map' },
-        { line: 'I tap a', blank: true, say: 'I tap a fan.', choices: ['fan', 'pan', 'pat'], answer: 'fan', part: 'fan' },
-        { line: 'I tap a mat.', say: 'I tap a mat.', choices: ['mat', 'map', 'man'], answer: 'mat', part: 'mat' },
-        { line: 'I tap a pan.', say: 'I tap a pan.', choices: ['pan', 'pat', 'nap'], answer: 'pan' }
+        { line: 'I tap a', blank: true, pic: 'map', say: 'I tap a blank', full: 'I tap a map.', choices: ['map', 'man', 'nap'], answer: 'map', part: 'map' },
+        { line: 'I tap a', blank: true, pic: 'fan', say: 'I tap a blank', full: 'I tap a fan.', choices: ['fan', 'pan', 'pat'], answer: 'fan', part: 'fan' },
+        { line: 'I tap a', blank: true, pic: 'mat', say: 'I tap a blank', full: 'I tap a mat.', choices: ['mat', 'map', 'man'], answer: 'mat', part: 'mat' }
       ]
     },
     raft: {
       title: 'Build a raft', scene: 'raft', done: 'The raft is set.',
       steps: [
-        { line: 'A fat man sat at a', blank: true, say: 'A fat man sat at a', choices: ['mat', 'map', 'nap'], answer: 'mat', part: 'mat' },
-        { line: 'I tap a fan.', say: 'I tap a fan.', choices: ['fan', 'fat', 'pan'], answer: 'fan', part: 'fan' },
+        { line: 'A man sat at a', blank: true, say: 'A man sat at a blank', choices: ['mat', 'map', 'nap'], answer: 'mat', part: 'mat' },
+        { line: 'I tap a fan.', say: 'I tap a fan.', choices: ['fan', 'tan', 'pan'], answer: 'fan', part: 'fan' },
         { line: 'I tap a map.', say: 'I tap a map.', choices: ['map', 'man', 'mat'], answer: 'map', part: 'map' }
       ]
     },
@@ -183,8 +182,9 @@
     const key = lineKey(text);
     const clip = window.IR_U11_LINES && IR_U11_LINES[key];
     if (clip) return Snd.play(clip);
-    const files = String(text).split(/\s+/).filter(Boolean).map(W);
-    return files.length ? Snd.seq(files, 40) : Promise.resolve(false);
+    if (window.console && console.warn) console.warn('u11 line has no clip:', key);
+    const files = String(text).replace(/\bblank\b/gi, '').split(/\s+/).filter(Boolean).map(W);
+    return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
   }
   function partsOf(word) {
     const letters = String(word).toLowerCase().replace(/[^a-z]/g, '').split('');
@@ -198,15 +198,29 @@
     return { files: files, missing: missing };
   }
   function cueWord(word) {
-    const bits = partsOf(word);
-    return Snd.seq(bits.files, 160);
+    return sayText(word).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(word));
+  }
+  /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
+  const HEART = { i: 1, a: 1 };
+  function heartWord(tok) {
+    return h('span', { class: 'u11t-hw', 'aria-label': tok.replace(/[^A-Za-z]/g, '') + ', heart word' },
+      h('span', { class: 'u11t-hwmark', 'aria-hidden': 'true' }, '\u2665'),
+      h('span', { class: 'u11t-hwtext' }, tok));
   }
   function wordNode(w) {
     const s = String(w);
     const box = h('span', { class: 'u11t-wd' });
-    for (let i = 0; i < s.length; i++) {
-      box.append(s[i].toLowerCase() === 'a' ? h('span', { class: 'a', style: 'color:' + FOCUS }, s[i]) : s[i]);
-    }
+    const parts = s.split(/(\s+)/);
+    const multi = parts.filter((t) => /\S/.test(t)).length > 1;
+    parts.forEach((tok) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { box.append(tok); return; }
+      const bare = tok.replace(/[^A-Za-z]/g, '');
+      if (multi && HEART[bare.toLowerCase()] && bare.length === 1) { box.append(heartWord(tok)); return; }
+      for (let i = 0; i < tok.length; i++) {
+        box.append(tok[i].toLowerCase() === 'a' && bare.length > 1 ? h('span', { class: 'a', style: 'color:' + FOCUS }, tok[i]) : tok[i]);
+      }
+    });
     return box;
   }
   function picNode(id, cls) {
@@ -282,10 +296,8 @@
       ]
     };
   }
-  function recNote(missing) {
-    if (!missing || !missing.length) return null;
-    return h('p', { class: 'u11t-rec' }, 'Recording needed: ' + missing.map((ch) => '/' + ch + '/').join(', ') + '.');
-  }
+  /* Kids never see a recording note. */
+  function recNote() { return null; }
 
   function shell(app, o) {
     const scr = IR.newScreen();
@@ -333,7 +345,7 @@
       corner === 'home' ? home : unitBtn);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
-    const showNext = PREVIEW_NEXT && o.preview !== false;
+    const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     screen = h('div', { class: 'screen u11trail' + (showNext ? ' u11t-preview' : ''), 'data-view': o.view || '' },
       bar, top, stage, countEl,
       h('div', { class: 'lesson-nav ir-controls u11t-nav' }, back, repeat, forward));
@@ -357,7 +369,9 @@
         clearTimeout(timer);
         timer = setTimeout(() => { if (scr.ok()) fn(); }, ms);
       },
-      arm(text) { if (ctx.armReveal) ctx.armReveal(text); }
+      arm(text) { if (ctx.armReveal) ctx.armReveal(text); },
+      glowNext() { forward.classList.add('u11t-ready'); },
+      screen: screen
     };
   }
 
@@ -456,7 +470,7 @@
       onNext() { if (here >= STOPS.length) location.hash = '#/u1/u11/trail/end'; else location.hash = '#/u1/u11/trail/' + here; },
       onBack() { location.hash = '#/u1'; }
     });
-    view.setReplay(() => Snd.play('audio/phonemes/a.mp3'));
+    view.setReplay(() => sayText('Tap the next stop on the trail.'));
     const d = curve(list);
     const gems = h('div', { class: 'u11t-gembar', 'aria-label': st.gems.length + ' gems collected' });
     STOPS.forEach((stop, i) => {
@@ -506,7 +520,7 @@
     board.append(end);
     if (st.moveFrom != null) { st.moveFrom = null; save(st); }
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, gems, board));
-    view.setReplay(() => Snd.play('audio/phonemes/a.mp3'));
+    view.setReplay(() => sayText('Tap the next stop on the trail.'));
   }
 
   function runStop(app, si, beat, startStep, warmed, stats) {
@@ -689,9 +703,8 @@
         view.setCount('Watch');
         view.stage.append(h('div', { class: 'u11t-card' },
           h('p', { class: 'u11t-line' }, o.demo || 'Watch.'),
-          h('p', { class: 'u11t-letter', style: 'font-size:clamp(2.4rem,8vw,4rem)' }, wordNode(item.answer || item.word))));
-        sayText(item.answer || item.word);
-        view.auto(1400, () => { if (view.scr.ok()) round(); });
+          h('p', { class: 'u11t-letter', style: 'font-size:clamp(2.4rem,8vw,4rem)' }, wordNode(item.word || item.answer))));
+        sayText(o.demo || 'Watch.').then(() => { if (view.scr.ok()) view.auto(500, () => { if (view.scr.ok()) round(); }); });
         return;
       }
       view.setCount((i + 1) + ' of ' + queue.length);
@@ -739,15 +752,15 @@
         let moved = false;
         const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
         view.setNext(go);
-        sayText(item.say || ans).then(() => { if (!moved && view.scr.ok()) view.auto(450, go); });
+        sayText(item.full || item.line || item.say || ans).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
       });
       view.stage.append(body);
       if (item.guide) {
         const ans = item.answer || item.word;
         const rightBtn = view.stage.querySelector('[data-w="' + ans + '"]');
-        if (rightBtn) rightBtn.classList.add('right');
+        if (rightBtn) rightBtn.classList.add('u11t-hint');
         const st = view.stage.querySelector('.u11t-status');
-        if (st) st.textContent = 'Tap ' + ans;
+        if (st) st.textContent = item.word && item.word !== ans ? '' : 'Tap ' + ans;
       }
       const spoken = o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || '');
       view.setReplay(() => { if (o.speak) o.speak(item); else sayText(item.say || item.word || item.line || ''); });
@@ -778,16 +791,18 @@
         onNext() { ctx.next(); },
         onBack() { ctx.prev(); }
       });
-      view.stage.append(h('div', { class: 'u11t-card' },
-        h('img', { class: 'u11t-scene', src: 'img/u11-forest-wide.jpg', alt: 'The banyan forest' }),
-        h('div', { class: 'u11t-letter' }, 'a'),
-        h('p', { class: 'u11t-line' }, 'The a says /a/.'),
-        h('p', { class: 'u11t-line' }, 'Open wide.'),
-        h('p', { class: 'u11t-rec' }, 'Recording needed: the spoken line. The sound /a/ is ready.')));
-      const play = () => Snd.play('audio/phonemes/a.mp3');
+      view.stage.append(h('div', { class: 'u11t-card u11t-concept' },
+        h('div', { class: 'u11t-conceptrow' },
+          h('div', { class: 'u11t-letter' }, 'a'),
+          h('img', { class: 'u11t-pose', src: POSE.apple, alt: 'Zip holds an apple' })),
+        h('p', { class: 'u11t-line' }, wordNode('apple')),
+        h('p', { class: 'u11t-prompt' }, wordNode('at  am  mat'))));
+      let moved = false;
+      const go = () => { if (moved || !view.scr.ok()) return; moved = true; ctx.next(); };
+      view.setNext(go);
+      const play = () => sayText('Short a. You hear it at the start of apple. Apple. At. Am. Mat.');
       view.setReplay(play);
-      play();
-      view.auto(1800, () => ctx.next());
+      play().then(() => { if (view.scr.ok()) view.glowNext(); });
     },
     hear(ctx) {
       const items = [
@@ -795,24 +810,26 @@
         { word: 'sat', choices: shuffle(['sat', 'pat', 'sap']) },
         { word: 'pan', choices: shuffle(['pan', 'pat', 'nap']) },
         { word: 'map', choices: shuffle(['map', 'man', 'mat']) },
-        { word: 'fan', choices: shuffle(['fan', 'fat', 'pan']) },
+        { word: 'fan', choices: shuffle(['fan', 'tan', 'pan']) },
         { word: 'man', choices: shuffle(['man', 'map', 'mat']) }
       ];
       playRounds(ctx, {
-        title: 'Find the sound', view: 'hear', game: 'hear', demo: 'Listen. Tap the word you hear.', items: items,
+        title: 'Hear and tap', view: 'hear', game: 'hear', demo: 'Listen. Tap the word you hear.', items: items,
         speak(item) { return sayText(item.word); },
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.word, b));
           const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the word' }, icon('speaker'));
           spk.addEventListener('click', () => sayText(item.word));
-          return h('div', { class: 'u11t-card' }, spk, row, status);
+          return h('div', { class: 'u11t-card' },
+            h('div', { class: 'u11t-ask' }, spk, h('p', { class: 'u11t-prompt' }, 'Tap the word you hear.')),
+            row, status);
         }
       });
     },
     match(ctx) {
       const items = [
         { word: 'mat', pic: 'mat', choices: shuffle(['mat', 'map', 'man']) },
-        { word: 'fan', pic: 'fan', choices: shuffle(['fan', 'fat', 'pan']) },
+        { word: 'fan', pic: 'fan', choices: shuffle(['fan', 'tan', 'pan']) },
         { word: 'man', pic: 'man', choices: shuffle(['man', 'map', 'mat']) },
         { word: 'pan', pic: 'pan', choices: shuffle(['pan', 'pat', 'nap']) }
       ].slice(0, 3);
@@ -870,19 +887,19 @@
     },
     fill(ctx) {
       const items = [
-        { line: 'Sam sat at a mat.', answer: 'sat', before: 'Sam', after: 'at a mat.', choices: shuffle(['sat', 'pan', 'fan']) },
-        { line: 'A man sat at a mat.', answer: 'mat', before: 'A man sat at a', after: '.', choices: shuffle(['mat', 'map', 'nap']) },
-        { line: 'I tap a map.', answer: 'tap', before: 'I', after: 'a map.', choices: shuffle(['tap', 'sat', 'nap']) },
-        { line: 'I tap a pan.', answer: 'pan', before: 'I tap a', after: '.', choices: shuffle(['pan', 'map', 'fan']) },
-        { line: 'I tap a fan.', answer: 'fan', before: 'I tap a', after: '.', choices: shuffle(['fan', 'fat', 'pan']) },
-        { line: 'Pam sat at a mat.', answer: 'mat', before: 'Pam sat at a', after: '.', choices: shuffle(['mat', 'map', 'man']) }
+        { line: 'Sam sat at a mat.', answer: 'sat', pic: 'samsat', before: 'Sam', after: 'at a mat.', ask: 'Sam blank at a mat', choices: shuffle(['sat', 'pan', 'fan']) },
+        { line: 'A man sat at a mat.', answer: 'mat', pic: 'mansat', before: 'A man sat at a', after: '.', ask: 'A man sat at a blank', choices: shuffle(['mat', 'map', 'nap']) },
+        { line: 'I tap a map.', answer: 'tap', pic: 'sammap', before: 'I', after: 'a map.', ask: 'I blank a map', choices: shuffle(['tap', 'sat', 'nap']) },
+        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'fan']) },
+        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'tan', 'pan']) },
+        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'map', 'man']) }
       ];
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', game: 'fill', demo: 'Read. Tap the missing word.', items: items,
-        speak(item) { return sayText(item.before + ' ' + item.after); },
+        speak(item) { return sayText(item.ask); },
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.answer, b));
-          return h('div', { class: 'u11t-card' },
+          return h('div', { class: 'u11t-card u11t-picsent' }, picNode(item.pic, 'u11t-pic u11t-bigpic'),
             h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'u11t-blank' }, '\u00a0'), wordNode(item.after)),
             row, status);
         }
@@ -890,19 +907,19 @@
     },
     picsent(ctx) {
       const items = [
-        { line: 'Sam sat at a mat.', answer: 'mat', pic: 'samsat', before: 'Sam sat at a', after: '.', choices: shuffle(['mat', 'pan', 'fan']) },
-        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', choices: shuffle(['pan', 'map', 'nap']) },
-        { line: 'I tap a map.', answer: 'map', pic: 'sammap', before: 'I tap a', after: '.', choices: shuffle(['map', 'mat', 'man']) },
-        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', choices: shuffle(['fan', 'fat', 'pan']) },
-        { line: 'A fat man sat.', answer: 'man', pic: 'mansat', before: 'A fat', after: 'sat.', choices: shuffle(['man', 'map', 'mat']) },
-        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', choices: shuffle(['mat', 'pan', 'map']) }
+        { line: 'Sam sat at a mat.', answer: 'mat', pic: 'samsat', before: 'Sam sat at a', after: '.', ask: 'Sam sat at a blank', choices: shuffle(['mat', 'pan', 'fan']) },
+        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'nap']) },
+        { line: 'I tap a map.', answer: 'map', pic: 'sammap', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['map', 'mat', 'man']) },
+        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'tan', 'pan']) },
+        { line: 'A man sat.', answer: 'man', pic: 'mansat', before: 'A', after: 'sat.', ask: 'A blank sat', choices: shuffle(['man', 'map', 'mat']) },
+        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'pan', 'map']) }
       ];
       playRounds(ctx, {
-        title: 'Picture and sentence', view: 'picsent', items: items,
-        speak(item) { return sayText(item.before); },
+        title: 'Picture and sentence', view: 'picsent', game: 'picsent', demo: 'Look at the picture. Tap the missing word.', items: items,
+        speak(item) { return sayText(item.ask); },
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.answer, b));
-          return h('div', { class: 'u11t-card' }, picNode(item.pic),
+          return h('div', { class: 'u11t-card u11t-picsent' }, picNode(item.pic, 'u11t-pic u11t-bigpic'),
             h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'u11t-blank' }, '\u00a0'), wordNode(item.after)),
             row, status);
         }
@@ -980,7 +997,7 @@
     },
     comp(ctx) {
       const items = [
-        { line: 'A fat man sat at a mat.', choices: shuffle(['man', 'Pam', 'Sam']), answer: 'man' },
+        { line: 'A man sat at a mat.', choices: shuffle(['man', 'Pam', 'Sam']), answer: 'man' },
         { line: 'I tap a pan.', choices: shuffle(['pan', 'map', 'fan']), answer: 'pan' }
       ];
       playRounds(ctx, {
@@ -995,43 +1012,46 @@
     drag(ctx) { dragGame(ctx); },
     satchel(ctx) { buildGame(ctx, BUILDS.satchel); },
     sort(ctx) {
-      const bank = [
-        { word: 'Sam', answer: 'man' },
-        { word: 'Pam', answer: 'man' },
-        { word: 'Pat', answer: 'man' },
-        { word: 'man', answer: 'man' },
-        { word: 'mat', answer: 'map' },
-        { word: 'map', answer: 'map' },
-        { word: 'pan', answer: 'map' },
-        { word: 'fan', answer: 'map' }
+      /* Sort by the word ending: -at like mat, or -an like fan. Read the word, tap its basket. */
+      const bins = [
+        { key: 'at', word: 'mat', pic: 'mat' },
+        { key: 'an', word: 'fan', pic: 'fan' }
       ];
-      const items = bank.map((item) => Object.assign({ choices: shuffle(['man', 'map']) }, item));
+      const bank = shuffle([
+        { word: 'sat', answer: 'at' }, { word: 'pat', answer: 'at' }, { word: 'at', answer: 'at' }, { word: 'mat', answer: 'at' },
+        { word: 'pan', answer: 'an' }, { word: 'man', answer: 'an' }, { word: 'tan', answer: 'an' }, { word: 'fan', answer: 'an' }
+      ]);
+      const items = bank.map((item) => Object.assign({ say: item.word, full: item.word }, item));
       playRounds(ctx, {
-        title: 'Sort', view: 'sort', items: items,
+        title: 'Sort the words', view: 'sort', game: 'sort', demo: 'Read the word. Does it end like mat or like fan?', items: items,
         speak(item) { return sayText(item.word); },
         render(item, status, hit) {
           const row = h('div', { class: 'u11t-choices u11t-sort' });
-          item.choices.forEach((w, n) => {
+          bins.forEach((bin, n) => {
             const b = h('button', {
-              class: 'u11t-choice u11t-sortbtn', type: 'button', 'data-w': w,
-              'aria-label': (n + 1) + '. ' + w
-            }, badge(n + 1), picNode(w), wordNode(w));
-            b.addEventListener('click', () => hit(w === item.answer, b));
+              class: 'u11t-choice u11t-sortbtn', type: 'button', 'data-n': String(n + 1), 'data-w': bin.key,
+              'aria-label': (n + 1) + '. Ends like ' + bin.word
+            }, badge(n + 1), picNode(bin.pic),
+              h('span', { class: 'u11t-binword' }, bin.word.slice(0, 1), h('span', { class: 'u11t-rime' }, bin.word.slice(1))));
+            b.addEventListener('click', () => hit(bin.key === item.answer, b));
             row.append(b);
           });
+          const card = h('div', { class: 'u11t-sortword' }, wordNode(item.word));
           return h('div', { class: 'u11t-card' },
-            h('p', { class: 'u11t-prompt' }, 'Man or map?'),
-            h('p', { class: 'u11t-line' }, wordNode(item.word)),
-            row, status);
+            h('p', { class: 'u11t-prompt' }, 'Ends like mat or like fan?'),
+            card, row, status);
         }
       });
     },
     buildword(ctx) {
-      const words = ['mat', 'sat', 'map', 'pan', 'tap', 'man'];
+      const words = [
+        { w: 'mat', pic: 'mat' }, { w: 'sat', pic: 'samsat' }, { w: 'map', pic: 'map' },
+        { w: 'pan', pic: 'pan' }, { w: 'tap', pic: 'sampan' }, { w: 'man', pic: 'man' }
+      ];
       let i = 0;
       function show() {
         if (i >= words.length) { ctx.next(); return; }
-        const word = words[i];
+        const word = words[i].w;
         const letters = word.split('');
         let mix = shuffle(letters.slice());
         if (mix.join('') === word && mix.length > 1) mix = mix.slice(1).concat(mix[0]);
@@ -1045,14 +1065,18 @@
         let locked = false;
         let missed = false;
         const status = h('p', { class: 'u11t-status' }, '\u00a0');
-        const slots = h('div', { class: 'u11t-slots' });
+        /* Tap the boxes any time to hear the word. */
+        const slots = h('button', { class: 'u11t-slots', type: 'button', 'aria-label': 'Hear the word' });
         letters.forEach(() => slots.append(h('span', { class: 'u11t-slot' }, '\u00a0')));
+        slots.addEventListener('click', () => sayText(word));
         const row = h('div', { class: 'u11t-choices' });
+        const tiles = [];
         mix.forEach((ch, n) => {
           const b = h('button', {
-            class: 'u11t-choice', type: 'button', 'data-n': String(n + 1),
+            class: 'u11t-choice', type: 'button', 'data-n': String(n + 1), 'data-l': ch,
             'aria-label': (n + 1) + '. ' + ch
           }, badge(n + 1), ch);
+          tiles.push(b);
           b.addEventListener('click', () => {
             if (locked || b.disabled) return;
             if (ch !== letters[step]) {
@@ -1061,16 +1085,22 @@
                 ctx.stats.firstN++;
                 if (ctx.stats.missed.indexOf(word) < 0) ctx.stats.missed.push(word);
               }
-              status.textContent = letters[step];
-              Snd.play('audio/phonemes/' + letters[step] + '.mp3');
+              b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge');
+              const want = tiles.filter((t) => !t.disabled && t.dataset.l === letters[step])[0];
+              if (want) want.classList.add('u11t-hint');
+              status.textContent = 'Listen: ' + word;
+              sayText(word);
               return;
             }
+            tiles.forEach((t) => t.classList.remove('u11t-hint'));
             b.disabled = true;
+            Snd.play(SFX.tap);
             slots.children[step].textContent = ch;
             if (ch === 'a') slots.children[step].classList.add('a');
             step++;
             if (step < letters.length) return;
             locked = true;
+            slots.classList.add('done');
             if (!missed && ctx.stats) {
               ctx.stats.firstN++;
               ctx.stats.firstOk++;
@@ -1079,12 +1109,15 @@
             let moved = false;
             const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
             view.setNext(go);
-            sayText(word).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
+            sayText(word).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
           });
           row.append(b);
         });
-        view.stage.append(h('div', { class: 'u11t-card' },
-          h('p', { class: 'u11t-prompt' }, 'Tap the letters.'),
+        const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the word' }, icon('speaker'));
+        spk.addEventListener('click', () => sayText(word));
+        view.stage.append(h('div', { class: 'u11t-card u11t-build' },
+          picNode(words[i].pic, 'u11t-pic'),
+          h('div', { class: 'u11t-ask' }, spk, h('p', { class: 'u11t-prompt' }, 'Tap the letters to make the word.')),
           slots, row, status));
         view.setReplay(() => sayText(word));
         sayText(word);
@@ -1389,13 +1422,15 @@
           else round();
         };
         view.setNext(go);
-        sayText(item.answer).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
+        sayText(item.full || item.answer).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
       });
       const prompt = item.blank
         ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'u11t-blank' }, '\u00a0'))
         : h('p', { class: 'u11t-line' }, wordNode(item.line));
       view.stage.innerHTML = '';
-      view.stage.append(h('div', { class: 'u11-build', 'data-step': String(step) }, scene, prompt, row, status));
+      view.stage.append(h('div', { class: 'u11-build', 'data-step': String(step) },
+        item.pic ? h('div', { class: 'u11t-buildrow' }, scene, picNode(item.pic, 'u11t-pic u11t-itempic')) : scene,
+        prompt, row, status));
       paintParts();
       view.setReplay(() => sayText(item.say || item.line));
       sayText(item.say || item.line);
@@ -1417,11 +1452,12 @@
         else location.hash = backHash;
       }
     }
+    /* Each page reads itself once at a normal pace, then waits for Next. Pages never turn on their own. */
     function showPage() {
       const page = pages[i];
       const view = shell(app, {
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
-        home: backHash,
+        home: backHash, alwaysNext: true,
         onNext() { i++; show(); },
         onBack() { if (i > 0) { i--; show(); } else location.hash = backHash; }
       });
@@ -1432,9 +1468,9 @@
         scene,
         h('p', { class: 'u11t-line' }, wordNode(page.line))));
       view.setReplay(() => sayText(page.line));
-      sayText(page.line);
-      view.auto(2600, () => { if (view.scr.ok()) { i++; show(); } });
+      sayText(page.line).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
+    /* Questions after the story: the question is read aloud, and every answer is a picture with its word. */
     function showAsk() {
       const q = ask[i - pages.length];
       const view = shell(app, {
@@ -1449,13 +1485,22 @@
       function draw() {
         view.stage.innerHTML = '';
         view.arm(q.answer);
-        const row = choiceRow(choices, (w, b) => {
+        const row = h('div', { class: 'u11t-choices u11t-sort u11t-askrow' });
+        choices.forEach((w, n) => {
+          const b = h('button', {
+            class: 'u11t-choice u11t-sortbtn', type: 'button', 'data-n': String(n + 1), 'data-w': w,
+            'aria-label': (n + 1) + '. ' + w
+          }, badge(n + 1), picNode(w), wordNode(w));
+          b.addEventListener('click', () => pick(w, b));
+          row.append(b);
+        });
+        function pick(w, b) {
           if (locked) return;
           if (w !== q.answer) {
             locked = true;
             const rightBtn = row.querySelector('[data-w="' + q.answer + '"]');
             if (rightBtn) rightBtn.classList.add('right');
-            status.textContent = q.answer;
+            status.textContent = q.line;
             if (!q.again) {
               q.again = 1;
               const at = (i - pages.length) + 3;
@@ -1464,25 +1509,33 @@
             let moved = false;
             const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
             view.setNext(go);
-            sayText(q.answer).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+            sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(1200, go); });
             return;
           }
           locked = true;
           b.classList.add('right');
-          status.textContent = q.answer;
-          sayText(q.line);
-          view.auto(900, () => { i++; show(); });
-        });
-        view.stage.append(h('div', { class: 'u11t-card' }, h('p', { class: 'u11t-line' }, wordNode(q.line)), row, status));
+          status.textContent = q.line;
+          let moved = false;
+          const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
+          view.setNext(go);
+          sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+        }
+        const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
+        spk.addEventListener('click', () => sayText(q.q));
+        view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
+          h('div', { class: 'u11t-ask' }, q.who ? h('img', { class: 'u11t-who', src: q.who, alt: '' }) : null, spk,
+            h('p', { class: 'u11t-prompt' }, q.q)),
+          row, status));
       }
-      view.setReplay(() => sayText(q.line));
+      view.setReplay(() => sayText(q.q));
       view.setBack(() => { if (i > 0) { i--; show(); } });
       draw();
-      sayText(q.line);
+      sayText(q.q);
     }
     show();
   }
 
+  /* Chants and tongue twisters: each line reads itself, then waits for Next. */
   function runLines(app, o) {
     const lines = o.lines;
     let i = 0;
@@ -1497,26 +1550,20 @@
       const last = i === lines.length - 1;
       const view = shell(app, {
         title: o.title, view: o.view, count: (i + 1) + ' of ' + lines.length,
-        home: o.home || '#/u1/u11',
+        home: o.home || '#/u1/u11', alwaysNext: true,
         onNext() { if (!last) { i++; show(); } else finish(); },
         onBack() { if (i > 0) { i--; show(); } else if (o.back) o.back(); else finish(); }
       });
       const line = lines[i].line || lines[i];
       const art = lines[i].art || 'img/u11-forest-wide.jpg';
-      view.stage.append(h('div', { class: 'u11t-card' },
-        h('img', { class: 'u11t-scene', src: art, alt: '' }),
+      view.stage.append(h('div', { class: 'u11t-book' },
+        h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: art, alt: '' })),
         h('p', { class: 'u11t-line' }, wordNode(line))));
       view.setReplay(() => sayText(line));
-      sayText(line);
-      view.auto(o.ms || 2200, () => {
-        if (!view.scr.ok() || finished) return;
-        if (!last) { i++; show(); }
-        else finish();
-      });
+      sayText(line).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
     show();
   }
-
   function library(app, hash) {
     const id = (hash || '').replace(/^#\/library\/?/, '');
     if (id) {
@@ -1545,24 +1592,46 @@
     view.setReplay(() => {});
   }
 
+  /* The end of the trail: ring the bells. Each bell says a word from the unit. A short, happy finish. */
   function endPrize(app) {
     const view = shell(app, {
-      title: 'The bells', view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length,
+      title: 'Ring the bells', view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length,
       onNext() { location.hash = '#/u1/u11'; },
       onBack() { location.hash = '#/u1/u11'; }
     });
-    const bells = h('div', { class: 'u11t-bells' });
-    for (let i = 0; i < 5; i++) bells.append(h('img', { src: 'img/bell_lit.png', alt: '' }));
-    view.stage.append(h('div', { class: 'u11t-card' },
-      bells,
-      h('p', { class: 'u11t-joke' }, 'I tap a pan.'),
-      h('p', { class: 'u11t-joke' }, 'I tap a map.'),
-      h('p', { class: 'u11t-rec' }, 'Recording needed: Zip and Frill say the joke. The bell sounds are ready.')));
-    const tune = () => Snd.seq([SFX.ding, SFX.tap, SFX.ding, SFX.gong, SFX.ding], 160);
-    view.setReplay(tune);
-    tune();
+    const words = ['mat', 'map', 'man', 'pan', 'fan'];
+    let rung = 0;
+    const cheer = h('div', { class: 'u11t-bellcheer', hidden: true },
+      h('img', { src: 'img/u11-zip-frill-cheer.png', alt: 'Zip and Frill cheer' }),
+      h('p', { class: 'u11t-line' }, 'You rang every bell!'));
+    const bells = h('div', { class: 'u11t-bells u11t-belltap' });
+    words.forEach((w, n) => {
+      const b = h('button', { class: 'u11t-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. Ring the ' + w + ' bell' },
+        badge(n + 1), h('img', { src: 'img/bell_lit.png', alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w)));
+      b.addEventListener('click', () => {
+        b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+        Snd.play(SFX.ding).then(() => sayText(w));
+        if (b.classList.contains('rung')) return;
+        b.classList.add('rung');
+        rung++;
+        if (rung === words.length) {
+          setTimeout(() => {
+            if (!view.scr.ok()) return;
+            cheer.hidden = false;
+            Snd.seq([SFX.ding, SFX.gong, SFX.done], 160).then(() => sayText('You rang every bell! You can read short a words.'));
+            view.glowNext();
+          }, 1400);
+        }
+      });
+      bells.append(b);
+    });
+    view.stage.append(h('div', { class: 'u11t-card u11t-endcard' },
+      h('p', { class: 'u11t-prompt' }, 'Tap each bell. Read its word.'),
+      bells, cheer));
+    const intro = () => sayText('You got all the gems! Tap each bell and read its word.');
+    view.setReplay(intro);
+    Snd.seq([SFX.ding, SFX.done], 160).then(intro);
   }
-
   function openFind(app, id) {
     const longer = id === 'chant' || id.indexOf('book:') === 0;
     if (longer) {

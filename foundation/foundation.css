@@ -644,3 +644,16 @@ body.calm .t1mic{animation:none}
   .t1zip{flex-direction:column;gap:.2rem}
   .t1zippic{height:18vh}
 }
+
+/* IR-26 Dec 4: game fixes */
+button.llbuildslots{border:0;background:transparent;padding:.2rem;cursor:pointer;font:inherit}
+.llbuildslots.done .llbuildslot{border-color:#2E9E6B;background:#E5F6EC}
+.ll1buildpic{display:block;margin:0 auto;height:min(15vh,7rem);width:auto;max-width:90%;object-fit:contain;border-radius:1rem;border:3px solid #2B2540}
+.ll1popask{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.ll1popimg{height:min(20vh,9rem);width:auto;object-fit:contain;border-radius:1rem;border:3px solid #2B2540}
+.ll1blendrow{display:flex;justify-content:center;gap:.6rem;margin:.2rem 0 .6rem}
+.ll1blendl{min-width:4.6rem;height:4.6rem;border:4px solid #2B2540;border-radius:1rem;background:#fff;font:700 3rem/1 Andika,sans-serif;color:#2B2540;cursor:pointer}
+.ll1blendl.lit{background:#FFF1DC;border-color:#F28C00}
+.ll-day1 .lesson-nav .ll1repeat{display:inline-flex;align-items:center;gap:.4rem}
+.llhear .ll1friends{flex-wrap:wrap;justify-content:center;max-width:100%}
+.llfirst.llhear{flex-wrap:nowrap}

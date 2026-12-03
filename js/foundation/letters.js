@@ -925,11 +925,11 @@
     f: [{ src: 'foundation/img/story/one-fin.jpg', name: 'fin' }, { src: 'foundation/img/story/allit-f-fish.jpg', name: 'fish' }, { src: 'foundation/img/letters/f_fumi_fish.jpg', name: 'fish' }],
     i: [{ src: 'foundation/img/letters/i_iggy_insect.jpg', name: 'insect' }, { src: 'foundation/img/story/allit-i-insects.jpg', name: 'insects' }],
     n: [{ src: 'foundation/img/letters/n_nobu_noodle.jpg', name: 'noodle' }, { src: 'foundation/img/story/allit-n-newts.jpg', name: 'newts' }],
-    o: [{ src: 'foundation/img/letters/o_ollie_octopus.jpg', name: 'octopus' }, { src: 'foundation/img/objects/pot.jpg', name: 'pot' }],
+    o: [{ src: 'foundation/img/letters/o_ollie_octopus.jpg', name: 'octopus' }],
     d: [{ src: 'foundation/img/letters/d_dai_dog.jpg', name: 'dog' }, { src: 'foundation/img/objects/dot.jpg', name: 'dot' }],
     c: [{ src: 'foundation/img/letters/c_coco_crab.jpg', name: 'crab' }, { src: 'foundation/img/objects/cup.jpg', name: 'cup' }],
-    u: [{ src: 'foundation/img/letters/u_umbrella.jpg', name: 'umbrella' }, { src: 'foundation/img/objects/pup.jpg', name: 'pup' }],
-    g: [{ src: 'foundation/img/letters/g_gogo_goat.jpg', name: 'goat' }, { src: 'foundation/img/objects/bag.jpg', name: 'bag' }],
+    u: [{ src: 'foundation/img/letters/u_umbrella.jpg', name: 'umbrella' }],
+    g: [{ src: 'foundation/img/letters/g_gogo_goat.jpg', name: 'goat' }],
     b: [{ src: 'foundation/img/letters/b_bani_ball.jpg', name: 'ball' }, { src: 'foundation/img/objects/bed.jpg', name: 'bed' }],
     e: [{ src: 'foundation/img/letters/e_egg.jpg', name: 'egg' }, { src: 'foundation/img/letters/e_eto_turtle_egg.jpg', name: 'egg' }],
     k: [{ src: 'foundation/img/letters/k_kiko_kite.jpg', name: 'kite' }, { src: 'foundation/img/objects/key.jpg', name: 'key' }],
@@ -1018,6 +1018,21 @@
     const review = ['a', 'm', 's', 't', 'p', 'n'].map((id) => BY[id]).filter(Boolean);
     return mine.concat(review);
   }
+  /* A real picture of each word (painted art already in the app). Words with no clear picture (am, at, it, got...) stay out of picture games. */
+  const WORD_PIC = {
+    mat: 'foundation/img/story/single-mat.jpg', sat: 'foundation/img/scenes/sat.jpg', mats: 'foundation/img/scenes/mats.jpg',
+    pan: 'foundation/img/story/single-pan.jpg', map: 'img/u11-map.jpg', man: 'img/u11-man.jpg', fan: 'img/u11-fan.jpg',
+    pin: 'foundation/img/story/single-pin.jpg', fin: 'foundation/img/story/single-fin.jpg', nap: 'img/u11-sam-nap.jpg',
+    pot: 'foundation/img/objects/pot.jpg', top: 'foundation/img/objects/top.jpg', dot: 'foundation/img/objects/dot.jpg',
+    cup: 'foundation/img/objects/cup.jpg', pup: 'foundation/img/objects/pup.jpg', sun: 'foundation/img/objects/sun.jpg',
+    bag: 'foundation/img/objects/bag.jpg', bed: 'foundation/img/objects/bed.jpg', pen: 'foundation/img/objects/pen.jpg',
+    hen: 'foundation/img/objects/hen.jpg', rat: 'foundation/img/objects/rat.jpg', hat: 'foundation/img/story/single-hat.jpg',
+    log: 'foundation/img/story/single-log.jpg', web: 'foundation/img/objects/web.jpg', jam: 'foundation/img/objects/jam.jpg',
+    jet: 'foundation/img/objects/jet.jpg', van: 'foundation/img/story/single-van.jpg', yam: 'foundation/img/story/single-yam.jpg',
+    fox: 'foundation/img/objects/fox.jpg', six: 'foundation/img/objects/six.jpg', vet: 'foundation/img/objects/vet.jpg',
+    jug: 'foundation/img/objects/jug.jpg', yak: 'foundation/img/objects/yak.jpg'
+  };
+  IR.WORD_PIC = WORD_PIC;
   function teamOnePack() {
     const art = {
       a: 'foundation/img/letters/a_apple.jpg',
@@ -1031,9 +1046,9 @@
       art: art,
       pics: cardPics(['a', 'm', 's', 't']),
       words: [
-        { text: 'am', src: 'foundation/img/scenes/am.jpg', parts: IRPhonemes.of('am'), decoy: 'foundation/img/objects/apple.jpg' },
-        { text: 'mat', src: 'foundation/img/scenes/mat.jpg', parts: IRPhonemes.of('mat'), decoy: art.s },
-        { text: 'sat', src: 'foundation/img/scenes/sat.jpg', parts: IRPhonemes.of('sat'), decoy: art.m }
+        { text: 'mat', src: 'foundation/img/story/single-mat.jpg', parts: IRPhonemes.of('mat'), decoy: art.s },
+        { text: 'sat', src: 'foundation/img/scenes/sat.jpg', parts: IRPhonemes.of('sat'), decoy: art.m },
+        { text: 'mats', src: 'foundation/img/scenes/mats.jpg', parts: IRPhonemes.of('mats'), decoy: art.t }
       ],
       onDone(id) {
         IR.recordActivity('ll_g1_d1_' + id, 3);
@@ -1055,10 +1070,12 @@
     });
     const foils = [];
     GROUPS.forEach((g) => { if (g.n < group.n) foils.push.apply(foils, g.letters); });
-    const words = BANK.filter((item) => item.g <= group.n).slice(0, 8).map((item) => ({
+    const mine = BANK.filter((item) => item.g === group.n && WORD_PIC[item.w]);
+    const older = BANK.filter((item) => item.g < group.n && WORD_PIC[item.w]);
+    const words = mine.concat(older).slice(0, 8).map((item) => ({
       text: item.w,
-      src: art[lettersIn(item.w)[0]] || '',
-      parts: (typeof IRPhonemes !== 'undefined' && IRPhonemes.of) ? IRPhonemes.of(item.w) : lettersIn(item.w),
+      src: WORD_PIC[item.w],
+      parts: ((typeof IRPhonemes !== 'undefined' && IRPhonemes.of) ? IRPhonemes.of(item.w) : null) || lettersIn(item.w),
       decoy: art[ids[0]] || ''
     }));
     return {

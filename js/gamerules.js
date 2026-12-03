@@ -109,6 +109,19 @@
      Round-skip Back and Next stay off the screen. Correct answers still move on by themselves. */
   /* Keep Next (and Back, once the story has pages) in the bottom bar. Phone story
      screens were hiding Next, and the in-page button sat below the fold. */
+  /* Story pages read themselves once when the page opens, at a normal pace, then wait for Next.
+     Pages never turn on their own. If a direction is still talking, the page waits for it to finish. */
+  IR.readPage = function (src) {
+    const Snd = IR.Snd;
+    const tok = (IR._pageTok = (IR._pageTok || 0) + 1);
+    let waited = 0;
+    const go = () => {
+      if (tok !== IR._pageTok) return;
+      if (Snd.playing && waited < 8000) { waited += 150; setTimeout(go, 150); return; }
+      Snd.play(src);
+    };
+    setTimeout(go, 300);
+  };
   IR.pinStoryNav = function (onBack) {
     const nav = document.querySelector('.lesson-nav');
     if (!nav) return;
