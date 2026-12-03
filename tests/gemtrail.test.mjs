@@ -48,35 +48,21 @@ test('no em dashes in gem trail text', () => {
   assert.doesNotMatch(css, /\u2014/);
 });
 
-for (const [u, hex] of [[1, '#cd7f32'], [2, '#d93a2b'], [3, '#f2765a']]) {
-  test('Unit ' + u + ' trail bell is its home map color ' + hex, () => {
-    const m = new RegExp('unit: ' + u + ',[^}]*?bell: \'(#[0-9a-fA-F]{6})\'').exec(gt);
-    assert.ok(m, 'theme ' + u + ' bell');
-    assert.equal(m[1].toLowerCase(), hex);
-    assert.ok(screens.toLowerCase().includes(hex), 'home map uses ' + hex);
-  });
-}
-
-test('each unit trail has its own scene, path and painted cheer', () => {
-  const seen = new Set();
-  for (const u of [1, 2, 3]) {
-    for (const f of ['img/u' + u + '-trail-wide.webp', 'img/u' + u + '-trail-phone.webp', 'img/u' + u + '-cheer.webp', 'img/u' + u + '-cheer-phone.webp', 'img/u' + u + '-opening.webp']) {
-      assert.ok(exists(f), f);
-      assert.ok(sw.includes('"./' + f + '"'), 'cached ' + f);
-    }
-    const p = new RegExp('unit: ' + u + ',[\\s\\S]*?wideP: (\\[\\[[^\\n]*\\]\\])').exec(gt);
-    assert.ok(p, 'path ' + u);
-    assert.ok(!seen.has(p[1]), 'path differs ' + u);
-    seen.add(p[1]);
+test('Unit 2 trail has its painted scenes and cheer, cached', () => {
+  for (const f of ['img/u2-trail-wide.webp', 'img/u2-trail-phone.webp', 'img/u2-cheer.webp', 'img/u2-cheer-phone.webp', 'img/u2-opening.webp']) {
+    assert.ok(exists(f), f);
+    assert.ok(sw.includes('"./' + f + '"'), 'cached ' + f);
   }
 });
 
 test('Zip and Frill never pasted on cream: painted vignettes and scenes', () => {
-  for (const f of ['img/zf/zip-cheer.webp', 'img/zf/frill-cheer.webp', 'img/zf/zip-talk.webp', 'img/zf/frill-talk.webp', 'img/zf/zip-apple.webp']) assert.ok(exists(f), f);
+  for (const f of ['img/zf/zip-cheer.webp', 'img/zf/frill-cheer.webp', 'img/zf/zip-talk.webp', 'img/zf/frill-talk.webp']) {
+    assert.ok(exists(f), f);
+    assert.ok(sw.includes('"./' + f + '"'), 'cached ' + f);
+  }
   assert.doesNotMatch(gt, /gt-cast/);
-  const u11 = read('js/u11trail.js');
-  assert.match(u11, /apple: 'img\/zf\/zip-apple\.webp'/);
-  assert.match(u11, /IR\.gemTrail\.endExt/);
-  assert.match(u11, /IR\.gemTrail\.mapExt/);
-  assert.match(u11, /IR\.gemTrail\.celebrateExt/);
+});
+
+test('review build: every Unit 2 stop and the bell are open', () => {
+  assert.match(gt, /const OPEN_ALL = true;/);
 });

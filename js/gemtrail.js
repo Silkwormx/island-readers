@@ -13,6 +13,8 @@
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
+  /* Review build: every stop and the bell are open so each stop can be checked. Set to false to lock stops in order again. */
+  const OPEN_ALL = true;
   const FOCUS = '#C95A10';
   const SITTING = 5;
   let timer = 0;
@@ -24,20 +26,6 @@
   ];
   /* Unit looks. Bell colors are the home map bell colors exactly (screens.js BELL_HEX / UNIT_BELL). */
   const THEMES = {
-    1: {
-      unit: 1, name: 'Short Vowels', sounds: 'a \u00b7 i \u00b7 o \u00b7 u \u00b7 e \u00b7 ff ll ss zz',
-      bell: '#CD7F32', bellDark: '#7a4413', bellSoft: '#f6e3cf', bellName: 'gong', bellPlural: 'gongs', shape: 'gong', ring: 'gong',
-      bellImg: 'img/u1-gong.webp', opening: 'img/u1-opening.webp',
-      openingAlt: 'Zip holds a mallet by the bronze gongs in the banyan and Frill covers one ear and smiles.',
-      wide: 'img/u1-trail-wide.webp', phone: 'img/u1-trail-phone.webp', cheer: 'img/u1-cheer.webp', cheerPhone: 'img/u1-cheer-phone.webp',
-      path: { edge: '#5b3a1e', fill: '#f4dfae', dash: '#CD7F32' },
-      /* A W across the banyan clearing, as before, ending under the gongs. Frill is painted in, waiting on the right. */
-      wideP: [[9, 86], [17, 62], [27, 86], [38, 62], [49, 86], [60, 64], [70, 88], [74, 66], [62, 50], [48, 40]],
-      phoneP: [[16, 92], [46, 93], [76, 90], [50, 82], [22, 77], [22, 63], [46, 58], [24, 49], [46, 45], [58, 37]],
-      scenery: [],
-      stopNames: { meet: 'Meet the sounds', yesno: 'Yes or no?' },
-      intro: 'Unit 1. Short vowels. Tap Start.'
-    },
     2: {
       unit: 2, name: 'Blends', sounds: 'bl \u00b7 st \u00b7 tr \u00b7 -nd \u00b7 -mp',
       bell: '#d93a2b', bellDark: '#8f1f16', bellSoft: '#fde3df', bellName: 'red', shape: 'bell',
@@ -52,20 +40,6 @@
       scenery: [],
       cheer: 'img/u2-cheer.webp', cheerPhone: 'img/u2-cheer-phone.webp',
       intro: 'Unit 2. Blends. Two sounds slide together. Tap Start.'
-    },
-    3: {
-      unit: 3, name: 'Digraphs', sounds: 'sh \u00b7 ch \u00b7 th \u00b7 ck \u00b7 wh',
-      bell: '#f2765a', bellDark: '#a8432c', bellSoft: '#fde6df', bellName: 'coral', shape: 'shell bell',
-      bellImg: 'img/u3-bell.webp', opening: 'img/u3-opening.webp',
-      openingAlt: 'On the beach Zip holds a shell to his ear and Frill points at a little ship, by a coral bell on a driftwood arch.',
-      wide: 'img/u3-trail-wide.webp', phone: 'img/u3-trail-phone.webp', cheer: 'img/u3-cheer.webp', cheerPhone: 'img/u3-cheer-phone.webp',
-      path: { edge: '#8a5a2b', fill: '#fff3d6', dash: '#f2765a' },
-      /* A shell spiral across the sand that curls in to the coral bell on the driftwood arch. */
-      wideP: [[8, 88], [30, 92], [55, 92], [78, 86], [88, 64], [76, 44], [56, 36], [34, 42], [30, 64], [50, 58]],
-      phoneP: [[16, 92], [46, 94], [78, 88], [86, 70], [76, 52], [52, 42], [26, 48], [22, 66], [44, 72], [51, 54]],
-      scenery: [],
-      stopNames: { meet: 'Meet the digraph', yesno: 'Digraph or not?' },
-      intro: 'Unit 3. Digraphs. Two letters make one sound. Tap Start.'
     }
   };
   const LESSON_UNIT = {};
@@ -481,7 +455,7 @@
     board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
-      const locked = i > here;
+      const locked = !OPEN_ALL && i > here;
       const done = gems.indexOf(i) >= 0;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: GEMS[i][1], alt: '' }));
@@ -497,7 +471,7 @@
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = here < STOPS.length;
+    const endLocked = !OPEN_ALL && here < STOPS.length;
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open'), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
