@@ -1,36 +1,27 @@
 {
   "title": "Team 2: p f i n",
-  "count": 142,
+  "count": 135,
   "days": [
     {
       "day": 1,
-      "label": "Day 1",
       "start": 3,
-      "end": 30
+      "end": 25
     },
     {
       "day": 2,
-      "label": "Day 2",
-      "start": 31,
-      "end": 58
+      "start": 26,
+      "end": 45
     },
     {
       "day": 3,
-      "label": "Day 3",
-      "start": 59,
-      "end": 100
+      "start": 46,
+      "end": 67
     },
     {
       "day": 4,
-      "label": "Day 4",
-      "start": 101,
-      "end": 136
-    },
-    {
-      "day": 5,
-      "label": "Day 5",
-      "start": 137,
-      "end": 142
+      "start": 68,
+      "end": 135,
+      "label": "Bonus Practice"
     }
   ],
   "slides": [
@@ -168,13 +159,6 @@
     "slide-132.jpg",
     "slide-133.jpg",
     "slide-134.jpg",
-    "slide-135.jpg",
-    "slide-136.jpg",
-    "slide-137.jpg",
-    "slide-138.jpg",
-    "slide-139.jpg",
-    "slide-140.jpg",
-    "slide-141.jpg",
-    "slide-142.jpg"
+    "slide-135.jpg"
   ]
 }

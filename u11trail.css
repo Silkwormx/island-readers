@@ -423,3 +423,81 @@ body:not(.teach) .u11t-rec{display:none}
 .homebook-art svg{display:block;width:100%;height:100%}
 html.teach .u11trail .teachbar{flex:none;flex-wrap:nowrap;gap:.35rem;padding:.25rem .4rem;overflow:hidden}
 html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40px;font-size:1rem;padding:.1rem .4rem}
+
+/* IR-26 Dec 4: Unit 1 fixes */
+/* Heart words: the heart sits above the word */
+/* heart words: the heart floats ABOVE the word, so the word keeps the normal baseline and descenders (p, g) are never cut */
+.u11t-hw{position:relative;display:inline-block;line-height:inherit}
+.u11t-hwmark{position:absolute;left:50%;bottom:88%;transform:translateX(-50%);color:#E0476B;font-size:.5em;line-height:1}
+.u11t-hwtext{line-height:inherit}
+.u11t-wd:has(.u11t-hw){display:inline-block;padding-top:.45em}
+.u11t-line{padding-bottom:.08em}
+.u11t-wd{white-space:pre-wrap}
+/* Gentle hint (orange outline), never a green "right" before the child taps */
+.u11t-choice.u11t-hint{border-color:#F28C00;box-shadow:0 0 0 4px rgba(242,140,0,.35)}
+@media (prefers-reduced-motion:no-preference){.u11t-choice.u11t-hint{animation:u11hint 1.4s ease-in-out infinite}}
+@keyframes u11hint{50%{box-shadow:0 0 0 8px rgba(242,140,0,.15)}}
+/* Next glows softly once a page has been read */
+.u11trail .u11t-nav .ir-forward.u11t-ready{border-color:#F28C00;background:#FFF1DC;box-shadow:0 0 0 4px rgba(242,140,0,.3)}
+/* Big pictures on every word or sentence screen */
+.u11t-pic.u11t-bigpic{max-height:min(40vh,20rem);max-width:min(100%,36rem)}
+.u11t-picsent .u11t-choices{flex:0 0 auto}
+.u11t-picsent .u11t-choice{min-height:4.6rem}
+.u11t-build .u11t-pic{max-height:min(26vh,12rem)}
+.u11t-itempic{max-height:min(20vh,9rem)!important}
+.u11t-ask{display:flex;align-items:center;justify-content:center;gap:.6rem}
+.u11t-ask .u11t-spk{width:3.6rem;height:3.6rem}
+.u11t-who{height:3.6rem;width:3.6rem;object-fit:cover;border-radius:50%;border:3px solid #2B2540}
+.u11t-askcard .u11t-prompt{font-size:clamp(1.35rem,3.4vh,2rem)}
+.u11t-sortword{font:700 clamp(2.6rem,8vh,4rem)/1 Andika,sans-serif;background:#fff;border:4px solid #2B2540;border-radius:1rem;padding:.25rem 1.4rem}
+.u11t-binword{font:700 clamp(1.8rem,4vh,2.6rem)/1 Andika,sans-serif}
+.u11t-rime{color:#C95A10;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.u11t-slots{border:0;background:transparent;padding:0;cursor:pointer}
+.u11t-slots.done .u11t-slot{border-style:solid;border-color:#2E9E6B;background:#E5F6EC}
+.u11t-conceptrow{display:flex;align-items:center;justify-content:center;gap:1.2rem}
+.u11t-concept .u11t-pose{height:clamp(8rem,32vh,15rem)}
+/* Ring the bells */
+.u11t-belltap{height:auto;gap:.6rem;flex-wrap:wrap}
+.u11t-bell{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .6rem .4rem;border:3px solid #2B2540;border-radius:1rem;background:#fff;cursor:pointer;font:700 1.6rem/1 Andika,sans-serif;color:#2B2540}
+.u11t-bell img{width:clamp(3.4rem,9vh,5.2rem);height:auto;transform-origin:50% 0;animation:none!important}
+.u11t-bell.ring img{animation:u11ring .5s ease-in-out 2!important}
+.u11t-bell.rung{background:#FFF1DC;border-color:#F28C00}
+.u11t-bellcheer{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.u11t-bellcheer[hidden]{display:none}
+.u11t-bellcheer img{height:clamp(6rem,22vh,10rem);width:auto}
+@media (min-width:900px){
+  .u11t-pic.u11t-bigpic{max-height:min(42vh,24rem);max-width:min(92%,52rem)}
+  .u11t-picsent .u11t-choice{min-height:clamp(4.8rem,11vh,6.4rem)}
+  .u11t-askrow .u11t-sortbtn img{height:min(30vh,14rem)}
+  .u11t-bell{font-size:2rem;padding:.6rem .9rem .5rem}
+}
+.u11t-hwmark{font-size:.62em;font-weight:700}
+.u11t-buildrow{display:flex;align-items:center;justify-content:center;gap:1rem;flex:0 1 auto;min-height:0}
+.u11t-buildrow .u11-scene{width:auto}
+.u11t-itempic{height:min(22vh,11rem)!important;max-height:none!important;width:auto;flex:none}
+.u11t-build .u11t-pic{height:min(24vh,11rem);max-height:none;width:auto;flex:none}
+.u11t-concept .u11t-pose{flex:none;height:clamp(9rem,36vh,17rem);max-width:none}
+.u11t-concept .u11t-letter{font-size:clamp(6rem,24vh,11rem)}
+.u11trail[data-view="fill"] .u11t-picsent .u11t-choices,
+.u11trail[data-view="picsent"] .u11t-picsent .u11t-choices{flex:0 0 auto}
+.u11t-picsent .u11t-bigpic{flex:0 1 auto;min-height:8rem}
+@media (min-width:900px){
+  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice,
+  .u11trail[data-view="picsent"] .u11t-picsent .u11t-choice{min-height:clamp(4.8rem,11vh,6.6rem);font-size:clamp(2.2rem,4.6vh,3.1rem)}
+  .u11trail[data-view="buildword"] .u11t-prompt{font-size:clamp(1.5rem,3.4vh,2.2rem);margin:0}
+  .u11trail[data-view="buildword"] .u11t-choice{min-height:clamp(5.4rem,13vh,8rem);font-size:clamp(2.8rem,6vh,4rem)}
+  .u11trail[data-view="buildword"] .u11t-slot{min-width:clamp(5.4rem,12vh,8rem);height:clamp(5.4rem,12vh,8rem);font-size:clamp(3rem,6.5vh,4.4rem)}
+  .u11t-sortword{font-size:clamp(3rem,9vh,5rem)}
+}
+@media (max-width:899px){
+  .u11t-picsent .u11t-choices{flex-direction:row}
+  .u11t-picsent .u11t-choice{min-height:4.2rem;font-size:1.9rem;padding:.5rem .4rem .4rem 2.2rem}
+  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice{flex:1 1 0;min-height:4.2rem}
+  .u11t-card.u11t-picsent{width:100%}
+  .u11t-pic.u11t-bigpic{max-height:34vh;max-width:100%}
+  .u11t-build .u11t-choices{flex-direction:row}
+  .u11t-build .u11t-choice{min-height:4.6rem;padding:.5rem .4rem .4rem 2.2rem}
+  .u11t-build .u11t-pic{height:18vh}
+  .u11t-sort .u11t-sortbtn img{height:18vh}
+  .u11t-sort{flex-direction:row}
+}

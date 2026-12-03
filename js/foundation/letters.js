@@ -70,7 +70,7 @@
       strokes: [{ d: 'M72 78 C72 50 26 48 26 76 C26 104 72 106 72 78', nx: 84, ny: 58 }, { d: 'M72 62 L72 124 C72 140 36 140 32 122', nx: 90, ny: 50 }] },
     { id: 'b', name: 'b', nameSay: 'bee', sound: '/b/', soundSay: 'b, ball', word: 'ball', cue: 'b as in ball', where: 'start',
       strokes: [{ d: 'M34 26 L34 116', nx: 16, ny: 20 }, { d: 'M34 62 C34 44 86 44 86 76 C86 108 34 108 34 80', nx: 52, ny: 38 }] },
-    { id: 'e', name: 'e', nameSay: 'ee', sound: '/e/', soundSay: 'eh, egg', word: 'egg', cue: 'e as in egg', where: 'start',
+    { id: 'e', name: 'e', nameSay: 'ee', sound: '/e/', soundSay: 'eh, elephant', word: 'elephant', cue: 'e as in elephant', where: 'start',
       strokes: [{ d: 'M30 74 L80 74', nx: 16, ny: 60 }, { d: 'M78 74 C78 46 24 44 24 76 C24 108 76 114 82 94', nx: 90, ny: 62 }] },
     { id: 'k', name: 'k', nameSay: 'kay', sound: '/k/', soundSay: 'k, kite', word: 'kite', cue: 'k as in kite', where: 'start',
       strokes: [{ d: 'M36 26 L36 116', nx: 18, ny: 20 }, { d: 'M78 48 L42 76 L80 116', nx: 90, ny: 38 }] },
@@ -141,7 +141,7 @@
     u: { chant: 'Up goes the umbrella, /u/ /u/ /u/.', action: 'Lift the umbrella a little.' },
     g: { chant: 'Goat gulps, /g/ /g/ /g/.', action: 'Gulp once.' },
     b: { chant: 'Bounce the ball, /b/ /b/ /b/.', action: 'Press your lips, then pop.' },
-    e: { chant: 'Edge of the egg, /e/ /e/ /e/.', action: 'Smile and say /e/.' },
+    e: { chant: 'Elephants exit the elevator! /e/ /e/ /e/.', action: 'Smile a little and say /e/.' },
     k: { chant: 'Kick the kite, /k/ /k/ /k/.', action: 'A small kick.' },
     h: { chant: 'Huff on the hat, /h/ /h/ /h/.', action: 'Huff on your hand.' },
     r: { chant: 'Rat runs, /r/ /r/ /r/.', action: 'Make a little engine.' },
@@ -925,13 +925,13 @@
     f: [{ src: 'foundation/img/story/one-fin.jpg', name: 'fin' }, { src: 'foundation/img/story/allit-f-fish.jpg', name: 'fish' }, { src: 'foundation/img/letters/f_fumi_fish.jpg', name: 'fish' }],
     i: [{ src: 'foundation/img/letters/i_iggy_insect.jpg', name: 'insect' }, { src: 'foundation/img/story/allit-i-insects.jpg', name: 'insects' }],
     n: [{ src: 'foundation/img/letters/n_nobu_noodle.jpg', name: 'noodle' }, { src: 'foundation/img/story/allit-n-newts.jpg', name: 'newts' }],
-    o: [{ src: 'foundation/img/letters/o_ollie_octopus.jpg', name: 'octopus' }, { src: 'foundation/img/objects/pot.jpg', name: 'pot' }],
+    o: [{ src: 'foundation/img/letters/o_ollie_octopus.jpg', name: 'octopus' }],
     d: [{ src: 'foundation/img/letters/d_dai_dog.jpg', name: 'dog' }, { src: 'foundation/img/objects/dot.jpg', name: 'dot' }],
     c: [{ src: 'foundation/img/letters/c_coco_crab.jpg', name: 'crab' }, { src: 'foundation/img/objects/cup.jpg', name: 'cup' }],
-    u: [{ src: 'foundation/img/letters/u_umbrella.jpg', name: 'umbrella' }, { src: 'foundation/img/objects/pup.jpg', name: 'pup' }],
-    g: [{ src: 'foundation/img/letters/g_gogo_goat.jpg', name: 'goat' }, { src: 'foundation/img/objects/bag.jpg', name: 'bag' }],
+    u: [{ src: 'foundation/img/letters/u_umbrella.jpg', name: 'umbrella' }],
+    g: [{ src: 'foundation/img/letters/g_gogo_goat.jpg', name: 'goat' }],
     b: [{ src: 'foundation/img/letters/b_bani_ball.jpg', name: 'ball' }, { src: 'foundation/img/objects/bed.jpg', name: 'bed' }],
-    e: [{ src: 'foundation/img/letters/e_egg.jpg', name: 'egg' }, { src: 'foundation/img/letters/e_eto_turtle_egg.jpg', name: 'egg' }],
+    e: [{ src: 'foundation/img/letters/e_elephant.jpg', name: 'elephant' }],
     k: [{ src: 'foundation/img/letters/k_kiko_kite.jpg', name: 'kite' }, { src: 'foundation/img/objects/key.jpg', name: 'key' }],
     h: [{ src: 'foundation/img/letters/h_hana_hat.jpg', name: 'hat' }, { src: 'foundation/img/objects/hen.jpg', name: 'hen' }],
     r: [{ src: 'foundation/img/letters/r_ruri_robin.jpg', name: 'robin' }, { src: 'foundation/img/objects/rat.jpg', name: 'rat' }],
@@ -1018,6 +1018,21 @@
     const review = ['a', 'm', 's', 't', 'p', 'n'].map((id) => BY[id]).filter(Boolean);
     return mine.concat(review);
   }
+  /* A real picture of each word (painted art already in the app). Words with no clear picture (am, at, it, got...) stay out of picture games. */
+  const WORD_PIC = {
+    mat: 'foundation/img/story/single-mat.jpg', sat: 'foundation/img/scenes/sat.jpg', mats: 'foundation/img/scenes/mats.jpg',
+    pan: 'foundation/img/story/single-pan.jpg', map: 'img/u11-map.jpg', man: 'img/u11-man.jpg', fan: 'img/u11-fan.jpg',
+    pin: 'foundation/img/story/single-pin.jpg', fin: 'foundation/img/story/single-fin.jpg', nap: 'img/u11-sam-nap.jpg',
+    pot: 'foundation/img/objects/pot.jpg', top: 'foundation/img/objects/top.jpg', dot: 'foundation/img/objects/dot.jpg',
+    cup: 'foundation/img/objects/cup.jpg', pup: 'foundation/img/objects/pup.jpg', sun: 'foundation/img/objects/sun.jpg',
+    bag: 'foundation/img/objects/bag.jpg', bed: 'foundation/img/objects/bed.jpg', pen: 'foundation/img/objects/pen.jpg',
+    hen: 'foundation/img/objects/hen.jpg', rat: 'foundation/img/objects/rat.jpg', hat: 'foundation/img/objects/hat.jpg',
+    log: 'foundation/img/objects/log.jpg', web: 'foundation/img/objects/web.jpg', jam: 'foundation/img/objects/jam.jpg',
+    jet: 'foundation/img/objects/jet.jpg', van: 'foundation/img/story/single-van.jpg', yam: 'foundation/img/story/single-yam.jpg',
+    fox: 'foundation/img/objects/fox.jpg', six: 'foundation/img/objects/six.jpg', vet: 'foundation/img/objects/vet.jpg',
+    jug: 'foundation/img/objects/jug.jpg', yak: 'foundation/img/objects/yak.jpg'
+  };
+  IR.WORD_PIC = WORD_PIC;
   function teamOnePack() {
     const art = {
       a: 'foundation/img/letters/a_apple.jpg',
@@ -1031,9 +1046,9 @@
       art: art,
       pics: cardPics(['a', 'm', 's', 't']),
       words: [
-        { text: 'am', src: 'foundation/img/scenes/am.jpg', parts: IRPhonemes.of('am'), decoy: 'foundation/img/objects/apple.jpg' },
-        { text: 'mat', src: 'foundation/img/scenes/mat.jpg', parts: IRPhonemes.of('mat'), decoy: art.s },
-        { text: 'sat', src: 'foundation/img/scenes/sat.jpg', parts: IRPhonemes.of('sat'), decoy: art.m }
+        { text: 'mat', src: 'foundation/img/story/single-mat.jpg', parts: IRPhonemes.of('mat'), decoy: art.s },
+        { text: 'sat', src: 'foundation/img/scenes/sat.jpg', parts: IRPhonemes.of('sat'), decoy: art.m },
+        { text: 'mats', src: 'foundation/img/scenes/mats.jpg', parts: IRPhonemes.of('mats'), decoy: art.t }
       ],
       onDone(id) {
         IR.recordActivity('ll_g1_d1_' + id, 3);
@@ -1055,10 +1070,12 @@
     });
     const foils = [];
     GROUPS.forEach((g) => { if (g.n < group.n) foils.push.apply(foils, g.letters); });
-    const words = BANK.filter((item) => item.g <= group.n).slice(0, 8).map((item) => ({
+    const mine = BANK.filter((item) => item.g === group.n && WORD_PIC[item.w]);
+    const older = BANK.filter((item) => item.g < group.n && WORD_PIC[item.w]);
+    const words = mine.concat(older).slice(0, 8).map((item) => ({
       text: item.w,
-      src: art[lettersIn(item.w)[0]] || '',
-      parts: (typeof IRPhonemes !== 'undefined' && IRPhonemes.of) ? IRPhonemes.of(item.w) : lettersIn(item.w),
+      src: WORD_PIC[item.w],
+      parts: ((typeof IRPhonemes !== 'undefined' && IRPhonemes.of) ? IRPhonemes.of(item.w) : null) || lettersIn(item.w),
       decoy: art[ids[0]] || ''
     }));
     return {
@@ -2194,7 +2211,7 @@
     o: 'foundation/img/letters/o_ollie_octopus.jpg', d: 'foundation/img/letters/d_dai_dog.jpg',
     c: 'foundation/img/letters/c_coco_crab.jpg', u: 'foundation/img/letters/u_umbrella.jpg',
     g: 'foundation/img/letters/g_gogo_goat.jpg', b: 'foundation/img/letters/b_bani_ball.jpg',
-    e: 'foundation/img/letters/e_egg.jpg', k: 'foundation/img/letters/k_kiko_kite.jpg',
+    e: 'foundation/img/letters/e_elephant.jpg', k: 'foundation/img/letters/k_kiko_kite.jpg',
     h: 'foundation/img/letters/h_hana_hat.jpg', r: 'foundation/img/letters/r_ruri_robin.jpg',
     l: 'foundation/img/letters/l_lili_lily.jpg', w: 'foundation/img/letters/w_wawa_wave.jpg',
     j: 'foundation/img/letters/j_jojo_jellyfish.jpg', y: 'foundation/img/letters/y_yumi_purple_yam.jpg',
@@ -3138,49 +3155,46 @@
         { label: 'Day 1', page: 1 },
         { label: 'Day 2', page: 33 },
         { label: 'Day 3', page: 88 },
-        { label: 'Day 4', page: 122 },
-        { label: 'Day 5', page: 152 }
+        { label: 'Bonus Practice', page: 122 }
       ]
     },
     g2: {
       images: 'materials/team2/slides/',
       pdf: 'foundation/slides/Learn_the_Letters_Team2.pdf',
+      /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
         { label: 'Day 1', page: 3 },
-        { label: 'Day 2', page: 31 },
-        { label: 'Day 3', page: 59 },
-        { label: 'Day 4', page: 101 },
-        { label: 'Day 5', page: 137 }
+        { label: 'Day 2', page: 26 },
+        { label: 'Day 3', page: 46 },
+        { label: 'Bonus Practice', page: 68 }
       ]
     },
     g3: {
       images: 'materials/team3/slides/',
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 40 },
-        { label: 'Day 3', page: 74 },
-        { label: 'Day 4', page: 110 },
-        { label: 'Day 5', page: 143 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 43 },
+        { label: 'Bonus Practice', page: 78 }
       ]
     },
     g4: {
       images: 'materials/team4/slides/',
+      /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 41 },
-        { label: 'Day 3', page: 75 },
-        { label: 'Day 4', page: 111 },
-        { label: 'Day 5', page: 144 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 54 },
+        { label: 'Bonus Practice', page: 84 }
       ]
     },
     g5: {
       images: 'materials/team5/slides/',
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 41 },
-        { label: 'Day 3', page: 74 },
-        { label: 'Day 4', page: 112 },
-        { label: 'Day 5', page: 145 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 42 },
+        { label: 'Bonus Practice', page: 79 }
       ]
     },
     g6: {
@@ -3443,12 +3457,15 @@
     const down = 'M' + right + ' ' + M + ' L' + right + ' ' + B;
     const map = {
       a: [c, down],
-      b: ['M120 ' + T + ' L120 ' + B, arcPath(180, (M + B) / 2, (B - M) / 2, 90, -230, 32)],
+      /* b: tall line down, then back up to the middle and around the bowl, which starts and ends ON the line */
+      b: ['M120 ' + T + ' L120 ' + B, arcPath(180, (M + B) / 2, (B - M) / 2, 170, -170, 36)],
       c: [arcPath(180, (M + B) / 2, (B - M) / 2, 60, 240, 28)],
       d: [c, 'M228 ' + T + ' L228 ' + B],
-      e: ['M130 ' + M + ' L230 ' + M, arcPath(180, (M + B) / 2, (B - M) / 2, 10, 200, 28)],
+      /* e: one stroke. Straight across the middle of the letter, then up, over the top, around, and open at the lower right */
+      e: ['M' + (180 - (B - M) / 2) + ' ' + ((M + B) / 2) + ' L' + (180 + (B - M) / 2) + ' ' + ((M + B) / 2) + ' ' + arcPath(180, (M + B) / 2, (B - M) / 2, 0, 325, 36).replace(/^M/, 'L')],
       f: ['M200 ' + (T + 36) + ' C250 ' + T + ' 250 ' + (T + 50) + ' 200 ' + (T + 54) + ' L200 ' + (B + 36), 'M150 ' + M + ' L250 ' + M],
-      g: [c, 'M228 ' + ((M + B) / 2) + ' L228 ' + (D - 20) + ' C228 ' + D + ' 160 ' + D + ' 150 ' + (D - 24)],
+      /* g: the line starts at the top of the circle and goes down below the baseline into the hook */
+      g: [c, 'M228 ' + M + ' L228 ' + (D - 20) + ' C228 ' + D + ' 160 ' + D + ' 150 ' + (D - 24)],
       h: ['M120 ' + T + ' L120 ' + B, 'M120 ' + M + ' C120 ' + (M - 50) + ' 240 ' + (M - 50) + ' 240 ' + M + ' L240 ' + B],
       i: ['M180 ' + M + ' L180 ' + B, 'M180 ' + (M - 28) + ' L180 ' + (M - 28)],
       j: ['M208 ' + M + ' L208 ' + (B + 24) + ' C208 ' + (D - 6) + ' 112 ' + (D + 8) + ' 102 ' + (D - 52), 'M208 ' + (M - 56) + ' m -10 0 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0'],
@@ -3457,8 +3474,8 @@
       m: ['M90 ' + M + ' L90 ' + B, 'M90 ' + (M + 16) + ' C90 ' + (M - 36) + ' 170 ' + (M - 36) + ' 170 ' + M + ' L170 ' + B, 'M170 ' + (M + 16) + ' C170 ' + (M - 36) + ' 250 ' + (M - 36) + ' 250 ' + M + ' L250 ' + B],
       n: ['M120 ' + M + ' L120 ' + B, 'M120 ' + (M + 16) + ' C120 ' + (M - 40) + ' 240 ' + (M - 40) + ' 240 ' + M + ' L240 ' + B],
       o: [arcPath(180, (M + B) / 2, (B - M) / 2, 70, 430, 40)],
-      p: ['M120 ' + M + ' L120 ' + D, arcPath(180, (M + B) / 2, (B - M) / 2, 110, -210, 32)],
-      q: [c, 'M228 ' + ((M + B) / 2) + ' L228 ' + (D - 10) + ' L250 ' + (D - 36)],
+      p: ['M120 ' + M + ' L120 ' + D, arcPath(180, (M + B) / 2, (B - M) / 2, 170, -170, 36)],
+      q: [c, 'M228 ' + M + ' L228 ' + (D - 10) + ' L250 ' + (D - 36)],
       r: ['M140 ' + M + ' L140 ' + B, 'M140 ' + (M + 10) + ' C140 ' + (M - 36) + ' 230 ' + (M - 20) + ' 230 ' + (M + 16)],
       s: ['M230 ' + (M + 16) + ' C230 ' + (M - 20) + ' 120 ' + (M - 10) + ' 130 ' + ((M + B) / 2) + ' C140 ' + (B + 10) + ' 250 ' + (B + 8) + ' 230 ' + (B - 28)],
       t: ['M180 ' + (T + 8) + ' L180 ' + B, 'M130 ' + M + ' L240 ' + M],
@@ -3648,7 +3665,7 @@
     fetch(deck.images + 'manifest.json').then((res) => res.json()).then((data) => {
       if (data && data.count) total = data.count;
       if (data && data.days && data.days.length) {
-        days = data.days.map((day) => ({ day: day.day, start: day.start, end: day.end, label: 'Day ' + day.day }));
+        days = data.days.map((day) => ({ day: day.day, start: day.start, end: day.end, label: day.label || ('Day ' + day.day) }));
         paintDays();
         mountMenu();
       }

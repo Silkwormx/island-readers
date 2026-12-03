@@ -4224,3 +4224,15 @@ body:has(.tmscreen) #soundfix,body:has(.u123step) #soundfix,body:has(.u789step) 
 @media (min-width:1000px){
   .skyhome.ledges .homeside .hometabs{margin-top:0!important;gap:.4rem}
 }
+
+/* IR-26 Dec 4, 2026: every story in the program has big pictures. */
+.screen .activity.story .panel{max-height:min(56vh,42rem)!important;max-height:min(56svh,42rem)!important;width:auto;max-width:100%!important;object-fit:contain}
+.screen .activity.story.listenmode .panel{max-height:min(50vh,40rem)!important;max-height:min(50svh,40rem)!important}
+.nkstep .readit .panel,.u6step .story .panel{max-height:min(52vh,40rem)!important;max-height:min(52svh,40rem)!important}
+.llstory .llstoryart{max-height:52vh;max-width:92%}
+@media (max-width:600px){
+  .screen .activity.story .panel,.screen .activity.story.listenmode .panel,.nkstep .readit .panel,.u6step .story .panel{max-height:44vh!important;max-height:44svh!important}
+}
+/* Heart words: the heart sits above the word, not before it. */
+.heartchip{flex-direction:column;gap:0;line-height:1.05}
+.heartchip .heartmark{font-size:1.1rem;line-height:1}

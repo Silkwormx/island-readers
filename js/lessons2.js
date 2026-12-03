@@ -77,7 +77,7 @@
       const sentEl = h('p', { class: 'sentence', 'aria-live': 'polite' });
       const spk = speakerBtn(() => playPage(false), 'Hear this sentence'); spk.classList.add('huge');
       const next = h('button', { class: 'btn small primary next', type: 'button' }, 'Next', icon('next'));
-      const allBtn = h('button', { class: 'btn small', type: 'button' }, icon('play'), 'Play the whole story');
+      const allBtn = h('button', { class: 'btn small', type: 'button' }, icon('play'), 'Read this page');
       const reads = h('div', { class: 'reads' });
       const readBtn = h('button', { class: 'btn small good', type: 'button' }, icon('check'), 'I read it aloud');
       function renderReads() { reads.textContent = 'Read ' + (S.reads.story || 0) + ' of 3'; }
@@ -103,11 +103,8 @@
         if (p < pages.length - 1) setPage(p + 1);
         else { if (!ctx.scr.ok()) return; if (readIt()) { ctx.progress(1); ctx.finish(); } else location.hash = '#/check'; }   /* not read yet: Next just skips ahead, no star */
       });
-      allBtn.addEventListener('click', async () => {
-        auto = true; setPage(0);
-        for (let i = 0; i < pages.length && auto && ctx.scr.ok(); i++) { setPage(i); await playPage(true); await sleep(350); }
-        auto = false;
-      });
+      /* Pages never turn on their own (Dec 4, 2026): this button reads the open page, then waits for Next. */
+      allBtn.addEventListener('click', async () => { auto = false; await playPage(); });
       stage.append(h('div', { class: 'activity story readit' },
         h('div', { class: 'panelwrap' }, picEl), h('div', { class: 'sentrow' }, spk, sentEl),
         h('div', { class: 'row' }, allBtn, next), h('div', { class: 'row' }, readBtn, reads)));

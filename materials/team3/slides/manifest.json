@@ -1,31 +1,27 @@
 {
   "title": "Team 3: o d c u",
-  "count": 163,
+  "count": 128,
   "days": [
     {
       "day": 1,
       "start": 5,
-      "end": 39
+      "end": 27
     },
     {
       "day": 2,
-      "start": 40,
-      "end": 73
+      "start": 28,
+      "end": 42
     },
     {
       "day": 3,
-      "start": 74,
-      "end": 109
+      "start": 43,
+      "end": 77
     },
     {
       "day": 4,
-      "start": 110,
-      "end": 142
-    },
-    {
-      "day": 5,
-      "start": 143,
-      "end": 163
+      "start": 78,
+      "end": 128,
+      "label": "Bonus Practice"
     }
   ],
   "slides": [
@@ -156,41 +152,6 @@
     "slide-125.jpg",
     "slide-126.jpg",
     "slide-127.jpg",
-    "slide-128.jpg",
-    "slide-129.jpg",
-    "slide-130.jpg",
-    "slide-131.jpg",
-    "slide-132.jpg",
-    "slide-133.jpg",
-    "slide-134.jpg",
-    "slide-135.jpg",
-    "slide-136.jpg",
-    "slide-137.jpg",
-    "slide-138.jpg",
-    "slide-139.jpg",
-    "slide-140.jpg",
-    "slide-141.jpg",
-    "slide-142.jpg",
-    "slide-143.jpg",
-    "slide-144.jpg",
-    "slide-145.jpg",
-    "slide-146.jpg",
-    "slide-147.jpg",
-    "slide-148.jpg",
-    "slide-149.jpg",
-    "slide-150.jpg",
-    "slide-151.jpg",
-    "slide-152.jpg",
-    "slide-153.jpg",
-    "slide-154.jpg",
-    "slide-155.jpg",
-    "slide-156.jpg",
-    "slide-157.jpg",
-    "slide-158.jpg",
-    "slide-159.jpg",
-    "slide-160.jpg",
-    "slide-161.jpg",
-    "slide-162.jpg",
-    "slide-163.jpg"
+    "slide-128.jpg"
   ]
 }

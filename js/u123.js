@@ -382,6 +382,7 @@
         label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length;
         ctx.progress(p / pages.length);
         if (ctx.setRepeat) ctx.setRepeat(() => Snd.play(pageAudio()));
+        if (IR.readPage) IR.readPage(pageAudio());
       }
       st.append(h('div', { class: 'activity story' }, h('div', { class: 'panelwrap' }, pic), h('div', { class: 'sentrow' }, sent), label));
       ctx.setBack(() => { if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });
@@ -639,6 +640,15 @@
   }
 
   IR.u123Lessons = PACK.lessons;
+  /* Gem trails (js/gemtrail.js) reuse the teacher box and the built games from here. */
+  IR.u123Teach = teach;
+  IR.u123Step = function (app, L, id, stepBase) {
+    const STEPS = stepsFor(L);
+    const i = STEPS.findIndex((s) => s.id === id);
+    if (i < 0) return false;
+    stepScreen(app, L, i, stepBase);
+    return true;
+  };
   IR.u123SkillSteps = function () {
     return PACK.lessons.map((L) => ({ key: L.key, n: L.n, name: L.name, unit: L.unit, href: '#/u' + L.unit + '/' + L.key, steps: stepsFor(L).map((s) => Object.assign({}, s, { href: '#/u' + L.unit + '/' + L.key + '/' + s.id })) }));
   };
@@ -648,7 +658,7 @@
     IR._u123HashWas = IR._u123Prev || '';
     IR._u123Prev = hash;
     const u = parseInt(m[1], 10); const rest = (m[2] || '').replace(/\/$/, '');
-    if (!rest) { picker(app, u); return true; }
+    if (!rest) { if (IR.gemTrail && IR.gemTrail.has(u)) IR.gemTrail.opening(app, u); else picker(app, u); return true; }
     if (rest === 'review') { reviewMenu(app, u); return true; }
     const rv = /^review\/([a-z]+)$/.exec(rest);
     if (rv) {
@@ -667,6 +677,7 @@
       IR.u11Trail.open(app, L, sub);
       return true;
     }
+    if (IR.gemTrail && IR.gemTrail.wants(L, sub)) { IR.gemTrail.open(app, L, sub); return true; }
     if (!sub) { lessonMenu(app, L); return true; }
     if (sub === 'result') { resultPage(app, L); return true; }
     const STEPS = stepsFor(L);

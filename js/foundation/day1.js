@@ -42,7 +42,7 @@
     { id: 'catch', title: 'Beginning Sound Catch', icon: 'foundation/img/games/catch.jpg' },
     { id: 'hunt', title: 'Letter Hunt', icon: 'foundation/img/games/hunt.jpg' },
     { id: 'build', title: 'Build It', icon: 'foundation/img/games/build.jpg' },
-    { id: 'ears', title: 'Blend and Pick', icon: 'foundation/img/games/ears.jpg' },
+    { id: 'ears', title: 'Blend and Pick', icon: 'foundation/img/games/ears.jpg' },   /* read-and-blend; no ears-only rounds until real letter sounds are recorded */
     { id: 'flash', title: 'Quick Flash', icon: 'foundation/img/games/flash.jpg' },
     { id: 'match', title: 'Read and Match', icon: 'foundation/img/games/match.jpg' },
     { id: 'sound', title: 'Sound Match', icon: 'foundation/img/games/sound.jpg' },
@@ -131,7 +131,8 @@
       : h('header', { class: 'lesson-top ll1top' }, topNav, bar);
     let nextH = null;
     const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
-    const nav = h('div', { class: 'lesson-nav' }, nextBtn);
+    const repeatBtn = h('button', { class: 'btn big ll1repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
+    const nav = h('div', { class: 'lesson-nav' }, repeatBtn, nextBtn);
     const screen = h('div', { class: (isGame ? 'screen lessonscreen u5step ll-day1' : (lesson ? 'screen fs-team ll-day1 ll-lessonplay' : 'screen lessonscreen u5step ll-day1')) },
       header,
       isGame ? null : roundEl,
@@ -153,6 +154,7 @@
         bar.setAttribute('aria-valuenow', String(v));
       },
       setInstr(text) {
+        ctx._instr = text;
         instr.innerHTML = '';
         if (!text) return;
         instr.append(h('button', {
@@ -206,6 +208,12 @@
       }
     };
     document.querySelector('#app').append(screen);
+    repeatBtn.addEventListener('click', () => {
+      Snd.stop();
+      Snd.manual = true;
+      const fn = ctx._coachReplay;
+      Promise.resolve(fn ? fn() : (ctx._instr ? say(ctx._instr) : null)).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
+    });
     if (isGame) {
       nextBtn.addEventListener('click', () => ctx.goNext());
       const navApi = IR.simpleNav(nav, nextBtn, () => { clearWait(); Snd.stop(); location.hash = back; });
@@ -460,13 +468,20 @@
     const s = String(text);
     return s.charAt(0).toUpperCase() + s.slice(1) + '.';
   }
+  /* Picture cards whose name really starts with the letter's sound (x is left out: it ends box, fox, six). */
+  function firstSoundCards() {
+    return pictureCards().filter((pic) => pic && pic.name && pic.answer !== 'x' && pic.name.charAt(0).toLowerCase() === pic.answer);
+  }
   function pop(ctx) {
-    ctx.setInstr('Hear the sound. Pop that bubble.');
+    ctx.setInstr('Hear the word. Pop its first letter.');
+    const cards = firstSoundCards();
     const ids = PACK.ids;
-    rounds(ctx, ids, (id, ok, again, i) => {
-      const hear = h('button', { class: 'btn big primary', type: 'button', onclick: () => playSound(id, hear) }, 'Hear the sound');
-      ctx._coachReplay = () => playSound(id, hear);
-      playSound(id, hear);
+    rounds(ctx, cards.length ? cards : ids.map((id) => ({ answer: id, name: '', src: '' })), (pic, ok, again, i) => {
+      const id = pic.answer;
+      const hearIt = () => (pic.name ? hearWord(pic.name) : playSound(id, hear));
+      const hear = h('button', { class: 'btn big primary', type: 'button', onclick: () => hearIt() }, 'Hear the word');
+      ctx._coachReplay = hearIt;
+      hearIt();
       const shown = choicesFor(id, i < 4 ? 1 : i < 8 ? 2 : Math.max(2, ids.length - 1));
       const bubbles = shuffle(shown).map((letter, n) => tag(h('button', {
         class: 'll1bubble',
@@ -481,7 +496,7 @@
         }
       }, kid(letter)), n + 1));
       ctx.stage.append(
-        h('div', { class: 'row center' }, hear),
+        h('div', { class: 'row center ll1popask' }, pic.src ? h('img', { class: 'll1popimg', src: pic.src, alt: pic.name || '' }) : null, hear),
         h('div', { class: 'll1bubbles' }, ...bubbles));
     }, 'pop');
   }
@@ -513,15 +528,16 @@
   }
 
   function catchSound(ctx) {
-    ctx.setInstr('Hear the sound. Tap that letter.');
-    rounds(ctx, pictureCards(), (pic, ok, again, i) => {
+    ctx.setInstr('Say the picture name. Tap its first sound.');
+    const cards = firstSoundCards();
+    rounds(ctx, cards.length ? cards : pictureCards(), (pic, ok, again, i) => {
       const choices = soundChoices(pic.answer, i < 6 ? 3 : 4);
-      const hear = () => playSound(pic.answer);
+      const hear = () => (pic.name ? hearWord(pic.name) : playSound(pic.answer));
       ctx._coachReplay = hear;
       hear();
       ctx.stage.append(h('div', { class: 'llfirst llhear' },
         h('button', { class: 'btn big primary', type: 'button', onclick: hear }, 'Hear the word'),
-        h('img', { class: 'll1link', src: pic.src, alt: '' }),
+        h('img', { class: 'll1link', src: pic.src, alt: pic.name || '' }),
         h('div', { class: 'll1friends' }, ...shuffle(choices).map((letter, n) => {
           const b = big(letter, (e) => { if (letter === pic.answer) ok(); else again(e.currentTarget); }, n + 1);
           b.setAttribute('data-yes', letter === pic.answer ? '1' : '0');
@@ -574,9 +590,10 @@
       const hear = () => hearWord(word.text);
       ctx._coachReplay = hear;
       hear();
+      const box = h('button', { class: 'llbuildslots', type: 'button', 'aria-label': 'Hear the word ' + word.text, onclick: hear }, ...slots);
       ctx.stage.append(h('div', { class: 'llbuild' },
-        h('div', { class: 'llbuildslots' }, ...slots),
-        h('button', { class: 'btn big primary', type: 'button', onclick: hear }, 'Hear the word'),
+        word.src ? h('img', { class: 'll1buildpic', src: word.src, alt: '' }) : null,
+        box,
         h('div', { class: 'll1friends' }, ...tiles.map((id, n) => {
           const b = big(id, (e) => {
             const btn = e.currentTarget;
@@ -587,9 +604,9 @@
             slots[at].textContent = id;
             slots[at].classList.add('filled');
             at += 1;
-            playSound(id);
             if (at < word.parts.length) return;
-            ok();
+            box.classList.add('done');
+            hear().then(() => ok());
           }, n + 1);
           return b;
         }))));
@@ -597,31 +614,26 @@
   }
 
   function blendPick(ctx) {
-    ctx.setInstr('Hear the sounds. Tap the picture.');
-    let blendToken = 0;
-    rounds(ctx, PACK.words, (word, ok, again) => {
-      const speak = () => {
-        const mine = ++blendToken;
-        /* Sounds need her recordings. Until every sound in the word has one, say the whole word so the round is not silent. */
-        if (IR.voice && !word.parts.every((id) => IR.voice.phonemeSrc(id))) return hearWord(word.text);
-        return word.parts.reduce((p, id) => p.then(() => {
-          if (mine !== blendToken) return undefined;
-          return playSound(id).then(() => new Promise((r) => setTimeout(r, 180)));
-        }), Promise.resolve());
-      };
-      ctx._coachReplay = speak;
-      speak();
-      const others = PACK.words.filter((item) => item.src !== word.src);
-      const pics = [word].concat(others.slice(0, 2));
-      while (pics.length < 3) pics.push(word);
+    ctx.setInstr('Touch each letter. Blend the sounds. Tap the picture.');
+    const pool = PACK.words.filter((item) => item.src);
+    rounds(ctx, pool, (word, ok, again) => {
+      const hear = () => hearWord(word.text);
+      ctx._coachReplay = hear;
+      const letters = h('div', { class: 'll1blendrow' }, ...String(word.text).split('').map((ch) => h('button', {
+        class: 'll1blendl', type: 'button', 'aria-label': ch,
+        onclick: (e) => { e.currentTarget.classList.add('lit'); }
+      }, kid(ch))));
+      const others = shuffle(pool.filter((item) => item.src !== word.src && item.text !== word.text)).slice(0, 2);
+      const pics = shuffle([word].concat(others));
       ctx.stage.append(h('div', { class: 'llfirst' },
-        h('button', { class: 'btn big primary', type: 'button', onclick: speak }, 'Hear the sounds'),
-        h('div', { class: 'll1friends' }, ...shuffle(pics).slice(0, 3).map((item, n) => {
+        letters,
+        h('button', { class: 'btn big primary', type: 'button', onclick: hear }, 'Check the word'),
+        h('div', { class: 'll1friends' }, ...pics.map((item, n) => {
           const good = item === word;
           return tag(h('button', {
             class: 'll1friend', type: 'button', 'data-yes': good ? '1' : '0',
             'aria-label': 'Choice ' + (n + 1),
-            onclick: (e) => { if (good) ok(); else again(e.currentTarget); }
+            onclick: (e) => { if (good) { hear(); ok(); } else again(e.currentTarget); }
           }, h('img', { src: item.src, alt: '' })), n + 1);
         }))));
     }, 'ears');
@@ -657,17 +669,17 @@
   }
 
   function soundMatch(ctx) {
-    ctx.setInstr('Hear the sound. Tap its picture.');
+    ctx.setInstr('Hear the word. Tap its picture.');
     const cards = pictureCards().filter((pic) => pic && pic.src);
     rounds(ctx, cards, (item, ok, again, i) => {
-      const hear = () => playSound(item.answer);
+      const hear = () => (item.name ? hearWord(item.name) : playSound(item.answer));
       ctx._coachReplay = hear;
       hear();
       const rest = shuffle(cards.filter((pic) => pic.src !== item.src && pic.answer !== item.answer));
       const decoys = rest.slice(0, i < 6 ? 2 : 3);
       const options = shuffle([item].concat(decoys));
       ctx.stage.append(h('div', { class: 'llfirst llhear lltapfit' },
-        h('button', { class: 'btn big primary', type: 'button', onclick: hear }, 'Hear the sound'),
+        h('button', { class: 'btn big primary', type: 'button', onclick: hear }, 'Hear the word'),
         h('div', { class: 'll1trio' }, ...options.map((opt, n) => tag(h('button', {
           class: 'll1friend', type: 'button', 'data-yes': opt.src === item.src ? '1' : '0',
           'aria-label': 'Choice ' + (n + 1),

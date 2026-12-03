@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261128ac'/);
+  assert.match(sw, /const CACHE = 'ir-20261204i'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -69,4 +69,16 @@ test('book lines stay inside Unit 1 short a', () => {
     for (const w of words) assert.ok(OK.has(w), line + ' -> ' + w);
   }
   assert.doesNotMatch(trail, /\u2014/);
+});
+
+test('IR-26 Dec 4: no "fat", story pages wait for Next, every line has a clip, hearts above heart words', () => {
+  assert.doesNotMatch(trail.replace(/fat-fan/g, ''), /\bfat\b/i);
+  const rb = trail.slice(trail.indexOf('function readBook('), trail.indexOf('function library('));
+  assert.doesNotMatch(rb.slice(0, rb.indexOf('function showAsk')), /view\.auto\(/);
+  assert.match(rb, /alwaysNext: true/);
+  assert.match(trail, /u11t-hwmark/);
+  assert.doesNotMatch(trail, /Recording needed/);
+  assert.doesNotMatch(trail, /audio\/phonemes\/a\.mp3/);
+  const lines = read('js/u11lines.js');
+  for (const k of ['sam sat at a blank', 'sam sat at a mat', 'what does sam tap', 'a man sat']) assert.match(lines, new RegExp("'" + k + "'"));
 });
