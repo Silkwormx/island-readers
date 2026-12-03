@@ -80,3 +80,12 @@ test('Zip and Frill never pasted on cream: painted vignettes and scenes', () => 
   assert.match(u11, /IR\.gemTrail\.mapExt/);
   assert.match(u11, /IR\.gemTrail\.celebrateExt/);
 });
+
+test('correct answers light Next and cannot stall on a hung sound', () => {
+  assert.match(gt, /function whenDone\(p, cap\)/);
+  const hits = [...gt.matchAll(/view\.glowNext\(\);\s*\n\s*whenDone/g)];
+  assert.ok(hits.length >= 2, 'glowNext + whenDone on playRounds and at least one other game');
+  assert.match(gt, /whenDone\(say, 1600\)/);
+  assert.match(gt, /const OPEN_ALL = true;/);
+});
+

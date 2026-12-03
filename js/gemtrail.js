@@ -167,6 +167,17 @@
     return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
   }
   function cueWord(w) { return sayText(w).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(w)); }
+  /* Audio play() promises never resolve if another clip stops them, so a cap keeps
+     the game moving: Next lights up at once, auto-advance still waits for the word
+     when it can, and a wrong tap does not leave the choices locked. */
+  function whenDone(p, cap) {
+    return new Promise((resolve) => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; resolve(); };
+      setTimeout(fin, cap);
+      Promise.resolve(p).then(fin, fin);
+    });
+  }
 
   /* ---------- words on screen ---------- */
   function focusSpan(w, L) {
@@ -560,7 +571,7 @@
           status.textContent = o.hintText ? o.hintText(item) : ans;
           const say = o.hint ? o.hint(item) : cueWord(ans);
           view.setReplay(() => (o.hint ? o.hint(item) : cueWord(ans)));
-          Promise.resolve(say).then(() => { if (view.scr.ok()) { locked = false; } });
+          whenDone(say, 1600).then(() => { if (view.scr.ok()) { locked = false; } });
           return;
         }
         locked = true;
@@ -571,8 +582,9 @@
         let moved = false;
         const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
         view.setNext(go);
+        view.glowNext();
         const after = o.after ? o.after(item) : sayText(ans);
-        Promise.resolve(after).then(() => { if (!moved && view.scr.ok()) view.auto(650, go); });
+        whenDone(after, 2500).then(() => { if (!moved && view.scr.ok()) view.auto(650, go); });
       });
       /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
       view.stage.append(body, status);
@@ -727,7 +739,8 @@
               let moved = false;
               const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
               view.setNext(go);
-              sayText(b.word).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+              view.glowNext();
+              whenDone(sayText(b.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
             });
             row.append(tile);
           });
@@ -882,7 +895,8 @@
         let moved = false;
         const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
         view.setNext(go);
-        sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(ok ? 900 : 1200, go); });
+        view.glowNext();
+        whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(ok ? 900 : 1200, go); });
       }, true);
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),

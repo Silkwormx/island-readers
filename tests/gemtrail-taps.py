@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Real taps and clicks on every Unit 2 gem-trail game, phone (touch) and desktop."""
+import json, os, sys, time
+from playwright.sync_api import sync_playwright
+
+BASE = os.environ.get('IR_BASE', 'http://127.0.0.1:8826/index.html')
+OUT = os.environ.get('IR_TAP_OUT', '')
+FAILS = []
+LOG = []
+
+def log(msg):
+    print(msg, flush=True)
+    LOG.append(msg)
+
+def fail(msg):
+    log('FAIL: ' + msg)
+    FAILS.append(msg)
+
+FIND_CORRECT = r"""
+(game) => {
+  const answers = [...document.querySelectorAll('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no')].filter(el => el.getClientRects().length);
+  const L = (window.IR_DATA_U123 && IR_DATA_U123.lessons || []).find(l => l.key === 'u21');
+  let want = null;
+  if (game === 'pics') {
+    const p = document.querySelector('.u11t-pic, .u11t-bigpic');
+    want = p && (p.getAttribute('alt') || p.alt);
+  } else if (game === 'sort') {
+    const word = (document.querySelector('.gt-sortword, .u11t-sortword') || {}).textContent || '';
+    const item = (L && L.sort || []).find(s => s.word === word);
+    want = item && item.bin;
+  } else if (game === 'fill') {
+    const words = answers.map(b => b.dataset.w);
+    for (const s of (L && L.sentences || [])) {
+      const hit = words.find(w => String(s.text).toLowerCase().indexOf(String(w).toLowerCase()) >= 0);
+      if (hit) { want = hit; break; }
+    }
+  } else if (game === 'yesno') {
+    const word = String((document.querySelector('.gt-sortword, .u11t-sortword') || {}).textContent || '').toLowerCase();
+    const yes = (L && L.fishYes || []).map(w => String(w).toLowerCase());
+    want = yes.indexOf(word) >= 0 ? 'yes' : 'no';
+  } else if (game === 'hear') {
+    const shown = answers.map(b => b.dataset.w);
+    const item = (L && L.hear || []).find(x => shown.indexOf(x.word) >= 0 && shown.length === (x.choices||[]).length);
+    // hear items may be shuffled; match by exact choices set
+    const setEq = (a,b) => a && b && a.length === b.length && a.every(w => b.indexOf(w) >= 0);
+    const hit = (L && L.hear || []).find(x => setEq(shown, x.choices));
+    want = (hit || item || {}).word;
+  } else if (game === 'chain') {
+    const from = (document.querySelector('.gt-chainwas') || {}).textContent || '';
+    const prompt = (document.querySelector('.u11t-prompt') || {}).textContent || '';
+    const m = /Make\s+([A-Za-z]+)/i.exec(prompt);
+    want = m ? m[1].toLowerCase() : null;
+  } else if (game === 'build') {
+    const shown = answers.map(b => b.dataset.w);
+    const item = (L && L.build || []).find(b => shown.indexOf(b.a) >= 0 || shown.indexOf(b.altA) >= 0);
+    const step0 = shown.every(w => w === (item && item.a) || w === (item && item.altA));
+    want = item ? (shown.indexOf(item.a) >= 0 && shown.indexOf(item.b) < 0 ? item.a : (shown.indexOf(item.b) >= 0 ? item.b : item.a)) : shown[0];
+  } else if (game === 'story') {
+    // pick later in JS if we can; here just first choice, we'll try all if needed
+    want = answers[0] && answers[0].dataset.w;
+  }
+  const btn = answers.find(b => String(b.dataset.w).toLowerCase() === String(want || '').toLowerCase()) || null;
+  const boxes = answers.map(el => {
+    const r = el.getBoundingClientRect();
+    return {w: el.dataset.w, text: (el.innerText||'').trim(), x: r.x, y: r.y, width: r.width, height: r.height};
+  });
+  return {want, boxes, found: !!(btn), idx: btn ? answers.indexOf(btn) : -1};
+}
+"""
+
+HIT_JS = r"""
+({x, y}) => {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return {ok:false, class:null};
+  const btn = el.closest && el.closest('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no, .gt-chip, .gt-bell, .ir-forward, .u11t-stop, .u11t-end');
+  return {
+    ok: !!btn,
+    tag: el.tagName,
+    class: (el.className && String(el.className).slice(0,80)) || '',
+    btnClass: btn ? String(btn.className).slice(0,80) : null,
+    btnW: btn && btn.dataset && btn.dataset.w
+  };
+}
+"""
+
+STATE_JS = r"""
+() => ({
+  hash: location.hash,
+  view: document.querySelector('.gtrail') && document.querySelector('.gtrail').getAttribute('data-view'),
+  count: (document.querySelector('.qcount') || {}).textContent || '',
+  status: (document.querySelector('.u11t-status') || {}).textContent || '',
+  right: !!document.querySelector('.u11t-choice.right, .gt-bin.right, .gt-tile.right, .u11t-yes.right, .u11t-no.right, .is-in, .u11t-slots.done, .gt-bell.rung'),
+  nudge: !!document.querySelector('.nudge, .u11t-hint'),
+  buddy: !!document.querySelector('.gt-buddy'),
+  nextReady: !!(document.querySelector('.ir-forward.u11t-ready')),
+  leave: !!document.querySelector('.u11t-leave')
+})
+"""
+
+def state(pg):
+    return pg.evaluate(STATE_JS)
+
+def tap_xy(pg, touch, x, y):
+    if touch:
+        pg.touchscreen.tap(x, y)
+    else:
+        pg.mouse.click(x, y)
+
+def box_center(b):
+    return b['x'] + b['width']/2, b['y'] + b['height']/2
+
+def wait_advance(pg, before, timeout=4500):
+    t0 = time.time()
+    while (time.time() - t0) * 1000 < timeout:
+        st = state(pg)
+        if st['count'] != before['count'] or st['hash'] != before['hash'] or st['view'] != before['view']:
+            return st, 'auto'
+        pg.wait_for_timeout(120)
+    st = state(pg)
+    if st['nextReady']:
+        nav = pg.evaluate("""() => {
+          const n = document.querySelector('.ir-forward');
+          if (!n) return null;
+          const r = n.getBoundingClientRect();
+          const el = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+          return {x:r.x+r.width/2, y:r.y+r.height/2, hit: el && (el===n || n.contains(el))};
+        }""")
+        if nav and nav['hit']:
+            # click next
+            if pg.context._options_touch if False else True:
+                pass
+        return st, 'ready'
+    return st, 'stuck'
+
+def run_viewport(p, label, w, h, touch):
+    log(f'\n======== {label} {w}x{h} touch={touch} ========')
+    browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
+    kw = dict(viewport={'width': w, 'height': h}, service_workers='block', reduced_motion='reduce')
+    if touch:
+        kw.update(has_touch=True, is_mobile=True)
+    ctx = browser.new_context(**kw)
+    pg = ctx.new_page()
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE, wait_until='networkidle', timeout=60000)
+    pg.evaluate("() => { if (window.IR) window.IR.DEMO_UNLOCK_ALL = true; }")
+
+    def go(hash_, ms=2200):
+        pg.evaluate("h => { location.hash = h }", hash_)
+        pg.wait_for_timeout(ms)
+
+    def shot(name):
+        if not OUT:
+            return
+        os.makedirs(OUT, exist_ok=True)
+        path = f'{OUT}/{label}-{name}.png'
+        pg.screenshot(path=path)
+        log('shot ' + path)
+
+    def tap_correct(game, allow_wrong_first=False):
+        info = pg.evaluate(FIND_CORRECT, game)
+        if not info['found']:
+            fail(f'{label} {game}: could not find correct answer want={info.get("want")} boxes={info.get("boxes")}')
+            return False
+        btn = info['boxes'][info['idx']]
+        cx, cy = box_center(btn)
+        hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
+        if not hit['ok'] or (hit.get('btnW') and info['want'] and str(hit['btnW']).lower() != str(info['want']).lower()):
+            fail(f'{label} {game}: elementFromPoint at ({cx:.0f},{cy:.0f}) hit {hit} want {info["want"]}')
+            return False
+        before = state(pg)
+        tap_xy(pg, touch, cx, cy)
+        pg.wait_for_timeout(500)
+        after = state(pg)
+        registered = after['right'] or after['buddy'] or (after['status'].strip() and after['status'] != before['status']) or after['nudge'] or after['count'] != before['count']
+        if not registered:
+            fail(f'{label} {game}: tap did not register. before={before} after={after}')
+            shot(game + '-noreg')
+            return False
+        if game == 'build' and 'done' not in (pg.evaluate("() => (document.querySelector('.u11t-slots')||{}).className || ''")):
+            # first part only; tap second correct
+            info2 = pg.evaluate(FIND_CORRECT, game)
+            if info2['found']:
+                b2 = info2['boxes'][info2['idx']]
+                x2, y2 = box_center(b2)
+                tap_xy(pg, touch, x2, y2)
+                pg.wait_for_timeout(500)
+                after = state(pg)
+        # should be able to move on
+        later, how = wait_advance(pg, before, 4000)
+        if how == 'auto':
+            log(f'  {game}: registered and auto-advanced ({before["count"]} -> {later["count"]})')
+            return True
+        if later['nextReady'] or after['nextReady'] or how == 'ready':
+            nxt = pg.evaluate("""() => {
+              const n = document.querySelector('.ir-forward');
+              if (!n) return null;
+              const r = n.getBoundingClientRect();
+              return {x:r.x+r.width/2, y:r.y+r.height/2};
+            }""")
+            if nxt:
+                tap_xy(pg, touch, nxt['x'], nxt['y'])
+                pg.wait_for_timeout(800)
+                done = state(pg)
+                if done['count'] != before['count'] or done['hash'] != before['hash']:
+                    log(f'  {game}: registered, Next worked ({before["count"]} -> {done["count"]})')
+                    return True
+                fail(f'{label} {game}: Next ready but did not advance. {done}')
+                shot(game + '-nextstuck')
+                return False
+        fail(f'{label} {game}: registered but did not advance and Next not ready. after={after} later={later}')
+        shot(game + '-stuck')
+        return False
+
+    # Wrong then right on picture match: second tap must work
+    go('#/u2/u21/trail/3')
+    info = pg.evaluate(FIND_CORRECT, 'pics')
+    if info['found'] and len(info['boxes']) > 1:
+        wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
+        cx, cy = box_center(wrong)
+        hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
+        if not hit['ok']:
+            fail(f'{label} pics wrong: overlay at wrong choice {hit}')
+        else:
+            tap_xy(pg, touch, cx, cy)
+            pg.wait_for_timeout(400)
+            st = state(pg)
+            if not (st['nudge'] or st['status'].strip()):
+                fail(f'{label} pics: wrong tap did not show feedback {st}')
+            # wait for unlock cap
+            pg.wait_for_timeout(1700)
+            ok = tap_correct('pics')
+            shot('pics-yes')
+            if ok:
+                log(f'  pics: wrong-then-right worked')
+    else:
+        tap_correct('pics')
+        shot('pics-yes')
+
+    go('#/u2/u21/trail/4')
+    tap_correct('sort')
+    shot('sort-yes')
+
+    go('#/u2/u21/trail/6')
+    tap_correct('fill')
+    shot('fill-yes')
+
+    go('#/u2/u21/trail/8')
+    tap_correct('yesno')
+    shot('yesno-yes')
+
+    go('#/u2/u21/trail/1')
+    tap_correct('hear')
+    shot('hear-yes')
+
+    go('#/u2/u21/trail/2')
+    tap_correct('build')
+    shot('build-yes')
+
+    go('#/u2/u21/trail/5')
+    tap_correct('chain')
+    shot('chain-yes')
+
+    # Story: walk pages with Next until choices appear, then answer
+    go('#/u2/u21/trail/7', 2500)
+    for _ in range(10):
+        choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
+        if choices:
+            break
+        nxt = pg.evaluate("""() => {
+          const n = document.querySelector('.ir-forward');
+          if (!n) return null;
+          const r = n.getBoundingClientRect();
+          return {x:r.x+r.width/2, y:r.y+r.height/2, ready: n.classList.contains('u11t-ready')};
+        }""")
+        if nxt:
+            tap_xy(pg, touch, nxt['x'], nxt['y'])
+        pg.wait_for_timeout(1400)
+    if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
+        # try each choice until we get right/buddy or advance; first record count
+        before = state(pg)
+        boxes = pg.evaluate("""() => [...document.querySelectorAll('.u11t-choice')].map(el => {
+          const r = el.getBoundingClientRect();
+          return {w: el.dataset.w, x:r.x, y:r.y, width:r.width, height:r.height};
+        })""")
+        # tap first; story advances on any answer
+        if boxes:
+            cx, cy = box_center(boxes[0])
+            hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
+            if not hit['ok']:
+                fail(f'{label} story: overlay on choice {hit}')
+            else:
+                tap_xy(pg, touch, cx, cy)
+                pg.wait_for_timeout(500)
+                after = state(pg)
+                if not (after['right'] or after['buddy'] or after['status'].strip() or after['nudge']):
+                    fail(f'{label} story: tap did not register {after}')
+                later, how = wait_advance(pg, before, 4000)
+                if how == 'auto' or later['count'] != before['count']:
+                    log(f'  story: registered and advanced')
+                elif later['nextReady'] or after['nextReady']:
+                    nxt = pg.evaluate("""() => { const n=document.querySelector('.ir-forward'); const r=n.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; }""")
+                    tap_xy(pg, touch, nxt['x'], nxt['y'])
+                    pg.wait_for_timeout(800)
+                    done = state(pg)
+                    if done['count'] != before['count']:
+                        log('  story: registered, Next worked')
+                    else:
+                        fail(f'{label} story: Next did not advance {done}')
+                else:
+                    fail(f'{label} story: no advance {after} {later}')
+        shot('story-ask')
+    else:
+        fail(f'{label} story: never reached a question')
+        shot('story-pages')
+
+    # Map stops should be tappable (not covered by nav)
+    go('#/u2/u21', 2000)
+    stop = pg.evaluate("""() => {
+      const b = document.querySelector('.u11t-stop:not(.is-locked), .gt-stop:not(.is-locked)');
+      if (!b) return null;
+      const r = b.getBoundingClientRect();
+      const el = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+      return {x:r.x+r.width/2, y:r.y+r.height/2, ok: !!(el && (el===b || b.contains(el))), hit: el && String(el.className).slice(0,80)};
+    }""")
+    shot('map')
+    if not stop or not stop['ok']:
+        fail(f'{label} map: stop covered {stop}')
+    else:
+        log('  map: stop is tappable')
+
+    # Bells
+    go('#/u2/u21/trail/end', 2000)
+    bells = pg.evaluate("""() => [...document.querySelectorAll('.gt-bell')].map(el => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+      return {ok: !!(hit && (hit===el || el.contains(hit))), x:r.x+r.width/2, y:r.y+r.height/2};
+    })""")
+    if not bells:
+        fail(f'{label} end: no bells')
+    else:
+        covered = [i for i,b in enumerate(bells) if not b['ok']]
+        if covered:
+            fail(f'{label} end: bells covered {covered} {bells}')
+        else:
+            for b in bells:
+                tap_xy(pg, touch, b['x'], b['y'])
+                pg.wait_for_timeout(200)
+            pg.wait_for_timeout(2500)
+            rung = pg.evaluate("() => document.querySelectorAll('.gt-bell.rung').length")
+            if rung < len(bells):
+                fail(f'{label} end: tapped {len(bells)} bells, {rung} rung')
+            else:
+                log(f'  end: all {rung} bells rang')
+    shot('end-after')
+
+    if errs:
+        for e in errs:
+            if '404' not in e:
+                fail(f'{label} pageerror: {e}')
+    ctx.close()
+    browser.close()
+
+def main():
+    with sync_playwright() as p:
+        run_viewport(p, 'phone', 390, 844, True)
+        run_viewport(p, 'desk', 1280, 800, False)
+    if FAILS:
+        log('\n{0} failure(s)'.format(len(FAILS)))
+        for f in FAILS:
+            log(' - ' + f)
+        sys.exit(1)
+    log('\nAll gem-trail taps registered on phone and desktop.')
+    sys.exit(0)
+
+if __name__ == '__main__':
+    main()
