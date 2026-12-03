@@ -96,11 +96,13 @@ def paste_pic(im, path, box, cover=False):
     im.paste(frame, (x, y), mask)
     ImageDraw.Draw(im).rounded_rectangle((x, y, x + w, y + h), radius=28, outline=LINE, width=4)
 
-def heart(d, cx, cy, s):
-    r = s * 0.28
+def heart(d, cx, bottom, s):
+    """A heart centered on cx, with its tip sitting just above `bottom` (the top of the word)."""
+    r = s * 0.32
+    cy = bottom - 2.15 * r
     d.ellipse((cx - 2 * r, cy - r, cx, cy + r), fill=HEART)
     d.ellipse((cx, cy - r, cx + 2 * r, cy + r), fill=HEART)
-    d.polygon([(cx - 2 * r + 1, cy + r * 0.25), (cx + 2 * r - 1, cy + r * 0.25), (cx, cy + 2.1 * r)], fill=HEART)
+    d.polygon([(cx - 2 * r + 1, cy + r * 0.25), (cx + 2 * r - 1, cy + r * 0.25), (cx, cy + 2.15 * r)], fill=HEART)
 
 def word_w(d, word, f):
     return tw(d, word, f)
@@ -118,7 +120,7 @@ def wlen(d, word, f):
     return sum((tw(d, ch, f) if ch != " " else tw(d, "n", f) * 0.5) for ch in word)
 
 def sentence_line(d, text, y, size, hearts, x_center=W / 2, max_w=None):
-    """A sentence centered on x_center, heart words get a heart ABOVE the word (not before it)."""
+    """A sentence centered on x_center. Each heart sits snug and centered above its heart word."""
     f = font(size, True)
     words = text.split(" ")
     gap = size * 0.42
@@ -129,7 +131,10 @@ def sentence_line(d, text, y, size, hearts, x_center=W / 2, max_w=None):
         is_heart = bare in hearts
         ww = wlen(d, w_, f)
         if is_heart:
-            heart(d, x + wlen(d, w_.strip(".,!?"), f) / 2, y - size * 0.05, size * 0.5)
+            # Center on the word's real ink box (the letters as drawn), not a guessed midpoint.
+            ink = d.textbbox((x, y), w_.strip(".,!?"), font=f)
+            cx = (ink[0] + ink[2]) / 2
+            heart(d, cx, ink[1] - 8, size * 0.58)
         draw_word(d, x, y, w_, f, vowels=not is_heart)
         x += ww + gap
 
@@ -277,12 +282,13 @@ def s_sentence(day, text, image, hearts, caption=None):
     pill(d, "Read it", fill=(70, 140, 200))
     if image:
         heading(d, caption or "Now see it.", size=46)
-        paste_pic(im, image, (180, 190, 1240, 500), cover=True)
-        sentence_line(d, text, 735, 76, hearts)
+        # Picture, then a clear band for the hearts and the sentence, then space above the footer (y=844).
+        paste_pic(im, image, (180, 185, 1240, 455), cover=True)
+        sentence_line(d, text, 700, 76, hearts)
     else:
         heading(d, caption or "Read it first. No picture yet.", size=46)
-        sentence_line(d, text, 400, 110, hearts)
-        d.text((64, 760), "Point to each word. Read the whole line.", font=font(30), fill=MUTED)
+        sentence_line(d, text, 380, 110, hearts)
+        d.text((64, 720), "Point to each word. Read the whole line.", font=font(30), fill=MUTED)
     return im
 
 def s_partners(day, pairs, letters_note):
@@ -435,6 +441,19 @@ def relabel(im, text):
 
 def fingerprint(im):
     return im.convert("L").resize((96, 54)).tobytes()
+
+def drop_tan_fan(im):
+    """The old celebrate slide listed 'the tan fan' as a line of its own. Remove that line and
+    close the gap so the two real sentences sit under the heart words."""
+    im = im.convert("RGB")
+    # Measured on the 1400x788 Team 2 celebrate slide (old page 100), counting red vowels too:
+    # "the is" 430-479, "the tan fan" 486-513, "The fan is tan." 527-553, "Pam sits in the pan." 567-600.
+    x0, x1 = 80, 590
+    band = im.crop((x0, 527, x1, 605))
+    d = ImageDraw.Draw(im)
+    d.rectangle((x0, 480, x1, 605), fill=(255, 255, 255))
+    im.paste(band, (x0, 486))
+    return im
 
 def bonus_section(team, label, pages, exclude, replace, patch):
     """Old slides that are not in the 3-day main lesson. Kept, not deleted (Justine, Dec 4, 2026)."""
@@ -689,7 +708,7 @@ def build_team2():
         rep[n] = s_fade("Bonus", l, LET(art), kw)
         rep[n + 41] = s_fade("Bonus", l, LET(art), kw)
     S.append(("Bonus", s_bonus_title("Team 2", ["Extra practice from the old Days 4 and 5.", "Use it any time after Day 3."])))
-    S.extend(bonus_section(T, "Bonus", [n for n in range(1, 143) if n not in used], ex, rep, None))
+    S.extend(bonus_section(T, "Bonus", [n for n in range(1, 143) if n not in used], ex, rep, lambda n, im: drop_tan_fan(im) if n == 100 else im))
     return write_deck(T, "Team 2: p f i n", S, write), write
 
 def big_first(team, day, letters):
