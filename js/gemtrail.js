@@ -309,8 +309,9 @@
     const b = h('div', { class: 'gt-buddy ' + (zip ? 'is-zip' : 'is-frill'), 'aria-hidden': 'true' },
       h('img', { src: zip ? ART.zipCheer : ART.frillCheer, alt: '' }),
       h('span', { class: 'gt-buddy-say' }, ['Yes!', 'Nice!', 'You got it!', 'Great!'][buddyTurn % 4]));
+    screen.classList.add('gt-cheering');
     screen.append(b);
-    setTimeout(() => b.remove(), 1500);
+    setTimeout(() => { b.remove(); screen.classList.remove('gt-cheering'); }, 1500);
   }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
