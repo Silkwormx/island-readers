@@ -209,3 +209,47 @@
   .gt-bell .u11t-bellword{font-size:min(4vh,5.6vw)}
   .gt-endcard .gt-bell{padding:.2rem .15rem!important;min-width:0}
 }
+/* ---- Zip and Frill never look pasted (Dec 4 2026) ---- */
+/* Pop-up cheers: painted inside a soft vignette that melts into the cream page. */
+.gt-buddy img{height:clamp(5.5rem,16vh,8.5rem)!important;width:auto;border-radius:50%}
+.gt-buddy-say{margin-bottom:3rem}
+.gt-meet .gt-who{border-radius:50%}
+.u11t-who.gt-whov{border:0;border-radius:50%;height:4.6rem;width:4.6rem;object-fit:contain;background:transparent}
+/* The trail walker: scene light from the left, a warm rim, and a soft shadow where his feet touch the path. */
+.gt-marker img{filter:sepia(.14) saturate(.92) brightness(.97) contrast(1.03) drop-shadow(4px 1px 2px rgba(58,32,8,.38))!important}
+.gt-marker .u11t-ground{width:84%;height:.8rem;bottom:-.15rem;left:58%;background:radial-gradient(ellipse at center, rgba(42,24,8,.55), rgba(42,24,8,0) 70%)}
+.gt-light{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,196,110,.55) 0%, rgba(255,214,150,.15) 38%, rgba(40,20,5,0) 55%, rgba(40,20,5,.32) 100%);
+  -webkit-mask:url("img/zipA.webp") center bottom/contain no-repeat;mask:url("img/zipA.webp") center bottom/contain no-repeat;mix-blend-mode:soft-light}
+/* The gem screen and the bell ending use painted scenes with the pair painted in. */
+.gt-cheerscene{background-position:center 62%!important;justify-content:flex-start!important;padding-top:.8rem!important}
+.gt-cheerscene .gt-gemspot{height:7rem}
+.gt-cheerscene .gt-prize{width:6rem!important;height:6rem!important}
+.gt-cheerbg{position:absolute;inset:0;z-index:0;background:center 62%/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.gt-cheerbg.is-on{opacity:1}
+.gt-endcard>*:not(.gt-cheerbg){position:relative;z-index:1}
+.gt-endcard{justify-content:flex-start!important;padding-top:1rem!important}
+.gt-endcard .gt-bellcheer{margin-top:auto;margin-bottom:.8rem}
+@media (prefers-reduced-motion: reduce){.gt-cheerbg{transition:none}}
+@media (min-width:900px){
+  .gt-cheerscene{align-items:flex-start!important;padding-left:3.5%!important}
+  .gt-cheerscene .gt-pouch{align-self:center}
+  .gt-cheerscene .gt-gemspot{width:14rem;height:9rem}
+  .gt-cheerscene .u11t-line{width:14rem;text-align:center}
+}
+.gt-bells{transition:transform .9s ease}
+.gt-endcard.is-allrung .gt-bells{transform:scale(.6);transform-origin:50% 0}
+.gt-endcard.is-allrung>.u11t-prompt{visibility:hidden;height:0;margin:0;padding:0}
+
+/* Unit 1 short a games get the same painted buddy cheer */
+.u11trail .gt-buddy-say{border-color:#CD7F32}
+/* Story question: Frill's painted vignette a little bigger, end bells clear of the cheering pair */
+.u11t-who.gt-whov{height:5.6rem!important;width:5.6rem!important}
+.gt-endcard.is-allrung .gt-bells{transform:scale(.52)}
+/* Labels near the board edge stay on the board */
+.gt-stoplabel.is-left{left:-.4rem;transform:translate(0,.35rem)}
+.gt-stoplabel.is-right{left:auto;right:-.4rem;transform:translate(0,.35rem)}
+/* Library: whole painted thumbnails in a neat column, list starts at the top and scrolls */
+.u11t-lib{justify-content:flex-start;overflow-y:auto;padding:.2rem .1rem 1rem}
+.u11t-librow{grid-template-columns:6rem minmax(0,1fr) auto;flex:none}
+.u11t-librow img{width:6rem;height:4rem;object-fit:cover;border-radius:.6rem}

@@ -530,9 +530,9 @@ window.IR_DATA_U123 = {
    "pics": {
     "mat": "foundation/img/story/single-mat.jpg",
     "pan": "foundation/img/story/single-pan.jpg",
-    "map": "svg:map",
-    "man": "svg:man",
-    "cat": "svg:cat"
+    "map": "img/u1pics/map.webp",
+    "man": "img/u1pics/man.webp",
+    "cat": "img/u1pics/cat.webp"
    },
    "story": [
     {
@@ -1123,9 +1123,9 @@ window.IR_DATA_U123 = {
     "Dad"
    ],
    "pics": {
-    "cat": "svg:cat",
-    "mop": "svg:mop",
-    "cap": "svg:cap",
+    "cat": "img/u1pics/cat.webp",
+    "mop": "img/u1pics/mop.webp",
+    "cap": "img/u1pics/cap.webp",
     "pot": "foundation/img/objects/pot.jpg",
     "pin": "foundation/img/story/single-pin.jpg",
     "dot": "foundation/img/objects/dot.jpg",
@@ -1778,7 +1778,7 @@ window.IR_DATA_U123 = {
     "cup": "foundation/img/objects/cup.jpg",
     "bed": "foundation/img/objects/bed.jpg",
     "sun": "foundation/img/objects/sun.jpg",
-    "pig": "svg:pig",
+    "pig": "img/u1pics/pig.webp",
     "hen": "foundation/img/objects/hen.jpg",
     "pen": "foundation/img/objects/pen.jpg",
     "web": "foundation/img/objects/web.jpg",
@@ -2419,9 +2419,9 @@ window.IR_DATA_U123 = {
    ],
    "newWords": [],
    "pics": {
-    "hill": "svg:hill",
-    "bell": "svg:bell",
-    "doll": "svg:doll",
+    "hill": "img/u1pics/hill.webp",
+    "bell": "img/u1pics/bell.webp",
+    "doll": "img/u1pics/doll.webp",
     "cliff": "img/u2pics/cliff.webp"
    },
    "story": [

@@ -60,7 +60,7 @@
   const POSE = {
     zip: 'img/zip-show/listen.webp',
     point: 'img/zip-show/point.webp',
-    apple: 'img/zip-show/apple.webp',
+    apple: 'img/zf/zip-apple.webp',
     cheer: 'img/zip-show/cheer.webp',
     nap: 'img/zip-show/think.webp',
     tap: 'img/zip-show/drum.webp',
@@ -456,6 +456,8 @@
   }
 
   function map(app) {
+    /* The gem trail engine draws the Unit 1 map now (sidebar, bronze gong, walk and gem animations). */
+    if (IR.gemTrail && IR.gemTrail.mapExt) { IR.gemTrail.mapExt(app, 'u11'); return; }
     const st = load();
     const here = markerIndex(st.gems);
     const list = pts();
@@ -605,6 +607,7 @@
     }
     st.moveFrom = before;
     save(st);
+    if (IR.gemTrail && IR.gemTrail.celebrateExt) { IR.gemTrail.celebrateExt(app, 'u11', si, fresh, afterStop); return; }
     const view = shell(app, {
       title: fresh ? 'Stop clear' : 'Already passed',
       view: 'gem',
@@ -745,6 +748,7 @@
         }
         locked = true;
         if (btn) btn.classList.add('right');
+        if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
         status.textContent = 'Yes. ' + ans;
         if (item.wasWrong && !item.again) {
           queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, answer: ans, line: item.line, before: item.before, after: item.after, pic: item.pic, choices: item.choices, say: item.say, yes: item.yes, again: 1 });
@@ -1603,6 +1607,7 @@
 
   /* The end of the trail: ring the bells. Each bell says a word from the unit. A short, happy finish. */
   function endPrize(app) {
+    if (IR.gemTrail && IR.gemTrail.endExt) { IR.gemTrail.endExt(app, 'u11'); return; }
     const view = shell(app, {
       title: 'Ring the bells', view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length,
       onNext() { location.hash = '#/u1/u11'; },
@@ -1688,6 +1693,12 @@
       map(app);
     },
     library: library,
-    books: BOOKS
+    books: BOOKS,
+    /* Read by js/gemtrail.js: this trail's stops and saved gems. */
+    ext: {
+      stops: STOPS.map((x) => ({ id: x.id, name: x.name })),
+      gems() { return load().gems; },
+      takeFrom() { const st = load(); const f = st.moveFrom; if (f != null) { st.moveFrom = null; save(st); } return f == null ? null : f; }
+    }
   };
 })();

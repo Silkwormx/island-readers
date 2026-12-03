@@ -21,7 +21,8 @@ def spoken(t):
         if not after: return before + ' ...'
         if not before: return '... ' + after
         return before + ' ... hmm ... ' + after
-    return t
+    # Letter pairs are said as letters: "sh, ch, or th" is "S H, C H, or T H".
+    return re.sub(r'\b(sh|ch|th|ck|wh|ff|ll|ss|zz)\b(?=[,?.!]| or| and| words|$)', lambda m: ' '.join(m.group(1).upper()), t)
 
 def fname(k):
     return 'audio/gt_' + re.sub(r'[^a-z]+', '_', k)[:60].strip('_') + '.mp3'

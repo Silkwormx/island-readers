@@ -24,6 +24,20 @@
   ];
   /* Unit looks. Bell colors are the home map bell colors exactly (screens.js BELL_HEX / UNIT_BELL). */
   const THEMES = {
+    1: {
+      unit: 1, name: 'Short Vowels', sounds: 'a \u00b7 i \u00b7 o \u00b7 u \u00b7 e \u00b7 ff ll ss zz',
+      bell: '#CD7F32', bellDark: '#7a4413', bellSoft: '#f6e3cf', bellName: 'gong', bellPlural: 'gongs', shape: 'gong', ring: 'gong',
+      bellImg: 'img/u1-gong.webp', opening: 'img/u1-opening.webp',
+      openingAlt: 'Zip holds a mallet by the bronze gongs in the banyan and Frill covers one ear and smiles.',
+      wide: 'img/u1-trail-wide.webp', phone: 'img/u1-trail-phone.webp', cheer: 'img/u1-cheer.webp', cheerPhone: 'img/u1-cheer-phone.webp',
+      path: { edge: '#5b3a1e', fill: '#f4dfae', dash: '#CD7F32' },
+      /* A W across the banyan clearing, as before, ending under the gongs. Frill is painted in, waiting on the right. */
+      wideP: [[9, 86], [17, 62], [27, 86], [38, 62], [49, 86], [60, 64], [70, 88], [74, 66], [62, 50], [48, 40]],
+      phoneP: [[16, 92], [46, 93], [76, 90], [50, 82], [22, 77], [22, 63], [46, 58], [24, 49], [46, 45], [58, 37]],
+      scenery: [],
+      stopNames: { meet: 'Meet the sounds', yesno: 'Yes or no?' },
+      intro: 'Unit 1. Short vowels. Tap Start.'
+    },
     2: {
       unit: 2, name: 'Blends', sounds: 'bl \u00b7 st \u00b7 tr \u00b7 -nd \u00b7 -mp',
       bell: '#d93a2b', bellDark: '#8f1f16', bellSoft: '#fde3df', bellName: 'red', shape: 'bell',
@@ -32,16 +46,31 @@
       wide: 'img/u2-trail-wide.webp', phone: 'img/u2-trail-phone.webp',
       path: { edge: '#5b3a1e', fill: '#f4dfae', dash: '#d93a2b' },
       /* A switchback up the cliff to the bell banyan (Unit 1 is a W across the forest). */
-      wideP: [[90, 84], [74, 79], [57, 85], [40, 79], [22, 84], [9, 69], [25, 57], [43, 62], [61, 55], [79, 41]],
-      phoneP: [[18, 90], [48, 87], [80, 83], [70, 72], [40, 70], [18, 61], [34, 50], [62, 47], [82, 39], [62, 25]],
-      /* Frill waits by the bell (painted cutout already in the app, no new download). */
-      scenery: [{ src: 'img/frill.webp', wide: [89, 52, 6.5], phone: [86, 33, 17], alt: '', idle: true }],
+      /* Frill is painted into both trail pictures, waiting under the bells; the path keeps clear of her. */
+      wideP: [[92, 90], [72, 88], [55, 89], [38, 83], [20, 86], [8, 71], [24, 59], [41, 64], [54, 52], [63, 38]],
+      phoneP: [[18, 90], [48, 87], [80, 83], [70, 72], [40, 70], [18, 61], [34, 50], [62, 50], [40, 38], [52, 18]],
+      scenery: [],
+      cheer: 'img/u2-cheer.webp', cheerPhone: 'img/u2-cheer-phone.webp',
       intro: 'Unit 2. Blends. Two sounds slide together. Tap Start.'
+    },
+    3: {
+      unit: 3, name: 'Digraphs', sounds: 'sh \u00b7 ch \u00b7 th \u00b7 ck \u00b7 wh',
+      bell: '#f2765a', bellDark: '#a8432c', bellSoft: '#fde6df', bellName: 'coral', shape: 'shell bell',
+      bellImg: 'img/u3-bell.webp', opening: 'img/u3-opening.webp',
+      openingAlt: 'On the beach Zip holds a shell to his ear and Frill points at a little ship, by a coral bell on a driftwood arch.',
+      wide: 'img/u3-trail-wide.webp', phone: 'img/u3-trail-phone.webp', cheer: 'img/u3-cheer.webp', cheerPhone: 'img/u3-cheer-phone.webp',
+      path: { edge: '#8a5a2b', fill: '#fff3d6', dash: '#f2765a' },
+      /* A shell spiral across the sand that curls in to the coral bell on the driftwood arch. */
+      wideP: [[8, 88], [30, 92], [55, 92], [78, 86], [88, 64], [76, 44], [56, 36], [34, 42], [30, 64], [50, 58]],
+      phoneP: [[16, 92], [46, 94], [78, 88], [86, 70], [76, 52], [52, 42], [26, 48], [22, 66], [44, 72], [51, 54]],
+      scenery: [],
+      stopNames: { meet: 'Meet the digraph', yesno: 'Digraph or not?' },
+      intro: 'Unit 3. Digraphs. Two letters make one sound. Tap Start.'
     }
   };
   const LESSON_UNIT = {};
   PACK.lessons.forEach((L) => { if (THEMES[L.unit]) LESSON_UNIT[L.key] = L.unit; });
-  const KIND = { u21: 'l-blend', u22: 'r-blend', u23: 's-blend', u24: 'ending blend' };
+  const KIND = { u11: 'short a', u12: 'short i and short o', u13: 'short u and short e', u14: 'floss', u21: 'l-blend', u22: 'r-blend', u23: 's-blend', u24: 'ending blend', u31: 'sh, ch, and th', u32: 'ck and wh' };
   /* Story questions: read aloud, every answer is a picture with its word. */
   const ASK = {
     u21: [
@@ -55,6 +84,26 @@
     u23: [
       { q: 'What is on the step?', line: 'Stop, Zip! A big slug is on the step.', choices: ['slug', 'plum', 'drum'], answer: 'slug' },
       { q: 'What is the slug on?', line: 'The slug is snug on a stem.', choices: ['stem', 'step', 'sled'], answer: 'stem' }
+    ],
+    u12: [
+      { q: 'What did Dad sit on?', line: 'Dad sat on the cot.', choices: ['cot', 'mop', 'pin'], answer: 'cot' },
+      { q: 'What did the cat tip?', line: 'The cat can tip the pot.', choices: ['pot', 'cap', 'fin'], answer: 'pot' }
+    ],
+    u13: [
+      { q: 'Where did the hen run?', line: 'The hen ran to the pen.', choices: ['pen', 'bed', 'sun'], answer: 'pen' },
+      { q: 'Where did the bug hide?', line: 'Hop! The bug hid in a red cup.', choices: ['cup', 'web', 'pen'], answer: 'cup' }
+    ],
+    u14: [
+      { q: 'What sat on the hill?', line: 'The bell sat on the hill.', choices: ['bell', 'doll', 'cliff'], answer: 'bell' },
+      { q: 'What did the pup get?', line: 'The pup got the doll.', choices: ['doll', 'bell', 'hill'], answer: 'doll' }
+    ],
+    u31: [
+      { q: 'What did Zip and Frill get on?', line: 'Zip and Frill get on a ship.', choices: ['ship', 'fish', 'shell'], answer: 'ship' },
+      { q: 'What flips up?', line: 'Then a big fish flips up. Smash!', choices: ['fish', 'moth', 'dish'], answer: 'fish' }
+    ],
+    u32: [
+      { q: 'What pecks at the sack?', line: 'Quack! A duck pecks at the sack.', choices: ['duck', 'clock', 'rock'], answer: 'duck' },
+      { q: 'What does the duck grab?', line: 'The duck grabs the sock and runs back to the pond.', choices: ['sock', 'sack', 'clock'], answer: 'sock' }
     ],
     u24: [
       { q: 'What went on the pond?', line: 'The raft went on the pond. Drip, drip, drip!', choices: ['raft', 'tent', 'desk'], answer: 'raft' },
@@ -83,6 +132,22 @@
       if (x.key === L.key) break;
     }
     return set;
+  }
+  /* Lessons with their own approved games (Unit 1 short a) plug in here: same map, gems, celebration
+     and bell ending, but their stops come from js/u11trail.js. */
+  function ext(L) { return L && L.key === 'u11' && IR.u11Trail && IR.u11Trail.ext ? IR.u11Trail.ext : null; }
+  function stopName(L, i) {
+    const x = ext(L);
+    if (x) return x.stops[i] ? x.stops[i].name : '';
+    const T = themeOf(L);
+    const id = STOPS[i] ? STOPS[i].id : '';
+    return (T && T.stopNames && T.stopNames[id]) || (STOPS[i] ? STOPS[i].name : '');
+  }
+  function sortPrompt(L) {
+    if (L.focusKind === 'vowel') return 'Read the word. Tap its vowel.';
+    if (L.focusKind === 'floss') return 'Read the word. Is it a floss word?';
+    if (L.focusKind === 'digraph') return 'Read the word. Tap its digraph.';
+    return 'Read the word. Tap its blend.';
   }
   function lessonOf(key) { return PACK.lessons.filter((x) => x.key === key)[0]; }
   function themeOf(L) { return THEMES[L.unit]; }
@@ -151,6 +216,8 @@
   /* ---------- progress ---------- */
   function progKey(L) { return 'ir_gt_' + L.key + '_prog'; }
   function gemsOf(L) {
+    const x = ext(L);
+    if (x) return x.gems().slice();
     try { const g = JSON.parse(localStorage.getItem(progKey(L)) || '[]'); return Array.isArray(g) ? g : []; } catch (e) { return []; }
   }
   function saveGems(L, g) { try { localStorage.setItem(progKey(L), JSON.stringify(g)); } catch (e) { /* ignore */ } }
@@ -158,6 +225,8 @@
   function sitting() { try { return parseInt(sessionStorage.getItem('ir_gt_sit') || '0', 10) || 0; } catch (e) { return 0; } }
   function setSitting(n) { try { sessionStorage.setItem('ir_gt_sit', String(n)); } catch (e) { /* ignore */ } }
   function walkFrom(L, v) {
+    const x = ext(L);
+    if (x) return v === undefined ? x.takeFrom() : null;
     const k = 'ir_gt_' + L.key + '_walk';
     try {
       if (v === undefined) { const r = sessionStorage.getItem(k); sessionStorage.removeItem(k); return r == null ? null : parseInt(r, 10); }
@@ -228,6 +297,8 @@
     host.append(box);
     setTimeout(() => box.remove(), 5200);
   }
+  /* Zip and Frill on plain cream screens are painted inside a soft vignette, never bare cut-outs. */
+  const ART = { zipCheer: 'img/zf/zip-cheer.webp', frillCheer: 'img/zf/frill-cheer.webp', zipTalk: 'img/zf/zip-talk.webp', frillTalk: 'img/zf/frill-talk.webp' };
   let buddyTurn = 0;
   function cheerBuddy(screen) {
     if (!screen) return;
@@ -236,7 +307,7 @@
     buddyTurn++;
     const zip = buddyTurn % 2 === 1;
     const b = h('div', { class: 'gt-buddy ' + (zip ? 'is-zip' : 'is-frill'), 'aria-hidden': 'true' },
-      h('img', { src: zip ? 'img/zipA.webp' : 'img/frill.webp', alt: '' }),
+      h('img', { src: zip ? ART.zipCheer : ART.frillCheer, alt: '' }),
       h('span', { class: 'gt-buddy-say' }, ['Yes!', 'Nice!', 'You got it!', 'Great!'][buddyTurn % 4]));
     screen.append(b);
     setTimeout(() => b.remove(), 1500);
@@ -419,8 +490,8 @@
       const btn = h('button', {
         class: 'u11t-stop gt-stop' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (!done && i === here ? ' is-now' : ''),
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
-        'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + STOPS[i].name + (done ? '. Gem in the pouch.' : '')
-      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' }, STOPS[i].name) : null);
+        'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
+      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') }, stopName(L, i)) : null);
       if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
       else btn.disabled = true;
       board.append(btn);
@@ -430,17 +501,17 @@
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open'), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
-      'aria-label': endLocked ? 'The ' + T.bellName + ' bell. It opens when all 9 gems are in.' : 'Ring the ' + T.bellName + ' bell'
+      'aria-label': endLocked ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 gems are in.' : 'Ring the ' + bellOne(T)
     }, h('img', { src: T.bellImg, alt: '' }));
     if (!endLocked || demo()) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.disabled = true;
     board.append(end);
-    const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }));
+    const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr);
-    const say = () => sayText(here >= STOPS.length ? 'Ring the bell!' : 'Tap the next stop on the trail.');
+    const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
     view.setReplay(say);
     setTimeout(() => { if (view.scr.ok()) say(); }, from != null ? 1500 : 300);
   }
@@ -522,7 +593,9 @@
     return shuffle(p).slice(0, n);
   }
   function fishQ(L) {
-    const lab = String(L.fishLabel || '').replace(/^starts/, 'start').replace(/^ends/, 'end');
+    const raw = String(L.fishLabel || '');
+    if (/^is /.test(raw)) return 'Read it. Is it ' + raw.slice(3) + '?';
+    const lab = raw.replace(/^starts/, 'start').replace(/^ends/, 'end').replace(/^rhymes/, 'rhyme').replace(/^has /, 'have ');
     return 'Read it. Does it ' + lab + '?';
   }
   function oneChange(a, b) {
@@ -544,7 +617,10 @@
   function blankOf(L, s) {
     const words = s.text.split(' ');
     let at = -1;
-    const names = ['zip', 'frill', 'fran', 'sam', 'pam'].concat((L.newWords || []).map((x) => String(x).toLowerCase()));
+    /* Never blank a name or a heart word such as "the" (it holds th and e but is not a focus word). */
+    const hearts = heartsFor(L);
+    const names = ['zip', 'frill', 'fran', 'sam', 'pam', 'the', 'was', 'said', 'what', 'they', 'there', 'where', 'she', 'he', 'we', 'me', 'be']
+      .concat((L.newWords || []).map((x) => String(x).toLowerCase())).concat(Object.keys(hearts));
     for (let k = 0; k < words.length; k++) {
       const bare = words[k].replace(/[^A-Za-z]/g, '');
       if (bare.length > 2 && focusSpan(bare, L) && names.indexOf(bare.toLowerCase()) < 0) { at = k; break; }
@@ -565,10 +641,10 @@
         if (k >= L.meet.length) { ctx.next(); return; }
         const m = L.meet[k];
         const view = shell(ctx.app, L, {
-          title: 'Meet the blend', view: 'concept', count: (k + 1) + ' of ' + L.meet.length,
+          title: stopName(L, 0), view: 'concept', count: (k + 1) + ' of ' + L.meet.length,
           onNext() { k++; show(); }, onBack() { if (k > 0) { k--; show(); } else ctx.prev(); }
         });
-        const who = m.who === 'frill' ? 'img/frill.webp' : 'img/zipA.webp';
+        const who = m.who === 'frill' ? ART.frillTalk : ART.zipTalk;
         const chips = h('div', { class: 'gt-chips' });
         m.chips.forEach((c, n) => {
           const b = h('button', { class: 'gt-chip', type: 'button', 'aria-label': 'Hear ' + c, style: '--d:' + (n * 0.12) + 's' }, wordNode(c, L));
@@ -684,7 +760,7 @@
       const items = shuffle(L.sort.filter((s) => bins.some((b) => b.id === s.bin))).slice(0, 8).map((s) => ({ answer: s.bin, word: s.word }));
       playRounds(ctx, {
         title: 'Sort', view: 'sort', items: items,
-        speak() { return sayText('Read the word. Tap its blend.'); },
+        speak() { return sayText(sortPrompt(L)); },
         after(item) { return sayText(item.word); },
         hint(item) { return cueWord(item.word); },
         hintText(item) { return item.word; },
@@ -697,7 +773,7 @@
             row.append(b);
           });
           return h('div', { class: 'u11t-card gt-sortcard' },
-            h('p', { class: 'u11t-prompt' }, 'Read the word. Tap its blend.'),
+            h('p', { class: 'u11t-prompt' }, sortPrompt(L)),
             h('p', { class: 'u11t-sortword gt-sortword' }, item.word),
             row, status);
         }
@@ -740,7 +816,7 @@
       const L = ctx.L;
       const items = shuffle(L.fishYes.slice(0, 4).map((w) => ({ word: w, answer: 'yes' })).concat(L.fishNo.slice(0, 4).map((w) => ({ word: w, answer: 'no' }))));
       playRounds(ctx, {
-        title: 'Blend or not?', view: 'yesno', items: items,
+        title: stopName(L, 8), view: 'yesno', items: items,
         speak() { return sayText(fishQ(L)); },
         after(item) { return sayText(item.word); },
         hint(item) { return cueWord(item.word); },
@@ -752,7 +828,8 @@
           yes.addEventListener('click', () => hit(item.answer === 'yes', yes));
           no.addEventListener('click', () => hit(item.answer === 'no', no));
           return h('div', { class: 'u11t-card' }, h('p', { class: 'u11t-prompt' }, fishQ(L)),
-            h('p', { class: 'u11t-sortword gt-sortword' }, wordNode(item.word, L)), h('div', { class: 'u11t-yn' }, yes, no), status);
+            /* Plain letters: a colored chunk would give the answer away. */
+            h('p', { class: 'u11t-sortword gt-sortword' }, item.word), h('div', { class: 'u11t-yn' }, yes, no), status);
         }
       });
     }
@@ -806,7 +883,7 @@
         sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(ok ? 900 : 1200, go); });
       }, true);
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
-        h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who', src: 'img/frill.webp', alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
+        h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
         row, status));
       view.setReplay(() => sayText(q.q));
       sayText(q.q);
@@ -821,15 +898,25 @@
     const ctx = { app: app, L: L, si: si, next() { celebrate(app, L, si); }, prev() { location.hash = base(L); } };
     PLAY[stop.id](ctx);
   }
-  function bgVars(T) { return '--gtWide:url(' + T.wide + ');--gtPhone:url(' + T.phone + ')'; }
-  function celebrate(app, L, si) {
+  function bgVars(T, cheer) {
+    if (cheer && T.cheer) return '--gtWide:url(' + T.cheer + ');--gtPhone:url(' + (T.cheerPhone || T.cheer) + ')';
+    return '--gtWide:url(' + T.wide + ');--gtPhone:url(' + T.phone + ')';
+  }
+  function bellOne(T) { return T.shape === 'gong' ? 'gong' : 'bell'; }
+  function bellsWord(T) { return T.shape === 'gong' ? 'gongs' : T.bellName + ' bells'; }
+  function ringSfx(T) { return (T.ring && SFX[T.ring]) || SFX.ding; }
+  function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
+  /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
+  function celebrate(app, L, si, xo) {
     const T = themeOf(L);
     const gems = gemsOf(L);
-    const before = hereOf(L);
-    const fresh = gems.indexOf(si) < 0;
-    if (fresh) { gems.push(si); saveGems(L, gems); setSitting(sitting() + 1); }
-    walkFrom(L, before);
-    const after = () => {
+    const fresh = xo ? !!xo.fresh : gems.indexOf(si) < 0;
+    if (!xo) {
+      const before = hereOf(L);
+      if (fresh) { gems.push(si); saveGems(L, gems); setSitting(sitting() + 1); }
+      walkFrom(L, before);
+    }
+    const after = xo ? xo.after : () => {
       if (hereOf(L) >= STOPS.length && fresh) { location.hash = base(L) + '/trail/end'; return; }
       if (fresh && sitting() >= SITTING && !PREVIEW_NEXT) { location.hash = base(L) + '/trail/bye'; return; }
       location.hash = base(L);
@@ -842,8 +929,7 @@
     });
     const gem = h('img', { class: 'prize gt-prize', src: GEMS[si][1], alt: GEMS[si][0] });
     const name = cap(GEMS[si][0]) + '!';
-    const cast = h('div', { class: 'gt-cast' }, h('img', { class: 'gt-hop', src: 'img/zipA.webp', alt: '' }), h('img', { class: 'gt-hop is-late', src: 'img/frill.webp', alt: '' }));
-    const card = h('div', { class: 'u11t-celebrate gt-celebrate', style: bgVars(T) }, pouch, h('div', { class: 'gt-gemspot' }, gem), h('p', { class: 'u11t-line' }, fresh ? name : 'Gem safe.'), cast);
+    const card = h('div', { class: 'u11t-celebrate gt-celebrate gt-cheerscene', style: bgVars(T, true) }, pouch, h('div', { class: 'gt-gemspot' }, gem), h('p', { class: 'u11t-line' }, fresh ? name : 'Gem safe.'));
     view.stage.append(card);
     Snd.seq([SFX.ding, SFX.done], 120).then(() => { if (view.scr.ok() && fresh) sayText(gemLine(GEMS[si][0])); });
     view.setReplay(() => Snd.seq([SFX.ding, SFX.done], 120));
@@ -884,20 +970,21 @@
   /* ---------- the end: ring this unit's bells ---------- */
   function endPrize(app, L) {
     const T = themeOf(L);
-    const view = shell(app, L, { title: 'Ring the ' + T.bellName + ' bells', view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length + ' gems', onNext() { location.hash = '#/u' + L.unit; }, onBack() { location.hash = base(L); } });
-    const words = shuffle(realWords(L)).slice(0, 5);
+    const view = shell(app, L, { title: 'Ring the ' + bellsWord(T), view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length + ' gems', onNext() { location.hash = '#/u' + L.unit; }, onBack() { location.hash = base(L); } });
+    const words = endWords(L);
     let rung = 0;
-    const endLine = 'You rang every bell! You can read ' + (KIND[L.key] || 'blend') + ' words.';
-    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true },
-      h('img', { src: 'img/u11-zip-frill-cheer.png', alt: 'Zip and Frill cheer' }), h('p', { class: 'u11t-line' }, 'You rang every bell!'));
+    const endLine = 'You rang every ' + bellOne(T) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.';
+    /* When every bell rings, the scene softly changes to Zip and Frill cheering, painted into it. */
+    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + bellOne(T) + '!'));
+    const cheerBg = h('div', { class: 'gt-cheerbg', role: 'img', 'aria-label': 'Zip and Frill cheer', style: T.cheer ? 'background-image:url(' + (wide() ? T.cheer : (T.cheerPhone || T.cheer)) + ')' : '' });
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     words.forEach((w, n) => {
-      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. Ring the ' + w + ' bell', style: '--d:' + (n * 0.15) + 's' },
+      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. Ring the ' + w + ' ' + bellOne(T), style: '--d:' + (n * 0.15) + 's' },
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
       b.addEventListener('click', () => {
         b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
         if (!reduced()) sparkle(b, 6);
-        Snd.play(SFX.ding).then(() => sayText(w));
+        Snd.play(ringSfx(T)).then(() => sayText(w));
         if (b.classList.contains('rung')) return;
         b.classList.add('rung');
         rung++;
@@ -905,17 +992,19 @@
           setTimeout(() => {
             if (!view.scr.ok()) return;
             cheer.hidden = false;
+            cheerBg.classList.add('is-on');
+            if (cheerBg.parentNode) cheerBg.parentNode.classList.add('is-allrung');
             bells.classList.add('gt-allrung');
             confetti(view.screen, T);
-            Snd.seq([SFX.ding, SFX.ding, SFX.done], 160).then(() => sayText(endLine));
+            Snd.seq([ringSfx(T), SFX.ding, SFX.done], 160).then(() => sayText(endLine));
             view.glowNext();
           }, 1300);
         }
       });
       bells.append(b);
     });
-    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, h('p', { class: 'u11t-prompt' }, 'Tap each bell. Read its word.'), bells, cheer));
-    const intro = () => sayText('You got all the gems! Tap each bell and read its word.');
+    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, cheerBg, h('p', { class: 'u11t-prompt' }, 'Tap each ' + bellOne(T) + '. Read its word.'), bells, cheer));
+    const intro = () => sayText('You got all the gems! Tap each ' + bellOne(T) + ' and read its word.');
     view.setReplay(intro);
     Snd.seq([SFX.ding, SFX.done], 160).then(intro);
   }
@@ -944,20 +1033,23 @@
   /* ---------- library rows for these stories ---------- */
   function books() {
     const done = readsDone();
-    return PACK.lessons.filter((L) => THEMES[L.unit] && L.story && L.story.length).map((L) => ({
+    return PACK.lessons.filter((L) => THEMES[L.unit] && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
       id: L.key, title: L.storyTitle, thumb: L.story[0].img, blurb: L.story[0].text, unit: L.unit, href: base(L) + '/story', read: !!done[L.key]
     }));
   }
 
   /* All spoken lines, for tools/build_gt_lines.py. */
   function spoken() {
-    const out = new Set(['Tap the next stop on the trail.', 'Ring the bell!', 'Tap the word that names the picture.', 'Read the word. Tap its blend.',
+    const out = new Set(['Tap the next stop on the trail.', 'Ring the bell!', 'Ring the gong!', 'Tap the word that names the picture.', 'Read the word. Tap its blend.',
+      'Read the word. Tap its vowel.', 'Read the word. Is it a floss word?', 'Read the word. Tap its digraph.',
+      'You got all the gems! Tap each gong and read its word.',
       'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.']);
     Object.keys(THEMES).forEach((u) => out.add(THEMES[u].intro));
     GEMS.forEach((g) => out.add(gemLine(g[0])));
     PACK.lessons.filter((L) => THEMES[L.unit]).forEach((L) => {
+      if (L.key === 'u11') { out.add('You rang every gong! You can read short a words.'); return; }
       out.add(fishQ(L));
-      out.add('You rang every bell! You can read ' + (KIND[L.key] || 'blend') + ' words.');
+      out.add('You rang every ' + bellOne(THEMES[L.unit]) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.');
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
@@ -979,6 +1071,7 @@
       if (pm && IR.u123Step) { if (!IR.u123Step(app, L, pm[1], base(L) + '/practice')) practice(app, L); return; }
       const t = rest.replace(/^trail\/?/, '');
       if (!t) { map(app, L); return; }
+      if (ext(L)) { map(app, L); return; }
       if (t === 'end') { if (hereOf(L) < STOPS.length && !demo() && !PREVIEW_NEXT) { map(app, L); return; } endPrize(app, L); return; }
       if (t === 'bye') { goodbye(app, L); return; }
       const m = /^(\d+)$/.exec(t);
@@ -990,6 +1083,12 @@
       }
       map(app, L);
     },
+    /* Used by js/u11trail.js so the approved Unit 1 short a trail gets the same map, gems and ending. */
+    mapExt(app, key) { const L = lessonOf(key); if (L) map(app, L); },
+    celebrateExt(app, key, si, fresh, after) { const L = lessonOf(key); if (L) celebrate(app, L, si, { fresh: fresh, after: after }); },
+    endExt(app, key) { const L = lessonOf(key); if (L) endPrize(app, L); },
+    cheer(screen) { cheerBuddy(screen); },
+    sidebar(unit, key, here) { const L = key ? lessonOf(key) : null; return THEMES[unit] ? sidebar(THEMES[unit], L, here) : null; },
     books: books,
     spoken: spoken,
     themes: THEMES,
