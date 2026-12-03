@@ -1588,6 +1588,15 @@
       row.addEventListener('click', () => { location.hash = '#/library/' + book.id; });
       list.append(row);
     });
+    /* Unit 2 and later stories come from the gem trails (js/gemtrail.js). */
+    (IR.gemTrail ? IR.gemTrail.books() : []).forEach((book) => {
+      const row = h('button', { class: 'u11t-librow', type: 'button', 'aria-label': book.title + (book.read ? '. Read.' : '. Not read yet.') },
+        h('img', { src: book.thumb, alt: '' }),
+        h('span', null, h('b', null, book.title), h('span', { style: 'display:block;font-weight:400' }, 'Unit ' + book.unit + '. ' + book.blurb)),
+        book.read ? h('span', { class: 'u11t-check' }, icon('check')) : h('span'));
+      row.addEventListener('click', () => { location.hash = book.href; });
+      list.append(row);
+    });
     view.stage.append(list);
     view.setReplay(() => {});
   }
