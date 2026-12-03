@@ -237,15 +237,11 @@
   .gt-cheerscene .gt-gemspot{width:14rem;height:9rem}
   .gt-cheerscene .u11t-line{width:14rem;text-align:center}
 }
-.gt-bells{transition:transform .9s ease}
-.gt-endcard.is-allrung .gt-bells{transform:scale(.6);transform-origin:50% 0}
-.gt-endcard.is-allrung>.u11t-prompt{visibility:hidden;height:0;margin:0;padding:0}
 
 /* Unit 1 short a games get the same painted buddy cheer */
 .u11trail .gt-buddy-say{border-color:#CD7F32}
-/* Story question: Frill's painted vignette a little bigger, end bells clear of the cheering pair */
+/* Story question: Frill's painted vignette a little bigger */
 .u11t-who.gt-whov{height:5.6rem!important;width:5.6rem!important}
-.gt-endcard.is-allrung .gt-bells{transform:scale(.52)}
 /* Labels near the board edge stay on the board */
 .gt-stoplabel.is-left{left:-.4rem;transform:translate(0,.35rem)}
 .gt-stoplabel.is-right{left:auto;right:-.4rem;transform:translate(0,.35rem)}
@@ -255,3 +251,38 @@
 .u11t-librow img{width:6rem;height:4rem;object-fit:cover;border-radius:.6rem}
 /* Wide screens: the buddy cheers from the bottom corner, never over an answer */
 @media (min-width:900px){.gt-buddy{bottom:.4rem;right:.8rem}.gt-buddy img{height:clamp(5rem,13vh,7rem)!important}}
+
+/* Feedback ('Yes. flag') has its own strip, never tucked under the '1 of 6' counter */
+.gtrail .u11t-stage:has(> .u11t-status){flex-direction:column;align-items:center;padding-bottom:.1rem}
+.gtrail .u11t-stage:has(> .u11t-status) > .u11t-card{flex:1 1 auto;min-height:0;width:min(100%,100%)}
+.gtrail .u11t-stage > .u11t-status{
+  flex:none;width:100%;min-height:1.8rem;margin:0;padding:.2rem .5rem .35rem;
+  background:#FFF8E7;font:700 1.15rem/1.25 Andika,sans-serif;color:#2B2540;text-align:center;z-index:4
+}
+
+/* After every bell is rung: bells stay large along the top, the painted pair cheers below */
+.gt-endcard.is-allrung{justify-content:flex-start!important;padding-top:.5rem!important}
+.gt-endcard.is-allrung > .u11t-prompt{visibility:hidden;height:0;margin:0;padding:0}
+.gt-endcard.is-allrung .gt-bells{flex:none;transform:none;z-index:2}
+.gt-endcard.is-allrung .gt-bellcheer{margin-top:auto;margin-bottom:.45rem}
+@media (min-width:900px){
+  /* Desktop: large bells and the cheer line stay up top; the pair fills the space below, covering the trail Frill. */
+  .gt-endcard.is-allrung{background-position:center 8%!important}
+  .gt-endcard.is-allrung .gt-bellcheer{margin-top:auto;margin-bottom:.4rem;z-index:3}
+  .gt-endcard.is-allrung .gt-cheerbg{
+    top:40%;
+    background-size:cover;
+    background-position:center 56%;
+    background-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
+  }
+}
+@media (max-width:640px){
+  /* Five bells must all stay on the phone card, still clearly bigger than the old shrunk row. */
+  .gt-endcard .gt-bells{gap:.18rem;flex-wrap:nowrap;width:100%;max-width:100%;box-sizing:border-box}
+  .gt-endcard .gt-bell{flex:1 1 0;min-width:0;padding:.18rem .06rem .12rem!important}
+  .gt-endcard .gt-bell img{width:100%!important;max-width:3.5rem;height:auto}
+  .gt-endcard .gt-bell .u11t-bellword{font-size:clamp(.95rem,4.2vw,1.2rem)}
+  .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
+}

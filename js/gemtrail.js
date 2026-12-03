@@ -547,7 +547,8 @@
         const after = o.after ? o.after(item) : sayText(ans);
         Promise.resolve(after).then(() => { if (!moved && view.scr.ok()) view.auto(650, go); });
       });
-      view.stage.append(body);
+      /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
+      view.stage.append(body, status);
       const speak = () => (o.speak ? o.speak(item) : sayText(item.answer));
       view.setReplay(speak);
       speak();
@@ -707,7 +708,7 @@
         drawTiles();
         view.stage.append(h('div', { class: 'u11t-card u11t-build' }, pic(b.word),
           h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(b.word), 'Hear the word'), h('p', { class: 'u11t-prompt' }, 'Build the word you hear.')),
-          slots, row, status));
+          slots, row), status);
         view.setReplay(() => sayText(b.word));
         sayText(b.word);
       }
@@ -858,7 +859,7 @@
       }, true);
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
-        row, status));
+        row), status);
       view.setReplay(() => sayText(q.q));
       sayText(q.q);
     }
