@@ -214,7 +214,7 @@ window.IR_FOUNDATION_VOICE = {
   "don": "audio/fw_don.mp3",
   "dot": "audio/fw_dot.mp3",
   "dug": "audio/fw_dug.mp3",
-  "egg": "audio/fw_egg.mp3",
+  "elephant": "audio/fw_elephant.mp3",
   "fan": "audio/fw_fan.mp3",
   "fat": "audio/fw_fat.mp3",
   "fig": "audio/fw_fig.mp3",

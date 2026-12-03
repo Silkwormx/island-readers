@@ -347,7 +347,7 @@ TEAMS = [
         "exclusive": ["hat", "rat", "lap", "rat", "hat", "lap"],
         "families": [("-at", ["hat", "rat", "sat", "mat"]), ("-ap", ["lap", "map", "nap", "tap"]), ("-og", ["log", "dog", "hog"]), ("-ip", ["rip", "lip", "sip", "tip"])],
         "contrasts": [("l", "i", ["l", "i", "l", "l", "i", "l"]), ("l", "t", ["l", "t", "l", "t", "t", "l"]), ("h", "n", ["h", "n", "h", "h", "n", "h"])],
-        "plurals": [("hat", "hats", os.path.join(OBJ, "hen.jpg")), ("log", "logs", os.path.join(OBJ, "leaf.jpg")), ("web", "webs", os.path.join(OBJ, "web.jpg"))],
+        "plurals": [("hat", "hats", os.path.join(OBJ, "hat.jpg")), ("log", "logs", os.path.join(OBJ, "log.jpg")), ("web", "webs", os.path.join(OBJ, "web.jpg"))],
         "mixed": ["hat", "rat", "lap", "log", "pet", "ran", "wet", "sip"],
     },
 ]
@@ -446,7 +446,7 @@ def team1_review():
 
 
 if __name__ == "__main__":
-    icons()
+    # icons() drew flat clip-art objects; the painted ones in foundation/img/objects replace them (Dec 4, 2026)
     for team in TEAMS:
         build_team(team)
     team1_review()

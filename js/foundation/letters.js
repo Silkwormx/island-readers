@@ -70,7 +70,7 @@
       strokes: [{ d: 'M72 78 C72 50 26 48 26 76 C26 104 72 106 72 78', nx: 84, ny: 58 }, { d: 'M72 62 L72 124 C72 140 36 140 32 122', nx: 90, ny: 50 }] },
     { id: 'b', name: 'b', nameSay: 'bee', sound: '/b/', soundSay: 'b, ball', word: 'ball', cue: 'b as in ball', where: 'start',
       strokes: [{ d: 'M34 26 L34 116', nx: 16, ny: 20 }, { d: 'M34 62 C34 44 86 44 86 76 C86 108 34 108 34 80', nx: 52, ny: 38 }] },
-    { id: 'e', name: 'e', nameSay: 'ee', sound: '/e/', soundSay: 'eh, egg', word: 'egg', cue: 'e as in egg', where: 'start',
+    { id: 'e', name: 'e', nameSay: 'ee', sound: '/e/', soundSay: 'eh, elephant', word: 'elephant', cue: 'e as in elephant', where: 'start',
       strokes: [{ d: 'M30 74 L80 74', nx: 16, ny: 60 }, { d: 'M78 74 C78 46 24 44 24 76 C24 108 76 114 82 94', nx: 90, ny: 62 }] },
     { id: 'k', name: 'k', nameSay: 'kay', sound: '/k/', soundSay: 'k, kite', word: 'kite', cue: 'k as in kite', where: 'start',
       strokes: [{ d: 'M36 26 L36 116', nx: 18, ny: 20 }, { d: 'M78 48 L42 76 L80 116', nx: 90, ny: 38 }] },
@@ -141,7 +141,7 @@
     u: { chant: 'Up goes the umbrella, /u/ /u/ /u/.', action: 'Lift the umbrella a little.' },
     g: { chant: 'Goat gulps, /g/ /g/ /g/.', action: 'Gulp once.' },
     b: { chant: 'Bounce the ball, /b/ /b/ /b/.', action: 'Press your lips, then pop.' },
-    e: { chant: 'Edge of the egg, /e/ /e/ /e/.', action: 'Smile and say /e/.' },
+    e: { chant: 'Elephants exit the elevator! /e/ /e/ /e/.', action: 'Smile a little and say /e/.' },
     k: { chant: 'Kick the kite, /k/ /k/ /k/.', action: 'A small kick.' },
     h: { chant: 'Huff on the hat, /h/ /h/ /h/.', action: 'Huff on your hand.' },
     r: { chant: 'Rat runs, /r/ /r/ /r/.', action: 'Make a little engine.' },
@@ -931,7 +931,7 @@
     u: [{ src: 'foundation/img/letters/u_umbrella.jpg', name: 'umbrella' }],
     g: [{ src: 'foundation/img/letters/g_gogo_goat.jpg', name: 'goat' }],
     b: [{ src: 'foundation/img/letters/b_bani_ball.jpg', name: 'ball' }, { src: 'foundation/img/objects/bed.jpg', name: 'bed' }],
-    e: [{ src: 'foundation/img/letters/e_egg.jpg', name: 'egg' }, { src: 'foundation/img/letters/e_eto_turtle_egg.jpg', name: 'egg' }],
+    e: [{ src: 'foundation/img/letters/e_elephant.jpg', name: 'elephant' }],
     k: [{ src: 'foundation/img/letters/k_kiko_kite.jpg', name: 'kite' }, { src: 'foundation/img/objects/key.jpg', name: 'key' }],
     h: [{ src: 'foundation/img/letters/h_hana_hat.jpg', name: 'hat' }, { src: 'foundation/img/objects/hen.jpg', name: 'hen' }],
     r: [{ src: 'foundation/img/letters/r_ruri_robin.jpg', name: 'robin' }, { src: 'foundation/img/objects/rat.jpg', name: 'rat' }],
@@ -1026,8 +1026,8 @@
     pot: 'foundation/img/objects/pot.jpg', top: 'foundation/img/objects/top.jpg', dot: 'foundation/img/objects/dot.jpg',
     cup: 'foundation/img/objects/cup.jpg', pup: 'foundation/img/objects/pup.jpg', sun: 'foundation/img/objects/sun.jpg',
     bag: 'foundation/img/objects/bag.jpg', bed: 'foundation/img/objects/bed.jpg', pen: 'foundation/img/objects/pen.jpg',
-    hen: 'foundation/img/objects/hen.jpg', rat: 'foundation/img/objects/rat.jpg', hat: 'foundation/img/story/single-hat.jpg',
-    log: 'foundation/img/story/single-log.jpg', web: 'foundation/img/objects/web.jpg', jam: 'foundation/img/objects/jam.jpg',
+    hen: 'foundation/img/objects/hen.jpg', rat: 'foundation/img/objects/rat.jpg', hat: 'foundation/img/objects/hat.jpg',
+    log: 'foundation/img/objects/log.jpg', web: 'foundation/img/objects/web.jpg', jam: 'foundation/img/objects/jam.jpg',
     jet: 'foundation/img/objects/jet.jpg', van: 'foundation/img/story/single-van.jpg', yam: 'foundation/img/story/single-yam.jpg',
     fox: 'foundation/img/objects/fox.jpg', six: 'foundation/img/objects/six.jpg', vet: 'foundation/img/objects/vet.jpg',
     jug: 'foundation/img/objects/jug.jpg', yak: 'foundation/img/objects/yak.jpg'
@@ -2211,7 +2211,7 @@
     o: 'foundation/img/letters/o_ollie_octopus.jpg', d: 'foundation/img/letters/d_dai_dog.jpg',
     c: 'foundation/img/letters/c_coco_crab.jpg', u: 'foundation/img/letters/u_umbrella.jpg',
     g: 'foundation/img/letters/g_gogo_goat.jpg', b: 'foundation/img/letters/b_bani_ball.jpg',
-    e: 'foundation/img/letters/e_egg.jpg', k: 'foundation/img/letters/k_kiko_kite.jpg',
+    e: 'foundation/img/letters/e_elephant.jpg', k: 'foundation/img/letters/k_kiko_kite.jpg',
     h: 'foundation/img/letters/h_hana_hat.jpg', r: 'foundation/img/letters/r_ruri_robin.jpg',
     l: 'foundation/img/letters/l_lili_lily.jpg', w: 'foundation/img/letters/w_wawa_wave.jpg',
     j: 'foundation/img/letters/j_jojo_jellyfish.jpg', y: 'foundation/img/letters/y_yumi_purple_yam.jpg',
@@ -3155,49 +3155,46 @@
         { label: 'Day 1', page: 1 },
         { label: 'Day 2', page: 33 },
         { label: 'Day 3', page: 88 },
-        { label: 'Day 4', page: 122 },
-        { label: 'Day 5', page: 152 }
+        { label: 'Bonus Practice', page: 122 }
       ]
     },
     g2: {
       images: 'materials/team2/slides/',
       pdf: 'foundation/slides/Learn_the_Letters_Team2.pdf',
+      /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
         { label: 'Day 1', page: 3 },
-        { label: 'Day 2', page: 31 },
-        { label: 'Day 3', page: 59 },
-        { label: 'Day 4', page: 101 },
-        { label: 'Day 5', page: 137 }
+        { label: 'Day 2', page: 26 },
+        { label: 'Day 3', page: 46 },
+        { label: 'Bonus Practice', page: 68 }
       ]
     },
     g3: {
       images: 'materials/team3/slides/',
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 40 },
-        { label: 'Day 3', page: 74 },
-        { label: 'Day 4', page: 110 },
-        { label: 'Day 5', page: 143 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 43 },
+        { label: 'Bonus Practice', page: 78 }
       ]
     },
     g4: {
       images: 'materials/team4/slides/',
+      /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 41 },
-        { label: 'Day 3', page: 75 },
-        { label: 'Day 4', page: 111 },
-        { label: 'Day 5', page: 144 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 54 },
+        { label: 'Bonus Practice', page: 84 }
       ]
     },
     g5: {
       images: 'materials/team5/slides/',
       days: [
         { label: 'Day 1', page: 5 },
-        { label: 'Day 2', page: 41 },
-        { label: 'Day 3', page: 74 },
-        { label: 'Day 4', page: 112 },
-        { label: 'Day 5', page: 145 }
+        { label: 'Day 2', page: 28 },
+        { label: 'Day 3', page: 42 },
+        { label: 'Bonus Practice', page: 79 }
       ]
     },
     g6: {
@@ -3668,7 +3665,7 @@
     fetch(deck.images + 'manifest.json').then((res) => res.json()).then((data) => {
       if (data && data.count) total = data.count;
       if (data && data.days && data.days.length) {
-        days = data.days.map((day) => ({ day: day.day, start: day.start, end: day.end, label: 'Day ' + day.day }));
+        days = data.days.map((day) => ({ day: day.day, start: day.start, end: day.end, label: day.label || ('Day ' + day.day) }));
         paintDays();
         mountMenu();
       }
