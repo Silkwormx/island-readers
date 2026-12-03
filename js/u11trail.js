@@ -84,8 +84,8 @@
   ];
   const STOPS = [
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['concept', 'hear', 'twist'] },
-    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_coral.webp', gemName: 'coral', beats: ['buildword'] },
-    { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent'] },
+    /* Dec 4, 2026: no coral gem. Build a word now opens the amber stop, so the trail has 8 gems. */
+    { id: 'pics', name: 'Build and read', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['buildword', 'picsent'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book'], book: 'map-pan' },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
@@ -231,6 +231,23 @@
   }
   function badge(n) { return IR.numBadge(n); }
   function demo() { return !!(IR.DEMO_UNLOCK_ALL); }
+  /* One-time move from the 9-stop trail (with coral at stop 2) to the 8-stop trail. */
+  (function migrate() {
+    try {
+      if (localStorage.getItem('ir_u11_v2')) return;
+      const old = JSON.parse(localStorage.getItem(PROG_KEY) || '[]');
+      if (Array.isArray(old) && old.length) {
+        const out = [];
+        old.forEach((i) => {
+          if (i === 1) return;
+          const n = i > 1 ? i - 1 : i;
+          if (out.indexOf(n) < 0) out.push(n);
+        });
+        localStorage.setItem(PROG_KEY, JSON.stringify(out));
+      }
+      localStorage.setItem('ir_u11_v2', '1');
+    } catch (e) { /* ignore */ }
+  })();
   function load() {
     let gems = [];
     let moveFrom = null;
@@ -379,14 +396,14 @@
   function pts() {
     if (!trailWide()) {
       return [
-        { x: 34, y: 90 }, { x: 68, y: 80 }, { x: 32, y: 70 }, { x: 70, y: 60 }, { x: 30, y: 50 },
-        { x: 68, y: 40 }, { x: 32, y: 30 }, { x: 66, y: 21 }, { x: 36, y: 13 }, { x: 64, y: 6 }
+        { x: 34, y: 90 }, { x: 68, y: 79 }, { x: 32, y: 68 }, { x: 70, y: 57 }, { x: 30, y: 46 },
+        { x: 68, y: 35 }, { x: 32, y: 24 }, { x: 66, y: 14 }, { x: 50, y: 6 }
       ];
     }
     /* Horizontal W from 00a064b: across the banyan, gem at the lower left. */
     return [
-      { x: 8, y: 74 }, { x: 17, y: 40 }, { x: 27, y: 76 }, { x: 37, y: 38 }, { x: 47, y: 78 },
-      { x: 57, y: 36 }, { x: 67, y: 76 }, { x: 77, y: 38 }, { x: 87, y: 72 }, { x: 94, y: 32 }
+      { x: 8, y: 74 }, { x: 19, y: 40 }, { x: 30, y: 76 }, { x: 41, y: 38 }, { x: 52, y: 78 },
+      { x: 63, y: 36 }, { x: 74, y: 76 }, { x: 85, y: 40 }, { x: 94, y: 70 }
     ];
   }
   function controlsFor(list) {
