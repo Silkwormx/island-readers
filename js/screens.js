@@ -37,17 +37,17 @@
     if (typeof up !== 'string' || !up) return 'Back';
     /* Unit hubs are #/u1, #/u5, #/island3, and the like. Lesson trails are #/u1/u11. */
     if (/^#\/u\d+$/.test(up) || up === '#/island3' || up === '#/nk' || up === '#/foundation') return 'Back to Unit';
-    if (/^#\/u\d+\//.test(up) || /^#\/(island3|nk)\//.test(up)) return 'Back to Trail';
+    if (/^#\/u\d+\//.test(up) || /^#\/(island3|nk)\//.test(up) || /^#\/foundation\//.test(up)) return 'Back to Trail';
     return 'Back';
   }
   function backButton(up, label) {
     const lab = label || backLabel(up);
     return h('button', { class: 'back homebtn pageback', type: 'button', 'aria-label': lab, onclick: () => { Snd.stop(); if (typeof up === 'function') up(); else location.hash = up; } }, icon('back'), h('span', null, lab));
   }
-  function pageNav(up) {
+  function pageNav(up, label) {
     /* Unit pages get a clear Home. Lesson, trail, and game pages never show Home. */
     if (up === '#/home') return h('div', { class: 'pagenav' }, homeButton());
-    return h('div', { class: 'pagenav' }, backButton(up));
+    return h('div', { class: 'pagenav' }, backButton(up, label));
   }
   /* Day starts are the title slides in each image deck. Unit 5 has no day slides. */
   const WEEK_DAYS = {

@@ -596,3 +596,5 @@
 /* One return button: the extra bottom "Back" that only repeated it is hidden (a story keeps its page-back button). */
 .screen.has-stdback:not(:has(.activity.story)) .lesson-nav .menulink,
 .screen.has-stdback:not(:has(.activity.story)) .lesson-nav .ir-back{display:none}
+/* With the bottom Back hidden, the Next pill keeps a full 44px tap target. */
+.screen.has-stdback .lesson-nav .btn.next{min-height:44px}
