@@ -52,9 +52,10 @@ FIND_CORRECT = r"""
     want = m ? m[1].toLowerCase() : null;
   } else if (game === 'build') {
     const shown = answers.map(b => b.dataset.w);
-    const item = (L && L.build || []).find(b => shown.indexOf(b.a) >= 0 || shown.indexOf(b.altA) >= 0);
-    const step0 = shown.every(w => w === (item && item.a) || w === (item && item.altA));
-    want = item ? (shown.indexOf(item.a) >= 0 && shown.indexOf(item.b) < 0 ? item.a : (shown.indexOf(item.b) >= 0 ? item.b : item.a)) : shown[0];
+    const setEq = (a, pair) => a.length === 2 && pair && a.indexOf(pair[0]) >= 0 && a.indexOf(pair[1]) >= 0;
+    const item = (L && L.build || []).find(b => setEq(shown, [b.a, b.altA]) || setEq(shown, [b.b, b.altB]));
+    const onStart = item && setEq(shown, [item.a, item.altA]);
+    want = item ? (onStart ? item.a : item.b) : shown[0];
   } else if (game === 'story') {
     // pick later in JS if we can; here just first choice, we'll try all if needed
     want = answers[0] && answers[0].dataset.w;
