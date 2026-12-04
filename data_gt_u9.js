@@ -45,6 +45,7 @@
        "mode": "I do",
        "audio": "u9g_p_u91_m1",
        "word": "car",
+       "mouth": "foundation/img/mouths/mouth_a.jpg",
        "chips": [
         "cat",
         "car"
@@ -1673,6 +1674,7 @@
        "mode": "I do",
        "audio": "u9g_p_u94_m1",
        "word": "bird",
+       "mouth": "foundation/img/mouths/mouth_r.jpg",
        "chips": [
         "bid",
         "bird"
