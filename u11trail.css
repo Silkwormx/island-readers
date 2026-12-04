@@ -129,16 +129,17 @@ body:not(.teach) .u11t-rec{display:none}
 .u11t-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;width:100%}
 .u11t-choices{display:flex;flex-direction:column;align-items:stretch;gap:.7rem;width:min(100%,24rem)}
 .u11t-choice{
-  position:relative;width:100%;min-height:6.2rem;padding:.7rem 1rem .55rem 2.8rem;border-radius:1.1rem;border:4px solid #2B2540;
-  background:#fff;font:700 2.35rem/1.1 Andika,sans-serif;color:#2B2540;cursor:pointer
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-height:6.4rem;padding:.5rem .75rem 3.35rem;border-radius:1.1rem;border:4px solid #2B2540;
+  background:#fff;font:700 2.35rem/1.1 Andika,sans-serif;color:#2B2540;cursor:pointer;text-align:center;box-sizing:border-box
 }
 .u11trail .irnum{
-  position:absolute;top:-.55rem;left:-.35rem;z-index:2;pointer-events:none;
-  width:2.4rem;height:2.4rem;font-size:1.45rem;border-width:3px;box-shadow:0 2px 0 #2B2540
+  position:absolute;left:50%;bottom:.28rem;top:auto;right:auto;transform:translateX(-50%);z-index:2;pointer-events:none;
+  width:2.7rem;height:2.7rem;font-size:1.6rem;border-width:3px;box-shadow:0 2px 0 #2B2540
 }
 .u11t-choice .a{color:#C95A10}
 .u11t-choice.right{background:#E5F6EC;border-color:#2E9E6B}
-.u11t-sortbtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem;padding:.4rem .45rem .45rem;min-height:0}
+.u11t-sortbtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;padding:.4rem .45rem 3.35rem;min-height:0}
 .u11t-sortbtn img{width:auto;max-width:100%;height:min(22vh,10rem);object-fit:contain;object-position:center bottom;border-radius:.7rem;border:0;background:transparent}
 .u11t-choice.nudge{animation:u11nudge .35s}
 @keyframes u11nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -168,7 +169,9 @@ body:not(.teach) .u11t-rec{display:none}
 /* Yes / No */
 .u11t-yn{display:flex;gap:.7rem;justify-content:center;width:100%}
 .u11t-yes,.u11t-no{
-  position:relative;width:8.4rem;height:6.6rem;border-radius:.7rem;border:4px solid #1d3b2c;color:#fff;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:8.4rem;height:auto;min-height:7.2rem;padding:.4rem .5rem 3.3rem;box-sizing:border-box;
+  border-radius:.7rem;border:4px solid #1d3b2c;color:#fff;
   font:700 2rem/1 Andika,sans-serif;cursor:pointer
 }
 .u11t-yes{background:#2E9E6B}
@@ -269,7 +272,7 @@ body:not(.teach) .u11t-rec{display:none}
 .u11trail[data-view="hear"] .u11t-choices,
 .u11trail[data-view="fill"] .u11t-choices{flex:1 1 auto;min-height:0;align-self:stretch}
 .u11trail[data-view="hear"] .u11t-choice,
-.u11trail[data-view="fill"] .u11t-choice{flex:1 1 0;min-height:6.6rem}
+.u11trail[data-view="fill"] .u11t-choice{flex:1 1 0;min-height:7.2rem}
 @media (min-width:900px){
   .u11t-map{background-image:url("img/u11-forest-wide.jpg");background-position:center 60%}
   .u11t-celebrate{background-image:url("img/u11-forest-wide.jpg");background-position:center 55%}
@@ -279,13 +282,13 @@ body:not(.teach) .u11t-rec{display:none}
   .u11trail .acttitle{font-size:clamp(1.7rem,4.2vh,2.35rem);line-height:1.15;padding-bottom:.15rem}
   .u11t-line{font-size:clamp(2.2rem,5.4vh,3.6rem)}
   .u11t-prompt{font-size:clamp(1.45rem,3.2vh,2rem)}
-  .u11t-choice{width:auto;min-width:0;flex:1 1 0;min-height:clamp(6.4rem,16vh,9.5rem);font-size:clamp(2.2rem,4.6vh,3.1rem);padding:.8rem 1rem .6rem 3.2rem}
+  .u11t-choice{width:auto;min-width:0;flex:1 1 0;min-height:clamp(8.4rem,18vh,11rem);font-size:clamp(2.2rem,4.6vh,3.1rem);padding:.7rem 1rem 4.55rem}
   .u11trail[data-view="hear"] .u11t-choice,
   .u11trail[data-view="fill"] .u11t-choice{min-height:clamp(8.5rem,22vh,13rem);font-size:clamp(2.6rem,5.6vh,3.8rem)}
   .u11t-spk{width:6.4rem;height:6.4rem}
   .u11t-spk .ico{width:2.7rem;height:2.7rem}
-  .u11trail .irnum{width:3.1rem;height:3.1rem;font-size:1.85rem}
-  .u11t-yes,.u11t-no{width:14rem;height:9rem;font-size:2.8rem}
+  .u11trail .irnum{width:3.8rem;height:3.8rem;font-size:2.25rem;border-width:4px;top:auto;left:50%;bottom:.35rem;transform:translateX(-50%)}
+  .u11t-yes,.u11t-no{width:14rem;height:auto;min-height:10.4rem;padding:.55rem .7rem 4.55rem;font-size:2.8rem}
   .u11trail .u11t-nav .ir-btn{flex:0 1 auto;min-width:12rem;max-width:none;height:4.6rem;min-height:4.6rem;font-size:1.7rem}
   .u11t-unit,.u11t-home{height:3.4rem;font-size:1.3rem;padding:0 1rem}
   .u11t-slot{min-width:7.2rem;height:7.2rem;font-size:3.8rem}
@@ -296,7 +299,7 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-pics{width:min(100%,40rem)}
   .u11t-pichit img{height:82%}
   .u11-build .u11t-choices{width:100%}
-  .u11-build .u11t-choice{min-height:clamp(5.6rem,14vh,8.2rem)}
+  .u11-build .u11t-choice{min-height:clamp(8.2rem,16vh,10.5rem)}
   .u11-satchel .satchel-art{max-height:min(32vh,15rem);max-width:min(70%,42rem)}
   .u11-scene{width:min(100%,40rem);max-height:min(28vh,13rem)}
   .u11trail[data-view="buildword"] .u11t-stage{padding-top:.7rem}
@@ -305,7 +308,7 @@ body:not(.teach) .u11t-rec{display:none}
 }
 @media (max-height:740px){
   .u11t-pose,.u11t-cast{height:6.2rem}
-  .u11t-yes,.u11t-no{width:5.6rem;height:5.6rem}
+  .u11t-yes,.u11t-no{width:6.6rem;height:auto;min-height:7.4rem;padding:.3rem .35rem 3.2rem}
   .u11t-pichit{min-height:4.4rem}
   .u11t-pichit img,.u11t-pichit .u11t-svg{height:3.6rem}
   .u11t-bells{height:4.6rem}
@@ -315,9 +318,9 @@ body:not(.teach) .u11t-rec{display:none}
   .u11trail .acttitle{font-size:1.7rem}
   .u11t-line{font-size:clamp(1.8rem,4.6vh,2.6rem)}
   .u11t-prompt{font-size:1.35rem}
-  .u11t-choice{min-height:clamp(5.2rem,14vh,7.2rem);font-size:clamp(1.8rem,4vh,2.4rem)}
+  .u11t-choice{min-height:clamp(7.8rem,16vh,9.5rem);font-size:clamp(1.8rem,4vh,2.4rem)}
   .u11trail[data-view="hear"] .u11t-choice,
-  .u11trail[data-view="fill"] .u11t-choice{min-height:clamp(6.4rem,18vh,9rem);font-size:clamp(2rem,4.4vh,2.8rem)}
+  .u11trail[data-view="fill"] .u11t-choice{min-height:clamp(8rem,18vh,10rem);font-size:clamp(2rem,4.4vh,2.8rem)}
   .u11t-scene,.u11t-pic{max-height:20vh}
   .u11t-book .u11t-scene{max-height:40vh}
   .u11t-sortbtn img{height:min(28vh,12rem)}
@@ -338,7 +341,7 @@ body:not(.teach) .u11t-rec{display:none}
 @media (max-width:899px){
   .u11-build{justify-content:flex-start;gap:.55rem;padding-top:.15rem}
   .u11-build .u11t-line{flex:none;margin:.15rem 0 .05rem}
-  .u11-build .u11t-choice{min-height:4.8rem}
+  .u11-build .u11t-choice{min-height:6.8rem}
   .u11-satchel .satchel-art{max-height:20vh;max-width:min(70vw,14rem)}
 }
 @media (min-width:900px){
@@ -347,13 +350,13 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-page{width:auto;max-width:100%}
   .u11t-book .u11t-scene{max-width:80vw;max-height:62vh}
   .u11trail[data-view="picsent"] .u11t-pic,
-  .u11trail[data-view="picsent"] .u11t-scene{flex:0 0 auto;max-width:min(78vw,62rem);max-height:48vh}
-  .u11trail[data-view="picsent"] .u11t-choice{min-height:clamp(5rem,12vh,7rem)}
+  .u11trail[data-view="picsent"] .u11t-scene{flex:0 0 auto;max-width:min(78vw,62rem);max-height:32vh}
+  .u11trail[data-view="picsent"] .u11t-choice{min-height:clamp(8rem,14vh,9rem)}
   .u11-build{gap:.85rem}
   .u11-build .u11t-line{flex:none;position:relative;z-index:2;background:#FFF8E7;padding:.05rem .5rem}
   .u11-satchel .satchel-art{max-width:min(38vh,18rem);max-height:min(38vh,18rem)}
   .u11trail[data-view="buildword"] .u11t-prompt{font-size:clamp(2rem,4.6vh,3rem);margin:.2rem 0 .45rem}
-  .u11trail[data-view="buildword"] .u11t-choice{min-height:clamp(8.2rem,22vh,13rem);font-size:clamp(3.2rem,7vh,4.8rem)}
+  .u11trail[data-view="buildword"] .u11t-choice{min-height:clamp(8rem,16vh,9.2rem);font-size:clamp(3.2rem,7vh,4.8rem)}
   .u11trail[data-view="buildword"] .u11t-slot{min-width:clamp(7.4rem,16vh,11rem);height:clamp(7.4rem,16vh,11rem);font-size:clamp(3.6rem,8vh,5.4rem)}
 }
 @media (max-height:740px) and (min-width:900px){
@@ -440,9 +443,9 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 /* Next glows softly once a page has been read */
 .u11trail .u11t-nav .ir-forward.u11t-ready{border-color:#F28C00;background:#FFF1DC;box-shadow:0 0 0 4px rgba(242,140,0,.3)}
 /* Big pictures on every word or sentence screen */
-.u11t-pic.u11t-bigpic{max-height:min(40vh,20rem);max-width:min(100%,36rem)}
+.u11t-pic.u11t-bigpic{max-height:min(32vh,16rem);max-width:min(100%,36rem)}
 .u11t-picsent .u11t-choices{flex:0 0 auto}
-.u11t-picsent .u11t-choice{min-height:4.6rem}
+.u11t-picsent .u11t-choice{min-height:6.6rem}
 .u11t-build .u11t-pic{max-height:min(26vh,12rem)}
 .u11t-itempic{max-height:min(20vh,9rem)!important}
 .u11t-ask{display:flex;align-items:center;justify-content:center;gap:.6rem}
@@ -458,7 +461,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-concept .u11t-pose{height:clamp(8rem,32vh,15rem)}
 /* Ring the bells */
 .u11t-belltap{height:auto;gap:.6rem;flex-wrap:wrap}
-.u11t-bell{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .6rem .4rem;border:3px solid #2B2540;border-radius:1rem;background:#fff;cursor:pointer;font:700 1.6rem/1 Andika,sans-serif;color:#2B2540}
+.u11t-bell{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.45rem .55rem 3.3rem;border:3px solid #2B2540;border-radius:1rem;background:#fff;cursor:pointer;font:700 1.6rem/1 Andika,sans-serif;color:#2B2540;box-sizing:border-box}
 .u11t-bell img{width:clamp(3.4rem,9vh,5.2rem);height:auto;transform-origin:50% 0;animation:none!important}
 .u11t-bell.ring img{animation:u11ring .5s ease-in-out 2!important}
 .u11t-bell.rung{background:#FFF1DC;border-color:#F28C00}
@@ -466,10 +469,10 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-bellcheer[hidden]{display:none}
 .u11t-bellcheer img{height:clamp(6rem,22vh,10rem);width:auto}
 @media (min-width:900px){
-  .u11t-pic.u11t-bigpic{max-height:min(42vh,24rem);max-width:min(92%,52rem)}
-  .u11t-picsent .u11t-choice{min-height:clamp(4.8rem,11vh,6.4rem)}
+  .u11t-pic.u11t-bigpic{max-height:min(28vh,16rem);max-width:min(92%,44rem)}
+  .u11t-picsent .u11t-choice{min-height:clamp(8rem,14vh,9rem)}
   .u11t-askrow .u11t-sortbtn img{height:min(30vh,14rem)}
-  .u11t-bell{font-size:2rem;padding:.6rem .9rem .5rem}
+  .u11t-bell{font-size:2rem;padding:.55rem .9rem 4.55rem}
 }
 .u11t-hwmark{font-size:.62em;font-weight:700}
 .u11t-buildrow{display:flex;align-items:center;justify-content:center;gap:1rem;flex:0 1 auto;min-height:0}
@@ -480,23 +483,23 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-concept .u11t-letter{font-size:clamp(6rem,24vh,11rem)}
 .u11trail[data-view="fill"] .u11t-picsent .u11t-choices,
 .u11trail[data-view="picsent"] .u11t-picsent .u11t-choices{flex:0 0 auto}
-.u11t-picsent .u11t-bigpic{flex:0 1 auto;min-height:8rem}
+.u11t-picsent .u11t-bigpic{flex:0 1 auto;min-height:0}
 @media (min-width:900px){
   .u11trail[data-view="fill"] .u11t-picsent .u11t-choice,
-  .u11trail[data-view="picsent"] .u11t-picsent .u11t-choice{min-height:clamp(4.8rem,11vh,6.6rem);font-size:clamp(2.2rem,4.6vh,3.1rem)}
+  .u11trail[data-view="picsent"] .u11t-picsent .u11t-choice{min-height:clamp(8rem,14vh,9rem);font-size:clamp(2.2rem,4.6vh,3.1rem)}
   .u11trail[data-view="buildword"] .u11t-prompt{font-size:clamp(1.5rem,3.4vh,2.2rem);margin:0}
-  .u11trail[data-view="buildword"] .u11t-choice{min-height:clamp(5.4rem,13vh,8rem);font-size:clamp(2.8rem,6vh,4rem)}
+  .u11trail[data-view="buildword"] .u11t-choice{min-height:clamp(8rem,14vh,9.2rem);font-size:clamp(2.8rem,6vh,4rem)}
   .u11trail[data-view="buildword"] .u11t-slot{min-width:clamp(5.4rem,12vh,8rem);height:clamp(5.4rem,12vh,8rem);font-size:clamp(3rem,6.5vh,4.4rem)}
   .u11t-sortword{font-size:clamp(3rem,9vh,5rem)}
 }
 @media (max-width:899px){
   .u11t-picsent .u11t-choices{flex-direction:row}
-  .u11t-picsent .u11t-choice{min-height:4.2rem;font-size:1.9rem;padding:.5rem .4rem .4rem 2.2rem}
-  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice{flex:1 1 0;min-height:4.2rem}
+  .u11t-picsent .u11t-choice{min-height:6.6rem;font-size:1.9rem;padding:.4rem .4rem 3.3rem}
+  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice{flex:1 1 0;min-height:6.6rem}
   .u11t-card.u11t-picsent{width:100%}
   .u11t-pic.u11t-bigpic{max-height:34vh;max-width:100%}
   .u11t-build .u11t-choices{flex-direction:row}
-  .u11t-build .u11t-choice{min-height:4.6rem;padding:.5rem .4rem .4rem 2.2rem}
+  .u11t-build .u11t-choice{min-height:6.8rem;padding:.4rem .4rem 3.3rem}
   .u11t-build .u11t-pic{height:18vh}
   .u11t-sort .u11t-sortbtn img{height:18vh}
   .u11t-sort{flex-direction:row}

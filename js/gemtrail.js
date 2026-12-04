@@ -33,9 +33,10 @@
       openingAlt: 'Zip waves a little red flag and Frill points up at the red bell in the banyan on the clifftop.',
       wide: 'img/u2-trail-wide.webp', phone: 'img/u2-trail-phone.webp',
       path: { edge: '#5b3a1e', fill: '#f4dfae', dash: '#d93a2b' },
-      /* A switchback up the cliff to the bell banyan (Unit 1 is a W across the forest). */
-      /* Frill is painted into both trail pictures, waiting under the bells; the path keeps clear of her. */
-      wideP: [[92, 90], [72, 88], [55, 89], [38, 83], [20, 86], [8, 71], [24, 59], [41, 64], [54, 52], [63, 38]],
+      /* Two left-to-right reading passes up the cliff to the bell banyan. The wide path used
+         to start on the right; it now starts on the left. Frill stays where she is painted,
+         under the bells, and the path keeps clear of her. Phone already started on the left. */
+      wideP: [[10, 90], [28, 88], [46, 88], [64, 86], [80, 88], [18, 74], [36, 66], [50, 56], [57, 44], [63, 34]],
       phoneP: [[18, 90], [48, 87], [80, 83], [70, 72], [40, 70], [18, 61], [34, 50], [62, 50], [40, 38], [52, 18]],
       scenery: [],
       cheer: 'img/u2-cheer.webp', cheerPhone: 'img/u2-cheer-phone.webp',
@@ -477,7 +478,7 @@
         class: 'u11t-stop gt-stop' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (!done && i === here ? ' is-now' : ''),
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
         'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
-      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') }, stopName(L, i)) : null);
+      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') + (p.y > 82 ? ' is-above' : '') }, stopName(L, i)) : null);
       if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
       else btn.disabled = true;
       board.append(btn);
