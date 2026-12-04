@@ -2911,6 +2911,9 @@
   let lastRouted = '';
   function route() {
     const hash = location.hash || '#/home';
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle('fs-sound-off', !!(IR.foundationsSoundOff && IR.foundationsSoundOff()));
+    }
     if (hash === lastRouted && app.childElementCount) return;
     lastRouted = hash;
     modalRoot.innerHTML = '';

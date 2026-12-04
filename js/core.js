@@ -430,7 +430,14 @@
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,
+    /* When true, Foundations stays open but plays no audio (letter sounds, words, songs, instructions, slides). Flip to false to turn sound back on. */
+    FOUNDATIONS_COMING_SOON: true,
     /* Repeat/Next sit in .teacher-controls. Set false (and drop the html class) for a student build. */
     teacherControls: true };
+  window.IR.foundationsSoundOff = function () {
+    if (!window.IR.FOUNDATIONS_COMING_SOON) return false;
+    const hash = (typeof location !== 'undefined' && location.hash || '').split('?')[0];
+    return hash === '#/foundation' || hash.indexOf('#/foundation/') === 0;
+  };
   if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
 })();

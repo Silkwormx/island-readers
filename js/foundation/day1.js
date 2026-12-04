@@ -65,6 +65,7 @@
   /* Directions play Frill's recording (js/foundation/voice.js). A lone sound plays only a human recording.
      Device speech used to drop a and I from lines ("Pick game.", "Tap said it."), so it is only a last resort now. */
   function say(text) {
+    if (IR.foundationsSoundOff && IR.foundationsSoundOff()) return Promise.resolve();
     const key = /^\s*(a|I)[.!?]?\s*$/.test(String(text || '')) ? '' : bareSound(text);
     if (key) return playSound(key).then(() => {});
     if (IR.voice) return IR.voice.line(text, 'Frill').then(() => {});

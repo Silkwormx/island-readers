@@ -683,6 +683,7 @@
     if (src) PHONEME_SRC[key] = src;
   });
   function playPhoneme(key) {
+    if (IR.foundationsSoundOff && IR.foundationsSoundOff()) return Promise.resolve(false);
     const src = PHONEME_SRC[key];
     if (!src) return Promise.resolve(false);
     return Snd.play(src);
@@ -703,6 +704,10 @@
   function hear(L, kind, el) {
     if (!L) return Promise.resolve(false);
     if (kind === 'name') return Promise.resolve(false);
+    if (IR.foundationsSoundOff && IR.foundationsSoundOff()) {
+      soundSoon(el, L && L.id);
+      return Promise.resolve(false);
+    }
     if (PHONEME_SRC[L.id]) return playPhoneme(L.id);
     soundSoon(el, L.id);
     return Promise.resolve(false);
@@ -2790,6 +2795,7 @@
     IR.resetSideGroup('foundation');
     IR.newScreen();
     const up = nextTeam();
+    const soundOff = !!(IR.foundationsSoundOff && IR.foundationsSoundOff());
     const cards = GROUPS.map((group) => {
       const open = groupOpen(group);
       const isNext = up && up.id === group.id;
@@ -2799,12 +2805,13 @@
         return src ? h('img', { src: src, alt: '' }) : null;
       });
       return h('button', {
-        class: 'tcard fs-groupcard' + (isNext && !done ? ' t-current' : '') + (done ? ' is-done' : '') + (open ? '' : ' locked'),
+        class: 'tcard fs-groupcard' + (isNext && !done ? ' t-current' : '') + (done ? ' is-done' : '') + (open ? '' : ' locked') + (soundOff ? ' is-sound-soon' : ''),
         type: 'button',
-        'aria-label': 'Team ' + group.n + '. ' + group.letters.join(', ') + (done ? '. Done.' : '.'),
+        'aria-label': 'Team ' + group.n + '. ' + group.letters.join(', ') + (done ? '. Done.' : '.') + (soundOff ? ' Sound coming soon.' : ''),
         onclick: () => { if (open) { Snd.stop(); location.hash = '#/foundation/letters/' + group.id; } }
       },
-        h('span', { class: 'tpic fs-setpic', style: 'grid-template-columns:repeat(' + (group.letters.length > 2 ? 2 : group.letters.length) + ',minmax(0,1fr))' }, ...faces),
+        h('span', { class: 'tpic fs-setpic', style: 'grid-template-columns:repeat(' + (group.letters.length > 2 ? 2 : group.letters.length) + ',minmax(0,1fr))' }, ...faces,
+          soundOff ? h('span', { class: 'fs-sound-soon-label' }, 'Sound coming soon') : null),
         open ? null : h('span', { class: 'lockbadge' }, icon('lock')),
         h('span', { class: 'tbody' },
           h('span', { class: 'thead' }, h('b', { class: 'tnum' }, 'Team ' + group.n)),

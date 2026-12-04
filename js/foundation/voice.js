@@ -61,8 +61,10 @@
   function cancelSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* none */ } }
   const rawStop = Snd.stop.bind(Snd);
   Snd.stop = function () { cancelSpeech(); prompt = null; return rawStop(); };
+  function soundOff() { return !!(IR.foundationsSoundOff && IR.foundationsSoundOff()); }
   const rawPlay = Snd.play.bind(Snd);
   Snd.play = function (src, opts) {
+    if (soundOff()) return Promise.resolve(false);
     opts = opts || {};
     const pr = prompt;
     const fromTap = Date.now() - lastTap < 400;
@@ -83,6 +85,7 @@
   }
   /* last resort only: a line with no recording */
   function device(text, rate) {
+    if (soundOff()) return Promise.resolve(false);
     return new Promise((resolve) => {
       try {
         if (!window.speechSynthesis || !text) { resolve(false); return; }
@@ -101,6 +104,7 @@
 
   /* A direction or a story line. */
   function line(text, who) {
+    if (soundOff()) return Promise.resolve(false);
     const src = lineSrc(text, who);
     const pr = prompt;
     if (src && pr && pr.gen === Snd.id && Snd.playing && !Snd.manual && Date.now() - lastTap >= 400) {
@@ -115,6 +119,7 @@
   }
   /* One whole word. */
   function word(w) {
+    if (soundOff()) return Promise.resolve(false);
     const src = wordSrc(w);
     if (src) return playClip(src, false);
     miss('word', w);
@@ -129,6 +134,7 @@
     return words.reduce((chain, w) => chain.then(() => word(w).then(() => IR.sleep(160))), Promise.resolve(false));
   }
   function phoneme(key) {
+    if (soundOff()) return Promise.resolve(false);
     const src = phonemeSrc(key);
     return src ? playClip(src, false) : Promise.resolve(false);
   }
