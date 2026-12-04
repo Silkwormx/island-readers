@@ -6,6 +6,7 @@ const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const exists = (p) => fs.existsSync(new URL('../' + p, import.meta.url));
 const gt = read('js/gemtrail.js');
 const css = read('gemtrail.css');
+const u11css = read('u11trail.css');
 const html = read('index.html');
 const sw = read('sw.js');
 const screens = read('js/screens.js');
@@ -108,5 +109,18 @@ test('every answer choice uses a large classroom number badge', () => {
   assert.match(gt, /badge\(2\).*No/);
   assert.match(css, /Classroom number badges/);
   assert.match(css, /\.gtrail \.irnum\{width:3\.8rem/);
+  assert.match(u11css, /left:50%;bottom:\.28rem/);
+  assert.match(css, /left:50%;top:auto;right:auto;bottom:\.28rem;transform:translateX\(-50%\)/);
+  assert.doesNotMatch(u11css, /\.u11trail \.irnum\{[^}]*top:-/);
+});
+
+test('Unit 3 trail labels say digraph and sit above a bottom stop so the g is not clipped', () => {
+  assert.doesNotMatch(gt, /diaraph|diagraph/i);
+  assert.doesNotMatch(css, /diaraph|diagraph/i);
+  assert.match(gt, /p\.y > 82 \? ' is-above'/);
+  assert.match(css, /\.gt-stoplabel\.is-above/);
+  if (/unit:\s*3/.test(gt) || /Unit 3/.test(gt)) {
+    assert.match(gt, /Meet the digraph/);
+  }
 });
 

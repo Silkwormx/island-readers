@@ -504,7 +504,7 @@
         class: 'u11t-stop gt-stop' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (!done && i === here ? ' is-now' : ''),
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
         'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
-      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') }, stopName(L, i)) : null);
+      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') + (p.y > 82 ? ' is-above' : '') }, stopName(L, i)) : null);
       if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
       else btn.disabled = true;
       board.append(btn);
