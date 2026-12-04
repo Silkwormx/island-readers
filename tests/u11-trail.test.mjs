@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204n'/);
+  assert.match(sw, /const CACHE = 'ir-20261204o'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -81,4 +81,15 @@ test('IR-26 Dec 4: no "fat", story pages wait for Next, every line has a clip, h
   assert.doesNotMatch(trail, /audio\/phonemes\/a\.mp3/);
   const lines = read('js/u11lines.js');
   for (const k of ['sam sat at a blank', 'sam sat at a mat', 'what does sam tap', 'a man sat']) assert.match(lines, new RegExp("'" + k + "'"));
+});
+
+
+test('short-a story pages use the small quiet Repeat/Next pills and keep Next visible', () => {
+  const css = read('u11trail.css');
+  const js = read('js/u11trail.js');
+  assert.match(js, /alwaysNext: true/);
+  assert.match(css, /Short-a story pages: the same small quiet Repeat\/Next pills/);
+  assert.match(css, /\[data-view="book"\] \.u11t-nav \.ir-forward/);
+  assert.match(css, /\[data-view="book"\] \.u11t-nav \.ir-btn/);
+  assert.match(css, /height:2\.75rem/);
 });

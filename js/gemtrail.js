@@ -1,4 +1,4 @@
-/* Gem trails for Units 2 and up (IR-26, Dec 4 2026). Same layout and flow as the Unit 1 short a trail:
+/* Gem trails for Units 1 to 3 (IR-26, Dec 4 2026). Same layout and flow as the Unit 1 short a trail:
    open the unit, walk the trail, earn 9 gems (ruby, fire opal, amber, topaz, emerald, aquamarine,
    sapphire, amethyst, rose quartz), then ring the unit's own bells.
    Every unit has its own look from its Banyan Bells island: bell color and shape, path shape, scenery, badge.
@@ -13,6 +13,8 @@
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
+  /* Review build: every stop and the bell are open so each stop can be checked. Set to false to lock stops in order again. */
+  const OPEN_ALL = true;
   const FOCUS = '#C95A10';
   const SITTING = 5;
   let timer = 0;
@@ -494,7 +496,7 @@
     board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
-      const locked = i > here;
+      const locked = !OPEN_ALL && i > here;
       const done = gems.indexOf(i) >= 0;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: GEMS[i][1], alt: '' }));
@@ -510,7 +512,7 @@
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = here < STOPS.length;
+    const endLocked = !OPEN_ALL && here < STOPS.length;
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open'), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',

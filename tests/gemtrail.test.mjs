@@ -18,12 +18,14 @@ test('gem trail is loaded and cached', () => {
   for (const f of ['./gemtrail.css', './js/gemtrail.js', './js/gtlines.js', './img/u2-opening.webp', './img/u2-bell.webp']) assert.ok(sw.includes('"' + f + '"'), f);
 });
 
-test('Unit 2 trail bell matches the home map bell color exactly', () => {
-  const m = /2\s*:\s*\{[^}]*bell:\s*'(#[0-9a-fA-F]{6})'/.exec(gt);
-  assert.ok(m, 'theme 2 bell');
-  assert.ok(screens.toLowerCase().includes(m[1].toLowerCase()), 'home map uses ' + m[1]);
-  assert.equal(m[1].toLowerCase(), '#d93a2b');
-});
+for (const [u, hex] of [[1, '#cd7f32'], [2, '#d93a2b'], [3, '#f2765a']]) {
+  test('Unit ' + u + ' trail bell is its home map color ' + hex, () => {
+    const m = new RegExp('unit: ' + u + ',[^}]*?bell: \'(#[0-9a-fA-F]{6})\'').exec(gt);
+    assert.ok(m, 'theme ' + u + ' bell');
+    assert.equal(m[1].toLowerCase(), hex);
+    assert.ok(screens.toLowerCase().includes(hex), 'home map uses ' + hex);
+  });
+}
 
 test('nine gems with fire opal, never coral', () => {
   assert.match(gt, /gem_02_fireopal/);
@@ -49,15 +51,6 @@ test('no em dashes in gem trail text', () => {
   assert.doesNotMatch(css, /\u2014/);
 });
 
-for (const [u, hex] of [[1, '#cd7f32'], [2, '#d93a2b'], [3, '#f2765a']]) {
-  test('Unit ' + u + ' trail bell is its home map color ' + hex, () => {
-    const m = new RegExp('unit: ' + u + ',[^}]*?bell: \'(#[0-9a-fA-F]{6})\'').exec(gt);
-    assert.ok(m, 'theme ' + u + ' bell');
-    assert.equal(m[1].toLowerCase(), hex);
-    assert.ok(screens.toLowerCase().includes(hex), 'home map uses ' + hex);
-  });
-}
-
 test('each unit trail has its own scene, path and painted cheer', () => {
   const seen = new Set();
   for (const u of [1, 2, 3]) {
@@ -82,11 +75,16 @@ test('Zip and Frill never pasted on cream: painted vignettes and scenes', () => 
   assert.match(u11, /IR\.gemTrail\.celebrateExt/);
 });
 
+test('review build: every stop and the bell are open', () => {
+  assert.match(gt, /const OPEN_ALL = true;/);
+});
+
 test('correct answers light Next and cannot stall on a hung sound', () => {
   assert.match(gt, /function whenDone\(p, cap\)/);
   const hits = [...gt.matchAll(/view\.glowNext\(\);\s*\n\s*whenDone/g)];
   assert.ok(hits.length >= 2, 'glowNext + whenDone on playRounds and at least one other game');
   assert.match(gt, /whenDone\(say, 1600\)/);
+  assert.match(gt, /const OPEN_ALL = true;/);
 });
 
 test('every gem trail starts on the left and moves right on the first pass', () => {

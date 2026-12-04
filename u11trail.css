@@ -504,3 +504,47 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11t-sort .u11t-sortbtn img{height:18vh}
   .u11t-sort{flex-direction:row}
 }
+
+
+/* Short-a story pages: the same small quiet Repeat/Next pills as the other gem trails.
+   Stories read themselves at a normal pace and never turn on their own, so Next stays visible. */
+.u11trail[data-view="book"] .u11t-nav,
+.u11trail[data-view="book-ask"] .u11t-nav{
+  justify-content:flex-start;
+  gap:.3rem;
+  padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
+  background:transparent;
+  pointer-events:none
+}
+.u11trail[data-view="book"] .u11t-nav .ir-btn,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-btn{
+  pointer-events:auto;
+  flex:0 0 auto;
+  min-width:2.75rem;
+  max-width:none;
+  height:2.75rem;
+  min-height:2.75rem;
+  margin:0;
+  padding:.15rem .7rem;
+  border:2px solid #d3c6aa;
+  border-radius:999px;
+  background:rgba(255,248,231,.94);
+  color:#6a6356;
+  box-shadow:none;
+  font-size:.88rem;
+  font-weight:700
+}
+.u11trail[data-view="book"] .u11t-nav .ir-btn .ico,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-btn .ico{width:.95rem;height:.95rem}
+.u11trail[data-view="book"] .u11t-nav .ir-forward,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-forward{display:inline-flex}
+.u11trail[data-view="book"] .u11t-nav .ir-forward.u11t-ready,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-forward.u11t-ready{
+  border-color:#CD7F32;background:#f6e3cf;color:#7a4413;box-shadow:none
+}
+@media (min-width:900px){
+  .u11trail[data-view="book"] .u11t-nav .ir-btn,
+  .u11trail[data-view="book-ask"] .u11t-nav .ir-btn{
+    min-width:2.75rem;max-width:none;height:2.75rem;min-height:2.75rem;font-size:.88rem
+  }
+}
