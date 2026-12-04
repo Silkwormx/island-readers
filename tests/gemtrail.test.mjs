@@ -79,12 +79,24 @@ test('review build: every stop and the bell are open', () => {
   assert.match(gt, /const OPEN_ALL = true;/);
 });
 
-test('correct answers light Next and cannot stall on a hung sound', () => {
+test('correct answers auto-advance after a short cheer, and cannot stall on a hung sound', () => {
   assert.match(gt, /function whenDone\(p, cap\)/);
-  const hits = [...gt.matchAll(/view\.glowNext\(\);\s*\n\s*whenDone/g)];
-  assert.ok(hits.length >= 2, 'glowNext + whenDone on playRounds and at least one other game');
+  assert.match(gt, /const AFTER_RIGHT = 1350/);
+  assert.match(gt, /function goAfterRight\(view, fn\)/);
+  const hits = [...gt.matchAll(/goAfterRight\(view,/g)];
+  assert.ok(hits.length >= 3, 'goAfterRight on playRounds, build, and story questions, got ' + hits.length);
+  assert.ok(1350 >= 1200 && 1350 <= 1500);
+  const helper = gt.slice(gt.indexOf('function goAfterRight'), gt.indexOf('function playRounds'));
+  assert.doesNotMatch(helper, /teach/i);
+  assert.match(gt, /student and teacher/);
   assert.match(gt, /whenDone\(say, 1600\)/);
   assert.match(gt, /const OPEN_ALL = true;/);
+  const story = gt.slice(gt.indexOf('function page()'), gt.indexOf('function question()'));
+  assert.doesNotMatch(story, /goAfterRight/);
+  assert.doesNotMatch(story, /view\.auto\(/);
+  const meet = gt.slice(gt.indexOf('meet(ctx)'), gt.indexOf('hear(ctx)'));
+  assert.doesNotMatch(meet, /goAfterRight/);
+  assert.doesNotMatch(meet, /view\.auto\(/);
 });
 
 test('every gem trail starts on the left and moves right on the first pass', () => {

@@ -209,6 +209,16 @@
       Promise.resolve(p).then(fin, fin);
     });
   }
+  /* After a correct answer, the next slide comes in about 1.35s in both
+     student and teacher (smart board) mode. Next can skip at once. */
+  const AFTER_RIGHT = 1350;
+  function goAfterRight(view, fn) {
+    let moved = false;
+    const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
+    view.setNext(go);
+    view.auto(AFTER_RIGHT, go);
+    return go;
+  }
   /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
   const HEART = { i: 1, a: 1 };
   function heartWord(tok) {
@@ -757,11 +767,8 @@
         if (item.wasWrong && !item.again) {
           queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, answer: ans, line: item.line, before: item.before, after: item.after, pic: item.pic, choices: item.choices, say: item.say, yes: item.yes, again: 1 });
         }
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(item.full || item.line || item.say || ans), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        sayText(item.full || item.line || item.say || ans);
+        goAfterRight(view, goOn);
       });
       view.stage.append(body);
       if (item.guide) {
@@ -982,14 +989,14 @@
             ctx.stats.firstOk++;
           }
           locked = true;
+          if (btn) btn.classList.add('right');
+          if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
           status.textContent = 'Yes. ' + item.word;
           if (item.wasWrong && !item.again) {
             queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, yes: item.yes, answer: item.answer, again: 1 });
           }
-          let moved = false;
-          const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-          view.setNext(go);
-          whenDone(sayText(item.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
+          sayText(item.word);
+          goAfterRight(view, goOn);
         }
         const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-n': '1', 'aria-label': '1. Yes' }, badge(1), 'Yes');
         const no = h('button', { class: 'u11t-no', type: 'button', 'data-n': '2', 'aria-label': '2. No' }, badge(2), 'No');
@@ -1116,10 +1123,9 @@
               ctx.stats.firstOk++;
             }
             status.textContent = word;
-            let moved = false;
-            const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-            view.setNext(go);
-            whenDone(sayText(word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+            if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+            sayText(word);
+            goAfterRight(view, () => { i++; show(); });
           });
           row.append(b);
         });
@@ -1188,7 +1194,8 @@
         status.textContent = 'One more time.';
         return;
       }
-      view.auto(700, () => ctx.next());
+      if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+      goAfterRight(view, () => ctx.next());
     }
     function snap(word, tile) {
       if (!tile.dataset.touched && ctx.stats) {
@@ -1424,16 +1431,12 @@
         step++;
         paintParts();
         status.textContent = item.answer;
-        let moved = false;
-        const go = () => {
-          if (moved || !view.scr.ok()) return;
-          moved = true;
+        if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+        sayText(item.full || item.answer);
+        goAfterRight(view, () => {
           if (step >= spec.steps.length) finale();
           else round();
-        };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(item.full || item.answer), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        });
       });
       const prompt = item.blank
         ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'u11t-blank' }, '\u00a0'))
@@ -1517,19 +1520,15 @@
               const at = (i - pages.length) + 3;
               ask.splice(Math.min(ask.length, at), 0, Object.assign({}, q));
             }
-            let moved = false;
-            const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-            view.setNext(go);
-            whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(1200, go); });
+            whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
             return;
           }
           locked = true;
           b.classList.add('right');
           status.textContent = q.line;
-          let moved = false;
-          const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-          view.setNext(go);
-          whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+          if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+          sayText(q.line);
+          goAfterRight(view, () => { i++; show(); });
         }
         const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
         spk.addEventListener('click', () => sayText(q.q));

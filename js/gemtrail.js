@@ -623,6 +623,18 @@
     });
     return row;
   }
+
+  /* After a correct answer: the box is already lit and a short cheer is playing.
+     The next slide comes in about 1.35s in both student and teacher (smart board) mode.
+     Next can skip at once (teacher skip-ahead). */
+  const AFTER_RIGHT = 1350;
+  function goAfterRight(view, fn) {
+    let moved = false;
+    const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
+    view.setNext(go);
+    view.auto(AFTER_RIGHT, go);
+    return go;
+  }
   function playRounds(ctx, o) {
     const L = ctx.L;
     const view = shell(ctx.app, L, { title: o.title, view: o.view, count: '', onNext() { ctx.next(); }, onBack() { ctx.prev(); } });
@@ -663,12 +675,8 @@
         status.textContent = o.yesText ? o.yesText(item) : 'Yes. ' + ans;
         Snd.play(SFX.ding);
         cheerBuddy(view.screen);
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-        view.setNext(go);
-        view.glowNext();
-        const after = o.after ? o.after(item) : sayText(ans);
-        whenDone(after, 2500).then(() => { if (!moved && view.scr.ok()) view.auto(650, go); });
+        if (o.after) o.after(item); else sayText(ans);
+        goAfterRight(view, goOn);
       });
       /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
       view.stage.append(body, status);
@@ -820,11 +828,8 @@
               status.textContent = b.word;
               Snd.play(SFX.ding);
               cheerBuddy(view.screen);
-              let moved = false;
-              const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-              view.setNext(go);
-              view.glowNext();
-              whenDone(sayText(b.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+              sayText(b.word);
+              goAfterRight(view, () => { i++; show(); });
             });
             row.append(tile);
           });
@@ -973,14 +978,16 @@
         const ok = w === q.answer;
         const right = row.querySelector('[data-w="' + q.answer + '"]');
         if (right) right.classList.add('right');
-        if (ok) { Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6); }
-        else { b.classList.add('nudge'); if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); } }
         status.textContent = q.line;
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(ok ? 900 : 1200, go); });
+        if (ok) {
+          Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6);
+          sayText(q.line);
+          goAfterRight(view, () => { i++; show(); });
+        } else {
+          b.classList.add('nudge');
+          if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); }
+          whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
+        }
       }, true);
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
