@@ -145,7 +145,31 @@ test('Zip stands off the path and does not cover stones or Frill', () => {
 });
 
 test('Repeat and Next pills are centered under the stage', () => {
-  assert.match(css, /\.gtrail \.u11t-nav\{\s*justify-content:center/);
+  assert.match(css, /\.gtrail \.u11t-nav\{[^}]*justify-content:center/);
   assert.doesNotMatch(css, /\.gtrail \.u11t-nav\{[^}]*justify-content:flex-start/);
   assert.doesNotMatch(css, /padding-right:8\.6rem/);
+});
+
+test('trail order is story, then questions, then fill, and yesno stays off the trail', () => {
+  const src = fs.readFileSync(new URL('../js/gemtrail.js', import.meta.url), 'utf8');
+  const block = src.slice(src.indexOf('const STOPS = ['), src.indexOf('];', src.indexOf('const STOPS = [')) + 2);
+  const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['meet', 'hear', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill']);
+  assert.equal(ids.includes('yesno'), false);
+  assert.match(src, /function changeLine\(a, b\)/);
+  assert.match(src, /Change one sound\./);
+  assert.match(src, /Read each word out loud\. Then tap its ' \+ shape \+ ' to check\./);
+  assert.match(src, /audio\/sfx_bell_jingle\.mp3/);
+  assert.match(src, /classList\.add\('rung', 'is-checked'\)/);
+});
+
+test('one clip at a time: playRounds speaks once, and Snd stops then logs each play', () => {
+  const core = fs.readFileSync(new URL('../js/core.js', import.meta.url), 'utf8');
+  assert.match(core, /this\.log\.push\(src\)/);
+  assert.match(core, /if \(!opts\.keep\) this\.stop\(\)/);
+  assert.match(core, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
+  assert.match(gt, /view\.setReplay\(replay\);\s*speak\(\);/);
+  const fill = gt.slice(gt.indexOf('fill(ctx) {'), gt.indexOf('story(ctx)'));
+  assert.match(fill, /speak\(item\) \{ return sayText\(item\.say\); \}/);
+  assert.doesNotMatch(fill, /speak\(item\)[\s\S]*sayText\(item\.say\)[\s\S]*sayText\(item\.say\)/);
 });

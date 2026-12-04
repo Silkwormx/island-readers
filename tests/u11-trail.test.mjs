@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204s'/);
+  assert.match(sw, /const CACHE = 'ir-20261204t'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -153,4 +153,13 @@ test('short-a Repeat and Next pills are centered under the stage', () => {
   assert.match(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:center/);
   assert.doesNotMatch(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:flex-start/);
   assert.doesNotMatch(css, /padding:\.18rem 7\.4rem/);
+});
+
+test('short a fill comes after the three stories and their questions', () => {
+  const trail = fs.readFileSync(new URL('../js/u11trail.js', import.meta.url), 'utf8');
+  const block = trail.slice(trail.indexOf('const STOPS = ['), trail.indexOf('];', trail.indexOf('const STOPS = [')) + 2);
+  const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read']);
+  assert.ok(ids.indexOf('read') > ids.indexOf('book-tap-map'));
+  assert.match(trail, /beats: \['book', 'ask'\]/);
 });

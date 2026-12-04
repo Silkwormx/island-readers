@@ -39,6 +39,9 @@ texts.update(['Watch.', 'at', 'an'])
 PIC_IDS = set(k for k in re.findall(r"^    (\w+): \{ kind: 'img'", SRC, re.M) if len(k) > 3)
 texts = {t for t in texts if key(t) and t not in ('Yes', 'No') and t not in PIC_IDS}
 
+def replace_read_present(s):
+    return re.sub(r'\b[Rr]ead\b', 'reed', s)
+
 def spoken(t):
     k = key(t)
     if 'blank' in k.split():
@@ -69,7 +72,7 @@ async def one(t, sem):
                 if len(words) == 1: rate, tempo = '-15%', None
                 elif all(w in DECODABLE for w in words): rate, tempo = '-20%', 0.75
                 else: rate, tempo = '-12%', None
-                await edge_tts.Communicate(spoken(t), VOICE, rate=rate).save(tmp)
+                await edge_tts.Communicate(replace_read_present(spoken(t)), VOICE, rate=rate).save(tmp)
                 # trim leading/trailing silence, keep a short natural tail, mono 48k
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
                                 ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',

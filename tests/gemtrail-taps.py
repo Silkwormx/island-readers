@@ -242,13 +242,9 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('sort', key)
         shot(key + '-sort-yes')
 
-        go(baseh + '/trail/6')
+        go(baseh + '/trail/8')
         tap_correct('fill', key)
         shot(key + '-fill-yes')
-
-        go(baseh + '/trail/8')
-        tap_correct('yesno', key)
-        shot(key + '-yesno-yes')
 
         go(baseh + '/trail/1')
         tap_correct('hear', key)
@@ -262,7 +258,7 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('chain', key)
         shot(key + '-chain-yes')
 
-        go(baseh + '/trail/7', 1800)
+        go(baseh + '/trail/6', 1800)
         page0 = state(pg)
         pg.wait_for_timeout(2000)
         still = state(pg)

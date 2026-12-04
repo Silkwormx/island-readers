@@ -86,12 +86,12 @@
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['concept', 'hear', 'twist'] },
     { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent'] },
-    { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book'], book: 'map-pan' },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
-    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
-    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book'], book: 'fat-fan' },
     { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
-    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book'], book: 'tap-map' }
+    { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
+    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
+    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' },
+    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] }
   ];
 
   const BOOKS = [
@@ -779,8 +779,9 @@
         if (st) st.textContent = item.word && item.word !== ans ? '' : 'Tap ' + ans;
       }
       const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
-      view.setReplay(playItem);
-      if (item.guide && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
+      const first = (i === 0 && !item.again);
+      view.setReplay(() => (o.demo ? sayText(o.demo).then(() => playItem()) : playItem()));
+      if (first && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
       else playItem();
     }
     round();
@@ -1159,7 +1160,13 @@
       if (!book) { ctx.next(); return; }
       const passed = load().gems.indexOf(ctx.si) >= 0;
       if (!passed && !reserveLonger() && !PREVIEW_NEXT) { goodbye(ctx.app); return; }
-      readBook(ctx.app, book, '#/u1/u11', () => ctx.next());
+      const mode = (ctx.stop.beats || []).indexOf('ask') >= 0 ? 'pages' : 'all';
+      readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), mode, () => ctx.prev());
+    },
+    ask(ctx) {
+      const book = BOOKS.filter((b) => b.id === ctx.stop.book)[0];
+      if (!book) { ctx.next(); return; }
+      readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), 'ask', () => ctx.prev());
     }
   };
 
@@ -1452,10 +1459,11 @@
     round();
   }
 
-  function readBook(app, book, backHash, onDone) {
+  function readBook(app, book, backHash, onDone, mode, onBack) {
+    mode = mode || 'all';
     let i = 0;
-    const pages = book.pages;
-    const ask = book.ask.map((q) => Object.assign({}, q));
+    const pages = mode === 'ask' ? [] : book.pages;
+    const ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
     function len() { return pages.length + ask.length; }
     function show() {
       if (i < pages.length) showPage();
@@ -1473,7 +1481,7 @@
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
         home: backHash, alwaysNext: true,
         onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } else location.hash = backHash; }
+        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       const scene = h('div', { class: 'u11t-page' + (page.hello ? ' is-hello' : '') },
         h('img', { class: 'u11t-scene', src: page.art, alt: page.alt || '' }));
@@ -1491,7 +1499,7 @@
         title: book.title, view: 'book-ask', count: (i + 1) + ' of ' + len(),
         home: backHash,
         onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } }
+        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
