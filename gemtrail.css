@@ -605,3 +605,17 @@
 .gt-clap { display: block; width: 14px; height: 14px; border-radius: 50%; background: #C95A10; }
 .gt-silente { position: relative; }
 .gt-syl2 { margin-left: .12em; }
+/* Phones: three picture answers with longer words (boxes, shells) must fit side by side. */
+@media (max-width: 520px) {
+  .gtrail .u11t-askrow { flex-wrap: nowrap; gap: .5rem; }
+  .gtrail .u11t-askrow .u11t-choice { min-width: 0; flex: 1 1 0; font-size: clamp(1.25rem, 6vw, 1.8rem); padding-left: .15rem; padding-right: .15rem; overflow: hidden; }
+  .gtrail .u11t-askrow .u11t-choice img { max-width: 100%; height: auto; }
+}
+/* Longer words (hanging, jumped, boxes): keep them on one line, and make the fill row fit on a phone. */
+.gt-meet .gt-big.gt-bigl { overflow-wrap: normal; white-space: nowrap; }
+@media (max-width: 520px) {
+  .gt-meet .gt-big.gt-bigl { font-size: clamp(1.9rem, 11vw, 3rem) !important; }
+  .gt-chainfrom { max-width: 100%; font-size: clamp(1.8rem, 9.5vw, 3.2rem); gap: .5rem; }
+  .gtrail[data-view="fill"] .u11t-choices { flex-wrap: nowrap; gap: .5rem; }
+  .gtrail[data-view="fill"] .u11t-choice { min-width: 0; flex: 1 1 0; font-size: clamp(1.25rem, 6vw, 1.9rem); padding-left: .15rem; padding-right: .15rem; overflow: hidden; }
+}
