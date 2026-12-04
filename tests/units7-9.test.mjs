@@ -75,7 +75,7 @@ test('lesson 9.4 first word chain has no bard or curd and changes one sound', ()
 });
 
 test('each lesson has Meet, Chant and 14 games ending with Zip\u2019s Check', () => {
-  for (const id of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'read', 'sort', 'which', 'rhyme', 'fish', 'check']) {
+  for (const id of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'read', 'sentence', 'sort', 'which', 'rhyme', 'fish', 'check']) {
     assert.match(u789, new RegExp("id: '" + id + "'"), id);
   }
   assert.match(u789, /Zip\\u2019s Check/);
@@ -85,7 +85,7 @@ test('action art: Zip and Frill doing something on every game, never the same pi
   const m = /const BUDDY = (\{[\s\S]*?\});/.exec(u789);
   assert.ok(m, 'BUDDY map');
   const buddy = Function('return ' + m[1])();
-  const order = ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'read', 'sort', 'which', 'rhyme', 'fish', 'check'];
+  const order = ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'read', 'sentence', 'sort', 'which', 'rhyme', 'fish', 'check'];
   const pics = { meet: 'zip_magnify', chant: 'frill_drum', bells: 'frill_bell' };
   const seq = order.map((id) => buddy[id] || pics[id] || null);
   for (let i = 1; i < seq.length; i++) if (seq[i] && seq[i - 1]) assert.notEqual(seq[i], seq[i - 1], order[i]);
@@ -135,7 +135,7 @@ test('phone-safe CSS: small viewport height, safe area, equal answer tracks', ()
 });
 
 test('service worker caches the new code and media', () => {
-  assert.match(sw, /const CACHE = 'ir-20261204r'/);
+  assert.match(sw, /const CACHE = 'ir-20261204s'/);
   for (const f of ['data_u789.js', 'js/u789.js', 'u789.css', 'img/u71_p01.webp', 'materials/unit9/slides/u94/manifest.json']) {
     assert.match(sw, new RegExp('"\\./' + f.replace(/[.]/g, '\\.') + '"'), f);
   }
@@ -234,7 +234,7 @@ test('phone viewports: no scroll, equal answer buttons, bottom control visible, 
       }
       return bad;
     })()`);
-    const steps = ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'read', 'sort', 'which', 'rhyme', 'fish', 'check'];
+    const steps = ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'read', 'sentence', 'sort', 'which', 'rhyme', 'fish', 'check'];
     const routes = [];
     for (const k of ['u71', 'u83', 'u94']) for (const s of steps) routes.push('#/u' + k[1] + '/' + k + '/' + s);
     for (const k of ['u72', 'u73', 'u81', 'u82', 'u91', 'u92', 'u93']) for (const s of ['meet', 'which', 'read', 'chain', 'sentence', 'fish', 'build']) routes.push('#/u' + k[1] + '/' + k + '/' + s);

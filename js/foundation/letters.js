@@ -1359,6 +1359,7 @@
       roundEl, instrBox, stage, nav);
     app.append(screen);
     IR.attachGameRules(ctx, screen, game.title);
+    if (IR.wireUnitControls) IR.wireUnitControls(screen, ctx);
     if (IR.engage) IR.engage.mount(ctx, screen);
     if (IR.teach) { IR.teach.mount(ctx, screen); IR.teach.sync(); }
     ctx.progress(0);

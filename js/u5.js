@@ -286,8 +286,8 @@
       { id: 'chain', title: 'Word Chains', group: 'activities', run: ACT.chain, color: '#C95A10' },
       { id: 'scramble', title: 'Scrambled Letters', group: 'activities', run: ACT.scramble, color: '#D9631A' },
       { id: 'feed', title: 'Feed Zip', group: 'activities', run: ACT.feed, color: '#D98E00' },
-      { id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: ACT.sentence, color: '#2E9E6B' },
       { id: 'read', title: 'Now You Read It', group: 'activities', run: runRead, color: '#8E5BD6' },
+      { id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: ACT.sentence, color: '#2E9E6B' },
       { id: 'ngnk', title: N.pairT, group: 'activities', run: runNgnk, color: '#2E9E6B' },
       { id: 'sort', title: 'Short or Long', group: 'activities', run: (ctx) => IR.u5Games.sort(ctx, KEY), color: '#E8731C' },
       { id: 'mage', title: 'Magic e Boxes', group: 'activities', run: (ctx) => IR.u5Games.spell(ctx, KEY), color: '#C95A10' },
@@ -339,7 +339,23 @@
         h('header', { class: 'uA-top' }, IR.ui.pageNav('#/u5'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 5 Lesson ' + IR.kidLesson(NUM)), pageName), IR.teacherBox(u5Teach(KEY))),
         IR.modeBar({
           lesson: lesson,
-          games: pick('activities').concat(pick('extra')),
+          games: (function () {
+            const acts = pick('activities');
+            const extras = pick('extra');
+            const comp = extras.filter((r) => r.id === 'comp');
+            const rest = extras.filter((r) => r.id !== 'comp');
+            const list = [];
+            acts.forEach((r) => {
+              list.push(r);
+              if (r.id === 'read') list.push.apply(list, comp);
+            });
+            if (!acts.some((r) => r.id === 'read')) {
+              const i = list.findIndex((r) => r.id === 'sentence');
+              if (i >= 0) list.splice(i, 0, ...comp);
+              else list.push.apply(list, comp);
+            }
+            return list.concat(rest);
+          })(),
           story: story,
           slides: KEY === 'u53' ? '#/teachers/slides/tricky' : '#/teachers/slides/u5',
           slideTitle: pageName,
@@ -389,6 +405,7 @@
       const screen = h('div', { class: 'screen lessonscreen nkstep u5step nk-' + S0.id + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav(BASE), bar), instrBox, stage, nav);
       app.append(screen);
       if (S0.group === 'activities') IR.attachGameRules(ctx, screen, S0.title);
+      if (IR.wireUnitControls) IR.wireUnitControls(screen, ctx);
       if (IR.engage) IR.engage.mount(ctx, screen);
       if (IR.teach) { IR.teach.mount(ctx, screen); IR.teach.sync(); }
       ctx.progress(0); S0.run(ctx);

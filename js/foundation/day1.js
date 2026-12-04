@@ -224,6 +224,7 @@
       };
       navApi.label('Next');
       if (IR.attachGameRules) IR.attachGameRules(ctx, screen, title);
+      if (IR.wireUnitControls) IR.wireUnitControls(screen, ctx);
       if (IR.engage) IR.engage.mount(ctx, screen);
       if (IR.teach) { IR.teach.mount(ctx, screen); IR.teach.sync(); }
     } else if (IR.engage) IR.engage.mount(ctx, screen);

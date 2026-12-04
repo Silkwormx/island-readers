@@ -101,8 +101,8 @@
     s.push({ id: 'chain', title: 'Word Chains', group: 'activities', run: (c) => runChain(c, L), color: '#C95A10' });
     s.push({ id: 'scramble', title: 'Scrambled Letters', group: 'activities', run: (c) => runScramble(c, L), color: '#9C27B0' });
     s.push({ id: 'feed', title: 'Feed Zip', group: 'activities', run: (c) => runFeed(c, L), color: '#D98E00' });
-    s.push({ id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' });
     s.push({ id: 'read', title: 'Now You Read It', group: 'activities', run: (c) => runRead(c, L), color: '#8E5BD6' });
+    s.push({ id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' });
     s.push({ id: 'sort', title: 'Sort the words', group: 'activities', run: (c) => runSort(c, L), color: '#00897B' });
     s.push({ id: 'which', title: whichTitle(L), group: 'activities', run: (c) => runWhich(c, L), color: '#5C6BC0' });
     s.push({ id: 'rhyme', title: 'Rhyme Call', group: 'activities', run: (c) => runRhyme(c, L), color: '#C2408A' });

@@ -32,8 +32,8 @@
     { id: 'chain', title: 'Word Chains', group: 'activities', run: ACT.chain, color: '#C95A10' },
     { id: 'scramble', title: 'Scrambled Letters', group: 'activities', run: ACT.scramble, color: '#D9631A' },
     { id: 'feed', title: 'Feed Zip', group: 'activities', run: ACT.feed, color: '#D98E00' },
-    { id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: ACT.sentence, color: '#2E9E6B' },
     { id: 'read', title: 'Now You Read It', group: 'activities', run: runRead, color: '#8E5BD6' },
+    { id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: ACT.sentence, color: '#2E9E6B' },
     { id: 'ngnk', title: 'ng or nk?', group: 'activities', run: runNgnk, color: '#2E9E6B' },
     { id: 'check', title: 'Zip\u2019s Check', group: 'activities', run: runCheck, color: '#2b2540' },
     { id: 'comp', title: 'Story Check', group: 'extra', run: runComp, color: '#D98E00' },
@@ -88,7 +88,23 @@
       })),
       IR.modeBar({
         lesson: pick('lesson'),
-        games: pick('activities').concat(pick('extra')),
+        games: (function () {
+          const acts = pick('activities');
+          const extras = pick('extra');
+          const comp = extras.filter((r) => r.id === 'comp');
+          const rest = extras.filter((r) => r.id !== 'comp');
+          const list = [];
+          acts.forEach((r) => {
+            list.push(r);
+            if (r.id === 'read') list.push.apply(list, comp);
+          });
+          if (!acts.some((r) => r.id === 'read')) {
+            const i = list.findIndex((r) => r.id === 'sentence');
+            if (i >= 0) list.splice(i, 0, ...comp);
+            else list.push.apply(list, comp);
+          }
+          return list.concat(rest);
+        })(),
         story: story,
         slides: '#/teachers/slides/nk',
         slideTitle: 'nk',
@@ -131,6 +147,7 @@
     const screen = h('div', { class: 'screen lessonscreen nkstep nk-' + S0.id + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav('#/nk'), bar), instrBox, stage, nav);
     app.append(screen);
     if (S0.group === 'activities') IR.attachGameRules(ctx, screen, S0.title);
+    if (IR.wireUnitControls) IR.wireUnitControls(screen, ctx);
     ctx.progress(0); S0.run(ctx);
   }
   function unitSheetBtn(cur) {

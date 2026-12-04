@@ -276,10 +276,15 @@
       opts = opts || {};
       const auto = load().settings.autoplay !== false;
       if (!opts.manual && !this.manual && !auto) return Promise.resolve(false);
+      if (src && !opts.keep && !opts.manual && this._playSrc === src && (Date.now() - (this._playAt || 0)) < 90) {
+        return this._playWait || Promise.resolve(true);
+      }
       const a = this.init();
       if (!opts.keep) this.stop();
+      this._playSrc = src;
+      this._playAt = Date.now();
       const id = this.id; this.log.push(src); this.last = () => this.play(src, opts);
-      return new Promise((resolve) => {
+      const wait = new Promise((resolve) => {
         let done = false, raf = 0, timer = 0, lastT = -1, stuck = 0;
         const cleanup = () => { done = true; cancelAnimationFrame(raf); clearInterval(timer); ['ended', 'error', 'playing'].forEach((e, i) => a.removeEventListener(e, hs[i])); };
         const fin = (ok) => { if (done) return; cleanup(); this.playing = false; resolve(ok); };
@@ -308,6 +313,8 @@
           fin(false);
         });
       });
+      this._playWait = wait;
+      return wait;
     },
     async seq(list, gap) {
       this.stop(); const id = this.id;

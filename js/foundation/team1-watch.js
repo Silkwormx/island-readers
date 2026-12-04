@@ -1,22 +1,17 @@
 /* Team 1 independent lesson sample. Auto-advancing, one screen.
    Frill narration is en-US-AriaNeural, rate -10%, pitch +0Hz. Zip never narrates.
-   Isolated sounds are not computer-made. If audio/t1/pure_a.mp3 (and m, s, t)
-   is missing, the sound stays on screen with a recording note.
-   Pure recordings she still needs to make:
-   audio/t1/pure_a.mp3  short /a/ as in apple. Not the letter name.
-   audio/t1/pure_m.mp3  /m/ as in mangrove. Not the letter name.
-   audio/t1/pure_s.mp3  /s/ as in sea snake. Not the letter name.
-   audio/t1/pure_t.mp3  /t/ as in turtle. Not the letter name. */
+   Isolated sounds use the existing recordings in audio/phonemes/{a,m,s,t}.mp3.
+   If a file is missing, the sound stays on screen with a recording note. */
 (function () {
   'use strict';
   const IR = window.IR;
   if (!IR) return;
   const { h, Snd, icon } = IR;
   const PURE = {
-    a: { src: 'audio/t1/pure_a.mp3', note: 'Recording needed: pure /a/, as in apple' },
-    m: { src: 'audio/t1/pure_m.mp3', note: 'Recording needed: pure /m/, as in mangrove' },
-    s: { src: 'audio/t1/pure_s.mp3', note: 'Recording needed: pure /s/, as in sea snake' },
-    t: { src: 'audio/t1/pure_t.mp3', note: 'Recording needed: pure /t/, as in turtle' }
+    a: { src: 'audio/phonemes/a.mp3', note: 'Recording needed: pure /a/, as in apple' },
+    m: { src: 'audio/phonemes/m.mp3', note: 'Recording needed: pure /m/, as in mangrove' },
+    s: { src: 'audio/phonemes/s.mp3', note: 'Recording needed: pure /s/, as in sea snake' },
+    t: { src: 'audio/phonemes/t.mp3', note: 'Recording needed: pure /t/, as in turtle' }
   };
   const CLIP = {
     say: 'audio/t1/frill_say.mp3',

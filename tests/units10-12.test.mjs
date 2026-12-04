@@ -54,7 +54,7 @@ test('every lesson has 3 days, a 6-page story, a chant, word audio and a 10-item
 });
 
 test('each lesson has Meet, Chant and 14 games, and find-the-sound words start plain', () => {
-  for (const id of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'read', 'sort', 'which', 'rhyme', 'fish', 'check']) {
+  for (const id of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'read', 'sentence', 'sort', 'which', 'rhyme', 'fish', 'check']) {
     assert.match(js, new RegExp("id: '" + id + "'"), id);
   }
   assert.match(js, /Zip\\u2019s Check/);
@@ -109,7 +109,7 @@ test('house style: no em dashes, no banned words, no letter-name speech', () => 
 });
 
 test('service worker caches the new units', () => {
-  assert.match(sw, /const CACHE = 'ir-20261204r'/);
+  assert.match(sw, /const CACHE = 'ir-20261204s'/);
   for (const f of ['data_u1012.js', 'js/u1012.js', 'u1012.css', 'img/u101_p01.webp', 'materials/unit12/slides/u123/manifest.json']) {
     assert.match(sw, new RegExp('"\\./' + f.replace(/[.]/g, '\\.') + '"'), f);
   }
@@ -221,7 +221,7 @@ test('phone viewports fit, and story pages do not scroll', { timeout: 300000 }, 
       return bad;
     })()`);
     const routes = [];
-    for (const s of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'read', 'sort', 'which', 'rhyme', 'fish', 'check']) routes.push('#/u10/u101/' + s);
+    for (const s of ['meet', 'chant', 'hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'read', 'sentence', 'sort', 'which', 'rhyme', 'fish', 'check']) routes.push('#/u10/u101/' + s);
     for (const hash of ['#/u10', '#/u11', '#/u12', '#/u10/u101', '#/u11/u111', '#/u12/u121', '#/u11/u112/sort', '#/u12/u123/which', '#/u12/u121/fish', '#/teachers/slides/u101']) routes.push(hash);
     const problems = [];
     for (const [w, h] of [[390, 844], [360, 740], [844, 390]]) {
