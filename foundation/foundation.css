@@ -657,3 +657,32 @@ button.llbuildslots{border:0;background:transparent;padding:.2rem;cursor:pointer
 .ll-day1 .lesson-nav .ll1repeat{display:inline-flex;align-items:center;gap:.4rem}
 .llhear .ll1friends{flex-wrap:wrap;justify-content:center;max-width:100%}
 .llfirst.llhear{flex-wrap:nowrap}
+
+/* Foundations sound off: letter pictures are slightly gray, with a small label. */
+body.fs-sound-off .fs-setpic img,
+body.fs-sound-off .llfade img,
+body.fs-sound-off .fs-kidart,
+body.fs-sound-off img.llstoryart {
+  filter: grayscale(.4);
+  opacity: .88;
+}
+.fs-groupcard .tpic.fs-setpic { position: relative; }
+.fs-sound-soon-label {
+  position: absolute;
+  left: 50%;
+  bottom: .3rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  max-width: calc(100% - .4rem);
+  padding: .12rem .4rem;
+  border-radius: .45rem;
+  background: rgba(255, 248, 231, .94);
+  color: #8A5A12;
+  font-family: Andika, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
