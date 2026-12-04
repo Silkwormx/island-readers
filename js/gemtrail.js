@@ -541,7 +541,90 @@
 
   /* ---------- trail map ---------- */
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
-  function pts(T) { return (wide() ? T.wideP : T.phoneP).map((p) => ({ x: p[0], y: p[1] })); }
+  /* The nine stops are stretched sideways so the trail runs across the painted scene (Justine, Dec 2026):
+     phone 10% to 90%, desktop 8% to 92%, so the path edge sits about 6 to 8% in from each side. Heights are unchanged.
+     A stop that would land on Frill's painted keep-out is held back beside it. The final bell keeps its own spot. */
+  function spread(list, T, isWide) {
+    const stops = list.slice(0, 9);
+    if (stops.length < 9) return list;
+    let lo = 1e9, hi = -1e9;
+    stops.forEach((p) => { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); });
+    if (hi - lo < 20) return list;
+    const A = isWide ? 8 : 10, B = isWide ? 92 : 90;
+    const fr = isWide ? T.frillWide : T.frillPhone;
+    const mx = isWide ? 6.5 : 10.5, my = isWide ? 7 : 6;
+    /* Rows beside Frill's painted spot get their own, shorter stretch that stops short of her. */
+    const inBandY = (p, ex) => fr && fr.length === 4 && p.y + my + (ex || 0) > fr[1] && p.y - my - (ex || 0) < fr[3];
+    const onLeft = (p) => p.x < (fr[0] + fr[2]) / 2;
+    const bandR = stops.filter((p) => inBandY(p) && onLeft(p)).map((p) => p.x);
+    const bandL = stops.filter((p) => inBandY(p) && !onLeft(p)).map((p) => p.x);
+    function place(p, ex) {
+      if (inBandY(p, ex)) {
+        if (onLeft(p)) {
+          const b = Math.min(B, fr[0] - mx - (ex || 0)), top = Math.max(lo + 1, ...bandR);
+          if (b - A >= 10) return Math.max(1, Math.min(99, A + (p.x - lo) * (b - A) / (top - lo)));
+        } else {
+          const a = Math.max(A, fr[2] + mx + (ex || 0)), bot = Math.min(hi - 1, ...bandL);
+          if (B - a >= 10) return Math.max(1, Math.min(99, B - (hi - p.x) * (B - a) / (hi - bot)));
+        }
+        return p.x;
+      }
+      return A + (p.x - lo) * (B - A) / (hi - lo);
+    }
+    const out = list.map((p, i) => (i < 9 ? { x: Math.round(place(p) * 10) / 10, y: p.y } : p));
+    if (list[9]) {
+      /* The big final bell moves with stop 9 so they keep the same gap, and keeps clear of Frill. */
+      let x = list[9].x + (out[8].x - list[8].x);
+      if (fr && fr.length === 4 && list[9].y + my + 3 > fr[1] && list[9].y - my - 3 < fr[3] && x + mx + 3 > fr[0] && x - mx - 3 < fr[2]) {
+        x = list[9].x < (fr[0] + fr[2]) / 2 ? Math.min(x, Math.max(list[9].x, fr[0] - mx - 3)) : Math.max(x, Math.min(list[9].x, fr[2] + mx + 3));
+      }
+      out[9] = { x: Math.round(Math.max(8, Math.min(92, x)) * 10) / 10, y: list[9].y };
+    }
+    return out;
+  }
+  /* Named trail shapes (Justine, Dec 2026: "all the trails should not look exactly the same").
+     Every shape keeps the same 9 stops in the same order plus the big bell, with stop 1 near the bottom.
+     TRAIL_OF maps a unit to its shape; a theme can also set its own  trail: 'name'.  Units 1 to 3 have their
+     own shapes too (roots W, cliff S, beach loop), stretched sideways from their old lists.
+     Tune a shape here: each point is [x%, y%] of the painted scene. IR.gtTrails exposes them for checking. */
+  const TRAILS = {
+    roots: { label: 'banyan roots W, with the big gong at the top', phone: [[10,92],[50,93],[90,90],[47.5,82],[16.6,77],[16.6,63],[43.1,58],[20.7,49],[48,45],[68,38]],
+      wide: [[8,86],[15.1,62],[23.9,86],[33.7,62],[43.4,86],[53.1,64],[62,88],[65.5,66],[54.9,50],[40.9,40]] },
+    cliff: { label: 'cliff-top winding S', phone: [[10,90],[48.7,87],[90,83],[77.1,72],[38.4,70],[10,61],[22.2,50],[43.5,50],[26.8,38],[38.8,18]],
+      wide: [[8,90],[24,91],[40,90],[56,91],[66,80],[52,66],[34,62],[16,54],[28,44],[44,37]] },
+    loop: { label: 'beach loop that curls round the driftwood bell', phone: [[10,92],[44.3,94],[80.9,88],[90,70],[78.6,52],[51.1,42],[21.4,48],[16.9,66],[42,72],[49,54]],
+      wide: [[8,88],[31.1,92],[57.4,92],[81.5,86],[92,64],[65.5,44],[48.6,36],[30,42],[31.1,64],[51.1,58]] },
+    wave: { label: 'river wave (two rolling bands)', phone: [[12,90],[34,83],[56,91],[80,85],[86,68],[62,62],[38,70],[16,60],[26,49],[46,44]],
+      wide: [[7,88],[21,80],[35,90],[49,82],[63,90],[67,70],[52,62],[36,70],[20,60],[9,48]] },
+    hill: { label: 'switchback hairpins up the hill', phone: [[12,92],[13,72],[18,52],[38,44],[42,64],[44,84],[64,90],[70,70],[76,50],[90,68]],
+      wide: [[7,88],[8,68],[12,50],[28,46],[29,66],[30,86],[48,90],[50,70],[53,50],[66,70]] },
+    pond: { label: 'shoreline C that curls round the bell', phone: [[88,92],[62,93],[36,92],[14,84],[10,68],[22,54],[46,46],[68,50],[86,62],[62,70]],
+      wide: [[70,90],[55,91],[40,90],[24,88],[9,76],[10,58],[23,46],[40,43],[58,46],[44,67]] },
+    esse: { label: 'big winding S, three bands', phone: [[14,92],[44,93],[74,89],[86,74],[66,65],[36,66],[14,56],[28,46],[52,44],[72,52]],
+      wide: [[8,90],[28,91],[50,90],[68,78],[50,64],[28,64],[10,56],[28,46],[48,44],[64,50]] },
+    spiral: { label: 'spiral curling in to the bell', phone: [[12,92],[46,93],[80,90],[88,70],[74,52],[42,48],[16,56],[20,74],[52,74],[50,60]],
+      wide: [[8,90],[24,92],[40,90],[56,91],[68,76],[60,54],[40,46],[18,50],[24,70],[46,68]] },
+    organic: { label: 'uneven, organic zigzag', phone: [[10,90],[36,80],[62,92],[88,80],[84,64],[56,70],[28,62],[12,50],[40,50],[66,52]],
+      wide: [[7,90],[20,78],[32,92],[46,80],[58,92],[68,74],[56,62],[42,52],[26,62],[12,50]] },
+    arch: { label: 'rainbow arch over the bell', phone: [[12,92],[10,76],[14,60],[30,48],[52,44],[74,50],[88,62],[88,78],[74,92],[48,72]],
+      wide: [[8,90],[7,72],[12,56],[26,46],[42,44],[58,48],[68,60],[68,76],[56,90],[38,72]] },
+    meander: { label: 'meander that starts on the far side', phone: [[84,92],[56,90],[26,86],[12,70],[34,62],[62,66],[86,56],[66,46],[38,44],[18,38]],
+      wide: [[68,90],[52,92],[36,90],[20,88],[8,76],[22,62],[40,66],[58,60],[67,50],[46,44]] },
+    lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
+      wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
+  };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake' };
+  function trailName(T) {
+    if (T && T.trail) return T.trail;
+    const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
+    return k ? TRAIL_OF[k] : null;
+  }
+  function pts(T) {
+    const isWide = wide();
+    const sh = TRAILS[trailName(T)];
+    if (sh) return (isWide ? sh.wide : sh.phone).map((p) => ({ x: p[0], y: p[1] }));
+    return spread((isWide ? T.wideP : T.phoneP).map((p) => ({ x: p[0], y: p[1] })), T, isWide);
+  }
   /* Smooth path through every stop (Catmull-Rom as cubic Bezier). */
   function segs(list) {
     const out = [];
@@ -2184,6 +2267,8 @@
     spoken: spoken,
     themes: THEMES,
     stops: STOPS,
-    standBeside: standBeside
+    standBeside: standBeside,
+    trails: TRAILS,
+    trailOf: trailName
   };
 })();
