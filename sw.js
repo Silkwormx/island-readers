@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261204zg';
+const CACHE = 'ir-20261204zg2';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -956,6 +956,26 @@ const ASSETS = [
  "./audio/w_trunk.mp3",
  "./audio/w_wink.mp3",
  "./data_u4.js",
+ "./audio/u63n_s_1.mp3",
+ "./audio/u63n_s_10.mp3",
+ "./audio/u63n_s_2.mp3",
+ "./audio/u63n_s_3.mp3",
+ "./audio/u63n_s_4.mp3",
+ "./audio/u63n_s_5.mp3",
+ "./audio/u63n_s_6.mp3",
+ "./audio/u63n_s_7.mp3",
+ "./audio/u63n_s_8.mp3",
+ "./audio/u63n_s_9.mp3",
+ "./img/u63n_p01.webp",
+ "./img/u63n_p02.webp",
+ "./img/u63n_p03.webp",
+ "./img/u63n_p04.webp",
+ "./img/u63n_p05.webp",
+ "./img/u63n_p06.webp",
+ "./img/u63n_p07.webp",
+ "./img/u63n_p08.webp",
+ "./img/u63n_p09.webp",
+ "./img/u63n_p10.webp",
  "./audio/gt_a_crab_grabbed_the_kite_and_hid_in_a_hole.mp3",
  "./audio/gt_change_bug_to_bugs.mp3",
  "./audio/gt_change_bugs_to_hugs.mp3",

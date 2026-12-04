@@ -51,7 +51,7 @@ test('Unit 6 pack: 6.1 -s/-es, 6.2 -ed and 6.3 -ing on the gem trail, every file
 
 test('Unit 6 is wired in: script before the engine, green theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u6\.js"><\/script>\s*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261204zg'/);
+  assert.match(sw, /const CACHE = 'ir-20261204zg2'/);
   for (const f of ['data_gt_u6.js', 'img/u6-trail-wide.webp', 'img/u6-trail-phone.webp', 'img/u6-bell.webp', 'img/u6pics/boxes.webp', 'img/u61-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -79,4 +79,14 @@ test('Unit 6 lessons have 9 stops: meet, song + 2 sound games, words, story, que
   const lines = G.spoken();
   assert.ok(lines.includes('How many beats do you hear?'));
   assert.ok(lines.includes('Do you hear this sound at the end?'));
+});
+
+test('6.3 story is the green-bell crab story with its own art and audio, no orange bell', () => {
+  const L = pack().lessons.find((x) => x.key === 'u63');
+  assert.equal(L.storyTitle, 'The Crab in the Green Bell');
+  assert.ok(/green bell/.test(L.story[0].text));
+  assert.doesNotMatch(L.story.map((p) => p.text).join(' '), /orange|stick/i);
+  assert.ok(L.story.filter((p) => /ing\b/.test(p.text)).length >= 8, 'heavy -ing use');
+  for (const p of L.story) { assert.match(p.img, /u63n_p\d\d\.webp/); assert.ok(exists(p.img), p.img); assert.ok(exists(p.audio), p.audio); }
+  assert.ok(L.heart.some((h) => h.w === 'green'));
 });
