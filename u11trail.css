@@ -35,25 +35,27 @@
 }
 .u11trail .qcount{position:relative;z-index:3;flex:none;margin:0;padding:.16rem .4rem .18rem;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.2;background:#FFF8E7}
 /* Quiet Repeat and Next on every short-a screen, the same small pills as Unit 2.
-   Repeat and Next stay visible for everyone. The nav strip does not steal taps. */
+   Teacher-controls pills: short, centered, about 38px tall, still easy to tap.
+   Drop the teacher-controls class on <html> to hide them in a student build.
+   The nav strip does not steal taps. */
 .u11trail .u11t-nav{
   flex:none;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;
-  gap:.3rem;width:100%;box-sizing:border-box;
-  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
+  gap:.25rem;width:100%;box-sizing:border-box;
+  padding:.06rem .35rem calc(.08rem + env(safe-area-inset-bottom,0px));
   background:var(--cream,#FFF8E7);
-  min-height:2.9rem;
+  min-height:0;
   position:relative;
   z-index:5;
   pointer-events:none
 }
 .u11trail .u11t-nav .ir-btn{
   pointer-events:auto;
-  flex:0 0 auto;min-width:2.75rem;max-width:none;height:2.75rem;min-height:2.75rem;margin:0;padding:.15rem .7rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+  flex:0 0 auto;min-width:36px;max-width:none;height:38px;min-height:36px;margin:0;padding:.05rem .55rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:.22rem;
   border:2px solid #d3c6aa;border-radius:999px;background:rgba(255,248,231,.94);color:#6a6356;box-shadow:none;
-  font-family:Andika,sans-serif;font-weight:700;font-size:.88rem;line-height:1;cursor:pointer
+  font-family:Andika,sans-serif;font-weight:700;font-size:.75rem;line-height:1;cursor:pointer
 }
-.u11trail .u11t-nav .ir-btn .ico{width:.95rem;height:.95rem;flex:none}
+.u11trail .u11t-nav .ir-btn .ico{width:.8rem;height:.8rem;flex:none}
 .u11trail .u11t-nav .ir-back{display:none}
 .u11trail .u11t-nav .ir-forward{display:inline-flex}
 html.teach .u11trail .u11t-nav .ir-back{display:inline-flex}
@@ -297,7 +299,7 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-spk .ico{width:2.7rem;height:2.7rem}
   .u11trail .irnum{width:3.8rem;height:3.8rem;font-size:2.25rem;border-width:4px;top:auto;left:50%;bottom:.35rem;transform:translateX(-50%)}
   .u11t-yes,.u11t-no{width:14rem;height:auto;min-height:10.4rem;padding:.55rem .7rem 4.55rem;font-size:2.8rem}
-  .u11trail .u11t-nav .ir-btn{flex:0 0 auto;min-width:2.75rem;max-width:none;height:2.75rem;min-height:2.75rem;font-size:.88rem}
+  .u11trail .u11t-nav .ir-btn{flex:0 0 auto;min-width:36px;max-width:none;height:38px;min-height:36px;font-size:.75rem}
   .u11t-unit,.u11t-home{height:3.4rem;font-size:1.3rem;padding:0 1rem}
   .u11t-slot{min-width:7.2rem;height:7.2rem;font-size:3.8rem}
   .u11t-scene,.u11t-pic{max-height:min(30vh,15rem);max-width:min(92%,46rem)}
@@ -334,7 +336,7 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-sortbtn img{height:min(28vh,12rem)}
   .u11-scene{max-height:22vh}
   .u11t-slot{min-width:5.6rem;height:5.6rem;font-size:3rem}
-  .u11trail .u11t-nav .ir-btn{height:2.75rem;min-height:2.75rem}
+  .u11trail .u11t-nav .ir-btn{height:38px;min-height:36px}
   .u11t-spk{width:5rem;height:5rem}
 }
 
@@ -462,7 +464,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11t-ask{flex-direction:column;align-items:center}
   .u11t-ask .u11t-prompt{flex:0 0 auto;width:100%}
 }
-.u11t-ask .u11t-spk{width:3.6rem;height:3.6rem}
+.u11t-ask .u11t-spk{width:5.2rem;height:5.2rem;min-width:5.2rem}
 .u11t-who{height:3.6rem;width:3.6rem;object-fit:cover;border-radius:50%;border:3px solid #2B2540}
 .u11t-askcard .u11t-prompt{font-size:clamp(1.35rem,3.4vh,2rem)}
 .u11t-sortword{font:700 clamp(2.6rem,8vh,4rem)/1 Andika,sans-serif;background:#fff;border:4px solid #2B2540;border-radius:1rem;padding:.25rem 1.4rem}
@@ -574,7 +576,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11trail[data-view="chain"] .u11t-prompt,
   .gtrail[data-view="chain"] .u11t-prompt{font-size:clamp(1.05rem,3.2vh,1.35rem)}
   .u11trail[data-view="chain"] .u11t-ask .u11t-spk,
-  .gtrail[data-view="chain"] .u11t-ask .u11t-spk{width:2.6rem;height:2.6rem;min-width:2.6rem}
+  .gtrail[data-view="chain"] .u11t-ask .u11t-spk{width:4.8rem;height:4.8rem;min-width:4.8rem}
   .gtrail[data-view="chain"] .gt-chainfrom,
   .u11trail[data-view="chain"] .gt-chainfrom{margin:.05rem 0;transform:scale(.88);transform-origin:center top}
   .u11trail[data-view="chain"] .u11t-choices,
@@ -583,6 +585,22 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .gtrail[data-view="chain"] .u11t-choice{min-height:4.8rem;padding:.25rem .6rem 2.55rem;font-size:1.85rem}
   .u11trail[data-view="chain"] .irnum,
   .gtrail[data-view="chain"] .irnum{width:2.2rem;height:2.2rem;font-size:1.3rem;bottom:.18rem}
+  .u11trail[data-view="hear"] .u11t-choices,
+  .gtrail[data-view="hear"] .u11t-choices,
+  .u11trail[data-view="fill"] .u11t-choices,
+  .gtrail[data-view="fill"] .u11t-choices{gap:.3rem}
+  .u11trail[data-view="hear"] .u11t-choice,
+  .gtrail[data-view="hear"] .u11t-choice,
+  .u11trail[data-view="fill"] .u11t-choice,
+  .gtrail[data-view="fill"] .u11t-choice{min-height:4.6rem;padding:.25rem .5rem 2.4rem;font-size:clamp(1.5rem,4.2vh,2rem)}
+  .u11trail[data-view="picsent"] .u11t-choice,
+  .gtrail[data-view="picsent"] .u11t-choice,
+  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice,
+  .u11trail[data-view="picsent"] .u11t-picsent .u11t-choice{min-height:5.2rem;padding:.25rem .55rem 2.45rem;font-size:clamp(1.6rem,3.6vh,2.2rem)}
+  .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="picsent"] .u11t-pic,
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{max-height:min(24vh,10rem)}
 }
 
 /* Short a song intro and beginning/middle/end game */
@@ -634,10 +652,11 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   background:rgba(255,232,170,.55);
   box-shadow:0 0 .65rem rgba(255,196,80,.4)
 }
-.u11t-aa,.u11t-song .a,.u11t-song .u11t-letter{
+ .u11t-aa,.u11t-song .a,.u11t-song .u11t-letter{
   color:#C95A10;display:inline-block;
   transform-origin:center bottom
 }
+.u11t-sound{white-space:nowrap}
 .u11t-lyric.is-on .u11t-aa,.u11t-songpics.is-in .a,.u11t-song .u11t-letter{
   animation:u11a-pulse 1.8s ease-in-out infinite
 }
@@ -694,4 +713,54 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11t-lyric.is-on .u11t-aa,.u11t-songpics.is-in .a,.u11t-song .u11t-letter,
   .u11t-songpics.is-in .u11t-songpic{animation:none}
   .u11t-lyric{scroll-behavior:auto}
+}
+
+/* Occasional Zip or Frill (v4 B) surprise. Same rules as gemtrail.css. */
+.gt-surprise{position:absolute;z-index:3;pointer-events:none;height:clamp(3.2rem,10vh,5.2rem);width:auto}
+.gt-surprise img{display:block;height:100%;width:auto;object-fit:contain}
+.gt-surprise.is-peek-tl{top:.15rem;left:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tr{top:.15rem;right:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-wave-bl{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));left:.2rem;animation:gt-waveup 1s ease both}
+.gt-surprise.is-wave-br{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));right:.2rem;animation:gt-waveup 1s ease both}
+.gt-surprise.is-slide-l{top:2.4rem;left:0;animation:gt-slidel 1s ease both}
+.gt-surprise.is-slide-r{top:2.4rem;right:0;animation:gt-slider 1s ease both}
+@keyframes gt-peek{0%{transform:translateY(-110%);opacity:0}22%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(-110%);opacity:0}}
+@keyframes gt-waveup{0%{transform:translateY(110%);opacity:0}22%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(110%);opacity:0}}
+@keyframes gt-slidel{0%{transform:translateX(-110%);opacity:0}22%,78%{transform:translateX(0);opacity:1}100%{transform:translateX(-110%);opacity:0}}
+@keyframes gt-slider{0%{transform:translateX(110%);opacity:0}22%,78%{transform:translateX(0);opacity:1}100%{transform:translateX(110%);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .gt-surprise,.gt-buddy,.u11a-pulse,.u11t-aa{animation:none!important}
+  .gt-surprise,.gt-buddy{display:none!important}
+}
+
+/* Build a word: bigger picture, tighter tiles, no scrolling. */
+.u11trail[data-view="buildword"] .u11t-stage{overflow:hidden;min-height:0;padding:.1rem .35rem 0}
+.u11trail[data-view="buildword"] .u11t-card.u11t-build{height:100%;max-height:100%;overflow:hidden;gap:.18rem;padding:.1rem 0;justify-content:flex-start}
+.u11trail[data-view="buildword"] .u11t-build .u11t-pic{
+  flex:1 1 auto;width:auto;max-width:100%;height:auto;min-height:5.5rem;max-height:none;object-fit:contain;align-self:center
+}
+.u11trail[data-view="buildword"] .u11t-ask{flex:0 0 auto;margin:0}
+.u11trail[data-view="buildword"] .u11t-prompt{margin:0!important;font-size:clamp(1.05rem,2.6vh,1.45rem)!important}
+.u11trail[data-view="buildword"] .u11t-slot{min-width:clamp(2.6rem,8vh,4.6rem)!important;height:clamp(2.6rem,8vh,4.6rem)!important;font-size:clamp(1.5rem,5vh,2.6rem)!important}
+.u11trail[data-view="buildword"] .u11t-choice,
+.gtrail[data-view="buildword"] .u11t-choice{
+  min-height:clamp(5.2rem,13vh,7rem)!important;
+  min-width:clamp(3.6rem,18vw,7rem)!important;
+  font-size:clamp(1.8rem,5vh,2.8rem)!important;
+  padding:.2rem .35rem 2.7rem!important; /* room for the badge under the letter */
+  overflow:visible
+}
+.u11trail[data-view="buildword"] .u11t-status{flex:0 0 auto;min-height:1.1rem;margin:0}
+
+@media (min-width:900px){
+  .u11trail[data-view="buildword"] .u11t-ask,
+  .gtrail[data-view="buildword"] .u11t-ask{justify-content:center;width:100%;gap:.5rem}
+  .u11trail[data-view="buildword"] .u11t-choices,
+  .gtrail[data-view="buildword"] .u11t-choices{justify-content:center;max-width:26rem;width:100%;margin-inline:auto}
+  .u11trail[data-view="buildword"] .u11t-choice,
+  .gtrail[data-view="buildword"] .u11t-choice{flex:1 1 0;max-width:8.2rem!important}
+  .u11trail[data-view="buildword"] .u11t-slots,
+  .gtrail[data-view="buildword"] .u11t-slots{justify-content:center}
+  .u11trail[data-view="buildword"] .u11t-build .u11t-pic,
+  .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:9rem!important;max-height:32vh}
 }

@@ -429,5 +429,8 @@
   window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
-    DEMO_UNLOCK_ALL: true };
+    DEMO_UNLOCK_ALL: false,
+    /* Repeat/Next sit in .teacher-controls. Set false (and drop the html class) for a student build. */
+    teacherControls: true };
+  if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
 })();

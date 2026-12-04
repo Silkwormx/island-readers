@@ -86,7 +86,7 @@ const STATE = `(() => {
   const m = /Page (\\d+) of (\\d+)/.exec(text);
   const next = document.querySelector('.lesson-nav .btn.next');
   const back = document.querySelector('.lesson-nav .storyback');
-  const home = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Home');
+  const home = [...document.querySelectorAll('button')].find((b) => /Back to (Unit|Trail)/i.test(b.textContent.trim()));
   const box = (el) => {
     if (!el || el.hidden) return null;
     const r = el.getBoundingClientRect();
@@ -114,7 +114,7 @@ test('each story can be paged from the heart words to the end on a phone', async
       let backed = false;
       while (guard < 30) {
         const st = await session.evalJs(STATE);
-        assert.ok(st.home && st.home.on, name + ' Home is not on screen');
+        assert.ok(st.home && st.home.on, name + ' Back to Unit or Trail is not on screen');
         if (st.done && !paged) break;
         if (st.page && st.total && st.page === st.total) { sawPage = true; break; }
         assert.ok(st.next && st.next.on, name + ' Next is not on screen ' + JSON.stringify(st.next));

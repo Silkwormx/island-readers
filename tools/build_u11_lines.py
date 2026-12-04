@@ -42,8 +42,13 @@ texts = {t for t in texts if key(t) and t not in ('Yes', 'No') and t not in PIC_
 def replace_read_present(s):
     return re.sub(r'\b[Rr]ead\b', 'reed', s)
 
+# Isolated words the stock voice would misread (cat -> Kate).
+WORD_SAY = {'cat': 'kat'}
+
 def spoken(t):
     k = key(t)
+    if k in WORD_SAY:
+        return WORD_SAY[k]
     if 'blank' in k.split():
         parts = k.split('blank')
         before, after = parts[0].strip(), parts[1].strip()

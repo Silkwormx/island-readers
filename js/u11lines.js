@@ -63,7 +63,7 @@ window.IR_U11_LINES = {
   'tap tap pan': 'audio/u11n_tap_tap_pan.mp3',
   'tap the next stop on the trail': 'audio/u11n_tap_the_next_stop_on_the_trail.mp3',
   'watch': 'audio/u11n_watch.mp3',
-  'watch tap the word for the picture': 'audio/u11n_watch_tap_the_word_for_the_picture.mp3',
+  'tap the word for the picture': 'audio/u11n_tap_the_word_for_the_picture.mp3',
   'what does pam sit on': 'audio/u11n_what_does_pam_sit_on.mp3',
   'what does pam tap': 'audio/u11n_what_does_pam_tap.mp3',
   'what does pat sit on': 'audio/u11n_what_does_pat_sit_on.mp3',

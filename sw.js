@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261204v';
+const CACHE = 'ir-20261204z';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -413,6 +413,21 @@ const ASSETS = [
   "./audio/gt_tap_the_word_you_hear.mp3",
   "./audio/songs/u11_short_a.mp3",
   "./img/u11-song-cover.jpg",
+  "./audio/songs/u12_short_io.mp3",
+  "./img/u12-song-cover.jpg",
+  "./audio/songs/u1_floss.mp3",
+  "./img/u14-song-cover.jpg",
+  "./audio/songs/u1_short_e_u.mp3",
+  "./img/u13-song-cover.jpg",
+  "./audio/w_ed.mp3",
+  "./audio/gt_where_is_the_eh_sound_beginning_middle_or_end.mp3",
+  "./audio/gt_where_is_the_uh_sound_beginning_middle_or_end.mp3",
+  "./audio/w_igloo.mp3",
+  "./audio/w_otter.mp3",
+  "./audio/gt_where_is_the_ih_sound_beginning_middle_or_end.mp3",
+  "./audio/u11n_tap_the_word_for_the_picture.mp3",
+
+  "./audio/gt_where_is_the_ah_sound_beginning_middle_or_end.mp3",
   "./audio/u11n_ant.mp3",
   "./audio/u11n_apple.mp3",
   "./audio/u11n_ask.mp3",

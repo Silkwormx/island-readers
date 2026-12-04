@@ -78,7 +78,7 @@
     const story = pick('story')[0];
     if (story) { story.title = N.storyTitle || story.title; story.note = 'Story Time'; story.img = IR.pickerScene.nk; story.alt = N.storyTitle || ''; story.big = true; }
     app.append(h('div', { class: 'screen trailscreen unitpage unitA nkunit stepage ngpreview lessonpick' },
-      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 4 Lesson 2'), 'nk'), IR.teacherBox({
+      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/island3'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 4 Lesson 2'), 'nk'), IR.teacherBox({
         slides: '#/teachers/slides/nk',
         days: (IR.weekDays && IR.weekDays.nk) || [],
         files: [
@@ -142,7 +142,7 @@
       }
     };
     const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next', onclick: () => ctx.goNext() }, 'Next', icon('next'));
-    const nav = h('div', { class: 'lesson-nav' }, nextBtn);
+    const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
     const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = '#/nk'; });
     const screen = h('div', { class: 'screen lessonscreen nkstep nk-' + S0.id + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav('#/nk'), bar), instrBox, stage, nav);
     app.append(screen);
@@ -254,7 +254,7 @@
   }
   /* 4. You do: picture choice */
   function runYoudo(ctx) {
-    ctx.setInstr('You do: listen. Tap the picture of the word you hear.', 'youdo');
+    ctx.setInstr('Tap the picture of the word you hear.', 'youdo');
     pickRounds(ctx, N.youdo, (R) => { const buttons = shuffle(R.choices).map((w) => ({ word: w, ok: w === R.word, el: h('button', { class: 'choice picchoice', type: 'button', 'data-w': w, 'aria-label': w }, picFor(w), h('span', { class: 'pw' }, w)) }));
       return { body: h('div', { class: 'choices pics3' }, ...buttons.map((b) => b.el)), buttons }; });
   }

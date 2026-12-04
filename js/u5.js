@@ -394,7 +394,7 @@
         }
       };
       const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next', onclick: () => ctx.goNext() }, 'Next', icon('next'));
-      const nav = h('div', { class: 'lesson-nav' }, nextBtn);
+      const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
       const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = BASE; });
       const keepNext = navApi.label;
       navApi.label = function (t) {
@@ -519,7 +519,7 @@
     }
     /* 4. You do: picture choice */
     function runYoudo(ctx) {
-      ctx.setInstr('You do: listen. Tap the picture of the word you hear.', 'youdo');
+      ctx.setInstr('Tap the picture of the word you hear.', 'youdo');
       pickRounds(ctx, N.youdo, (R) => { const buttons = shuffle(R.choices).map((w) => ({ word: w, ok: w === R.word, el: h('button', { class: 'choice picchoice', type: 'button', 'data-w': w, 'aria-label': w }, picFor(w), h('span', { class: 'pw' }, w)) }));
         return { body: h('div', { class: 'choices pics3' }, ...buttons.map((b) => b.el)), buttons }; });
     }

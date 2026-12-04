@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204v'/);
+  assert.match(sw, /const CACHE = 'ir-20261204z'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -28,7 +28,9 @@ test('short a trail is wired and other units stay on the old route', () => {
 test('preview Next is one flag, and exits sit in the top corners', () => {
   assert.match(trail, /const PREVIEW_NEXT = true/);
   assert.match(trail, /Back to Unit/);
-  assert.match(trail, /Leave this game\?/);
+  assert.match(trail, /Back to Trail/);
+  assert.doesNotMatch(trail, /Leave this game\?/);
+  assert.doesNotMatch(trail, /u11t-leave/);
   assert.match(css, /\.u11t-unit/);
   assert.match(css, /\.u11t-home/);
   assert.match(css, /html\.teach \.u11trail \.u11t-nav \.ir-back\{display:inline-flex\}/);
@@ -49,9 +51,9 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /Great job, see you next time/);
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
-  assert.match(trail, /beats: \['song', 'where', 'twist'\]/);
+  assert.match(trail, /beats: \['song', 'where'\]/);
   assert.match(trail, /beats: \['buildword'\]/);
-  assert.match(trail, /beats: \['picsent'\]/);
+  assert.match(trail, /beats: \['picsent', 'twist'\]/);
   assert.match(trail, /beats: \['sort'\]/);
   assert.match(trail, /beats: \['fill'\]/);
   assert.match(trail, /beats: \['satchel', 'chant'\]/);
@@ -91,7 +93,9 @@ test('short-a games and stories use the small quiet Repeat/Next pills and keep N
   assert.match(js, /alwaysNext: true/);
   assert.match(css, /Quiet Repeat and Next on every short-a screen/);
   assert.match(css, /\.u11trail \.u11t-nav \.ir-forward\{display:inline-flex\}/);
-  assert.match(css, /height:2\.75rem/);
+  assert.match(css, /height:38px/);
+  assert.match(css, /min-height:36px/);
+  assert.match(css, /teacher-controls/);
   assert.match(css, /pointer-events:none/);
 });
 
@@ -167,10 +171,14 @@ test('short a fill comes after the three stories and their questions', () => {
 test('lesson 1.1 starts with the short a song, then a beginning/middle/end game', () => {
   const js = read('js/u11trail.js');
   const css = read('u11trail.css');
-  assert.match(js, /beats: \['song', 'where', 'twist'\]/);
+  assert.match(js, /beats: \['song', 'where'\]/);
   assert.match(js, /audio\/songs\/u11_short_a\.mp3/);
   assert.match(js, /foundation\/img\/mouths\/mouth_a\.jpg/);
   assert.match(js, /img\/u11-song-cover\.jpg/);
+  assert.match(js, /Open wide, say \/a\/! \(\/a\/!\)/);
+  assert.match(js, /\/a\/, \/a\/, \/a\/! \(\/a\/, \/a\/, \/a\/!\)/);
+  assert.match(js, /Ant and apple start with \/a\/\./);
+  assert.doesNotMatch(js, /say aa! \(aa!\)/);
   assert.match(js, /Where is the aa sound\? Beginning, middle, or end\?/);
   assert.match(js, /pos: 'beginning'/);
   assert.match(js, /pos: 'middle'/);
@@ -185,7 +193,7 @@ test('lesson 1.1 starts with the short a song, then a beginning/middle/end game'
   assert.match(css, /u11t-posbox/);
   assert.match(js, /The song file is not in the app yet/);
   assert.match(js, /function lyricBits\(text\)/);
-  assert.match(js, /appendShortA\(word, tok, 'u11t-aa'\)/);
+  assert.match(js, /appendLyricTok\(word, tok, shortAMarks, 'u11t-aa'\)/);
   assert.match(js, /const SHORT_A_WORDS/);
   assert.match(js, /function appendShortA\(/);
   assert.doesNotMatch(js, /split\(\/\(aa\|a\)/);
@@ -215,4 +223,31 @@ test('lesson 1.1 starts with the short a song, then a beginning/middle/end game'
   const reduce = css.slice(css.lastIndexOf('@media (prefers-reduced-motion:reduce)'));
   assert.match(reduce, /u11a-pulse|u11t-aa/);
   assert.match(reduce, /animation:none/);
+});
+
+test('Back to Unit leaves at once, recap has no One more look, and hear-and-tap has a speaker', () => {
+  const js = read('js/u11trail.js');
+  const gt = read('js/gemtrail.js');
+  assert.doesNotMatch(js, /Leave this game\?/);
+  assert.doesNotMatch(gt, /Leave this game\?/);
+  assert.doesNotMatch(js, /One more look/);
+  assert.doesNotMatch(js, /Watch\. Tap the word/);
+  assert.match(js, /title: 'Tap the word', view: 'recap'/);
+  assert.match(js, /function hearPrompt\(/);
+  assert.match(js, /hearPrompt\('Tap the word\.'/);
+  assert.match(js, /aria-label': label \|\| 'Hear the word'/);
+  assert.match(gt, /Snd\.stop\(\); Promise\.resolve\(fn\(\)\)/);
+});
+
+test('Repeat and Next are slim teacher-controls pills, centered, and hide for a student build', () => {
+  const css = read('u11trail.css');
+  const styles = read('styles.css');
+  const js = read('js/u11trail.js');
+  const core = read('js/core.js');
+  assert.match(js, /class: 'lesson-nav ir-controls u11t-nav teacher-controls'/);
+  assert.match(core, /teacherControls: true/);
+  assert.match(styles, /html:not\(\.teacher-controls\) \.teacher-controls\{display:none/);
+  assert.match(css, /height:38px/);
+  assert.match(css, /min-height:36px/);
+  assert.match(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:center/);
 });

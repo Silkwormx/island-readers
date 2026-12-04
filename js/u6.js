@@ -600,7 +600,7 @@
       finish() { mark(L.key, S0.id); IR.recordActivity(L.key + '_' + S0.id, mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1); IR.save(); location.hash = base; }
     };
     const nextBtn = h('button', { class: 'btn big next', type: 'button', onclick: () => ctx.goNext() }, 'Next', icon('next'));
-    const nav = h('div', { class: 'lesson-nav' }, nextBtn);
+    const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
     const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, L.key === 'review' ? 'Back' : undefined);
     const screen = h('div', { class: 'screen lessonscreen u6step' + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav(base), bar), instrBox, stage, nav);
     app.append(screen);

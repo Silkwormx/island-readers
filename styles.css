@@ -4342,3 +4342,17 @@ body:has(.tmscreen) #soundfix,body:has(.u123step) #soundfix,body:has(.u789step) 
 .u6step .ir-controls .ir-repeat[hidden],
 .llstep .ir-controls .ir-repeat[hidden],
 .u1012step .ir-controls .ir-repeat[hidden] { display: none !important; }
+
+/* Teacher Repeat/Next footers. Remove the teacher-controls class from <html>
+   (or set IR.teacherControls = false) for a student build that has no Repeat/Next strip. */
+html:not(.teacher-controls) .teacher-controls{display:none!important}
+.lesson-nav.teacher-controls:not(.storynav){
+  justify-content:center;gap:.25rem;flex-wrap:nowrap;
+  padding:.06rem .35rem calc(.08rem + env(safe-area-inset-bottom,0px));
+  background:var(--cream,#FFF8E7);min-height:0
+}
+.lesson-nav.teacher-controls:not(.storynav) .btn,
+.lesson-nav.teacher-controls:not(.storynav) .ir-btn{
+  min-height:36px;height:38px;min-width:36px;padding:.05rem .55rem;
+  font-size:.75rem;line-height:1;border-radius:999px
+}
