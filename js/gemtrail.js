@@ -906,7 +906,7 @@
         { text: 'Wink, blink, think, sink, clunk!', at: 4, pics: ['sink'] },
         { text: 'A skunk in a trunk drank a tank of pink ink,', at: 8, pics: ['trunk', 'ink'] },
         { text: "Now he's a pink skunk and he can't help but wink! (/nk/!)", at: 12, pics: [] },
-        { text: '"Phew!" said the bank. "Thank you!" said the skunk. (/nk/!)', at: 16, pics: [] },
+        { text: '"I think I\'ll stay pink!" said the skunk in the trunk. (/nk/!)', at: 16, pics: [] },
         { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 20, pics: [] },
         { text: 'Wink, blink, think, sink, clunk!', at: 24, pics: [] },
         { text: '/nk/, /nk/! Honk, honk! (Honk, honk!)', at: 28, pics: [] }
