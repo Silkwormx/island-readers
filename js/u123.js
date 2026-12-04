@@ -82,7 +82,7 @@
     build: 'Hear the word. Build it with two tiles.',
     chain: 'The glowing box is the sound that changes.',
     scramble: 'Hear the word. Tap the letters in order.',
-    feed: 'Listen, then call the number of the word.',
+    feed: 'Call the number of the word.',
     sentence: 'Tap each word to hear it. Put the words in order.',
     read: 'Heart words first. Then one page at a time.',
     sort: 'Read the word. Tap its group.',
@@ -213,7 +213,7 @@
   function runBuild(ctx, L) {
     const rounds = L.build; let r = 0; const st = ctx.stage;
     const teach = () => document.body.classList.contains('teach');
-    ctx.setInstr('Listen. Build the word with the tiles.', 'build');
+    ctx.setInstr('Build the word with the tiles.', 'build');
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); st.innerHTML = '';
       const slotsEl = h('div', { class: 'slots' }); const bankEl = h('div', { class: 'bank' });
@@ -264,7 +264,7 @@
 
   function runScramble(ctx, L) {
     const order = L.scramble.slice(); let r = 0; const st = ctx.stage;
-    ctx.setInstr('Listen. Tap the letters in order.', 'scramble');
+    ctx.setInstr('Tap the letters in order.', 'scramble');
     function round() {
       const word = order[r]; const parts = split(word);
       let mix = shuffle(parts.map((t, i) => ({ t: t, i: i })));

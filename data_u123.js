@@ -1902,7 +1902,7 @@ window.IR_DATA_U123 = {
       "buzz"
      ],
      "cap": "One short vowel, then f, l, s, or z doubles.",
-     "text": "Listen. Hill. Miss. Puff. Buzz. A short word with one short vowel doubles the last letter."
+     "text": "Hill. Miss. Puff. Buzz. A short word with one short vowel doubles the last letter."
     },
     {
      "who": "frill",
@@ -2533,7 +2533,7 @@ window.IR_DATA_U123 = {
       "flip"
      ],
      "cap": "Two sounds blend at the start.",
-     "text": "Listen. Flag. Two sounds at the start blend together. The second sound is l."
+     "text": "Flag. Two sounds at the start blend together. The second sound is l."
     },
     {
      "who": "frill",
@@ -3276,7 +3276,7 @@ window.IR_DATA_U123 = {
       "trap"
      ],
      "cap": "The second sound is r.",
-     "text": "Listen. Crab. Grab. Trap. The second sound is r."
+     "text": "Crab. Grab. Trap. The second sound is r."
     },
     {
      "who": "frill",

@@ -4,7 +4,7 @@
   'use strict';
   const IR = window.IR;
   const { h, sleep, shuffle, icon, Snd, A } = IR;
-  const LINE = 'Listen. Feed Zip the word you hear.';
+  const LINE = 'Feed Zip the word you hear.';
   const BITES = 8;
   const COLORS = ['leaf', 'berry', 'bug', 'nut'];
   const YUMS = ['audio/sfx_yum1.mp3', 'audio/sfx_yum2.mp3', 'audio/sfx_yum3.mp3', 'audio/sfx_yum4.mp3', 'audio/sfx_yum5.mp3'];

@@ -1727,7 +1727,7 @@
         if (ctx.armReveal) ctx.armReveal(item.w, (stage) => [...stage.querySelectorAll('.llwordpick')].filter((el) => el.dataset.yes === '1'));
         return;
       }
-      ctx.setInstr('Listen. Then tap each sound.');
+      ctx.setInstr('Tap each sound.');
       let at = 0;
       const cast = h('div', { class: 'llcast' });
       parts.forEach((part, n) => {
@@ -1764,7 +1764,7 @@
     const bank = taughtThrough(group);
     let i = 0;
     let token = 0;
-    ctx.setInstr('Listen. Tap the letters to build the word.');
+    ctx.setInstr('Tap the letters to build the word.');
     function show() {
       const my = ++token;
       if (i >= items.length) { ctx.finish(); return; }
@@ -1968,7 +1968,7 @@
     IR.runFeedZip(ctx, {
       words: pool.map((L) => L.id),
       bites: 12,
-      line: 'Listen. Feed Zip the letter you hear.',
+      line: 'Feed Zip the letter you hear.',
       promptAudio: '',
       say: (id) => hear(BY[id], 'sound'),
       colorWord: (id) => {

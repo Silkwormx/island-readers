@@ -17,7 +17,7 @@
   const tile = (t, extra) => h('button', { class: 'wtile' + (t === 'nk' ? ' ngtile nktile' : '') + (extra || ''), type: 'button', 'data-t': t }, t);
 
   function hear(ctx) {
-    ctx.setInstr('Listen. Tap the word you hear.', 'hear');
+    ctx.setInstr('Tap the word you hear.', 'hear');
     const rounds = N.hear; let r = 0; const got = new Set(); const stage = ctx.stage;
     const nextOpen = () => { for (let k = 1; k <= rounds.length; k++) { const j = (r + k) % rounds.length; if (!got.has(j)) return j; } return -1; };
     function round() {
@@ -49,7 +49,7 @@
   }
 
   function build(ctx) {
-    ctx.setInstr('Listen. Build the word with the tiles.', 'build');
+    ctx.setInstr('Build the word with the tiles.', 'build');
     const rounds = N.build; let r = 0; const stage = ctx.stage;
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = ''; let misses = 0;
@@ -124,7 +124,7 @@
   }
 
   function sentence(ctx) {
-    ctx.setInstr('Listen. Put the words in order to make a sentence.', 'sent');
+    ctx.setInstr('Put the words in order to make a sentence.', 'sent');
     const rounds = N.sentences; let r = 0; const stage = ctx.stage;
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = ''; let misses = 0; const audio = 'audio/nk_b_' + R.n + '.mp3';

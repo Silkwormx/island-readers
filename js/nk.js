@@ -260,7 +260,7 @@
   }
   /* 5. ng or nk? */
   function runNgnk(ctx) {
-    ctx.setInstr('Listen. Does it end with ng or nk? Tap the ending.', 'ngnk');
+    ctx.setInstr('Does it end with ng or nk? Tap the ending.', 'ngnk');
     pickRounds(ctx, N.ngnk, (R) => { const slot = h('span', { class: 'chunkslot' }, '?');
       const buttons = ['ng', 'nk'].map((e) => { const el = h('button', { class: 'choice endchoice', type: 'button', 'data-w': e, style: 'color:' + (e === 'nk' ? NKCOL : '#0E8584') }, e); el.addEventListener('click', () => { if (e === R.answer) { slot.textContent = e; slot.style.color = el.style.color; } }); return { word: e, ok: e === R.answer, el }; });
       return { body: h('div', null, h('div', { class: 'wordframe' }, h('span', { class: 'onset' }, R.onset), slot), h('div', { class: 'choices two' }, ...buttons.map((b) => b.el))), buttons }; });
@@ -444,7 +444,7 @@
   /* Island 3 Review: ng and nk mixed */
   function reviewPage(app) {
     const fake = { id: 'review', rec: 'i3_review', title: 'Unit 4 Review', color: '#0E8584', run: (ctx) => {
-      ctx.setInstr('Listen. Is it ng or nk? Tap the word you hear.', 'review');
+      ctx.setInstr('Is it ng or nk? Tap the word you hear.', 'review');
       pickRounds(ctx, N.review, (R) => { const buttons = shuffle(R.choices).map((w) => ({ word: w, ok: w === R.word, el: h('button', { class: 'choice', type: 'button', 'data-w': w }, colorNk(w)) }));
         return { body: h('div', { class: 'choices two' }, ...buttons.map((b) => b.el)), buttons }; }, () => ctx.finish());
       Snd.play(AU.p('review')); } };
