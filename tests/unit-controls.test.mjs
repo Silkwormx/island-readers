@@ -101,7 +101,7 @@ test('Units 1-3 and 7-9 use one control row; other units do not', async () => {
       assert.equal(st.rows, 1, hash + ' control rows ' + st.rows);
       assert.equal(st.mute, 0, hash + ' still has a sound off button');
       assert.equal(st.nextPage, false, hash + ' still has Next page');
-      assert.ok(st.labels.some((t) => /home/i.test(t)), hash + ' missing Home ' + st.labels.join('|'));
+      assert.ok(!st.labels.some((t) => /^home$/i.test(t)), hash + ' Home should not be on a lesson control bar ' + st.labels.join('|'));
       assert.ok(st.labels.some((t) => /back/i.test(t)), hash + ' missing Back ' + st.labels.join('|'));
       assert.equal(st.cut.length, 0, hash + ' cut off ' + st.cut.join(','));
       const shown = st.heights.filter((n) => n > 0);

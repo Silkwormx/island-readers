@@ -13,8 +13,8 @@
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
-  /* Review build: every stop and the bell are open so each stop can be checked. Set to false to lock stops in order again. */
-  const OPEN_ALL = true;
+  /* Stops unlock in order. The gong or bell opens only after every gem is in. */
+  const OPEN_ALL = false;
   const FOCUS = '#C95A10';
   const SITTING = 5;
   let timer = 0;
@@ -146,12 +146,25 @@
   /* Lessons with their own approved games (Unit 1 short a) plug in here: same map, gems, celebration
      and bell ending, but their stops come from js/u11trail.js. */
   function ext(L) { return L && L.key === 'u11' && IR.u11Trail && IR.u11Trail.ext ? IR.u11Trail.ext : null; }
+  function stopsOf(L) {
+    if (L && L.key === 'u12') {
+      return [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1));
+    }
+    if (L && L.key === 'u13') {
+      return [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1));
+    }
+    if (L && L.key === 'u14') {
+      return [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1));
+    }
+    return STOPS.map(function (s) { return Object.assign({ beats: [s.id] }, s); });
+  }
   function stopName(L, i) {
     const x = ext(L);
     if (x) return x.stops[i] ? x.stops[i].name : '';
+    const list = stopsOf(L);
     const T = themeOf(L);
-    const id = STOPS[i] ? STOPS[i].id : '';
-    return (T && T.stopNames && T.stopNames[id]) || (STOPS[i] ? STOPS[i].name : '');
+    const id = list[i] ? list[i].id : '';
+    return (T && T.stopNames && T.stopNames[id]) || (list[i] ? list[i].name : '');
   }
   function sortPrompt(L) {
     if (L.focusKind === 'vowel') return 'Read the word. Tap its vowel.';
@@ -242,7 +255,15 @@
     try { const g = JSON.parse(localStorage.getItem(progKey(L)) || '[]'); return Array.isArray(g) ? g : []; } catch (e) { return []; }
   }
   function saveGems(L, g) { try { localStorage.setItem(progKey(L), JSON.stringify(g)); } catch (e) { /* ignore */ } }
-  function hereOf(L) { const g = gemsOf(L); for (let i = 0; i < STOPS.length; i++) if (g.indexOf(i) < 0) return i; return STOPS.length; }
+  function stopCount(L) { const x = ext(L); if (x && x.stops) return x.stops.length; return stopsOf(L).length; }
+  function allGemsIn(L, g) {
+    const n = stopCount(L);
+    const gems = g || gemsOf(L);
+    for (let i = 0; i < n; i++) if (gems.indexOf(i) < 0) return false;
+    return true;
+  }
+  function hereOf(L) { const g = gemsOf(L); const n = stopCount(L); for (let i = 0; i < n; i++) if (g.indexOf(i) < 0) return i; return n; }
+
   function sitting() { try { return parseInt(sessionStorage.getItem('ir_gt_sit') || '0', 10) || 0; } catch (e) { return 0; } }
   function setSitting(n) { try { sessionStorage.setItem('ir_gt_sit', String(n)); } catch (e) { /* ignore */ } }
   function walkFrom(L, v) {
@@ -272,12 +293,15 @@
   /* ---------- sidebar: Home, Trail, Practice, Library ---------- */
   function sidebar(T, L, here) {
     const lessonBase = L ? base(L) : '#/u' + T.unit;
-    const items = [
-      { id: 'home', label: 'Home', ico: 'home', href: '#/home' },
+    const items = [];
+    if (!L) {
+      items.push({ id: 'home', label: 'Home', ico: 'home', href: '#/home' });
+    }
+    items.push(
       { id: 'trail', label: 'Trail', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 4-4 7-5s5 1 7-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.5 3"/><circle cx="5" cy="20" r="2" fill="currentColor"/><path d="M17 3l1.6 3.3 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L12 6.8l3.4-.5z" fill="currentColor"/></svg>', href: L ? lessonBase : '#/u' + T.unit },
       { id: 'practice', label: 'Practice', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>', href: (L ? lessonBase : '#/u' + T.unit + '/' + lessonsIn(T.unit)[0].key) + '/practice' },
       { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library/u' + T.unit }
-    ];
+    );
     const nav = h('nav', { class: 'gt-side', 'aria-label': 'Unit ' + T.unit + ' menu', style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft });
     items.forEach((it) => {
       const b = h('button', { class: 'gt-sidebtn' + (it.id === here ? ' is-here' : ''), type: 'button', 'aria-current': it.id === here ? 'page' : null },
@@ -320,20 +344,34 @@
   }
   /* Zip and Frill on plain cream screens are painted inside a soft vignette, never bare cut-outs. */
   const ART = { zipCheer: 'img/zf/zip-cheer.webp', frillCheer: 'img/zf/frill-cheer.webp', zipTalk: 'img/zf/zip-talk.webp', frillTalk: 'img/zf/frill-talk.webp' };
-  let buddyTurn = 0;
+  /* Frill must be the approved v4 B portrait. Zip is the matching standing portrait. */
+  const SURPRISE_ART = { zip: 'img/zip.webp', frill: 'img/frill.webp' };
+  const SURPRISE_SPOTS = ['peek-tl', 'peek-tr', 'wave-bl', 'wave-br', 'slide-l', 'slide-r'];
+  let surpriseSince = 0;
+  let surpriseNext = 3 + Math.floor(Math.random() * 3);
+  let surpriseJust = false;
+  let surpriseSpot = -1;
   function cheerBuddy(screen) {
     if (!screen) return;
-    const old = screen.querySelector('.gt-buddy');
+    const old = screen.querySelector('.gt-surprise, .gt-buddy');
     if (old) old.remove();
-    buddyTurn++;
-    const zip = buddyTurn % 2 === 1;
-    const b = h('div', { class: 'gt-buddy ' + (zip ? 'is-zip' : 'is-frill'), 'aria-hidden': 'true' },
-      h('img', { src: zip ? ART.zipCheer : ART.frillCheer, alt: '' }),
-      h('span', { class: 'gt-buddy-say' }, ['Yes!', 'Nice!', 'You got it!', 'Great!'][buddyTurn % 4]));
+    screen.classList.remove('gt-cheering');
+    if (reduced()) return;
+    if (surpriseJust) { surpriseJust = false; surpriseSince++; return; }
+    surpriseSince++;
+    if (surpriseSince < surpriseNext) return;
+    surpriseSince = 0;
+    surpriseJust = true;
+    surpriseNext = 3 + Math.floor(Math.random() * 3);
+    let spot = Math.floor(Math.random() * SURPRISE_SPOTS.length);
+    if (spot === surpriseSpot) spot = (spot + 1 + Math.floor(Math.random() * (SURPRISE_SPOTS.length - 1))) % SURPRISE_SPOTS.length;
+    surpriseSpot = spot;
+    const who = Math.random() < 0.5 ? 'zip' : 'frill';
+    const b = h('div', { class: 'gt-surprise is-' + SURPRISE_SPOTS[spot] + ' is-' + who, 'aria-hidden': 'true' },
+      h('img', { src: SURPRISE_ART[who], alt: '' }));
     const host = screen.querySelector('.gt-main') || screen;
-    screen.classList.add('gt-cheering');
     host.append(b);
-    setTimeout(() => { b.remove(); screen.classList.remove('gt-cheering'); }, 1500);
+    setTimeout(() => { if (b.parentNode) b.remove(); }, 1100);
   }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
@@ -347,35 +385,34 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const countEl = h('p', { class: 'qcount' }, o.count || '');
-    const unitBtn = h('button', { class: 'u11t-unit', type: 'button', 'aria-label': 'Back to the trail' }, icon('back'), 'Back to Trail');
+    const isMap = o.view === 'map';
+    const unitBtn = h('button', {
+      class: 'u11t-unit', type: 'button',
+      'aria-label': isMap ? 'Back to Unit' : 'Back to Trail'
+    }, icon('back'), isMap ? 'Back to Unit' : 'Back to Trail');
     const back = h('button', { class: 'ir-btn ir-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
     const repeat = h('button', { class: 'ir-btn ir-repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
     const forward = h('button', { class: 'ir-btn ir-forward', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
     let screen = null;
     function go(dest) {
-      if (o.confirm === false) { Snd.stop(); clearTimeout(timer); location.hash = dest; return; }
-      if (!screen || screen.querySelector('.u11t-leave')) return;
-      const box = h('div', { class: 'u11t-leave', role: 'dialog', 'aria-label': 'Leave this game?' },
-        h('p', null, 'Leave this game?'),
-        h('div', { class: 'u11t-leave-row' }, h('button', { class: 'u11t-stay', type: 'button' }, 'Stay'), h('button', { class: 'u11t-go', type: 'button' }, 'Leave')));
-      box.querySelector('.u11t-stay').addEventListener('click', () => box.remove());
-      box.querySelector('.u11t-go').addEventListener('click', () => { Snd.stop(); clearTimeout(timer); location.hash = dest; });
-      screen.append(box);
+      /* Back to Unit / Trail leaves at once. Earned gems stay saved. */
+      Snd.stop();
+      clearTimeout(timer);
+      location.hash = dest;
     }
-    unitBtn.addEventListener('click', () => go(base(L)));
+    unitBtn.addEventListener('click', () => go(isMap ? '#/u' + T.unit : base(L)));
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
     repeat.addEventListener('click', () => {
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const isMap = o.view === 'map';
-    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach && IR.teacherBox && IR.u123Teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(IR.u123Teach(L.unit, L.key))));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
-    const main = h('div', { class: 'gt-main' }, isMap ? null : bar, top, stage, countEl,
-      h('div', { class: 'lesson-nav ir-controls u11t-nav' }, back, repeat, forward));
+    const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
+      isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
     screen = h('div', {
       class: 'screen u11trail gtrail gt-u' + T.unit + (isMap || o.side ? ' gt-hasside' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
@@ -422,6 +459,8 @@
     const screen = h('div', { class: 'screen u11trail gtrail gt-open gt-hasside gt-u' + u, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
       sidebar(T, null, 'trail'),
       h('div', { class: 'gt-main' },
+        h('div', { class: 'u11t-bar is-home' },
+          h('button', { class: 'u11t-home', type: 'button', 'aria-label': 'Home', onclick: () => { Snd.stop(); location.hash = '#/home'; } }, icon('home'), 'Home')),
         h('div', { class: 'gt-openhero' },
           h('img', { class: 'gt-openart', src: T.opening, alt: T.openingAlt }),
           unitBadge(T),
@@ -556,7 +595,7 @@
     const view = shell(app, L, {
       title: 'Lesson ' + L.n + ' \u00b7 ' + L.name, view: 'map', preview: false, confirm: false, teach: true,
       count: gems.length + ' of ' + STOPS.length + ' gems',
-      onNext() { location.hash = base(L) + '/trail/' + (here >= STOPS.length ? 'end' : here); },
+      onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
       onBack() { location.hash = '#/u' + L.unit; }
     });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch', 'aria-label': gems.length + ' gems collected' });
@@ -594,7 +633,7 @@
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = !OPEN_ALL && here < STOPS.length;
+    const endLocked = !OPEN_ALL && !allGemsIn(L);
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open'), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
@@ -701,7 +740,7 @@
   }
   function speakerBtn(fn, label) {
     const b = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': label || 'Hear it again' }, icon('speaker'));
-    b.addEventListener('click', fn);
+    b.addEventListener('click', () => { Snd.stop(); Promise.resolve(fn()); });
     return b;
   }
 
@@ -754,6 +793,482 @@
     return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim() };
   }
   const PLAY = {
+    /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
+    song(ctx) {
+      const key = ctx.L && ctx.L.key;
+      const SONGS = {
+        u12: {
+          src: 'audio/songs/u12_short_io.mp3',
+          cutEnd: 31.55,
+          title: 'Itchy Igloo',
+          cover: { src: 'img/u12-song-cover.jpg', alt: 'Itchy Igloo' },
+          mouths: [
+            { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
+            { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
+          ],
+          pics: {
+            octopus: { src: 'foundation/img/letters/o_ollie_octopus.jpg', alt: 'octopus' },
+            pig: { src: 'img/u1pics/pig.webp', alt: 'pig' },
+            frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
+            log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }
+          },
+          lyrics: [
+            { text: 'I says /i/! (/i/!)', at: 1.20, pics: [] },
+            { text: 'O says /o/! (/o/!)', at: 3.42, pics: [] },
+            { text: 'Smile for /i/, drop your jaw for /o/!', at: 5.42, pics: [] },
+            { text: '/i/, /i/, /i/! (/i/, /i/, /i/!)', at: 9.16, pics: [] },
+            { text: '/o/, /o/, /o/! (/o/, /o/, /o/!)', at: 12.50, pics: [] },
+            { text: 'Itchy igloo starts with /i/,', at: 16.30, pics: [] },
+            { text: 'Octopus and otter start with /o/!', at: 19.80, pics: ['octopus'] },
+            { text: 'A pig did a jig, (/i/!)', at: 23.44, pics: ['pig'] },
+            { text: 'A frog on a log, (/o/!)', at: 25.24, pics: ['frog', 'log'] },
+            { text: '/i/ and /o/, hip hip hooray!', at: 26.56, pics: [] }
+          ],
+          marks(tok) {
+            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+            const SHORT_I = { i: 1, itchy: 1, igloo: 1, itch: 1, pig: 1, jig: 1, did: 1, hip: 1 };
+            const SHORT_O = { o: 1, otter: 1, frog: 1, log: 1, hop: 1, drop: 1, on: 1, octopus: { 0: 1 } };
+            const spec = SHORT_I[bare] ? 'i' : (SHORT_O[bare] ? 'o' : null);
+            if (!spec) return null;
+            if (spec === 'o' && SHORT_O[bare] && typeof SHORT_O[bare] === 'object') return SHORT_O[bare];
+            const marks = {};
+            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+            return marks;
+          }
+        },
+        /* Full uncut "Double It Up" for the Unit 1 floss lesson. On-screen lines use real letters. */
+        u14: {
+          src: 'audio/songs/u1_floss.mp3',
+          cutEnd: null,
+          title: 'Double it up',
+          cover: { src: 'img/u14-song-cover.jpg', alt: 'Double It Up' },
+          letters: ['ff', 'll', 'ss', 'zz'],
+          pics: {
+            hill: { src: 'img/u1pics/hill.webp', alt: 'hill' }
+          },
+          lyrics: [
+            { text: 'Short vowel, then F, L, S, Z,', at: 9.40, pics: [] },
+            { text: 'Double it up! (Double it up!)', at: 12.30, pics: [] },
+            { text: 'At the end of a little word,', at: 14.18, pics: [] },
+            { text: 'Double it up! (Double it up!)', at: 16.34, pics: [] },
+            { text: 'A puff of wind, a hill so tall,', at: 18.92, pics: ['hill'] },
+            { text: 'Puff has two Fs, hill has two Ls!', at: 21.36, pics: ['hill'] },
+            { text: 'Kiss and mess and fuzz, you see,', at: 23.76, pics: [] },
+            { text: 'Double it up, one, two, three!', at: 25.64, pics: [] },
+            { text: 'English can be funny, that is true,', at: 28.04, pics: [] },
+            { text: 'Some words break the rule, it\'s nothing new!', at: 32.38, pics: [] },
+            { text: 'But most of the time, here\'s what you do...', at: 36.98, pics: [] },
+            { text: 'F, L, S, Z, double it up!', at: 41.94, pics: [] },
+            { text: 'Floss, floss, floss! Double it up!', at: 46.22, pics: [] }
+          ],
+          marks(tok) {
+            /* Explicit floss words only. Highlight the double-letter ending, never a regex. */
+            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+            const FLOSS = { puff: 'ff', hill: 'll', kiss: 'ss', mess: 'ss', fuzz: 'zz', floss: 'ss' };
+            const end = FLOSS[bare];
+            if (!end) return null;
+            const at = bare.length - 2;
+            if (bare.slice(at) !== end) return null;
+            const marks = {};
+            marks[at] = 1;
+            marks[at + 1] = 1;
+            return marks;
+          }
+        },
+        /* Full uncut "Pup in a Tub" for Lesson 1.3 short e and short u. Isolated sounds use /e/ and /u/. */
+        u13: {
+          src: 'audio/songs/u1_short_e_u.mp3',
+          cutEnd: null,
+          title: 'Pup in a Tub',
+          cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+          mouths: [
+            { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
+            { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
+          ],
+          pics: {
+            egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
+            pup: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+            hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' }
+          },
+          lyrics: [
+            { text: '/e/, /e/, /e/! Like a wobbly egg!', at: 5.00, pics: ['egg'] },
+            { text: '/u/, /u/, /u/! Like a big tug, ugh!', at: 10.02, pics: [] },
+            { text: '/e/ for e, and /u/ for u,', at: 14.60, pics: [] },
+            { text: 'Short /e/, short /u/, I hear you!', at: 18.64, pics: [] },
+            { text: 'A pup in a tub got stuck in the mud, (/u/!)', at: 22.94, pics: ['pup'] },
+            { text: 'Ted the hen said, "Get the net!" (/e/!)', at: 26.00, pics: ['hen'] },
+            { text: 'Pup, tub, mud, (/u/, /u/, /u/!)', at: 27.98, pics: ['pup'] },
+            { text: 'Ted, hen, net, (/e/, /e/, /e/!)', at: 30.56, pics: ['hen'] },
+            { text: '/e/, /e/, /e/! /u/, /u/, /u/!', at: 32.96, pics: [] },
+            { text: 'The pup got out, now that was fun!', at: 37.34, pics: ['pup'] }
+          ],
+          marks(tok) {
+            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+            const SHORT_E = { e: 1, egg: 1, ted: 1, hen: 1, get: 1, net: 1, said: 1, bed: 1, ed: 1 };
+            const SHORT_U = { u: 1, tug: 1, pup: 1, tub: 1, stuck: 1, mud: 1, fun: 1, up: 1, us: 1, bug: 1, cup: 1 };
+            const spec = SHORT_E[bare] ? 'e' : (SHORT_U[bare] ? 'u' : null);
+            if (!spec) return null;
+            const marks = {};
+            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+            return marks;
+          }
+        }
+      };
+      const cfg = SONGS[key];
+      if (!cfg) return;
+      const SONG_SRC = cfg.src;
+      const CUT_END = cfg.cutEnd == null ? Infinity : cfg.cutEnd;
+      const LYRICS = (cfg.lyrics || []).filter((row) => (row.at || 0) < CUT_END);
+      const SONG_PICS = cfg.pics || {};
+      function lyricBits(text) {
+        const box = h('span', { class: 'u11t-lyricin' });
+        String(text).split(/(\s+)/).forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { box.append(tok); return; }
+          const word = h('span', { class: 'u11t-lw' });
+          const slash = /\/[aeiouAEIOU]\//g;
+          let last = 0;
+          let m;
+          let hadSlash = false;
+          while ((m = slash.exec(tok))) {
+            hadSlash = true;
+            if (m.index > last) word.append(tok.slice(last, m.index));
+            word.append(h('span', { class: 'u11t-aa u11t-sound', style: 'color:' + FOCUS }, m[0]));
+            last = m.index + m[0].length;
+          }
+          if (hadSlash) {
+            if (last < tok.length) word.append(tok.slice(last));
+            box.append(word);
+            return;
+          }
+          const marks = cfg.marks(tok);
+          if (!marks) { word.append(tok); box.append(word); return; }
+          let buf = '';
+          let hit = false;
+          let li = 0;
+          function flush() {
+            if (!buf) return;
+            if (hit) word.append(h('span', { class: 'u11t-aa', style: 'color:' + FOCUS }, buf));
+            else word.append(buf);
+            buf = '';
+          }
+          for (let i = 0; i < tok.length; i++) {
+            const isLetter = /[A-Za-z]/.test(tok[i]);
+            const next = !!(isLetter && marks[li]);
+            if (buf && next !== hit) flush();
+            hit = next;
+            buf += tok[i];
+            if (isLetter) li++;
+          }
+          flush();
+          box.append(word);
+        });
+        return box;
+      }
+      const view = shell(ctx.app, ctx.L, {
+        title: cfg.title, view: 'song', count: '', alwaysNext: true,
+        onNext() { ctx.next(); },
+        onBack() { ctx.prev(); }
+      });
+      const audio = new Audio(SONG_SRC);
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      let available = true;
+      let playing = false;
+      const origStop = Snd.stop.bind(Snd);
+      let hooked = true;
+      function haltSong() {
+        playing = false;
+        try { audio.pause(); } catch (e) { /* */ }
+        syncPlayBtn();
+      }
+      Snd.stop = function () { haltSong(); return origStop(); };
+      function unhook() {
+        if (!hooked) return;
+        hooked = false;
+        haltSong();
+        try { audio.removeAttribute('src'); audio.load(); } catch (e) { /* */ }
+        Snd.stop = origStop;
+      }
+      const watch = setInterval(function () {
+        if (!view.scr.ok()) { clearInterval(watch); unhook(); }
+      }, 300);
+      const playBtn = h('button', { class: 'u11t-songplay', type: 'button', 'aria-label': 'Play song' }, icon('play'));
+      const status = h('p', { class: 'u11t-songstatus' }, '');
+      const lyricBox = h('div', { class: 'u11t-lyrics', 'aria-live': 'polite' });
+      const lyricScroll = h('div', { class: 'u11t-lyricsscroll' });
+      lyricBox.append(lyricScroll);
+      const picRow = h('div', { class: 'u11t-songpics is-start', hidden: true });
+      const seenPics = {};
+      function showPics(ids) {
+        (ids || []).forEach((id) => {
+          if (seenPics[id] || !SONG_PICS[id]) return;
+          seenPics[id] = 1;
+          const p = SONG_PICS[id];
+          picRow.append(h('div', { class: 'u11t-songpic is-pop' },
+            h('img', { src: p.src, alt: p.alt }),
+            h('p', null, lyricBits(id))));
+          picRow.hidden = false;
+          picRow.classList.add('is-in');
+        });
+      }
+      LYRICS.forEach((row, i) => {
+        lyricScroll.append(h('p', { class: 'u11t-lyric' + (i === 0 ? ' is-on' : ''), 'data-i': String(i) }, lyricBits(row.text)));
+      });
+      function syncPlayBtn() {
+        playBtn.innerHTML = '';
+        playBtn.append(icon(playing ? 'pause' : 'play'));
+        playBtn.setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
+        playBtn.classList.toggle('is-on', playing);
+        playBtn.disabled = !available;
+      }
+      function centerCurrent() {
+        const box = lyricBox;
+        const on = lyricScroll.querySelector('.u11t-lyric.is-on');
+        if (!on) return;
+        /* The sung line sits near the top of the lyric box, just under the play button,
+           not in the middle of a tall empty box. */
+        const room = Math.max(0, box.clientHeight - on.offsetHeight);
+        const anchor = Math.min(Math.floor(room / 2), 6);
+        lyricScroll.style.paddingTop = anchor + 'px';
+        lyricScroll.style.paddingBottom = room + 'px';
+        const boxR = box.getBoundingClientRect();
+        const elR = on.getBoundingClientRect();
+        const delta = elR.top - (boxR.top + anchor);
+        if (reduced() || Math.abs(delta) < 1) box.scrollTop += delta;
+        else {
+          try { box.scrollTo({ top: box.scrollTop + delta, behavior: 'smooth' }); }
+          catch (e) { box.scrollTop += delta; }
+        }
+        const cap = 18;
+        lyricScroll.querySelectorAll('.u11t-lyric').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          el.classList.toggle('is-edge', r.bottom < boxR.top + cap || r.top > boxR.bottom - cap);
+        });
+      }
+      function paint(i) {
+        lyricBox.querySelectorAll('.u11t-lyric').forEach((el, n) => el.classList.toggle('is-on', n === i));
+        if (LYRICS[i]) showPics(LYRICS[i].pics);
+        requestAnimationFrame(centerCurrent);
+      }
+      function lineAt() {
+        const tm = audio.currentTime || 0;
+        let i = 0;
+        for (let n = 0; n < LYRICS.length; n++) if ((LYRICS[n].at || 0) <= tm) i = n;
+        return i;
+      }
+      audio.addEventListener('timeupdate', () => { if (view.scr.ok() && playing) paint(lineAt()); });
+      audio.addEventListener('ended', () => {
+        playing = false;
+        paint(LYRICS.length - 1);
+        syncPlayBtn();
+        if (view.scr.ok()) view.glowNext();
+      });
+      audio.addEventListener('error', () => {
+        available = false;
+        playing = false;
+        status.textContent = 'The song file is not in the app yet.';
+        syncPlayBtn();
+      });
+      function startSong() {
+        if (!available || !view.scr.ok()) return Promise.resolve(false);
+        Snd.stop();
+        if (Snd.hideFallback) Snd.hideFallback();
+        Snd.unlocked = true;
+        const p = audio.play();
+        playing = true;
+        syncPlayBtn();
+        status.textContent = '';
+        if (p && p.then) {
+          return p.then(() => true, () => {
+            playing = false;
+            available = audio.error ? false : available;
+            if (!available) status.textContent = 'The song file is not in the app yet.';
+            syncPlayBtn();
+            return false;
+          });
+        }
+        return Promise.resolve(true);
+      }
+      playBtn.addEventListener('click', () => {
+        if (!available) return;
+        if (playing) { haltSong(); return; }
+        startSong();
+      });
+      view.setReplay(() => {
+        if (!available) return Promise.resolve(false);
+        try { audio.currentTime = 0; } catch (e) { /* */ }
+        paint(0);
+        return startSong();
+      });
+      view.setNext(() => { unhook(); ctx.next(); });
+      view.setBack(() => { unhook(); ctx.prev(); });
+      const headKids = [];
+      (cfg.mouths || []).forEach((m) => {
+        headKids.push(h('img', { class: 'u11t-mouth', src: m.src, alt: m.alt }));
+        if (m.letter) headKids.push(h('span', { class: 'u11t-letter' }, m.letter));
+      });
+      if (cfg.letters && cfg.letters.length) {
+        headKids.push(h('span', { class: 'u11t-pairs', 'aria-label': cfg.letters.join(' ') },
+          ...cfg.letters.map((ch) => h('span', { class: 'u11t-letter u11t-pair' }, ch))));
+      }
+      if (cfg.cover) headKids.push(h('img', { class: 'u11t-cover', src: cfg.cover.src, alt: cfg.cover.alt }));
+      view.stage.append(h('div', { class: 'u11t-card u11t-song' },
+        h('div', { class: 'u11t-songhead' }, ...headKids),
+        playBtn, status, picRow, lyricBox));
+      syncPlayBtn();
+      requestAnimationFrame(centerCurrent);
+      if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) centerCurrent(); }).observe(lyricBox);
+    },
+    where(ctx) {
+      const key = ctx.L && ctx.L.key;
+      const WHERE = {
+        u12: {
+          pics: {
+            octopus: 'foundation/img/letters/o_ollie_octopus.jpg',
+            pig: 'img/u1pics/pig.webp',
+            frog: 'img/u2pics/frog.webp',
+            log: 'foundation/img/objects/log.jpg'
+          },
+          items: [
+            { word: 'itch', pos: 'beginning', sound: 'i' },
+            { word: 'igloo', pos: 'beginning', sound: 'i' },
+            { word: 'octopus', pos: 'beginning', sound: 'o', pic: 'octopus' },
+            { word: 'otter', pos: 'beginning', sound: 'o' },
+            { word: 'pig', pos: 'middle', sound: 'i', pic: 'pig' },
+            { word: 'frog', pos: 'middle', sound: 'o', pic: 'frog' }
+          ],
+          promptSay(sound) {
+            return sound === 'i'
+              ? 'Where is the ih sound? Beginning, middle, or end?'
+              : 'Where is the ah sound? Beginning, middle, or end?';
+          }
+        },
+        u13: {
+          pics: {
+            egg: 'foundation/img/letters/e_egg.jpg',
+            bed: 'foundation/img/objects/bed.jpg',
+            hen: 'foundation/img/objects/hen.jpg'
+          },
+          items: [
+            { word: 'egg', pos: 'beginning', sound: 'e', pic: 'egg' },
+            { word: 'Ed', pos: 'beginning', sound: 'e' },
+            { word: 'up', pos: 'beginning', sound: 'u' },
+            { word: 'bed', pos: 'middle', sound: 'e', pic: 'bed' },
+            { word: 'bug', pos: 'middle', sound: 'u' },
+            { word: 'mud', pos: 'middle', sound: 'u' }
+          ],
+          promptSay(sound) {
+            return sound === 'e'
+              ? 'Where is the short e sound, as in bed? Beginning, middle, or end?'
+              : 'Where is the short u sound, as in mud? Beginning, middle, or end?';
+          }
+        }
+      };
+      const game = WHERE[key];
+      if (!game) return;
+      const WHERE_PICS = game.pics;
+      const items = shuffle(game.items.slice());
+      const view = shell(ctx.app, ctx.L, {
+        title: 'Where is the sound?', view: 'where', count: '',
+        onNext() { ctx.next(); },
+        onBack() { ctx.prev(); }
+      });
+      let i = 0;
+      let locked = false;
+      function posIcon(place) {
+        const marks = ['beginning', 'middle', 'end'];
+        const row = h('span', { class: 'u11t-posicon', 'aria-hidden': 'true' });
+        marks.forEach((m) => row.append(h('i', { class: 'u11t-posbox' + (m === place ? ' is-on' : '') })));
+        return row;
+      }
+      function goOn() {
+        if (!view.scr.ok()) return;
+        i++;
+        if (i >= items.length) ctx.next();
+        else round();
+      }
+      function promptLine(sound) {
+        return 'Where is the ' + sound + ' sound?';
+      }
+      /* Spoken prompts use ih / ah / eh / uh so the voice does not say the letter names. */
+      function promptSay(sound) { return game.promptSay(sound); }
+      function highlightWord(w, sound) {
+        const box = h('span', { class: 'u11t-wd' });
+        const s = String(w);
+        let buf = '';
+        let hit = false;
+        function flush() {
+          if (!buf) return;
+          if (hit) box.append(h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, buf));
+          else box.append(buf);
+          buf = '';
+        }
+        for (let n = 0; n < s.length; n++) {
+          const next = s[n].toLowerCase() === sound;
+          if (buf && next !== hit) flush();
+          hit = next;
+          buf += s[n];
+        }
+        flush();
+        return box;
+      }
+      function round() {
+        if (!view.scr.ok()) return;
+        if (i >= items.length) { ctx.next(); return; }
+        locked = false;
+        const item = items[i];
+        const first = i === 0;
+        view.setCount((i + 1) + ' of ' + items.length);
+        view.stage.innerHTML = '';
+        view.setNext(goOn);
+        view.setBack(() => { if (i > 0) { i--; round(); } else ctx.prev(); });
+        const status = h('p', { class: 'u11t-status' }, '\u00a0');
+        const places = ['beginning', 'middle', 'end'];
+        const row = h('div', { class: 'u11t-choices u11t-wherechoices' });
+        places.forEach((place, n) => {
+          const b = h('button', {
+            class: 'u11t-choice u11t-wherebtn', type: 'button',
+            'data-n': String(n + 1), 'data-w': place,
+            'aria-label': (n + 1) + '. ' + place
+          }, badge(n + 1), posIcon(place), h('span', { class: 'u11t-wherelabel' }, place.charAt(0).toUpperCase() + place.slice(1)));
+          b.addEventListener('click', () => hit(place === item.pos, b));
+          row.append(b);
+        });
+        const pic = item.pic && WHERE_PICS[item.pic] ? h('img', { class: 'u11t-pic u11t-wherepic', src: WHERE_PICS[item.pic], alt: item.word }) : null;
+        const prompt = h('p', { class: 'u11t-prompt' }, 'Where is the ', h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, item.sound), ' sound?');
+        view.stage.append(h('div', { class: 'u11t-card u11t-where' },
+          pic,
+          h('p', { class: 'u11t-line' }, highlightWord(item.word, item.sound)),
+          h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.word), 'Hear the word'), prompt),
+          row, status));
+        function hit(ok, btn) {
+          if (locked) return;
+          if (!ok) {
+            locked = true;
+            const rightBtn = view.stage.querySelector('[data-w="' + item.pos + '"]');
+            if (rightBtn) rightBtn.classList.add('right');
+            status.textContent = item.pos.charAt(0).toUpperCase() + item.pos.slice(1);
+            const release = () => { if (view.scr.ok()) { locked = false; } };
+            view.setReplay(() => sayText(item.word));
+            whenDone(sayText(item.word), 2500).then(release);
+            return;
+          }
+          locked = true;
+          if (btn) btn.classList.add('right');
+          cheerBuddy(view.screen);
+          status.textContent = 'Yes. ' + item.pos;
+          sayText(item.word);
+          goAfterRight(view, goOn);
+        }
+        const playWord = () => sayText(item.word);
+        view.setReplay(playWord);
+        if (first) whenDone(sayText(promptSay(item.sound)), 3500).then(() => { if (view.scr.ok()) playWord(); });
+        else playWord();
+      }
+      round();
+    },
+
     meet(ctx) {
       const L = ctx.L;
       let k = 0;
@@ -913,7 +1428,7 @@
         title: 'Change one sound', view: 'chain', items: items,
         speak(item, first) {
           const line = changeLine(item.from, item.answer);
-          if (first) return sayText('Change one sound.').then(() => (viewOrOk() , sayText(line)));
+          if (first) return sayText('Change one sound.').then(() => sayText(line));
           return sayText(line);
         },
         render(item, status, hit, first) {
@@ -1031,10 +1546,25 @@
 
   /* ---------- stop flow ---------- */
   function runStop(app, L, si) {
-    const stop = STOPS[si];
+    const stop = stopsOf(L)[si];
     if (!stop) { map(app, L); return; }
-    const ctx = { app: app, L: L, si: si, next() { celebrate(app, L, si); }, prev() { location.hash = base(L); } };
-    PLAY[stop.id](ctx);
+    const beats = stop.beats || [stop.id];
+    let b = 0;
+    const ctx = {
+      app: app, L: L, si: si,
+      next() {
+        b++;
+        if (b >= beats.length) celebrate(app, L, si);
+        else if (PLAY[beats[b]]) PLAY[beats[b]](ctx);
+        else celebrate(app, L, si);
+      },
+      prev() {
+        if (b > 0) { b--; if (PLAY[beats[b]]) PLAY[beats[b]](ctx); }
+        else location.hash = base(L);
+      }
+    };
+    if (PLAY[beats[0]]) PLAY[beats[0]](ctx);
+    else map(app, L);
   }
   function bgVars(T, cheer) {
     if (cheer && T.cheer) return '--gtWide:url(' + T.cheer + ');--gtPhone:url(' + (T.cheerPhone || T.cheer) + ')';
@@ -1055,7 +1585,7 @@
       walkFrom(L, before);
     }
     const after = xo ? xo.after : () => {
-      if (hereOf(L) >= STOPS.length && fresh) { location.hash = base(L) + '/trail/end'; return; }
+      if (allGemsIn(L) && fresh) { location.hash = base(L) + '/trail/end'; return; }
       if (fresh && sitting() >= SITTING && !PREVIEW_NEXT) { location.hash = base(L) + '/trail/bye'; return; }
       location.hash = base(L);
     };
@@ -1219,7 +1749,7 @@
       const t = rest.replace(/^trail\/?/, '');
       if (!t) { map(app, L); return; }
       if (ext(L)) { map(app, L); return; }
-      if (t === 'end') { if (hereOf(L) < STOPS.length && !demo() && !PREVIEW_NEXT) { map(app, L); return; } endPrize(app, L); return; }
+      if (t === 'end') { if (!allGemsIn(L) && !demo()) { map(app, L); return; } endPrize(app, L); return; }
       if (t === 'bye') { goodbye(app, L); return; }
       const m = /^(\d+)$/.exec(t);
       if (m) {

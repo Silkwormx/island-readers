@@ -85,7 +85,7 @@ test('every Team 1 game reaches its end screen in 12 rounds on a phone', async (
       const fit = await session.evalJs(`(() => {
         const s = document.querySelector('.screen');
         const next = document.querySelector('.lesson-nav .btn.next, .fs-slidenav .next');
-        const home = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Home');
+        const home = [...document.querySelectorAll('button')].find((b) => /Back to (Unit|Trail)/i.test(b.textContent.trim()) || b.textContent.trim() === 'Home');
         const nr = next ? next.getBoundingClientRect() : null;
         const hr = home ? home.getBoundingClientRect() : null;
         const small = [...document.querySelectorAll('.ll1card,.ll1bubble,.ll1friend,.ll1hunt,.llchoice,.llbuddy,.fz-choice,button.ll1tap')]
@@ -100,7 +100,7 @@ test('every Team 1 game reaches its end screen in 12 rounds on a phone', async (
       })()`);
       assert.equal(fit.overflow, false, name + ' overflows');
       assert.equal(fit.next, true, name + ' Next is not on screen');
-      assert.equal(fit.home, true, name + ' Home is not on screen');
+      assert.equal(fit.home, true, name + ' Back to Unit/Trail (or Home on a unit page) is not on screen');
       assert.deepEqual(fit.small, [], name + ' has a small target ' + fit.small.join(','));
       let ended = false;
       let seen = 0;

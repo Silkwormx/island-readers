@@ -1233,7 +1233,7 @@ window.IR_DATA_NK = {
   },
   "rhyme": {
    "voice": "Zip",
-   "text": "Rhyme time! Listen to each line. Tap the word that rhymes."
+   "text": "Listen to each line. Tap the word that rhymes."
   },
   "rhyme_end": {
    "voice": "Zip",
@@ -1253,7 +1253,7 @@ window.IR_DATA_NK = {
   },
   "review": {
    "voice": "Zip",
-   "text": "Island review! Listen to the word. Is it ng or nk? Tap the word you hear."
+   "text": "Is it ng or nk? Tap the word you hear."
   },
   "yay_z": {
    "voice": "Zip",

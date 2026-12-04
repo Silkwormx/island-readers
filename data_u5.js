@@ -1187,7 +1187,7 @@ window.IR_DATA_U5 = {
    },
    "youdo": {
     "voice": "Frill",
-    "text": "You do. Listen. Tap the picture of the word you hear."
+    "text": "Tap the picture of the word you hear."
    },
    "ngnk": {
     "voice": "Frill",
@@ -1211,7 +1211,7 @@ window.IR_DATA_U5 = {
    },
    "rhyme": {
     "voice": "Zip",
-    "text": "Rhyme time! Listen to each line. Tap the word that rhymes."
+    "text": "Listen to each line. Tap the word that rhymes."
    },
    "rhyme_end": {
     "voice": "Zip",
@@ -1231,7 +1231,7 @@ window.IR_DATA_U5 = {
    },
    "review": {
     "voice": "Zip",
-    "text": "Unit review! Listen to the word. Does it have a silent e? Tap the word you hear."
+    "text": "Does it have a silent e? Tap the word you hear."
    },
    "yay_z": {
     "voice": "Zip",
@@ -2527,7 +2527,7 @@ window.IR_DATA_U5 = {
    },
    "youdo": {
     "voice": "Frill",
-    "text": "You do. Listen. Tap the picture of the word you hear."
+    "text": "Tap the picture of the word you hear."
    },
    "ngnk": {
     "voice": "Frill",
@@ -2551,7 +2551,7 @@ window.IR_DATA_U5 = {
    },
    "rhyme": {
     "voice": "Zip",
-    "text": "Rhyme time! Listen to each line. Tap the word that rhymes."
+    "text": "Listen to each line. Tap the word that rhymes."
    },
    "rhyme_end": {
     "voice": "Zip",
@@ -2571,7 +2571,7 @@ window.IR_DATA_U5 = {
    },
    "review": {
     "voice": "Zip",
-    "text": "Unit review! Listen to the word. Does it have a silent e? Tap the word you hear."
+    "text": "Does it have a silent e? Tap the word you hear."
    },
    "yay_z": {
     "voice": "Zip",

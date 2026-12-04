@@ -309,15 +309,16 @@
 }
 
 /* Quiet Repeat and Next, centered in their own strip under the stage.
-   Zip and Frill cheer from the right, above this strip, so they never cover the buttons.
-   Repeat and Next stay visible for everyone, at least 44px, and sit above the phone tabs. */
+   Teacher-controls pills: short, centered, about 38px tall, still easy to tap.
+   Drop the teacher-controls class on <html> to hide them in a student build.
+   Cheer surprises stay above this strip so they never cover the buttons. */
 .gtrail .u11t-nav{
   flex:none;
   justify-content:center;
-  gap:.3rem;
-  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
+  gap:.25rem;
+  padding:.06rem .35rem calc(.08rem + env(safe-area-inset-bottom,0px));
   background:var(--cream,#FFF8E7);
-  min-height:2.9rem;
+  min-height:0;
   box-sizing:border-box;
   position:relative;
   z-index:5;
@@ -326,21 +327,21 @@
 .gtrail .u11t-nav .ir-btn{
   pointer-events:auto;
   flex:0 0 auto;
-  min-width:2.75rem;
+  min-width:36px;
   max-width:none;
-  height:2.75rem;
-  min-height:2.75rem;
+  height:38px;
+  min-height:36px;
   margin:0;
-  padding:.15rem .7rem;
+  padding:.05rem .55rem;
   border:2px solid #d3c6aa;
   border-radius:999px;
   background:rgba(255,248,231,.94);
   color:#6a6356;
   box-shadow:none;
-  font-size:.88rem;
+  font-size:.75rem;
   font-weight:700
 }
-.gtrail .u11t-nav .ir-btn .ico{width:.95rem;height:.95rem}
+.gtrail .u11t-nav .ir-btn .ico{width:.8rem;height:.8rem}
 .gtrail .u11t-nav .ir-forward{display:inline-flex}
 .gtrail .u11t-nav .ir-forward.u11t-ready{
   border-color:var(--bell);
@@ -454,7 +455,7 @@
   .u11trail[data-view="chain"] .u11t-prompt,
   .gtrail[data-view="chain"] .u11t-prompt{font-size:clamp(1.05rem,3.2vh,1.35rem)}
   .u11trail[data-view="chain"] .u11t-ask .u11t-spk,
-  .gtrail[data-view="chain"] .u11t-ask .u11t-spk{width:2.6rem;height:2.6rem;min-width:2.6rem}
+  .gtrail[data-view="chain"] .u11t-ask .u11t-spk{width:4.8rem;height:4.8rem;min-width:4.8rem}
   .gtrail[data-view="chain"] .gt-chainfrom,
   .u11trail[data-view="chain"] .gt-chainfrom{margin:.05rem 0;transform:scale(.88);transform-origin:center top}
   .u11trail[data-view="chain"] .u11t-choices,
@@ -464,3 +465,86 @@
   .u11trail[data-view="chain"] .irnum,
   .gtrail[data-view="chain"] .irnum{width:2.2rem;height:2.2rem;font-size:1.3rem;bottom:.18rem}
 }
+
+/* Occasional Zip or Frill (v4 B) surprise after a correct answer. CSS only, ~1s, edges only. */
+.gt-surprise{position:absolute;z-index:3;pointer-events:none;height:clamp(3.2rem,10vh,5.2rem);width:auto;overflow:visible}
+.gt-surprise img{display:block;height:100%;width:auto;object-fit:contain}
+.gt-surprise.is-peek-tl{top:.15rem;left:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tr{top:.15rem;right:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-wave-bl{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));left:.2rem;animation:gt-waveup 1s ease both}
+.gt-surprise.is-wave-br{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));right:.2rem;animation:gt-waveup 1s ease both}
+.gt-surprise.is-slide-l{top:2.4rem;left:0;animation:gt-slidel 1s ease both}
+.gt-surprise.is-slide-r{top:2.4rem;right:0;animation:gt-slider 1s ease both}
+@keyframes gt-peek{0%{transform:translateY(-110%);opacity:0}22%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(-110%);opacity:0}}
+@keyframes gt-waveup{0%{transform:translateY(110%);opacity:0}22%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(110%);opacity:0}}
+@keyframes gt-slidel{0%{transform:translateX(-110%);opacity:0}22%,78%{transform:translateX(0);opacity:1}100%{transform:translateX(-110%);opacity:0}}
+@keyframes gt-slider{0%{transform:translateX(110%);opacity:0}22%,78%{transform:translateX(0);opacity:1}100%{transform:translateX(110%);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .gt-surprise,.gt-buddy{display:none!important;animation:none!important}
+}
+.gtrail .u11t-nav,.u11trail .u11t-nav{position:relative;z-index:8}
+.gtrail[data-view="map"] .u11t-bar{position:absolute;top:.2rem;left:.2rem;z-index:6;background:transparent;padding:.15rem}
+.gtrail[data-view="map"] .u11t-unit{background:#fff;border:3px solid var(--bell,#CD7F32);border-radius:999px;padding:.25rem .7rem}
+
+/* Build a word: picture takes leftover space; tiles and gaps shrink so the page does not scroll. */
+.u11trail[data-view="buildword"] .u11t-stage,
+.gtrail[data-view="buildword"] .u11t-stage{overflow:hidden;min-height:0;padding:.1rem .35rem 0}
+.u11trail[data-view="buildword"] .u11t-card.u11t-build,
+.gtrail[data-view="buildword"] .u11t-card.u11t-build{
+  height:100%;max-height:100%;overflow:hidden;gap:.18rem;padding:.1rem 0;justify-content:flex-start
+}
+.u11trail[data-view="buildword"] .u11t-build .u11t-pic,
+.gtrail[data-view="buildword"] .u11t-build .u11t-pic,
+.gtrail[data-view="buildword"] .u11t-pic{
+  flex:1 1 auto!important;width:auto!important;max-width:100%!important;height:auto!important;
+  min-height:5.5rem!important;max-height:none!important;object-fit:contain;align-self:center
+}
+.u11trail[data-view="buildword"] .u11t-ask,
+.gtrail[data-view="buildword"] .u11t-ask{flex:0 0 auto;margin:0;gap:.25rem}
+.u11trail[data-view="buildword"] .u11t-prompt,
+.gtrail[data-view="buildword"] .u11t-prompt{margin:0!important;font-size:clamp(1.05rem,2.6vh,1.45rem)!important;line-height:1.15}
+.u11trail[data-view="buildword"] .u11t-slots,
+.gtrail[data-view="buildword"] .u11t-slots{flex:0 0 auto;gap:.2rem;margin:0}
+.u11trail[data-view="buildword"] .u11t-slot,
+.gtrail[data-view="buildword"] .u11t-slot{
+  min-width:clamp(2.6rem,8vh,4.6rem)!important;height:clamp(2.6rem,8vh,4.6rem)!important;
+  font-size:clamp(1.5rem,5vh,2.6rem)!important
+}
+.u11trail[data-view="buildword"] .u11t-choices,
+.gtrail[data-view="buildword"] .u11t-choices{flex:0 0 auto;gap:.25rem!important;margin:0}
+.u11trail[data-view="buildword"] .u11t-choice,
+.gtrail[data-view="buildword"] .u11t-choice{
+  min-height:clamp(5.2rem,13vh,7rem)!important;
+  min-width:clamp(3.6rem,18vw,7rem)!important;
+  font-size:clamp(1.8rem,5vh,2.8rem)!important;
+  padding:.2rem .35rem 2.7rem!important; /* room for the badge under the letter */
+  overflow:visible
+}
+.u11trail[data-view="buildword"] .u11t-status,
+.gtrail[data-view="buildword"] .u11t-status{flex:0 0 auto;min-height:1.1rem;margin:0;font-size:1rem}
+@media (min-width:900px){
+  .u11trail[data-view="buildword"] .u11t-build .u11t-pic,
+  .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:8rem!important}
+  .u11trail[data-view="buildword"] .u11t-slot,
+  .gtrail[data-view="buildword"] .u11t-slot{min-width:clamp(3.2rem,7vh,5rem)!important;height:clamp(3.2rem,7vh,5rem)!important}
+}
+/* Two mouths on the 1.2 song head */
+.u11t-songhead{display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap}
+.u11t-songhead .u11t-letter{font-size:clamp(2rem,6vh,3.2rem);font-weight:700;color:#C95A10}
+
+@media (min-width:900px){
+  .u11trail[data-view="buildword"] .u11t-ask,
+  .gtrail[data-view="buildword"] .u11t-ask{justify-content:center;width:100%;gap:.5rem}
+  .u11trail[data-view="buildword"] .u11t-choices,
+  .gtrail[data-view="buildword"] .u11t-choices{justify-content:center;max-width:26rem;width:100%;margin-inline:auto}
+  .u11trail[data-view="buildword"] .u11t-choice,
+  .gtrail[data-view="buildword"] .u11t-choice{flex:1 1 0;max-width:8.2rem!important}
+  .u11trail[data-view="buildword"] .u11t-slots,
+  .gtrail[data-view="buildword"] .u11t-slots{justify-content:center}
+  .u11trail[data-view="buildword"] .u11t-build .u11t-pic,
+  .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:9rem!important;max-height:32vh}
+}
+
+/* Floss song header: ff ll ss zz as clear spaced pairs that fit at 360px. */
+.u11t-song .u11t-songhead .u11t-pairs{display:inline-flex;align-items:center;gap:clamp(.85rem,4vw,1.5rem);flex:none;margin-inline:.25rem}
+.u11t-song .u11t-songhead .u11t-pair{font-size:clamp(1.8rem,7.5vw,2.8rem);line-height:1;letter-spacing:.03em}

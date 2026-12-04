@@ -89,9 +89,9 @@
     { line: 'Pam sat. Sam sat.', art: 'img/u11-sam-pam.jpg' }
   ];
   const STOPS = [
-    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'twist'] },
+    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where'] },
     { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
-    { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent'] },
+    { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
@@ -247,6 +247,47 @@
     for (let i = 0; i < bare.length; i++) if (bare[i] === 'a') marks[i] = 1;
     return marks;
   }
+  /* Isolated sounds in lyrics are written /a/, /i/, /o/, /e/, /u/. Highlight the whole slash pair. */
+  function appendLyricTok(parent, tok, marksFn, cls) {
+    const s = String(tok);
+    const re = /\/[aeiouAEIOU]\//g;
+    let last = 0;
+    let m;
+    let found = false;
+    while ((m = re.exec(s))) {
+      found = true;
+      if (m.index > last) parent.append(s.slice(last, m.index));
+      const opts = { class: cls + ' u11t-sound' };
+      if (cls === 'u11t-aa' || cls === 'a') opts.style = 'color:' + FOCUS;
+      parent.append(h('span', opts, m[0]));
+      last = m.index + m[0].length;
+    }
+    if (found) {
+      if (last < s.length) parent.append(s.slice(last));
+      return;
+    }
+    if (marksFn === shortAMarks) return appendShortA(parent, tok, cls);
+    const marks = marksFn(tok);
+    if (!marks) { parent.append(tok); return; }
+    let buf = '';
+    let hit = false;
+    let li = 0;
+    function flush() {
+      if (!buf) return;
+      if (hit) parent.append(h('span', { class: cls, style: 'color:' + FOCUS }, buf));
+      else parent.append(buf);
+      buf = '';
+    }
+    for (let i = 0; i < tok.length; i++) {
+      const isLetter = /[A-Za-z]/.test(tok[i]);
+      const next = !!(isLetter && marks[li]);
+      if (buf && next !== hit) flush();
+      hit = next;
+      buf += tok[i];
+      if (isLetter) li++;
+    }
+    flush();
+  }
   function appendShortA(parent, tok, cls) {
     const marks = shortAMarks(tok);
     if (!marks) { parent.append(tok); return; }
@@ -298,6 +339,14 @@
   return h('span', { class: 'u11t-svg' + (cls ? ' ' + cls : ''), html: p.svg });
   }
   function badge(n) { return IR.numBadge(n); }
+  function speakerBtn(fn, label) {
+    const b = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': label || 'Hear the word' }, icon('speaker'));
+    b.addEventListener('click', () => { Snd.stop(); Promise.resolve(fn()); });
+    return b;
+  }
+  function hearPrompt(text, fn, label) {
+    return h('div', { class: 'u11t-ask' }, speakerBtn(fn, label || 'Hear the word'), h('p', { class: 'u11t-prompt' }, text));
+  }
   function demo() { return !!(IR.DEMO_UNLOCK_ALL); }
   function load() {
     let gems = [];
@@ -325,9 +374,16 @@
     try { sessionStorage.setItem(LONG_KEY, String(n + 1)); } catch (e) { /* ignore */ }
     return true;
   }
+  function allGemsIn(gems) {
+    for (let i = 0; i < STOPS.length; i++) if ((gems || []).indexOf(i) < 0) return false;
+    return true;
+  }
   function afterStop() {
     const st = load();
-    if (st.gems.length >= STOPS.length) { location.hash = '#/u1/u11/trail/end'; return; }
+    /* Only the final gong stop after every gem is earned. Length alone is not enough
+       (a padded or repeated list must not skip ahead). Always return to the trail map,
+       never the unit page. */
+    if (allGemsIn(st.gems)) { location.hash = '#/u1/u11/trail/end'; return; }
     if (sitting() >= DOSE.sittingDefault) { location.hash = '#/u1/u11/trail/bye'; return; }
     location.hash = '#/u1/u11';
   }
@@ -378,26 +434,20 @@
     const countEl = h('p', { class: 'qcount' }, o.count || '');
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
-      'aria-label': o.unitLabel || 'Back to Unit'
-    }, icon('back'), o.unitLabel || 'Back to Unit');
+      'aria-label': o.unitLabel || (o.view === 'map' ? 'Back to Unit' : 'Back to Trail')
+    }, icon('back'), o.unitLabel || (o.view === 'map' ? 'Back to Unit' : 'Back to Trail'));
     const home = h('button', { class: 'u11t-home', type: 'button', 'aria-label': 'Home' }, icon('home'), 'Home');
     const back = h('button', { class: 'ir-btn ir-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
     const repeat = h('button', { class: 'ir-btn ir-repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
     const forward = h('button', { class: 'ir-btn ir-forward', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
     let screen = null;
     function go(dest) {
-      if (o.confirm === false) { Snd.stop(); clearTimeout(timer); location.hash = dest; return; }
-      if (!screen || screen.querySelector('.u11t-leave')) return;
-      const box = h('div', { class: 'u11t-leave', role: 'dialog', 'aria-label': 'Leave this game?' },
-        h('p', null, 'Leave this game?'),
-        h('div', { class: 'u11t-leave-row' },
-          h('button', { class: 'u11t-stay', type: 'button' }, 'Stay'),
-          h('button', { class: 'u11t-go', type: 'button' }, 'Leave')));
-      box.querySelector('.u11t-stay').addEventListener('click', () => box.remove());
-      box.querySelector('.u11t-go').addEventListener('click', () => { Snd.stop(); clearTimeout(timer); location.hash = dest; });
-      screen.append(box);
+      /* Back to Unit / Trail leaves at once. Earned gems stay saved. */
+      Snd.stop();
+      clearTimeout(timer);
+      location.hash = dest;
     }
-    unitBtn.addEventListener('click', () => go(o.unitTo || '#/u1/u11'));
+    unitBtn.addEventListener('click', () => go(o.unitTo || (o.view === 'map' ? '#/u1' : '#/u1/u11')));
     home.addEventListener('click', () => go('#/home'));
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
@@ -416,7 +466,7 @@
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     screen = h('div', { class: 'screen u11trail' + (showNext ? ' u11t-preview' : ''), 'data-view': o.view || '' },
       bar, top, stage, countEl,
-      h('div', { class: 'lesson-nav ir-controls u11t-nav' }, back, repeat, forward));
+      h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
     Snd.hideFallback();
     app.append(screen);
     const ctx = {
@@ -532,7 +582,7 @@
     const view = shell(app, {
       title: 'Short a',
       view: 'map',
-      corner: 'home',
+      corner: 'unit',
       preview: false,
       confirm: false,
       teach: true,
@@ -653,11 +703,11 @@
       choices: shuffle([word].concat(shuffle(['mat', 'map', 'man', 'sat', 'pan', 'fan', 'tap'].filter((w) => w !== word)).slice(0, 2)))
     }));
     playRounds({ app: app, stats: null, next: done, prev: () => map(app) }, {
-      title: 'One more look', view: 'recap', items: items, track: false,
+      title: 'Tap the word', view: 'recap', items: items, track: false,
       speak(item) { return sayText(item.word); },
       render(item, status, hit) {
         return h('div', { class: 'u11t-card' },
-          h('p', { class: 'u11t-line' }, 'Tap the word.'),
+          hearPrompt('Tap the word.', () => sayText(item.word || item.answer)),
           choiceRow(item.choices, (w, b) => hit(w === item.answer, b)),
           status);
       }
@@ -730,7 +780,7 @@
       speak(item) { return sayText(item.word); },
       render(item, status, hit) {
         return h('div', { class: 'u11t-card' },
-          h('p', { class: 'u11t-line' }, 'Tap the word.'),
+          hearPrompt('Tap the word.', () => sayText(item.word || item.answer)),
           choiceRow(item.choices, (w, b) => hit(w === item.answer, b)),
           status);
       }
@@ -855,18 +905,18 @@
       /* Times are seconds into the trimmed ~30s cut (chorus, verse 1, chorus). */
       const CUT_END = 30.65;
       const LYRICS = [
-        { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 2.30 },
-        { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 4.64 },
+        { text: 'Open wide, say /a/! (/a/!)', section: 'chorus', at: 2.30 },
+        { text: 'Open wide, say /a/! (/a/!)', section: 'chorus', at: 4.64 },
         { text: 'Like a yawn, like a laugh,', section: 'chorus', at: 7.12 },
-        { text: 'Aa, aa, aa! (aa, aa, aa!)', section: 'chorus', at: 9.28 },
-        { text: 'Ant and apple start with aa.', section: 'start', at: 12.24 },
-        { text: 'Aa, aa, aa! (aa, aa, aa!)', section: 'start', at: 14.44 },
+        { text: '/a/, /a/, /a/! (/a/, /a/, /a/!)', section: 'chorus', at: 9.28 },
+        { text: 'Ant and apple start with /a/.', section: 'start', at: 12.24 },
+        { text: '/a/, /a/, /a/! (/a/, /a/, /a/!)', section: 'start', at: 14.44 },
         { text: 'Open wide and say it, ha!', section: 'start', at: 16.56 },
-        { text: 'Aa, aa, aa! (aa, aa, aa!)', section: 'start', at: 19.56 },
-        { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 21.88 },
-        { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 24.22 },
+        { text: '/a/, /a/, /a/! (/a/, /a/, /a/!)', section: 'start', at: 19.56 },
+        { text: 'Open wide, say /a/! (/a/!)', section: 'chorus', at: 21.88 },
+        { text: 'Open wide, say /a/! (/a/!)', section: 'chorus', at: 24.22 },
         { text: 'Like a yawn, like a laugh,', section: 'chorus', at: 26.34 },
-        { text: 'Aa, aa, aa! (aa, aa, aa!)', section: 'chorus', at: 28.94 }
+        { text: '/a/, /a/, /a/! (/a/, /a/, /a/!)', section: 'chorus', at: 28.94 }
       ].filter((row) => (row.at || 0) < CUT_END);
       const START_PICS = [
         { id: 'ant', word: 'ant' },
@@ -879,7 +929,7 @@
         { id: 'map', word: 'map' }
       ];
       const view = shell(ctx.app, {
-        title: 'Open Wide, Say Aa', view: 'song', count: '',
+        title: 'Open Wide, Say /a/', view: 'song', count: '',
         home: '#/u1/u11', alwaysNext: true,
         onNext() { ctx.next(); },
         onBack() { ctx.prev(); }
@@ -939,7 +989,7 @@
           if (!tok) return;
           if (/^\s+$/.test(tok)) { box.append(tok); return; }
           const word = h('span', { class: 'u11t-lw' });
-          appendShortA(word, tok, 'u11t-aa');
+          appendLyricTok(word, tok, shortAMarks, 'u11t-aa');
           box.append(word);
         });
         return box;
@@ -971,13 +1021,15 @@
         const box = lyricBox;
         const on = lyricScroll.querySelector('.u11t-lyric.is-on');
         if (!on) return;
+        /* The sung line sits near the top of the lyric box, just under the play button,
+           not in the middle of a tall empty box. */
         const room = Math.max(0, box.clientHeight - on.offsetHeight);
-        const pad = Math.floor(room / 2);
-        lyricScroll.style.paddingTop = pad + 'px';
-        lyricScroll.style.paddingBottom = pad + 'px';
+        const anchor = Math.min(Math.floor(room / 2), 6);
+        lyricScroll.style.paddingTop = anchor + 'px';
+        lyricScroll.style.paddingBottom = room + 'px';
         const boxR = box.getBoundingClientRect();
         const elR = on.getBoundingClientRect();
-        const delta = (elR.top + elR.height / 2) - (boxR.top + boxR.height / 2);
+        const delta = elR.top - (boxR.top + anchor);
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce || Math.abs(delta) < 1) box.scrollTop += delta;
         else {
@@ -1049,7 +1101,7 @@
         h('div', { class: 'u11t-songhead' },
           h('img', { class: 'u11t-mouth', src: 'foundation/img/mouths/mouth_a.jpg', alt: 'Mouth for short a' }),
           h('span', { class: 'u11t-letter' }, 'a'),
-          h('img', { class: 'u11t-cover', src: 'img/u11-song-cover.jpg', alt: 'Open Wide, Say Aa' })),
+          h('img', { class: 'u11t-cover', src: 'img/u11-song-cover.jpg', alt: 'Open Wide, Say /a/' })),
         playBtn,
         status,
         startRow,
@@ -1120,7 +1172,7 @@
         view.stage.append(h('div', { class: 'u11t-card u11t-where' },
           pic,
           h('p', { class: 'u11t-line' }, wordNode(item.word)),
-          h('p', { class: 'u11t-prompt' }, 'Where is the aa sound?'),
+          hearPrompt('Where is the aa sound?', () => sayText(item.word)),
           row, status));
         function hit(ok, btn) {
           if (locked) return;
@@ -1161,7 +1213,7 @@
         { word: 'pan', pic: 'pan', choices: shuffle(['pan', 'pat', 'nap']) }
       ].slice(0, 3);
       playRounds(ctx, {
-        title: 'Match the picture', view: 'match', game: 'match', demo: 'Watch. Tap the word for the picture.', items: items,
+        title: 'Match the picture', view: 'match', game: 'match', demo: 'Tap the word for the picture.', items: items,
         speak(item) { return sayText(item.word); },
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.word, b));
@@ -1181,7 +1233,7 @@
         speak(item) { return sayText(item.word); },
         render(item, status, hit) {
           return h('div', { class: 'u11t-card' },
-            h('p', { class: 'u11t-line' }, 'Tap the word.'),
+            hearPrompt('Tap the word.', () => sayText(item.word || item.answer)),
             choiceRow(item.choices, (w, b) => hit(w === item.answer, b)),
             status);
         }
@@ -1206,7 +1258,7 @@
         speak(item) { return sayText(item.word); },
         render(item, status, hit) {
           return h('div', { class: 'u11t-card' },
-            h('p', { class: 'u11t-line' }, 'Tap the word.'),
+            hearPrompt('Tap the word.', () => sayText(item.word || item.answer)),
             choiceRow(item.choices, (w, b) => hit(w === item.answer, b)),
             status);
         }
@@ -1886,8 +1938,14 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: art, alt: '' })),
         h('p', { class: 'u11t-line' }, wordNode(line))));
-      view.setReplay(() => sayText(line));
-      sayText(line).then(() => { if (view.scr.ok()) view.glowNext(); });
+      view.setReplay(() => { Snd.stop(); return sayText(line); });
+      /* Play once on the next frame so the tap that opened this page cannot
+         unlock a second copy of the same clip (that sounded like an echo). */
+      Snd.stop();
+      requestAnimationFrame(() => {
+        if (!view.scr.ok()) return;
+        sayText(line).then(() => { if (view.scr.ok()) view.glowNext(); });
+      });
     }
     show();
   }

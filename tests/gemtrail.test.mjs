@@ -75,8 +75,8 @@ test('Zip and Frill never pasted on cream: painted vignettes and scenes', () => 
   assert.match(u11, /IR\.gemTrail\.celebrateExt/);
 });
 
-test('review build: every stop and the bell are open', () => {
-  assert.match(gt, /const OPEN_ALL = true;/);
+test('stops unlock in order and the end gong waits for every gem', () => {
+  assert.match(gt, /const OPEN_ALL = false;/);
 });
 
 test('correct answers auto-advance after a short cheer, and cannot stall on a hung sound', () => {
@@ -90,7 +90,7 @@ test('correct answers auto-advance after a short cheer, and cannot stall on a hu
   assert.doesNotMatch(helper, /teach/i);
   assert.match(gt, /student and teacher/);
   assert.match(gt, /whenDone\(say, 1600\)/);
-  assert.match(gt, /const OPEN_ALL = true;/);
+  assert.match(gt, /const OPEN_ALL = false;/);
   const story = gt.slice(gt.indexOf('function page()'), gt.indexOf('function question()'));
   assert.doesNotMatch(story, /goAfterRight/);
   assert.doesNotMatch(story, /view\.auto\(/);

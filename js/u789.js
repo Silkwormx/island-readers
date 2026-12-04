@@ -614,7 +614,7 @@
         if (ok) { b.classList.add('right'); revealPart(b, w, L); } else b.classList.add('picked');
         status.textContent = 'Thank you.'; Snd.play(A.sfx.tap); await sleep(500); if (!ctx.scr.ok() || my !== tok) return; q++; step();
       };
-      ctx.setInstr('Zip\u2019s Check. Tap the word you hear.', 'check');
+      ctx.setInstr('Tap the word you hear.', 'check');
       const spk = speakerBtn(() => say(it.word), 'Hear the word'); spk.classList.add('huge');
       st.append(h('div', { class: 'activity' }, spk, choiceGrid(shuffle(it.choices.slice()), (w, b) => ans(w === it.word, b, w), L), status));
       if (q === 0) IR.sayItem(ctx, P('check'), W(it.word)); else say(it.word);
@@ -742,7 +742,7 @@
       finish() { mark(L.key, S0.id); IR.recordActivity(L.key + '_' + S0.id, mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1); IR.save(); location.hash = base; }
     };
     const nextBtn = h('button', { class: 'btn big next', type: 'button', onclick: () => ctx.goNext() }, 'Next', icon('next'));
-    const nav = h('div', { class: 'lesson-nav' }, nextBtn);
+    const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
     const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, /review/.test(L.key) ? 'Back' : undefined);
     const screen = h('div', { class: 'screen lessonscreen u6step u789step' + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav(base), bar), instrBox, stage, nav);
     app.append(screen);
