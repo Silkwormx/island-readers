@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261204t';
+const CACHE = 'ir-20261204v';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -411,6 +411,24 @@ const ASSETS = [
   "./audio/gt_read_each_word_out_loud_then_tap_its_bell_to_check.mp3",
   "./audio/gt_read_each_word_out_loud_then_tap_its_gong_to_check.mp3",
   "./audio/gt_tap_the_word_you_hear.mp3",
+  "./audio/songs/u11_short_a.mp3",
+  "./img/u11-song-cover.jpg",
+  "./audio/u11n_ant.mp3",
+  "./audio/u11n_apple.mp3",
+  "./audio/u11n_ask.mp3",
+  "./audio/u11n_beginning.mp3",
+  "./audio/u11n_cap.mp3",
+  "./audio/u11n_cat.mp3",
+  "./audio/u11n_end.mp3",
+  "./audio/u11n_hat.mp3",
+  "./audio/u11n_middle.mp3",
+  "./audio/u11n_where_is_the_aa_sound_beginning_middle_or_end.mp3",
+  "./audio/fp_feed_zip_the_letter_you_hear_e1a55.mp3",
+  "./audio/fp_tap_the_letters_to_build_the_word_02b01.mp3",
+  "./foundation/img/mouths/mouth_a.jpg",
+  "./foundation/img/objects/ant.jpg",
+  "./foundation/img/objects/apple.jpg",
+  "./foundation/img/objects/hat.jpg",
  "./audio/sfx_done.mp3",
  "./audio/sfx_gong.mp3",
  "./audio/sfx_tap.mp3",

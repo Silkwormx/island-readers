@@ -92,7 +92,7 @@
   function sort(ctx, key) {
     const IR = root.IR;
     const { h, shuffle, icon, Snd, A, speakerBtn } = IR;
-    ctx.setInstr('Listen. Tap Short vowel or Long vowel.', 'sort');
+    ctx.setInstr('Tap Short vowel or Long vowel.', 'sort');
     if (ctx.setGameTitle) ctx.setGameTitle('Short or Long Sorting Race');
     const say = (w) => Snd.play('audio/' + key + '_w_' + w + '.mp3');
     const words = shuffle(roundWords());

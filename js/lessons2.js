@@ -26,7 +26,7 @@
   LESSONS.push({
     id: 'sentence', title: 'Sentence Bridge', blurb: 'Build a sentence, build a bridge', color: '#2E9E6B',
     run(ctx) {
-      ctx.setInstr('Listen. Put the words in order to make a sentence.', 'p_sent');
+      ctx.setInstr('Put the words in order to make a sentence.', 'p_sent');
       const rounds = D.sentences; let r = 0; const stage = ctx.stage;
       function round() {
         const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = ''; let misses = 0;

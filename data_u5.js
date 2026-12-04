@@ -1191,7 +1191,7 @@ window.IR_DATA_U5 = {
    },
    "ngnk": {
     "voice": "Frill",
-    "text": "Listen. Does the word end with a silent e? Tap no e or e."
+    "text": "Does the word end with a silent e? Tap no e or e."
    },
    "heart": {
     "voice": "Frill",
@@ -1227,7 +1227,7 @@ window.IR_DATA_U5 = {
    },
    "end": {
     "voice": "Frill",
-    "text": "Listen. Tap the ending that finishes the word."
+    "text": "Tap the ending that finishes the word."
    },
    "review": {
     "voice": "Zip",
@@ -1247,7 +1247,7 @@ window.IR_DATA_U5 = {
    },
    "hear": {
     "voice": "Frill",
-    "text": "Listen. Tap the word you hear."
+    "text": "Tap the word you hear."
    },
    "bells": {
     "voice": "Frill",
@@ -1255,7 +1255,7 @@ window.IR_DATA_U5 = {
    },
    "build": {
     "voice": "Frill",
-    "text": "Listen. Build the word with the tiles."
+    "text": "Build the word with the tiles."
    },
    "chain": {
     "voice": "Frill",
@@ -1267,7 +1267,7 @@ window.IR_DATA_U5 = {
    },
    "sent": {
     "voice": "Frill",
-    "text": "Listen. Put the words in order to make a sentence."
+    "text": "Put the words in order to make a sentence."
    },
    "trace": {
     "voice": "Frill",
@@ -2531,7 +2531,7 @@ window.IR_DATA_U5 = {
    },
    "ngnk": {
     "voice": "Frill",
-    "text": "Listen. Does the word end with ve or me? Tap the ending."
+    "text": "Does the word end with ve or me? Tap the ending."
    },
    "heart": {
     "voice": "Frill",
@@ -2567,7 +2567,7 @@ window.IR_DATA_U5 = {
    },
    "end": {
     "voice": "Frill",
-    "text": "Listen. Tap the ending that finishes the word."
+    "text": "Tap the ending that finishes the word."
    },
    "review": {
     "voice": "Zip",
@@ -2587,7 +2587,7 @@ window.IR_DATA_U5 = {
    },
    "hear": {
     "voice": "Frill",
-    "text": "Listen. Tap the word you hear."
+    "text": "Tap the word you hear."
    },
    "bells": {
     "voice": "Frill",
@@ -2595,7 +2595,7 @@ window.IR_DATA_U5 = {
    },
    "build": {
     "voice": "Frill",
-    "text": "Listen. Build the word with the tiles."
+    "text": "Build the word with the tiles."
    },
    "chain": {
     "voice": "Frill",
@@ -2607,7 +2607,7 @@ window.IR_DATA_U5 = {
    },
    "sent": {
     "voice": "Frill",
-    "text": "Listen. Put the words in order to make a sentence."
+    "text": "Put the words in order to make a sentence."
    },
    "trace": {
     "voice": "Frill",

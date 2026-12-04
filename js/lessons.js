@@ -203,9 +203,9 @@
 
   /* ---------- 3. Hear and Pick ---------- */
   LESSONS.push({
-    id: 'hear', title: 'Hear and Pick', blurb: 'Listen, then tap the word', color: '#7E57C2',
+    id: 'hear', title: 'Hear and Pick', blurb: 'Tap the word', color: '#7E57C2',
     run(ctx) {
-      ctx.setInstr('Listen. Tap the word you hear.', 'p_hear');
+      ctx.setInstr('Tap the word you hear.', 'p_hear');
       const rounds = D.hear; let r = 0; const got = new Set();      /* items answered right; skipped items earn nothing */
       const stage = ctx.stage;
       const nextOpen = () => { for (let k = 1; k <= rounds.length; k++) { const j = (r + k) % rounds.length; if (!got.has(j)) return j; } return -1; };
@@ -301,7 +301,7 @@
   LESSONS.push({
     id: 'build', title: 'Build-a-Word', blurb: 'Glue tiles into a word', color: '#E8603C',
     run(ctx) {
-      ctx.setInstr('Listen. Build the word with the tiles.', 'p_build');
+      ctx.setInstr('Build the word with the tiles.', 'p_build');
       const rounds = D.build; let r = 0; const stage = ctx.stage;
       function round() {
         const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = '';

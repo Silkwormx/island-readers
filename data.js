@@ -962,7 +962,7 @@ window.IR_DATA = {
   },
   "p_hear": {
    "voice": "Frill",
-   "text": "Listen. Tap the word you hear."
+   "text": "Tap the word you hear."
   },
   "p_fish": {
    "voice": "Frill",
@@ -970,7 +970,7 @@ window.IR_DATA = {
   },
   "p_build": {
    "voice": "Frill",
-   "text": "Listen. Build the word with the tiles."
+   "text": "Build the word with the tiles."
   },
   "p_trace": {
    "voice": "Frill",
@@ -982,7 +982,7 @@ window.IR_DATA = {
   },
   "p_sent": {
    "voice": "Frill",
-   "text": "Listen. Put the words in order to make a sentence."
+   "text": "Put the words in order to make a sentence."
   },
   "p_story": {
    "voice": "Frill",
@@ -1038,7 +1038,7 @@ window.IR_DATA = {
   },
   "p_chunk": {
    "voice": "Frill",
-   "text": "Listen. Tap the glued sound that finishes the word."
+   "text": "Tap the glued sound that finishes the word."
   },
   "p_silly": {
    "voice": "Zip",

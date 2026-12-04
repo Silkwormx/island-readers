@@ -560,6 +560,15 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 @media (max-height:700px){
+  .u11t-song{gap:.22rem}
+  .u11t-mouth,.u11t-cover{width:clamp(2.8rem,11vw,4.6rem);height:clamp(2.8rem,11vw,4.6rem)}
+  .u11t-songplay{width:clamp(3.6rem,12vw,5rem);height:clamp(3.6rem,12vw,5rem)}
+  .u11t-songplay .ico{width:1.8rem;height:1.8rem}
+  .u11t-songpic{width:3.7rem}
+  .u11t-songpic img{width:3.5rem;height:3.5rem}
+  .u11t-songpic p{font-size:.95rem}
+  .u11t-lyric{font-size:clamp(1.02rem,3.1vh,1.45rem)}
+  .u11t-lyric.is-on{font-size:clamp(1.08rem,3.3vh,1.5rem)}
   .u11trail[data-view="chain"] .u11t-card,
   .gtrail[data-view="chain"] .u11t-card{gap:.25rem;justify-content:flex-start}
   .u11trail[data-view="chain"] .u11t-prompt,
@@ -574,4 +583,115 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .gtrail[data-view="chain"] .u11t-choice{min-height:4.8rem;padding:.25rem .6rem 2.55rem;font-size:1.85rem}
   .u11trail[data-view="chain"] .irnum,
   .gtrail[data-view="chain"] .irnum{width:2.2rem;height:2.2rem;font-size:1.3rem;bottom:.18rem}
+}
+
+/* Short a song intro and beginning/middle/end game */
+.u11t-song{justify-content:flex-start;gap:.35rem;width:min(100%,42rem);overflow:hidden}
+.u11t-songhead{display:flex;align-items:center;justify-content:center;gap:.55rem;flex:none;width:100%}
+.u11t-mouth,.u11t-cover{
+  width:clamp(3.6rem,14vw,6.2rem);height:clamp(3.6rem,14vw,6.2rem);
+  object-fit:cover;border-radius:1rem;border:3px solid #2B2540;background:#fff;flex:none
+}
+.u11t-songplay{
+  flex:none;width:clamp(4.6rem,16vw,6.4rem);height:clamp(4.6rem,16vw,6.4rem);
+  border-radius:50%;border:4px solid #2B2540;background:#0E7C7C;color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 3px 0 #085858
+}
+.u11t-songplay .ico{width:2.2rem;height:2.2rem;color:#fff}
+.u11t-songplay.is-on{background:#C95A10;box-shadow:0 3px 0 #8a3e0a}
+.u11t-songplay:disabled{opacity:.55;cursor:default;box-shadow:none}
+.u11t-songstatus{margin:0;min-height:0;font-size:.95rem;font-weight:700;color:#6a6356}
+.u11t-songstatus:empty{display:none}
+.u11trail[data-view="song"] .qcount:empty{display:none;margin:0;padding:0;min-height:0}
+.u11trail[data-view="song"] .u11t-stage{padding-bottom:.55rem}
+.u11t-lyrics{
+  flex:1 1 auto;min-height:4.2rem;width:100%;overflow:hidden;
+  padding:0 .2rem;text-align:center;box-sizing:border-box;
+  position:relative;
+  scrollbar-width:none
+}
+.u11t-lyrics::-webkit-scrollbar{display:none}
+.u11t-lyricsscroll{width:100%;box-sizing:border-box}
+.u11t-lyric.is-edge{opacity:0}
+.u11t-lyrics::before,
+.u11t-lyrics::after{
+  content:"";position:absolute;left:0;right:0;z-index:3;height:1.2rem;
+  pointer-events:none
+}
+.u11t-lyrics::before{top:0;background:linear-gradient(#FFF8E7 0%,#FFF8E7 .4rem,rgba(255,248,231,0) 100%)}
+.u11t-lyrics::after{bottom:0;background:linear-gradient(rgba(255,248,231,0) 0%,#FFF8E7 calc(100% - .4rem),#FFF8E7 100%)}
+.u11t-lyric{
+  margin:0;padding:.1rem .2rem;font:700 clamp(1.15rem,3.6vh,1.85rem)/1.25 Andika,sans-serif;
+  color:#8a8376;text-align:center
+}
+.u11t-lw{white-space:nowrap}
+.u11t-lyricin{display:inline-block;max-width:100%;box-sizing:border-box;padding:.08rem .45rem;border-radius:.55rem}
+.u11t-lyric.is-on{
+  color:#2B2540;font-size:clamp(1.2rem,3.6vh,1.85rem)
+}
+.u11t-lyric.is-on .u11t-lyricin{
+  background:rgba(255,232,170,.55);
+  box-shadow:0 0 .65rem rgba(255,196,80,.4)
+}
+.u11t-aa,.u11t-song .a,.u11t-song .u11t-letter{
+  color:#C95A10;display:inline-block;
+  transform-origin:center bottom
+}
+.u11t-lyric.is-on .u11t-aa,.u11t-songpics.is-in .a,.u11t-song .u11t-letter{
+  animation:u11a-pulse 1.8s ease-in-out infinite
+}
+@keyframes u11a-pulse{
+  0%,100%{color:#C95A10;transform:scale(1)}
+  50%{color:#E8892D;transform:scale(1.08)}
+}
+.u11t-songpics{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.45rem;
+  flex:none;width:100%;min-height:0;position:relative;z-index:2;background:#FFF8E7;
+  margin-bottom:.35rem
+}
+.u11t-songpics[hidden]{display:none}
+.u11t-songpic{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:4.6rem}
+.u11t-songpic img{
+  width:4.4rem;height:4.4rem;object-fit:contain;border-radius:.7rem;
+  border:2px solid #2B2540;background:#fff
+}
+.u11t-songpic p{margin:0;font:700 1.05rem/1.1 Andika,sans-serif;color:#2B2540}
+.u11t-songpics.is-in .u11t-songpic{animation:u11song-in .5s ease both,u11song-bounce 2.6s ease-in-out .5s infinite}
+.u11t-songpics.is-in .u11t-songpic:nth-child(2){animation-delay:0s,.18s}
+.u11t-songpics.is-in .u11t-songpic:nth-child(3){animation-delay:0s,.36s}
+.u11t-songpics.is-in .u11t-songpic:nth-child(4){animation-delay:0s,.54s}
+@keyframes u11song-in{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes u11song-bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-.28rem)}
+}
+.u11t-where{justify-content:flex-start;gap:.45rem;width:min(100%,42rem)}
+.u11t-wherepic{width:auto;max-height:min(28vh,10.5rem);object-fit:contain;border-radius:.8rem}
+.u11t-wherechoices{width:min(100%,36rem)}
+.u11t-wherebtn{
+  padding:.55rem .6rem 3.35rem;gap:.35rem;
+  justify-content:center
+}
+.u11t-wherelabel{font:700 clamp(1.35rem,4vw,2.1rem)/1.1 Andika,sans-serif;text-transform:capitalize}
+.u11t-posicon{display:flex;align-items:center;justify-content:center;gap:.28rem}
+.u11t-posbox{
+  width:1.15rem;height:1.15rem;border-radius:.28rem;border:2px solid #2B2540;
+  background:#fff;display:block
+}
+.u11t-posbox.is-on{background:#C95A10;border-color:#8a3e0a}
+@media (min-width:900px){
+  .u11t-song{width:min(100%,68rem);flex-direction:column}
+  .u11t-lyric{font-size:clamp(1.4rem,3.4vh,2.2rem)}
+  .u11t-lyric.is-on{font-size:clamp(1.5rem,3.6vh,2.2rem)}
+  .u11t-songpic{width:5.6rem}
+  .u11t-songpic img{width:5.4rem;height:5.4rem}
+  .u11t-where{width:min(100%,68rem)}
+  .u11t-wherechoices{flex-direction:row;width:min(100%,68rem)}
+  .u11t-wherebtn{flex:1 1 0;min-height:clamp(8.4rem,20vh,12rem);padding:.7rem 1rem 4.55rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .u11t-lyric.is-on .u11t-aa,.u11t-songpics.is-in .a,.u11t-song .u11t-letter,
+  .u11t-songpics.is-in .u11t-songpic{animation:none}
+  .u11t-lyric{scroll-behavior:auto}
 }

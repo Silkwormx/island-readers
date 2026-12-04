@@ -1209,11 +1209,11 @@ window.IR_DATA_NK = {
   },
   "youdo": {
    "voice": "Frill",
-   "text": "Listen. Tap the picture of the word you hear."
+   "text": "Tap the picture of the word you hear."
   },
   "ngnk": {
    "voice": "Frill",
-   "text": "Listen. Does the word end with ng or nk? Tap the ending."
+   "text": "Does the word end with ng or nk? Tap the ending."
   },
   "heart": {
    "voice": "Frill",
@@ -1249,7 +1249,7 @@ window.IR_DATA_NK = {
   },
   "end": {
    "voice": "Frill",
-   "text": "Listen. Tap the ending that finishes the word."
+   "text": "Tap the ending that finishes the word."
   },
   "review": {
    "voice": "Zip",

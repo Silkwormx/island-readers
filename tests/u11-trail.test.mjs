@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204t'/);
+  assert.match(sw, /const CACHE = 'ir-20261204v'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -49,7 +49,7 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /Great job, see you next time/);
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
-  assert.match(trail, /beats: \['concept', 'hear', 'twist'\]/);
+  assert.match(trail, /beats: \['song', 'where', 'twist'\]/);
   assert.match(trail, /beats: \['buildword'\]/);
   assert.match(trail, /beats: \['picsent'\]/);
   assert.match(trail, /beats: \['sort'\]/);
@@ -162,4 +162,57 @@ test('short a fill comes after the three stories and their questions', () => {
   assert.deepEqual(ids, ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read']);
   assert.ok(ids.indexOf('read') > ids.indexOf('book-tap-map'));
   assert.match(trail, /beats: \['book', 'ask'\]/);
+});
+
+test('lesson 1.1 starts with the short a song, then a beginning/middle/end game', () => {
+  const js = read('js/u11trail.js');
+  const css = read('u11trail.css');
+  assert.match(js, /beats: \['song', 'where', 'twist'\]/);
+  assert.match(js, /audio\/songs\/u11_short_a\.mp3/);
+  assert.match(js, /foundation\/img\/mouths\/mouth_a\.jpg/);
+  assert.match(js, /img\/u11-song-cover\.jpg/);
+  assert.match(js, /Where is the aa sound\? Beginning, middle, or end\?/);
+  assert.match(js, /pos: 'beginning'/);
+  assert.match(js, /pos: 'middle'/);
+  assert.match(js, /word: 'ask'/);
+  assert.match(js, /word: 'apple'/);
+  assert.match(js, /word: 'hat'/);
+  assert.doesNotMatch(js, /pos: 'end',/);
+  assert.match(js, /function posIcon\(place\)/);
+  assert.match(js, /view\.setReplay\(playWord\)/);
+  assert.match(css, /u11t-songplay/);
+  assert.match(css, /u11t-lyrics/);
+  assert.match(css, /u11t-posbox/);
+  assert.match(js, /The song file is not in the app yet/);
+  assert.match(js, /function lyricBits\(text\)/);
+  assert.match(js, /appendShortA\(word, tok, 'u11t-aa'\)/);
+  assert.match(js, /const SHORT_A_WORDS/);
+  assert.match(js, /function appendShortA\(/);
+  assert.doesNotMatch(js, /split\(\/\(aa\|a\)/);
+  const shortA = js.slice(js.indexOf('const SHORT_A_WORDS'), js.indexOf('};', js.indexOf('const SHORT_A_WORDS')) + 2);
+  for (const w of ['aa', 'ant', 'and', 'apple', 'cat', 'cap', 'nap', 'map', 'flat', 'mat', 'sat', 'clap', 'ha']) {
+    assert.match(shortA, new RegExp('\\b' + w + '\\s*:'));
+  }
+  for (const w of ['say', 'yawn', 'laugh', 'start', 'wide', 'like']) {
+    assert.doesNotMatch(shortA, new RegExp('\\b' + w + '\\s*:'));
+  }
+  assert.match(js, /const CUT_END = 30\.65/);
+  assert.match(js, /filter\(\(row\) => \(row\.at \|\| 0\) < CUT_END\)/);
+  assert.doesNotMatch(js, /Now let's find it in the middle|Now let’s find it in the middle/);
+  assert.match(js, /function centerCurrent\(/);
+  assert.match(js, /class: 'u11t-lyricsscroll'/);
+  assert.match(css, /u11t-lyric\.is-edge/);
+  assert.match(css, /u11t-lyrics::after/);
+  assert.match(js, /at: 12\.24/);
+  assert.match(js, /at: 28\.94/);
+  assert.doesNotMatch(js, /video\/|\.gif/i);
+  assert.match(css, /u11a-pulse/);
+  assert.match(css, /u11song-bounce/);
+  assert.match(css, /box-shadow:0 0 \.65rem/);
+  assert.match(css, /u11t-lyrics::before/);
+  assert.match(css, /linear-gradient\(#FFF8E7/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  const reduce = css.slice(css.lastIndexOf('@media (prefers-reduced-motion:reduce)'));
+  assert.match(reduce, /u11a-pulse|u11t-aa/);
+  assert.match(reduce, /animation:none/);
 });

@@ -212,7 +212,7 @@
       for (const l of E.LETTER_SOUNDS.filter((x) => PHONEME[x])) {
         const not = l === 'k' ? [l, 'c', 'q'] : [l];
         const choices = IR.shuffle([l].concat(pickN('abdefghijlmnoprstuvwyz'.split(''), 3, not)));
-        const pickd = await tapRound('Listen. Which letter makes this sound?', () => saySound(l), choices);
+        const pickd = await tapRound('Which letter makes this sound?', () => saySound(l), choices);
         sounds.tested++; if (pickd !== l) { miss(l); run++; } else run = 0;
         if (run >= 6) break;
       }
@@ -247,9 +247,9 @@
       const out = {};
       const part = async (key, ask) => { let right = 0, run = 0, n = 0; for (const it of E.PA[key]) { const ok = await ask(it); n++; if (ok) { right++; run = 0; } else run++; if (run >= 3) break; } out[key] = { right, tested: n, of: E.PA[key].length, pass: right >= E.PA_PASS[key] }; };
       await part('blend', ([sounds, word]) => readRound(sounds, 'Say these sounds slowly, about a second apart. Tap \u2713 if your reader says "' + word + '".', 'Listen to the sounds. What word is it?'));
-      await part('first', async ([word, ans]) => (await tapRound('Listen. What is the first sound?', () => sayWord(word), IR.shuffle([ans].concat(pickN(['s', 'm', 'd', 'f', 'ch', 'e', 'p', 'n', 't', 'b'], 2, [ans]))))) === ans);
-      await part('count', async ([word, n]) => (await tapRound('Listen. How many sounds?', () => sayWord(word), [2, 3, 4, 5], (c) => h('span', { class: 'pg2-dots', 'aria-label': c + ' sounds' }, ...Array.from({ length: c }, () => h('i'))))) === n);
-      await part('last', async ([word, ans]) => (await tapRound('Listen. What is the last sound?', () => sayWord(word), IR.shuffle([ans].concat(pickN(['s', 'p', 'n', 'g', 'sh', 'k', 't', 'm', 'd'], 2, [ans]))))) === ans);
+      await part('first', async ([word, ans]) => (await tapRound('What is the first sound?', () => sayWord(word), IR.shuffle([ans].concat(pickN(['s', 'm', 'd', 'f', 'ch', 'e', 'p', 'n', 't', 'b'], 2, [ans]))))) === ans);
+      await part('count', async ([word, n]) => (await tapRound('How many sounds?', () => sayWord(word), [2, 3, 4, 5], (c) => h('span', { class: 'pg2-dots', 'aria-label': c + ' sounds' }, ...Array.from({ length: c }, () => h('i'))))) === n);
+      await part('last', async ([word, ans]) => (await tapRound('What is the last sound?', () => sayWord(word), IR.shuffle([ans].concat(pickN(['s', 'p', 'n', 'g', 'sh', 'k', 't', 'm', 'd'], 2, [ans]))))) === ans);
       return out;
     }
     /* Word ladder: one real word per level; stop after 2 misses in a row. Age 8 and up start at Unit 5. */
@@ -326,7 +326,7 @@
         const missed = [];
         for (const w of set.words) {
           const choices = IR.shuffle([w].concat(pickN(set.words, 2, [w])));
-          const got = await tapRound('Listen. Tap the word you hear.', () => sayWord(w), choices, (c) => h('span', { class: 'pg2-hw', lang: 'en' }, c));
+          const got = await tapRound('Tap the word you hear.', () => sayWord(w), choices, (c) => h('span', { class: 'pg2-hw', lang: 'en' }, c));
           if (got !== w) missed.push(w);
         }
         st.heart.push({ id: set.id, name: set.name, of: set.words.length, missed });

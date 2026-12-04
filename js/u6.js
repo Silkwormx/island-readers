@@ -51,7 +51,7 @@
     bells: 'Frill says a word. Ring the bell with that word.',
     build: 'Hear the word. Pick the ending that was added.',
     chain: 'The glowing letter is the one that changes.',
-    feed: 'Listen, then call the number of the word.',
+    feed: 'Call the number of the word.',
     sentence: 'Tap each word that has the ending.',
     read: 'One page at a time. You only step in if a word sticks.',
     rhyme: 'Play the word. The class calls 1, 2, or 3.',
@@ -213,7 +213,7 @@
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); st.innerHTML = '';
       let locked = false; let misses = 0;
-      ctx.setInstr('Listen. Pick the ending that makes this word.', 'finish');
+      ctx.setInstr('Pick the ending that makes this word.', 'finish');
       const status = h('p', { class: 'status' }, '\u00a0');
       const grid = h('div', { class: 'choices ' + (L.endings.length >= 3 ? 'three' : 'two') });
       L.endings.forEach((e) => {

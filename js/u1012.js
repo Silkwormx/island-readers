@@ -98,7 +98,7 @@
     build: 'Hear the word. Build it with two parts.',
     chain: 'The glowing box is the part that changes.',
     scramble: 'Hear the word. Tap the parts in order.',
-    feed: 'Listen, then call the number of the word.',
+    feed: 'Call the number of the word.',
     sentence: 'Tap each word to hear it. Put the words in order.',
     read: 'Heart words first. Then one page at a time.',
     sort: 'Read the word. Tap its group.',
