@@ -9,7 +9,7 @@ const css = read('gemtrail.css');
 
 test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-game for i and o', () => {
   assert.match(gt, /audio\/songs\/u12_short_io\.mp3/);
-  assert.match(gt, /img\/u12-song-cover\.jpg/);
+  assert.match(gt, /img\/u12-igloo\.jpg/);
   assert.match(gt, /foundation\/img\/mouths\/mouth_i\.jpg/);
   assert.match(gt, /foundation\/img\/mouths\/mouth_o\.jpg/);
   assert.match(gt, /I says \/i\/! \(\/i\/!\)/);
@@ -28,10 +28,10 @@ test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-gam
   assert.match(gt, /word: 'frog'/);
   assert.match(gt, /Where is the ih sound\?/);
   assert.match(gt, /Where is the ah sound\?/);
-  assert.match(sw, /const CACHE = 'ir-20261204za'/);
+  assert.match(sw, /const CACHE = 'ir-20261204zb'/);
   assert.match(sw, /u12_short_io\.mp3/);
   assert.ok(fs.existsSync(new URL('../audio/songs/u12_short_io.mp3', import.meta.url)));
-  assert.ok(fs.existsSync(new URL('../img/u12-song-cover.jpg', import.meta.url)));
+  assert.ok(fs.existsSync(new URL('../img/u12-igloo.jpg', import.meta.url)));
 });
 
 test('correct-answer surprises are occasional, CSS-only, and skip reduced motion', () => {

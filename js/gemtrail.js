@@ -801,7 +801,7 @@
           src: 'audio/songs/u12_short_io.mp3',
           cutEnd: 31.55,
           title: 'Itchy Igloo',
-          cover: { src: 'img/u12-song-cover.jpg', alt: 'Itchy Igloo' },
+          cover: { src: 'img/u12-igloo.jpg', alt: 'igloo' },
           mouths: [
             { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
             { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
