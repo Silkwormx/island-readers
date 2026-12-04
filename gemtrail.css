@@ -619,3 +619,13 @@
   .gtrail[data-view="fill"] .u11t-choices { flex-wrap: nowrap; gap: .5rem; }
   .gtrail[data-view="fill"] .u11t-choice { min-width: 0; flex: 1 1 0; font-size: clamp(1.25rem, 6vw, 1.9rem); padding-left: .15rem; padding-right: .15rem; overflow: hidden; }
 }
+
+/* With the bottom Back hidden, the Next pill keeps a full 44px tap target. */
+.screen.has-stdback .lesson-nav .btn.next{min-height:44px}
+/* IR-29: phone song pages show more of the lyric list (the last line was hidden behind the fade). */
+@media (max-width:520px){
+  .gtrail[data-view="song"] .u11t-songplay{width:3.2rem;height:3.2rem}
+  .gtrail[data-view="song"] .u11t-songplay .ico{width:1.5rem;height:1.5rem}
+  .gtrail[data-view="song"] .u11t-lyric{font-size:clamp(1.02rem,3.15vh,1.45rem);line-height:1.2;padding:.04rem .15rem}
+  .gtrail[data-view="song"] .u11t-lyric.is-on{font-size:clamp(1.05rem,3.2vh,1.5rem)}
+}

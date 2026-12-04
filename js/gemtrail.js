@@ -956,7 +956,7 @@
         { text: 'Wink, blink, think, sink, clunk!', at: 4, pics: ['sink'] },
         { text: 'A skunk in a trunk drank a tank of pink ink,', at: 8, pics: ['trunk', 'ink'] },
         { text: "Now he's a pink skunk and he can't help but wink! (/nk/!)", at: 12, pics: [] },
-        { text: '"Phew!" said the bank. "Thank you!" said the skunk. (/nk/!)', at: 16, pics: [] },
+        { text: '"I think I\'ll stay pink!" said the skunk in the trunk. (/nk/!)', at: 16, pics: [] },
         { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 20, pics: [] },
         { text: 'Wink, blink, think, sink, clunk!', at: 24, pics: [] },
         { text: '/nk/, /nk/! Honk, honk! (Honk, honk!)', at: 28, pics: [] }
@@ -2129,7 +2129,12 @@
      Home top left, "Unit N" + unit name, Printables / teacher box, then big lesson cards with an "Open lesson" button and a
      Unit Review card. Any unit can call IR.unitLanding(app, { unit, name, lessons, review, teach, extra }).
      lessons: [{ n, key, title, href, img, note, done, total }]. Everything after this page is the Unit 1 gem trail. */
+  /* Layouts are swappable: register another with IR.unitLandingLayouts.name = function (app, cfg) {...} and set
+     IR.unitLandingLayout = 'name'. The pending choice (Unit 1 hero, silent e, or a blend) only changes this one function. */
+  IR.unitLandingLayouts = IR.unitLandingLayouts || {};
   IR.unitLanding = function (app, cfg) {
+    const alt = IR.unitLandingLayouts[IR.unitLandingLayout];
+    if (alt) { alt(app, cfg); return; }
     IR.newScreen();
     const cards = cfg.lessons.map((c) => ({
       pick: true,
