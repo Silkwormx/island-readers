@@ -86,12 +86,12 @@
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['concept', 'hear', 'twist'] },
     { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent'] },
-    { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book'], book: 'map-pan' },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
-    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
-    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book'], book: 'fat-fan' },
     { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
-    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book'], book: 'tap-map' }
+    { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
+    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
+    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' },
+    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] }
   ];
 
   const BOOKS = [
@@ -208,6 +208,16 @@
       setTimeout(fin, cap);
       Promise.resolve(p).then(fin, fin);
     });
+  }
+  /* After a correct answer, the next slide comes in about 1.35s in both
+     student and teacher (smart board) mode. Next can skip at once. */
+  const AFTER_RIGHT = 1350;
+  function goAfterRight(view, fn) {
+    let moved = false;
+    const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
+    view.setNext(go);
+    view.auto(AFTER_RIGHT, go);
+    return go;
   }
   /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
   const HEART = { i: 1, a: 1 };
@@ -757,11 +767,8 @@
         if (item.wasWrong && !item.again) {
           queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, answer: ans, line: item.line, before: item.before, after: item.after, pic: item.pic, choices: item.choices, say: item.say, yes: item.yes, again: 1 });
         }
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(item.full || item.line || item.say || ans), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        sayText(item.full || item.line || item.say || ans);
+        goAfterRight(view, goOn);
       });
       view.stage.append(body);
       if (item.guide) {
@@ -772,8 +779,9 @@
         if (st) st.textContent = item.word && item.word !== ans ? '' : 'Tap ' + ans;
       }
       const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
-      view.setReplay(playItem);
-      if (item.guide && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
+      const first = (i === 0 && !item.again);
+      view.setReplay(() => (o.demo ? sayText(o.demo).then(() => playItem()) : playItem()));
+      if (first && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
       else playItem();
     }
     round();
@@ -982,14 +990,14 @@
             ctx.stats.firstOk++;
           }
           locked = true;
+          if (btn) btn.classList.add('right');
+          if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
           status.textContent = 'Yes. ' + item.word;
           if (item.wasWrong && !item.again) {
             queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, yes: item.yes, answer: item.answer, again: 1 });
           }
-          let moved = false;
-          const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-          view.setNext(go);
-          whenDone(sayText(item.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
+          sayText(item.word);
+          goAfterRight(view, goOn);
         }
         const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-n': '1', 'aria-label': '1. Yes' }, badge(1), 'Yes');
         const no = h('button', { class: 'u11t-no', type: 'button', 'data-n': '2', 'aria-label': '2. No' }, badge(2), 'No');
@@ -1116,10 +1124,9 @@
               ctx.stats.firstOk++;
             }
             status.textContent = word;
-            let moved = false;
-            const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-            view.setNext(go);
-            whenDone(sayText(word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+            if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+            sayText(word);
+            goAfterRight(view, () => { i++; show(); });
           });
           row.append(b);
         });
@@ -1153,7 +1160,13 @@
       if (!book) { ctx.next(); return; }
       const passed = load().gems.indexOf(ctx.si) >= 0;
       if (!passed && !reserveLonger() && !PREVIEW_NEXT) { goodbye(ctx.app); return; }
-      readBook(ctx.app, book, '#/u1/u11', () => ctx.next());
+      const mode = (ctx.stop.beats || []).indexOf('ask') >= 0 ? 'pages' : 'all';
+      readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), mode, () => ctx.prev());
+    },
+    ask(ctx) {
+      const book = BOOKS.filter((b) => b.id === ctx.stop.book)[0];
+      if (!book) { ctx.next(); return; }
+      readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), 'ask', () => ctx.prev());
     }
   };
 
@@ -1188,7 +1201,8 @@
         status.textContent = 'One more time.';
         return;
       }
-      view.auto(700, () => ctx.next());
+      if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+      goAfterRight(view, () => ctx.next());
     }
     function snap(word, tile) {
       if (!tile.dataset.touched && ctx.stats) {
@@ -1424,16 +1438,12 @@
         step++;
         paintParts();
         status.textContent = item.answer;
-        let moved = false;
-        const go = () => {
-          if (moved || !view.scr.ok()) return;
-          moved = true;
+        if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+        sayText(item.full || item.answer);
+        goAfterRight(view, () => {
           if (step >= spec.steps.length) finale();
           else round();
-        };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(item.full || item.answer), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        });
       });
       const prompt = item.blank
         ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'u11t-blank' }, '\u00a0'))
@@ -1449,10 +1459,11 @@
     round();
   }
 
-  function readBook(app, book, backHash, onDone) {
+  function readBook(app, book, backHash, onDone, mode, onBack) {
+    mode = mode || 'all';
     let i = 0;
-    const pages = book.pages;
-    const ask = book.ask.map((q) => Object.assign({}, q));
+    const pages = mode === 'ask' ? [] : book.pages;
+    const ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
     function len() { return pages.length + ask.length; }
     function show() {
       if (i < pages.length) showPage();
@@ -1470,7 +1481,7 @@
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
         home: backHash, alwaysNext: true,
         onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } else location.hash = backHash; }
+        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       const scene = h('div', { class: 'u11t-page' + (page.hello ? ' is-hello' : '') },
         h('img', { class: 'u11t-scene', src: page.art, alt: page.alt || '' }));
@@ -1488,7 +1499,7 @@
         title: book.title, view: 'book-ask', count: (i + 1) + ' of ' + len(),
         home: backHash,
         onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } }
+        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
@@ -1517,19 +1528,15 @@
               const at = (i - pages.length) + 3;
               ask.splice(Math.min(ask.length, at), 0, Object.assign({}, q));
             }
-            let moved = false;
-            const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-            view.setNext(go);
-            whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(1200, go); });
+            whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
             return;
           }
           locked = true;
           b.classList.add('right');
           status.textContent = q.line;
-          let moved = false;
-          const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-          view.setNext(go);
-          whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+          if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
+          sayText(q.line);
+          goAfterRight(view, () => { i++; show(); });
         }
         const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
         spk.addEventListener('click', () => sayText(q.q));

@@ -16,6 +16,19 @@
     return 'audio/chg_' + String(from).toLowerCase() + '_' + String(to).toLowerCase() + '.mp3';
   }
 
+  IR.changeLine = function (from, to) {
+    return 'Change ' + from + ' to ' + to + '.';
+  };
+  IR.chainGeneral = function (line) {
+    const s = String(line || 'Change one sound.').replace(/\s+to make (a|the) new word\.?$/i, '.');
+    return /[.!?]$/.test(s) ? s : s + '.';
+  };
+  IR.chainInstr = function (line, from, to, first) {
+    const specific = IR.changeLine(from, to);
+    if (!first) return specific;
+    return IR.chainGeneral(line) + ' ' + specific;
+  };
+
   IR.runLetterChain = function (ctx, opts) {
     const words = opts.words || [];
     const split = opts.split;
@@ -46,7 +59,7 @@
 
     async function modelStep() {
       const my = ++token;
-      ctx.setInstr(line, opts.promptKey || null);
+      ctx.setInstr(IR.chainGeneral(line), opts.promptKey || null);
       if (ctx.count) ctx.count(0, steps);
       stage.innerHTML = '';
       const a = split(model.from);
@@ -90,7 +103,7 @@
       let misses = 0;
       ctx.progress((r - 1) / steps);
       if (ctx.count) ctx.count(r, steps);
-      ctx.setInstr(line, opts.promptKey || null);
+      ctx.setInstr(IR.chainInstr(line, from, to, r === 1 && !opts.skipModel), opts.promptKey || null);
       stage.innerHTML = '';
       const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'The highlighted box is the one that changes.');
       const n = Math.max(a.length, b.length);
@@ -117,6 +130,7 @@
       });
       const again = h('button', { class: 'btn big', type: 'button', onclick: () => Snd.play(spoken, { manual: true }) }, icon('replay'), 'Hear it again');
       stage.append(h('div', { class: 'activity chainact' },
+        h('p', { class: 'bigprompt changeline' }, IR.changeLine(from, to)),
         h('p', { class: 'chainfrom' }, from),
         h('div', { class: 'chainslots' }, ...slotEls),
         h('div', { class: 'row center' }, again),

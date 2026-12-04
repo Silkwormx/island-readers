@@ -68,8 +68,8 @@
       { id: 'build', title: 'Add the ending', group: 'activities', run: (c) => runBuild(c, L), color: '#E8603C' },
       { id: 'chain', title: 'Word Chains', group: 'activities', run: (c) => runChain(c, L), color: '#C95A10' },
       { id: 'feed', title: 'Feed Zip', group: 'activities', run: (c) => runFeed(c, L), color: '#D98E00' },
-      { id: 'sentence', title: 'Tap each word that has an ending', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' },
       { id: 'read', title: 'Now You Read It', group: 'activities', run: (c) => runRead(c, L), color: '#8E5BD6' },
+      { id: 'sentence', title: 'Tap each word that has an ending', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' },
       { id: 'rhyme', title: 'Rhyme Call', group: 'activities', run: (c) => runRhyme(c, L), color: '#C2408A' },
       { id: 'fish', title: 'Fish Pond', group: 'activities', run: (c) => runFish(c, L), color: '#1F8FD6' },
       { id: 'check', title: 'Zip\u2019s Check', group: 'activities', run: (c) => runCheck(c, L), color: '#2b2540' }
@@ -605,6 +605,7 @@
     const screen = h('div', { class: 'screen lessonscreen u6step' + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav(base), bar), instrBox, stage, nav);
     app.append(screen);
     if (S0.group === 'activities') IR.attachGameRules(ctx, screen, S0.title);
+    if (IR.wireUnitControls) IR.wireUnitControls(screen, ctx);
     S0.run(ctx);
   }
 

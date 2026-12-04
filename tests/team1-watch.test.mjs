@@ -14,7 +14,7 @@ test('Team 1 independent lesson is the auto-advancing sample', () => {
   assert.match(letters, /g\.id === 'g1' && IR\.team1Watch/);
   assert.match(html, /js\/foundation\/team1-watch\.js/);
   assert.match(sw, /js\/foundation\/team1-watch\.js/);
-  assert.match(sw, /ir-20261204q/);
+  assert.match(sw, /ir-20261204t/);
   const order = [
     "L.id + '-meet'",
     "L.id + '-word'",
@@ -59,7 +59,11 @@ test('Team 1 independent lesson is the auto-advancing sample', () => {
   assert.equal(watch.includes('>Next<'), false);
   assert.equal(watch.includes('>Prev<'), false);
   assert.equal(watch.includes('speechSynthesis'), false);
-  assert.equal(watch.includes('audio/phonemes'), false);
+  assert.match(watch, /audio\/phonemes\/a\.mp3/);
+  assert.match(watch, /audio\/phonemes\/m\.mp3/);
+  assert.match(watch, /audio\/phonemes\/s\.mp3/);
+  assert.match(watch, /audio\/phonemes\/t\.mp3/);
+  assert.equal(watch.includes('audio/t1/pure_'), false);
   assert.equal(watch.includes('playPhoneme'), false);
   assert.equal(watch.includes('RogerNeural'), false);
   assert.equal(/\bSPARK\b/.test(watch), false);

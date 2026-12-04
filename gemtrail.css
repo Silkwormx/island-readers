@@ -275,7 +275,7 @@
 
 /* Feedback ('Yes. flag') has its own strip, never tucked under the '1 of 6' counter */
 .gtrail .u11t-stage:has(> .u11t-status){flex-direction:column;align-items:center;padding-bottom:.1rem}
-.gtrail .u11t-stage:has(> .u11t-status) > .u11t-card{flex:1 1 auto;min-height:0;width:min(100%,100%);overflow:visible}
+.gtrail .u11t-stage:has(> .u11t-status) > .u11t-card{flex:1 1 auto;min-height:0;width:min(100%,100%);overflow:auto}
 .gtrail .u11t-stage > .u11t-status{
   flex:none;width:100%;min-height:1.8rem;margin:0;padding:.2rem .5rem .35rem;
   background:#FFF8E7;font:700 1.15rem/1.25 Andika,sans-serif;color:#2B2540;text-align:center;z-index:4
@@ -312,10 +312,15 @@
    Zip and Frill cheer from the right, above this strip, so they never cover the buttons.
    Repeat and Next stay visible for everyone, at least 44px, and sit above the phone tabs. */
 .gtrail .u11t-nav{
+  flex:none;
   justify-content:center;
   gap:.3rem;
   padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
-  background:transparent;
+  background:var(--cream,#FFF8E7);
+  min-height:2.9rem;
+  box-sizing:border-box;
+  position:relative;
+  z-index:5;
   pointer-events:none
 }
 .gtrail .u11t-nav .ir-btn{
@@ -424,4 +429,38 @@
 .gt-nowline{
   flex:none;margin:.15rem 0 0;padding:0 .4rem;max-width:100%;
   text-align:center;font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540
+}
+
+
+/* Instruction lines wrap in full; never clip. The control row keeps its own cream strip. */
+.gtrail .u11t-prompt, .gtrail .acttitle{
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  flex:0 0 auto;
+  max-height:none;
+  text-overflow:unset;
+}
+.gtrail .u11t-choices{min-height:0;overflow:auto}
+.gtrail .gt-bell.is-checked, .gtrail .u11t-bell.is-checked{
+  box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--bell, #CD7F32), 0 0 12px var(--bellSoft, #f6e3cf);
+  outline:none;
+}
+
+@media (max-height:700px){
+  .u11trail[data-view="chain"] .u11t-card,
+  .gtrail[data-view="chain"] .u11t-card{gap:.25rem;justify-content:flex-start}
+  .u11trail[data-view="chain"] .u11t-prompt,
+  .gtrail[data-view="chain"] .u11t-prompt{font-size:clamp(1.05rem,3.2vh,1.35rem)}
+  .u11trail[data-view="chain"] .u11t-ask .u11t-spk,
+  .gtrail[data-view="chain"] .u11t-ask .u11t-spk{width:2.6rem;height:2.6rem;min-width:2.6rem}
+  .gtrail[data-view="chain"] .gt-chainfrom,
+  .u11trail[data-view="chain"] .gt-chainfrom{margin:.05rem 0;transform:scale(.88);transform-origin:center top}
+  .u11trail[data-view="chain"] .u11t-choices,
+  .gtrail[data-view="chain"] .u11t-choices{gap:.35rem;flex:1 1 auto;min-height:0}
+  .u11trail[data-view="chain"] .u11t-choice,
+  .gtrail[data-view="chain"] .u11t-choice{min-height:4.8rem;padding:.25rem .6rem 2.55rem;font-size:1.85rem}
+  .u11trail[data-view="chain"] .irnum,
+  .gtrail[data-view="chain"] .irnum{width:2.2rem;height:2.2rem;font-size:1.3rem;bottom:.18rem}
 }

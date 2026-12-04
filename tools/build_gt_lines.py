@@ -14,6 +14,9 @@ def key(t):
     t = re.sub(r'[^a-z\s]', ' ', t.lower())
     return re.sub(r'\s+', ' ', t).strip()
 
+def replace_read_present(s):
+    return re.sub(r'\b[Rr]ead\b', 'reed', s)
+
 def spoken(t):
     k = key(t)
     if 'blank' in k.split():
@@ -38,7 +41,7 @@ async def one(t, sem):
                 tmp = out + '.raw.mp3'
                 story = not DIRECTION.search(t) and 'blank' not in k.split()
                 rate, tempo = ('-20%', 0.8) if story else ('-12%', None)
-                await edge_tts.Communicate(spoken(t), VOICE, rate=rate).save(tmp)
+                await edge_tts.Communicate(replace_read_present(spoken(t)), VOICE, rate=rate).save(tmp)
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
                                 ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',
                                 '-ac', '1', '-b:a', '64k', out], check=True)

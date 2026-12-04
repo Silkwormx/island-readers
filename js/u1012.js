@@ -118,8 +118,8 @@
     s.push({ id: 'chain', title: 'Word Chains', group: 'activities', run: (c) => runChain(c, L), color: '#C95A10' });
     s.push({ id: 'scramble', title: 'Scrambled Parts', group: 'activities', run: (c) => runScramble(c, L), color: '#9C27B0' });
     s.push({ id: 'feed', title: 'Feed Zip', group: 'activities', run: (c) => runFeed(c, L), color: '#D98E00' });
-    s.push({ id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' });
     s.push({ id: 'read', title: 'Now You Read It', group: 'activities', run: (c) => runRead(c, L), color: '#8E5BD6' });
+    s.push({ id: 'sentence', title: 'Sentence Bridge', group: 'activities', run: (c) => runSentence(c, L), color: '#2E9E6B' });
     s.push({ id: 'sort', title: 'Sort the words', group: 'activities', run: (c) => runSort(c, L), color: '#00897B' });
     s.push({ id: 'which', title: whichTitle(L), group: 'activities', run: (c) => runWhich(c, L), color: '#5C6BC0' });
     s.push({ id: 'rhyme', title: 'Rhyme Call', group: 'activities', run: (c) => runRhyme(c, L), color: '#C2408A' });
@@ -301,7 +301,7 @@
     const changedAt = (a, b) => { const n = Math.max(a.length, b.length); for (let i = 0; i < n; i++) if (a[i] !== b[i]) return i; return 0; };
     const clipOf = (a, b) => 'audio/chg_' + bare(a) + '_' + bare(b) + '.mp3';
     async function modelStep() {
-      const my = ++token; ctx.setInstr(line, 'chain'); if (ctx.count) ctx.count(0, steps); stage.innerHTML = '';
+      const my = ++token; ctx.setInstr(IR.chainGeneral(line), 'chain'); if (ctx.count) ctx.count(0, steps); stage.innerHTML = '';
       const a = split(words[0]); const b = split(words[1]); const idx = changedAt(a, b);
       const boxes = a.map((x, i) => h('span', { class: 'wtile chainslot' + (i === idx ? ' glow' : '') }, x));
       if (b.length > a.length) boxes.push(h('span', { class: 'wtile chainslot glow empty' }, ''));
@@ -325,7 +325,7 @@
       if (r >= words.length) { if (ctx.count) ctx.count(steps, steps); ctx.progress(1); ctx.finish(); return; }
       const my = ++token; const from = words[r - 1]; const to = words[r];
       const a = split(from); const b = split(to); const idx = changedAt(a, b); const need = b[idx];
-      ctx.progress((r - 1) / steps); if (ctx.count) ctx.count(r, steps); ctx.setInstr(line, 'chain'); stage.innerHTML = '';
+      ctx.progress((r - 1) / steps); if (ctx.count) ctx.count(r, steps); ctx.setInstr(IR.chainInstr(line, from, to, r === 1 && !skipModel), 'chain'); stage.innerHTML = '';
       const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'The glowing box is the part that changes.');
       const n = Math.max(a.length, b.length); const slotEls = [];
       for (let i = 0; i < n; i++) { const ch = a[i] || ''; slotEls.push(h('span', { class: 'wtile chainslot' + (i === idx ? ' glow' : '') + (ch ? '' : ' empty') }, ch)); }
@@ -337,7 +337,7 @@
         pool.append(btn);
       });
       const again = h('button', { class: 'btn big', type: 'button', onclick: () => Snd.play(clip, { manual: true }) }, icon('replay'), 'Hear it again');
-      stage.append(h('div', { class: 'activity chainact' }, h('p', { class: 'chainfrom' }, colorWord(from, L)), h('div', { class: 'chainslots' }, ...slotEls), h('div', { class: 'row center' }, again), pool, status));
+      stage.append(h('div', { class: 'activity chainact' }, h('p', { class: 'bigprompt changeline' }, IR.changeLine(from, to)), h('p', { class: 'chainfrom' }, colorWord(from, L)), h('div', { class: 'chainslots' }, ...slotEls), h('div', { class: 'row center' }, again), pool, status));
       ctx.setBack(() => { if (r > 1) { r--; round(); return true; } if (skipModel) return false; modelStep(); return true; });
       ctx.setNext(() => { if (r < words.length - 1) { r++; round(); return true; } return false; });
       if (!ruled) { ruled = true; IR.sayItem(ctx, P('chain'), clip); } else Snd.play(clip);

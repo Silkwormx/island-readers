@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204q'/);
+  assert.match(sw, /const CACHE = 'ir-20261204t'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -99,6 +99,12 @@ test('picture and sentence and read and choose show the real item, not a stuck W
   const js = read('js/u11trail.js');
   assert.doesNotMatch(js, /setCount\('Watch'\)/);
   assert.match(js, /function whenDone\(p, cap\)/);
+  assert.match(js, /const AFTER_RIGHT = 1350/);
+  assert.match(js, /function goAfterRight\(view, fn\)/);
+  assert.ok(([...js.matchAll(/goAfterRight\(view,/g)]).length >= 5, 'goAfterRight on short-a games');
+  const helper = js.slice(js.indexOf('function goAfterRight'), js.indexOf('const HEART'));
+  assert.doesNotMatch(helper, /teach/i);
+  assert.match(js, /student and teacher/);
   const picsent = js.slice(js.indexOf("picsent(ctx) {"), js.indexOf("yesno(ctx) {"));
   assert.match(picsent, /u11t-bigpic/);
   assert.match(picsent, /u11t-blank/);
@@ -147,4 +153,13 @@ test('short-a Repeat and Next pills are centered under the stage', () => {
   assert.match(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:center/);
   assert.doesNotMatch(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:flex-start/);
   assert.doesNotMatch(css, /padding:\.18rem 7\.4rem/);
+});
+
+test('short a fill comes after the three stories and their questions', () => {
+  const trail = fs.readFileSync(new URL('../js/u11trail.js', import.meta.url), 'utf8');
+  const block = trail.slice(trail.indexOf('const STOPS = ['), trail.indexOf('];', trail.indexOf('const STOPS = [')) + 2);
+  const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read']);
+  assert.ok(ids.indexOf('read') > ids.indexOf('book-tap-map'));
+  assert.match(trail, /beats: \['book', 'ask'\]/);
 });

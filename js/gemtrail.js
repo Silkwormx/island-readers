@@ -127,9 +127,9 @@
     { id: 'pics', name: 'Picture match' },
     { id: 'sort', name: 'Sort' },
     { id: 'chain', name: 'Change one sound' },
-    { id: 'fill', name: 'Read and choose' },
     { id: 'story', name: 'Story' },
-    { id: 'yesno', name: 'Blend or not?' }
+    { id: 'ask', name: 'Story questions' },
+    { id: 'fill', name: 'Read and choose' }
   ];
   const ALLPICS = {};
   PACK.lessons.forEach((L) => Object.keys(L.pics || {}).forEach((k) => { if (!ALLPICS[k]) ALLPICS[k] = L.pics[k]; }));
@@ -469,6 +469,8 @@
     const p = list[i];
     const r = isWide ? 3.4 : 4.6;
     const pathR = isWide ? 4 : 5;
+    const zipH = isWide ? 8.6 : 10.5;
+    const gap = isWide ? 1.2 : 1.6;
     const stones = list.map((s) => ({ x0: s.x - r, y0: s.y - r, x1: s.x + r, y1: s.y + r }));
     const fr = isWide ? T.frillWide : T.frillPhone;
     const frill = fr && fr.length === 4 ? { x0: fr[0], y0: fr[1], x1: fr[2], y1: fr[3] } : null;
@@ -486,43 +488,43 @@
       }
       return false;
     }
-    function clearance(b) {
-      let m = 99;
-      stones.forEach((s) => {
-        const cx = Math.max(b.x0, Math.min((s.x0 + s.x1) / 2, b.x1));
-        const cy = Math.max(b.y0, Math.min((s.y0 + s.y1) / 2, b.y1));
-        const dx = cx - (s.x0 + s.x1) / 2, dy = cy - (s.y0 + s.y1) / 2;
-        m = Math.min(m, Math.hypot(dx, dy) - r);
-      });
-      return m;
+    function tryFeet(feet, allowPath) {
+      const b = zipBox(feet, isWide);
+      if (!onBoard(b) || hitsStone(b) || hitsFrill(b)) return false;
+      if (!allowPath && hitsPath(b)) return false;
+      return true;
     }
-    let best = null, bestScore = -1e9;
-    const dists = isWide ? [7, 8.5, 10, 12, 14, 16, 18] : [8, 10, 12, 14, 16, 18, 21];
-    for (let di = 0; di < dists.length; di++) {
-      const d = dists[di];
-      for (let a = 0; a < 24; a++) {
-        const rad = (a * Math.PI * 2) / 24;
-        const feet = { x: p.x + Math.cos(rad) * d, y: p.y + Math.sin(rad) * d };
-        const b = zipBox(feet, isWide);
-        if (!onBoard(b) || hitsStone(b) || hitsFrill(b) || hitsPath(b)) continue;
-        /* Prefer the closest clear stand so Zip stays by his stone. */
-        const score = -d * 8 + clearance(b);
-        if (score > bestScore) { bestScore = score; best = feet; }
-      }
+    /* Land directly above the current stone (same x, feet just above the stone). */
+    const above = { x: p.x, y: p.y - r - gap };
+    const below = { x: p.x, y: p.y + r + zipH + gap };
+    if (tryFeet(above, false)) return above;
+    if (tryFeet(below, false)) return below;
+    const nudges = isWide ? [1.2, 2.2, 3.2, -1.2, -2.2, -3.2] : [1.6, 2.8, 4, -1.6, -2.8, -4];
+    for (let k = 0; k < nudges.length; k++) {
+      const f = { x: p.x + nudges[k], y: above.y };
+      if (tryFeet(f, false)) return f;
     }
-    if (best) return best;
-    /* Last resort: stay off stones and Frill, even if a little of the path is under a foot. */
-    for (let di = 0; di < dists.length; di++) {
-      const d = dists[di];
-      for (let a = 0; a < 24; a++) {
-        const rad = (a * Math.PI * 2) / 24;
-        const feet = { x: p.x + Math.cos(rad) * d, y: p.y + Math.sin(rad) * d };
-        const b = zipBox(feet, isWide);
-        if (!onBoard(b) || hitsStone(b) || hitsFrill(b)) continue;
-        return feet;
-      }
+    for (let k = 0; k < nudges.length; k++) {
+      const f = { x: p.x + nudges[k], y: below.y };
+      if (tryFeet(f, false)) return f;
     }
-    return p;
+    const extras = [1, 2, 3.5, 5];
+    for (let k = 0; k < extras.length; k++) {
+      const up = { x: p.x, y: p.y - r - gap - extras[k] };
+      if (tryFeet(up, false)) return up;
+      const dn = { x: p.x, y: p.y + r + zipH + gap + extras[k] };
+      if (tryFeet(dn, false)) return dn;
+    }
+    /* Last resort: allow a slight graze of the path, never a stone or Frill. */
+    if (tryFeet(above, true)) return above;
+    if (tryFeet(below, true)) return below;
+    for (let k = 0; k < nudges.length; k++) {
+      const up = { x: p.x + nudges[k], y: above.y };
+      if (tryFeet(up, true)) return up;
+      const dn = { x: p.x + nudges[k], y: below.y };
+      if (tryFeet(dn, true)) return dn;
+    }
+    return tryFeet(below, true) ? below : above;
   }
   function walk(marker, list, fromI, toI, scr, done, T) {
     const put = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
@@ -623,6 +625,18 @@
     });
     return row;
   }
+
+  /* After a correct answer: the box is already lit and a short cheer is playing.
+     The next slide comes in about 1.35s in both student and teacher (smart board) mode.
+     Next can skip at once (teacher skip-ahead). */
+  const AFTER_RIGHT = 1350;
+  function goAfterRight(view, fn) {
+    let moved = false;
+    const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
+    view.setNext(go);
+    view.auto(AFTER_RIGHT, go);
+    return go;
+  }
   function playRounds(ctx, o) {
     const L = ctx.L;
     const view = shell(ctx.app, L, { title: o.title, view: o.view, count: '', onNext() { ctx.next(); }, onBack() { ctx.prev(); } });
@@ -634,6 +648,7 @@
       if (i >= queue.length) { ctx.next(); return; }
       locked = false;
       const item = queue[i];
+      const first = (i === 0 && !item.again);
       view.setCount((i + 1) + ' of ' + queue.length);
       view.stage.innerHTML = '';
       const goOn = () => { if (!view.scr.ok()) return; i++; round(); };
@@ -663,17 +678,23 @@
         status.textContent = o.yesText ? o.yesText(item) : 'Yes. ' + ans;
         Snd.play(SFX.ding);
         cheerBuddy(view.screen);
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
-        view.setNext(go);
-        view.glowNext();
-        const after = o.after ? o.after(item) : sayText(ans);
-        whenDone(after, 2500).then(() => { if (!moved && view.scr.ok()) view.auto(650, go); });
-      });
+        if (o.after) o.after(item); else sayText(ans);
+        goAfterRight(view, goOn);
+      }, first);
       /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
       view.stage.append(body, status);
-      const speak = () => (o.speak ? o.speak(item) : sayText(item.answer));
-      view.setReplay(speak);
+      const itemClip = () => (o.itemSay ? o.itemSay(item) : (o.speak && !o.instr ? o.speak(item, false) : sayText(item.answer)));
+      const instrLine = () => (typeof o.instr === 'function' ? o.instr(item) : o.instr);
+      const speak = () => {
+        if (o.speak && !o.instr) return o.speak(item, first);
+        if (first && o.instr) return sayText(instrLine()).then(() => (view.scr.ok() ? itemClip() : null));
+        return itemClip();
+      };
+      const replay = () => {
+        if (o.instr) return sayText(instrLine()).then(() => (view.scr.ok() ? itemClip() : null));
+        return o.speak ? o.speak(item, true) : sayText(item.answer);
+      };
+      view.setReplay(replay);
       speak();
     }
     round();
@@ -709,7 +730,8 @@
     (L.chains || []).forEach((c) => { for (let k = 1; k < c.length; k++) if (oneChange(c[k - 1], c[k])) out.push({ from: c[k - 1], answer: c[k], pool: c }); });
     return out.slice(0, 6);
   }
-  function chainLine(a, b) { return cap(a) + '. Change one sound. Make ' + b + '.'; }
+  function changeLine(a, b) { return 'Change ' + a + ' to ' + b + '.'; }
+  function chainLine(a, b) { return changeLine(a, b); }
   function gemLine(name) { return 'You got the ' + name + ' gem!'; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function blankOf(L, s) {
@@ -766,6 +788,8 @@
       const items = L.hear.slice(0, 6).map((x) => ({ answer: x.word, choices: shuffle(x.choices.slice()) }));
       playRounds(ctx, {
         title: 'Hear and tap', view: 'hear', items: items,
+        instr: 'Tap the word you hear.',
+        itemSay(item) { return sayText(item.answer); },
         render(item, status, hit) {
           return h('div', { class: 'u11t-card' },
             h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.answer), 'Hear the word'), h('p', { class: 'u11t-prompt' }, 'Tap the word you hear.')),
@@ -820,11 +844,8 @@
               status.textContent = b.word;
               Snd.play(SFX.ding);
               cheerBuddy(view.screen);
-              let moved = false;
-              const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-              view.setNext(go);
-              view.glowNext();
-              whenDone(sayText(b.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+              sayText(b.word);
+              goAfterRight(view, () => { i++; show(); });
             });
             row.append(tile);
           });
@@ -833,8 +854,13 @@
         view.stage.append(h('div', { class: 'u11t-card u11t-build' }, pic(b.word),
           h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(b.word), 'Hear the word'), h('p', { class: 'u11t-prompt' }, 'Build the word you hear.')),
           slots, row), status);
-        view.setReplay(() => sayText(b.word));
-        sayText(b.word);
+        const playWord = () => sayText(b.word);
+        const play = () => {
+          if (i === 0) return sayText('Build the word you hear.').then(() => playWord());
+          return playWord();
+        };
+        view.setReplay(() => sayText('Build the word you hear.').then(() => playWord()));
+        play();
       }
       show();
     },
@@ -844,7 +870,8 @@
       const items = words.map((w) => ({ answer: w, choices: shuffle([w].concat(others(L, w, 2))) }));
       playRounds(ctx, {
         title: 'Picture match', view: 'picsent', items: items,
-        speak() { return sayText('Tap the word that names the picture.'); },
+        instr: 'Tap the word that names the picture.',
+        itemSay() { return Promise.resolve(false); },
         after(item) { return sayText(item.answer); },
         render(item, status, hit) {
           return h('div', { class: 'u11t-card u11t-picsent' }, pic(item.answer, 'u11t-pic u11t-bigpic'),
@@ -859,7 +886,8 @@
       const items = shuffle(L.sort.filter((s) => bins.some((b) => b.id === s.bin))).slice(0, 8).map((s) => ({ answer: s.bin, word: s.word }));
       playRounds(ctx, {
         title: 'Sort', view: 'sort', items: items,
-        speak() { return sayText(sortPrompt(L)); },
+        instr() { return sortPrompt(L); },
+        itemSay() { return Promise.resolve(false); },
         after(item) { return sayText(item.word); },
         hint(item) { return cueWord(item.word); },
         hintText(item) { return item.word; },
@@ -883,11 +911,16 @@
       const items = chainPairs(L).map((p) => ({ from: p.from, answer: p.answer, choices: shuffle([p.answer].concat(shuffle(p.pool.filter((x) => x !== p.answer && x !== p.from)).slice(0, 2))) }));
       playRounds(ctx, {
         title: 'Change one sound', view: 'chain', items: items,
-        speak(item) { return sayText(chainLine(item.from, item.answer)); },
-        render(item, status, hit) {
+        speak(item, first) {
+          const line = changeLine(item.from, item.answer);
+          if (first) return sayText('Change one sound.').then(() => (viewOrOk() , sayText(line)));
+          return sayText(line);
+        },
+        render(item, status, hit, first) {
+          const prompt = (first ? 'Change one sound. ' : '') + changeLine(item.from, item.answer);
           return h('div', { class: 'u11t-card' },
             h('div', { class: 'gt-chainfrom' }, h('span', { class: 'gt-chainwas' }, wordNode(item.from, L)), h('span', { class: 'gt-arrow', 'aria-hidden': 'true' }, '\u2192'), h('span', { class: 'gt-chainq' }, '?')),
-            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(chainLine(item.from, item.answer)), 'Hear it again'), h('p', { class: 'u11t-prompt' }, 'Change one sound. Make ' + item.answer + '.')),
+            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(changeLine(item.from, item.answer)), 'Hear it again'), h('p', { class: 'u11t-prompt' }, prompt)),
             choiceRow(L, item.choices, (w, b) => hit(w === item.answer, b)), status);
         }
       });
@@ -910,7 +943,9 @@
         }
       });
     },
-    story(ctx) { readStory(ctx.app, ctx.L, base(ctx.L), () => ctx.next(), ctx.prev); },
+    story(ctx) { readStory(ctx.app, ctx.L, base(ctx.L), () => ctx.next(), ctx.prev, 'pages'); },
+    ask(ctx) { readStory(ctx.app, ctx.L, base(ctx.L), () => ctx.next(), ctx.prev, 'ask'); },
+
     yesno(ctx) {
       const L = ctx.L;
       const items = shuffle(L.fishYes.slice(0, 4).map((w) => ({ word: w, answer: 'yes' })).concat(L.fishNo.slice(0, 4).map((w) => ({ word: w, answer: 'no' }))));
@@ -935,9 +970,10 @@
   };
 
   /* ---------- story: each page reads itself once, then waits for Next. No motion on the page. ---------- */
-  function readStory(app, L, backHash, onDone, onBack) {
-    const pages = L.story;
-    const ask = (ASK[L.key] || []).map((q) => Object.assign({}, q));
+  function readStory(app, L, backHash, onDone, onBack, mode) {
+    mode = mode || 'all';
+    const pages = mode === 'ask' ? [] : L.story;
+    const ask = mode === 'pages' ? [] : (ASK[L.key] || []).map((q) => Object.assign({}, q));
     let i = 0;
     const len = () => pages.length + ask.length;
     function show() {
@@ -973,14 +1009,16 @@
         const ok = w === q.answer;
         const right = row.querySelector('[data-w="' + q.answer + '"]');
         if (right) right.classList.add('right');
-        if (ok) { Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6); }
-        else { b.classList.add('nudge'); if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); } }
         status.textContent = q.line;
-        let moved = false;
-        const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
-        view.setNext(go);
-        view.glowNext();
-        whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(ok ? 900 : 1200, go); });
+        if (ok) {
+          Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6);
+          sayText(q.line);
+          goAfterRight(view, () => { i++; show(); });
+        } else {
+          b.classList.add('nudge');
+          if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); }
+          whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
+        }
       }, true);
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
@@ -1072,23 +1110,26 @@
     const T = themeOf(L);
     const view = shell(app, L, { title: 'Ring the ' + bellsWord(T), view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length + ' gems', onNext() { location.hash = '#/u' + L.unit; }, onBack() { location.hash = base(L); } });
     const words = endWords(L);
-    let rung = 0;
-    const endLine = 'You rang every ' + bellOne(T) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.';
-    /* When every bell rings, the scene softly changes to Zip and Frill cheering, painted into it. */
-    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + bellOne(T) + '!'));
+    let checked = 0;
+    const shape = bellOne(T);
+    const introLine = 'Read each word out loud. Then tap its ' + shape + ' to check.';
+    const endLine = 'You rang every ' + shape + '! You can read ' + (KIND[L.key] || 'blend') + ' words.';
+    const JINGLE = 'audio/sfx_bell_jingle.mp3';
+    /* When every bell is checked, the scene softly changes to Zip and Frill cheering, painted into it. */
+    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + shape + '!'));
     const cheerBg = h('div', { class: 'gt-cheerbg', role: 'img', 'aria-label': 'Zip and Frill cheer', style: T.cheer ? 'background-image:url(' + (wide() ? T.cheer : (T.cheerPhone || T.cheer)) + ')' : '' });
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     words.forEach((w, n) => {
-      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. Ring the ' + w + ' ' + bellOne(T), style: '--d:' + (n * 0.15) + 's' },
+      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
       b.addEventListener('click', () => {
         b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
         if (!reduced()) sparkle(b, 6);
         Snd.play(ringSfx(T)).then(() => sayText(w));
-        if (b.classList.contains('rung')) return;
-        b.classList.add('rung');
-        rung++;
-        if (rung === words.length) {
+        if (b.classList.contains('is-checked')) return;
+        b.classList.add('rung', 'is-checked');
+        checked++;
+        if (checked === words.length) {
           setTimeout(() => {
             if (!view.scr.ok()) return;
             cheer.hidden = false;
@@ -1096,17 +1137,17 @@
             if (cheerBg.parentNode) cheerBg.parentNode.classList.add('is-allrung');
             bells.classList.add('gt-allrung');
             confetti(view.screen, T);
-            Snd.seq([ringSfx(T), SFX.ding, SFX.done], 160).then(() => sayText(endLine));
+            Snd.seq([JINGLE, SFX.ding], 180).then(() => sayText(endLine));
             view.glowNext();
-          }, 1300);
+          }, 900);
         }
       });
       bells.append(b);
     });
-    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, cheerBg, h('p', { class: 'u11t-prompt' }, 'Tap each ' + bellOne(T) + '. Read its word.'), bells, cheer));
-    const intro = () => sayText('You got all the gems! Tap each ' + bellOne(T) + ' and read its word.');
+    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, cheerBg, h('p', { class: 'u11t-prompt' }, introLine), bells, cheer));
+    const intro = () => sayText(introLine);
     view.setReplay(intro);
-    Snd.seq([SFX.ding, SFX.done], 160).then(intro);
+    intro();
   }
 
   /* ---------- Practice tab: the games that were already built ---------- */
@@ -1143,8 +1184,11 @@
 
   /* All spoken lines, for tools/build_gt_lines.py. */
   function spoken() {
-    const out = new Set(['Tap the next stop on the trail.', 'Ring the bell!', 'Ring the gong!', 'Tap the word that names the picture.', 'Read the word. Tap its blend.',
+    const out = new Set(['Tap the next stop on the trail.', 'Ring the bell!', 'Ring the gong!', 'Tap the word that names the picture.', 'Tap the word you hear.', 'Build the word you hear.', 'Change one sound.',
+      'Read the word. Tap its blend.',
       'Read the word. Tap its vowel.', 'Read the word. Is it a floss word?', 'Read the word. Tap its digraph.',
+      'Read each word out loud. Then tap its gong to check.',
+      'Read each word out loud. Then tap its bell to check.',
       'You got all the gems! Tap each gong and read its word.',
       'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.']);
     Object.keys(THEMES).forEach((u) => out.add(THEMES[u].intro));

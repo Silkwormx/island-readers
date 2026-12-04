@@ -40,6 +40,7 @@ test('Unit 5 keeps check last, and adds the vowel games', () => {
 
 test('letter chain and choice numbers are shared', () => {
   assert.match(chain, /Change one letter to make a new word\./);
+  assert.match(chain, /Change ' \+ from \+ ' to ' \+ to \+ '\./);
   assert.match(chain, /from: 'cap', to: 'cape'/);
   assert.match(chain, /glow/);
   assert.match(nk, /blendSoundsReady/);

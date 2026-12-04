@@ -59,8 +59,16 @@ FIND_CORRECT = r"""
     const onStart = item && setEq(shown, [item.a, item.altA]);
     want = item ? (onStart ? item.a : item.b) : shown[0];
   } else if (game === 'story') {
-    // pick later in JS if we can; here just first choice, we'll try all if needed
-    want = answers[0] && answers[0].dataset.w;
+    const prompt = ((document.querySelector('.u11t-prompt') || {}).textContent || '').trim();
+    const ask = {
+      'What is up on the cliff?': 'flag',
+      'What does Zip slip on?': 'slug',
+      'What did Dad sit on?': 'cot',
+      'What did the cat tip?': 'pot',
+      'What did Zip and Frill get on?': 'ship',
+      'What flips up?': 'fish'
+    };
+    want = ask[prompt] || (answers[0] && answers[0].dataset.w);
   }
   const btn = answers.find(b => String(b.dataset.w).toLowerCase() === String(want || '').toLowerCase()) || null;
   const boxes = answers.map(el => {
@@ -189,29 +197,13 @@ def run_viewport(p, label, w, h, touch):
                 tap_xy(pg, touch, x2, y2)
                 pg.wait_for_timeout(500)
                 after = state(pg)
-        # should be able to move on
-        later, how = wait_advance(pg, before, 4000)
+        if after['right'] or after['buddy']:
+            shot(key + '-' + game + '-lit')
+        later, how = wait_advance(pg, before, 2500)
         if how == 'auto':
             log(f'  {game}: registered and auto-advanced ({before["count"]} -> {later["count"]})')
             return True
-        if later['nextReady'] or after['nextReady'] or how == 'ready':
-            nxt = pg.evaluate("""() => {
-              const n = document.querySelector('.ir-forward');
-              if (!n) return null;
-              const r = n.getBoundingClientRect();
-              return {x:r.x+r.width/2, y:r.y+r.height/2};
-            }""")
-            if nxt:
-                tap_xy(pg, touch, nxt['x'], nxt['y'])
-                pg.wait_for_timeout(800)
-                done = state(pg)
-                if done['count'] != before['count'] or done['hash'] != before['hash']:
-                    log(f'  {game}: registered, Next worked ({before["count"]} -> {done["count"]})')
-                    return True
-                fail(f'{label} {game}: Next ready but did not advance. {done}')
-                shot(game + '-nextstuck')
-                return False
-        fail(f'{label} {game}: registered but did not advance and Next not ready. after={after} later={later}')
+        fail(f'{label} {game}: correct answer did not auto-advance. after={after} later={later} how={how}')
         shot(game + '-stuck')
         return False
 
@@ -232,9 +224,12 @@ def run_viewport(p, label, w, h, touch):
                 tap_xy(pg, touch, cx, cy)
                 pg.wait_for_timeout(400)
                 st = state(pg)
-                if not (st['nudge'] or st['status'].strip()):
+                if not (st['nudge'] or st['status'].strip() or st['right']):
                     fail(f'{label} {key} pics: wrong tap did not show feedback {st}')
-                pg.wait_for_timeout(1700)
+                pg.wait_for_timeout(1600)
+                later = state(pg)
+                if later['count'] != st['count'] or later['hash'] != st['hash']:
+                    fail(f'{label} {key} pics: wrong answer auto-advanced {st} -> {later}')
                 ok = tap_correct('pics', key)
                 shot(key + '-pics-yes')
                 if ok:
@@ -247,13 +242,9 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('sort', key)
         shot(key + '-sort-yes')
 
-        go(baseh + '/trail/6')
+        go(baseh + '/trail/8')
         tap_correct('fill', key)
         shot(key + '-fill-yes')
-
-        go(baseh + '/trail/8')
-        tap_correct('yesno', key)
-        shot(key + '-yesno-yes')
 
         go(baseh + '/trail/1')
         tap_correct('hear', key)
@@ -267,8 +258,15 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('chain', key)
         shot(key + '-chain-yes')
 
-        go(baseh + '/trail/7', 2500)
-        for _ in range(10):
+        go(baseh + '/trail/6', 1800)
+        page0 = state(pg)
+        pg.wait_for_timeout(2000)
+        still = state(pg)
+        if still['count'] != page0['count'] or still['hash'] != page0['hash']:
+            fail(f'{label} {key} story: page turned on its own {page0} -> {still}')
+        else:
+            log(f'  {key} story: page stayed until Next')
+        for _ in range(12):
             choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
             if choices:
                 break
@@ -280,38 +278,11 @@ def run_viewport(p, label, w, h, touch):
             }""")
             if nxt:
                 tap_xy(pg, touch, nxt['x'], nxt['y'])
-            pg.wait_for_timeout(1400)
+            pg.wait_for_timeout(900)
         if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
-            before = state(pg)
-            boxes = pg.evaluate("""() => [...document.querySelectorAll('.u11t-choice')].map(el => {
-              const r = el.getBoundingClientRect();
-              return {w: el.dataset.w, x:r.x, y:r.y, width:r.width, height:r.height};
-            })""")
-            if boxes:
-                cx, cy = box_center(boxes[0])
-                hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
-                if not hit['ok']:
-                    fail(f'{label} {key} story: overlay on choice {hit}')
-                else:
-                    tap_xy(pg, touch, cx, cy)
-                    pg.wait_for_timeout(500)
-                    after = state(pg)
-                    if not (after['right'] or after['buddy'] or after['status'].strip() or after['nudge']):
-                        fail(f'{label} {key} story: tap did not register {after}')
-                    later, how = wait_advance(pg, before, 4000)
-                    if how == 'auto' or later['count'] != before['count']:
-                        log(f'  {key} story: registered and advanced')
-                    elif later['nextReady'] or after['nextReady']:
-                        nxt = pg.evaluate("""() => { const n=document.querySelector('.ir-forward'); const r=n.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; }""")
-                        tap_xy(pg, touch, nxt['x'], nxt['y'])
-                        pg.wait_for_timeout(800)
-                        done = state(pg)
-                        if done['count'] != before['count']:
-                            log('  {0} story: registered, Next worked'.format(key))
-                        else:
-                            fail(f'{label} {key} story: Next did not advance {done}')
-                    else:
-                        fail(f'{label} {key} story: no advance {after} {later}')
+            ok = tap_correct('story', key)
+            if ok:
+                log(f'  {key} story: question auto-advanced after a correct tap')
             shot(key + '-story-ask')
         else:
             fail(f'{label} {key} story: never reached a question')
