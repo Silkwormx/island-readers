@@ -880,10 +880,10 @@
           src: 'audio/songs/u1_short_e_u.mp3',
           cutEnd: null,
           title: 'Pup in a Tub',
-          cover: { src: 'img/u13-song-cover.jpg', alt: 'Pup in a Tub' },
+          cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
           mouths: [
             { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
-            { src: 'foundation/img/mouths/mouth_u.jpg', alt: 'Mouth for short u', letter: 'u' }
+            { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
           ],
           pics: {
             egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
@@ -1026,13 +1026,15 @@
         const box = lyricBox;
         const on = lyricScroll.querySelector('.u11t-lyric.is-on');
         if (!on) return;
+        /* The sung line sits near the top of the lyric box, just under the play button,
+           not in the middle of a tall empty box. */
         const room = Math.max(0, box.clientHeight - on.offsetHeight);
-        const pad = Math.floor(room / 2);
-        lyricScroll.style.paddingTop = pad + 'px';
-        lyricScroll.style.paddingBottom = pad + 'px';
+        const anchor = Math.min(Math.floor(room / 2), 6);
+        lyricScroll.style.paddingTop = anchor + 'px';
+        lyricScroll.style.paddingBottom = room + 'px';
         const boxR = box.getBoundingClientRect();
         const elR = on.getBoundingClientRect();
-        const delta = (elR.top + elR.height / 2) - (boxR.top + boxR.height / 2);
+        const delta = elR.top - (boxR.top + anchor);
         if (reduced() || Math.abs(delta) < 1) box.scrollTop += delta;
         else {
           try { box.scrollTo({ top: box.scrollTop + delta, behavior: 'smooth' }); }
@@ -1106,7 +1108,10 @@
         headKids.push(h('img', { class: 'u11t-mouth', src: m.src, alt: m.alt }));
         if (m.letter) headKids.push(h('span', { class: 'u11t-letter' }, m.letter));
       });
-      (cfg.letters || []).forEach((ch) => headKids.push(h('span', { class: 'u11t-letter' }, ch)));
+      if (cfg.letters && cfg.letters.length) {
+        headKids.push(h('span', { class: 'u11t-pairs', 'aria-label': cfg.letters.join(' ') },
+          ...cfg.letters.map((ch) => h('span', { class: 'u11t-letter u11t-pair' }, ch))));
+      }
       if (cfg.cover) headKids.push(h('img', { class: 'u11t-cover', src: cfg.cover.src, alt: cfg.cover.alt }));
       view.stage.append(h('div', { class: 'u11t-card u11t-song' },
         h('div', { class: 'u11t-songhead' }, ...headKids),
@@ -1423,7 +1428,7 @@
         title: 'Change one sound', view: 'chain', items: items,
         speak(item, first) {
           const line = changeLine(item.from, item.answer);
-          if (first) return sayText('Change one sound.').then(() => (viewOrOk() , sayText(line)));
+          if (first) return sayText('Change one sound.').then(() => sayText(line));
           return sayText(line);
         },
         render(item, status, hit, first) {

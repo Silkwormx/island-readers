@@ -1021,13 +1021,15 @@
         const box = lyricBox;
         const on = lyricScroll.querySelector('.u11t-lyric.is-on');
         if (!on) return;
+        /* The sung line sits near the top of the lyric box, just under the play button,
+           not in the middle of a tall empty box. */
         const room = Math.max(0, box.clientHeight - on.offsetHeight);
-        const pad = Math.floor(room / 2);
-        lyricScroll.style.paddingTop = pad + 'px';
-        lyricScroll.style.paddingBottom = pad + 'px';
+        const anchor = Math.min(Math.floor(room / 2), 6);
+        lyricScroll.style.paddingTop = anchor + 'px';
+        lyricScroll.style.paddingBottom = room + 'px';
         const boxR = box.getBoundingClientRect();
         const elR = on.getBoundingClientRect();
-        const delta = (elR.top + elR.height / 2) - (boxR.top + boxR.height / 2);
+        const delta = elR.top - (boxR.top + anchor);
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce || Math.abs(delta) < 1) box.scrollTop += delta;
         else {

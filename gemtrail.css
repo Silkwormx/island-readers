@@ -544,3 +544,7 @@
   .u11trail[data-view="buildword"] .u11t-build .u11t-pic,
   .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:9rem!important;max-height:32vh}
 }
+
+/* Floss song header: ff ll ss zz as clear spaced pairs that fit at 360px. */
+.u11t-song .u11t-songhead .u11t-pairs{display:inline-flex;align-items:center;gap:clamp(.85rem,4vw,1.5rem);flex:none;margin-inline:.25rem}
+.u11t-song .u11t-songhead .u11t-pair{font-size:clamp(1.8rem,7.5vw,2.8rem);line-height:1;letter-spacing:.03em}

@@ -11,7 +11,8 @@ test('lesson 1.3 song is uncut, uses /e/ and /u/, and has a where-game', () => {
   assert.match(gt, /L\.key === 'u13'/);
   assert.match(gt, /name: 'Find the sounds', beats: \['song', 'where'\]/);
   assert.match(gt, /audio\/songs\/u1_short_e_u\.mp3/);
-  assert.match(gt, /img\/u13-song-cover\.jpg/);
+  assert.match(gt, /foundation\/img\/mouths\/mouth_u_short\.jpg/);
+  assert.match(gt, /cover: \{ src: 'foundation\/img\/objects\/pup\.jpg'/);
   assert.match(gt, /\/e\/, \/e\/, \/e\/! Like a wobbly egg!/);
   assert.match(gt, /\/u\/, \/u\/, \/u\/! Like a big tug, ugh!/);
   assert.match(gt, /A pup in a tub got stuck in the mud, \(\/u\/!\)/);
@@ -27,11 +28,11 @@ test('lesson 1.3 song is uncut, uses /e/ and /u/, and has a where-game', () => {
   assert.match(gt, /word: 'mud'/);
   assert.match(gt, /Where is the short e sound, as in bed\?/);
   assert.match(gt, /Where is the short u sound, as in mud\?/);
-  assert.match(sw, /const CACHE = 'ir-20261204z'/);
+  assert.match(sw, /const CACHE = 'ir-20261204za'/);
   assert.match(sw, /u1_short_e_u\.mp3/);
   const song = fs.readFileSync(new URL('../audio/songs/u1_short_e_u.mp3', import.meta.url));
   assert.ok(song.length > 900000, 'full uncut song should be the new file');
-  assert.ok(fs.existsSync(new URL('../img/u13-song-cover.jpg', import.meta.url)));
+  assert.ok(fs.existsSync(new URL('../foundation/img/mouths/mouth_u_short.jpg', import.meta.url)));
   assert.ok(fs.existsSync(new URL('../audio/w_ed.mp3', import.meta.url)));
 });
 
