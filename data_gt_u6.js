@@ -16,8 +16,9 @@
   };
   function sent(t) { return { text: t, words: t.split(' ') }; }
   function pickPics(keys) { const o = {}; keys.forEach((k) => { o[k] = P[k]; }); return o; }
-  function story(key, list) {
-    return list.map((t, i) => ({ text: t, words: t.split(' '), img: 'img/' + key + '_p' + String(i + 1).padStart(2, '0') + '.webp', audio: 'audio/' + key + '_s_' + (i + 1) + '.mp3' }));
+  function story(key, list, stem) {
+    stem = stem || key;
+    return list.map((t, i) => ({ text: t, words: t.split(' '), img: 'img/' + stem + '_p' + String(i + 1).padStart(2, '0') + '.webp', audio: 'audio/' + stem + '_s_' + (i + 1) + '.mp3' }));
   }
   /* Words with the ending, collected from the lesson's own lists so only real endings light up. */
   function derive(L, test, not) {
@@ -158,7 +159,7 @@
     },
     {
       key: 'u63', n: '6.3', unit: 6, name: '-ing', cardTitle: '-ing',
-      storyTitle: 'The Stick by the Bell', blurb: 'UFLI ending -ing: it is happening now.',
+      storyTitle: 'The Crab in the Green Bell', blurb: 'UFLI ending -ing: it is happening now.',
       routine: { songName: 'Sing and hear -ing', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet -ing' },
       focus: ['ing'], focusKind: 'suffix', vowels: 'aiou', label: '-ing', keyword: 'hanging',
@@ -197,16 +198,16 @@
       sortPrompt: 'Read the word. Does it end with ing?',
       sort: [{ word: 'hanging', bin: 'ing' }, { word: 'hang', bin: 'base' }, { word: 'lifting', bin: 'ing' }, { word: 'jump', bin: 'base' }, { word: 'helping', bin: 'ing' }, { word: 'lift', bin: 'base' }, { word: 'bumping', bin: 'ing' }, { word: 'help', bin: 'base' }],
       fishLabel: 'is happening now', fishYes: ['hanging', 'lifting', 'helping', 'jumping'], fishNo: ['hang', 'lift', 'help', 'jump'],
-      sentences: [sent('Zip is lifting the stick.'), sent('The stick is bumping the bell.'), sent('Frill is helping Zip.'), sent('Zip is ringing the bell.')],
-      heart: [{ w: 'is' }, { w: 'by' }],
-      newWords: ['stick', 'branch'],
-      pics: pickPics(['stick', 'branch', 'rope', 'bell', 'path', 'hill']),
+      sentences: [sent('The green bell is hanging by the path.'), sent('Zip is jumping and Frill is yelling.'), sent('Frill is lifting a hot bun.'), sent('Zip is ringing the bell.')],
+      heart: [{ w: 'is' }, { w: 'by' }, { w: 'green' }],
+      newWords: ['crab', 'bun'],
+      pics: pickPics(['crab', 'stick', 'rope', 'bell', 'path', 'hill']),
       practice: [{ id: 'old63', title: 'More -ing games', href: '#/u6/u63/more' }],
       story: story('u63', [
-        'The orange bell is hanging on the branch.', 'Zip and Frill hike up the path.', 'A long stick is hanging by the bell.', 'The stick is bumping the bell. Clunk.', 'Zip tugs the rope. The bell will not ring.',
-        '"The stick is bumping it," said Frill.', 'Zip is lifting the long stick up.', 'The stick is swinging back. It hits the bell.', 'Frill is helping Zip lift the stick.',
-        'Frill is shifting the stick off the path.', 'The stick is resting on the path.', 'Zip is ringing the bell. Ding! It rings.'
-      ])
+        'The green bell is hanging by the path.', 'Zip is jumping. Frill is yelling, "Ring it!"', 'But a crab is resting in the bell.', 'Zzz, went the crab. Zzz.',
+        'Zip is bumping the bell. Clunk! The crab is still resting.', '"Zip, stop yelling," said Frill. "The crab is resting."', 'Frill is lifting a hot bun. The crab is sniffing.',
+        'The crab is blinking. The crab is munching the bun.', 'The crab hops off the bell, munching by the path.', 'Ding! Zip is ringing the bell. The crab is winking and munching.'
+      ], 'u63n')
     }
   ];
   const test = { u61: (x) => /s$/.test(x) && x.length > 3, u62: (x) => /ed$/.test(x) && x.length > 3, u63: (x) => /ing$/.test(x) && x.length > 4 };
@@ -293,8 +294,8 @@
         { q: 'What did the crab grab?', line: 'A crab grabbed the kite and hid in a hole.', choices: ['kite', 'shells', 'snacks'], answer: 'kite' }
       ],
       u63: [
-        { q: 'What was bumping the bell?', line: 'The stick is bumping the bell. Clunk.', choices: ['stick', 'branch', 'rope'], answer: 'stick' },
-        { q: 'What did Zip tug?', line: 'Zip tugs the rope. The bell will not ring.', choices: ['rope', 'stick', 'bell'], answer: 'rope' }
+        { q: 'Who was resting in the bell?', line: 'But a crab is resting in the bell.', choices: ['crab', 'stick', 'rope'], answer: 'crab' },
+        { q: 'What did Zip bump?', line: 'Zip is bumping the bell. Clunk! The crab is still resting.', choices: ['bell', 'stick', 'rope'], answer: 'bell' }
       ]
     },
     review: '#/u6/review'
