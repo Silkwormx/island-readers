@@ -200,6 +200,15 @@
   function cueWord(word) {
     return sayText(word).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(word));
   }
+  /* Audio play() promises never resolve if another clip stops them, so a cap keeps the game moving. */
+  function whenDone(p, cap) {
+    return new Promise((resolve) => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; resolve(); };
+      setTimeout(fin, cap);
+      Promise.resolve(p).then(fin, fin);
+    });
+  }
   /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
   const HEART = { i: 1, a: 1 };
   function heartWord(tok) {
@@ -699,16 +708,11 @@
       if (i >= queue.length) { ctx.next(); return; }
       locked = false;
       const item = queue[i];
+      /* First visit: model on the real item (picture, sentence, choices), not a Watch card
+         that only shows a word and can stall if the demo line's audio never finishes. */
       if (o.game && i === 0 && !item.again && !seenGame(o.game)) {
         markSeen(o.game);
         item.guide = true;
-        view.stage.innerHTML = '';
-        view.setCount('Watch');
-        view.stage.append(h('div', { class: 'u11t-card' },
-          h('p', { class: 'u11t-line' }, o.demo || 'Watch.'),
-          h('p', { class: 'u11t-letter', style: 'font-size:clamp(2.4rem,8vw,4rem)' }, wordNode(item.word || item.answer))));
-        sayText(o.demo || 'Watch.').then(() => { if (view.scr.ok()) view.auto(500, () => { if (view.scr.ok()) round(); }); });
-        return;
       }
       view.setCount((i + 1) + ' of ' + queue.length);
       view.stage.innerHTML = '';
@@ -738,7 +742,7 @@
           status.textContent = ans;
           const release = () => { if (view.scr.ok()) { locked = false; status.textContent = 'Tap ' + ans; } };
           view.setReplay(() => cueWord(ans));
-          cueWord(ans).then(release);
+          whenDone(cueWord(ans), 2500).then(release);
           return;
         }
         if (!item.touched && ctx.stats && !item.again) {
@@ -756,7 +760,8 @@
         let moved = false;
         const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
         view.setNext(go);
-        sayText(item.full || item.line || item.say || ans).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        view.glowNext();
+        whenDone(sayText(item.full || item.line || item.say || ans), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
       });
       view.stage.append(body);
       if (item.guide) {
@@ -766,9 +771,10 @@
         const st = view.stage.querySelector('.u11t-status');
         if (st) st.textContent = item.word && item.word !== ans ? '' : 'Tap ' + ans;
       }
-      const spoken = o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || '');
-      view.setReplay(() => { if (o.speak) o.speak(item); else sayText(item.say || item.word || item.line || ''); });
-      spoken;
+      const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
+      view.setReplay(playItem);
+      if (item.guide && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
+      else playItem();
     }
     round();
     return view;
@@ -983,7 +989,7 @@
           let moved = false;
           const go = () => { if (moved || !view.scr.ok()) return; moved = true; goOn(); };
           view.setNext(go);
-          sayText(item.word).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
+          whenDone(sayText(item.word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(500, go); });
         }
         const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-n': '1', 'aria-label': '1. Yes' }, badge(1), 'Yes');
         const no = h('button', { class: 'u11t-no', type: 'button', 'data-n': '2', 'aria-label': '2. No' }, badge(2), 'No');
@@ -1113,7 +1119,7 @@
             let moved = false;
             const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
             view.setNext(go);
-            sayText(word).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+            whenDone(sayText(word), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
           });
           row.append(b);
         });
@@ -1426,7 +1432,8 @@
           else round();
         };
         view.setNext(go);
-        sayText(item.full || item.answer).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
+        view.glowNext();
+        whenDone(sayText(item.full || item.answer), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(700, go); });
       });
       const prompt = item.blank
         ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'u11t-blank' }, '\u00a0'))
@@ -1513,7 +1520,7 @@
             let moved = false;
             const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
             view.setNext(go);
-            sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(1200, go); });
+            whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(1200, go); });
             return;
           }
           locked = true;
@@ -1522,7 +1529,7 @@
           let moved = false;
           const go = () => { if (moved || !view.scr.ok()) return; moved = true; i++; show(); };
           view.setNext(go);
-          sayText(q.line).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
+          whenDone(sayText(q.line), 2500).then(() => { if (!moved && view.scr.ok()) view.auto(900, go); });
         }
         const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
         spk.addEventListener('click', () => sayText(q.q));
@@ -1568,41 +1575,92 @@
     }
     show();
   }
-  function library(app, hash) {
-    const id = (hash || '').replace(/^#\/library\/?/, '');
-    if (id) {
-      const book = BOOKS.filter((b) => b.id === id)[0];
-      if (book) { readBook(app, book, '#/library'); return; }
-    }
+  function libraryBooks() {
     const got = reads();
-    const view = shell(app, {
-      title: 'Library', view: 'library', corner: 'home', preview: false, confirm: false, count: '',
-      onBack() { location.hash = '#/home'; },
-      onNext() {}
-    });
-    const list = h('div', { class: 'u11t-lib' });
-    BOOKS.forEach((book) => {
-      const row = h('button', {
-        class: 'u11t-librow', type: 'button',
-        'aria-label': book.title + (got[book.id] ? '. Read.' : '. Not read yet.')
+    const u11 = BOOKS.map((book) => ({
+      id: book.id,
+      title: book.title,
+      thumb: book.thumb || 'img/u11-book.jpg',
+      blurb: book.blurb,
+      unit: 1,
+      lessonLabel: 'Lesson 1.1 \u00b7 Short a',
+      href: '#/library/' + book.id,
+      read: !!got[book.id]
+    }));
+    return u11.concat(IR.gemTrail ? IR.gemTrail.books() : []);
+  }
+  function libraryRow(book) {
+    const row = h('button', {
+      class: 'u11t-librow', type: 'button',
+      'aria-label': (book.lessonLabel ? book.lessonLabel + '. ' : '') + book.title + (book.read ? '. Read.' : '. Not read yet.')
+    },
+      h('img', { src: book.thumb, alt: '' }),
+      h('span', null,
+        book.lessonLabel ? h('span', { class: 'u11t-liblevel' }, book.lessonLabel) : null,
+        h('b', null, book.title),
+        h('span', { class: 'u11t-libblurb' }, book.blurb)),
+      book.read ? h('span', { class: 'u11t-check' }, icon('check')) : h('span'));
+    row.addEventListener('click', () => { location.hash = book.href; });
+    return row;
+  }
+  function libraryPicker(app) {
+    IR.newScreen();
+    const themes = (IR.gemTrail && IR.gemTrail.themes) || {};
+    const units = Object.keys(themes).map((k) => +k).sort((a, b) => a - b);
+    const list = h('div', { class: 'ir-unitpick' });
+    units.forEach((u) => {
+      const T = themes[u] || {};
+      const n = libraryBooks().filter((b) => b.unit === u).length;
+      const card = h('a', {
+        class: 'ir-unitpick-card', href: '#/library/u' + u,
+        style: '--bell:' + (T.bell || '#CD7F32'),
+        'aria-label': 'Unit ' + u + '. ' + (T.name || '') + '. ' + n + (n === 1 ? ' story.' : ' stories.')
       },
-        h('img', { src: book.thumb || 'img/u11-book.jpg', alt: '' }),
-        h('span', null, h('b', null, book.title), h('span', { style: 'display:block;font-weight:400' }, book.blurb)),
-        got[book.id] ? h('span', { class: 'u11t-check' }, icon('check')) : h('span'));
-      row.addEventListener('click', () => { location.hash = '#/library/' + book.id; });
-      list.append(row);
+        h('span', { class: 'ir-unitpick-bell', 'aria-hidden': 'true' }),
+        h('span', { class: 'ir-unitpick-n' }, String(u)),
+        h('span', { class: 'ir-unitpick-txt' }, h('b', null, 'Unit ' + u + ' \u00b7 ' + (T.name || '')), h('span', null, n + (n === 1 ? ' story' : ' stories') + (T.sounds ? '. ' + T.sounds : ''))));
+      list.append(card);
     });
-    /* Unit 2 and later stories come from the gem trails (js/gemtrail.js). */
-    (IR.gemTrail ? IR.gemTrail.books() : []).forEach((book) => {
-      const row = h('button', { class: 'u11t-librow', type: 'button', 'aria-label': book.title + (book.read ? '. Read.' : '. Not read yet.') },
-        h('img', { src: book.thumb, alt: '' }),
-        h('span', null, h('b', null, book.title), h('span', { style: 'display:block;font-weight:400' }, 'Unit ' + book.unit + '. ' + book.blurb)),
-        book.read ? h('span', { class: 'u11t-check' }, icon('check')) : h('span'));
-      row.addEventListener('click', () => { location.hash = book.href; });
-      list.append(row);
-    });
-    view.stage.append(list);
-    view.setReplay(() => {});
+    app.append(h('div', { class: 'screen home simplepage' },
+      h('div', { class: 'mwrap' },
+        h('div', { class: 'gtop' }, IR.ui.pageNav('#/home')),
+        h('h1', null, 'Library'),
+        h('p', { class: 'calm' }, 'Pick a unit to see only that unit\'s stories.'),
+        list)));
+  }
+  function libraryUnit(app, u) {
+    const books = libraryBooks().filter((b) => b.unit === u);
+    const T = (IR.gemTrail && IR.gemTrail.themes && IR.gemTrail.themes[u]) || {};
+    const side = IR.gemTrail && IR.gemTrail.sidebar ? IR.gemTrail.sidebar(u, null, 'library') : null;
+    IR.newScreen();
+    const list = h('div', { class: 'u11t-lib' });
+    books.forEach((book) => list.append(libraryRow(book)));
+    if (!books.length) list.append(h('p', { class: 'calm' }, 'Stories for this unit will be here.'));
+    const main = h('div', { class: 'gt-main gt-scroll' },
+      h('div', { class: 'gt-practop' },
+        h('h1', null, 'Library'),
+        h('p', null, 'Stories from Unit ' + u + (T.name ? ' \u00b7 ' + T.name : '') + '.')),
+      list);
+    const screen = h('div', {
+      class: 'screen u11trail gtrail gt-library' + (side ? ' gt-hasside' : '') + ' gt-u' + u,
+      style: '--bell:' + (T.bell || '#CD7F32') + ';--bellDark:' + (T.bellDark || '#7a4413') + ';--bellSoft:' + (T.bellSoft || '#f6e3cf')
+    }, side, main);
+    if (!side) {
+      const top = h('div', { class: 'gtop' }, IR.ui.pageNav('#/library'));
+      main.prepend(top);
+    }
+    app.append(screen);
+  }
+  function library(app, hash) {
+    const rest = String(hash || '').replace(/^#\/library\/?/, '');
+    const unitM = /^u(\d+)$/.exec(rest);
+    if (!rest) { libraryPicker(app); return; }
+    if (unitM) { libraryUnit(app, +unitM[1]); return; }
+    const book = BOOKS.filter((b) => b.id === rest)[0];
+    if (book) { readBook(app, book, '#/library/u1'); return; }
+    const fromTrail = libraryBooks().filter((b) => b.id === rest)[0];
+    if (fromTrail && fromTrail.href) { location.hash = fromTrail.href; return; }
+    libraryPicker(app);
   }
 
   /* The end of the trail: ring the bells. Each bell says a word from the unit. A short, happy finish. */

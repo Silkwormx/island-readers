@@ -636,7 +636,7 @@
       }
     });
     const tabs = h('nav', { class: 'hometabs', 'aria-label': 'More places' },
-      trailBtn, sightDrop, tab('#/find', 'Find It', 'search'));
+      trailBtn, sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
     /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
       IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
@@ -2050,7 +2050,39 @@
     if (!skill) { location.hash = '#/practice/skills'; return; }
     return skillList(skill);
   }
-  function practiceScreen(key) {
+  function practiceUnitHref(u) {
+    const lessons = (IR.u123Lessons || []).filter((L) => L.unit === u);
+    const first = lessons[0];
+    return first ? '#/u' + u + '/' + first.key + '/practice' : '#/u' + u;
+  }
+  function practiceUnitPicker() {
+    IR.newScreen();
+    const themes = (IR.gemTrail && IR.gemTrail.themes) || {};
+    const units = Object.keys(themes).map((k) => +k).sort((a, b) => a - b);
+    const list = h('div', { class: 'ir-unitpick' });
+    units.forEach((u) => {
+      const T = themes[u] || {};
+      const href = practiceUnitHref(u);
+      const card = h('a', {
+        class: 'ir-unitpick-card', href: href,
+        style: '--bell:' + (T.bell || '#CD7F32'),
+        'aria-label': 'Unit ' + u + '. ' + (T.name || '') + '. Practice games for this unit.'
+      },
+        h('span', { class: 'ir-unitpick-bell', 'aria-hidden': 'true' }),
+        h('span', { class: 'ir-unitpick-n' }, String(u)),
+        h('span', { class: 'ir-unitpick-txt' },
+          h('b', null, 'Unit ' + u + ' \u00b7 ' + (T.name || '')),
+          h('span', null, 'Games for this unit only' + (T.sounds ? '. ' + T.sounds : ''))));
+      list.append(card);
+    });
+    app.append(h('div', { class: 'screen home simplepage' },
+      h('div', { class: 'mwrap' },
+        h('div', { class: 'gtop' }, pageNav('#/home')),
+        h('h1', null, 'Practice'),
+        h('p', { class: 'calm' }, 'Pick a unit. You will see only that unit\'s games, and can switch lessons inside the unit.'),
+        list)));
+  }
+    function practiceScreen(key) {
     if (key === 'sight') {
       const rows = [1, 2, 3, 4].map((n) => {
         const href = '#/chest' + n;
@@ -2884,6 +2916,7 @@
     else if (IR.u1012Route && IR.u1012Route(hash, app)) { /* Units 10 to 12 (js/u1012.js) */ }
     else if ((m = /^#\/lesson\/(\d+)/.exec(hash))) lessonScreen(parseInt(m[1], 10) - 1);
     else if (/^#\/chest[1-4]/.test(hash)) IR.chest.render(hash, app);
+    else if (hash === '#/practice') practiceUnitPicker();
     else if (hash === '#/practice/spelling' || hash === '#/practice/fluency') { location.replace(hash.replace('#/practice/', '#/practice/skills/')); return; }
     else if ((m = /^#\/practice\/skills(?:\/([a-z]+))?$/.exec(hash))) skillScreen(m[1]);
     else if ((m = /^#\/practice\/(\w+)/.exec(hash))) practiceScreen(m[1]);

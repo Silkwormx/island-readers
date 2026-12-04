@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204o'/);
+  assert.match(sw, /const CACHE = 'ir-20261204p'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -31,8 +31,9 @@ test('preview Next is one flag, and exits sit in the top corners', () => {
   assert.match(trail, /Leave this game\?/);
   assert.match(css, /\.u11t-unit/);
   assert.match(css, /\.u11t-home/);
-  assert.match(css, /u11t-preview \.u11t-nav \.ir-forward/);
-  assert.match(css, /\.u11trail \.u11t-nav \.ir-back,\n\.u11trail \.u11t-nav \.ir-forward\{display:none\}/);
+  assert.match(css, /html\.teach \.u11trail \.u11t-nav \.ir-back\{display:inline-flex\}/);
+  assert.match(css, /\.u11trail \.u11t-nav \.ir-back\{display:none\}/);
+  assert.match(css, /\.u11trail \.u11t-nav \.ir-forward\{display:inline-flex\}/);
 });
 
 test('choices are numbered, misses are calm, and a sitting stays short', () => {
@@ -84,12 +85,52 @@ test('IR-26 Dec 4: no "fat", story pages wait for Next, every line has a clip, h
 });
 
 
-test('short-a story pages use the small quiet Repeat/Next pills and keep Next visible', () => {
+test('short-a games and stories use the small quiet Repeat/Next pills and keep Next visible', () => {
   const css = read('u11trail.css');
   const js = read('js/u11trail.js');
   assert.match(js, /alwaysNext: true/);
-  assert.match(css, /Short-a story pages: the same small quiet Repeat\/Next pills/);
-  assert.match(css, /\[data-view="book"\] \.u11t-nav \.ir-forward/);
-  assert.match(css, /\[data-view="book"\] \.u11t-nav \.ir-btn/);
+  assert.match(css, /Quiet Repeat and Next on every short-a screen/);
+  assert.match(css, /\.u11trail \.u11t-nav \.ir-forward\{display:inline-flex\}/);
   assert.match(css, /height:2\.75rem/);
+  assert.match(css, /pointer-events:none/);
+});
+
+test('picture and sentence and read and choose show the real item, not a stuck Watch card', () => {
+  const js = read('js/u11trail.js');
+  assert.doesNotMatch(js, /setCount\('Watch'\)/);
+  assert.match(js, /function whenDone\(p, cap\)/);
+  const picsent = js.slice(js.indexOf("picsent(ctx) {"), js.indexOf("yesno(ctx) {"));
+  assert.match(picsent, /u11t-bigpic/);
+  assert.match(picsent, /u11t-blank/);
+  assert.match(picsent, /choiceRow/);
+  const fill = js.slice(js.indexOf("fill(ctx) {"), js.indexOf("picsent(ctx) {"));
+  assert.match(fill, /u11t-bigpic/);
+  assert.match(fill, /u11t-blank/);
+  assert.match(fill, /choiceRow/);
+});
+
+test('library is unit-only from the sidebar and from a home unit picker', () => {
+  const js = read('js/u11trail.js');
+  const screens = read('js/screens.js');
+  const gt = read('js/gemtrail.js');
+  assert.match(js, /function libraryPicker\(/);
+  assert.match(js, /function libraryUnit\(app, u\)/);
+  assert.match(js, /lessonLabel/);
+  assert.match(gt, /href: '#\/library\/u' \+ T\.unit/);
+  assert.match(gt, /lessonLabel:/);
+  assert.doesNotMatch(js, /Unit 2 and later stories come from the gem trails/);
+  assert.match(screens, /class: 'skybook'/);
+  assert.match(screens, /location\.hash = '#\/library'/);
+});
+
+test('home Practice opens a unit picker and stays inside one unit', () => {
+  const screens = read('js/screens.js');
+  const gt = read('js/gemtrail.js');
+  assert.match(screens, /tab\('#\/practice', 'Practice', 'grid'\)/);
+  assert.match(screens, /function practiceUnitPicker\(/);
+  assert.match(screens, /hash === '#\/practice'\) practiceUnitPicker\(\)/);
+  assert.match(screens, /practiceUnitHref/);
+  assert.match(screens, /Games for this unit only/);
+  assert.doesNotMatch(screens, /mixed practice across units/i);
+  assert.match(gt, /href: \(L \? lessonBase : '#\/u' \+ T\.unit \+ '\/' \+ lessonsIn\(T\.unit\)\[0\]\.key\) \+ '\/practice'/);
 });

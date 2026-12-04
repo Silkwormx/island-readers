@@ -66,7 +66,8 @@
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     bucket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.8 11.2a2 2 0 01-2 1.8H7.8a2 2 0 01-2-1.8z" fill="currentColor"/><path d="M7 8a5 5 0 0110 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    badge: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 38L12 60l12-5 8 7 8-7 12 5-8-22z" fill="#E8603C"/><circle cx="32" cy="26" r="22" fill="#F4B63F" stroke="#B87800" stroke-width="3"/><circle cx="32" cy="26" r="15" fill="#FFE08A" stroke="#B87800" stroke-width="2"/><path d="M32 15l3.2 6.6 7.2.9-5.3 5 1.4 7.2L32 31.2l-6.5 3.5 1.4-7.2-5.3-5 7.2-.9z" fill="#E8603C"/></svg>'
+    badge: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 38L12 60l12-5 8 7 8-7 12 5-8-22z" fill="#E8603C"/><circle cx="32" cy="26" r="22" fill="#F4B63F" stroke="#B87800" stroke-width="3"/><circle cx="32" cy="26" r="15" fill="#FFE08A" stroke="#B87800" stroke-width="2"/><path d="M32 15l3.2 6.6 7.2.9-5.3 5 1.4 7.2L32 31.2l-6.5 3.5 1.4-7.2-5.3-5 7.2-.9z" fill="#E8603C"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>'
   };
   function icon(name, cls) { return h('span', { class: 'ico ' + (cls || ''), html: ICON[name] }); }
 

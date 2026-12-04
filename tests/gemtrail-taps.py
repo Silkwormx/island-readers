@@ -358,6 +358,58 @@ def run_viewport(p, label, w, h, touch):
     for lesson_key in ('u12', 'u21', 'u31'):
         play_lesson(lesson_key)
 
+    def check_u11_item(name, hs):
+        pg.evaluate("() => { try { localStorage.removeItem('ir_u11_seen'); } catch (e) {} }")
+        go(hs, 1800)
+        info = pg.evaluate("""() => {
+          const watch = ((document.querySelector('.qcount')||{}).textContent || '').trim() === 'Watch';
+          const pic = document.querySelector('.u11t-bigpic, .u11t-picsent img, img.u11t-pic');
+          const blank = document.querySelector('.u11t-blank');
+          const choices = document.querySelectorAll('.u11t-choice');
+          const next = document.querySelector('.ir-forward');
+          const nr = next && next.getBoundingClientRect();
+          const ns = next && getComputedStyle(next);
+          return {
+            watch,
+            title: (document.querySelector('.acttitle')||{}).textContent,
+            hasPic: !!(pic && pic.getBoundingClientRect().height > 40),
+            hasBlank: !!(blank && blank.getBoundingClientRect().width > 8),
+            choices: choices.length,
+            nextH: nr ? nr.height : 0,
+            nextVisible: !!(nr && nr.height > 0 && ns.display !== 'none' && ns.visibility !== 'hidden')
+          };
+        }""")
+        shot('u11-' + name)
+        if info['watch'] or not info['hasPic'] or not info['hasBlank'] or info['choices'] < 2:
+            fail(f'{label} u11 {name}: not the real item {info}')
+        else:
+            log('  u11 {0}: picture, blank, {1} choices'.format(name, info['choices']))
+        if not info['nextVisible'] or info['nextH'] > 70:
+            fail(f'{label} u11 {name}: Next pill missing or too tall {info}')
+        box = pg.evaluate("""() => {
+          const el = document.querySelector('.u11t-choice');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2};
+        }""")
+        if box:
+            before = pg.evaluate("() => (document.querySelector('.qcount')||{}).textContent")
+            tap_xy(pg, touch, box['x'], box['y'])
+            pg.wait_for_timeout(800)
+            after = pg.evaluate("""() => ({
+              count: (document.querySelector('.qcount')||{}).textContent,
+              right: !!document.querySelector('.u11t-choice.right, .u11t-status'),
+              status: (document.querySelector('.u11t-status')||{}).textContent
+            })""")
+            if after['count'] == before and not (after['right'] or (after['status'] or '').strip()):
+                fail(f'{label} u11 {name}: tap did not register {after}')
+            else:
+                log('  u11 {0}: tap registered'.format(name))
+
+    check_u11_item('pics', '#/u1/u11/trail/2')
+    check_u11_item('fill', '#/u1/u11/trail/5')
+
+
     if errs:
         for e in errs:
             if '404' not in e:

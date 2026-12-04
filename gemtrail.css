@@ -412,3 +412,10 @@
 @media (min-width:1400px){
   .gtrail[data-view="buildword"] .u11t-choice{min-width:9.2rem}
 }
+
+/* Stop names stay off the trail: a small line under the map, never over stones, bells, or buttons. */
+.gt-stoplabel{display:none!important}
+.gt-nowline{
+  flex:none;margin:.15rem 0 0;padding:0 .4rem;max-width:100%;
+  text-align:center;font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540
+}

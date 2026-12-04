@@ -269,7 +269,7 @@
       { id: 'home', label: 'Home', ico: 'home', href: '#/home' },
       { id: 'trail', label: 'Trail', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 4-4 7-5s5 1 7-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.5 3"/><circle cx="5" cy="20" r="2" fill="currentColor"/><path d="M17 3l1.6 3.3 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L12 6.8l3.4-.5z" fill="currentColor"/></svg>', href: L ? lessonBase : '#/u' + T.unit },
       { id: 'practice', label: 'Practice', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>', href: (L ? lessonBase : '#/u' + T.unit + '/' + lessonsIn(T.unit)[0].key) + '/practice' },
-      { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library' }
+      { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library/u' + T.unit }
     ];
     const nav = h('nav', { class: 'gt-side', 'aria-label': 'Unit ' + T.unit + ' menu', style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft });
     items.forEach((it) => {
@@ -506,7 +506,7 @@
         class: 'u11t-stop gt-stop' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (!done && i === here ? ' is-now' : ''),
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
         'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
-      }, face, i === here && !locked ? h('span', { class: 'gt-stoplabel' + (p.x < 24 ? ' is-left' : p.x > 76 ? ' is-right' : '') + (p.y > 82 ? ' is-above' : '') }, stopName(L, i)) : null);
+      }, face);
       if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
       else btn.disabled = true;
       board.append(btn);
@@ -523,7 +523,8 @@
     board.append(end);
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
-    view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board));
+    const nowText = here >= STOPS.length ? 'Ring the ' + bellOne(T) + '.' : (here + 1) + '. ' + stopName(L, here);
+    view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr);
     const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
@@ -1053,7 +1054,10 @@
   function books() {
     const done = readsDone();
     return PACK.lessons.filter((L) => THEMES[L.unit] && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
-      id: L.key, title: L.storyTitle, thumb: L.story[0].img, blurb: L.story[0].text, unit: L.unit, href: base(L) + '/story', read: !!done[L.key]
+      id: L.key, title: L.storyTitle, thumb: L.story[0].img, blurb: L.story[0].text, unit: L.unit,
+      lessonKey: L.key, lessonName: L.name, lessonN: L.n,
+      lessonLabel: 'Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name,
+      href: base(L) + '/story', read: !!done[L.key]
     }));
   }
 
@@ -1084,7 +1088,7 @@
     open(app, L, sub) {
       const rest = sub || '';
       if (!rest) { map(app, L); return; }
-      if (rest === 'story') { readStory(app, L, '#/library'); return; }
+      if (rest === 'story') { readStory(app, L, '#/library/u' + L.unit); return; }
       if (rest === 'practice') { practice(app, L); return; }
       const pm = /^practice\/([a-z]+)$/.exec(rest);
       if (pm && IR.u123Step) { if (!IR.u123Step(app, L, pm[1], base(L) + '/practice')) practice(app, L); return; }

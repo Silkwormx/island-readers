@@ -112,13 +112,13 @@ test('every answer choice uses a large classroom number badge', () => {
   assert.doesNotMatch(u11css, /\.u11trail \.irnum\{[^}]*top:-/);
 });
 
-test('Unit 3 trail labels say digraph and sit above a bottom stop so the g is not clipped', () => {
+test('Unit 3 trail labels say digraph and sit under the map, never on the trail', () => {
   assert.doesNotMatch(gt, /diaraph|diagraph/i);
   assert.doesNotMatch(css, /diaraph|diagraph/i);
-  assert.match(gt, /p\.y > 82 \? ' is-above'/);
-  assert.match(css, /\.gt-stoplabel\.is-above/);
-  if (/unit:\s*3/.test(gt) || /Unit 3/.test(gt)) {
-    assert.match(gt, /Meet the digraph/);
-  }
+  assert.match(gt, /Meet the digraph/);
+  assert.match(gt, /class: 'gt-nowline'/);
+  assert.match(css, /\.gt-nowline\{/);
+  assert.match(css, /\.gt-stoplabel\{display:none/);
+  assert.doesNotMatch(gt, /gt-stoplabel/);
 });
 
