@@ -2911,6 +2911,9 @@
   let lastRouted = '';
   function route() {
     const hash = location.hash || '#/home';
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle('fs-sound-off', !!(IR.foundationsSoundOff && IR.foundationsSoundOff()));
+    }
     /* Unit 4 now lives at #/u4 (landing) and #/u4/u41, #/u4/u42. The old ng and nk lesson pickers point there. */
     if (window.IR_DATA_U4 && /^#\/(island3|nk)\/?$/.test(hash)) { location.replace('#/u4'); return; }
     if (hash === lastRouted && app.childElementCount) return;
