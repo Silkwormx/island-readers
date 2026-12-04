@@ -294,8 +294,8 @@
     const any = Object.keys(acts).some((k) => acts[k] && acts[k].completed);
     const early = (IR.u123Lessons || []).map((L) => ({ unit: L.unit, lesson: L.n, href: '#/u' + L.unit + '/' + L.key, done: () => IR.isDone(L.key + '_check') }));
     const path = early.concat([
-      { unit: 4, lesson: '4.1', href: '#/island3', done: () => IR.isDone('check') },
-      { unit: 4, lesson: '4.2', href: '#/nk', done: () => IR.isDone('nk_check') },
+      { unit: 4, lesson: '4.1', href: window.IR_DATA_U4 ? '#/u4/u41' : '#/island3', done: () => IR.isDone('check') },
+      { unit: 4, lesson: '4.2', href: window.IR_DATA_U4 ? '#/u4/u42' : '#/nk', done: () => IR.isDone('nk_check') },
       { unit: 5, lesson: '5.1', href: '#/u51', done: () => IR.isDone('u51_check') },
       { unit: 5, lesson: '5.2', href: '#/u53', done: () => IR.isDone('u53_check') },
       { unit: 6, lesson: '6.1', href: '#/u6/u61', done: () => IR.isDone('u61_check') },
@@ -2061,7 +2061,7 @@
     return skillList(skill);
   }
   function practiceUnitHref(u) {
-    const lessons = (IR.u123Lessons || []).filter((L) => L.unit === u);
+    const lessons = IR.gemTrail && IR.gemTrail.lessonsIn ? IR.gemTrail.lessonsIn(u) : (IR.u123Lessons || []).filter((L) => L.unit === u);
     const first = lessons[0];
     return first ? '#/u' + u + '/' + first.key + '/practice' : '#/u' + u;
   }
@@ -2921,6 +2921,7 @@
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
     else if (IR.u5Route && IR.u5Route(hash, app)) { /* Unit 5 Silent e (js/u5.js) */ }
     else if (IR.u6Route && IR.u6Route(hash, app)) { /* Unit 6 Endings (js/u6.js) */ }
+    else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 Glued Sounds gem trail (js/gemtrail.js, data_u4.js) */ }
     else if (IR.u123Route && IR.u123Route(hash, app)) { /* Units 1 to 3 (js/u123.js) */ }
     else if (IR.u789Route && IR.u789Route(hash, app)) { /* Units 7 to 9 (js/u789.js) */ }
     else if (IR.u1012Route && IR.u1012Route(hash, app)) { /* Units 10 to 12 (js/u1012.js) */ }

@@ -200,7 +200,7 @@
 .gtrail[data-view="book"] .gt-buddy{display:none}
 
 .gtrail[data-view="book"] .u11t-book .u11t-scene{max-height:min(54vh,30rem)}
-.gtrail[data-view="book"] .u11t-book .u11t-line{padding:0 0 .22em;line-height:1.25}
+.gtrail[data-view="book"] .u11t-book .u11t-line{padding:0 0 .22em;line-height:1.6} /* room for hearts over the second line (IR-29) */
 .gt-modebar{position:static!important;min-height:0!important;height:auto!important;background:transparent!important;padding:0!important;overflow:visible!important}
 .gt-modebar .ngshells,.gt-modebar .ngstep>:first-child:not(.gamerows){display:none!important}
 /* Celebrate and bell ending use this unit's own scenery */
@@ -527,6 +527,9 @@
   .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:8rem!important}
   .u11trail[data-view="buildword"] .u11t-slot,
   .gtrail[data-view="buildword"] .u11t-slot{min-width:clamp(3.2rem,7vh,5rem)!important;height:clamp(3.2rem,7vh,5rem)!important}
+  /* The badge is 3.8rem tall on big screens, so the tile needs that much room under its letter (IR-29). */
+  .u11trail[data-view="buildword"] .u11t-choice,
+  .gtrail[data-view="buildword"] .u11t-choice{padding-bottom:4.45rem!important}
 }
 /* Two mouths on the 1.2 song head */
 .u11t-songhead{display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap}
@@ -548,3 +551,29 @@
 /* Floss song header: ff ll ss zz as clear spaced pairs that fit at 360px. */
 .u11t-song .u11t-songhead .u11t-pairs{display:inline-flex;align-items:center;gap:clamp(.85rem,4vw,1.5rem);flex:none;margin-inline:.25rem}
 .u11t-song .u11t-songhead .u11t-pair{font-size:clamp(1.8rem,7.5vw,2.8rem);line-height:1;letter-spacing:.03em}
+
+/* IR-29 Unit 4 ear games (Lesson 4.1): one big picture with Yes / No, and Blend the sounds with
+   three big picture choices. Sound dots light one by one as each sound plays. */
+.gtrail .gt-earcard{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.gtrail .gt-earpic{width:auto;max-width:92%;height:min(34vh,17rem);object-fit:contain;border-radius:1rem}
+.gtrail .gt-sounddots{display:flex;justify-content:center;gap:1.1rem;margin:.2rem 0 .3rem}
+.gtrail .gt-sounddot{display:block;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:3px solid var(--bellDark,#7a4413);transition:transform .2s ease,background .2s ease}
+.gtrail .gt-sounddot.is-on{background:var(--bell,#f08a1c);transform:scale(1.25)}
+.gtrail .gt-picrow{width:100%}
+.gtrail .gt-picchoice img{height:min(24vh,12rem)}
+@media (min-width: 900px){ .gtrail .gt-picchoice img{height:min(32vh,15rem)} }
+@media (prefers-reduced-motion: reduce){ .gtrail .gt-sounddot{transition:none} .gtrail .gt-sounddot.is-on{transform:none} }
+.gtrail .u11t-songstatus{flex:0 0 auto;line-height:1.45;padding-bottom:.2rem;overflow:visible}
+@media (max-width: 899px){
+  .gtrail .gt-picrow .gt-picchoice{min-height:0!important;justify-content:center;padding-left:.3rem;padding-right:.3rem}
+  .gtrail .gt-picrow .gt-picchoice img{width:100%;height:auto;max-height:26vh;aspect-ratio:1/1;object-fit:contain}
+}
+/* Unit 4 end screen: the big orange bell in the open grass on phones (hidden on wide art, which has its own bells) */
+.gtrail .gt-endcard{position:relative}
+.gtrail .gt-endbig{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);height:min(30vh,15rem);width:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 .5rem .6rem rgba(60,30,0,.35));transition:opacity .6s ease}
+.gtrail .gt-endcard.is-allrung .gt-endbig{opacity:0}
+@media (min-width:700px) and (orientation:landscape){ .gtrail .gt-endbig{display:none} }
+/* IR-29: on phones the lesson map title sat under "Back to Unit". Keep it in the space to the right of that button. */
+@media (max-width:520px){
+  .gtrail[data-view="map"] .u11t-top .acttitle{padding-left:11.6rem!important;padding-right:.2rem;font-size:1.05rem!important;line-height:1.2;text-align:center}
+}
