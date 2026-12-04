@@ -536,47 +536,8 @@
     };
   }
 
-  /* ---------- unit opening ---------- */
-  function opening(app, u) {
-    if (!window.IR_GT_OLD_OPENING) { unitLandingFor(app, u); return; }
-    const T = THEMES[u];
-    const scr = IR.newScreen();
-    const ls = lessonsIn(u);
-    let next = ls[0];
-    for (const L of ls) { if (hereOf(L) < STOPS.length) { next = L; break; } }
-    const stones = h('div', { class: 'gt-stones' });
-    ls.forEach((L, i) => {
-      const got = gemsOf(L).length;
-      const b = h('button', { class: 'gt-stone' + (L === next ? ' is-next' : '') + (got >= STOPS.length ? ' is-done' : ''), type: 'button', 'aria-label': 'Lesson ' + (i + 1) + ', ' + L.name + ', ' + got + ' of ' + STOPS.length + ' gems' },
-        h('span', { class: 'gt-stone-n' }, String(i + 1)),
-        h('span', { class: 'gt-stone-t' }, h('b', null, L.name), h('span', null, L.storyTitle)),
-        h('span', { class: 'gt-stone-g' }, h('img', { src: GEMS[Math.max(0, Math.min(8, got - 1))][1], alt: '', class: got ? '' : 'is-dim' }), got + '/' + STOPS.length));
-      b.addEventListener('click', () => { Snd.stop(); location.hash = base(L); });
-      stones.append(b);
-    });
-    const review = h('button', { class: 'gt-stone gt-review', type: 'button' }, h('span', { class: 'gt-stone-n' }, '\u2605'), h('span', { class: 'gt-stone-t' }, h('b', null, 'Unit review'), h('span', null, 'Mixed games')));
-    review.addEventListener('click', () => { Snd.stop(); location.hash = u === 4 ? '#/review3' : '#/u' + u + '/review'; });
-    stones.append(review);
-    const start = h('button', { class: 'gt-start', type: 'button' }, 'Start', icon('next'));
-    start.addEventListener('click', () => { Snd.stop(); location.hash = base(next); });
-    const spk = h('button', { class: 'u11t-spk gt-openspk', type: 'button', 'aria-label': 'Hear this' }, icon('speaker'));
-    spk.addEventListener('click', () => sayText(T.intro));
-    const teach = IR.teacherBox && (IR.u123Teach || u === 4) ? h('div', { class: 'gt-openteach' }, IR.teacherBox(teachOf(u, 'hub'))) : null;
-    const screen = h('div', { class: 'screen u11trail gtrail gt-open gt-hasside gt-u' + u, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
-      sidebar(T, null, 'trail'),
-      h('div', { class: 'gt-main' },
-        h('div', { class: 'u11t-bar is-home' },
-          h('button', { class: 'u11t-home', type: 'button', 'aria-label': 'Home', onclick: () => { Snd.stop(); location.hash = '#/home'; } }, icon('home'), 'Home')),
-        h('div', { class: 'gt-openhero' },
-          h('img', { class: 'gt-openart', src: T.opening, alt: T.openingAlt }),
-          unitBadge(T),
-          h('div', { class: 'gt-opentitle' }, h('h1', null, T.name), h('p', null, T.sounds), h('div', { class: 'gt-openrow' }, spk, start))),
-        teach,
-        stones));
-    app.append(screen);
-    if (!reduced()) screen.querySelector('.gt-badge').classList.add('gt-swing-in');
-    setTimeout(() => { if (scr.ok()) sayText(T.intro); }, 350);
-  }
+  /* ---------- unit opening: the shared unit landing (js/unitlanding.js) ---------- */
+  function opening(app, u) { unitLandingFor(app, u); }
 
   /* ---------- trail map ---------- */
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
@@ -2125,52 +2086,38 @@
     return Array.from(out);
   }
 
-  /* Shared unit landing page (the first screen when a unit opens). It is the Silent e unit page layout (js/u5.js unitHub):
-     Home top left, "Unit N" + unit name, Printables / teacher box, then big lesson cards with an "Open lesson" button and a
-     Unit Review card. Any unit can call IR.unitLanding(app, { unit, name, lessons, review, teach, extra }).
-     lessons: [{ n, key, title, href, img, note, done, total }]. Everything after this page is the Unit 1 gem trail. */
-  /* Layouts are swappable: register another with IR.unitLandingLayouts.name = function (app, cfg) {...} and set
-     IR.unitLandingLayout = 'name'. The pending choice (Unit 1 hero, silent e, or a blend) only changes this one function. */
-  IR.unitLandingLayouts = IR.unitLandingLayouts || {};
-  IR.unitLanding = function (app, cfg) {
-    const alt = IR.unitLandingLayouts[IR.unitLandingLayout];
-    if (alt) { alt(app, cfg); return; }
-    IR.newScreen();
-    const cards = cfg.lessons.map((c) => ({
-      pick: true,
-      kicker: 'Lesson ' + IR.kidLesson(c.n),
-      title: c.title,
-      href: c.href,
-      img: c.img,
-      alt: c.alt || c.title,
-      note: c.note || '',
-      stars: c.total ? { done: c.done || 0, total: c.total } : null,
-      goLabel: 'Open lesson'
-    }));
-    if (cfg.review) {
-      cards.push({ pick: true, kicker: 'Unit Review', title: 'Mixed games', href: cfg.review, img: IR.pickerScene.review, alt: 'Zip and Frill', note: 'Words from every lesson', goLabel: 'Open review' });
-    }
-    app.append(h('div', { class: 'screen trailscreen unitpage unitA u5menu stepage ngpreview lessonpick unitlanding gt-ul-' + cfg.unit + (cfg.cls ? ' ' + cfg.cls : '') },
-      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit ' + cfg.unit), cfg.name), cfg.teach ? IR.teacherBox(cfg.teach) : null),
-      IR.modeBar({ lesson: cards })));
-    if (IR.teach) IR.teach.sync();
-  };
-
-  /* Landing for the gem trail units (1 to 4): the lesson cards carry the gem count from the trail. */
+  /* Unit home page data for the shared unit landing (js/unitlanding.js draws it, IR.unitLanding).
+     One renderer for every unit 1 to 12: banner scene, lesson cards with gem counts, Stories and Practice. */
   function unitLandingFor(app, u) {
     const T = THEMES[u];
-    const SCENE = { u41: 'img/pick_ng.webp', u42: 'img/pick_nk.webp' };
-    const lessons = lessonsIn(u).map((L) => ({
-      n: L.n, key: L.key,
-      title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : (L.cardTitle || L.name),
-      href: '#/u' + u + '/' + L.key,
-      img: IR.pickerScene[L.key] || SCENE[L.key],
-      alt: L.storyTitle || L.name,
-      note: L.storyTitle || '',
-      done: gemsOf(L).length, total: STOPS.length
-    }));
     const pk = PACK_UNITS[u];
-    IR.unitLanding(app, { unit: u, name: T.name, lessons: lessons, review: pk ? pk.review : '#/u' + u + '/review', teach: teachOf(u, 'hub'), cls: u === 4 ? 'u4lessons gt-u4' : 'gt-u' + u });
+    const ls = lessonsIn(u);
+    const extTeach = IR.unitTeach && IR.unitTeach[u];
+    const plan = (key) => {
+      const own = teachOf(u, key);
+      if (own && (own.slides || (own.files && own.files.length))) return own;
+      return extTeach ? (extTeach(key) || own || {}) : (own || {});
+    };
+    IR.unitLanding(app, {
+      unit: u, name: T.name, sounds: T.sounds,
+      bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft,
+      scene: T.opening, sceneAlt: T.openingAlt || '',
+      intro: T.intro,
+      lessons: ls.map((L) => ({
+        n: L.n, key: L.key,
+        title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : (L.cardTitle || L.name),
+        note: L.storyTitle || '',
+        href: '#/u' + u + '/' + L.key,
+        pages: (L.story || []).map((pg) => pg.img).filter(Boolean),
+        done: gemsOf(L).length, total: STOPS.length,
+        slides: (plan(L.key) || {}).slides || ''
+      })),
+      review: u === 4 ? '#/review3' : (pk && pk.review) || '#/u' + u + '/review',
+      library: '#/library/u' + u,
+      hub: plan('hub'),
+      gems: GEMS.map((g) => g[1]),
+      say: (text) => sayText(text)
+    });
   }
   function unit4Hub(app) { unitLandingFor(app, 4); }
 

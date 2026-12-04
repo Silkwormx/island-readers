@@ -750,43 +750,6 @@
   });
   /* the Unit 5 picker (same panel as Unit 4) uses IR.nkProgress for lesson progress */
   const prevProg = IR.nkProgress; IR.nkProgress = (id) => { const k = id === 'u5review' ? 'u53' : id; return U5PROG[k] ? U5PROG[k](id) : (prevProg ? prevProg(id) : null); };
-  function unitHub(app) {
-    IR.newScreen();
-    const lessons = (IR.u5Lessons || []).slice().sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true }));
-    const listName = { u51: 'Silent e', u53: 'Tricky e' };
-    const cards = lessons.map((L) => {
-      const prog = IR.nkProgress ? IR.nkProgress(L.key) : null;
-      const data = window.IR_DATA_U5[L.key] || {};
-      const title = listName[L.key] || capName(L.name);
-      return {
-        pick: true,
-        kicker: 'Lesson ' + IR.kidLesson(L.n),
-        title: title,
-        href: '#/' + L.key,
-        img: IR.pickerScene[L.key],
-        alt: title,
-        note: data.storyTitle || '',
-        stars: prog ? { done: prog.done, total: prog.total } : null,
-        goLabel: 'Open lesson'
-      };
-    });
-    cards.push({
-      pick: true,
-      kicker: 'Unit Review',
-      title: 'Mixed games',
-      href: '#/u5/review',
-      img: IR.pickerScene.review,
-      alt: 'Zip and Frill',
-      note: 'Words from every lesson',
-      goLabel: 'Open review'
-    });
-    app.append(h('div', { class: 'screen trailscreen unitpage unitA u5menu stepage ngpreview lessonpick u5lessons' },
-      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 5'), 'Silent e'), IR.teacherBox(u5Teach('hub'))),
-      IR.modeBar({
-        lesson: cards
-      })));
-    if (IR.teach) IR.teach.sync();
-  }
   function reviewMenu(app) {
     IR.newScreen();
     app.append(h('div', { class: 'screen trailscreen unitpage unitA u5menu stepage ngpreview' },
@@ -800,7 +763,9 @@
       })));
     if (IR.teach) IR.teach.sync();
   }
-  IR.u5Route = (hash, app) => { if (hash === '#/u5' || hash === '#/u5/') { unitHub(app); return true; }
+  /* The Unit 5 home page is the shared unit landing (js/unitlanding.js). Teacher plans feed its Slides and Printables. */
+  IR.unitTeach = IR.unitTeach || {}; IR.unitTeach[5] = u5Teach;
+  IR.u5Route = (hash, app) => { if (hash === '#/u5' || hash === '#/u5/') { IR.gemTrail.opening(app, 5); return true; }
     if (hash === '#/u5/review' || hash === '#/u5/review/') { reviewMenu(app); return true; }
     if (hash === '#/u52' || hash.indexOf('#/u52/') === 0) { location.replace(hash.replace('#/u52', '#/u51')); return true; }   /* old 5.2 (a_e...) is now part of 5.1 */
     for (const k in U5ROUTE) { if (U5ROUTE[k](hash, app)) return true; } return false; };

@@ -546,31 +546,6 @@
       note: 'Words from every lesson'
     }));
   }
-  function picker(app) {
-    IR.newScreen();
-    const lessons = PACK.lessons.map((L) => ({
-      kicker: 'Lesson ' + IR.kidLesson(L.n),
-      title: L.name,
-      href: '#/u6/' + L.key,
-      img: IR.pickerScene[L.key],
-      alt: L.storyTitle,
-      note: L.storyTitle
-    }));
-    lessons.push({
-      kicker: 'Unit Review',
-      title: 'Mixed games',
-      href: '#/u6/review',
-      img: IR.pickerScene.review,
-      alt: 'Zip and Frill',
-      note: 'Words from every lesson',
-      goLabel: 'Open review'
-    });
-    app.append(h('div', { class: 'screen trailscreen unitpage unitA stepage ngpreview lessonpick' },
-      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 6'), 'Endings'), IR.teacherBox(u6Teach('hub'))),
-      IR.modeBar({
-        lesson: lessons
-      })));
-  }
   function reviewMenu(app) {
     IR.newScreen();
     app.append(h('div', { class: 'screen trailscreen unitpage unitA stepage ngpreview' },
@@ -609,12 +584,14 @@
     S0.run(ctx);
   }
 
+  /* The Unit 6 home page is the shared unit landing (js/unitlanding.js). */
+  IR.unitTeach = IR.unitTeach || {}; IR.unitTeach[6] = u6Teach;
   IR.u6SkillSteps = function () {
     return PACK.lessons.map((L) => ({ key: L.key, n: L.n, name: L.name, unit: 6, steps: stepsFor(L) }));
   };
   IR.u6Route = function (hash, app) {
     IR._u6HashWas = hash;
-    if (hash === '#/u6' || hash === '#/u6/') { picker(app); return true; }
+    if (hash === '#/u6' || hash === '#/u6/') { IR.gemTrail.opening(app, 6); return true; }
     if (hash === '#/u6/review' || hash === '#/u6/review/') { reviewMenu(app); return true; }
     const review = /^#\/u6\/review\/([a-z]+)$/.exec(hash);
     if (review) {

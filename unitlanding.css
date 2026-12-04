@@ -1,0 +1,164 @@
+/* Shared unit landing (IR-33, Dec 2026): approved design c7. Drawn by js/unitlanding.js for every unit 1 to 12.
+   Andika on cream. The banner is a picture with a ribbon, not a card. Lesson cards keep the card look.
+   Stories and Practice are a matching sea-glass pair under the lessons. */
+.screen.unitlanding{background:var(--cream,#FFF8E7);color:var(--ink,#2B2540);font-family:"Andika",system-ui,sans-serif;padding:0;display:block}
+
+/* Header: Home top left, Slides and Printables on the right. */
+.unitlanding .ul-top{
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.4rem .9rem;background:var(--cream,#FFF8E7);border-bottom:0;position:relative;z-index:6;
+}
+.unitlanding .ul-top .pagenav{flex:none;margin:0}
+.unitlanding .ul-top .homebtn,
+.unitlanding .ul-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+  min-height:2.15rem;min-width:44px;margin:0;padding:.12rem .75rem;box-sizing:border-box;
+  border:2px solid var(--ink,#2B2540);border-radius:999px;background:#fff;color:var(--ink,#2B2540);
+  box-shadow:0 2px 0 var(--ink,#2B2540);font:700 .92rem/1 "Andika",system-ui,sans-serif;letter-spacing:.02em;
+  white-space:nowrap;cursor:pointer;
+}
+.unitlanding .ul-top .homebtn .ico,
+.unitlanding .ul-pill .ico{width:1.08rem;height:1.08rem;display:inline-flex;flex:none;color:var(--ink,#2B2540)}
+.unitlanding .ul-top .homebtn .ico svg,
+.unitlanding .ul-pill .ico svg{width:100%;height:100%;display:block}
+.unitlanding .ul-pill.is-open{background:var(--bellSoft,#f6e3cf)}
+.unitlanding .ul-pill.is-soon{background:#E7DFD0;border-color:#C9C0B0;color:#8A8175;box-shadow:none;cursor:default}
+.unitlanding .ul-pill.is-soon .ico{color:#8A8175}
+.unitlanding .ul-tools{display:flex;align-items:center;gap:.4rem;flex:none;margin-left:auto}
+.unitlanding .ul-popwrap{position:relative;display:flex}
+.unitlanding .ul-pop{
+  position:absolute;right:0;top:calc(100% + .35rem);z-index:20;min-width:14rem;max-width:min(22rem,calc(100vw - 1.2rem));
+  display:flex;flex-direction:column;gap:.25rem;padding:.45rem;background:#fff;
+  border:2px solid var(--ink,#2B2540);border-radius:1rem;box-shadow:0 4px 0 rgba(43,37,64,.18);
+}
+.unitlanding .ul-pop[hidden]{display:none}
+.unitlanding .ul-poplink{
+  display:block;padding:.45rem .65rem;border-radius:.7rem;color:var(--ink,#2B2540);text-decoration:none;
+  font-weight:700;font-size:.92rem;line-height:1.25;background:#FFF8E7;
+}
+.unitlanding .ul-poplink:hover,.unitlanding .ul-poplink:focus-visible{background:var(--bellSoft,#f6e3cf)}
+
+/* Banner: full-width scene, no frame, no shadow. A cream ribbon sits over the bottom. */
+.unitlanding .ul-banner{position:relative;width:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:hidden}
+.unitlanding .ul-scene{
+  display:block;width:100%;height:auto;aspect-ratio:16/6.4;max-height:42vh;
+  object-fit:cover;object-position:center 38%;border:0;border-radius:0;box-shadow:none;
+}
+.unitlanding .ul-ribbon{
+  position:absolute;left:50%;bottom:.7rem;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.5rem;max-width:min(46rem,calc(100% - 1.6rem));
+  background:var(--cream,#FFF8E7);padding:.35rem 1.7rem .35rem .55rem;border:0;box-shadow:none;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);
+  pointer-events:none;box-sizing:border-box;
+}
+.unitlanding .ul-spk{
+  pointer-events:auto;flex:none;width:2.15rem;height:2.15rem;padding:0;margin:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;border:2px solid var(--ink,#2B2540);background:#fff;color:var(--ink,#2B2540);box-shadow:none;cursor:pointer;
+}
+.unitlanding .ul-spk .ico{width:1.05rem;height:1.05rem;display:inline-flex}
+.unitlanding .ul-spk .ico svg{width:100%;height:100%}
+.unitlanding .ul-ribbon-txt{display:flex;flex-direction:column;gap:.04rem;min-width:0}
+.unitlanding .ul-ribbon-txt h1{
+  margin:0;display:flex;align-items:center;gap:.35rem;font-size:clamp(1.05rem,2vw,1.45rem);line-height:1.15;
+  color:var(--ink,#2B2540);font-weight:700;white-space:nowrap;
+}
+.unitlanding .ul-ribbon-txt p{margin:0;font-weight:700;font-size:.9rem;color:var(--bellDark,#7a4413);line-height:1.2;white-space:nowrap}
+.unitlanding .ul-ribbon.is-long .ul-ribbon-txt p{white-space:normal;font-size:.8rem;line-height:1.15}
+.unitlanding .ul-bell{display:inline-flex;width:1.25rem;height:1.25rem;flex:none}
+.unitlanding .ul-bell svg{width:100%;height:100%;display:block}
+
+/* Lessons and the Stories / Practice pair */
+.unitlanding .ul-main{width:min(100%,72rem);margin:0 auto;padding:.7rem .9rem 1.4rem;display:flex;flex-direction:column;gap:.7rem;box-sizing:border-box}
+.unitlanding .ul-lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;align-items:stretch}
+.unitlanding .ul-lessons.ul-n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unitlanding .ul-lessons.ul-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.unitlanding .ul-card{
+  display:flex;flex-direction:column;align-items:stretch;text-align:center;margin:0;padding:0;
+  border-radius:1.25rem;border:3px solid #d8c9a8;background:#fff;box-shadow:0 4px 0 rgba(43,37,64,.12);
+  overflow:hidden;color:var(--ink,#2B2540);cursor:pointer;font:inherit;justify-content:flex-start;
+}
+.unitlanding .ul-card:focus-visible,.unitlanding .ul-strip:focus-visible,.unitlanding .ul-pill:focus-visible,.unitlanding .ul-spk:focus-visible{outline:3px solid var(--bellDark,#7a4413);outline-offset:2px}
+.unitlanding .ul-card.is-next{border-color:var(--bell);box-shadow:0 0 0 3px var(--bellSoft),0 4px 0 var(--bellDark)}
+.unitlanding .ul-img{display:block;height:7.4rem;background:#f6ead4;overflow:hidden}
+.unitlanding .ul-lessons.ul-n2 .ul-img,.unitlanding .ul-lessons.ul-n3 .ul-img{height:7.4rem}
+.unitlanding .ul-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.unitlanding .ul-img{flex:none}
+.unitlanding .ul-body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.1rem;padding:.35rem .45rem .5rem;flex:1 1 auto}
+.unitlanding .ul-n{
+  width:1.7rem;height:1.7rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#FBEFD6;border:2px solid #5c5648;font-weight:700;font-size:.9rem;line-height:1;margin:.05rem auto;box-sizing:border-box;
+}
+.unitlanding .ul-card.is-next .ul-n{background:var(--bell);border-color:var(--bellDark);color:#fff}
+.unitlanding .ul-title{display:block;margin:0;font-size:clamp(1rem,1.6vw,1.28rem);line-height:1.15;font-weight:700}
+.unitlanding .ul-note{display:block;margin:0;font-size:.85rem;font-weight:400;color:#5c5648;line-height:1.2}
+.unitlanding .ul-gems{display:inline-flex;align-items:center;gap:.28rem;margin-top:.05rem;font-size:.9rem;font-weight:700;color:#5c5648}
+.unitlanding .ul-gems img{width:1.15rem;height:1.15rem;object-fit:contain}
+.unitlanding .ul-gems img.is-dim{filter:grayscale(1) opacity(.35)}
+
+.unitlanding .ul-strips{display:flex;flex-direction:row;align-items:stretch;gap:.55rem;width:100%}
+.unitlanding .ul-strip{
+  display:flex;align-items:center;gap:.55rem .7rem;flex:1 1 0;min-width:0;margin:0;
+  padding:.55rem .8rem .55rem .7rem;box-sizing:border-box;text-align:left;color:var(--ink,#2B2540);
+  background:#D9EFE6;border:2.5px solid #2F6B5E;border-radius:2.1rem;box-shadow:0 4px 0 #2F6B5E;cursor:pointer;font:inherit;
+}
+.unitlanding .ul-strip-ico{
+  flex:none;width:2.55rem;height:2.55rem;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;background:#fff;border:2px solid #2F6B5E;color:#2F6B5E;box-sizing:border-box;
+}
+.unitlanding .ul-strip-ico svg{width:1.35rem;height:1.35rem;display:block}
+.unitlanding .ul-strip-txt{display:flex;flex-direction:column;gap:.08rem;min-width:0;flex:1}
+.unitlanding .ul-strip-txt h2{margin:0;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.15;font-weight:700;color:var(--ink,#2B2540)}
+.unitlanding .ul-strip-txt p{margin:0;font-size:.9rem;font-weight:700;color:#2F5E55;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unitlanding .ul-strip-thumbs{display:flex;align-items:center;flex:none;margin-left:auto}
+.unitlanding .ul-strip-thumbs img{
+  width:2.95rem;height:2.95rem;object-fit:cover;object-position:center;border-radius:50%;
+  border:2.5px solid #fff;box-shadow:0 0 0 2px #2F6B5E;background:#f3efe4;display:block;box-sizing:border-box;
+}
+.unitlanding .ul-strip-thumbs img + img{margin-left:-.5rem}
+
+/* Phone */
+@media (max-width:800px){
+  .unitlanding .ul-top{padding:.32rem .5rem;gap:.25rem}
+  .unitlanding .ul-top .homebtn,
+  .unitlanding .ul-pill{min-height:2.35rem;padding:.08rem .55rem;font-size:.84rem;gap:.2rem}
+  .unitlanding .ul-top .homebtn .ico,
+  .unitlanding .ul-pill .ico{width:1rem;height:1rem}
+  .unitlanding .ul-tools{gap:.3rem}
+  .unitlanding .ul-scene{aspect-ratio:16/8;max-height:34vh;object-position:center 26%}
+  .unitlanding .ul-ribbon{bottom:.45rem;padding:.28rem 1.25rem .28rem .4rem;gap:.35rem;max-width:calc(100% - 1rem)}
+  .unitlanding .ul-spk{width:2rem;height:2rem}
+  .unitlanding .ul-spk .ico{width:.95rem;height:.95rem}
+  .unitlanding .ul-ribbon-txt h1{font-size:1.02rem}
+  .unitlanding .ul-ribbon-txt p{font-size:.74rem}
+  .unitlanding .ul-ribbon.is-long .ul-ribbon-txt p{font-size:.68rem}
+  .unitlanding .ul-main{padding:.45rem .6rem .9rem;gap:.45rem}
+  .unitlanding .ul-lessons,
+  .unitlanding .ul-lessons.ul-n3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  .unitlanding .ul-img,
+  .unitlanding .ul-lessons.ul-n2 .ul-img,
+  .unitlanding .ul-lessons.ul-n3 .ul-img{height:5.2rem}
+  .unitlanding .ul-title{font-size:1.02rem}
+  .unitlanding .ul-note{font-size:.8rem}
+  /* Half-width pair: a bigger icon and the title only, centered. */
+  .unitlanding .ul-strips{gap:.45rem}
+  .unitlanding .ul-strip{
+    flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.28rem;
+    padding:.55rem .3rem .5rem;border-radius:1.6rem;box-shadow:0 3px 0 #2F6B5E;min-height:5.5rem;
+  }
+  .unitlanding .ul-strip-ico{width:2.7rem;height:2.7rem}
+  .unitlanding .ul-strip-ico svg{width:1.45rem;height:1.45rem}
+  .unitlanding .ul-strip-txt{flex:none;align-items:center}
+  .unitlanding .ul-strip-txt h2{font-size:1.12rem}
+  .unitlanding .ul-strip-txt p,
+  .unitlanding .ul-strip-thumbs{display:none}
+}
+/* A 3-lesson unit on a phone: the odd last card spans both columns so the grid stays tidy. */
+@media (max-width:800px){
+  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child{grid-column:1 / -1}
+  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child .ul-img{height:6.4rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .unitlanding .ul-card,.unitlanding .ul-strip,.unitlanding .ul-pill{transition:transform .12s ease}
+  .unitlanding .ul-card:active,.unitlanding .ul-strip:active,.unitlanding .ul-pill:active{transform:translateY(2px)}
+}
