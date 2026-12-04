@@ -1387,14 +1387,14 @@
       "answer": "chair"
      },
      {
-      "q": "What landed on the stair?",
-      "line": "A big bird lands on the stair.",
+      "q": "What did Zip sit on?",
+      "line": "Zip sits on the stair.",
       "choices": [
-       "bird",
+       "stair",
        "chair",
-       "snack"
+       "pair"
       ],
-      "answer": "bird"
+      "answer": "stair"
      }
     ],
     "u102": [
@@ -1409,14 +1409,14 @@
       "answer": "gear"
      },
      {
-      "q": "What is not near?",
-      "line": "A bear is not near.",
+      "q": "What was on the gear?",
+      "line": "The beard of moss is on the gear.",
       "choices": [
-       "bear",
-       "gear",
-       "pear"
+       "beard",
+       "year",
+       "ear"
       ],
-      "answer": "bear"
+      "answer": "beard"
      }
     ]
    },
