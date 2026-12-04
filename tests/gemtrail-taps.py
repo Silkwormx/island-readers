@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real taps and clicks on every Unit 2 gem-trail game, phone (touch) and desktop."""
+"""Real taps and clicks on Unit 1, 2, and 3 gem-trail games, phone (touch) and desktop."""
 import json, os, sys, time
 from playwright.sync_api import sync_playwright
 
@@ -17,9 +17,11 @@ def fail(msg):
     FAILS.append(msg)
 
 FIND_CORRECT = r"""
-(game) => {
+(opts) => {
+  const game = typeof opts === 'string' ? opts : opts.game;
+  const key = (typeof opts === 'string' ? 'u21' : (opts.key || 'u21'));
   const answers = [...document.querySelectorAll('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no')].filter(el => el.getClientRects().length);
-  const L = (window.IR_DATA_U123 && IR_DATA_U123.lessons || []).find(l => l.key === 'u21');
+  const L = (window.IR_DATA_U123 && IR_DATA_U123.lessons || []).find(l => l.key === key);
   let want = null;
   if (game === 'pics') {
     const p = document.querySelector('.u11t-pic, .u11t-bigpic');
@@ -158,8 +160,8 @@ def run_viewport(p, label, w, h, touch):
         pg.screenshot(path=path)
         log('shot ' + path)
 
-    def tap_correct(game, allow_wrong_first=False):
-        info = pg.evaluate(FIND_CORRECT, game)
+    def tap_correct(game, key="u21", allow_wrong_first=False):
+        info = pg.evaluate(FIND_CORRECT, {'game': game, 'key': key})
         if not info['found']:
             fail(f'{label} {game}: could not find correct answer want={info.get("want")} boxes={info.get("boxes")}')
             return False
@@ -180,7 +182,7 @@ def run_viewport(p, label, w, h, touch):
             return False
         if game == 'build' and 'done' not in (pg.evaluate("() => (document.querySelector('.u11t-slots')||{}).className || ''")):
             # first part only; tap second correct
-            info2 = pg.evaluate(FIND_CORRECT, game)
+            info2 = pg.evaluate(FIND_CORRECT, {'game': game, 'key': key})
             if info2['found']:
                 b2 = info2['boxes'][info2['idx']]
                 x2, y2 = box_center(b2)
@@ -213,147 +215,200 @@ def run_viewport(p, label, w, h, touch):
         shot(game + '-stuck')
         return False
 
-    # Wrong then right on picture match: second tap must work
-    go('#/u2/u21/trail/3')
-    info = pg.evaluate(FIND_CORRECT, 'pics')
-    if info['found'] and len(info['boxes']) > 1:
-        wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
-        cx, cy = box_center(wrong)
-        hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
-        if not hit['ok']:
-            fail(f'{label} pics wrong: overlay at wrong choice {hit}')
-        else:
-            tap_xy(pg, touch, cx, cy)
-            pg.wait_for_timeout(400)
-            st = state(pg)
-            if not (st['nudge'] or st['status'].strip()):
-                fail(f'{label} pics: wrong tap did not show feedback {st}')
-            # wait for unlock cap
-            pg.wait_for_timeout(1700)
-            ok = tap_correct('pics')
-            shot('pics-yes')
-            if ok:
-                log(f'  pics: wrong-then-right worked')
-    else:
-        tap_correct('pics')
-        shot('pics-yes')
-
-    go('#/u2/u21/trail/4')
-    tap_correct('sort')
-    shot('sort-yes')
-
-    go('#/u2/u21/trail/6')
-    tap_correct('fill')
-    shot('fill-yes')
-
-    go('#/u2/u21/trail/8')
-    tap_correct('yesno')
-    shot('yesno-yes')
-
-    go('#/u2/u21/trail/1')
-    tap_correct('hear')
-    shot('hear-yes')
-
-    go('#/u2/u21/trail/2')
-    tap_correct('build')
-    shot('build-yes')
-
-    go('#/u2/u21/trail/5')
-    tap_correct('chain')
-    shot('chain-yes')
-
-    # Story: walk pages with Next until choices appear, then answer
-    go('#/u2/u21/trail/7', 2500)
-    for _ in range(10):
-        choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
-        if choices:
-            break
-        nxt = pg.evaluate("""() => {
-          const n = document.querySelector('.ir-forward');
-          if (!n) return null;
-          const r = n.getBoundingClientRect();
-          return {x:r.x+r.width/2, y:r.y+r.height/2, ready: n.classList.contains('u11t-ready')};
-        }""")
-        if nxt:
-            tap_xy(pg, touch, nxt['x'], nxt['y'])
-        pg.wait_for_timeout(1400)
-    if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
-        # try each choice until we get right/buddy or advance; first record count
-        before = state(pg)
-        boxes = pg.evaluate("""() => [...document.querySelectorAll('.u11t-choice')].map(el => {
-          const r = el.getBoundingClientRect();
-          return {w: el.dataset.w, x:r.x, y:r.y, width:r.width, height:r.height};
-        })""")
-        # tap first; story advances on any answer
-        if boxes:
-            cx, cy = box_center(boxes[0])
+    def play_lesson(key):
+        unit = key[1]
+        baseh = '#/u{0}/{1}'.format(unit, key)
+        log('  -- lesson {0} --'.format(key))
+        # Wrong then right on picture match: second tap must work
+        go(baseh + '/trail/3')
+        info = pg.evaluate(FIND_CORRECT, {'game': 'pics', 'key': key})
+        if info['found'] and len(info['boxes']) > 1:
+            wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
+            cx, cy = box_center(wrong)
             hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
             if not hit['ok']:
-                fail(f'{label} story: overlay on choice {hit}')
+                fail(f'{label} {key} pics wrong: overlay at wrong choice {hit}')
             else:
                 tap_xy(pg, touch, cx, cy)
-                pg.wait_for_timeout(500)
-                after = state(pg)
-                if not (after['right'] or after['buddy'] or after['status'].strip() or after['nudge']):
-                    fail(f'{label} story: tap did not register {after}')
-                later, how = wait_advance(pg, before, 4000)
-                if how == 'auto' or later['count'] != before['count']:
-                    log(f'  story: registered and advanced')
-                elif later['nextReady'] or after['nextReady']:
-                    nxt = pg.evaluate("""() => { const n=document.querySelector('.ir-forward'); const r=n.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; }""")
-                    tap_xy(pg, touch, nxt['x'], nxt['y'])
-                    pg.wait_for_timeout(800)
-                    done = state(pg)
-                    if done['count'] != before['count']:
-                        log('  story: registered, Next worked')
-                    else:
-                        fail(f'{label} story: Next did not advance {done}')
-                else:
-                    fail(f'{label} story: no advance {after} {later}')
-        shot('story-ask')
-    else:
-        fail(f'{label} story: never reached a question')
-        shot('story-pages')
-
-    # Map stops should be tappable (not covered by nav)
-    go('#/u2/u21', 2000)
-    stop = pg.evaluate("""() => {
-      const b = document.querySelector('.u11t-stop:not(.is-locked), .gt-stop:not(.is-locked)');
-      if (!b) return null;
-      const r = b.getBoundingClientRect();
-      const el = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
-      return {x:r.x+r.width/2, y:r.y+r.height/2, ok: !!(el && (el===b || b.contains(el))), hit: el && String(el.className).slice(0,80)};
-    }""")
-    shot('map')
-    if not stop or not stop['ok']:
-        fail(f'{label} map: stop covered {stop}')
-    else:
-        log('  map: stop is tappable')
-
-    # Bells
-    go('#/u2/u21/trail/end', 2000)
-    bells = pg.evaluate("""() => [...document.querySelectorAll('.gt-bell')].map(el => {
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
-      return {ok: !!(hit && (hit===el || el.contains(hit))), x:r.x+r.width/2, y:r.y+r.height/2};
-    })""")
-    if not bells:
-        fail(f'{label} end: no bells')
-    else:
-        covered = [i for i,b in enumerate(bells) if not b['ok']]
-        if covered:
-            fail(f'{label} end: bells covered {covered} {bells}')
+                pg.wait_for_timeout(400)
+                st = state(pg)
+                if not (st['nudge'] or st['status'].strip()):
+                    fail(f'{label} {key} pics: wrong tap did not show feedback {st}')
+                pg.wait_for_timeout(1700)
+                ok = tap_correct('pics', key)
+                shot(key + '-pics-yes')
+                if ok:
+                    log(f'  {key} pics: wrong-then-right worked')
         else:
-            for b in bells:
-                tap_xy(pg, touch, b['x'], b['y'])
-                pg.wait_for_timeout(200)
-            pg.wait_for_timeout(2500)
-            rung = pg.evaluate("() => document.querySelectorAll('.gt-bell.rung').length")
-            if rung < len(bells):
-                fail(f'{label} end: tapped {len(bells)} bells, {rung} rung')
+            tap_correct('pics', key)
+            shot(key + '-pics-yes')
+
+        go(baseh + '/trail/4')
+        tap_correct('sort', key)
+        shot(key + '-sort-yes')
+
+        go(baseh + '/trail/6')
+        tap_correct('fill', key)
+        shot(key + '-fill-yes')
+
+        go(baseh + '/trail/8')
+        tap_correct('yesno', key)
+        shot(key + '-yesno-yes')
+
+        go(baseh + '/trail/1')
+        tap_correct('hear', key)
+        shot(key + '-hear-yes')
+
+        go(baseh + '/trail/2')
+        tap_correct('build', key)
+        shot(key + '-build-yes')
+
+        go(baseh + '/trail/5')
+        tap_correct('chain', key)
+        shot(key + '-chain-yes')
+
+        go(baseh + '/trail/7', 2500)
+        for _ in range(10):
+            choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
+            if choices:
+                break
+            nxt = pg.evaluate("""() => {
+              const n = document.querySelector('.ir-forward');
+              if (!n) return null;
+              const r = n.getBoundingClientRect();
+              return {x:r.x+r.width/2, y:r.y+r.height/2, ready: n.classList.contains('u11t-ready')};
+            }""")
+            if nxt:
+                tap_xy(pg, touch, nxt['x'], nxt['y'])
+            pg.wait_for_timeout(1400)
+        if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
+            before = state(pg)
+            boxes = pg.evaluate("""() => [...document.querySelectorAll('.u11t-choice')].map(el => {
+              const r = el.getBoundingClientRect();
+              return {w: el.dataset.w, x:r.x, y:r.y, width:r.width, height:r.height};
+            })""")
+            if boxes:
+                cx, cy = box_center(boxes[0])
+                hit = pg.evaluate(HIT_JS, {'x': cx, 'y': cy})
+                if not hit['ok']:
+                    fail(f'{label} {key} story: overlay on choice {hit}')
+                else:
+                    tap_xy(pg, touch, cx, cy)
+                    pg.wait_for_timeout(500)
+                    after = state(pg)
+                    if not (after['right'] or after['buddy'] or after['status'].strip() or after['nudge']):
+                        fail(f'{label} {key} story: tap did not register {after}')
+                    later, how = wait_advance(pg, before, 4000)
+                    if how == 'auto' or later['count'] != before['count']:
+                        log(f'  {key} story: registered and advanced')
+                    elif later['nextReady'] or after['nextReady']:
+                        nxt = pg.evaluate("""() => { const n=document.querySelector('.ir-forward'); const r=n.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; }""")
+                        tap_xy(pg, touch, nxt['x'], nxt['y'])
+                        pg.wait_for_timeout(800)
+                        done = state(pg)
+                        if done['count'] != before['count']:
+                            log('  {0} story: registered, Next worked'.format(key))
+                        else:
+                            fail(f'{label} {key} story: Next did not advance {done}')
+                    else:
+                        fail(f'{label} {key} story: no advance {after} {later}')
+            shot(key + '-story-ask')
+        else:
+            fail(f'{label} {key} story: never reached a question')
+            shot(key + '-story-pages')
+
+        go(baseh, 2000)
+        stop = pg.evaluate("""() => {
+          const b = document.querySelector('.u11t-stop:not(.is-locked), .gt-stop:not(.is-locked)');
+          if (!b) return null;
+          const r = b.getBoundingClientRect();
+          const el = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+          return {x:r.x+r.width/2, y:r.y+r.height/2, ok: !!(el && (el===b || b.contains(el))), hit: el && String(el.className).slice(0,80)};
+        }""")
+        shot(key + '-map')
+        if not stop or not stop['ok']:
+            fail(f'{label} {key} map: stop covered {stop}')
+        else:
+            log('  {0} map: stop is tappable'.format(key))
+
+        go(baseh + '/trail/end', 2000)
+        bells = pg.evaluate("""() => [...document.querySelectorAll('.gt-bell')].map(el => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+          return {ok: !!(hit && (hit===el || el.contains(hit))), x:r.x+r.width/2, y:r.y+r.height/2};
+        })""")
+        if not bells:
+            fail(f'{label} {key} end: no bells')
+        else:
+            covered = [i for i,b in enumerate(bells) if not b['ok']]
+            if covered:
+                fail(f'{label} {key} end: bells covered {covered} {bells}')
             else:
-                log(f'  end: all {rung} bells rang')
-    shot('end-after')
+                for b in bells:
+                    tap_xy(pg, touch, b['x'], b['y'])
+                    pg.wait_for_timeout(200)
+                pg.wait_for_timeout(2500)
+                rung = pg.evaluate("() => document.querySelectorAll('.gt-bell.rung').length")
+                if rung < len(bells):
+                    fail(f'{label} {key} end: tapped {len(bells)} bells, {rung} rung')
+                else:
+                    log(f'  {key} end: all {rung} bells rang')
+        shot(key + '-end-after')
+
+    for lesson_key in ('u12', 'u21', 'u31'):
+        play_lesson(lesson_key)
+
+    def check_u11_item(name, hs):
+        pg.evaluate("() => { try { localStorage.removeItem('ir_u11_seen'); } catch (e) {} }")
+        go(hs, 1800)
+        info = pg.evaluate("""() => {
+          const watch = ((document.querySelector('.qcount')||{}).textContent || '').trim() === 'Watch';
+          const pic = document.querySelector('.u11t-bigpic, .u11t-picsent img, img.u11t-pic');
+          const blank = document.querySelector('.u11t-blank');
+          const choices = document.querySelectorAll('.u11t-choice');
+          const next = document.querySelector('.ir-forward');
+          const nr = next && next.getBoundingClientRect();
+          const ns = next && getComputedStyle(next);
+          return {
+            watch,
+            title: (document.querySelector('.acttitle')||{}).textContent,
+            hasPic: !!(pic && pic.getBoundingClientRect().height > 40),
+            hasBlank: !!(blank && blank.getBoundingClientRect().width > 8),
+            choices: choices.length,
+            nextH: nr ? nr.height : 0,
+            nextVisible: !!(nr && nr.height > 0 && ns.display !== 'none' && ns.visibility !== 'hidden')
+          };
+        }""")
+        shot('u11-' + name)
+        if info['watch'] or not info['hasPic'] or not info['hasBlank'] or info['choices'] < 2:
+            fail(f'{label} u11 {name}: not the real item {info}')
+        else:
+            log('  u11 {0}: picture, blank, {1} choices'.format(name, info['choices']))
+        if not info['nextVisible'] or info['nextH'] > 70:
+            fail(f'{label} u11 {name}: Next pill missing or too tall {info}')
+        box = pg.evaluate("""() => {
+          const el = document.querySelector('.u11t-choice');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2};
+        }""")
+        if box:
+            before = pg.evaluate("() => (document.querySelector('.qcount')||{}).textContent")
+            tap_xy(pg, touch, box['x'], box['y'])
+            pg.wait_for_timeout(800)
+            after = pg.evaluate("""() => ({
+              count: (document.querySelector('.qcount')||{}).textContent,
+              right: !!document.querySelector('.u11t-choice.right, .u11t-status'),
+              status: (document.querySelector('.u11t-status')||{}).textContent
+            })""")
+            if after['count'] == before and not (after['right'] or (after['status'] or '').strip()):
+                fail(f'{label} u11 {name}: tap did not register {after}')
+            else:
+                log('  u11 {0}: tap registered'.format(name))
+
+    check_u11_item('pics', '#/u1/u11/trail/2')
+    check_u11_item('fill', '#/u1/u11/trail/5')
+
 
     if errs:
         for e in errs:

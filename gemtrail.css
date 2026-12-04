@@ -1,7 +1,7 @@
 /* Gem trails for Units 2 and up (js/gemtrail.js). Builds on u11trail.css; every unit sets --bell from its home map bell. */
 .screen.gtrail{--bell:#d93a2b;--bellDark:#8f1f16;--bellSoft:#fde3df}
 .screen.gtrail.gt-hasside{flex-direction:row}
-.gtrail .gt-main{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.gtrail .gt-main{position:relative;flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .gtrail .gt-main.gt-scroll{overflow:auto}
 
 /* Sidebar: Home, Trail, Practice, Library. Big, plain, always in the same place. */
@@ -89,8 +89,15 @@
 .gt-sway{transform-origin:50% 100%;animation:gt-sway 4s ease-in-out infinite}
 .gt-scenery.gt-idle{border-radius:0;transform-origin:50% 100%;animation:gt-breathe 3.2s ease-in-out infinite}
 @keyframes gt-breathe{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-100%) translateY(-3px) scale(1.01,.99)}}
-.gt-marker{width:4.4rem;height:4.4rem;margin-top:-1.35rem}
+.gt-marker{width:2.6rem;height:2.6rem;margin-top:0}
+.u11t-marker.gt-marker{width:2.6rem;height:2.6rem;margin-top:0}
 .gt-marker img{filter:none}
+@media (min-width:900px){
+  .gt-marker,.u11t-marker.gt-marker{width:3.6rem;height:3.4rem}
+}
+/* Stones stay above Zip so a near miss never hides a number. */
+.gtrail .u11t-stop,.gtrail .u11t-end{z-index:6}
+.gtrail .u11t-marker{z-index:4}
 @media (min-width:900px){
   .gtrail[data-view="map"] .u11t-mapwrap{width:min(100%,74rem)}
 }
@@ -102,10 +109,15 @@
   animation:gt-in .5s ease both;animation-delay:var(--d)}
 .gt-meet .u11t-conceptrow{display:flex;align-items:center;justify-content:center;gap:1rem}
 .gt-meet .gt-who{height:clamp(8rem,32vh,15rem)}
-.gt-meetword{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.gt-meetword{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0;max-width:100%}
 .gt-meetpic{max-height:min(22vh,10rem)!important}
-.gt-big{font-size:clamp(3.4rem,11vh,6rem)!important;color:#2B2540!important}
-.u11t-card.gt-meet{width:min(100%,40rem)}
+.gt-big{font-size:clamp(2.4rem,8vw,6rem)!important;color:#2B2540!important;max-width:100%;line-height:1;overflow-wrap:anywhere}
+.u11t-card.gt-meet{width:min(100%,40rem);max-width:100%;overflow:visible}
+@media (max-width:540px){
+  .gt-meet .u11t-conceptrow{gap:.45rem;padding:0 .35rem;max-width:100%}
+  .gt-meet .gt-who{height:clamp(6.2rem,24vh,10.5rem);flex:0 0 auto}
+  .gt-meet .gt-big{font-size:clamp(2.1rem,16vw,3.4rem)!important}
+}
 .gt-tiles{flex-direction:row!important;justify-content:center}
 .gt-tile{flex:1 1 0;max-width:11rem;font-size:clamp(2.4rem,6vh,3.4rem)!important}
 .gt-slot2{min-width:7rem!important;padding:0 .5rem}
@@ -251,9 +263,10 @@
 .gt-stoplabel.is-above.is-left{left:100%;right:auto;bottom:100%;top:auto;transform:translate(.2rem,-.9rem)}
 .gt-stoplabel.is-above.is-right{left:auto;right:100%;bottom:100%;top:auto;transform:translate(-.2rem,-.9rem)}
 @media (min-width:900px){
-  /* Desktop trails have room beside a bottom stop; keep the label off Zip and fully in the map. */
-  .gt-stoplabel.is-above.is-left{left:100%;right:auto;bottom:0;top:auto;transform:translate(.45rem,0)}
-  .gt-stoplabel.is-above.is-right{left:auto;right:100%;bottom:0;top:auto;transform:translate(-.45rem,0)}
+  /* Desktop: sit above the stone, nudged slightly toward the open side, so a close next stop
+     (Unit 1 stones 1 and 3) does not cover the label, and Zip stays clear. */
+  .gt-stoplabel.is-above.is-left{left:50%;right:auto;bottom:100%;top:auto;transform:translate(-8%,-.4rem)}
+  .gt-stoplabel.is-above.is-right{left:auto;right:50%;bottom:100%;top:auto;transform:translate(8%,-.4rem)}
 }
 /* Library: whole painted thumbnails in a neat column, list starts at the top and scrolls */
 .u11t-lib{justify-content:flex-start;overflow-y:auto;padding:.2rem .1rem 1rem}
@@ -295,13 +308,13 @@
   .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
 }
 
-/* Quiet Repeat and Next on gem-trail screens. Tucked in the bottom-left corner, soft outline.
-   Zip and Frill cheer from the bottom-right, so they never cover the title, picture, answers, or these buttons.
-   Repeat and Next stay visible for everyone. */
+/* Quiet Repeat and Next, centered in their own strip under the stage.
+   Zip and Frill cheer from the right, above this strip, so they never cover the buttons.
+   Repeat and Next stay visible for everyone, at least 44px, and sit above the phone tabs. */
 .gtrail .u11t-nav{
-  justify-content:flex-start;
+  justify-content:center;
   gap:.3rem;
-  padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
+  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
   background:transparent;
   pointer-events:none
 }
@@ -338,7 +351,7 @@
   top:auto!important;
   left:auto;
   right:.4rem;
-  bottom:calc(.25rem + env(safe-area-inset-bottom));
+  bottom:3.5rem;
   z-index:8;
   flex-direction:column-reverse;
   align-items:flex-end;
@@ -347,10 +360,9 @@
 .gtrail .gt-buddy img{height:clamp(4.4rem,12vh,5.8rem)!important}
 .gtrail .gt-buddy-say{margin-bottom:0;font-size:.95rem}
 @media (min-width:900px){
-  .gtrail .gt-buddy{right:.7rem;bottom:.35rem}
+  .gtrail .gt-buddy{right:.7rem;bottom:3.7rem}
   .gtrail .gt-buddy img{height:clamp(5rem,13vh,6.8rem)!important}
   .gtrail .gt-buddy-say{font-size:1.05rem}
-  .gtrail .u11t-nav{padding-right:8.6rem}
 }
 
 @media (max-width:899px){
@@ -398,8 +410,18 @@
 .gtrail[data-view="buildword"] .u11t-build .u11t-pic,
 .gtrail[data-view="buildword"] .u11t-pic{height:min(16vh,8.5rem)!important;max-height:min(16vh,8.5rem)!important;flex:0 1 auto}
 .gtrail[data-view="buildword"] .u11t-slot{min-width:5.2rem!important;height:5.2rem!important;font-size:2.8rem!important}
-.gtrail[data-view="buildword"] .u11t-choice{min-height:8rem!important;flex:0 0 auto}
+.gtrail[data-view="buildword"] .u11t-choice{min-height:8rem!important;flex:0 0 auto;min-width:6.6rem}
 @media (min-width:900px){
   .gtrail[data-view="buildword"] .u11t-slot{min-width:5.6rem!important;height:5.6rem!important;font-size:3rem!important}
-  .gtrail[data-view="buildword"] .u11t-choice{min-height:8.2rem!important}
+  .gtrail[data-view="buildword"] .u11t-choice{min-height:8.2rem!important;min-width:8.4rem}
+}
+@media (min-width:1400px){
+  .gtrail[data-view="buildword"] .u11t-choice{min-width:9.2rem}
+}
+
+/* Stop names stay off the trail: a small line under the map, never over stones, bells, or buttons. */
+.gt-stoplabel{display:none!important}
+.gt-nowline{
+  flex:none;margin:.15rem 0 0;padding:0 .4rem;max-width:100%;
+  text-align:center;font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540
 }

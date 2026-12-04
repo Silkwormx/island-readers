@@ -34,24 +34,29 @@
   overflow:hidden;padding:.35rem .5rem .15rem;box-sizing:border-box
 }
 .u11trail .qcount{position:relative;z-index:3;flex:none;margin:0;padding:.16rem .4rem .18rem;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.2;background:#FFF8E7}
+/* Quiet Repeat and Next on every short-a screen, the same small pills as Unit 2.
+   Repeat and Next stay visible for everyone. The nav strip does not steal taps. */
 .u11trail .u11t-nav{
   flex:none;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;
-  gap:.45rem;width:100%;box-sizing:border-box;
-  padding:.28rem .4rem calc(.32rem + env(safe-area-inset-bottom));
-  background:#FFF8E7
+  gap:.3rem;width:100%;box-sizing:border-box;
+  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
+  background:transparent;
+  pointer-events:none
 }
 .u11trail .u11t-nav .ir-btn{
-  flex:1 1 0;min-width:0;max-width:16rem;height:4.2rem;min-height:4.2rem;margin:0;padding:.2rem .6rem;
+  pointer-events:auto;
+  flex:0 0 auto;min-width:2.75rem;max-width:none;height:2.75rem;min-height:2.75rem;margin:0;padding:.15rem .7rem;
   display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
-  border:3px solid #5c5648;border-radius:1rem;background:#fff;color:#2B2540;box-shadow:none;
-  font-family:Andika,sans-serif;font-weight:700;font-size:1.4rem;line-height:1;cursor:pointer
+  border:2px solid #d3c6aa;border-radius:999px;background:rgba(255,248,231,.94);color:#6a6356;box-shadow:none;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.88rem;line-height:1;cursor:pointer
 }
-.u11trail .u11t-nav .ir-btn .ico{width:1.15rem;height:1.15rem;flex:none}
-.u11trail .u11t-nav .ir-back,
-.u11trail .u11t-nav .ir-forward{display:none}
-html.teach .u11trail .u11t-nav .ir-back,
-html.teach .u11trail .u11t-nav .ir-forward,
-.u11trail.u11t-preview .u11t-nav .ir-forward{display:inline-flex}
+.u11trail .u11t-nav .ir-btn .ico{width:.95rem;height:.95rem;flex:none}
+.u11trail .u11t-nav .ir-back{display:none}
+.u11trail .u11t-nav .ir-forward{display:inline-flex}
+html.teach .u11trail .u11t-nav .ir-back{display:inline-flex}
+.u11trail .u11t-nav .ir-forward.u11t-ready{
+  border-color:#CD7F32;background:#f6e3cf;color:#7a4413;box-shadow:none
+}
 html.teach .u11trail .teachbar .teachnext{display:none}
 .u11t-rec{margin:.15rem auto 0;padding:.1rem .45rem;border:2px dashed #C95A10;border-radius:.5rem;color:#8a3d0a;background:#FFF3E0;font-size:.85rem;text-align:center}
 body:not(.teach) .u11t-rec{display:none}
@@ -92,7 +97,7 @@ body:not(.teach) .u11t-rec{display:none}
 .u11t-stop.is-locked .u11t-stop-face,.u11t-end.is-locked .u11t-stop-face{background:#E7E0D2;color:#6d6578;filter:saturate(.45)}
 .u11t-lock{width:1.05rem;height:1.05rem;display:block}
 .u11t-marker{
-  width:4.6rem;height:4.15rem;z-index:5;pointer-events:none;
+  width:2.6rem;height:2.6rem;z-index:4;pointer-events:none;
   transform:translate(-50%,-100%);transform-origin:50% 100%
 }
 .u11t-marker img{
@@ -276,7 +281,7 @@ body:not(.teach) .u11t-rec{display:none}
 @media (min-width:900px){
   .u11t-map{background-image:url("img/u11-forest-wide.jpg");background-position:center 60%}
   .u11t-celebrate{background-image:url("img/u11-forest-wide.jpg");background-position:center 55%}
-  .u11t-marker{width:6.4rem;height:5.6rem}
+  .u11t-marker{width:3.6rem;height:3.4rem}
   .u11t-card{width:min(100%,68rem);gap:.7rem}
   .u11t-choices{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:stretch;width:min(100%,68rem);gap:.9rem}
   .u11trail .acttitle{font-size:clamp(1.7rem,4.2vh,2.35rem);line-height:1.15;padding-bottom:.15rem}
@@ -289,7 +294,7 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-spk .ico{width:2.7rem;height:2.7rem}
   .u11trail .irnum{width:3.8rem;height:3.8rem;font-size:2.25rem;border-width:4px;top:auto;left:50%;bottom:.35rem;transform:translateX(-50%)}
   .u11t-yes,.u11t-no{width:14rem;height:auto;min-height:10.4rem;padding:.55rem .7rem 4.55rem;font-size:2.8rem}
-  .u11trail .u11t-nav .ir-btn{flex:0 1 auto;min-width:12rem;max-width:none;height:4.6rem;min-height:4.6rem;font-size:1.7rem}
+  .u11trail .u11t-nav .ir-btn{flex:0 0 auto;min-width:2.75rem;max-width:none;height:2.75rem;min-height:2.75rem;font-size:.88rem}
   .u11t-unit,.u11t-home{height:3.4rem;font-size:1.3rem;padding:0 1rem}
   .u11t-slot{min-width:7.2rem;height:7.2rem;font-size:3.8rem}
   .u11t-scene,.u11t-pic{max-height:min(30vh,15rem);max-width:min(92%,46rem)}
@@ -326,7 +331,7 @@ body:not(.teach) .u11t-rec{display:none}
   .u11t-sortbtn img{height:min(28vh,12rem)}
   .u11-scene{max-height:22vh}
   .u11t-slot{min-width:5.6rem;height:5.6rem;font-size:3rem}
-  .u11trail .u11t-nav .ir-btn{height:4rem;min-height:4rem}
+  .u11trail .u11t-nav .ir-btn{height:2.75rem;min-height:2.75rem}
   .u11t-spk{width:5rem;height:5rem}
 }
 
@@ -441,7 +446,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 @media (prefers-reduced-motion:no-preference){.u11t-choice.u11t-hint{animation:u11hint 1.4s ease-in-out infinite}}
 @keyframes u11hint{50%{box-shadow:0 0 0 8px rgba(242,140,0,.15)}}
 /* Next glows softly once a page has been read */
-.u11trail .u11t-nav .ir-forward.u11t-ready{border-color:#F28C00;background:#FFF1DC;box-shadow:0 0 0 4px rgba(242,140,0,.3)}
+.u11trail .u11t-nav .ir-forward.u11t-ready{border-color:#CD7F32;background:#f6e3cf;color:#7a4413;box-shadow:none}
 /* Big pictures on every word or sentence screen */
 .u11t-pic.u11t-bigpic{max-height:min(32vh,16rem);max-width:min(100%,36rem)}
 .u11t-picsent .u11t-choices{flex:0 0 auto}
@@ -503,4 +508,41 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11t-build .u11t-pic{height:18vh}
   .u11t-sort .u11t-sortbtn img{height:18vh}
   .u11t-sort{flex-direction:row}
+}
+
+
+/* Stories use the same small quiet pills as the games. They still auto-read at a normal pace and never turn on their own, so Next stays visible. */
+
+.u11t-liblevel{display:block;font-weight:700;font-size:.82rem;color:var(--bell,#CD7F32);margin:0 0 .1rem}
+.u11t-libblurb{display:block;font-weight:400}
+.gt-library .u11t-lib{width:min(100%,40rem);justify-content:flex-start;margin:0 auto}
+.gt-library .gt-main{padding:.6rem .8rem 1.2rem}
+
+/* Picture and sentence / Read and choose: bigger picture, tight under the title, no empty band.
+   Repeat and Next stay in their own strip below, never covered. */
+.u11trail[data-view="picsent"] .u11t-stage,
+.u11trail[data-view="fill"] .u11t-stage{
+  align-items:flex-start;padding-top:.1rem;padding-bottom:.1rem
+}
+.u11trail[data-view="picsent"] .u11t-card.u11t-picsent,
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent:has(.u11t-bigpic){
+  justify-content:flex-start;gap:.45rem;padding-top:.2rem;height:auto;max-height:100%
+}
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent:not(:has(.u11t-bigpic)){
+  justify-content:center;gap:.55rem;padding-top:.4rem
+}
+.u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+.u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{
+  flex:0 0 auto;width:auto;height:auto;max-width:min(100%,42rem);
+  max-height:min(38vh,20rem);object-fit:contain;background:transparent
+}
+@media (min-width:900px){
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{
+    flex:0 0 auto;max-height:min(40vh,22rem);max-width:min(86%,52rem)
+  }
+}
+@media (max-width:899px){
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{max-height:36vh;max-width:100%;width:auto;height:auto}
 }

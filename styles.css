@@ -4236,3 +4236,25 @@ body:has(.tmscreen) #soundfix,body:has(.u123step) #soundfix,body:has(.u789step) 
 /* Heart words: the heart sits above the word, not before it. */
 .heartchip{flex-direction:column;gap:0;line-height:1.05}
 .heartchip .heartmark{font-size:1.1rem;line-height:1}
+
+
+/* Home Practice and Library: pick a unit, then stay inside that unit. */
+.ir-unitpick{display:flex;flex-direction:column;gap:.7rem;margin:.9rem 0 1.2rem}
+.ir-unitpick-card{
+  display:flex;align-items:center;gap:.85rem;width:100%;box-sizing:border-box;
+  min-height:4.6rem;padding:.7rem .95rem;border:3px solid #2B2540;border-radius:1.15rem;
+  background:#FFFDF8;color:#2B2540;text-decoration:none;text-align:left;
+  box-shadow:0 3px 0 rgba(43,37,64,.16)
+}
+.ir-unitpick-bell{
+  flex:none;width:1.15rem;height:2.4rem;border-radius:999px;
+  background:var(--bell,#CD7F32);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)
+}
+.ir-unitpick-n{
+  flex:none;width:2.4rem;height:2.4rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bell,#CD7F32);color:#fff;font-weight:800;font-size:1.2rem
+}
+.ir-unitpick-txt{flex:1 1 auto;min-width:0}
+.ir-unitpick-txt b{display:block;font-size:1.2rem;line-height:1.2}
+.ir-unitpick-txt span{display:block;margin-top:.15rem;font-size:.95rem;line-height:1.3;color:#5c5648}
