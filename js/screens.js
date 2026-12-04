@@ -296,8 +296,8 @@
     const path = early.concat([
       { unit: 4, lesson: '4.1', href: window.IR_DATA_U4 ? '#/u4/u41' : '#/island3', done: () => IR.isDone('check') },
       { unit: 4, lesson: '4.2', href: window.IR_DATA_U4 ? '#/u4/u42' : '#/nk', done: () => IR.isDone('nk_check') },
-      { unit: 5, lesson: '5.1', href: '#/u51', done: () => IR.isDone('u51_check') },
-      { unit: 5, lesson: '5.2', href: '#/u53', done: () => IR.isDone('u53_check') },
+      { unit: 5, lesson: '5.1', href: IR.gemTrail && IR.gemTrail.has(5) ? '#/u5/u51' : '#/u51', done: () => IR.isDone('u51_check') },
+      { unit: 5, lesson: '5.2', href: IR.gemTrail && IR.gemTrail.has(5) ? '#/u5/u53' : '#/u53', done: () => IR.isDone('u53_check') },
       { unit: 6, lesson: '6.1', href: '#/u6/u61', done: () => IR.isDone('u61_check') },
       { unit: 6, lesson: '6.2', href: '#/u6/u62', done: () => IR.isDone('u62_check') },
       { unit: 6, lesson: '6.3', href: '#/u6/u63', done: () => IR.isDone('u63_check') }
@@ -2790,8 +2790,8 @@
     const lessons = [
       { unit: 4, title: 'Unit 4 \u00b7 Lesson 1 \u00b7 ng', href: window.IR_DATA_U4 ? '#/u4/u41' : '#/island3' },
       { unit: 4, title: 'Unit 4 \u00b7 Lesson 2 \u00b7 nk', href: window.IR_DATA_U4 ? '#/u4/u42' : '#/nk' },
-      { unit: 5, title: 'Unit 5 \u00b7 Lesson 1 \u00b7 Silent e', href: '#/u51' },
-      { unit: 5, title: 'Unit 5 \u00b7 Lesson 2 \u00b7 Tricky silent e', href: '#/u53' },
+      { unit: 5, title: 'Unit 5 \u00b7 Lesson 1 \u00b7 Silent e', href: IR.gemTrail && IR.gemTrail.has(5) ? '#/u5/u51' : '#/u51' },
+      { unit: 5, title: 'Unit 5 \u00b7 Lesson 2 \u00b7 Tricky silent e', href: IR.gemTrail && IR.gemTrail.has(5) ? '#/u5/u53' : '#/u53' },
       { unit: 6, title: 'Unit 6 \u00b7 Lesson 1 \u00b7 -s and -es', href: '#/u6/u61' },
       { unit: 6, title: 'Unit 6 \u00b7 Lesson 2 \u00b7 -ed', href: '#/u6/u62' },
       { unit: 6, title: 'Unit 6 \u00b7 Lesson 3 \u00b7 -ing', href: '#/u6/u63' }
@@ -2924,9 +2924,9 @@
     if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
     else if (IR.foundationRoute && IR.foundationRoute(hash, app)) { /* Foundation Skills */ }
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
-    else if (IR.u5Route && IR.u5Route(hash, app)) { /* Unit 5 Silent e (js/u5.js) */ }
+    else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 and the Unit 5+ gem trails (js/gemtrail.js, data_u4.js, data_gt_u*.js) */ }
+    else if (IR.u5Route && IR.u5Route(hash, app)) { /* Unit 5 Silent e (js/u5.js): older lesson games */ }
     else if (IR.u6Route && IR.u6Route(hash, app)) { /* Unit 6 Endings (js/u6.js) */ }
-    else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 Glued Sounds gem trail (js/gemtrail.js, data_u4.js) */ }
     else if (IR.u123Route && IR.u123Route(hash, app)) { /* Units 1 to 3 (js/u123.js) */ }
     else if (IR.u789Route && IR.u789Route(hash, app)) { /* Units 7 to 9 (js/u789.js) */ }
     else if (IR.u1012Route && IR.u1012Route(hash, app)) { /* Units 10 to 12 (js/u1012.js) */ }

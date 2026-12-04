@@ -596,3 +596,12 @@
 /* One return button: the extra bottom "Back" that only repeated it is hidden (a story keeps its page-back button). */
 .screen.has-stdback:not(:has(.activity.story)) .lesson-nav .menulink,
 .screen.has-stdback:not(:has(.activity.story)) .lesson-nav .ir-back{display:none}
+
+/* IR-30 Units 5 and up: beat counting buttons, silent e marks, two-part words. */
+.gt-beatrow { gap: 14px; flex-wrap: wrap; justify-content: center; }
+.gt-beatbtn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 104px; min-height: 104px; padding: 10px 14px 30px; }
+.gt-beatn { font-size: 40px; line-height: 1; color: #2b2116; }
+.gt-claps { display: flex; gap: 6px; }
+.gt-clap { display: block; width: 14px; height: 14px; border-radius: 50%; background: #C95A10; }
+.gt-silente { position: relative; }
+.gt-syl2 { margin-left: .12em; }
