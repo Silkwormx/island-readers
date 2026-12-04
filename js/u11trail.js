@@ -227,6 +227,51 @@
   }
   /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
   const HEART = { i: 1, a: 1 };
+  /* Only these words mark letter a as the short a /ae/ sound.
+     Not say, yawn, laugh, start, wide, or the article a. */
+  const SHORT_A_WORDS = {
+    aa: 1, ant: 1, and: 1, apple: 1, ask: 1, at: 1, am: 1, an: 1,
+    cat: 1, cap: 1, clap: 1,
+    flat: 1, fan: 1,
+    ha: 1, hat: 1,
+    mat: 1, map: 1, man: 1,
+    nap: 1,
+    sat: 1, sam: 1, sap: 1,
+    tap: 1, tan: 1,
+    pam: 1, pan: 1, pat: 1
+  };
+  function shortAMarks(tok) {
+    const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+    if (!SHORT_A_WORDS[bare]) return null;
+    const marks = {};
+    for (let i = 0; i < bare.length; i++) if (bare[i] === 'a') marks[i] = 1;
+    return marks;
+  }
+  function appendShortA(parent, tok, cls) {
+    const marks = shortAMarks(tok);
+    if (!marks) { parent.append(tok); return; }
+    let buf = '';
+    let hit = false;
+    let li = 0;
+    function flush() {
+      if (!buf) return;
+      if (hit) {
+        const opts = { class: cls };
+        if (cls === 'a') opts.style = 'color:' + FOCUS;
+        parent.append(h('span', opts, buf));
+      } else parent.append(buf);
+      buf = '';
+    }
+    for (let i = 0; i < tok.length; i++) {
+      const isLetter = /[A-Za-z]/.test(tok[i]);
+      const next = !!(isLetter && marks[li]);
+      if (buf && next !== hit) flush();
+      hit = next;
+      buf += tok[i];
+      if (isLetter) li++;
+    }
+    flush();
+  }
   function heartWord(tok) {
     return h('span', { class: 'u11t-hw', 'aria-label': tok.replace(/[^A-Za-z]/g, '') + ', heart word' },
       h('span', { class: 'u11t-hwmark', 'aria-hidden': 'true' }, '\u2665'),
@@ -242,9 +287,7 @@
       if (/^\s+$/.test(tok)) { box.append(tok); return; }
       const bare = tok.replace(/[^A-Za-z]/g, '');
       if (multi && HEART[bare.toLowerCase()] && bare.length === 1) { box.append(heartWord(tok)); return; }
-      for (let i = 0; i < tok.length; i++) {
-        box.append(tok[i].toLowerCase() === 'a' && bare.length > 1 ? h('span', { class: 'a', style: 'color:' + FOCUS }, tok[i]) : tok[i]);
-      }
+      appendShortA(box, tok, 'a');
     });
     return box;
   }
@@ -810,6 +853,7 @@
     song(ctx) {
       const SONG_SRC = 'audio/songs/u11_short_a.mp3';
       /* Times are seconds into the trimmed ~30s cut (chorus, verse 1, chorus). */
+      const CUT_END = 30.65;
       const LYRICS = [
         { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 2.30 },
         { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 4.64 },
@@ -823,7 +867,7 @@
         { text: 'Open wide, say aa! (aa!)', section: 'chorus', at: 24.22 },
         { text: 'Like a yawn, like a laugh,', section: 'chorus', at: 26.34 },
         { text: 'Aa, aa, aa! (aa, aa, aa!)', section: 'chorus', at: 28.94 }
-      ];
+      ].filter((row) => (row.at || 0) < CUT_END);
       const START_PICS = [
         { id: 'ant', word: 'ant' },
         { id: 'apple', word: 'apple' }
@@ -875,6 +919,8 @@
       }, icon('play'));
       const status = h('p', { class: 'u11t-songstatus' }, '');
       const lyricBox = h('div', { class: 'u11t-lyrics', 'aria-live': 'polite' });
+      const lyricScroll = h('div', { class: 'u11t-lyricsscroll' });
+      lyricBox.append(lyricScroll);
       const startRow = h('div', { class: 'u11t-songpics is-start', hidden: true });
       const midRow = h('div', { class: 'u11t-songpics is-mid', hidden: true });
       START_PICS.forEach((p) => {
@@ -893,17 +939,13 @@
           if (!tok) return;
           if (/^\s+$/.test(tok)) { box.append(tok); return; }
           const word = h('span', { class: 'u11t-lw' });
-          String(tok).split(/(aa|a)/i).forEach((bit) => {
-            if (!bit) return;
-            if (/^aa$/i.test(bit) || /^a$/i.test(bit)) word.append(h('span', { class: 'u11t-aa' }, bit));
-            else word.append(bit);
-          });
+          appendShortA(word, tok, 'u11t-aa');
           box.append(word);
         });
         return box;
       }
       LYRICS.forEach((row, i) => {
-        lyricBox.append(h('p', { class: 'u11t-lyric' + (i === 0 ? ' is-on' : ''), 'data-i': String(i) }, lyricBits(row.text)));
+        lyricScroll.append(h('p', { class: 'u11t-lyric' + (i === 0 ? ' is-on' : ''), 'data-i': String(i) }, lyricBits(row.text)));
       });
       function syncPlayBtn() {
         playBtn.innerHTML = '';
@@ -918,13 +960,36 @@
         nodes.forEach((el, n) => {
           el.classList.toggle('is-on', n === i);
         });
-        const on = nodes[i];
-        if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         const sec = LYRICS[i] && LYRICS[i].section;
         if (sec === 'start') seenStart = true;
         if (sec === 'middle') seenMid = true;
         if (seenStart) { startRow.hidden = false; startRow.classList.add('is-in'); }
         if (seenMid) { midRow.hidden = false; midRow.classList.add('is-in'); }
+        requestAnimationFrame(centerCurrent);
+      }
+      function centerCurrent() {
+        const box = lyricBox;
+        const on = lyricScroll.querySelector('.u11t-lyric.is-on');
+        if (!on) return;
+        const room = Math.max(0, box.clientHeight - on.offsetHeight);
+        const pad = Math.floor(room / 2);
+        lyricScroll.style.paddingTop = pad + 'px';
+        lyricScroll.style.paddingBottom = pad + 'px';
+        const boxR = box.getBoundingClientRect();
+        const elR = on.getBoundingClientRect();
+        const delta = (elR.top + elR.height / 2) - (boxR.top + boxR.height / 2);
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || Math.abs(delta) < 1) box.scrollTop += delta;
+        else {
+          try { box.scrollTo({ top: box.scrollTop + delta, behavior: 'smooth' }); }
+          catch (e) { box.scrollTop += delta; }
+        }
+        const cap = 18;
+        lyricScroll.querySelectorAll('.u11t-lyric').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const hidden = r.bottom < boxR.top + cap || r.top > boxR.bottom - cap;
+          el.classList.toggle('is-edge', hidden);
+        });
       }
       function lineAt() {
         const t = audio.currentTime || 0;
@@ -991,6 +1056,10 @@
         midRow,
         lyricBox));
       syncPlayBtn();
+      requestAnimationFrame(centerCurrent);
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => { if (view.scr.ok()) centerCurrent(); }).observe(lyricBox);
+      }
     },
     where(ctx) {
       const DEMO = 'Where is the aa sound? Beginning, middle, or end?';

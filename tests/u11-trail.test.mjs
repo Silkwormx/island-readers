@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204u'/);
+  assert.match(sw, /const CACHE = 'ir-20261204v'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -185,13 +185,32 @@ test('lesson 1.1 starts with the short a song, then a beginning/middle/end game'
   assert.match(css, /u11t-posbox/);
   assert.match(js, /The song file is not in the app yet/);
   assert.match(js, /function lyricBits\(text\)/);
-  assert.match(js, /class: 'u11t-aa'/);
+  assert.match(js, /appendShortA\(word, tok, 'u11t-aa'\)/);
+  assert.match(js, /const SHORT_A_WORDS/);
+  assert.match(js, /function appendShortA\(/);
+  assert.doesNotMatch(js, /split\(\/\(aa\|a\)/);
+  const shortA = js.slice(js.indexOf('const SHORT_A_WORDS'), js.indexOf('};', js.indexOf('const SHORT_A_WORDS')) + 2);
+  for (const w of ['aa', 'ant', 'and', 'apple', 'cat', 'cap', 'nap', 'map', 'flat', 'mat', 'sat', 'clap', 'ha']) {
+    assert.match(shortA, new RegExp('\\b' + w + '\\s*:'));
+  }
+  for (const w of ['say', 'yawn', 'laugh', 'start', 'wide', 'like']) {
+    assert.doesNotMatch(shortA, new RegExp('\\b' + w + '\\s*:'));
+  }
+  assert.match(js, /const CUT_END = 30\.65/);
+  assert.match(js, /filter\(\(row\) => \(row\.at \|\| 0\) < CUT_END\)/);
+  assert.doesNotMatch(js, /Now let's find it in the middle|Now let’s find it in the middle/);
+  assert.match(js, /function centerCurrent\(/);
+  assert.match(js, /class: 'u11t-lyricsscroll'/);
+  assert.match(css, /u11t-lyric\.is-edge/);
+  assert.match(css, /u11t-lyrics::after/);
   assert.match(js, /at: 12\.24/);
   assert.match(js, /at: 28\.94/);
   assert.doesNotMatch(js, /video\/|\.gif/i);
   assert.match(css, /u11a-pulse/);
   assert.match(css, /u11song-bounce/);
   assert.match(css, /box-shadow:0 0 \.65rem/);
+  assert.match(css, /u11t-lyrics::before/);
+  assert.match(css, /linear-gradient\(#FFF8E7/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   const reduce = css.slice(css.lastIndexOf('@media (prefers-reduced-motion:reduce)'));
   assert.match(reduce, /u11a-pulse|u11t-aa/);

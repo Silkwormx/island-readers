@@ -560,6 +560,15 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 @media (max-height:700px){
+  .u11t-song{gap:.22rem}
+  .u11t-mouth,.u11t-cover{width:clamp(2.8rem,11vw,4.6rem);height:clamp(2.8rem,11vw,4.6rem)}
+  .u11t-songplay{width:clamp(3.6rem,12vw,5rem);height:clamp(3.6rem,12vw,5rem)}
+  .u11t-songplay .ico{width:1.8rem;height:1.8rem}
+  .u11t-songpic{width:3.7rem}
+  .u11t-songpic img{width:3.5rem;height:3.5rem}
+  .u11t-songpic p{font-size:.95rem}
+  .u11t-lyric{font-size:clamp(1.02rem,3.1vh,1.45rem)}
+  .u11t-lyric.is-on{font-size:clamp(1.08rem,3.3vh,1.5rem)}
   .u11trail[data-view="chain"] .u11t-card,
   .gtrail[data-view="chain"] .u11t-card{gap:.25rem;justify-content:flex-start}
   .u11trail[data-view="chain"] .u11t-prompt,
@@ -577,7 +586,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 /* Short a song intro and beginning/middle/end game */
-.u11t-song{justify-content:flex-start;gap:.35rem;width:min(100%,42rem);overflow-x:hidden;overflow-y:auto}
+.u11t-song{justify-content:flex-start;gap:.35rem;width:min(100%,42rem);overflow:hidden}
 .u11t-songhead{display:flex;align-items:center;justify-content:center;gap:.55rem;flex:none;width:100%}
 .u11t-mouth,.u11t-cover{
   width:clamp(3.6rem,14vw,6.2rem);height:clamp(3.6rem,14vw,6.2rem);
@@ -592,11 +601,26 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-songplay .ico{width:2.2rem;height:2.2rem;color:#fff}
 .u11t-songplay.is-on{background:#C95A10;box-shadow:0 3px 0 #8a3e0a}
 .u11t-songplay:disabled{opacity:.55;cursor:default;box-shadow:none}
-.u11t-songstatus{margin:0;min-height:1.1rem;font-size:.95rem;font-weight:700;color:#6a6356}
+.u11t-songstatus{margin:0;min-height:0;font-size:.95rem;font-weight:700;color:#6a6356}
+.u11t-songstatus:empty{display:none}
+.u11trail[data-view="song"] .qcount:empty{display:none;margin:0;padding:0;min-height:0}
+.u11trail[data-view="song"] .u11t-stage{padding-bottom:.55rem}
 .u11t-lyrics{
-  flex:1 1 auto;min-height:0;width:100%;overflow:auto;
-  padding:.15rem .2rem .5rem;text-align:center
+  flex:1 1 auto;min-height:4.2rem;width:100%;overflow:hidden;
+  padding:0 .2rem;text-align:center;box-sizing:border-box;
+  position:relative;
+  scrollbar-width:none
 }
+.u11t-lyrics::-webkit-scrollbar{display:none}
+.u11t-lyricsscroll{width:100%;box-sizing:border-box}
+.u11t-lyric.is-edge{opacity:0}
+.u11t-lyrics::before,
+.u11t-lyrics::after{
+  content:"";position:absolute;left:0;right:0;z-index:3;height:1.2rem;
+  pointer-events:none
+}
+.u11t-lyrics::before{top:0;background:linear-gradient(#FFF8E7 0%,#FFF8E7 .4rem,rgba(255,248,231,0) 100%)}
+.u11t-lyrics::after{bottom:0;background:linear-gradient(rgba(255,248,231,0) 0%,#FFF8E7 calc(100% - .4rem),#FFF8E7 100%)}
 .u11t-lyric{
   margin:0;padding:.1rem .2rem;font:700 clamp(1.15rem,3.6vh,1.85rem)/1.25 Andika,sans-serif;
   color:#8a8376;text-align:center
@@ -604,7 +628,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-lw{white-space:nowrap}
 .u11t-lyricin{display:inline-block;max-width:100%;box-sizing:border-box;padding:.08rem .45rem;border-radius:.55rem}
 .u11t-lyric.is-on{
-  color:#2B2540;font-size:clamp(1.2rem,3.6vh,1.85rem);scroll-margin-bottom:.7rem
+  color:#2B2540;font-size:clamp(1.2rem,3.6vh,1.85rem)
 }
 .u11t-lyric.is-on .u11t-lyricin{
   background:rgba(255,232,170,.55);
@@ -623,7 +647,8 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 .u11t-songpics{
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.45rem;
-  flex:none;width:100%;min-height:0
+  flex:none;width:100%;min-height:0;position:relative;z-index:2;background:#FFF8E7;
+  margin-bottom:.35rem
 }
 .u11t-songpics[hidden]{display:none}
 .u11t-songpic{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:4.6rem}
@@ -657,7 +682,6 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-posbox.is-on{background:#C95A10;border-color:#8a3e0a}
 @media (min-width:900px){
   .u11t-song{width:min(100%,68rem);flex-direction:column}
-  .u11t-lyrics{max-height:none}
   .u11t-lyric{font-size:clamp(1.4rem,3.4vh,2.2rem)}
   .u11t-lyric.is-on{font-size:clamp(1.5rem,3.6vh,2.2rem)}
   .u11t-songpic{width:5.6rem}
