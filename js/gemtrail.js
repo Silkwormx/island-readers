@@ -185,8 +185,11 @@
       return [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1));
     }
     if (L && L.key === 'u41') {
-      /* Lesson 4.1 opens with the song, then two picture games for the ear: hear ng, then blend sounds. */
-      return [{ id: 'listen', name: 'Sing and hear ng', beats: ['song', 'nghear', 'ngblend'] }].concat(STOPS.slice(1));
+      /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
+      return songStopFor(L, ['nghear', 'ngblend'], 'Sing and hear ng');
+    }
+    if (L && L.key === 'u42') {
+      return songStopFor(L, ['hear'], 'Sing and hear nk');
     }
     if (L && L.key === 'u14') {
       return [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1));
@@ -485,6 +488,7 @@
 
   /* ---------- unit opening ---------- */
   function opening(app, u) {
+    if (!window.IR_GT_OLD_OPENING) { unitLandingFor(app, u); return; }
     const T = THEMES[u];
     const scr = IR.newScreen();
     const ls = lessonsIn(u);
@@ -844,6 +848,82 @@
     const punct = words[at].replace(/[A-Za-z]/g, '');
     return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim() };
   }
+  /* ---------- Song stop template ----------
+     Any lesson can get a song stop right after its direct instruction. Register a song config here (or from
+     another file with IR.gemTrail.registerSong) and list the lesson in songStopFor(). With src: null the page
+     shows the lyrics, a play button that waits, and "Song coming soon." until the MP3 is added. */
+  const SONG_REGISTRY = {
+  /* Lesson 4.1 ng: "The King Who Sang Ding-Dong". Justine makes the song in Suno.
+     Until the MP3 is in (audio/songs/u4_ng.mp3), src stays null: the lyrics show and the
+     play button waits. Line times are placeholders to set from the real song. */
+  u41: {
+    src: null,
+    cutEnd: null,
+    title: 'The King Who Sang Ding-Dong',
+    cover: { src: 'img/u41-song-cover.jpg', alt: 'A king sings on a swing by a gong and his crown pops up' },
+    letters: ['ng'],
+    pics: {
+      king: { src: 'img/u4pics/king.webp', alt: 'king' },
+      ring: { src: 'img/u4pics/ring.webp', alt: 'ring' },
+      swing: { src: 'img/u4pics/swing.webp', alt: 'swing' },
+      gong: { src: 'img/u1-gong.webp', alt: 'gong' }
+    },
+    lyrics: [
+      { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 0, pics: [] },
+      { text: 'Ring, sing, ding, dong, there it goes!', at: 4, pics: ['ring'] },
+      { text: 'The king had a ring and a long, long song,', at: 8, pics: ['king'] },
+      { text: 'He sang on a swing and he swung all day long! (/ng/!)', at: 12, pics: ['swing'] },
+      { text: 'Bang went the gong, and his crown went BOING! (/ng/!)', at: 16, pics: ['gong'] },
+      { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 20, pics: [] },
+      { text: 'Ring, sing, ding, dong, there it goes!', at: 24, pics: [] },
+      { text: '/ng/, /ng/! Ding, dong! (Ding, dong!)', at: 28, pics: [] }
+    ],
+    marks(tok) {
+      const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+      const i = bare.indexOf('ng');
+      if (i < 0) return null;
+      const m = {}; m[i] = 1; m[i + 1] = 1;
+      return m;
+    }
+  },
+
+    /* Lesson 4.2 nk: "The Pink Skunk in the Trunk". Same placeholder rule as 4.1: src stays null until
+       Justine's MP3 is in (audio/songs/u4_nk.mp3). Lyrics: /workspace/ir-29-notes/unit4-nk-song-lyrics.md */
+    u42: {
+      src: null,
+      cutEnd: null,
+      title: 'The Pink Skunk in the Trunk',
+      cover: { src: 'img/u42-song-cover.jpg', alt: 'A pink skunk winks from a trunk beside a tank of pink ink' },
+      letters: ['nk'],
+      pics: {
+        skunk: { src: 'img/nk_c_skunk.webp', alt: 'skunk' },
+        trunk: { src: 'img/nk_c_trunk.webp', alt: 'trunk' },
+        ink: { src: 'img/u4pics/ink.webp', alt: 'ink' },
+        sink: { src: 'img/u4pics/sink.webp', alt: 'sink' }
+      },
+      lyrics: [
+        { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 0, pics: ['skunk'] },
+        { text: 'Wink, blink, think, sink, clunk!', at: 4, pics: ['sink'] },
+        { text: 'A skunk in a trunk drank a tank of pink ink,', at: 8, pics: ['trunk', 'ink'] },
+        { text: "Now he's a pink skunk and he can't help but wink! (/nk/!)", at: 12, pics: [] },
+        { text: '"Phew!" said the bank. "Thank you!" said the skunk. (/nk/!)', at: 16, pics: [] },
+        { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 20, pics: [] },
+        { text: 'Wink, blink, think, sink, clunk!', at: 24, pics: [] },
+        { text: '/nk/, /nk/! Honk, honk! (Honk, honk!)', at: 28, pics: [] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const i = bare.indexOf('nk');
+        if (i < 0) return null;
+        const m = {}; m[i] = 1; m[i + 1] = 1;
+        return m;
+      }
+    }
+  };
+  function songStopFor(L, extraBeats, name) {
+    /* meet (direct instruction) first, then ONE song stop that may carry the lesson's ear games, then the rest of the usual stops. */
+    return [Object.assign({ beats: ['meet'] }, STOPS[0]), { id: 'song', name: name || 'Sing the song', beats: ['song'].concat(extraBeats || []) }].concat(STOPS.slice(2));
+  }
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
@@ -964,42 +1044,9 @@
             for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
             return marks;
           }
-        },
-        /* Lesson 4.1 ng: "The King Who Sang Ding-Dong". Justine makes the song in Suno.
-           Until the MP3 is in (audio/songs/u4_ng.mp3), src stays null: the lyrics show and the
-           play button waits. Line times are placeholders to set from the real song. */
-        u41: {
-          src: null,
-          cutEnd: null,
-          title: 'The King Who Sang Ding-Dong',
-          cover: { src: 'img/u41-song-cover.jpg', alt: 'A king sings on a swing by a gong and his crown pops up' },
-          letters: ['ng'],
-          pics: {
-            king: { src: 'img/u4pics/king.webp', alt: 'king' },
-            ring: { src: 'img/u4pics/ring.webp', alt: 'ring' },
-            swing: { src: 'img/u4pics/swing.webp', alt: 'swing' },
-            gong: { src: 'img/u1-gong.webp', alt: 'gong' }
-          },
-          lyrics: [
-            { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 0, pics: [] },
-            { text: 'Ring, sing, ding, dong, there it goes!', at: 4, pics: ['ring'] },
-            { text: 'The king had a ring and a long, long song,', at: 8, pics: ['king'] },
-            { text: 'He sang on a swing and he swung all day long! (/ng/!)', at: 12, pics: ['swing'] },
-            { text: 'Bang went the gong, and his crown went BOING! (/ng/!)', at: 16, pics: ['gong'] },
-            { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 20, pics: [] },
-            { text: 'Ring, sing, ding, dong, there it goes!', at: 24, pics: [] },
-            { text: '/ng/, /ng/! Ding, dong! (Ding, dong!)', at: 28, pics: [] }
-          ],
-          marks(tok) {
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const i = bare.indexOf('ng');
-            if (i < 0) return null;
-            const m = {}; m[i] = 1; m[i + 1] = 1;
-            return m;
-          }
         }
       };
-      const cfg = SONGS[key];
+      const cfg = SONGS[key] || SONG_REGISTRY[key];
       if (!cfg) return;
       const SONG_SRC = cfg.src;
       const CUT_END = cfg.cutEnd == null ? Infinity : cfg.cutEnd;
@@ -1458,13 +1505,21 @@
           b.addEventListener('click', () => { b.classList.remove('gt-pop'); void b.offsetWidth; b.classList.add('gt-pop'); sayText(c); });
           chips.append(b);
         });
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
+        /* Direct instruction (digraph style): the picture, the big letters, a short caption, and model words.
+           Unit 4 adds a painted mouth picture (m.mouth) and I do / We do tags. */
+        const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
+        const bigEl = m.big
+          ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big))
+          : h('p', { class: 'u11t-letter gt-big' }, wordNode(m.word, L));
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (m.mode ? ' gt-hasmode' : '') },
           h('div', { class: 'u11t-conceptrow' },
             h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
-            h('div', { class: 'gt-meetword' }, pic(m.word, 'u11t-pic gt-meetpic'), h('p', { class: 'u11t-letter gt-big' }, wordNode(m.word, L)))),
+            h('div', { class: 'gt-meetword' }, picEl, bigEl)),
+          m.mode ? h('span', { class: 'gt-modetag' }, m.mode) : null,
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
-        const play = () => Snd.play('audio/u123_p_' + L.key + '_m' + (k + 1) + '.mp3');
+        /* The teaching line, then the real recorded sound clips (never a computer voice for a sound). */
+        const play = () => Snd.seq(['audio/' + m.audio + '.mp3'].concat(m.sounds || []), 420);
         view.setReplay(play);
         play().then(() => { if (view.scr.ok()) view.glowNext(); });
       }
@@ -1856,6 +1911,12 @@
     intro();
   }
 
+  /* The same Back to Unit pill as the trail map (used on the Practice list, which has no trail header). */
+  function unitBackPill(L) {
+    const b = h('button', { class: 'u11t-unit gt-practice-back', type: 'button', 'aria-label': 'Back to Unit' }, icon('back'), 'Back to Unit');
+    b.addEventListener('click', () => { Snd.stop(); location.hash = '#/u' + L.unit; });
+    return b;
+  }
   /* ---------- Practice tab: the games that were already built ---------- */
   function practice(app, L) {
     const T = themeOf(L);
@@ -1874,7 +1935,7 @@
     const screen = h('div', { class: 'screen u11trail gtrail gt-practice gt-hasside gt-u' + T.unit, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
       sidebar(T, L, 'practice'),
       h('div', { class: 'gt-main gt-scroll' },
-        h('div', { class: 'gt-practop' }, unitBadge(T, true), h('h1', null, 'Practice'), h('p', null, 'Extra games for this lesson. Play any time.')),
+        h('div', { class: 'gt-practop' }, unitBackPill(L), unitBadge(T, true), h('h1', null, 'Practice'), h('p', null, 'Extra games for this lesson. Play any time.')),
         tabs,
         h('div', { class: 'unitA stepage gt-modebar' }, IR.modeBar ? IR.modeBar({ lesson: false, games: games }) : null)));
     app.append(screen);
@@ -1914,12 +1975,55 @@
     return Array.from(out);
   }
 
+  /* Shared unit landing page (the first screen when a unit opens). It is the Silent e unit page layout (js/u5.js unitHub):
+     Home top left, "Unit N" + unit name, Printables / teacher box, then big lesson cards with an "Open lesson" button and a
+     Unit Review card. Any unit can call IR.unitLanding(app, { unit, name, lessons, review, teach, extra }).
+     lessons: [{ n, key, title, href, img, note, done, total }]. Everything after this page is the Unit 1 gem trail. */
+  IR.unitLanding = function (app, cfg) {
+    IR.newScreen();
+    const cards = cfg.lessons.map((c) => ({
+      pick: true,
+      kicker: 'Lesson ' + IR.kidLesson(c.n),
+      title: c.title,
+      href: c.href,
+      img: c.img,
+      alt: c.alt || c.title,
+      note: c.note || '',
+      stars: c.total ? { done: c.done || 0, total: c.total } : null,
+      goLabel: 'Open lesson'
+    }));
+    if (cfg.review) {
+      cards.push({ pick: true, kicker: 'Unit Review', title: 'Mixed games', href: cfg.review, img: IR.pickerScene.review, alt: 'Zip and Frill', note: 'Words from every lesson', goLabel: 'Open review' });
+    }
+    app.append(h('div', { class: 'screen trailscreen unitpage unitA u5menu stepage ngpreview lessonpick unitlanding gt-ul-' + cfg.unit + (cfg.cls ? ' ' + cfg.cls : '') },
+      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit ' + cfg.unit), cfg.name), cfg.teach ? IR.teacherBox(cfg.teach) : null),
+      IR.modeBar({ lesson: cards })));
+    if (IR.teach) IR.teach.sync();
+  };
+
+  /* Landing for the gem trail units (1 to 4): the lesson cards carry the gem count from the trail. */
+  function unitLandingFor(app, u) {
+    const T = THEMES[u];
+    const SCENE = { u41: 'img/pick_ng.webp', u42: 'img/pick_nk.webp' };
+    const lessons = lessonsIn(u).map((L) => ({
+      n: L.n, key: L.key,
+      title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : L.name,
+      href: '#/u' + u + '/' + L.key,
+      img: IR.pickerScene[L.key] || SCENE[L.key],
+      alt: L.storyTitle || L.name,
+      note: L.storyTitle || '',
+      done: gemsOf(L).length, total: STOPS.length
+    }));
+    IR.unitLanding(app, { unit: u, name: T.name, lessons: lessons, review: '#/u' + u + '/review', teach: teachOf(u, 'hub'), cls: u === 4 ? 'u4lessons gt-u4' : '' });
+  }
+  function unit4Hub(app) { unitLandingFor(app, 4); }
+
   /* Unit 4 has no older u-route, so the gem trail answers #/u4 itself (js/screens.js calls this first). */
   function route4(hash, app) {
     const m = /^#\/u4(?:\/(.*))?$/.exec(hash);
     if (!m) return false;
     const rest = (m[1] || '').replace(/\/$/, '');
-    if (!rest) { opening(app, 4); return true; }
+    if (!rest) { unit4Hub(app); return true; }
     if (rest === 'review') { location.replace('#/review3'); return true; }
     const lm = /^(u4\d)(?:\/(.*))?$/.exec(rest);
     const L = lm ? lessonOf(lm[1]) : null;
@@ -1935,6 +2039,8 @@
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
     route4: route4,
+    registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },
+    songStopFor: songStopFor,
     lessonsIn: lessonsIn,
     wants(L, sub) { return !!THEMES[L.unit] && (!sub || /^(trail|practice|story)(\/|$)/.test(sub)); },
     opening: opening,

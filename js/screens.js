@@ -2788,8 +2788,8 @@
     const link = (title, href, extra) => ({ title: title, href: href, blob: (title + ' ' + (extra || '')).toLowerCase() });
     const act = (it) => Object.assign(link('Unit ' + it.unit + ' \u00b7 Lesson ' + IR.kidLesson(it.lesson) + ' \u00b7 ' + it.name + (it.title ? ' \u00b7 ' + it.title : ''), it.href, kindName[it.type] || it.type || ''), { unit: it.unit, skill: kindName[it.type] || it.type || '' });
     const lessons = [
-      { unit: 4, title: 'Unit 4 \u00b7 Lesson 1 \u00b7 ng', href: '#/island3' },
-      { unit: 4, title: 'Unit 4 \u00b7 Lesson 2 \u00b7 nk', href: '#/nk' },
+      { unit: 4, title: 'Unit 4 \u00b7 Lesson 1 \u00b7 ng', href: window.IR_DATA_U4 ? '#/u4/u41' : '#/island3' },
+      { unit: 4, title: 'Unit 4 \u00b7 Lesson 2 \u00b7 nk', href: window.IR_DATA_U4 ? '#/u4/u42' : '#/nk' },
       { unit: 5, title: 'Unit 5 \u00b7 Lesson 1 \u00b7 Silent e', href: '#/u51' },
       { unit: 5, title: 'Unit 5 \u00b7 Lesson 2 \u00b7 Tricky silent e', href: '#/u53' },
       { unit: 6, title: 'Unit 6 \u00b7 Lesson 1 \u00b7 -s and -es', href: '#/u6/u61' },
@@ -2911,6 +2911,8 @@
   let lastRouted = '';
   function route() {
     const hash = location.hash || '#/home';
+    /* Unit 4 now lives at #/u4 (landing) and #/u4/u41, #/u4/u42. The old ng and nk lesson pickers point there. */
+    if (window.IR_DATA_U4 && /^#\/(island3|nk)\/?$/.test(hash)) { location.replace('#/u4'); return; }
     if (hash === lastRouted && app.childElementCount) return;
     lastRouted = hash;
     modalRoot.innerHTML = '';
@@ -2974,7 +2976,7 @@
     { n: 1, id: 'u1', href: '#/u1', test: (hs) => /^#\/u1(\/|$)/.test(hs) },
     { n: 2, id: 'u2', href: '#/u2', test: (hs) => /^#\/u2(\/|$)/.test(hs) },
     { n: 3, id: 'u3', href: '#/u3', test: (hs) => /^#\/u3(\/|$)/.test(hs) },
-    { n: 4, id: 'i3', test: (hs) => /^#\/(nk|island3|lesson\/|review3|check|result)/.test(hs) || /^#\/spell\/(ng|nk)(\/|$)/.test(hs) },
+    { n: 4, id: 'i3', href: '#/u4', test: (hs) => /^#\/(u4|nk|island3|lesson\/|review3|check|result)/.test(hs) || /^#\/spell\/(ng|nk)(\/|$)/.test(hs) },
     { n: 5, id: 'i5', test: (hs) => /^#\/(u5\d|review5)/.test(hs) || /^#\/spell\/u5(\/|$)/.test(hs) },
     { n: 6, id: 'u6', href: '#/u6', test: (hs) => /^#\/u6(\/|$)/.test(hs) || /^#\/spell\/u6(\/|$)/.test(hs) },
     { n: 7, id: 'u7', href: '#/u7', test: (hs) => /^#\/u7(\/|$)/.test(hs) },
@@ -2983,8 +2985,41 @@
     { n: 10, id: 'u10', href: '#/u10', test: (hs) => /^#\/u10(\/|$)/.test(hs) },
     { n: 11, id: 'u11', href: '#/u11', test: (hs) => /^#\/u11(\/|$)/.test(hs) },
     { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) }];
+  /* IR-29: ONE return button, one place, one style. On every game and activity screen of Units 1 to 4 the way back to
+     the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Trail pill
+     on the gem trail stops). The unit landing page keeps Home in that spot. Trail stops and lesson maps already use
+     .u11t-unit (js/gemtrail.js), so they are skipped here. */
+  IR.standardBack = function (hash) {
+    const r = (IR.UNIT_ROUTES || []).filter((x) => x.n <= 4 && x.test(hash))[0];
+    return r ? { n: r.n, href: '#/u' + r.n } : null;
+  };
   function addUnitBack() {
-    /* Back in the page nav already goes one level up. A second "Back to Unit" button is not added. */
+    const hash = location.hash || '';
+    const std = IR.standardBack(hash);
+    const scr = app.querySelector(':scope > .screen');
+    if (!std || !scr) return;
+    if (/^#\/u[1-4]$/.test(hash)) return;                                  /* unit landing: Home */
+    if (scr.querySelector('.u11t-unit, .u11t-home')) return;                /* trail map, trail stops, song, end screens */
+    if (scr.classList.contains('placement') || scr.querySelector('.pagenav .homebtn:not(.pageback)')) return;   /* screens that show Home keep it */
+    if (scr.querySelector('.ir-stdback')) return;
+    const label = 'Back to Unit';
+    const go = () => { IR.Snd.stop(); location.hash = std.href; };
+    let btn = scr.querySelector('.pagenav .pageback');
+    if (!btn) {
+      btn = h('button', { class: 'back homebtn pageback', type: 'button' });
+      const host = scr.querySelector('.lesson-top, .uA-top, .unitbar, header') || scr;
+      let nav = host.querySelector('.pagenav');
+      if (!nav) { nav = h('div', { class: 'pagenav' }); host.insertBefore(nav, host.firstChild); }
+      nav.append(btn);
+    }
+    btn.classList.add('ir-stdback');
+    btn.setAttribute('aria-label', label);
+    btn.textContent = '';
+    btn.append(icon('back'), h('span', null, label));
+    btn.onclick = go;
+    const pn = btn.closest('.pagenav');
+    if (pn) { pn.classList.remove('ir-nav-folded'); pn.classList.add('ir-stdnav'); }
+    scr.classList.add('has-stdback');
   }
   IR.addUnitBack = addUnitBack;
   const route0 = route; route = function () { route0(); addUnitBack(); setTimeout(addUnitBack, 60); };

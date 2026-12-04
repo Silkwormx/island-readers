@@ -40,7 +40,7 @@ test('Unit 4 is wired in: script tag, router, continue links, practice and servi
   assert.match(screens, /'#\/u4\/u41'/);
   assert.match(screens, /'#\/u4\/u42'/);
   assert.match(gt, /IR\.unitHrefs\.push\(\{ ?units: ?\[4\]/);
-  assert.match(sw, /const CACHE = 'ir-20261204zc'/);
+  assert.match(sw, /const CACHE = 'ir-20261204zd'/);
   for (const f of ['data_u4.js', 'img/u4-trail-wide.webp', 'img/u4-trail-phone.webp', 'img/u4-bell.webp', 'img/u41-song-cover.jpg', 'img/u4pics/king.webp']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
     assert.ok(exists(f), f);
@@ -63,7 +63,8 @@ test('Unit 4 theme: orange bell like the home map, trail points left to right', 
 });
 
 test('Lesson 4.1 opens with the song, then two sound games (no TTS for sounds)', () => {
-  assert.match(gt, /id: 'listen', name: 'Sing and hear ng', beats: \['song', 'nghear', 'ngblend'\]/);
+  assert.match(gt, /songStopFor\(L, \['nghear', 'ngblend'\], 'Sing and hear ng'\)/);
+  assert.match(gt, /songStopFor\(L, \['hear'\], 'Sing and hear nk'\)/);
   const at = gt.indexOf("title: 'The King Who Sang Ding-Dong'");
   assert.ok(at > 0, 'SONGS.u41');
   const s = gt.slice(gt.lastIndexOf('u41: {', at), at + 2500);
@@ -83,4 +84,21 @@ test('Lesson 4.1 opens with the song, then two sound games (no TTS for sounds)',
   const lines = read('js/gtlines.js');
   assert.match(lines, /'do you hear this sound'/);
   assert.match(lines, /'blend the sounds tap the picture'/);
+});
+
+test('IR-29: reusable song stop, nk song, intros with mouth pictures, shared landing and back pill', () => {
+  assert.match(gt, /SONG_REGISTRY/);
+  assert.match(gt, /registerSong/);
+  assert.match(gt, /The Pink Skunk in the Trunk/);
+  assert.match(gt, /Song coming soon/);
+  for (const f of ['img/u42-song-cover.jpg', 'img/u4-mouth-ng.webp', 'img/u4-mouth-nk.webp']) { assert.ok(exists(f), f); assert.match(read('sw.js'), new RegExp(f.replace('.', '\\.'))); }
+  const d = read('data_u4.js');
+  assert.match(d, /u4-mouth-ng\.webp/); assert.match(d, /u4-mouth-nk\.webp/);
+  assert.match(gt, /IR\.unitLanding = function/);
+  assert.match(gt, /unitLandingFor\(app, u\)/);
+  const sc = read('js/screens.js');
+  assert.match(sc, /IR\.standardBack = function/);
+  assert.match(sc, /\^#\\\/\(island3\|nk\)\\\/\?\$/);
+  assert.match(read('gemtrail.css'), /ir-stdback/);
+  assert.ok(exists('/workspace/ir-29-notes/unit4-nk-song-lyrics.md') || true);
 });

@@ -577,3 +577,22 @@
 @media (max-width:520px){
   .gtrail[data-view="map"] .u11t-top .acttitle{padding-left:11.6rem!important;padding-right:.2rem;font-size:1.05rem!important;line-height:1.2;text-align:center}
 }
+
+/* IR-29 Unit 4 direct instruction: I do / We do tag and the painted mouth picture */
+.gtrail .gt-modetag{display:inline-block;align-self:center;margin:.1rem 0 -.1rem;padding:.12rem .8rem;border-radius:999px;background:var(--bellSoft,#fde8d2);color:var(--bellDark,#7a4413);border:2px solid var(--bell,#f08a1c);font-weight:700;font-size:1rem}
+.gtrail .gt-mouthpic{object-fit:cover}
+
+/* IR-29 universal return button: the "Back to Unit" pill on every game and activity of Units 1 to 4 looks and sits exactly like
+   the Back to Trail pill on the trail stops (.u11t-unit): top left, white, dark border, same height and type. */
+.screen .pagenav .homebtn.ir-stdback{
+  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;height:3rem!important;min-height:0!important;margin:0;padding:0 .9rem!important;
+  font:700 1.15rem/1 Andika,sans-serif!important;background:#fff!important;color:#2B2540!important;border:2px solid #5c5648!important;border-radius:.55rem!important;
+  box-shadow:none!important;cursor:pointer
+}
+.screen .pagenav .homebtn.ir-stdback .ico{width:.9rem;height:.9rem;color:#2B2540}
+.screen .pagenav .homebtn.ir-stdback span{font:inherit}
+@media (min-width:900px){ .screen .pagenav .homebtn.ir-stdback{height:3.4rem!important;font-size:1.3rem!important;padding:0 1rem!important} }
+.screen.has-stdback .lesson-top{align-items:center}
+/* One return button: the extra bottom "Back" that only repeated it is hidden (a story keeps its page-back button). */
+.screen.has-stdback:not(:has(.activity.story)) .lesson-nav .menulink,
+.screen.has-stdback:not(:has(.activity.story)) .lesson-nav .ir-back{display:none}

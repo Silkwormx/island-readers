@@ -21,9 +21,12 @@ u41 = dict(
   blurb='UFLI glued sounds ang, ing, ong, ung.',
   focus=['ang', 'ing', 'ong', 'ung'], focusKind='glued', vowels='aiou', label='ng', keyword='king',
   meet=[
-    dict(who='zip', audio='u123_p_u41_m1', word='king', chips=['sang', 'sing', 'song', 'sung'], cap='n and g are glued together.', text='Sang. Sing. Song. Sung. The letters n and g are glued together at the end.'),
-    dict(who='frill', audio='u123_p_u41_m2', word='ring', chips=['bang', 'ring', 'long', 'hung'], cap='ang, ing, ong, ung.', text='Bang. Ring. Long. Hung. Read the glued sound as one chunk.'),
-    dict(who='zip', audio='u123_p_u41_m3', word='swing', chips=['swing', 'string', 'strong'], cap='Read the whole word.', text='Swing. String. Strong. Blend the first sounds, then read the glued sound.'),
+    dict(who='zip', mode='I do', audio='u123_p_u41_m1', word='king', chips=['king', 'ring', 'sing', 'long'], cap='n and g are glued. Together they say one sound.',
+         text='I do. Look at king. The letters n and g are glued together. Together they say this sound.', sounds=['audio/ng.mp3']),
+    dict(who='frill', mode='We do', audio='u123_p_u41_m2', big='ng', mouth='img/u4-mouth-ng.webp', chips=['wing', 'song', 'bang', 'hung'], cap='Hum it in your nose. Say it with me.',
+         text='We do. Put a finger on your nose and hum the sound with me.', sounds=['audio/ng.mp3']),
+    dict(who='zip', mode='We do', audio='u123_p_u41_m3', word='sing', chips=['sang', 'sing', 'song', 'sung'], cap='ang, ing, ong, ung. Then add s.',
+         text='A vowel goes in front of ng. Say each chunk with me. Then add s.', sounds=['audio/ang.mp3', 'audio/ing.mp3', 'audio/ong.mp3', 'audio/ung.mp3'])
   ],
   hear=[dict(word=w, choices=c) for w, c in [('king', ['king', 'kid', 'kit']), ('song', ['song', 'sock', 'sob']), ('ring', ['ring', 'rip', 'rim']),
                                               ('sang', ['sang', 'sing', 'sung']), ('hung', ['hung', 'hug', 'hang']), ('wing', ['wing', 'win', 'wig'])]],
@@ -51,9 +54,12 @@ u42 = dict(
   blurb='UFLI glued sounds ank, ink, onk, unk, then mix ng and nk.',
   focus=['ank', 'ink', 'onk', 'unk'], focusKind='glued', vowels='aiou', label='nk', keyword='skunk',
   meet=[
-    dict(who='zip', audio='u123_p_u42_m1', word='ink', chips=['ink', 'sink', 'pink', 'wink'], cap='n and k are glued together.', text='Ink. Sink. Pink. Wink. The letters n and k are glued together at the end.'),
-    dict(who='frill', audio='u123_p_u42_m2', word='sink', chips=['bank', 'honk', 'junk'], cap='ank, onk, unk.', text='Bank. Honk. Junk. Read the glued sound as one chunk.'),
-    dict(who='zip', audio='u123_p_u42_m3', word='skunk', chips=['skunk', 'trunk', 'stink', 'think'], cap='Read the whole word.', text='Skunk! Trunk! Stink! Think! Blend the first sounds, then read the glued sound.'),
+    dict(who='zip', mode='I do', audio='u123_p_u42_m1', word='ink', chips=['ink', 'sink', 'pink', 'wink'], cap='n and k are glued. Hum, then pop the k.',
+         text='I do. Look at ink. The letters n and k are glued together. Together they say this sound.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
+    dict(who='frill', mode='We do', audio='u123_p_u42_m2', big='nk', mouth='img/u4-mouth-nk.webp', chips=['bank', 'honk', 'junk', 'tank'], cap='Hum in your nose, then pop a little k.',
+         text='We do. Hum in your nose, then pop a little k. Say it with me.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
+    dict(who='zip', mode='We do', audio='u123_p_u42_m3', word='skunk', chips=['sank', 'sink', 'sunk', 'honk'], cap='Read the whole word.',
+         text='Now read the whole word. Sound out the start, then say the glued sound.', sounds=[])
   ],
   hear=[dict(word=w, choices=c) for w, c in [('sink', ['sink', 'sing', 'sick']), ('wink', ['wink', 'wing', 'win']), ('bank', ['bank', 'bang', 'back']),
                                               ('honk', ['honk', 'hunk', 'junk']), ('think', ['think', 'thing', 'thin']), ('pink', ['pink', 'pig', 'pin'])]],
@@ -77,6 +83,8 @@ u42 = dict(
 )
 data = {'units': {'4': {'name': 'Glued Sounds', 'sounds': 'ang \u00b7 ing \u00b7 ong \u00b7 ung \u00b7 ank \u00b7 ink \u00b7 onk \u00b7 unk'}}, 'lessons': [u41, u42]}
 for L in data['lessons']:
+    for m in L['meet']:
+        for f in m.get('sounds', []) + ([m['mouth']] if m.get('mouth') else []): assert os.path.exists(os.path.join(ROOT, f)), f
     for p in L['story']: assert os.path.exists(os.path.join(ROOT, p['img'])), p['img']; assert os.path.exists(os.path.join(ROOT, p['audio'])), p['audio']
     for w, src in L['pics'].items(): assert os.path.exists(os.path.join(ROOT, src)), src
 out = ('/* Unit 4 Glued Sounds (4.1 ng, 4.2 nk) for the gem trail. Built by tools/build_u4_data.py from data.js and data_nk.js. */\n'
@@ -86,7 +94,9 @@ words = set()
 for L in data['lessons']:
     for x in L['hear']: words |= set(x['choices'])
     words |= set(L['bellWords']) | {w for c in L['chains'] for w in c} | {b['word'] for b in L['build']} | {s['word'] for s in L['sort']} | set(L['pics'])
-    for m in L['meet']: words |= set(m['chips'])
+    for m in L['meet']:
+        words |= set(m['chips'])
+        if m.get('word'): words.add(m['word'])
 miss = sorted(w for w in words if not os.path.exists(os.path.join(ROOT, 'audio/w_' + w + '.mp3')))
 print('lessons', len(data['lessons']), 'missing word audio', miss)
 json.dump(miss, open('/tmp/u4_missing_words.json', 'w'))
