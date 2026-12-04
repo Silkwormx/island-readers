@@ -605,3 +605,13 @@
 .gt-clap { display: block; width: 14px; height: 14px; border-radius: 50%; background: #C95A10; }
 .gt-silente { position: relative; }
 .gt-syl2 { margin-left: .12em; }
+
+/* With the bottom Back hidden, the Next pill keeps a full 44px tap target. */
+.screen.has-stdback .lesson-nav .btn.next{min-height:44px}
+/* IR-29: phone song pages show more of the lyric list (the last line was hidden behind the fade). */
+@media (max-width:520px){
+  .gtrail[data-view="song"] .u11t-songplay{width:3.2rem;height:3.2rem}
+  .gtrail[data-view="song"] .u11t-songplay .ico{width:1.5rem;height:1.5rem}
+  .gtrail[data-view="song"] .u11t-lyric{font-size:clamp(1.02rem,3.15vh,1.45rem);line-height:1.2;padding:.04rem .15rem}
+  .gtrail[data-view="song"] .u11t-lyric.is-on{font-size:clamp(1.05rem,3.2vh,1.5rem)}
+}
