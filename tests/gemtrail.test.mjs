@@ -122,3 +122,18 @@ test('Unit 3 trail labels say digraph and sit under the map, never on the trail'
   assert.doesNotMatch(gt, /gt-stoplabel/);
 });
 
+test('Zip stands off the path and does not cover stones or Frill', () => {
+  assert.match(gt, /function standBeside\(/);
+  assert.match(gt, /function zipBox\(/);
+  assert.match(gt, /walk\(marker, list, from, Math.min\(here, STOPS.length\), view.scr, null, T\)/);
+  assert.match(css, /\.gt-marker\{width:2\.6rem;height:2\.6rem/);
+  assert.doesNotMatch(css, /\.gt-marker\{[^}]*margin-top:-1\.35rem/);
+  assert.match(gt, /frillPhone:/);
+  assert.match(gt, /frillWide:/);
+});
+
+test('Repeat and Next pills are centered under the stage', () => {
+  assert.match(css, /\.gtrail \.u11t-nav\{\s*justify-content:center/);
+  assert.doesNotMatch(css, /\.gtrail \.u11t-nav\{[^}]*justify-content:flex-start/);
+  assert.doesNotMatch(css, /padding-right:8\.6rem/);
+});

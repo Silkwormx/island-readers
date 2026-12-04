@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261204p'/);
+  assert.match(sw, /const CACHE = 'ir-20261204q'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -133,4 +133,18 @@ test('home Practice opens a unit picker and stays inside one unit', () => {
   assert.match(screens, /Games for this unit only/);
   assert.doesNotMatch(screens, /mixed practice across units/i);
   assert.match(gt, /href: \(L \? lessonBase : '#\/u' \+ T\.unit \+ '\/' \+ lessonsIn\(T\.unit\)\[0\]\.key\) \+ '\/practice'/);
+});
+
+test('picture and sentence and read and choose sit the picture up under the title', () => {
+  const css = read('u11trail.css');
+  assert.match(css, /no empty band/);
+  assert.match(css, /\[data-view="picsent"\] \.u11t-card\.u11t-picsent/);
+  assert.match(css, /justify-content:flex-start/);
+  assert.match(css, /max-height:36vh/);
+});
+
+test('short-a Repeat and Next pills are centered under the stage', () => {
+  assert.match(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:center/);
+  assert.doesNotMatch(css, /\.u11trail \.u11t-nav\{[^}]*justify-content:flex-start/);
+  assert.doesNotMatch(css, /padding:\.18rem 7\.4rem/);
 });

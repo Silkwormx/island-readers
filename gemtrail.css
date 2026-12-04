@@ -1,7 +1,7 @@
 /* Gem trails for Units 2 and up (js/gemtrail.js). Builds on u11trail.css; every unit sets --bell from its home map bell. */
 .screen.gtrail{--bell:#d93a2b;--bellDark:#8f1f16;--bellSoft:#fde3df}
 .screen.gtrail.gt-hasside{flex-direction:row}
-.gtrail .gt-main{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.gtrail .gt-main{position:relative;flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .gtrail .gt-main.gt-scroll{overflow:auto}
 
 /* Sidebar: Home, Trail, Practice, Library. Big, plain, always in the same place. */
@@ -89,8 +89,15 @@
 .gt-sway{transform-origin:50% 100%;animation:gt-sway 4s ease-in-out infinite}
 .gt-scenery.gt-idle{border-radius:0;transform-origin:50% 100%;animation:gt-breathe 3.2s ease-in-out infinite}
 @keyframes gt-breathe{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-100%) translateY(-3px) scale(1.01,.99)}}
-.gt-marker{width:4.4rem;height:4.4rem;margin-top:-1.35rem}
+.gt-marker{width:2.6rem;height:2.6rem;margin-top:0}
+.u11t-marker.gt-marker{width:2.6rem;height:2.6rem;margin-top:0}
 .gt-marker img{filter:none}
+@media (min-width:900px){
+  .gt-marker,.u11t-marker.gt-marker{width:3.6rem;height:3.4rem}
+}
+/* Stones stay above Zip so a near miss never hides a number. */
+.gtrail .u11t-stop,.gtrail .u11t-end{z-index:6}
+.gtrail .u11t-marker{z-index:4}
 @media (min-width:900px){
   .gtrail[data-view="map"] .u11t-mapwrap{width:min(100%,74rem)}
 }
@@ -301,13 +308,13 @@
   .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
 }
 
-/* Quiet Repeat and Next on gem-trail screens. Tucked in the bottom-left corner, soft outline.
-   Zip and Frill cheer from the bottom-right, so they never cover the title, picture, answers, or these buttons.
-   Repeat and Next stay visible for everyone. */
+/* Quiet Repeat and Next, centered in their own strip under the stage.
+   Zip and Frill cheer from the right, above this strip, so they never cover the buttons.
+   Repeat and Next stay visible for everyone, at least 44px, and sit above the phone tabs. */
 .gtrail .u11t-nav{
-  justify-content:flex-start;
+  justify-content:center;
   gap:.3rem;
-  padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
+  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
   background:transparent;
   pointer-events:none
 }
@@ -344,7 +351,7 @@
   top:auto!important;
   left:auto;
   right:.4rem;
-  bottom:calc(.25rem + env(safe-area-inset-bottom));
+  bottom:3.5rem;
   z-index:8;
   flex-direction:column-reverse;
   align-items:flex-end;
@@ -353,10 +360,9 @@
 .gtrail .gt-buddy img{height:clamp(4.4rem,12vh,5.8rem)!important}
 .gtrail .gt-buddy-say{margin-bottom:0;font-size:.95rem}
 @media (min-width:900px){
-  .gtrail .gt-buddy{right:.7rem;bottom:.35rem}
+  .gtrail .gt-buddy{right:.7rem;bottom:3.7rem}
   .gtrail .gt-buddy img{height:clamp(5rem,13vh,6.8rem)!important}
   .gtrail .gt-buddy-say{font-size:1.05rem}
-  .gtrail .u11t-nav{padding-right:8.6rem}
 }
 
 @media (max-width:899px){

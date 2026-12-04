@@ -37,6 +37,9 @@
       wideP: [[9, 86], [17, 62], [27, 86], [38, 62], [49, 86], [60, 64], [70, 88], [74, 66], [62, 50], [48, 40]],
       phoneP: [[16, 92], [46, 93], [76, 90], [50, 82], [22, 77], [22, 63], [46, 58], [24, 49], [46, 45], [58, 37]],
       scenery: [],
+      /* Painted Frill keep-out, percent of the map [x0, y0, x1, y1]. */
+      frillPhone: [58, 56, 90, 82],
+      frillWide: [72, 48, 99, 96],
       stopNames: { meet: 'Meet the sounds', yesno: 'Yes or no?' },
       intro: 'Unit 1. Short vowels. Tap Start.'
     },
@@ -53,6 +56,8 @@
       wideP: [[10, 90], [28, 88], [46, 88], [64, 86], [80, 88], [18, 74], [36, 66], [50, 56], [57, 44], [63, 34]],
       phoneP: [[18, 90], [48, 87], [80, 83], [70, 72], [40, 70], [18, 61], [34, 50], [62, 50], [40, 38], [52, 18]],
       scenery: [],
+      frillPhone: [54, 18, 96, 46],
+      frillWide: [70, 48, 99, 90],
       cheer: 'img/u2-cheer.webp', cheerPhone: 'img/u2-cheer-phone.webp',
       intro: 'Unit 2. Blends. Two sounds slide together. Tap Start.'
     },
@@ -67,6 +72,8 @@
       wideP: [[8, 88], [30, 92], [55, 92], [78, 86], [88, 64], [76, 44], [56, 36], [34, 42], [30, 64], [50, 58]],
       phoneP: [[16, 92], [46, 94], [78, 88], [86, 70], [76, 52], [52, 42], [26, 48], [22, 66], [44, 72], [51, 54]],
       scenery: [],
+      frillPhone: [0, 8, 34, 34],
+      frillWide: [72, 4, 99, 40],
       stopNames: { meet: 'Meet the digraph', yesno: 'Digraph or not?' },
       intro: 'Unit 3. Digraphs. Two letters make one sound. Tap Start.'
     }
@@ -323,8 +330,9 @@
     const b = h('div', { class: 'gt-buddy ' + (zip ? 'is-zip' : 'is-frill'), 'aria-hidden': 'true' },
       h('img', { src: zip ? ART.zipCheer : ART.frillCheer, alt: '' }),
       h('span', { class: 'gt-buddy-say' }, ['Yes!', 'Nice!', 'You got it!', 'Great!'][buddyTurn % 4]));
+    const host = screen.querySelector('.gt-main') || screen;
     screen.classList.add('gt-cheering');
-    screen.append(b);
+    host.append(b);
     setTimeout(() => { b.remove(); screen.classList.remove('gt-cheering'); }, 1500);
   }
 
@@ -446,10 +454,82 @@
     const u = 1 - t;
     return { x: u * u * u * s.a.x + 3 * u * u * t * s.c1.x + 3 * u * t * t * s.c2.x + t * t * t * s.b.x, y: u * u * u * s.a.y + 3 * u * u * t * s.c1.y + 3 * u * t * t * s.c2.y + t * t * t * s.b.y };
   }
-  function walk(marker, list, fromI, toI, scr, done) {
-    const place = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
-    if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(list[toI]); marker.classList.add('is-idle'); if (done) done(); return; }
-    const sg = segs(list);
+  /* Zip's feet go at this point; his body stands up from it (CSS translate -50%, -100%). */
+  function zipBox(feet, isWide) {
+    const w = isWide ? 5.2 : 11;
+    const h = isWide ? 8.6 : 10.5;
+    return { x0: feet.x - w / 2, y0: feet.y - h, x1: feet.x + w / 2, y1: feet.y };
+  }
+  function boxHit(a, b, pad) {
+    const p = pad || 0;
+    return a.x0 < b.x1 + p && a.x1 > b.x0 - p && a.y0 < b.y1 + p && a.y1 > b.y0 - p;
+  }
+  function standBeside(list, i, T, isWide) {
+    if (isWide == null) isWide = wide();
+    const p = list[i];
+    const r = isWide ? 3.4 : 4.6;
+    const pathR = isWide ? 4 : 5;
+    const stones = list.map((s) => ({ x0: s.x - r, y0: s.y - r, x1: s.x + r, y1: s.y + r }));
+    const fr = isWide ? T.frillWide : T.frillPhone;
+    const frill = fr && fr.length === 4 ? { x0: fr[0], y0: fr[1], x1: fr[2], y1: fr[3] } : null;
+    const samples = [];
+    segs(list).forEach((s) => { for (let t = 0; t <= 20; t++) samples.push(bez(s, t / 20)); });
+    function onBoard(b) { return b.x0 >= 1 && b.x1 <= 99 && b.y0 >= 1 && b.y1 <= 99; }
+    function hitsStone(b) { return stones.some((s) => boxHit(b, s, 0.2)); }
+    function hitsFrill(b) { return frill ? boxHit(b, frill, 0.6) : false; }
+    function hitsPath(b) {
+      for (let k = 0; k < samples.length; k++) {
+        const s = samples[k];
+        const cx = Math.max(b.x0, Math.min(s.x, b.x1));
+        const cy = Math.max(b.y0, Math.min(s.y, b.y1));
+        if ((cx - s.x) * (cx - s.x) + (cy - s.y) * (cy - s.y) < pathR * pathR) return true;
+      }
+      return false;
+    }
+    function clearance(b) {
+      let m = 99;
+      stones.forEach((s) => {
+        const cx = Math.max(b.x0, Math.min((s.x0 + s.x1) / 2, b.x1));
+        const cy = Math.max(b.y0, Math.min((s.y0 + s.y1) / 2, b.y1));
+        const dx = cx - (s.x0 + s.x1) / 2, dy = cy - (s.y0 + s.y1) / 2;
+        m = Math.min(m, Math.hypot(dx, dy) - r);
+      });
+      return m;
+    }
+    let best = null, bestScore = -1e9;
+    const dists = isWide ? [7, 8.5, 10, 12, 14, 16, 18] : [8, 10, 12, 14, 16, 18, 21];
+    for (let di = 0; di < dists.length; di++) {
+      const d = dists[di];
+      for (let a = 0; a < 24; a++) {
+        const rad = (a * Math.PI * 2) / 24;
+        const feet = { x: p.x + Math.cos(rad) * d, y: p.y + Math.sin(rad) * d };
+        const b = zipBox(feet, isWide);
+        if (!onBoard(b) || hitsStone(b) || hitsFrill(b) || hitsPath(b)) continue;
+        /* Prefer the closest clear stand so Zip stays by his stone. */
+        const score = -d * 8 + clearance(b);
+        if (score > bestScore) { bestScore = score; best = feet; }
+      }
+    }
+    if (best) return best;
+    /* Last resort: stay off stones and Frill, even if a little of the path is under a foot. */
+    for (let di = 0; di < dists.length; di++) {
+      const d = dists[di];
+      for (let a = 0; a < 24; a++) {
+        const rad = (a * Math.PI * 2) / 24;
+        const feet = { x: p.x + Math.cos(rad) * d, y: p.y + Math.sin(rad) * d };
+        const b = zipBox(feet, isWide);
+        if (!onBoard(b) || hitsStone(b) || hitsFrill(b)) continue;
+        return feet;
+      }
+    }
+    return p;
+  }
+  function walk(marker, list, fromI, toI, scr, done, T) {
+    const put = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
+    const place = (idx) => put(standBeside(list, idx, T));
+    if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
+    const spots = list.map((_, i) => standBeside(list, i, T));
+    const sg = segs(spots);
     const samples = [];
     for (let i = fromI; i < toI; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));
     marker.classList.add('is-walk');
@@ -459,11 +539,11 @@
       if (!scr.ok()) return;
       const u = Math.min(1, (now - t0) / ms);
       const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-      place(samples[Math.min(samples.length - 1, Math.round(e * (samples.length - 1)))]);
+      put(samples[Math.min(samples.length - 1, Math.round(e * (samples.length - 1)))]);
       if (u < 1) requestAnimationFrame(frame);
       else { marker.classList.remove('is-walk'); marker.classList.add('is-idle'); if (done) done(); }
     }
-    place(samples[0]);
+    put(samples[0]);
     requestAnimationFrame(frame);
   }
   function map(app, L) {
@@ -526,7 +606,7 @@
     const nowText = here >= STOPS.length ? 'Ring the ' + bellOne(T) + '.' : (here + 1) + '. ' + stopName(L, here);
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
-    walk(marker, list, from, Math.min(here, STOPS.length), view.scr);
+    walk(marker, list, from, Math.min(here, STOPS.length), view.scr, null, T);
     const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
     view.setReplay(say);
     setTimeout(() => { if (view.scr.ok()) say(); }, from != null ? 1500 : 300);
@@ -1115,6 +1195,7 @@
     books: books,
     spoken: spoken,
     themes: THEMES,
-    stops: STOPS
+    stops: STOPS,
+    standBeside: standBeside
   };
 })();

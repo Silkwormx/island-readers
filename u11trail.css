@@ -37,9 +37,9 @@
 /* Quiet Repeat and Next on every short-a screen, the same small pills as Unit 2.
    Repeat and Next stay visible for everyone. The nav strip does not steal taps. */
 .u11trail .u11t-nav{
-  flex:none;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
+  flex:none;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;
   gap:.3rem;width:100%;box-sizing:border-box;
-  padding:.18rem 7.4rem calc(.22rem + env(safe-area-inset-bottom)) .45rem;
+  padding:.18rem .45rem calc(.22rem + env(safe-area-inset-bottom));
   background:transparent;
   pointer-events:none
 }
@@ -97,7 +97,7 @@ body:not(.teach) .u11t-rec{display:none}
 .u11t-stop.is-locked .u11t-stop-face,.u11t-end.is-locked .u11t-stop-face{background:#E7E0D2;color:#6d6578;filter:saturate(.45)}
 .u11t-lock{width:1.05rem;height:1.05rem;display:block}
 .u11t-marker{
-  width:4.6rem;height:4.15rem;z-index:5;pointer-events:none;
+  width:2.6rem;height:2.6rem;z-index:4;pointer-events:none;
   transform:translate(-50%,-100%);transform-origin:50% 100%
 }
 .u11t-marker img{
@@ -281,7 +281,7 @@ body:not(.teach) .u11t-rec{display:none}
 @media (min-width:900px){
   .u11t-map{background-image:url("img/u11-forest-wide.jpg");background-position:center 60%}
   .u11t-celebrate{background-image:url("img/u11-forest-wide.jpg");background-position:center 55%}
-  .u11t-marker{width:6.4rem;height:5.6rem}
+  .u11t-marker{width:3.6rem;height:3.4rem}
   .u11t-card{width:min(100%,68rem);gap:.7rem}
   .u11t-choices{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:stretch;width:min(100%,68rem);gap:.9rem}
   .u11trail .acttitle{font-size:clamp(1.7rem,4.2vh,2.35rem);line-height:1.15;padding-bottom:.15rem}
@@ -517,3 +517,32 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-libblurb{display:block;font-weight:400}
 .gt-library .u11t-lib{width:min(100%,40rem);justify-content:flex-start;margin:0 auto}
 .gt-library .gt-main{padding:.6rem .8rem 1.2rem}
+
+/* Picture and sentence / Read and choose: bigger picture, tight under the title, no empty band.
+   Repeat and Next stay in their own strip below, never covered. */
+.u11trail[data-view="picsent"] .u11t-stage,
+.u11trail[data-view="fill"] .u11t-stage{
+  align-items:flex-start;padding-top:.1rem;padding-bottom:.1rem
+}
+.u11trail[data-view="picsent"] .u11t-card.u11t-picsent,
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent:has(.u11t-bigpic){
+  justify-content:flex-start;gap:.45rem;padding-top:.2rem;height:auto;max-height:100%
+}
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent:not(:has(.u11t-bigpic)){
+  justify-content:center;gap:.55rem;padding-top:.4rem
+}
+.u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+.u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{
+  flex:0 0 auto;width:auto;height:auto;max-width:min(100%,42rem);
+  max-height:min(38vh,20rem);object-fit:contain;background:transparent
+}
+@media (min-width:900px){
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{
+    flex:0 0 auto;max-height:min(40vh,22rem);max-width:min(86%,52rem)
+  }
+}
+@media (max-width:899px){
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{max-height:36vh;max-width:100%;width:auto;height:auto}
+}
