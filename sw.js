@@ -1,12 +1,18 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205ul2';
+const CACHE = 'ir-20261205ul3';
 const ASSETS = [
  "./index.html",
  "./unitlanding.css",
  "./js/unitlanding.js",
  "./js/landinglines.js",
+ "./img/u7-hero.webp",
+ "./img/u8-hero.webp",
+ "./img/u9-hero.webp",
+ "./img/u10-hero.webp",
+ "./img/u11-hero.webp",
+ "./img/u12-hero.webp",
  "./audio/ul_u1.mp3",
  "./audio/ul_u2.mp3",
  "./audio/ul_u3.mp3",
