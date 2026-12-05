@@ -696,8 +696,12 @@
        (tall, taller, tallest). Not the Unit 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     stairs: { label: 'staircase: along the bottom step, then up step by step to the bells', phone: [[18,84],[25,75],[30,66],[48,57],[60,50],[68,43],[62,35],[64,28],[72,22],[78,15]],
       wide: [[22,88],[40,86],[52,76],[58,68],[66,60],[72,52],[78,44],[84,35],[88,26],[91,16]] },
+    /* Unit 20: stepping stones hop all the way across the lagoon, then the path zigzags up the cliff to the pink bells
+       (a hockey stick: long and low, then a sharp climb). Not the 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
+    hopstones: { label: 'stepping-stone hop across the lagoon, then up the cliff to the bells', phone: [[20,94],[38,87],[56,79],[80,73],[78,64],[72,55],[74,45],[72,34],[74,23],[80,12]],
+      wide: [[10,93],[25,88],[39,85],[52,85],[64,84],[74,81],[85,74],[79,58],[85,42],[90,20]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
