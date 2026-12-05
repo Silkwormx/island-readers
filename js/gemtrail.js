@@ -8,8 +8,12 @@
 (function () {
   'use strict';
   const IR = window.IR;
-  const PACK = window.IR_DATA_U123;
-  if (!IR || !PACK) return;
+  const P123 = window.IR_DATA_U123;
+  if (!IR || !P123) return;
+  /* Unit 4 Glued Sounds (data_u4.js, IR-29) joins the same engine. Merged here only, so the
+     older Units 1 to 3 lists (library, skills, practice) do not change. */
+  const P4 = window.IR_DATA_U4;
+  const PACK = { units: Object.assign({}, P123.units, P4 ? P4.units : {}), lessons: P123.lessons.concat(P4 ? P4.lessons : []) };
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
@@ -76,13 +80,38 @@
       frillWide: [72, 4, 99, 40],
       stopNames: { meet: 'Meet the digraph', yesno: 'Digraph or not?' },
       intro: 'Unit 3. Digraphs. Two letters make one sound. Tap Start.'
+    },
+    4: {
+      unit: 4, name: 'Glued Sounds', sounds: 'ang \u00b7 ing \u00b7 ong \u00b7 ung \u00b7 ank \u00b7 ink \u00b7 onk \u00b7 unk',
+      bell: '#f08a1c', bellDark: '#9a4f08', bellSoft: '#fde8d2', bellName: 'orange', shape: 'bell',
+      bellImg: 'img/u4-bell.webp', opening: 'img/u4-opening.webp', endBig: true,
+      openingAlt: 'By the river Zip pulls the string on a big orange bell while Frill sings, and a wooden trunk sits on the bank.',
+      wide: 'img/u4-trail-wide.webp', phone: 'img/u4-trail-phone.webp', cheer: 'img/u4-cheer.webp', cheerPhone: 'img/u4-cheer-phone.webp',
+      path: { edge: '#5b3a1e', fill: '#f4dfae', dash: '#f08a1c' },
+      /* Two left-to-right passes over the riverbank grass, ending under the orange bells.
+         The phone path is three left-to-right rows. Both keep clear of Frill and the trunk. */
+      wideP: [[8, 90], [24, 91], [40, 90], [56, 91], [68, 92], [28, 74], [40, 67], [52, 64], [63, 62], [56, 47]],
+      phoneP: [[16, 91], [48, 92], [80, 90], [18, 77], [48, 76], [80, 75], [18, 62], [48, 61], [80, 59], [44, 46]],
+      scenery: [],
+      frillPhone: [62, 14, 96, 40],
+      frillWide: [72, 36, 95, 84],
+      stopNames: { meet: 'Meet the glued sound' },
+      intro: 'Unit 4. Glued sounds. Tap Start.'
     }
   };
   const LESSON_UNIT = {};
   PACK.lessons.forEach((L) => { if (THEMES[L.unit]) LESSON_UNIT[L.key] = L.unit; });
-  const KIND = { u11: 'short a', u12: 'short i and short o', u13: 'short u and short e', u14: 'floss', u21: 'l-blend', u22: 'r-blend', u23: 's-blend', u24: 'ending blend', u31: 'sh, ch, and th', u32: 'ck and wh' };
+  const KIND = { u11: 'short a', u12: 'short i and short o', u13: 'short u and short e', u14: 'floss', u21: 'l-blend', u22: 'r-blend', u23: 's-blend', u24: 'ending blend', u31: 'sh, ch, and th', u32: 'ck and wh', u41: 'glued sound', u42: 'glued sound' };
   /* Story questions: read aloud, every answer is a picture with its word. */
   const ASK = {
+    u41: [
+      { q: 'What hung on the long branch?', line: 'The big orange bell hung on a long branch.', choices: ['bell', 'ring', 'king'], answer: 'bell' },
+      { q: 'What did Frill swing on?', line: 'Frill swings up on a long string.', choices: ['string', 'king', 'wing'], answer: 'string' }
+    ],
+    u42: [
+      { q: 'What did Frill dig out of the trunk?', line: 'Frill digs out a duck. Honk, honk!', choices: ['duck', 'pen', 'skunk'], answer: 'duck' },
+      { q: 'What made the stink?', line: 'Out hops a skunk! Zip and Frill jump back.', choices: ['sock', 'skunk', 'duck'], answer: 'skunk' }
+    ],
     u21: [
       { q: 'What is up on the cliff?', line: 'Flap, flap! The flag is up on the cliff.', choices: ['flag', 'sled', 'plum'], answer: 'flag' },
       { q: 'What does Zip slip on?', line: 'Zip slips on a slug. Plop!', choices: ['slug', 'plug', 'clip'], answer: 'slug' }
@@ -120,6 +149,8 @@
       { q: 'What did Frill light?', line: 'Frill lit the lamp. They sat on a log and had a plum.', choices: ['lamp', 'plant', 'gift'], answer: 'lamp' }
     ]
   };
+  const NGHEAR_LINE = 'Do you hear this sound?';
+  const BLEND_LINE = 'Blend the sounds. Tap the picture.';
   const STOPS = [
     { id: 'meet', name: 'Meet the blend' },
     { id: 'hear', name: 'Hear and tap' },
@@ -153,6 +184,17 @@
     if (L && L.key === 'u13') {
       return [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1));
     }
+    if (L && L.key === 'u41') {
+      /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
+      return songStopFor(L, ['nghear', 'ngblend'], 'Sing and hear ng');
+    }
+    if (L && L.key === 'u42') {
+      return songStopFor(L, ['hear'], 'Sing and hear nk');
+    }
+    if (L && /^u(2[1-4]|3[12])$/.test(L.key)) {
+      /* IR-30: Units 2 and 3 get the song stop right after direct instruction; it keeps the lesson's Hear and tap game. */
+      return songStopFor(L, ['hear'], 'Sing and hear');
+    }
     if (L && L.key === 'u14') {
       return [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1));
     }
@@ -170,6 +212,7 @@
     if (L.focusKind === 'vowel') return 'Read the word. Tap its vowel.';
     if (L.focusKind === 'floss') return 'Read the word. Is it a floss word?';
     if (L.focusKind === 'digraph') return 'Read the word. Tap its digraph.';
+    if (L.focusKind === 'glued') return 'Read the word. Tap its glued sound.';
     return 'Read the word. Tap its blend.';
   }
   function lessonOf(key) { return PACK.lessons.filter((x) => x.key === key)[0]; }
@@ -374,6 +417,22 @@
     setTimeout(() => { if (b.parentNode) b.remove(); }, 1100);
   }
 
+  /* Teacher corner. Unit 4 keeps its own slides and packs from the first ng and nk lessons. */
+  const U4_TEACH = {
+    u41: { slides: '#/teachers/slides/ng', days: [1, 2, 3, 4, 5].map((n) => ({ label: 'Day ' + n })), files: [
+      { title: 'Daily practice sheets', href: 'teachers/ng/Lesson3.1_ng_Daily_Practice_Sheets.pdf' },
+      { title: 'Teacher pack', href: 'teachers/ng/Lesson3.1_ng_Teacher_Pack.pdf' },
+      { title: 'Slides (PowerPoint)', href: 'teachers/ng/Lesson3.1_ng_Week_Slides_v2.pptx' }] },
+    u42: { slides: '#/teachers/slides/nk', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), files: [
+      { title: 'Daily practice sheets', href: 'teachers/nk/Lesson3.2_nk_Daily_Practice_Sheets.pdf' },
+      { title: 'Teacher pack', href: 'teachers/nk/Lesson3.2_nk_Teacher_Pack.pdf' },
+      { title: 'Slides (PowerPoint)', href: 'teachers/nk/Lesson3.2_nk_Slide_Presentation.pptx' }] }
+  };
+  function teachOf(u, key) {
+    if (u === 4) return U4_TEACH[key] || { files: U4_TEACH.u41.files.concat(U4_TEACH.u42.files), hideSlides: true };
+    return IR.u123Teach ? IR.u123Teach(u, key) : {};
+  }
+
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
   function shell(app, L, o) {
     const T = themeOf(L);
@@ -409,7 +468,7 @@
     });
     const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
-    if (o.teach && IR.teacherBox && IR.u123Teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(IR.u123Teach(L.unit, L.key))));
+    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4)) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teachOf(L.unit, L.key))));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
       isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
@@ -433,6 +492,7 @@
 
   /* ---------- unit opening ---------- */
   function opening(app, u) {
+    if (!window.IR_GT_OLD_OPENING) { unitLandingFor(app, u); return; }
     const T = THEMES[u];
     const scr = IR.newScreen();
     const ls = lessonsIn(u);
@@ -449,13 +509,13 @@
       stones.append(b);
     });
     const review = h('button', { class: 'gt-stone gt-review', type: 'button' }, h('span', { class: 'gt-stone-n' }, '\u2605'), h('span', { class: 'gt-stone-t' }, h('b', null, 'Unit review'), h('span', null, 'Mixed games')));
-    review.addEventListener('click', () => { Snd.stop(); location.hash = '#/u' + u + '/review'; });
+    review.addEventListener('click', () => { Snd.stop(); location.hash = u === 4 ? '#/review3' : '#/u' + u + '/review'; });
     stones.append(review);
     const start = h('button', { class: 'gt-start', type: 'button' }, 'Start', icon('next'));
     start.addEventListener('click', () => { Snd.stop(); location.hash = base(next); });
     const spk = h('button', { class: 'u11t-spk gt-openspk', type: 'button', 'aria-label': 'Hear this' }, icon('speaker'));
     spk.addEventListener('click', () => sayText(T.intro));
-    const teach = IR.teacherBox && IR.u123Teach ? h('div', { class: 'gt-openteach' }, IR.teacherBox(IR.u123Teach(u, 'hub'))) : null;
+    const teach = IR.teacherBox && (IR.u123Teach || u === 4) ? h('div', { class: 'gt-openteach' }, IR.teacherBox(teachOf(u, 'hub'))) : null;
     const screen = h('div', { class: 'screen u11trail gtrail gt-open gt-hasside gt-u' + u, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
       sidebar(T, null, 'trail'),
       h('div', { class: 'gt-main' },
@@ -474,7 +534,90 @@
 
   /* ---------- trail map ---------- */
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
-  function pts(T) { return (wide() ? T.wideP : T.phoneP).map((p) => ({ x: p[0], y: p[1] })); }
+  /* The nine stops are stretched sideways so the trail runs across the painted scene (Justine, Dec 2026):
+     phone 10% to 90%, desktop 8% to 92%, so the path edge sits about 6 to 8% in from each side. Heights are unchanged.
+     A stop that would land on Frill's painted keep-out is held back beside it. The final bell keeps its own spot. */
+  function spread(list, T, isWide) {
+    const stops = list.slice(0, 9);
+    if (stops.length < 9) return list;
+    let lo = 1e9, hi = -1e9;
+    stops.forEach((p) => { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); });
+    if (hi - lo < 20) return list;
+    const A = isWide ? 8 : 10, B = isWide ? 92 : 90;
+    const fr = isWide ? T.frillWide : T.frillPhone;
+    const mx = isWide ? 6.5 : 10.5, my = isWide ? 7 : 6;
+    /* Rows beside Frill's painted spot get their own, shorter stretch that stops short of her. */
+    const inBandY = (p, ex) => fr && fr.length === 4 && p.y + my + (ex || 0) > fr[1] && p.y - my - (ex || 0) < fr[3];
+    const onLeft = (p) => p.x < (fr[0] + fr[2]) / 2;
+    const bandR = stops.filter((p) => inBandY(p) && onLeft(p)).map((p) => p.x);
+    const bandL = stops.filter((p) => inBandY(p) && !onLeft(p)).map((p) => p.x);
+    function place(p, ex) {
+      if (inBandY(p, ex)) {
+        if (onLeft(p)) {
+          const b = Math.min(B, fr[0] - mx - (ex || 0)), top = Math.max(lo + 1, ...bandR);
+          if (b - A >= 10) return Math.max(1, Math.min(99, A + (p.x - lo) * (b - A) / (top - lo)));
+        } else {
+          const a = Math.max(A, fr[2] + mx + (ex || 0)), bot = Math.min(hi - 1, ...bandL);
+          if (B - a >= 10) return Math.max(1, Math.min(99, B - (hi - p.x) * (B - a) / (hi - bot)));
+        }
+        return p.x;
+      }
+      return A + (p.x - lo) * (B - A) / (hi - lo);
+    }
+    const out = list.map((p, i) => (i < 9 ? { x: Math.round(place(p) * 10) / 10, y: p.y } : p));
+    if (list[9]) {
+      /* The big final bell moves with stop 9 so they keep the same gap, and keeps clear of Frill. */
+      let x = list[9].x + (out[8].x - list[8].x);
+      if (fr && fr.length === 4 && list[9].y + my + 3 > fr[1] && list[9].y - my - 3 < fr[3] && x + mx + 3 > fr[0] && x - mx - 3 < fr[2]) {
+        x = list[9].x < (fr[0] + fr[2]) / 2 ? Math.min(x, Math.max(list[9].x, fr[0] - mx - 3)) : Math.max(x, Math.min(list[9].x, fr[2] + mx + 3));
+      }
+      out[9] = { x: Math.round(Math.max(8, Math.min(92, x)) * 10) / 10, y: list[9].y };
+    }
+    return out;
+  }
+  /* Named trail shapes (Justine, Dec 2026: "all the trails should not look exactly the same").
+     Every shape keeps the same 9 stops in the same order plus the big bell, with stop 1 near the bottom.
+     TRAIL_OF maps a unit to its shape; a theme can also set its own  trail: 'name'.  Units 1 to 3 have their
+     own shapes too (roots W, cliff S, beach loop), stretched sideways from their old lists.
+     Tune a shape here: each point is [x%, y%] of the painted scene. IR.gtTrails exposes them for checking. */
+  const TRAILS = {
+    roots: { label: 'banyan roots W, with the big gong at the top', phone: [[10,92],[50,93],[90,90],[47.5,82],[16.6,77],[16.6,63],[43.1,58],[20.7,49],[48,45],[68,38]],
+      wide: [[8,86],[15.1,62],[23.9,86],[33.7,62],[43.4,86],[53.1,64],[62,88],[65.5,66],[54.9,50],[40.9,40]] },
+    cliff: { label: 'cliff-top winding S', phone: [[10,90],[48.7,87],[90,83],[77.1,72],[38.4,70],[10,61],[22.2,50],[43.5,50],[26.8,38],[38.8,18]],
+      wide: [[8,90],[24,91],[40,90],[56,91],[66,80],[52,66],[34,62],[16,54],[28,44],[44,37]] },
+    loop: { label: 'beach loop that curls round the driftwood bell', phone: [[10,92],[44.3,94],[80.9,88],[90,70],[78.6,52],[51.1,42],[21.4,48],[16.9,66],[42,72],[49,54]],
+      wide: [[8,88],[31.1,92],[57.4,92],[81.5,86],[92,64],[65.5,44],[48.6,36],[30,42],[31.1,64],[51.1,58]] },
+    wave: { label: 'river wave (two rolling bands)', phone: [[12,90],[34,83],[56,91],[80,85],[86,68],[62,62],[38,70],[16,60],[26,49],[46,44]],
+      wide: [[7,88],[21,80],[35,90],[49,82],[63,90],[67,70],[52,62],[36,70],[20,60],[9,48]] },
+    hill: { label: 'switchback hairpins up the hill', phone: [[12,92],[13,72],[18,52],[38,44],[42,64],[44,84],[64,90],[70,70],[76,50],[90,68]],
+      wide: [[7,88],[8,68],[12,50],[28,46],[29,66],[30,86],[48,90],[50,70],[53,50],[66,70]] },
+    pond: { label: 'shoreline C that curls round the bell', phone: [[88,92],[62,93],[36,92],[14,84],[10,68],[22,54],[46,46],[68,50],[86,62],[62,70]],
+      wide: [[70,90],[55,91],[40,90],[24,88],[9,76],[10,58],[23,46],[40,43],[58,46],[44,67]] },
+    esse: { label: 'big winding S, three bands', phone: [[14,92],[44,93],[74,89],[86,74],[66,65],[36,66],[14,56],[28,46],[52,44],[72,52]],
+      wide: [[8,90],[28,91],[50,90],[68,78],[50,64],[28,64],[10,56],[28,46],[48,44],[64,50]] },
+    spiral: { label: 'spiral curling in to the bell', phone: [[12,92],[46,93],[80,90],[88,70],[74,52],[42,48],[16,56],[20,74],[52,74],[50,60]],
+      wide: [[8,90],[24,92],[40,90],[56,91],[68,76],[60,54],[40,46],[18,50],[24,70],[46,68]] },
+    organic: { label: 'uneven, organic zigzag', phone: [[10,90],[36,80],[62,92],[88,80],[84,64],[56,70],[28,62],[12,50],[40,50],[66,52]],
+      wide: [[7,90],[20,78],[32,92],[46,80],[58,92],[68,74],[56,62],[42,52],[26,62],[12,50]] },
+    arch: { label: 'rainbow arch over the bell', phone: [[12,92],[10,76],[14,60],[30,48],[52,44],[74,50],[88,62],[88,78],[74,92],[48,72]],
+      wide: [[8,90],[7,72],[12,56],[26,46],[42,44],[58,48],[68,60],[68,76],[56,90],[38,72]] },
+    meander: { label: 'meander that starts on the far side', phone: [[84,92],[56,90],[26,86],[12,70],[34,62],[62,66],[86,56],[66,46],[38,44],[18,38]],
+      wide: [[68,90],[52,92],[36,90],[20,88],[8,76],[22,62],[40,66],[58,60],[67,50],[46,44]] },
+    lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
+      wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
+  };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake' };
+  function trailName(T) {
+    if (T && T.trail) return T.trail;
+    const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
+    return k ? TRAIL_OF[k] : null;
+  }
+  function pts(T) {
+    const isWide = wide();
+    const sh = TRAILS[trailName(T)];
+    if (sh) return (isWide ? sh.wide : sh.phone).map((p) => ({ x: p[0], y: p[1] }));
+    return spread((isWide ? T.wideP : T.phoneP).map((p) => ({ x: p[0], y: p[1] })), T, isWide);
+  }
   /* Smooth path through every stop (Catmull-Rom as cubic Bezier). */
   function segs(list) {
     const out = [];
@@ -792,6 +935,203 @@
     const punct = words[at].replace(/[A-Za-z]/g, '');
     return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim() };
   }
+  /* ---------- Song stop template ----------
+     Any lesson can get a song stop right after its direct instruction. Register a song config here (or from
+     another file with IR.gemTrail.registerSong) and list the lesson in songStopFor(). With src: null the page
+     shows the lyrics, a play button that waits, and "Song coming soon." until the MP3 is added. */
+  /* Marks the taught letter group in a lyric word: at the start (beginning blends, wh), at the end (ending blends, ck), or anywhere (sh, ch, th). */
+  function groupMarks(groups, where) {
+    return function (tok) {
+      const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+      if (bare.length < 3) return null;
+      for (let g = 0; g < groups.length; g++) {
+        const k = groups[g];
+        let i = -1;
+        if (where === 'start') i = bare.indexOf(k) === 0 ? 0 : -1;
+        else if (where === 'end') i = bare.length - k.length >= 2 && bare.endsWith(k) ? bare.length - k.length : -1;
+        else if (where === 'ckwh') i = k === 'wh' ? (bare.indexOf('wh') === 0 ? 0 : -1) : (bare.endsWith('ck') ? bare.length - 2 : -1);
+        else i = bare.indexOf(k);
+        if (i >= 0) { const m = {}; for (let j = 0; j < k.length; j++) m[i + j] = 1; return m; }
+      }
+      return null;
+    };
+  }
+  const SONG_REGISTRY = {
+  /* Lesson 4.1 ng: "The King Who Sang Ding-Dong". Justine makes the song in Suno.
+     Until the MP3 is in (audio/songs/u4_ng.mp3), src stays null: the lyrics show and the
+     play button waits. Line times are placeholders to set from the real song. */
+  u41: {
+    src: null,
+    cutEnd: null,
+    title: 'The King Who Sang Ding-Dong',
+    cover: { src: 'img/u41-song-cover.jpg', alt: 'A king sings on a swing by a gong and his crown pops up' },
+    letters: ['ng'],
+    pics: {
+      king: { src: 'img/u4pics/king.webp', alt: 'king' },
+      ring: { src: 'img/u4pics/ring.webp', alt: 'ring' },
+      swing: { src: 'img/u4pics/swing.webp', alt: 'swing' },
+      gong: { src: 'img/u1-gong.webp', alt: 'gong' }
+    },
+    lyrics: [
+      { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 0, pics: [] },
+      { text: 'Ring, sing, ding, dong, there it goes!', at: 4, pics: ['ring'] },
+      { text: 'The king had a ring and a long, long song,', at: 8, pics: ['king'] },
+      { text: 'He sang on a swing and he swung all day long! (/ng/!)', at: 12, pics: ['swing'] },
+      { text: 'Bang went the gong, and his crown went BOING! (/ng/!)', at: 16, pics: ['gong'] },
+      { text: '/ng/, /ng/, hum it in your nose! (/ng/, /ng/!)', at: 20, pics: [] },
+      { text: 'Ring, sing, ding, dong, there it goes!', at: 24, pics: [] },
+      { text: '/ng/, /ng/! Ding, dong! (Ding, dong!)', at: 28, pics: [] }
+    ],
+    marks(tok) {
+      const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+      const i = bare.indexOf('ng');
+      if (i < 0) return null;
+      const m = {}; m[i] = 1; m[i + 1] = 1;
+      return m;
+    }
+  },
+
+    /* Lesson 4.2 nk: "The Pink Skunk in the Trunk". Same placeholder rule as 4.1: src stays null until
+       Justine's MP3 is in (audio/songs/u4_nk.mp3). Lyrics: /workspace/ir-29-notes/unit4-nk-song-lyrics.md */
+    u42: {
+      src: null,
+      cutEnd: null,
+      title: 'The Pink Skunk in the Trunk',
+      cover: { src: 'img/u42-song-cover.jpg', alt: 'A pink skunk winks from a trunk beside a tank of pink ink' },
+      letters: ['nk'],
+      pics: {
+        skunk: { src: 'img/nk_c_skunk.webp', alt: 'skunk' },
+        trunk: { src: 'img/nk_c_trunk.webp', alt: 'trunk' },
+        ink: { src: 'img/u4pics/ink.webp', alt: 'ink' },
+        sink: { src: 'img/u4pics/sink.webp', alt: 'sink' }
+      },
+      lyrics: [
+        { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 0, pics: ['skunk'] },
+        { text: 'Wink, blink, think, sink, clunk!', at: 4, pics: ['sink'] },
+        { text: 'A skunk in a trunk drank a tank of pink ink,', at: 8, pics: ['trunk', 'ink'] },
+        { text: "Now he's a pink skunk and he can't help but wink! (/nk/!)", at: 12, pics: [] },
+        { text: '"I think I\'ll stay pink!" said the skunk in the trunk. (/nk/!)', at: 16, pics: [] },
+        { text: '/nk/, /nk/, the skunk went honk! (/nk/, /nk/!)', at: 20, pics: [] },
+        { text: 'Wink, blink, think, sink, clunk!', at: 24, pics: [] },
+        { text: '/nk/, /nk/! Honk, honk! (Honk, honk!)', at: 28, pics: [] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const i = bare.indexOf('nk');
+        if (i < 0) return null;
+        const m = {}; m[i] = 1; m[i + 1] = 1;
+        return m;
+      }
+    },
+    /* IR-30 Units 2 and 3 song stops (Dec 2026). Lyrics and Suno prompts: /workspace/ir-30-notes/unit2-songs.md and unit3-songs.md.
+       src stays null until Justine's MP3 is in, so the stop shows the lyrics and "Song coming soon." Line times are placeholders. */
+    u21: {
+      src: null, cutEnd: null, title: "The Slug Who Climbed the Cliff",
+      cover: { src: 'img/u21-song-cover.jpg', alt: 'A proud slug in a scarf sleds down a cliff waving a red flag' },
+      letters: ['bl', 'cl', 'fl', 'gl', 'pl', 'sl'],
+      pics: { cliff: { src: 'img/u2pics/cliff.webp', alt: 'cliff' }, flag: { src: 'img/u2pics/flag.webp', alt: 'flag' }, plum: { src: 'img/u2pics/plum.webp', alt: 'plum' }, sled: { src: 'img/u2pics/sled.webp', alt: 'sled' }, slug: { src: 'img/u2pics/slug.webp', alt: 'slug' } },
+      lyrics: [
+        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 0, pics: [] },
+        { text: "Two sounds glide, so blend them well! (Blend!)", at: 4, pics: [] },
+        { text: "A slug with a flag went up the cliff, (Slow!)", at: 8, pics: ['slug', 'flag', 'cliff'] },
+        { text: "He clung to a plum and he gave it a sniff, (Mmm!)", at: 12, pics: ['plum'] },
+        { text: "At the top he said, \"Flag planted. Plan complete!\" (Clap!)", at: 16, pics: [] },
+        { text: "Then he slid back down on a sled. So neat! (Whee!)", at: 20, pics: ['sled'] },
+        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 24, pics: [] },
+        { text: "Flag, clip, plum, sled! (/sl/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['bl', 'cl', 'fl', 'gl', 'pl', 'sl'], 'start')
+    },
+    u22: {
+      src: null, cutEnd: null, title: "The Crab Drum Band",
+      cover: { src: 'img/u22-song-cover.jpg', alt: 'A crab drums while a frog in a flowery dress plays a trumpet by a grill' },
+      letters: ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'],
+      pics: { crab: { src: 'img/u2pics/crab.webp', alt: 'crab' }, dress: { src: 'img/u2pics/dress.webp', alt: 'dress' }, drill: { src: 'img/u2pics/drill.webp', alt: 'drill' }, drum: { src: 'img/u2pics/drum.webp', alt: 'drum' }, frog: { src: 'img/u2pics/frog.webp', alt: 'frog' }, grill: { src: 'img/u2pics/grill.webp', alt: 'grill' }, grin: { src: 'img/u2pics/grin.webp', alt: 'grin' } },
+      lyrics: [
+        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 0, pics: [] },
+        { text: "Slide to the r and the word comes through! (Woo!)", at: 4, pics: [] },
+        { text: "A crab on a drum had a groove so grand, (Bam!)", at: 8, pics: ['crab', 'drum'] },
+        { text: "A frog in a dress joined the crab's brass band, (Toot!)", at: 12, pics: ['frog', 'dress'] },
+        { text: "The grill went sizzle, the drill went brrr, (Brrr!)", at: 16, pics: ['grill', 'drill'] },
+        { text: "And the crowd all grinned and yelled, \"Encore!\" (Encore!)", at: 20, pics: ['grin'] },
+        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 24, pics: [] },
+        { text: "Crab, drum, frog, grin! (/gr/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'], 'start')
+    },
+    u23: {
+      src: null, cutEnd: null, title: "Stunt Snail",
+      cover: { src: 'img/u23-song-cover.jpg', alt: 'A snail in sunglasses spins on a skateboard as his snack spills' },
+      letters: ['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'],
+      pics: { skip: { src: 'img/u2pics/skip.webp', alt: 'skip' }, sniff: { src: 'img/u2pics/sniff.webp', alt: 'sniff' }, spill: { src: 'img/u2pics/spill.webp', alt: 'spill' }, spin: { src: 'img/u2pics/spin.webp', alt: 'spin' }, step: { src: 'img/u2pics/step.webp', alt: 'step' }, swim: { src: 'img/u2pics/swim.webp', alt: 'swim' } },
+      lyrics: [
+        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 0, pics: [] },
+        { text: "Start with the s, then slide on through! (Slide!)", at: 4, pics: [] },
+        { text: "A snail on a skateboard did a spin, (Spin!)", at: 8, pics: ['spin'] },
+        { text: "He swam a lap with a smug little grin, (Splash!)", at: 12, pics: ['swim'] },
+        { text: "He skipped a step and he spilled his snack, (Oops!)", at: 16, pics: ['skip', 'step', 'spill'] },
+        { text: "He sniffed and said, \"Stunt!\" and he skated back. (Swoosh!)", at: 20, pics: ['sniff'] },
+        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 24, pics: [] },
+        { text: "Spin, swim, skip, step! (/st/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'], 'start')
+    },
+    u24: {
+      src: null, cutEnd: null, title: "The Raft Trip Shanty",
+      cover: { src: 'img/u24-song-cover.jpg', alt: 'Two kids cheer on a tiny raft piled high with a tent, a lamp, a gift and a laughing mask' },
+      letters: ['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'],
+      pics: { desk: { src: 'img/u2pics/desk.webp', alt: 'desk' }, gift: { src: 'img/u2pics/gift.webp', alt: 'gift' }, hand: { src: 'img/u2pics/hand.webp', alt: 'hand' }, lamp: { src: 'img/u2pics/lamp.webp', alt: 'lamp' }, mask: { src: 'img/u2pics/mask.webp', alt: 'mask' }, raft: { src: 'img/u2pics/raft.webp', alt: 'raft' }, tent: { src: 'img/u2pics/tent.webp', alt: 'tent' } },
+      lyrics: [
+        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 0, pics: [] },
+        { text: "The blend is at the end, so hold it tight! (Tight!)", at: 4, pics: [] },
+        { text: "We packed a tent and a lamp on a raft, (Heave!)", at: 8, pics: ['tent', 'lamp', 'raft'] },
+        { text: "A gift, a desk, and a mask that laughed, (Ha!)", at: 12, pics: ['gift', 'desk', 'mask'] },
+        { text: "The wind blew west and the raft went fast, (Whoosh!)", at: 16, pics: [] },
+        { text: "We camped on the sand and we slept at last. (Yawn!)", at: 20, pics: ['hand'] },
+        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 24, pics: [] },
+        { text: "Tent, lamp, raft, gift! (/ft/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'], 'end')
+    },
+    u31: {
+      src: null, cutEnd: null, title: "The Chef on the Ship",
+      cover: { src: 'img/u31-song-cover.jpg', alt: 'A ship chef dances the cha-cha with a fluffy moth, holding up a fish dish' },
+      letters: ['sh', 'ch', 'th'],
+      pics: { bath: { src: 'img/u3pics/bath.webp', alt: 'bath' }, dish: { src: 'img/u3pics/dish.webp', alt: 'dish' }, fish: { src: 'img/u3pics/fish.webp', alt: 'fish' }, moth: { src: 'img/u3pics/moth.webp', alt: 'moth' }, shell: { src: 'img/u3pics/shell.webp', alt: 'shell' }, ship: { src: 'img/u3pics/ship.webp', alt: 'ship' } },
+      lyrics: [
+        { text: "/sh/, /ch/, /th/: two letters, one sound! (/sh/!)", at: 0, pics: [] },
+        { text: "Shush, chop, think, pass it around! (/th/!)", at: 4, pics: [] },
+        { text: "A chef on a ship made a dish of fish, (Sizzle!)", at: 8, pics: ['ship', 'fish', 'dish'] },
+        { text: "A moth took a bath in the chef's best dish, (Splish!)", at: 12, pics: ['moth', 'bath'] },
+        { text: "The chef said, \"Shoo!\" and the moth said, \"Thanks!\" (Thanks!)", at: 16, pics: [] },
+        { text: "Then they did the cha-cha across the planks. (Cha-cha!)", at: 20, pics: ['shell'] },
+        { text: "/sh/, /ch/, /th/: two letters, one sound! (/sh/!)", at: 24, pics: [] },
+        { text: "Ship, chin, bath, moth! (/th/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['sh', 'ch', 'th'], 'any')
+    },
+    u32: {
+      src: null, cutEnd: null, title: "Which Clock Is Quacking?",
+      cover: { src: 'img/u32-song-cover.jpg', alt: 'A duck in one sock stares at a hopping, whistling clock' },
+      letters: ['ck', 'wh'],
+      pics: { clock: { src: 'img/u3pics/clock.webp', alt: 'clock' }, duck: { src: 'img/u3pics/duck.webp', alt: 'duck' }, rock: { src: 'img/u3pics/rock.webp', alt: 'rock' }, sack: { src: 'img/u3pics/sack.webp', alt: 'sack' }, sock: { src: 'img/u3pics/sock.webp', alt: 'sock' } },
+      lyrics: [
+        { text: "/k/ at the end is c-k: tick, tock! (Tick, tock!)", at: 0, pics: [] },
+        { text: "/w/ at the start is w-h: which clock? (Which?)", at: 4, pics: [] },
+        { text: "A duck in a sock had a whopping big clock, (Tick!)", at: 8, pics: ['duck', 'sock', 'clock'] },
+        { text: "It went whirr, then click, then it hopped on a rock, (Click!)", at: 12, pics: ['rock'] },
+        { text: "\"Which way is lunch?\" said the duck with a quack, (Quack!)", at: 16, pics: [] },
+        { text: "The clock just ticked and it whistled back. (Wheee!)", at: 20, pics: ['sack'] },
+        { text: "/k/ at the end is c-k: tick, tock! (Tick, tock!)", at: 24, pics: [] },
+        { text: "Duck, sock, whip, which! (/w/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['ck', 'wh'], 'ckwh')
+    },
+  };
+  function songStopFor(L, extraBeats, name) {
+    /* meet (direct instruction) first, then ONE song stop that may carry the lesson's ear games, then the rest of the usual stops. */
+    return [Object.assign({ beats: ['meet'] }, STOPS[0]), { id: 'song', name: name || 'Sing the song', beats: ['song'].concat(extraBeats || []) }].concat(STOPS.slice(2));
+  }
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
@@ -914,7 +1254,7 @@
           }
         }
       };
-      const cfg = SONGS[key];
+      const cfg = SONGS[key] || SONG_REGISTRY[key];
       if (!cfg) return;
       const SONG_SRC = cfg.src;
       const CUT_END = cfg.cutEnd == null ? Infinity : cfg.cutEnd;
@@ -926,7 +1266,7 @@
           if (!tok) return;
           if (/^\s+$/.test(tok)) { box.append(tok); return; }
           const word = h('span', { class: 'u11t-lw' });
-          const slash = /\/[aeiouAEIOU]\//g;
+          const slash = /\/(?:[aeiouAEIOU]|ng|nk)\//g;
           let last = 0;
           let m;
           let hadSlash = false;
@@ -970,10 +1310,11 @@
         onNext() { ctx.next(); },
         onBack() { ctx.prev(); }
       });
-      const audio = new Audio(SONG_SRC);
-      audio.preload = 'auto';
+      /* No song file yet: never request one, show the lyrics and say the song is coming. */
+      const audio = SONG_SRC ? new Audio(SONG_SRC) : new Audio();
+      if (SONG_SRC) audio.preload = 'auto';
       audio.setAttribute('playsinline', '');
-      let available = true;
+      let available = !!SONG_SRC;
       let playing = false;
       const origStop = Snd.stop.bind(Snd);
       let hooked = true;
@@ -994,7 +1335,7 @@
         if (!view.scr.ok()) { clearInterval(watch); unhook(); }
       }, 300);
       const playBtn = h('button', { class: 'u11t-songplay', type: 'button', 'aria-label': 'Play song' }, icon('play'));
-      const status = h('p', { class: 'u11t-songstatus' }, '');
+      const status = h('p', { class: 'u11t-songstatus' }, SONG_SRC ? '' : 'Song coming soon.');
       const lyricBox = h('div', { class: 'u11t-lyrics', 'aria-live': 'polite' });
       const lyricScroll = h('div', { class: 'u11t-lyricsscroll' });
       lyricBox.append(lyricScroll);
@@ -1269,6 +1610,92 @@
       round();
     },
 
+    /* Lesson 4.1 ear games (phonemic awareness, no reading): pictures and sounds only.
+       Do you hear /ng/? then Blend the sounds. Directions play on the first question only. */
+    nghear(ctx) {
+      const L = ctx.L;
+      const PICS = {
+        king: 'img/u4pics/king.webp', ring: 'img/u4pics/ring.webp', wing: 'img/u4pics/wing.webp', swing: 'img/u4pics/swing.webp', sing: 'img/u4pics/sing.webp',
+        pin: 'foundation/img/story/single-pin.jpg', sun: 'foundation/img/objects/sun.jpg', pig: 'img/u1pics/pig.webp', cat: 'img/u1pics/cat.webp'
+      };
+      const items = shuffle(['king', 'ring', 'wing', 'swing'].map((w) => ({ word: w, answer: 'yes' }))
+        .concat(['pin', 'sun', 'pig', 'cat'].map((w) => ({ word: w, answer: 'no' }))));
+      const NG = 'audio/ng.mp3';
+      const intro = () => sayText(NGHEAR_LINE).then(() => Snd.play(NG));
+      playRounds(ctx, {
+        title: 'Sound check: yes or no', view: 'nghear', items: items,
+        speak(item, first) {
+          if (first) return intro().then(() => (IR.sleep ? IR.sleep(300) : null)).then(() => sayText(item.word));
+          return sayText(item.word);
+        },
+        after(item) { return sayText(item.word); },
+        hint(item) { return cueWord(item.word); },
+        hintText(item) { return item.answer === 'yes' ? 'Yes, ' + item.word + ' has /ng/.' : 'No /ng/ in ' + item.word + '.'; },
+        yesText(item) { return item.answer === 'yes' ? 'Yes! ' + item.word : 'Right, no /ng/ in ' + item.word + '.'; },
+        render(item, status, hit) {
+          const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-w': 'yes', 'aria-label': '1. Yes' }, badge(1), 'Yes');
+          const no = h('button', { class: 'u11t-no', type: 'button', 'data-w': 'no', 'aria-label': '2. No' }, badge(2), 'No');
+          yes.addEventListener('click', () => hit(item.answer === 'yes', yes));
+          no.addEventListener('click', () => hit(item.answer === 'no', no));
+          return h('div', { class: 'u11t-card gt-earcard' },
+            h('img', { class: 'u11t-pic u11t-bigpic gt-earpic', src: PICS[item.word], alt: item.word }),
+            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.word), 'Hear the word'),
+              h('p', { class: 'u11t-prompt' }, 'Do you hear ', h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, '/ng/'), '?')),
+            h('div', { class: 'u11t-yn' }, yes, no));
+        }
+      });
+    },
+    ngblend(ctx) {
+      const PICS = {
+        king: 'img/u4pics/king.webp', sing: 'img/u4pics/sing.webp',
+        sun: 'foundation/img/objects/sun.jpg', pin: 'foundation/img/story/single-pin.jpg'
+      };
+      const PH = (x) => (x === 'ng' ? 'audio/ng.mp3' : 'audio/phonemes/' + x + '.mp3');
+      const ROUNDS = [
+        { answer: 'king', sounds: ['k', 'i', 'ng'], choices: ['king', 'sing', 'pin'] },
+        { answer: 'sun', sounds: ['s', 'u', 'n'], choices: ['sun', 'sing', 'pin'] },
+        { answer: 'sing', sounds: ['s', 'i', 'ng'], choices: ['sing', 'king', 'sun'] },
+        { answer: 'pin', sounds: ['p', 'i', 'n'], choices: ['pin', 'king', 'sun'] }
+      ].map((r) => Object.assign({}, r, { choices: shuffle(r.choices.slice()) }));
+      let dotsEl = null;
+      function sayParts(item) {
+        const dots = dotsEl ? Array.from(dotsEl.children) : [];
+        dots.forEach((d) => d.classList.remove('is-on'));
+        let p = Promise.resolve();
+        item.sounds.forEach((x, n) => {
+          p = p.then(() => {
+            if (dots[n]) dots[n].classList.add('is-on');
+            return whenDone(Snd.play(PH(x)), 1400);
+          }).then(() => (IR.sleep ? IR.sleep(380) : null));
+        });
+        return p;
+      }
+      playRounds(ctx, {
+        title: 'Blend and find', view: 'ngblend', items: ROUNDS,
+        speak(item, first) {
+          if (first) return sayText(BLEND_LINE).then(() => sayParts(item));
+          return sayParts(item);
+        },
+        after(item) { return sayText(item.answer); },
+        hint(item) { return sayParts(item).then(() => sayText(item.answer)); },
+        hintText(item) { return item.answer; },
+        yesText(item) { return 'Yes! ' + item.answer; },
+        render(item, status, hit) {
+          dotsEl = h('div', { class: 'gt-sounddots', 'aria-hidden': 'true' }, ...item.sounds.map(() => h('i', { class: 'gt-sounddot' })));
+          const row = h('div', { class: 'u11t-choices u11t-sort u11t-askrow gt-picrow' });
+          item.choices.forEach((w, n) => {
+            const b = h('button', { class: 'u11t-choice u11t-sortbtn gt-picchoice', type: 'button', 'data-n': String(n + 1), 'data-w': w, 'aria-label': (n + 1) + '. ' + w },
+              badge(n + 1), h('img', { class: 'u11t-pic', src: PICS[w], alt: '' }));
+            b.addEventListener('click', () => hit(w === item.answer, b));
+            row.append(b);
+          });
+          return h('div', { class: 'u11t-card gt-earcard' },
+            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayParts(item), 'Hear the sounds again'), h('p', { class: 'u11t-prompt' }, 'Blend the sounds. Tap the picture.')),
+            dotsEl, row);
+        }
+      });
+    },
+
     meet(ctx) {
       const L = ctx.L;
       let k = 0;
@@ -1286,13 +1713,21 @@
           b.addEventListener('click', () => { b.classList.remove('gt-pop'); void b.offsetWidth; b.classList.add('gt-pop'); sayText(c); });
           chips.append(b);
         });
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
+        /* Direct instruction (digraph style): the picture, the big letters, a short caption, and model words.
+           Unit 4 adds a painted mouth picture (m.mouth) and I do / We do tags. */
+        const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
+        const bigEl = m.big
+          ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big))
+          : h('p', { class: 'u11t-letter gt-big' }, wordNode(m.word, L));
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (m.mode ? ' gt-hasmode' : '') },
           h('div', { class: 'u11t-conceptrow' },
             h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
-            h('div', { class: 'gt-meetword' }, pic(m.word, 'u11t-pic gt-meetpic'), h('p', { class: 'u11t-letter gt-big' }, wordNode(m.word, L)))),
+            h('div', { class: 'gt-meetword' }, picEl, bigEl)),
+          m.mode ? h('span', { class: 'gt-modetag' }, m.mode) : null,
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
-        const play = () => Snd.play('audio/u123_p_' + L.key + '_m' + (k + 1) + '.mp3');
+        /* The teaching line, then the real recorded sound clips (never a computer voice for a sound). */
+        const play = () => Snd.seq(['audio/' + m.audio + '.mp3'].concat(m.sounds || []), 420);
         view.setReplay(play);
         play().then(() => { if (view.scr.ok()) view.glowNext(); });
       }
@@ -1334,7 +1769,7 @@
         function drawTiles() {
           row.innerHTML = '';
           shuffle(parts[step].slice()).forEach((t, n) => {
-            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && L.focusKind === 'endblend' ? 'gt-chunk' : '' }, t));
+            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued') ? 'gt-chunk' : '' }, t));
             tile.addEventListener('click', () => {
               if (locked) return;
               if (t !== parts[step][0]) {
@@ -1349,7 +1784,7 @@
               const slot = slots.children[step];
               slot.textContent = t;
               slot.classList.add('is-in');
-              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && L.focusKind === 'endblend')) slot.style.color = FOCUS;
+              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued'))) slot.style.color = FOCUS;
               step++;
               if (step < 2) { drawTiles(); return; }
               locked = true;
@@ -1450,9 +1885,15 @@
         yesText(item) { return item.text; },
         render(item, status, hit) {
           const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), ' ', h('span', { class: 'gt-blank' }, '\u00a0'), item.punct, ' ', wordNode(item.after, L, { sentence: true }));
-          return h('div', { class: 'u11t-card u11t-picsent' }, pic(item.answer, 'u11t-pic u11t-bigpic'), line,
+          /* The answer's picture stays hidden (a ? card) until the right word is tapped, so it cannot give the answer away. */
+          const ap = pic(item.answer, 'u11t-pic u11t-bigpic');
+          const frame = ap ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, ap) : null;
+          return h('div', { class: 'u11t-card u11t-picsent' }, frame, line,
             choiceRow(L, item.choices, (w, b) => {
-              if (w === item.answer) { const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); } }
+              if (w === item.answer) {
+                const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); }
+                if (frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
+              }
               hit(w === item.answer, b);
             }), status);
         }
@@ -1506,7 +1947,9 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line' }, wordNode(p.text, L, { sentence: true }))));
-      const play = () => (IR.readPage ? IR.readPage('audio/' + L.key + '_s_' + (i + 1) + '.mp3') : Snd.play('audio/' + L.key + '_s_' + (i + 1) + '.mp3'));
+      /* Unit 4 pages keep their first recordings (p.audio). */
+      const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
+      const play = () => (IR.readPage ? IR.readPage(src) : Snd.play(src));
       view.setReplay(play);
       Promise.resolve(play()).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
@@ -1674,18 +2117,29 @@
       });
       bells.append(b);
     });
-    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, cheerBg, h('p', { class: 'u11t-prompt' }, introLine), bells, cheer));
+    /* Unit 4's phone art has open grass in the middle, so the big orange bell stands there until the cheer. */
+    const bigBell = T.endBig ? h('img', { class: 'gt-endbig', src: T.bellImg, alt: '' }) : null;
+    view.stage.append(h('div', { class: 'u11t-card u11t-endcard gt-endcard', style: bgVars(T) }, cheerBg, bigBell, h('p', { class: 'u11t-prompt' }, introLine), bells, cheer));
     const intro = () => sayText(introLine);
     view.setReplay(intro);
     intro();
   }
 
+  /* The same Back to Unit pill as the trail map (used on the Practice list, which has no trail header). */
+  function unitBackPill(L) {
+    const b = h('button', { class: 'u11t-unit gt-practice-back', type: 'button', 'aria-label': 'Back to Unit' }, icon('back'), 'Back to Unit');
+    b.addEventListener('click', () => { Snd.stop(); location.hash = '#/u' + L.unit; });
+    return b;
+  }
   /* ---------- Practice tab: the games that were already built ---------- */
   function practice(app, L) {
     const T = themeOf(L);
     IR.newScreen();
     const steps = (IR.u123SkillSteps ? IR.u123SkillSteps() : []).filter((x) => x.key === L.key)[0];
-    const games = steps ? steps.steps.filter((s) => s.group === 'activities').map((s) => ({ id: s.id, title: s.title, href: base(L) + '/practice/' + s.id, min: 3 })) : [];
+    let games = steps ? steps.steps.filter((s) => s.group === 'activities').map((s) => ({ id: s.id, title: s.title, href: base(L) + '/practice/' + s.id, min: 3 })) : [];
+    /* Unit 4: the games already built for ng (#/lesson/N) and nk (#/nk/id) stay here. */
+    if (L.key === 'u41') games = (IR.LESSONS || []).map((x, n) => ({ id: x.id, title: x.title, href: '#/lesson/' + (n + 1), min: 3 })).filter((x) => x.id !== 'intro' && x.id !== 'listen');
+    if (L.key === 'u42') games = ((IR.nk && IR.nk.steps) || []).filter((x) => x.group === 'activities' || x.group === 'extra').map((x) => ({ id: x.id, title: x.title, href: '#/nk/' + x.id, min: 3 }));
     const tabs = h('div', { class: 'gt-lessontabs' });
     lessonsIn(L.unit).forEach((x) => {
       const b = h('button', { class: 'gt-ltab' + (x.key === L.key ? ' is-here' : ''), type: 'button' }, 'Lesson ' + IR.kidLesson(x.n) + ' \u00b7 ' + x.name);
@@ -1695,7 +2149,7 @@
     const screen = h('div', { class: 'screen u11trail gtrail gt-practice gt-hasside gt-u' + T.unit, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
       sidebar(T, L, 'practice'),
       h('div', { class: 'gt-main gt-scroll' },
-        h('div', { class: 'gt-practop' }, unitBadge(T, true), h('h1', null, 'Practice'), h('p', null, 'Extra games for this lesson. Play any time.')),
+        h('div', { class: 'gt-practop' }, unitBackPill(L), unitBadge(T, true), h('h1', null, 'Practice'), h('p', null, 'Extra games for this lesson. Play any time.')),
         tabs,
         h('div', { class: 'unitA stepage gt-modebar' }, IR.modeBar ? IR.modeBar({ lesson: false, games: games }) : null)));
     app.append(screen);
@@ -1717,6 +2171,7 @@
     const out = new Set(['Tap the next stop on the trail.', 'Ring the bell!', 'Ring the gong!', 'Tap the word that names the picture.', 'Tap the word you hear.', 'Build the word you hear.', 'Change one sound.',
       'Read the word. Tap its blend.',
       'Read the word. Tap its vowel.', 'Read the word. Is it a floss word?', 'Read the word. Tap its digraph.',
+      'Read the word. Tap its glued sound.', NGHEAR_LINE, BLEND_LINE,
       'Read each word out loud. Then tap its gong to check.',
       'Read each word out loud. Then tap its bell to check.',
       'You got all the gems! Tap each gong and read its word.',
@@ -1734,8 +2189,78 @@
     return Array.from(out);
   }
 
+  /* Shared unit landing page (the first screen when a unit opens). It is the Silent e unit page layout (js/u5.js unitHub):
+     Home top left, "Unit N" + unit name, Printables / teacher box, then big lesson cards with an "Open lesson" button and a
+     Unit Review card. Any unit can call IR.unitLanding(app, { unit, name, lessons, review, teach, extra }).
+     lessons: [{ n, key, title, href, img, note, done, total }]. Everything after this page is the Unit 1 gem trail. */
+  /* Layouts are swappable: register another with IR.unitLandingLayouts.name = function (app, cfg) {...} and set
+     IR.unitLandingLayout = 'name'. The pending choice (Unit 1 hero, silent e, or a blend) only changes this one function. */
+  IR.unitLandingLayouts = IR.unitLandingLayouts || {};
+  IR.unitLanding = function (app, cfg) {
+    const alt = IR.unitLandingLayouts[IR.unitLandingLayout];
+    if (alt) { alt(app, cfg); return; }
+    IR.newScreen();
+    const cards = cfg.lessons.map((c) => ({
+      pick: true,
+      kicker: 'Lesson ' + IR.kidLesson(c.n),
+      title: c.title,
+      href: c.href,
+      img: c.img,
+      alt: c.alt || c.title,
+      note: c.note || '',
+      stars: c.total ? { done: c.done || 0, total: c.total } : null,
+      goLabel: 'Open lesson'
+    }));
+    if (cfg.review) {
+      cards.push({ pick: true, kicker: 'Unit Review', title: 'Mixed games', href: cfg.review, img: IR.pickerScene.review, alt: 'Zip and Frill', note: 'Words from every lesson', goLabel: 'Open review' });
+    }
+    app.append(h('div', { class: 'screen trailscreen unitpage unitA u5menu stepage ngpreview lessonpick unitlanding gt-ul-' + cfg.unit + (cfg.cls ? ' ' + cfg.cls : '') },
+      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit ' + cfg.unit), cfg.name), cfg.teach ? IR.teacherBox(cfg.teach) : null),
+      IR.modeBar({ lesson: cards })));
+    if (IR.teach) IR.teach.sync();
+  };
+
+  /* Landing for the gem trail units (1 to 4): the lesson cards carry the gem count from the trail. */
+  function unitLandingFor(app, u) {
+    const T = THEMES[u];
+    const SCENE = { u41: 'img/pick_ng.webp', u42: 'img/pick_nk.webp' };
+    const lessons = lessonsIn(u).map((L) => ({
+      n: L.n, key: L.key,
+      title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : L.name,
+      href: '#/u' + u + '/' + L.key,
+      img: IR.pickerScene[L.key] || SCENE[L.key],
+      alt: L.storyTitle || L.name,
+      note: L.storyTitle || '',
+      done: gemsOf(L).length, total: STOPS.length
+    }));
+    IR.unitLanding(app, { unit: u, name: T.name, lessons: lessons, review: '#/u' + u + '/review', teach: teachOf(u, 'hub'), cls: u === 4 ? 'u4lessons gt-u4' : '' });
+  }
+  function unit4Hub(app) { unitLandingFor(app, 4); }
+
+  /* Unit 4 has no older u-route, so the gem trail answers #/u4 itself (js/screens.js calls this first). */
+  function route4(hash, app) {
+    const m = /^#\/u4(?:\/(.*))?$/.exec(hash);
+    if (!m) return false;
+    const rest = (m[1] || '').replace(/\/$/, '');
+    if (!rest) { unit4Hub(app); return true; }
+    if (rest === 'review') { location.replace('#/review3'); return true; }
+    const lm = /^(u4\d)(?:\/(.*))?$/.exec(rest);
+    const L = lm ? lessonOf(lm[1]) : null;
+    if (!L) return false;
+    const sub = lm[2] || '';
+    if (sub === 'read') { readStory(app, L, base(L)); return true; }
+    IR.gemTrail.open(app, L, IR.gemTrail.wants(L, sub) ? sub : '');
+    return true;
+  }
+  IR.unitHrefs = IR.unitHrefs || [];
+  if (P4) IR.unitHrefs.push({ units: [4], href: () => '#/u4' });
+
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
+    route4: route4,
+    registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },
+    songStopFor: songStopFor,
+    lessonsIn: lessonsIn,
     wants(L, sub) { return !!THEMES[L.unit] && (!sub || /^(trail|practice|story)(\/|$)/.test(sub)); },
     opening: opening,
     _celebrate: celebrate,
@@ -1770,6 +2295,8 @@
     spoken: spoken,
     themes: THEMES,
     stops: STOPS,
-    standBeside: standBeside
+    standBeside: standBeside,
+    trails: TRAILS,
+    trailOf: trailName
   };
 })();

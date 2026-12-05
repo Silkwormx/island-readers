@@ -624,7 +624,7 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11trail[data-view="song"] .qcount:empty{display:none;margin:0;padding:0;min-height:0}
 .u11trail[data-view="song"] .u11t-stage{padding-bottom:.55rem}
 .u11t-lyrics{
-  flex:1 1 auto;min-height:4.2rem;width:100%;overflow:hidden;
+  flex:1 1 auto;min-height:4.2rem;width:100%;overflow-x:hidden;overflow-y:auto;
   padding:0 .2rem;text-align:center;box-sizing:border-box;
   position:relative;
   scrollbar-width:none
