@@ -493,6 +493,18 @@
     if (u === 4) return U4_TEACH[key] || { files: U4_TEACH.u41.files.concat(U4_TEACH.u42.files), hideSlides: true };
     return IR.u123Teach ? IR.u123Teach(u, key) : {};
   }
+  /* Same fallback the unit home uses (IR.unitTeach). Packs often omit teach, which left the
+     trail Printables pill in the Coming soon style. At 1100px and up that style is washed out. */
+  function planTeach(u, key) {
+    const own = teachOf(u, key);
+    if (own && (own.slides || (own.files && own.files.length))) return own;
+    const ext = IR.unitTeach && IR.unitTeach[u];
+    if (ext) {
+      const fromExt = ext(key);
+      if (fromExt && (fromExt.slides || (fromExt.files && fromExt.files.length))) return fromExt;
+    }
+    return own || {};
+  }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
   function shell(app, L, o) {
@@ -529,7 +541,12 @@
     });
     const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
-    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4)) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teachOf(L.unit, L.key))));
+    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
+      const plan = planTeach(L.unit, L.key);
+      /* The map stays compact: Printables only. Slides stay on the unit home. */
+      const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
+      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+    }
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
       isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
