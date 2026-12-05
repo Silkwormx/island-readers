@@ -652,3 +652,227 @@
 .gt-fillframe:not(.is-hidden) > *{animation:gtFillShow .35s ease-out}
 @keyframes gtFillShow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.gt-fillframe:not(.is-hidden) > *{animation:none}}
+/* IR-38: game layout. Number badges sit under the letters in normal flow,
+   so they cannot cover the choices. The prompt, picture, answer slots and
+   choices are centered in the stage, between the top-left Back pill and
+   the teacher-only Repeat / Next pills. Map, story and song screens keep
+   their own layout. */
+.u11trail .u11t-choice,
+.u11trail .gt-tile,
+.u11trail .gt-bin,
+.u11trail .u11t-yes,
+.u11trail .u11t-no,
+.u11trail .u11t-bell,
+.u11trail .u11t-sortbtn,
+.gtrail .u11t-choice,
+.gtrail .gt-tile,
+.gtrail .gt-bin,
+.gtrail .u11t-yes,
+.gtrail .u11t-no,
+.gtrail .u11t-bell,
+.gtrail .u11t-sortbtn{
+  display:flex;
+  flex-direction:column-reverse; /* letter or word first, number under it */
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  line-height:1.2;
+  padding:.55rem .55rem .65rem!important;
+  overflow:visible;
+  box-sizing:border-box;
+  min-height:0!important;
+  height:auto!important
+}
+.u11trail .u11t-choice .irnum,
+.u11trail .gt-tile .irnum,
+.u11trail .gt-bin .irnum,
+.u11trail .u11t-yes .irnum,
+.u11trail .u11t-no .irnum,
+.u11trail .u11t-bell .irnum,
+.u11trail .u11t-sortbtn .irnum,
+.gtrail .u11t-choice .irnum,
+.gtrail .gt-tile .irnum,
+.gtrail .gt-bin .irnum,
+.gtrail .u11t-yes .irnum,
+.gtrail .u11t-no .irnum,
+.gtrail .u11t-bell .irnum,
+.gtrail .u11t-sortbtn .irnum{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  margin:0;
+  flex:none;
+  align-self:center
+}
+@media (min-width:900px){
+  .u11trail .u11t-choice .irnum,
+  .u11trail .gt-tile .irnum,
+  .u11trail .gt-bin .irnum,
+  .u11trail .u11t-yes .irnum,
+  .u11trail .u11t-no .irnum,
+  .u11trail .u11t-bell .irnum,
+  .u11trail .u11t-sortbtn .irnum,
+  .gtrail .u11t-choice .irnum,
+  .gtrail .gt-tile .irnum,
+  .gtrail .gt-bin .irnum,
+  .gtrail .u11t-yes .irnum,
+  .gtrail .u11t-no .irnum,
+  .gtrail .u11t-bell .irnum,
+  .gtrail .u11t-sortbtn .irnum{
+    width:2.7rem;
+    height:2.7rem;
+    font-size:1.55rem;
+    border-width:3px
+  }
+}
+
+/* Center the game cluster in the stage. Cards no longer pin to the top. */
+.u11trail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage,
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage{
+  align-items:center;
+  justify-content:center
+}
+.u11trail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card,
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card{
+  justify-content:safe center!important;
+  overflow:auto;
+  width:min(100%,40rem);
+  margin-inline:auto
+}
+.u11trail[data-view="buildword"] .u11t-card.u11t-build,
+.gtrail[data-view="buildword"] .u11t-card.u11t-build{
+  height:100%;
+  max-height:100%;
+  justify-content:safe center!important;
+  overflow:auto
+}
+.u11trail[data-view="buildword"] .u11t-stage,
+.gtrail[data-view="buildword"] .u11t-stage{
+  overflow:hidden
+}
+
+/* Speaker and prompt sit together as a centered group, not stretched
+   so the speaker sticks to the left edge on a laptop. */
+.u11trail .u11t-ask,
+.gtrail .u11t-ask{
+  justify-content:center;
+  align-items:center;
+  width:auto!important;
+  max-width:100%;
+  margin-inline:auto;
+  flex-wrap:wrap
+}
+.u11trail .u11t-ask .u11t-prompt,
+.gtrail .u11t-ask .u11t-prompt{
+  flex:0 1 auto!important;
+  width:auto!important
+}
+
+/* Practice and older lesson games (Units 1-13): center the activity in the
+   stage. Story, listen-along and Feed Zip keep their own layouts. */
+.lessonscreen:not(:has(.listenmode)):not(:has(.activity.story)):not(:has(.feedzip)) .stage,
+.nkstep:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .stage,
+.u5step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .stage,
+.u6step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .stage,
+.u789step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) > .stage,
+.u1012step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .stage{
+  flex-direction:column;
+  align-items:center;
+  justify-content:safe center
+}
+.lessonscreen:not(:has(.listenmode)):not(:has(.activity.story)):not(:has(.feedzip)) .activity,
+.nkstep:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .activity,
+.u5step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .activity,
+.u6step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .activity,
+.u789step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) > .stage > .activity,
+.u1012step:not(:has(.activity.story)):not(:has(.listenmode)):not(:has(.feedzip)) .activity{
+  justify-content:safe center;
+  margin-inline:auto
+}
+.nkstep .activity:has(.choices),
+.u6step .activity:has(.choices){
+  justify-content:safe center
+}
+
+
+/* Beat older view-specific padding-bottom !important rules that left a
+   hole under the letter after the badge moved into normal flow. */
+.u11trail[data-view] .u11t-choice,
+.u11trail[data-view] .gt-tile,
+.u11trail[data-view] .gt-bin,
+.u11trail[data-view] .u11t-yes,
+.u11trail[data-view] .u11t-no,
+.u11trail[data-view] .u11t-bell,
+.u11trail[data-view] .u11t-sortbtn,
+.gtrail[data-view] .u11t-choice,
+.gtrail[data-view] .gt-tile,
+.gtrail[data-view] .gt-bin,
+.gtrail[data-view] .u11t-yes,
+.gtrail[data-view] .u11t-no,
+.gtrail[data-view] .u11t-bell,
+.gtrail[data-view] .u11t-sortbtn{
+  padding:.55rem .55rem .65rem!important;
+  min-height:0!important;
+  height:auto!important;
+  gap:.55rem;
+  line-height:1.2
+}
+.u11trail .u11t-choice > span:not(.irnum),
+.u11trail .gt-tile > span:not(.irnum),
+.gtrail .u11t-choice > span:not(.irnum),
+.gtrail .gt-tile > span:not(.irnum){
+  line-height:1.2;
+  padding-bottom:.06em
+}
+
+/* Practice Build-a-Word and other tile banks: same letter-then-number stack,
+   so the classroom numbers cannot sit on the chunks. Includes the Unit 4.1
+   ng lesson screen (plain .lessonscreen). Scoped so Units 7-9 sentence
+   boards can still line the number up beside the word. */
+.lessonscreen .activity:not(.sentact) .bank > .tile,
+.lessonscreen .activity:not(.sentact) .slot > .tile{
+  flex-direction:column-reverse!important;
+  align-items:center;
+  justify-content:center;
+  gap:.15rem;
+  overflow:visible;
+  height:auto!important;
+  max-height:none!important;
+  min-height:4.8rem;
+  padding:.35rem .6rem .55rem!important;
+  align-self:center
+}
+@media (min-width:900px){
+  .lessonscreen .activity:not(.sentact) .bank > .tile,
+  .lessonscreen .activity:not(.sentact) .slot > .tile{
+    min-height:6.6rem;
+    padding:.45rem .7rem .65rem!important
+  }
+}
+.lessonscreen .activity:not(.sentact) .tile .irnum{
+  position:static!important;
+  left:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  margin:0;
+  flex:none
+}
+
+/* Heart marks sit in padding above their own word, so a wrap cannot
+   park the heart on the pattern word in the line above. */
+.gtrail .u11t-hw,
+.u11trail .u11t-hw{
+  padding-top:.72em;
+  margin-top:.08em
+}
+.gtrail .u11t-hwmark,
+.u11trail .u11t-hwmark{
+  bottom:auto;
+  top:0;
+  line-height:1
+}
