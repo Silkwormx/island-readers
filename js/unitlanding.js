@@ -48,21 +48,24 @@
     u123: 'img/u123_p05.webp',
     u131: 'img/u131_p06.webp',
     u132: 'img/u132_p04.webp',
-    u133: 'img/u133_p05.webp'
+    u133: 'img/u133_p05.webp',
+    u221: 'img/u221_p01.webp',
+    u222: 'img/u222_p01.webp',
+    u223: 'img/u223_p01.webp'
   };
   /* Story thumbnails for the Stories strip: the story's first page, unless that page has no characters
      (the old orange bell) or is the cat picture. */
   const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp' };
   const GAME_THUMBS = ['foundation/img/games/build.jpg', 'foundation/img/games/sort.jpg', 'foundation/img/games/hunt.jpg'];
   /* Where each unit scene is cropped on wide screens, so the ribbon sits below Zip's and Frill's faces. */
-  const SCENE_POS = { 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%' };
-  const SCENE_POS_PHONE = { 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%' };
+  const SCENE_POS = { 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%', 22: 'center 40%' };
+  const SCENE_POS_PHONE = { 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%', 22: 'center 14%' };
   /* IR-33: Units 7 to 12 each get their own landing hero (own setting, time of day and Zip and Frill moment).
      The trail keeps its own cheer images; only the landing banner uses these. */
   const HERO = {
     7: 'img/u7-hero.webp', 8: 'img/u8-hero.webp', 9: 'img/u9-hero.webp',
     10: 'img/u10-hero.webp', 11: 'img/u11-hero.webp', 12: 'img/u12-hero.webp',
-    13: 'img/u13-hero.webp'
+    13: 'img/u13-hero.webp', 22: 'img/u22-hero.webp'
   };
 
   const NS = 'http://www.w3.org/2000/svg';
