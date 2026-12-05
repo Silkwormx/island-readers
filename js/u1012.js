@@ -11,9 +11,9 @@
   const IR = window.IR;
   const BASE = window.IR_DATA_U1012;
   if (!IR || !BASE) return;
-  /* IR-34: Unit 13 (data_u13.js) uses the same older games, slides and printables. */
-  const U13 = window.IR_DATA_U13;
-  const PACK = U13 ? Object.assign({}, BASE, { units: Object.assign({}, BASE.units, U13.units), lessons: BASE.lessons.concat(U13.lessons) }) : BASE;
+  /* IR-34: Unit 13 (data_u13.js) and Unit 14 (data_u14.js) use the same older games, slides and printables. */
+  const EXTRA = [window.IR_DATA_U13, window.IR_DATA_U14].filter(Boolean);
+  const PACK = EXTRA.reduce((P, X) => Object.assign({}, P, { units: Object.assign({}, P.units, X.units), lessons: P.lessons.concat(X.lessons) }), BASE);
   const { h, sleep, shuffle, icon, Snd, A, speakerBtn } = IR;
   const W = (w) => 'audio/w_' + String(w).toLowerCase().replace(/[^a-z]/g, '') + '.mp3';
   const P = (k) => 'audio/u1012_p_' + k + '.mp3';
@@ -24,7 +24,7 @@
   const ding = (w) => Snd.seq(w ? [A.sfx.ding, W(w)] : [A.sfx.ding], 90);
   const tryAgain = (src) => Snd.seq(src ? [A.sfx.tryagain, src] : [A.sfx.tryagain], 150);
   const FOCUS = '#C95A10';
-  const UNITS = [10, 11, 12, 13];
+  const UNITS = [10, 11, 12, 13, 14];
   const SYL = PACK.syl || {};
   const SYLC = ['#C95A10', '#1F6FB2'];
 
@@ -754,9 +754,9 @@
     return PACK.lessons.map((L) => ({ key: L.key, n: L.n, name: L.name, unit: L.unit, href: '#/u' + L.unit + '/' + L.key, steps: stepsFor(L).map((s) => Object.assign({}, s, { href: '#/u' + L.unit + '/' + L.key + '/' + s.id })) }));
   };
   /* The unit home pages are the shared unit landing (js/unitlanding.js). */
-  IR.unitTeach = IR.unitTeach || {}; IR.unitTeach[10] = (key) => teach(10, key); IR.unitTeach[11] = (key) => teach(11, key); IR.unitTeach[12] = (key) => teach(12, key); IR.unitTeach[13] = (key) => teach(13, key);
+  IR.unitTeach = IR.unitTeach || {}; IR.unitTeach[10] = (key) => teach(10, key); IR.unitTeach[11] = (key) => teach(11, key); IR.unitTeach[12] = (key) => teach(12, key); IR.unitTeach[13] = (key) => teach(13, key); IR.unitTeach[14] = (key) => teach(14, key);
   IR.u1012Route = function (hash, app) {
-    const m = /^#\/u(10|11|12|13)(?:\/(.*))?$/.exec(hash);
+    const m = /^#\/u(10|11|12|13|14)(?:\/(.*))?$/.exec(hash);
     if (!m) return false;
     IR._u1012HashWas = IR._u1012Prev || '';
     IR._u1012Prev = hash;
@@ -771,7 +771,7 @@
       stepScreen(app, mix, i, '#/u' + u + '/review');
       return true;
     }
-    const lm = /^(u1[0-3]\d)(?:\/(.*))?$/.exec(rest);
+    const lm = /^(u1[0-4]\d)(?:\/(.*))?$/.exec(rest);
     if (!lm) return false;
     const L = PACK.lessons.filter((x) => x.key === lm[1] && x.unit === u)[0];
     if (!L) return false;
@@ -788,8 +788,8 @@
   /* Placement can send a reader straight to a built unit. Other units push onto the same list. */
   IR.unitHrefs = IR.unitHrefs || [];
   IR.unitHrefs.push({
-    units: [10, 11, 12, 13],
-    open: function (n) { return n >= 10 && n <= 13 && !!IR.u1012Route; },
+    units: [10, 11, 12, 13, 14],
+    open: function (n) { return n >= 10 && n <= 14 && !!IR.u1012Route; },
     href: function (n) { return '#/u' + n; },
     probes: { 10: ['chair', 'share', 'clear'], 11: ['paint', 'sheep', 'key'], 12: ['toast', 'snow', 'night'] }
   });
