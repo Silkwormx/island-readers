@@ -99,7 +99,7 @@ test('Unit 18 Frill stands in the open left of the hook, not on early stops', ()
 
 test('Unit 18 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261205u18a';/);
+  assert.match(sw, /const CACHE = 'ir-20261206u18b';/);
 });
 
 test('Unit 18 songs have no audio yet and use the approved titles', () => {
@@ -108,4 +108,26 @@ test('Unit 18 songs have no audio yet and use the approved titles', () => {
   assert.equal(P.songs.u182.title, 'The Climbing Lamb');
   assert.equal(P.songs.u181.src, null);
   assert.equal(P.songs.u182.src, null);
+});
+
+test('Unit 18 mini walker hides at phone stop 1 beside painted Zip, and the hook ends at the bells', () => {
+  const T = pack().themes[18];
+  assert.equal(T.zipPhone.length, 4);
+  assert.equal(T.zipWide.length, 4);
+  assert.match(gt, /const zb = isWide \? T\.zipWide : T\.zipPhone;/);
+  assert.match(gt, /if \(zipArt && boxHit\(stones\[i\], zipArt, 8\)\) return null;/);
+  const z = { x0: T.zipPhone[0], y0: T.zipPhone[1], x1: T.zipPhone[2], y1: T.zipPhone[3] };
+  const m = /hook:\s*\{[^}]*phone:\s*(\[\[[^\n]*?\]\]),\s*\n\s*wide:\s*(\[\[.*?\]\])/s.exec(gt);
+  assert.ok(m, 'hook points found');
+  const phone = JSON.parse(m[1]);
+  const s1 = phone[0], r = 4.6;
+  assert.ok(s1[0] - r < z.x1 + 8 && s1[1] + r > z.y0 - 8, 'stop 1 sits beside painted Zip, so the walker hides there');
+  assert.equal(phone.length, 10);
+  assert.equal(JSON.parse(m[2]).length, 10);
+});
+
+test('Unit 18 bell art has a transparent background like the other bells', () => {
+  const b = readFileSync(join(ROOT, 'img/u18-bell.webp'));
+  assert.equal(b.toString('ascii', 0, 4), 'RIFF');
+  assert.ok(b.includes(Buffer.from('ALPH')) || b.includes(Buffer.from('VP8L')), 'bell webp has alpha');
 });

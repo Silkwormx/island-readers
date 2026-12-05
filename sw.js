@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205u18a';
+const CACHE = 'ir-20261206u18b';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -956,6 +956,27 @@ const ASSETS = [
  "./audio/w_trunk.mp3",
  "./audio/w_wink.mp3",
  "./data_u4.js",
+ "./img/u182_p01.webp",
+ "./img/u182_p02.webp",
+ "./img/u182_p03.webp",
+ "./img/u182_p04.webp",
+ "./img/u182_p05.webp",
+ "./img/u182_p06.webp",
+ "./img/u181-song-cover.jpg",
+ "./img/u182-song-cover.jpg",
+ "./img/u18pics/know.webp",
+ "./img/u18pics/not.webp",
+ "./img/u18pics/comb.webp",
+ "./img/u18pics/thumb.webp",
+ "./img/u18pics/climb.webp",
+ "./img/u18pics/crumb.webp",
+ "./img/u18pics/sign.webp",
+ "./img/u18pics/gnat.webp",
+ "./img/u18pics/gnome.webp",
+ "./img/u18pics/ghost.webp",
+ "./img/u18pics/gnaw.webp",
+ "./img/u18pics/lamp.webp",
+ "./img/u18pics/goat.webp",
  "./data_u18.js",
  "./unit18-songs.md",
  "./data_gt_u18.js",

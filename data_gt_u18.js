@@ -1214,44 +1214,44 @@
      "intro": "Unit 18. Silent Letters. Tap a lesson.",
      "wideP": [
       [
-       48,
+       50,
+       90
+      ],
+      [
+       63,
        88
       ],
       [
-       62,
-       86
-      ],
-      [
        74,
-       76
+       80
       ],
       [
-       80,
-       60
-      ],
-      [
-       82,
-       44
-      ],
-      [
-       78,
-       30
-      ],
-      [
-       70,
-       22
-      ],
-      [
-       64,
-       18
+       77,
+       66
       ],
       [
        72,
-       16
+       52
       ],
       [
-       74,
-       12
+       65,
+       40
+      ],
+      [
+       61,
+       28
+      ],
+      [
+       63,
+       15
+      ],
+      [
+       72,
+       9
+      ],
+      [
+       82,
+       14
       ]
      ],
      "phoneP": [
@@ -1260,47 +1260,47 @@
        90
       ],
       [
-       58,
-       86
-      ],
-      [
-       70,
-       74
-      ],
-      [
-       76,
-       58
+       60,
+       84
       ],
       [
        74,
-       42
+       74
       ],
       [
-       68,
+       78,
+       62
+      ],
+      [
+       66,
+       50
+      ],
+      [
+       55,
+       41
+      ],
+      [
+       48,
        30
       ],
       [
-       58,
-       24
+       54,
+       19
       ],
       [
-       52,
-       22
+       68,
+       14
       ],
       [
-       58,
-       20
-      ],
-      [
-       58,
-       16
+       84,
+       19
       ]
      ],
      "frillPhone": [
       4,
-      36,
-      42,
-      62
+      37,
+      32,
+      61
      ],
      "frillWide": [
       8,
@@ -1313,7 +1313,19 @@
      "bellSoft": "#d5def0",
      "bellName": "dark blue",
      "trail": "hook",
-     "openingAlt": "Zip and Frill cheer under two dark-blue bells at the tip of a left-opening fishhook trail, with a knotted rope, a wooden sign, and a lamb on a sunlit island path."
+     "openingAlt": "Zip and Frill cheer under two dark-blue bells at the tip of a left-opening fishhook trail, with a knotted rope, a wooden sign, and a lamb on a sunlit island path.",
+     "zipPhone": [
+      3,
+      59,
+      33,
+      92
+     ],
+     "zipWide": [
+      2,
+      42,
+      22,
+      99
+     ]
     }
    },
    "songs": {
