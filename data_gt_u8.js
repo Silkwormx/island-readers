@@ -85,11 +85,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Ends like match?",
-       "label": "match",
-       "pre": "Does it end like ",
+       "title": "Ends with /ch/?",
+       "label": "/ch/",
+       "pre": "Does it end with ",
        "post": "?",
-       "line": "Does it end like match?",
+       "line": "Does it end with this sound?",
        "items": [
         {
          "word": "catch",
@@ -115,78 +115,95 @@
          "word": "mat",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/ch.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ch/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "match": "img/u8pics/match.webp",
         "witch": "img/u8pics/witch.webp",
         "switch": "img/u8pics/switch.webp",
         "hutch": "img/u8pics/hutch.webp",
         "patch": "img/u8pics/patch.webp",
-        "ditch": "img/u8pics/ditch.webp"
+        "ditch": "img/u8pics/ditch.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "doll": "img/u1pics/doll.webp",
+        "frog": "img/u2pics/frog.webp",
+        "belt": "img/u2pics/belt.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp"
        },
        "rounds": [
         {
          "answer": "witch",
          "say": [
-          "witch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "witch",
-          "ditch",
-          "hutch"
-         ]
+          "crab",
+          "nest"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "patch",
          "say": [
-          "patch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "patch",
-          "match",
-          "switch"
-         ]
+          "doll",
+          "frog"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "hutch",
          "say": [
-          "hutch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "hutch",
-          "witch",
-          "patch"
-         ]
+          "belt",
+          "clock"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "switch",
          "say": [
-          "switch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "switch",
-          "ditch",
-          "match"
-         ]
+          "flag",
+          "dress"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "ditch",
          "say": [
-          "ditch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "ditch",
-          "hutch",
-          "witch"
-         ]
+          "fish",
+          "cap"
+         ],
+         "label": "/ch/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -451,7 +468,7 @@
      ],
      "story": [
       {
-       "text": "Zip has an itch on his back. Scratch, scratch!",
+       "text": "Zip has an itch on his back. Scratch!",
        "words": [
         "Zip",
         "has",
@@ -460,8 +477,7 @@
         "on",
         "his",
         "back.",
-        "Scratch,",
-        "scratch!"
+        "Scratch!"
        ],
        "img": "img/u81_p01.webp",
        "audio": "audio/u81_s_1.mp3"
@@ -614,11 +630,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Ends like badge?",
-       "label": "badge",
-       "pre": "Does it end like ",
+       "title": "Ends with /j/?",
+       "label": "/j/",
+       "pre": "Does it end with ",
        "post": "?",
-       "line": "Does it end like badge?",
+       "line": "Does it end with this sound?",
        "items": [
         {
          "word": "edge",
@@ -644,13 +660,14 @@
          "word": "bad",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/j.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /j/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "badge": "img/u8pics/badge.webp",
         "bridge": "img/u8pics/bridge.webp",
@@ -658,65 +675,81 @@
         "hedge": "img/u8pics/hedge.webp",
         "wedge": "img/u8pics/wedge.webp",
         "fudge": "img/u8pics/fudge.webp",
-        "judge": "img/u8pics/judge.webp"
+        "judge": "img/u8pics/judge.webp",
+        "drum": "img/u2pics/drum.webp",
+        "gift": "img/u2pics/gift.webp",
+        "sock": "img/u3pics/sock.webp",
+        "bell": "img/u1pics/bell.webp",
+        "crib": "img/u2pics/crib.webp",
+        "mask": "img/u2pics/mask.webp",
+        "cat": "img/u1pics/cat.webp",
+        "plum": "img/u2pics/plum.webp",
+        "tent": "img/u2pics/tent.webp",
+        "bath": "img/u3pics/bath.webp"
        },
        "rounds": [
         {
          "answer": "bridge",
          "say": [
-          "bridge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "bridge",
-          "fridge",
-          "hedge"
-         ]
+          "drum",
+          "gift"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "fudge",
          "say": [
-          "fudge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "fudge",
-          "wedge",
-          "badge"
-         ]
+          "sock",
+          "bell"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "judge",
          "say": [
-          "judge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "judge",
-          "fridge",
-          "bridge"
-         ]
+          "crib",
+          "mask"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "wedge",
          "say": [
-          "wedge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "wedge",
-          "hedge",
-          "judge"
-         ]
+          "cat",
+          "plum"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "badge",
          "say": [
-          "badge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "badge",
-          "fudge",
-          "fridge"
-         ]
+          "tent",
+          "bath"
+         ],
+         "label": "/j/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1055,7 +1088,7 @@
        "audio": "audio/u82_s_5.mp3"
       },
       {
-       "text": "The fudge bits were stuck on the hedge. Zip and Frill sit on the bridge and lick, lick, lick.",
+       "text": "The fudge bits were stuck on the hedge. Zip and Frill fill a cup with them and split it on the bridge.",
        "words": [
         "The",
         "fudge",
@@ -1068,14 +1101,17 @@
         "Zip",
         "and",
         "Frill",
-        "sit",
+        "fill",
+        "a",
+        "cup",
+        "with",
+        "them",
+        "and",
+        "split",
+        "it",
         "on",
         "the",
-        "bridge",
-        "and",
-        "lick,",
-        "lick,",
-        "lick."
+        "bridge."
        ],
        "img": "img/u82_p06.webp",
        "audio": "audio/u82_s_6.mp3"
@@ -1188,74 +1224,90 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with this sound.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "child": "img/u8pics/child.webp",
         "gold": "img/u8pics/gold.webp",
         "colt": "img/u8pics/colt.webp",
         "bolt": "img/u8pics/bolt.webp",
         "post": "img/u8pics/post.webp",
-        "blind": "img/u8pics/blind.webp"
+        "blind": "img/u8pics/blind.webp",
+        "frog": "img/u2pics/frog.webp",
+        "belt": "img/u2pics/belt.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp",
+        "sled": "img/u2pics/sled.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "shell": "img/u3pics/shell.webp"
        },
        "rounds": [
         {
          "answer": "colt",
          "say": [
-          "colt"
+          "audio/snd/olt.mp3"
          ],
          "choices": [
           "colt",
-          "bolt",
-          "post"
-         ]
+          "frog",
+          "belt"
+         ],
+         "label": "/ōlt/"
         },
         {
          "answer": "child",
          "say": [
-          "child"
+          "audio/snd/ild.mp3"
          ],
          "choices": [
           "child",
-          "gold",
-          "blind"
-         ]
+          "clock",
+          "flag"
+         ],
+         "label": "/īld/"
         },
         {
          "answer": "post",
          "say": [
-          "post"
+          "audio/snd/ost.mp3"
          ],
          "choices": [
           "post",
-          "colt",
-          "child"
-         ]
+          "dress",
+          "fish"
+         ],
+         "label": "/ōst/"
         },
         {
          "answer": "gold",
          "say": [
-          "gold"
+          "audio/snd/old.mp3"
          ],
          "choices": [
           "gold",
-          "bolt",
-          "blind"
-         ]
+          "cap",
+          "sled"
+         ],
+         "label": "/ōld/"
         },
         {
          "answer": "bolt",
          "say": [
-          "bolt"
+          "audio/snd/olt.mp3"
          ],
          "choices": [
           "bolt",
-          "post",
-          "gold"
-         ]
+          "lamp",
+          "shell"
+         ],
+         "label": "/ōlt/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1437,44 +1489,47 @@
      ],
      "sentences": [
       {
-       "text": "The child is kind.",
-       "words": [
-        "The",
-        "child",
-        "is",
-        "kind."
-       ]
-      },
-      {
-       "text": "It is cold on the hill.",
+       "text": "It is a gold colt.",
        "words": [
         "It",
         "is",
-        "cold",
-        "on",
-        "the",
-        "hill."
+        "a",
+        "gold",
+        "colt."
        ]
       },
       {
-       "text": "Their colt is gold.",
+       "text": "Its leg is stuck by an old post.",
        "words": [
-        "Their",
+        "Its",
+        "leg",
+        "is",
+        "stuck",
+        "by",
+        "an",
+        "old",
+        "post."
+       ]
+      },
+      {
+       "text": "The colt is wet and cold.",
+       "words": [
+        "The",
         "colt",
         "is",
-        "gold."
+        "wet",
+        "and",
+        "cold."
        ]
       },
       {
-       "text": "There is a bolt on the post.",
+       "text": "Frill holds up a blanket.",
        "words": [
-        "There",
-        "is",
+        "Frill",
+        "holds",
+        "up",
         "a",
-        "bolt",
-        "on",
-        "the",
-        "post."
+        "blanket."
        ]
       }
      ],
@@ -1526,61 +1581,70 @@
        "audio": "audio/u83_s_1.mp3"
       },
       {
-       "text": "It is cold on the hill. The colt is cold.",
+       "text": "Then the colt slips. Its leg is stuck in the mud by an old post.",
        "words": [
-        "It",
-        "is",
-        "cold",
-        "on",
-        "the",
-        "hill.",
-        "The",
-        "colt",
-        "is",
-        "cold."
-       ],
-       "img": "img/u83_p02.webp",
-       "audio": "audio/u83_s_2.mp3"
-      },
-      {
-       "text": "Zip and Frill find the colt by an old post.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "find",
+        "Then",
         "the",
         "colt",
+        "slips.",
+        "Its",
+        "leg",
+        "is",
+        "stuck",
+        "in",
+        "the",
+        "mud",
         "by",
         "an",
         "old",
         "post."
        ],
+       "img": "img/u83_p02.webp",
+       "audio": "audio/u83_s_2.mp3"
+      },
+      {
+       "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+       "words": [
+        "Zip",
+        "and",
+        "Frill",
+        "find",
+        "it.",
+        "Frill",
+        "digs",
+        "out",
+        "the",
+        "mud,",
+        "and",
+        "Zip",
+        "helps",
+        "the",
+        "colt",
+        "up."
+       ],
        "img": "img/u83_p03.webp",
        "audio": "audio/u83_s_3.mp3"
       },
       {
-       "text": "Frill holds up a blanket. The colt is not wild. It is kind.",
+       "text": "The colt is wet and cold. Frill holds up a blanket.",
        "words": [
+        "The",
+        "colt",
+        "is",
+        "wet",
+        "and",
+        "cold.",
         "Frill",
         "holds",
         "up",
         "a",
-        "blanket.",
-        "The",
-        "colt",
-        "is",
-        "not",
-        "wild.",
-        "It",
-        "is",
-        "kind."
+        "blanket."
        ],
        "img": "img/u83_p04.webp",
        "audio": "audio/u83_s_4.mp3"
       },
       {
-       "text": "They fold the blanket on its back. The colt is not cold.",
+       "text": "They fold the blanket on its back. The colt is not wild. It is kind.",
        "words": [
         "They",
         "fold",
@@ -1593,13 +1657,16 @@
         "colt",
         "is",
         "not",
-        "cold."
+        "wild.",
+        "It",
+        "is",
+        "kind."
        ],
        "img": "img/u83_p05.webp",
        "audio": "audio/u83_s_5.mp3"
       },
       {
-       "text": "There is its mom! The colt bolts up the hill to its mom.",
+       "text": "There is its mom! The colt bolts up the hill.",
        "words": [
         "There",
         "is",
@@ -1610,10 +1677,7 @@
         "bolts",
         "up",
         "the",
-        "hill",
-        "to",
-        "its",
-        "mom."
+        "hill."
        ],
        "img": "img/u83_p06.webp",
        "audio": "audio/u83_s_6.mp3"
@@ -2053,8 +2117,8 @@
       "answer": "colt"
      },
      {
-      "q": "What did they find the colt by?",
-      "line": "Zip and Frill find the colt by an old post.",
+      "q": "Where was the colt stuck?",
+      "line": "Its leg is stuck in the mud by an old post.",
       "choices": [
        "post",
        "bolt",

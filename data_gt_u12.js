@@ -24,7 +24,7 @@
      "unit": 12,
      "name": "oa, oe",
      "cardTitle": "oa, oe",
-     "storyTitle": "Toast on the Boat",
+     "storyTitle": "Captain Goat",
      "blurb": "UFLI vowel teams oa and oe: they say the name of the letter o.",
      "routine": {
       "songName": "Sing and hear oa and oe"
@@ -86,11 +86,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like boat?",
-       "label": "boat",
-       "pre": "Does it sound like ",
+       "title": "Hear /ō/?",
+       "label": "/ō/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like boat?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "coat",
@@ -116,78 +116,95 @@
          "word": "sock",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_o.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ō/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "boat": "img/u12pics/boat.webp",
         "toad": "img/u12pics/toad.webp",
         "coat": "img/u12pics/coat.webp",
         "soap": "img/u12pics/soap.webp",
         "toast": "img/u12pics/toast.webp",
-        "toe": "img/u12pics/toe.webp"
+        "toe": "img/u12pics/toe.webp",
+        "sled": "img/u2pics/sled.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "shell": "img/u3pics/shell.webp",
+        "pig": "img/u1pics/pig.webp",
+        "drum": "img/u2pics/drum.webp",
+        "gift": "img/u2pics/gift.webp",
+        "sock": "img/u3pics/sock.webp",
+        "bell": "img/u1pics/bell.webp",
+        "crib": "img/u2pics/crib.webp",
+        "mask": "img/u2pics/mask.webp"
        },
        "rounds": [
         {
          "answer": "boat",
          "say": [
-          "boat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "boat",
-          "toad",
-          "coat"
-         ]
+          "sled",
+          "lamp"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "toad",
          "say": [
-          "toad"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "toad",
-          "coat",
-          "soap"
-         ]
+          "shell",
+          "pig"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "coat",
          "say": [
-          "coat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "coat",
-          "soap",
-          "toast"
-         ]
+          "drum",
+          "gift"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "soap",
          "say": [
-          "soap"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "soap",
-          "toast",
-          "toe"
-         ]
+          "sock",
+          "bell"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "toast",
          "say": [
-          "toast"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "toast",
-          "toe",
-          "boat"
-         ]
+          "crib",
+          "mask"
+         ],
+         "label": "/ō/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -372,64 +389,48 @@
      ],
      "sentences": [
       {
-       "text": "Zip loads a boat with toast, a coat, and soap.",
+       "text": "Zip and Frill load a boat.",
        "words": [
         "Zip",
-        "loads",
-        "a",
-        "boat",
-        "with",
-        "toast,",
-        "a",
-        "coat,",
         "and",
-        "soap."
+        "Frill",
+        "load",
+        "a",
+        "boat."
        ]
       },
       {
-       "text": "A toad hops in and sits on the coat.",
+       "text": "Zip gets his coat back.",
        "words": [
-        "A",
-        "toad",
-        "hops",
-        "in",
-        "and",
-        "sits",
-        "on",
-        "the",
-        "coat."
+        "Zip",
+        "gets",
+        "his",
+        "coat",
+        "back."
        ]
       },
       {
-       "text": "The boat floats off the dock. The toad will not hop off.",
+       "text": "The boat floats away from the dock.",
        "words": [
         "The",
         "boat",
         "floats",
-        "off",
+        "away",
+        "from",
         "the",
-        "dock.",
-        "The",
-        "toad",
-        "will",
-        "not",
-        "hop",
-        "off."
+        "dock."
        ]
       },
       {
-       "text": "The boat hits a rock. Toast drops on the toe.",
+       "text": "An oak log is in the way!",
        "words": [
-        "The",
-        "boat",
-        "hits",
-        "a",
-        "rock.",
-        "Toast",
-        "drops",
-        "on",
+        "An",
+        "oak",
+        "log",
+        "is",
+        "in",
         "the",
-        "toe."
+        "way!"
        ]
       }
      ],
@@ -457,114 +458,129 @@
      ],
      "story": [
       {
-       "text": "Zip loads a boat with toast, a coat, and soap.",
+       "text": "Zip and Frill load a boat with toast and a coat.",
        "words": [
         "Zip",
-        "loads",
+        "and",
+        "Frill",
+        "load",
         "a",
         "boat",
         "with",
-        "toast,",
+        "toast",
+        "and",
         "a",
-        "coat,",
-        "and",
-        "soap."
-       ],
-       "img": "img/u121_p01.webp",
-       "audio": "audio/u121_s_1.mp3"
-      },
-      {
-       "text": "A toad hops in and sits on the coat.",
-       "words": [
-        "A",
-        "toad",
-        "hops",
-        "in",
-        "and",
-        "sits",
-        "on",
-        "the",
         "coat."
        ],
-       "img": "img/u121_p02.webp",
-       "audio": "audio/u121_s_2.mp3"
+       "img": "img/u121n_p01.webp",
+       "audio": "audio/u121n_s_1.mp3"
       },
       {
-       "text": "The boat floats off the dock. The toad will not hop off.",
+       "text": "A goat hops on. It sits on top of the load in Zip’s coat.",
+       "words": [
+        "A",
+        "goat",
+        "hops",
+        "on.",
+        "It",
+        "sits",
+        "on",
+        "top",
+        "of",
+        "the",
+        "load",
+        "in",
+        "Zip’s",
+        "coat."
+       ],
+       "img": "img/u121n_p02.webp",
+       "audio": "audio/u121n_s_2.mp3"
+      },
+      {
+       "text": "\"Get off the boat!\" groans Zip. The goat will not go.",
+       "words": [
+        "\"Get",
+        "off",
+        "the",
+        "boat!\"",
+        "groans",
+        "Zip.",
+        "The",
+        "goat",
+        "will",
+        "not",
+        "go."
+       ],
+       "img": "img/u121n_p03.webp",
+       "audio": "audio/u121n_s_3.mp3"
+      },
+      {
+       "text": "The boat floats away from the dock. The goat takes the helm like a pro.",
        "words": [
         "The",
         "boat",
         "floats",
-        "off",
+        "away",
+        "from",
         "the",
         "dock.",
         "The",
-        "toad",
-        "will",
-        "not",
-        "hop",
-        "off."
-       ],
-       "img": "img/u121_p03.webp",
-       "audio": "audio/u121_s_3.mp3"
-      },
-      {
-       "text": "The boat hits a rock. Toast drops on the toe.",
-       "words": [
-        "The",
-        "boat",
-        "hits",
-        "a",
-        "rock.",
-        "Toast",
-        "drops",
-        "on",
+        "goat",
+        "takes",
         "the",
-        "toe."
-       ],
-       "img": "img/u121_p04.webp",
-       "audio": "audio/u121_s_4.mp3"
-      },
-      {
-       "text": "Frill has a hoe on the boat. The hoe helps them get in.",
-       "words": [
-        "Frill",
-        "has",
+        "helm",
+        "like",
         "a",
-        "hoe",
-        "on",
-        "the",
-        "boat.",
-        "The",
-        "hoe",
-        "helps",
-        "them",
-        "get",
-        "in."
+        "pro."
        ],
-       "img": "img/u121_p05.webp",
-       "audio": "audio/u121_s_5.mp3"
+       "img": "img/u121n_p04.webp",
+       "audio": "audio/u121n_s_4.mp3"
       },
       {
-       "text": "The toad hops to shore. Zip has a wet shoe. They eat the toast.",
+       "text": "An oak log is in the way! The goat bonks it with its horns.",
        "words": [
+        "An",
+        "oak",
+        "log",
+        "is",
+        "in",
+        "the",
+        "way!",
         "The",
-        "toad",
-        "hops",
-        "to",
-        "shore.",
+        "goat",
+        "bonks",
+        "it",
+        "with",
+        "its",
+        "horns."
+       ],
+       "img": "img/u121n_p05.webp",
+       "audio": "audio/u121n_s_5.mp3"
+      },
+      {
+       "text": "At the shore, Zip gets his coat back. The goat gets the toast. Frill gets a wet shoe.",
+       "words": [
+        "At",
+        "the",
+        "shore,",
         "Zip",
-        "has",
+        "gets",
+        "his",
+        "coat",
+        "back.",
+        "The",
+        "goat",
+        "gets",
+        "the",
+        "toast.",
+        "Frill",
+        "gets",
         "a",
         "wet",
-        "shoe.",
-        "They",
-        "eat",
-        "the",
-        "toast."
+        "shoe."
        ],
-       "img": "img/u121_p06.webp",
-       "audio": "audio/u121_s_6.mp3"
+       "img": "img/u121n_p06.webp",
+       "audio": "audio/u121n_s_6.mp3"
       }
      ]
     },
@@ -574,7 +590,7 @@
      "unit": 12,
      "name": "ow",
      "cardTitle": "ow",
-     "storyTitle": "The Low Rowboat",
+     "storyTitle": "Row Slow",
      "blurb": "UFLI long o spelled ow, as in snow.",
      "routine": {
       "songName": "Sing and hear ow"
@@ -635,11 +651,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like snow?",
-       "label": "snow",
-       "pre": "Does it sound like ",
+       "title": "Hear /ō/?",
+       "label": "/ō/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like snow?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "row",
@@ -665,77 +681,94 @@
          "word": "glad",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_o.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ō/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "snow": "img/u12pics/snow.webp",
         "rowboat": "img/u12pics/rowboat.webp",
         "glow": "img/u12pics/glow.webp",
         "bowl": "img/u12pics/bowl.webp",
-        "pillow": "img/u12pics/pillow.webp"
+        "pillow": "img/u12pics/pillow.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "duck": "img/u3pics/duck.webp",
+        "doll": "img/u1pics/doll.webp",
+        "frog": "img/u2pics/frog.webp",
+        "belt": "img/u2pics/belt.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp"
        },
        "rounds": [
         {
          "answer": "snow",
          "say": [
-          "snow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "snow",
-          "rowboat",
-          "glow"
-         ]
+          "crab",
+          "nest"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "rowboat",
          "say": [
-          "rowboat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "rowboat",
-          "glow",
-          "bowl"
-         ]
+          "duck",
+          "doll"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "glow",
          "say": [
-          "glow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "glow",
-          "bowl",
-          "pillow"
-         ]
+          "frog",
+          "belt"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "bowl",
          "say": [
-          "bowl"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "bowl",
-          "pillow",
-          "snow"
-         ]
+          "clock",
+          "flag"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "pillow",
          "say": [
-          "pillow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "pillow",
-          "snow",
-          "rowboat"
-         ]
+          "dress",
+          "fish"
+         ],
+         "label": "/ō/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -925,57 +958,47 @@
      ],
      "sentences": [
       {
-       "text": "The yellow rowboat sits low in the bay.",
-       "words": [
-        "The",
-        "yellow",
-        "rowboat",
-        "sits",
-        "low",
-        "in",
-        "the",
-        "bay."
-       ]
-      },
-      {
-       "text": "A hole lets the bay in. The boat is slow.",
-       "words": [
-        "A",
-        "hole",
-        "lets",
-        "the",
-        "bay",
-        "in.",
-        "The",
-        "boat",
-        "is",
-        "slow."
-       ]
-      },
-      {
-       "text": "A yellow glow shows the hole.",
-       "words": [
-        "A",
-        "yellow",
-        "glow",
-        "shows",
-        "the",
-        "hole."
-       ]
-      },
-      {
-       "text": "Zip and Frill row to shore. The boat stays low.",
+       "text": "Zip and Frill have a yellow rowboat.",
        "words": [
         "Zip",
         "and",
         "Frill",
+        "have",
+        "a",
+        "yellow",
+        "rowboat."
+       ]
+      },
+      {
+       "text": "We row as a team.",
+       "words": [
+        "We",
         "row",
-        "to",
-        "shore.",
+        "as",
+        "a",
+        "team."
+       ]
+      },
+      {
+       "text": "The rowboat glides past a crow.",
+       "words": [
         "The",
-        "boat",
-        "stays",
-        "low."
+        "rowboat",
+        "glides",
+        "past",
+        "a",
+        "crow."
+       ]
+      },
+      {
+       "text": "The crow sits in the bowl.",
+       "words": [
+        "The",
+        "crow",
+        "sits",
+        "in",
+        "the",
+        "bowl."
        ]
       }
      ],
@@ -997,107 +1020,114 @@
      ],
      "story": [
       {
-       "text": "The yellow rowboat sits low in the bay.",
+       "text": "It is the big rowboat dash on the bay. Zip and Frill have a yellow rowboat.",
+       "words": [
+        "It",
+        "is",
+        "the",
+        "big",
+        "rowboat",
+        "dash",
+        "on",
+        "the",
+        "bay.",
+        "Zip",
+        "and",
+        "Frill",
+        "have",
+        "a",
+        "yellow",
+        "rowboat."
+       ],
+       "img": "img/u122n_p01.webp",
+       "audio": "audio/u122n_s_1.mp3"
+      },
+      {
+       "text": "Zip rows so fast that the boat spins.",
+       "words": [
+        "Zip",
+        "rows",
+        "so",
+        "fast",
+        "that",
+        "the",
+        "boat",
+        "spins."
+       ],
+       "img": "img/u122n_p02.webp",
+       "audio": "audio/u122n_s_2.mp3"
+      },
+      {
+       "text": "\"Slow it!\" says Frill. \"We row as a team.\"",
+       "words": [
+        "\"Slow",
+        "it!\"",
+        "says",
+        "Frill.",
+        "\"We",
+        "row",
+        "as",
+        "a",
+        "team.\""
+       ],
+       "img": "img/u122n_p03.webp",
+       "audio": "audio/u122n_s_3.mp3"
+      },
+      {
+       "text": "Slow and low, the rowboat glides past a crow on a log.",
+       "words": [
+        "Slow",
+        "and",
+        "low,",
+        "the",
+        "rowboat",
+        "glides",
+        "past",
+        "a",
+        "crow",
+        "on",
+        "a",
+        "log."
+       ],
+       "img": "img/u122n_p04.webp",
+       "audio": "audio/u122n_s_4.mp3"
+      },
+      {
+       "text": "The fast boats get stuck in the weeds.",
        "words": [
         "The",
-        "yellow",
-        "rowboat",
-        "sits",
-        "low",
+        "fast",
+        "boats",
+        "get",
+        "stuck",
         "in",
         "the",
-        "bay."
+        "weeds."
        ],
-       "img": "img/u122_p01.webp",
-       "audio": "audio/u122_s_1.mp3"
+       "img": "img/u122n_p05.webp",
+       "audio": "audio/u122n_s_5.mp3"
       },
       {
-       "text": "A hole lets the bay in. The boat is slow to float.",
-       "words": [
-        "A",
-        "hole",
-        "lets",
-        "the",
-        "bay",
-        "in.",
-        "The",
-        "boat",
-        "is",
-        "slow",
-        "to",
-        "float."
-       ],
-       "img": "img/u122_p02.webp",
-       "audio": "audio/u122_s_2.mp3"
-      },
-      {
-       "text": "A yellow glow shows the hole. Zip can see it.",
-       "words": [
-        "A",
-        "yellow",
-        "glow",
-        "shows",
-        "the",
-        "hole.",
-        "Zip",
-        "can",
-        "see",
-        "it."
-       ],
-       "img": "img/u122_p03.webp",
-       "audio": "audio/u122_s_3.mp3"
-      },
-      {
-       "text": "Zip and Frill row to shore. The boat stays low.",
+       "text": "Zip and Frill win! The prize is a yellow bowl. The crow sits in it.",
        "words": [
         "Zip",
         "and",
         "Frill",
-        "row",
-        "to",
-        "shore.",
+        "win!",
         "The",
-        "boat",
-        "stays",
-        "low."
-       ],
-       "img": "img/u122_p04.webp",
-       "audio": "audio/u122_s_4.mp3"
-      },
-      {
-       "text": "They own a slow plan. They patch the hole.",
-       "words": [
-        "They",
-        "own",
+        "prize",
+        "is",
         "a",
-        "slow",
-        "plan.",
-        "They",
-        "patch",
-        "the",
-        "hole."
-       ],
-       "img": "img/u122_p05.webp",
-       "audio": "audio/u122_s_5.mp3"
-      },
-      {
-       "text": "The rowboat can float. It glows in the sun as they row.",
-       "words": [
+        "yellow",
+        "bowl.",
         "The",
-        "rowboat",
-        "can",
-        "float.",
-        "It",
-        "glows",
+        "crow",
+        "sits",
         "in",
-        "the",
-        "sun",
-        "as",
-        "they",
-        "row."
+        "it."
        ],
-       "img": "img/u122_p06.webp",
-       "audio": "audio/u122_s_6.mp3"
+       "img": "img/u122n_p06.webp",
+       "audio": "audio/u122n_s_6.mp3"
       }
      ]
     },
@@ -1107,7 +1137,7 @@
      "unit": 12,
      "name": "ie, igh",
      "cardTitle": "ie, igh",
-     "storyTitle": "The Bright Night Pie",
+     "storyTitle": "The High Pie",
      "blurb": "UFLI long i spelled ie and igh: they say the name of the letter i.",
      "routine": {
       "songName": "Sing and hear ie and igh"
@@ -1169,11 +1199,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like night?",
-       "label": "night",
-       "pre": "Does it sound like ",
+       "title": "Hear /ī/?",
+       "label": "/ī/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like night?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "light",
@@ -1199,65 +1229,79 @@
          "word": "pit",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_i.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ī/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "pie": "img/u12pics/pie.webp",
         "night": "img/u12pics/night.webp",
         "light": "img/u12pics/light.webp",
-        "tie": "img/u12pics/tie.webp"
+        "tie": "img/u12pics/tie.webp",
+        "drum": "img/u2pics/drum.webp",
+        "gift": "img/u2pics/gift.webp",
+        "sock": "img/u3pics/sock.webp",
+        "bell": "img/u1pics/bell.webp",
+        "crib": "img/u2pics/crib.webp",
+        "mask": "img/u2pics/mask.webp",
+        "cat": "img/u1pics/cat.webp",
+        "plum": "img/u2pics/plum.webp"
        },
        "rounds": [
         {
          "answer": "night",
          "say": [
-          "night"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "night",
-          "pie",
-          "tie"
-         ]
+          "drum",
+          "gift"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "light",
          "say": [
-          "light"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "light",
-          "night",
-          "pie"
-         ]
+          "sock",
+          "bell"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "tie",
          "say": [
-          "tie"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "tie",
-          "light",
-          "night"
-         ]
+          "crib",
+          "mask"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "pie",
          "say": [
-          "pie"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "pie",
-          "tie",
-          "light"
-         ]
+          "cat",
+          "plum"
+         ],
+         "label": "/ī/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1437,54 +1481,48 @@
      ],
      "sentences": [
       {
-       "text": "At night the path is not bright.",
+       "text": "She set it up high on a shelf.",
        "words": [
-        "At",
-        "night",
-        "the",
-        "path",
-        "is",
-        "not",
-        "bright."
-       ]
-      },
-      {
-       "text": "Zip and Frill might trip.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "might",
-        "trip."
-       ]
-      },
-      {
-       "text": "Frill ties a pie tin up high on a stick.",
-       "words": [
-        "Frill",
-        "ties",
-        "a",
-        "pie",
-        "tin",
+        "She",
+        "set",
+        "it",
         "up",
         "high",
         "on",
         "a",
-        "stick."
+        "shelf."
        ]
       },
       {
-       "text": "A lamp hits the tin. The path is bright.",
+       "text": "That night, Zip tried to sneak a bite.",
        "words": [
-        "A",
-        "lamp",
-        "hits",
+        "That",
+        "night,",
+        "Zip",
+        "tried",
+        "to",
+        "sneak",
+        "a",
+        "bite."
+       ]
+      },
+      {
+       "text": "It tipped left, then right.",
+       "words": [
+        "It",
+        "tipped",
+        "left,",
+        "then",
+        "right."
+       ]
+      },
+      {
+       "text": "They split the pie.",
+       "words": [
+        "They",
+        "split",
         "the",
-        "tin.",
-        "The",
-        "path",
-        "is",
-        "bright."
+        "pie."
        ]
       }
      ],
@@ -1505,109 +1543,123 @@
      ],
      "story": [
       {
-       "text": "At night the path is not bright. Zip and Frill might trip.",
-       "words": [
-        "At",
-        "night",
-        "the",
-        "path",
-        "is",
-        "not",
-        "bright.",
-        "Zip",
-        "and",
-        "Frill",
-        "might",
-        "trip."
-       ],
-       "img": "img/u123_p01.webp",
-       "audio": "audio/u123_s_1.mp3"
-      },
-      {
-       "text": "Frill ties a pie tin up high on a stick.",
+       "text": "Frill made a pie. She set it up high on a shelf.",
        "words": [
         "Frill",
-        "ties",
+        "made",
         "a",
-        "pie",
-        "tin",
+        "pie.",
+        "She",
+        "set",
+        "it",
         "up",
         "high",
         "on",
         "a",
-        "stick."
+        "shelf."
        ],
-       "img": "img/u123_p02.webp",
-       "audio": "audio/u123_s_2.mp3"
+       "img": "img/u123n_p01.webp",
+       "audio": "audio/u123n_s_1.mp3"
       },
       {
-       "text": "A lamp hits the tin. The path is bright.",
+       "text": "That night, Zip tried to sneak a bite.",
        "words": [
-        "A",
-        "lamp",
-        "hits",
-        "the",
-        "tin.",
-        "The",
-        "path",
-        "is",
-        "bright."
+        "That",
+        "night,",
+        "Zip",
+        "tried",
+        "to",
+        "sneak",
+        "a",
+        "bite."
        ],
-       "img": "img/u123_p03.webp",
-       "audio": "audio/u123_s_3.mp3"
+       "img": "img/u123n_p02.webp",
+       "audio": "audio/u123n_s_2.mp3"
       },
       {
-       "text": "They see the right trail. The light is high.",
+       "text": "He got a flashlight and made a stack: a box, a pot, a pan.",
        "words": [
-        "They",
-        "see",
-        "the",
-        "right",
-        "trail.",
-        "The",
-        "light",
-        "is",
-        "high."
-       ],
-       "img": "img/u123_p04.webp",
-       "audio": "audio/u123_s_4.mp3"
-      },
-      {
-       "text": "A pie sits on the trail. It is still bright and hot.",
-       "words": [
-        "A",
-        "pie",
-        "sits",
-        "on",
-        "the",
-        "trail.",
-        "It",
-        "is",
-        "still",
-        "bright",
+        "He",
+        "got",
+        "a",
+        "flashlight",
         "and",
-        "hot."
+        "made",
+        "a",
+        "stack:",
+        "a",
+        "box,",
+        "a",
+        "pot,",
+        "a",
+        "pan."
        ],
-       "img": "img/u123_p05.webp",
-       "audio": "audio/u123_s_5.mp3"
+       "img": "img/u123n_p03.webp",
+       "audio": "audio/u123n_s_3.mp3"
       },
       {
-       "text": "Zip and Frill eat the pie. The tin is up high.",
+       "text": "Zip went up. The stack did not stay tight. It tipped left, then right.",
        "words": [
         "Zip",
-        "and",
-        "Frill",
-        "eat",
-        "the",
-        "pie.",
+        "went",
+        "up.",
         "The",
-        "tin",
-        "is",
-        "up",
-        "high."
+        "stack",
+        "did",
+        "not",
+        "stay",
+        "tight.",
+        "It",
+        "tipped",
+        "left,",
+        "then",
+        "right."
        ],
-       "img": "img/u123_p06.webp",
-       "audio": "audio/u123_s_6.mp3"
+       "img": "img/u123n_p04.webp",
+       "audio": "audio/u123n_s_4.mp3"
+      },
+      {
+       "text": "Crash! On went the lights. Frill was there with the pie and a big grin.",
+       "words": [
+        "Crash!",
+        "On",
+        "went",
+        "the",
+        "lights.",
+        "Frill",
+        "was",
+        "there",
+        "with",
+        "the",
+        "pie",
+        "and",
+        "a",
+        "big",
+        "grin."
+       ],
+       "img": "img/u123n_p05.webp",
+       "audio": "audio/u123n_s_5.mp3"
+      },
+      {
+       "text": "\"A midnight snack?\" said Frill. They split the pie, and it was just right.",
+       "words": [
+        "\"A",
+        "midnight",
+        "snack?\"",
+        "said",
+        "Frill.",
+        "They",
+        "split",
+        "the",
+        "pie,",
+        "and",
+        "it",
+        "was",
+        "just",
+        "right."
+       ],
+       "img": "img/u123n_p06.webp",
+       "audio": "audio/u123n_s_6.mp3"
       }
      ]
     }
@@ -2011,68 +2063,68 @@
    "ask": {
     "u121": [
      {
-      "q": "What did the toad sit on?",
-      "line": "A toad hops in and sits on the coat.",
+      "q": "What did the goat sit in?",
+      "line": "It sits on top of the load in Zip’s coat.",
       "choices": [
        "coat",
-       "soap",
-       "toast"
+       "boat",
+       "soap"
       ],
       "answer": "coat"
      },
      {
-      "q": "What dropped on the toe?",
-      "line": "The boat hits a rock. Toast drops on the toe.",
+      "q": "What did the goat get at the end?",
+      "line": "The goat gets the toast.",
       "choices": [
        "toast",
-       "soap",
-       "coat"
+       "toe",
+       "soap"
       ],
       "answer": "toast"
      }
     ],
     "u122": [
      {
-      "q": "What sat low in the bay?",
-      "line": "The yellow rowboat sits low in the bay.",
+      "q": "What did Zip and Frill row?",
+      "line": "Zip and Frill have a yellow rowboat.",
       "choices": [
        "rowboat",
-       "glow",
-       "bowl"
+       "bowl",
+       "pillow"
       ],
       "answer": "rowboat"
      },
      {
-      "q": "What showed Zip the hole?",
-      "line": "A yellow glow shows the hole.",
+      "q": "What was the prize?",
+      "line": "The prize is a yellow bowl.",
       "choices": [
-       "glow",
-       "snow",
-       "bowl"
+       "bowl",
+       "pillow",
+       "snow"
       ],
-      "answer": "glow"
+      "answer": "bowl"
      }
     ],
     "u123": [
      {
-      "q": "When was the path not bright?",
-      "line": "At night the path is not bright.",
-      "choices": [
-       "night",
-       "light",
-       "pie"
-      ],
-      "answer": "night"
-     },
-     {
-      "q": "What sat on the trail?",
-      "line": "A pie sits on the trail.",
+      "q": "What did Frill make?",
+      "line": "Frill made a pie.",
       "choices": [
        "pie",
        "tie",
-       "light"
+       "toe"
       ],
       "answer": "pie"
+     },
+     {
+      "q": "What did Zip get to see in the dark?",
+      "line": "He got a flashlight.",
+      "choices": [
+       "light",
+       "pillow",
+       "bowl"
+      ],
+      "answer": "light"
      }
     ]
    },

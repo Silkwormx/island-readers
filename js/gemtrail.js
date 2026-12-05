@@ -199,6 +199,10 @@
     if (L && L.key === 'u42') {
       return songStopFor(L, ['hear'], 'Sing and hear nk');
     }
+    if (L && /^u(2[1-4]|3[12])$/.test(L.key)) {
+      /* IR-30: Units 2 and 3 get the song stop right after direct instruction; it keeps the lesson's Hear and tap game. */
+      return songStopFor(L, ['hear'], 'Sing and hear');
+    }
     if (L && L.key === 'u14') {
       return [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1));
     }
@@ -946,6 +950,23 @@
      Any lesson can get a song stop right after its direct instruction. Register a song config here (or from
      another file with IR.gemTrail.registerSong) and list the lesson in songStopFor(). With src: null the page
      shows the lyrics, a play button that waits, and "Song coming soon." until the MP3 is added. */
+  /* Marks the taught letter group in a lyric word: at the start (beginning blends, wh), at the end (ending blends, ck), or anywhere (sh, ch, th). */
+  function groupMarks(groups, where) {
+    return function (tok) {
+      const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+      if (bare.length < 3) return null;
+      for (let g = 0; g < groups.length; g++) {
+        const k = groups[g];
+        let i = -1;
+        if (where === 'start') i = bare.indexOf(k) === 0 ? 0 : -1;
+        else if (where === 'end') i = bare.length - k.length >= 2 && bare.endsWith(k) ? bare.length - k.length : -1;
+        else if (where === 'ckwh') i = k === 'wh' ? (bare.indexOf('wh') === 0 ? 0 : -1) : (bare.endsWith('ck') ? bare.length - 2 : -1);
+        else i = bare.indexOf(k);
+        if (i >= 0) { const m = {}; for (let j = 0; j < k.length; j++) m[i + j] = 1; return m; }
+      }
+      return null;
+    };
+  }
   const SONG_REGISTRY = {
   /* Lesson 4.1 ng: "The King Who Sang Ding-Dong". Justine makes the song in Suno.
      Until the MP3 is in (audio/songs/u4_ng.mp3), src stays null: the lyrics show and the
@@ -1012,7 +1033,111 @@
         const m = {}; m[i] = 1; m[i + 1] = 1;
         return m;
       }
-    }
+    },
+    /* IR-30 Units 2 and 3 song stops (Dec 2026). Lyrics and Suno prompts: /workspace/ir-30-notes/unit2-songs.md and unit3-songs.md.
+       src stays null until Justine's MP3 is in, so the stop shows the lyrics and "Song coming soon." Line times are placeholders. */
+    u21: {
+      src: null, cutEnd: null, title: "The Slug Who Climbed the Cliff",
+      cover: { src: 'img/u21-song-cover.jpg', alt: 'A proud slug in a scarf sleds down a cliff waving a red flag' },
+      letters: ['bl', 'cl', 'fl', 'gl', 'pl', 'sl'],
+      pics: { cliff: { src: 'img/u2pics/cliff.webp', alt: 'cliff' }, flag: { src: 'img/u2pics/flag.webp', alt: 'flag' }, plum: { src: 'img/u2pics/plum.webp', alt: 'plum' }, sled: { src: 'img/u2pics/sled.webp', alt: 'sled' }, slug: { src: 'img/u2pics/slug.webp', alt: 'slug' } },
+      lyrics: [
+        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 0, pics: [] },
+        { text: "Two sounds glide, so blend them well! (Blend!)", at: 4, pics: [] },
+        { text: "A slug with a flag went up the cliff, (Slow!)", at: 8, pics: ['slug', 'flag', 'cliff'] },
+        { text: "He clung to a plum and he gave it a sniff, (Mmm!)", at: 12, pics: ['plum'] },
+        { text: "At the top he said, \"Flag planted. Plan complete!\" (Clap!)", at: 16, pics: [] },
+        { text: "Then he slid back down on a sled. So neat! (Whee!)", at: 20, pics: ['sled'] },
+        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 24, pics: [] },
+        { text: "Flag, clip, plum, sled! (/sl/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['bl', 'cl', 'fl', 'gl', 'pl', 'sl'], 'start')
+    },
+    u22: {
+      src: null, cutEnd: null, title: "The Crab Drum Band",
+      cover: { src: 'img/u22-song-cover.jpg', alt: 'A crab drums while a frog in a flowery dress plays a trumpet by a grill' },
+      letters: ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'],
+      pics: { crab: { src: 'img/u2pics/crab.webp', alt: 'crab' }, dress: { src: 'img/u2pics/dress.webp', alt: 'dress' }, drill: { src: 'img/u2pics/drill.webp', alt: 'drill' }, drum: { src: 'img/u2pics/drum.webp', alt: 'drum' }, frog: { src: 'img/u2pics/frog.webp', alt: 'frog' }, grill: { src: 'img/u2pics/grill.webp', alt: 'grill' }, grin: { src: 'img/u2pics/grin.webp', alt: 'grin' } },
+      lyrics: [
+        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 0, pics: [] },
+        { text: "Slide to the r and the word comes through! (Woo!)", at: 4, pics: [] },
+        { text: "A crab on a drum had a groove so grand, (Bam!)", at: 8, pics: ['crab', 'drum'] },
+        { text: "A frog in a dress joined the crab's brass band, (Toot!)", at: 12, pics: ['frog', 'dress'] },
+        { text: "The grill went sizzle, the drill went brrr, (Brrr!)", at: 16, pics: ['grill', 'drill'] },
+        { text: "And the crowd all grinned and yelled, \"Encore!\" (Encore!)", at: 20, pics: ['grin'] },
+        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 24, pics: [] },
+        { text: "Crab, drum, frog, grin! (/gr/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'], 'start')
+    },
+    u23: {
+      src: null, cutEnd: null, title: "Stunt Snail",
+      cover: { src: 'img/u23-song-cover.jpg', alt: 'A snail in sunglasses spins on a skateboard as his snack spills' },
+      letters: ['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'],
+      pics: { skip: { src: 'img/u2pics/skip.webp', alt: 'skip' }, sniff: { src: 'img/u2pics/sniff.webp', alt: 'sniff' }, spill: { src: 'img/u2pics/spill.webp', alt: 'spill' }, spin: { src: 'img/u2pics/spin.webp', alt: 'spin' }, step: { src: 'img/u2pics/step.webp', alt: 'step' }, swim: { src: 'img/u2pics/swim.webp', alt: 'swim' } },
+      lyrics: [
+        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 0, pics: [] },
+        { text: "Start with the s, then slide on through! (Slide!)", at: 4, pics: [] },
+        { text: "A snail on a skateboard did a spin, (Spin!)", at: 8, pics: ['spin'] },
+        { text: "He swam a lap with a smug little grin, (Splash!)", at: 12, pics: ['swim'] },
+        { text: "He skipped a step and he spilled his snack, (Oops!)", at: 16, pics: ['skip', 'step', 'spill'] },
+        { text: "He sniffed and said, \"Stunt!\" and he skated back. (Swoosh!)", at: 20, pics: ['sniff'] },
+        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 24, pics: [] },
+        { text: "Spin, swim, skip, step! (/st/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'], 'start')
+    },
+    u24: {
+      src: null, cutEnd: null, title: "The Raft Trip Shanty",
+      cover: { src: 'img/u24-song-cover.jpg', alt: 'Two kids cheer on a tiny raft piled high with a tent, a lamp, a gift and a laughing mask' },
+      letters: ['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'],
+      pics: { desk: { src: 'img/u2pics/desk.webp', alt: 'desk' }, gift: { src: 'img/u2pics/gift.webp', alt: 'gift' }, hand: { src: 'img/u2pics/hand.webp', alt: 'hand' }, lamp: { src: 'img/u2pics/lamp.webp', alt: 'lamp' }, mask: { src: 'img/u2pics/mask.webp', alt: 'mask' }, raft: { src: 'img/u2pics/raft.webp', alt: 'raft' }, tent: { src: 'img/u2pics/tent.webp', alt: 'tent' } },
+      lyrics: [
+        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 0, pics: [] },
+        { text: "The blend is at the end, so hold it tight! (Tight!)", at: 4, pics: [] },
+        { text: "We packed a tent and a lamp on a raft, (Heave!)", at: 8, pics: ['tent', 'lamp', 'raft'] },
+        { text: "A gift, a desk, and a mask that laughed, (Ha!)", at: 12, pics: ['gift', 'desk', 'mask'] },
+        { text: "The wind blew west and the raft went fast, (Whoosh!)", at: 16, pics: [] },
+        { text: "We camped on the sand and we slept at last. (Yawn!)", at: 20, pics: ['hand'] },
+        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 24, pics: [] },
+        { text: "Tent, lamp, raft, gift! (/ft/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'], 'end')
+    },
+    u31: {
+      src: null, cutEnd: null, title: "The Chef on the Ship",
+      cover: { src: 'img/u31-song-cover.jpg', alt: 'A ship chef dances the cha-cha with a fluffy moth, holding up a fish dish' },
+      letters: ['sh', 'ch', 'th'],
+      pics: { bath: { src: 'img/u3pics/bath.webp', alt: 'bath' }, dish: { src: 'img/u3pics/dish.webp', alt: 'dish' }, fish: { src: 'img/u3pics/fish.webp', alt: 'fish' }, moth: { src: 'img/u3pics/moth.webp', alt: 'moth' }, shell: { src: 'img/u3pics/shell.webp', alt: 'shell' }, ship: { src: 'img/u3pics/ship.webp', alt: 'ship' } },
+      lyrics: [
+        { text: "/sh/, /ch/, /th/: two letters, one sound! (/sh/!)", at: 0, pics: [] },
+        { text: "Shush, chop, think, pass it around! (/th/!)", at: 4, pics: [] },
+        { text: "A chef on a ship made a dish of fish, (Sizzle!)", at: 8, pics: ['ship', 'fish', 'dish'] },
+        { text: "A moth took a bath in the chef's best dish, (Splish!)", at: 12, pics: ['moth', 'bath'] },
+        { text: "The chef said, \"Shoo!\" and the moth said, \"Thanks!\" (Thanks!)", at: 16, pics: [] },
+        { text: "Then they did the cha-cha across the planks. (Cha-cha!)", at: 20, pics: ['shell'] },
+        { text: "/sh/, /ch/, /th/: two letters, one sound! (/sh/!)", at: 24, pics: [] },
+        { text: "Ship, chin, bath, moth! (/th/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['sh', 'ch', 'th'], 'any')
+    },
+    u32: {
+      src: null, cutEnd: null, title: "Which Clock Is Quacking?",
+      cover: { src: 'img/u32-song-cover.jpg', alt: 'A duck in one sock stares at a hopping, whistling clock' },
+      letters: ['ck', 'wh'],
+      pics: { clock: { src: 'img/u3pics/clock.webp', alt: 'clock' }, duck: { src: 'img/u3pics/duck.webp', alt: 'duck' }, rock: { src: 'img/u3pics/rock.webp', alt: 'rock' }, sack: { src: 'img/u3pics/sack.webp', alt: 'sack' }, sock: { src: 'img/u3pics/sock.webp', alt: 'sock' } },
+      lyrics: [
+        { text: "/k/ at the end is c-k: tick, tock! (Tick, tock!)", at: 0, pics: [] },
+        { text: "/w/ at the start is w-h: which clock? (Which?)", at: 4, pics: [] },
+        { text: "A duck in a sock had a whopping big clock, (Tick!)", at: 8, pics: ['duck', 'sock', 'clock'] },
+        { text: "It went whirr, then click, then it hopped on a rock, (Click!)", at: 12, pics: ['rock'] },
+        { text: "\"Which way is lunch?\" said the duck with a quack, (Quack!)", at: 16, pics: [] },
+        { text: "The clock just ticked and it whistled back. (Wheee!)", at: 20, pics: ['sack'] },
+        { text: "/k/ at the end is c-k: tick, tock! (Tick, tock!)", at: 24, pics: [] },
+        { text: "Duck, sock, whip, which! (/w/!)", at: 28, pics: [] }
+      ],
+      marks: groupMarks(['ck', 'wh'], 'ckwh')
+    },
   };
   PACKS.forEach((p) => Object.assign(SONG_REGISTRY, p.songs || {}));
   function songStopFor(L, extraBeats, name) {
@@ -1775,9 +1900,15 @@
         yesText(item) { return item.text; },
         render(item, status, hit) {
           const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), ' ', h('span', { class: 'gt-blank' }, '\u00a0'), item.punct, ' ', wordNode(item.after, L, { sentence: true }));
-          return h('div', { class: 'u11t-card u11t-picsent' }, pic(item.answer, 'u11t-pic u11t-bigpic'), line,
+          /* The answer's picture stays hidden (a ? card) until the right word is tapped, so it cannot give the answer away. */
+          const ap = pic(item.answer, 'u11t-pic u11t-bigpic');
+          const frame = ap ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, ap) : null;
+          return h('div', { class: 'u11t-card u11t-picsent' }, frame, line,
             choiceRow(L, item.choices, (w, b) => {
-              if (w === item.answer) { const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); } }
+              if (w === item.answer) {
+                const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); }
+                if (frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
+              }
               hit(w === item.answer, b);
             }), status);
         }

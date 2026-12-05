@@ -50,7 +50,7 @@ test('Unit 9 pack: 9.1 ar, 9.2 or, 9.3 er and 9.4 ir ur er on the gem trail, eve
 
 test('Unit 9 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u9\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205ul3'/);
+  assert.match(sw, /const CACHE = 'ir-20261205ul4'/);
   for (const f of ['data_gt_u9.js', 'img/u9-trail-wide.webp', 'img/u9-trail-phone.webp', 'img/u9-bell.webp', 'img/u9pics/car.webp', 'img/u91-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -77,5 +77,5 @@ test('Unit 9 lessons have 9 stops: meet, song + 2 sound games, words, story, que
   assert.ok(G.has(9));
   const lines = G.spoken();
   assert.ok(lines.length > 40);
-  assert.ok(lines.includes('Does it sound like car?'));
+  assert.ok(lines.includes('Do you hear this sound?'));
 });

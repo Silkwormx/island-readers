@@ -483,8 +483,9 @@
   .gt-surprise,.gt-buddy{display:none!important;animation:none!important}
 }
 .gtrail .u11t-nav,.u11trail .u11t-nav{position:relative;z-index:8}
-.gtrail[data-view="map"] .u11t-bar{position:absolute;top:.2rem;left:.2rem;z-index:6;background:transparent;padding:.15rem}
-.gtrail[data-view="map"] .u11t-unit{background:#fff;border:3px solid var(--bell,#CD7F32);border-radius:999px;padding:.25rem .7rem}
+.gtrail[data-view="map"] .u11t-bar{position:absolute;top:.13rem;left:.27rem;z-index:6;background:transparent;padding:.15rem}
+/* One back pill everywhere (Dec 2026): the trail map's Back to Unit looks exactly like the Back to Trail pill inside a stop. */
+.gtrail[data-view="map"] .u11t-unit{background:#fff;color:#2B2540;border:2px solid #5c5648;border-radius:.55rem}
 
 /* Build a word: picture takes leftover space; tiles and gaps shrink so the page does not scroll. */
 .u11trail[data-view="buildword"] .u11t-stage,
@@ -634,3 +635,12 @@
   .gtrail[data-view="song"] .u11t-lyric{font-size:clamp(1.02rem,3.15vh,1.45rem);line-height:1.2;padding:.04rem .15rem}
   .gtrail[data-view="song"] .u11t-lyric.is-on{font-size:clamp(1.05rem,3.2vh,1.5rem)}
 }
+
+/* Read and choose: the answer's picture is a ? card until the right word is tapped (IR-30). */
+.gt-fillframe{position:relative;display:flex;justify-content:center;flex:0 1 auto;min-height:0;max-width:100%;margin:0 auto}
+.gt-fillframe.is-hidden > *{visibility:hidden}
+.gt-fillframe.is-hidden::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#fbf3df;border:3px dashed #c9b48a;border-radius:1rem;color:#a08a5c;font-family:Andika,system-ui,sans-serif;font-weight:700;font-size:clamp(2.6rem,9vw,4.5rem)}
+.gt-fillframe:not(.is-hidden) > *{animation:gtFillShow .35s ease-out}
+@keyframes gtFillShow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.gt-fillframe:not(.is-hidden) > *{animation:none}}

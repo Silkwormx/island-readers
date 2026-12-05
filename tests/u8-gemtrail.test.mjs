@@ -50,7 +50,7 @@ test('Unit 8 pack: 8.1 tch, 8.2 dge and 8.3 long vowel endings on the gem trail,
 
 test('Unit 8 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u8\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205ul3'/);
+  assert.match(sw, /const CACHE = 'ir-20261205ul4'/);
   for (const f of ['data_gt_u8.js', 'img/u8-trail-wide.webp', 'img/u8-trail-phone.webp', 'img/u8-bell.webp', 'img/u8pics/match.webp', 'img/u81-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -77,5 +77,5 @@ test('Unit 8 lessons have 9 stops: meet, song + 2 sound games, words, story, que
   assert.ok(G.has(8));
   const lines = G.spoken();
   assert.ok(lines.length > 40);
-  assert.ok(lines.includes('Does it end like match?'));
+  assert.ok(lines.includes('Does it end with this sound?'));
 });

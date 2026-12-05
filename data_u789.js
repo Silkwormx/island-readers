@@ -1236,7 +1236,7 @@ window.IR_DATA_U789 = {
    "n": "7.2",
    "unit": 7,
    "name": "Two closed syllables",
-   "storyTitle": "The Rabbit and the Muffin",
+   "storyTitle": "The Muffin Job",
    "blurb": "UFLI lesson 67b. A closed syllable ends with a consonant, so the vowel is short. Split between the two middle consonants.",
    "focus": [],
    "focusKind": "syllable",
@@ -1878,96 +1878,129 @@ window.IR_DATA_U789 = {
    },
    "story": [
     {
-     "text": "Frill has a picnic basket.",
+     "text": "Frill sets a picnic basket on a rug. In it is a big muffin.",
      "words": [
       "Frill",
-      "has",
+      "sets",
       "a",
       "picnic",
-      "basket."
+      "basket",
+      "on",
+      "a",
+      "rug.",
+      "In",
+      "it",
+      "is",
+      "a",
+      "big",
+      "muffin."
      ],
      "img": "img/u72_p01.webp"
     },
     {
-     "text": "In the basket is a muffin and a napkin.",
+     "text": "A rabbit in a black mask hides by a cactus. It has a plan.",
      "words": [
-      "In",
-      "the",
-      "basket",
-      "is",
+      "A",
+      "rabbit",
+      "in",
       "a",
-      "muffin",
-      "and",
+      "black",
+      "mask",
+      "hides",
+      "by",
       "a",
-      "napkin."
+      "cactus.",
+      "It",
+      "has",
+      "a",
+      "plan."
      ],
      "img": "img/u72_p02.webp"
     },
     {
-     "text": "A rabbit hops up to the basket. Sniff, sniff!",
+     "text": "The rabbit tosses a nut at a log. Thunk! Frill spins to the log.",
      "words": [
-      "A",
+      "The",
       "rabbit",
-      "hops",
-      "up",
+      "tosses",
+      "a",
+      "nut",
+      "at",
+      "a",
+      "log.",
+      "Thunk!",
+      "Frill",
+      "spins",
       "to",
       "the",
-      "basket.",
-      "Sniff,",
-      "sniff!"
+      "log."
      ],
      "img": "img/u72_p03.webp"
     },
     {
-     "text": "The rabbit grabs the muffin and runs to a cactus.",
+     "text": "In a flash, the rabbit grabs the muffin and dashes to the cactus.",
      "words": [
-      "The",
+      "In",
+      "a",
+      "flash,",
+      "the",
       "rabbit",
       "grabs",
       "the",
       "muffin",
       "and",
-      "runs",
+      "dashes",
       "to",
-      "a",
+      "the",
       "cactus."
      ],
      "img": "img/u72_p04.webp"
     },
     {
-     "text": "Frill sets a second muffin on the napkin. Come and get some!",
+     "text": "But the muffin drips jam on the sand. Frill can track the drips.",
      "words": [
-      "Frill",
-      "sets",
-      "a",
-      "second",
+      "But",
+      "the",
       "muffin",
+      "drips",
+      "jam",
       "on",
       "the",
-      "napkin.",
-      "Come",
-      "and",
-      "get",
-      "some!"
+      "sand.",
+      "Frill",
+      "can",
+      "track",
+      "the",
+      "drips."
      ],
      "img": "img/u72_p05.webp"
     },
     {
-     "text": "The rabbit hops back. Frill and the rabbit munch. What a fun picnic!",
+     "text": "At the cactus, the rabbit has jam on its chin. “Come and get some,” it grins, and it hands Frill a big bit.",
      "words": [
-      "The",
-      "rabbit",
-      "hops",
-      "back.",
-      "Frill",
-      "and",
+      "At",
+      "the",
+      "cactus,",
       "the",
       "rabbit",
-      "munch.",
-      "What",
+      "has",
+      "jam",
+      "on",
+      "its",
+      "chin.",
+      "“Come",
+      "and",
+      "get",
+      "some,”",
+      "it",
+      "grins,",
+      "and",
+      "it",
+      "hands",
+      "Frill",
       "a",
-      "fun",
-      "picnic!"
+      "big",
+      "bit."
      ],
      "img": "img/u72_p06.webp"
     }
@@ -2722,15 +2755,13 @@ window.IR_DATA_U789 = {
      "img": "img/u73_p04.webp"
     },
     {
-     "text": "Then the jet tips. No, no, no! The jet lands in a tulip bed.",
+     "text": "Then the jet tips. No! The jet lands in a tulip bed.",
      "words": [
       "Then",
       "the",
       "jet",
       "tips.",
-      "No,",
-      "no,",
-      "no!",
+      "No!",
       "The",
       "jet",
       "lands",
@@ -3452,7 +3483,7 @@ window.IR_DATA_U789 = {
    },
    "story": [
     {
-     "text": "Zip has an itch on his back. Scratch, scratch!",
+     "text": "Zip has an itch on his back. Scratch!",
      "words": [
       "Zip",
       "has",
@@ -3461,8 +3492,7 @@ window.IR_DATA_U789 = {
       "on",
       "his",
       "back.",
-      "Scratch,",
-      "scratch!"
+      "Scratch!"
      ],
      "img": "img/u81_p01.webp"
     },
@@ -4297,7 +4327,7 @@ window.IR_DATA_U789 = {
      "img": "img/u82_p05.webp"
     },
     {
-     "text": "The fudge bits were stuck on the hedge. Zip and Frill sit on the bridge and lick, lick, lick.",
+     "text": "The fudge bits were stuck on the hedge. Zip and Frill fill a cup with them and split it on the bridge.",
      "words": [
       "The",
       "fudge",
@@ -4310,14 +4340,17 @@ window.IR_DATA_U789 = {
       "Zip",
       "and",
       "Frill",
-      "sit",
+      "fill",
+      "a",
+      "cup",
+      "with",
+      "them",
+      "and",
+      "split",
+      "it",
       "on",
       "the",
-      "bridge",
-      "and",
-      "lick,",
-      "lick,",
-      "lick."
+      "bridge."
      ],
      "img": "img/u82_p06.webp"
     }
@@ -5032,58 +5065,67 @@ window.IR_DATA_U789 = {
      "img": "img/u83_p01.webp"
     },
     {
-     "text": "It is cold on the hill. The colt is cold.",
+     "text": "Then the colt slips. Its leg is stuck in the mud by an old post.",
      "words": [
-      "It",
-      "is",
-      "cold",
-      "on",
-      "the",
-      "hill.",
-      "The",
-      "colt",
-      "is",
-      "cold."
-     ],
-     "img": "img/u83_p02.webp"
-    },
-    {
-     "text": "Zip and Frill find the colt by an old post.",
-     "words": [
-      "Zip",
-      "and",
-      "Frill",
-      "find",
+      "Then",
       "the",
       "colt",
+      "slips.",
+      "Its",
+      "leg",
+      "is",
+      "stuck",
+      "in",
+      "the",
+      "mud",
       "by",
       "an",
       "old",
       "post."
      ],
+     "img": "img/u83_p02.webp"
+    },
+    {
+     "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+     "words": [
+      "Zip",
+      "and",
+      "Frill",
+      "find",
+      "it.",
+      "Frill",
+      "digs",
+      "out",
+      "the",
+      "mud,",
+      "and",
+      "Zip",
+      "helps",
+      "the",
+      "colt",
+      "up."
+     ],
      "img": "img/u83_p03.webp"
     },
     {
-     "text": "Frill holds up a blanket. The colt is not wild. It is kind.",
+     "text": "The colt is wet and cold. Frill holds up a blanket.",
      "words": [
+      "The",
+      "colt",
+      "is",
+      "wet",
+      "and",
+      "cold.",
       "Frill",
       "holds",
       "up",
       "a",
-      "blanket.",
-      "The",
-      "colt",
-      "is",
-      "not",
-      "wild.",
-      "It",
-      "is",
-      "kind."
+      "blanket."
      ],
      "img": "img/u83_p04.webp"
     },
     {
-     "text": "They fold the blanket on its back. The colt is not cold.",
+     "text": "They fold the blanket on its back. The colt is not wild. It is kind.",
      "words": [
       "They",
       "fold",
@@ -5096,12 +5138,15 @@ window.IR_DATA_U789 = {
       "colt",
       "is",
       "not",
-      "cold."
+      "wild.",
+      "It",
+      "is",
+      "kind."
      ],
      "img": "img/u83_p05.webp"
     },
     {
-     "text": "There is its mom! The colt bolts up the hill to its mom.",
+     "text": "There is its mom! The colt bolts up the hill.",
      "words": [
       "There",
       "is",
@@ -5112,10 +5157,7 @@ window.IR_DATA_U789 = {
       "bolts",
       "up",
       "the",
-      "hill",
-      "to",
-      "its",
-      "mom."
+      "hill."
      ],
      "img": "img/u83_p06.webp"
     }

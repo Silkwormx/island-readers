@@ -74,7 +74,7 @@
     },
     {
       key: 'u72', n: '7.2', unit: 7, name: 'Two closed syllables', cardTitle: 'Two closed syllables',
-      storyTitle: 'The Rabbit and the Muffin', blurb: 'UFLI closed syllables: chop the word in the middle.',
+      storyTitle: 'The Muffin Job', blurb: 'UFLI closed syllables: chop the word in the middle.',
       routine: { songName: 'Sing and hear the parts', swap: { chain: 'yesno' }, names: { yesno: 'Two parts or one?' } },
       stopNames: { meet: 'Meet closed syllables' },
       focus: [], focusKind: 'syllable', syl: SYL, vowels: 'aeiou', label: 'two closed parts', keyword: 'rabbit',
@@ -93,14 +93,15 @@
         { type: 'beats', title: 'Count the parts', prompt: 'How many parts?', line: 'How many parts do you hear?', counts: [1, 2],
           pics: pickPics(['rabbit', 'muffin', 'cactus', 'picnic', 'kitten']),
           items: [{ word: 'rabbit', n: 2 }, { word: 'nap', n: 1 }, { word: 'muffin', n: 2 }, { word: 'pen', n: 1 }, { word: 'cactus', n: 2 }, { word: 'picnic', n: 2 }] },
-        { type: 'pick', title: 'Find the picture', prompt: 'Tap the picture you hear.', line: 'Tap the picture you hear.',
-          pics: pickPics(['rabbit', 'kitten', 'muffin', 'napkin', 'basket', 'helmet', 'magnet', 'cactus']),
+        /* IR-30: the parts are heard as two separate syllable clips (audio/snd/syl_*.mp3), then the child blends them. */
+        { type: 'pick', title: 'Put the parts together', prompt: 'Blend the two parts. Tap the picture.', line: 'Hear the two parts. Tap the word they make.', gap: 520,
+          pics: pickPics(['rabbit', 'kitten', 'muffin', 'napkin', 'picnic', 'basket', 'helmet', 'magnet', 'cactus']),
           rounds: [
-            { answer: 'rabbit', say: ['rabbit'], choices: ['rabbit', 'kitten', 'muffin'] },
-            { answer: 'napkin', say: ['napkin'], choices: ['napkin', 'basket', 'helmet'] },
-            { answer: 'magnet', say: ['magnet'], choices: ['magnet', 'cactus', 'rabbit'] },
-            { answer: 'basket', say: ['basket'], choices: ['basket', 'napkin', 'kitten'] },
-            { answer: 'muffin', say: ['muffin'], choices: ['muffin', 'helmet', 'magnet'] }
+            { answer: 'rabbit', say: ['audio/snd/syl_rab.mp3', 'audio/snd/syl_bit.mp3'], choices: ['rabbit', 'kitten', 'muffin'] },
+            { answer: 'napkin', say: ['audio/snd/syl_nap.mp3', 'audio/snd/syl_kin.mp3'], choices: ['napkin', 'basket', 'helmet'] },
+            { answer: 'kitten', say: ['audio/snd/syl_kit.mp3', 'audio/snd/syl_ten.mp3'], choices: ['kitten', 'cactus', 'rabbit'] },
+            { answer: 'picnic', say: ['audio/snd/syl_pic.mp3', 'audio/snd/syl_nic.mp3'], choices: ['picnic', 'napkin', 'magnet'] },
+            { answer: 'muffin', say: ['audio/snd/syl_muf.mp3', 'audio/snd/syl_fin.mp3'], choices: ['muffin', 'helmet', 'picnic'] }
           ] }
       ],
       hear: [
@@ -120,14 +121,14 @@
       sortPrompt: 'Read the word. Are the two middle letters the same?',
       sort: [{ word: 'rabbit', bin: 'same' }, { word: 'napkin', bin: 'diff' }, { word: 'kitten', bin: 'same' }, { word: 'basket', bin: 'diff' }, { word: 'muffin', bin: 'same' }, { word: 'helmet', bin: 'diff' }, { word: 'tennis', bin: 'same' }, { word: 'cactus', bin: 'diff' }],
       fishLabel: 'has two parts', fishYes: ['napkin', 'rabbit', 'kitten', 'muffin', 'basket', 'picnic'], fishNo: ['nap', 'bit', 'ten', 'fin', 'bat', 'pic'],
-      sentences: [sent('The kitten is in the basket.'), sent('Come and get some muffin.'), sent('The rabbit has a red mitten.'), sent('We had a picnic on the sand.')],
+      sentences: [sent('Frill sets a picnic basket on a rug.'), sent('A rabbit in a mask hides by a cactus.'), sent('The muffin drips jam on the sand.'), sent('At the cactus, the rabbit has jam on its chin.')],
       heart: [{ w: 'come' }, { w: 'some' }],
       newWords: [],
       pics: pickPics(['napkin', 'rabbit', 'kitten', 'muffin', 'magnet', 'basket', 'helmet', 'picnic', 'cactus']),
       practice: [{ id: 'old72', title: 'More closed syllable games', href: '#/u7/u72/more' }],
       story: story('u72', [
-        'Frill has a picnic basket.', 'In the basket is a muffin and a napkin.', 'A rabbit hops up to the basket. Sniff, sniff!', 'The rabbit grabs the muffin and runs to a cactus.',
-        'Frill sets a second muffin on the napkin. Come and get some!', 'The rabbit hops back. Frill and the rabbit munch. What a fun picnic!'
+        'Frill sets a picnic basket on a rug. In it is a big muffin.', 'A rabbit in a black mask hides by a cactus. It has a plan.', 'The rabbit tosses a nut at a log. Thunk! Frill spins to the log.',
+        'In a flash, the rabbit grabs the muffin and dashes to the cactus.', 'But the muffin drips jam on the sand. Frill can track the drips.', 'At the cactus, the rabbit has jam on its chin. \u201cCome and get some,\u201d it grins, and it hands Frill a big bit.'
       ])
     },
     {
@@ -179,7 +180,7 @@
       practice: [{ id: 'old73', title: 'More open and closed games', href: '#/u7/u73/more' }],
       story: story('u73', [
         'Zip made a robot. Its name is Bo.', 'Bo is a pilot. Bo has a big tin jet.', 'Zip and Frill hop in. Go, Bo, go!', 'The jet zips up and up. It is so fun!',
-        'Then the jet tips. No, no, no! The jet lands in a tulip bed.', 'Zip and Frill are fine. Bo hands them many tulips. What a hero!'
+        'Then the jet tips. No! The jet lands in a tulip bed.', 'Zip and Frill are fine. Bo hands them many tulips. What a hero!'
       ])
     }
   ];
@@ -255,8 +256,8 @@
         { q: 'What did the sandcrabs hop into?', line: 'At the hilltop, the sandcrabs hop into a backpack.', choices: ['backpack', 'laptop', 'bathtub'], answer: 'backpack' }
       ],
       u72: [
-        { q: 'What did the rabbit grab?', line: 'The rabbit grabs the muffin and runs to a cactus.', choices: ['muffin', 'napkin', 'basket'], answer: 'muffin' },
-        { q: 'What did Frill set the muffin on?', line: 'Frill sets a second muffin on the napkin.', choices: ['napkin', 'cactus', 'basket'], answer: 'napkin' }
+        { q: 'What did the rabbit grab?', line: 'In a flash, the rabbit grabs the muffin and dashes to the cactus.', choices: ['muffin', 'napkin', 'basket'], answer: 'muffin' },
+        { q: 'Where did the rabbit dash with the muffin?', line: 'In a flash, the rabbit grabs the muffin and dashes to the cactus.', choices: ['cactus', 'basket', 'napkin'], answer: 'cactus' }
       ],
       u73: [
         { q: 'What is Bo?', line: 'Bo is a pilot. Bo has a big tin jet.', choices: ['pilot', 'hotel', 'bacon'], answer: 'pilot' },

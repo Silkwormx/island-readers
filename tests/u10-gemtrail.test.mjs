@@ -50,7 +50,7 @@ test('Unit 10 pack: u101, u102 on the gem trail, every file present', () => {
 
 test('Unit 10 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u10\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205ul3'/);
+  assert.match(sw, /const CACHE = 'ir-20261205ul4'/);
   for (const f of ['data_gt_u10.js', 'img/u10-trail-wide.webp', 'img/u10-trail-phone.webp', 'img/u10-bell.webp', 'img/u10pics/chair.webp', 'img/u101-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -77,5 +77,5 @@ test('Unit 10 lessons have 9 stops: meet, song + 2 sound games, words, story, qu
   assert.ok(G.has(10));
   const lines = G.spoken();
   assert.ok(lines.length > 40);
-  assert.ok(lines.includes('Does it sound like chair?'));
+  assert.ok(lines.includes('Do you hear this sound?'));
 });
