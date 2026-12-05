@@ -409,8 +409,10 @@
     items.push(
       { id: 'trail', label: 'Trail', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 4-4 7-5s5 1 7-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.5 3"/><circle cx="5" cy="20" r="2" fill="currentColor"/><path d="M17 3l1.6 3.3 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L12 6.8l3.4-.5z" fill="currentColor"/></svg>', href: L ? lessonBase : '#/u' + T.unit },
       { id: 'practice', label: 'Practice', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>', href: (L ? lessonBase : '#/u' + T.unit + '/' + lessonsIn(T.unit)[0].key) + '/practice' },
-      { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: T.unit === 0 && L ? lessonBase + '/story' : '#/library/u' + T.unit }
+      { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library/u' + T.unit }
     );
+    /* Foundations has no numbered Library page: its Library button opens the Team 1 story. */
+    if (T.unit === 0 && L) items.forEach((it) => { if (it.id === 'library') it.href = lessonBase + '/story'; });
     const nav = h('nav', { class: 'gt-side', 'aria-label': 'Unit ' + T.unit + ' menu', style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft });
     items.forEach((it) => {
       const b = h('button', { class: 'gt-sidebtn' + (it.id === here ? ' is-here' : ''), type: 'button', 'aria-current': it.id === here ? 'page' : null },

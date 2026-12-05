@@ -149,7 +149,7 @@
         intro: 'Foundations. Learn the letters. Tap Start.'
       }
     },
-    kind: { u01: 'a, m, s, and t' },
+    kind: { u01: 'your first' },
     ask: {
       u01: [
         { q: 'Who sat at a mat?', line: 'Sam sat at a mat.', choices: ['Sam', 'Tam', 'mat'], answer: 'Sam' },
