@@ -86,11 +86,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like car?",
-       "label": "car",
-       "pre": "Does it sound like ",
+       "title": "Hear /ar/?",
+       "label": "/ar/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like car?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "jar",
@@ -116,78 +116,95 @@
          "word": "bag",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/ar.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ar/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "car": "img/u9pics/car.webp",
         "star": "img/u9pics/star.webp",
         "barn": "img/u9pics/barn.webp",
         "shark": "img/u9pics/shark.webp",
         "jar": "img/u9pics/jar.webp",
-        "cart": "img/u9pics/cart.webp"
+        "cart": "img/u9pics/cart.webp",
+        "fish": "img/u3pics/fish.webp",
+        "clock": "img/u3pics/clock.webp",
+        "pig": "img/u1pics/pig.webp",
+        "sled": "img/u2pics/sled.webp",
+        "tent": "img/u2pics/tent.webp",
+        "raft": "img/u2pics/raft.webp",
+        "duck": "img/u3pics/duck.webp",
+        "map": "img/u1pics/map.webp",
+        "slug": "img/u2pics/slug.webp",
+        "crib": "img/u2pics/crib.webp"
        },
        "rounds": [
         {
          "answer": "shark",
          "say": [
-          "shark"
+          "audio/snd/ar.mp3"
          ],
          "choices": [
           "shark",
-          "barn",
-          "jar"
-         ]
+          "fish",
+          "clock"
+         ],
+         "label": "/ar/"
         },
         {
          "answer": "star",
          "say": [
-          "star"
+          "audio/snd/ar.mp3"
          ],
          "choices": [
           "star",
-          "car",
-          "cart"
-         ]
+          "pig",
+          "sled"
+         ],
+         "label": "/ar/"
         },
         {
          "answer": "barn",
          "say": [
-          "barn"
+          "audio/snd/ar.mp3"
          ],
          "choices": [
           "barn",
-          "shark",
-          "star"
-         ]
+          "tent",
+          "raft"
+         ],
+         "label": "/ar/"
         },
         {
          "answer": "cart",
          "say": [
-          "cart"
+          "audio/snd/ar.mp3"
          ],
          "choices": [
           "cart",
-          "jar",
-          "car"
-         ]
+          "duck",
+          "map"
+         ],
+         "label": "/ar/"
         },
         {
          "answer": "jar",
          "say": [
-          "jar"
+          "audio/snd/ar.mp3"
          ],
          "choices": [
           "jar",
-          "star",
-          "barn"
-         ]
+          "slug",
+          "crib"
+         ],
+         "label": "/ar/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -644,11 +661,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like corn?",
-       "label": "corn",
-       "pre": "Does it sound like ",
+       "title": "Hear /or/?",
+       "label": "/or/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like corn?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "fork",
@@ -674,78 +691,95 @@
          "word": "sock",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/or.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /or/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "corn": "img/u9pics/corn.webp",
         "horn": "img/u9pics/horn.webp",
         "fork": "img/u9pics/fork.webp",
         "fort": "img/u9pics/fort.webp",
         "torch": "img/u9pics/torch.webp",
-        "storm": "img/u9pics/storm.webp"
+        "storm": "img/u9pics/storm.webp",
+        "dish": "img/u3pics/dish.webp",
+        "rock": "img/u3pics/rock.webp",
+        "doll": "img/u1pics/doll.webp",
+        "plug": "img/u2pics/plug.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "ship": "img/u3pics/ship.webp",
+        "sock": "img/u3pics/sock.webp",
+        "mop": "img/u1pics/mop.webp",
+        "plum": "img/u2pics/plum.webp",
+        "dress": "img/u2pics/dress.webp"
        },
        "rounds": [
         {
          "answer": "storm",
          "say": [
-          "storm"
+          "audio/snd/or.mp3"
          ],
          "choices": [
           "storm",
-          "fort",
-          "horn"
-         ]
+          "dish",
+          "rock"
+         ],
+         "label": "/or/"
         },
         {
          "answer": "fork",
          "say": [
-          "fork"
+          "audio/snd/or.mp3"
          ],
          "choices": [
           "fork",
-          "corn",
-          "torch"
-         ]
+          "doll",
+          "plug"
+         ],
+         "label": "/or/"
         },
         {
          "answer": "torch",
          "say": [
-          "torch"
+          "audio/snd/or.mp3"
          ],
          "choices": [
           "torch",
-          "storm",
-          "fork"
-         ]
+          "lamp",
+          "ship"
+         ],
+         "label": "/or/"
         },
         {
          "answer": "horn",
          "say": [
-          "horn"
+          "audio/snd/or.mp3"
          ],
          "choices": [
           "horn",
-          "fort",
-          "corn"
-         ]
+          "sock",
+          "mop"
+         ],
+         "label": "/or/"
         },
         {
          "answer": "fort",
          "say": [
-          "fort"
+          "audio/snd/or.mp3"
          ],
          "choices": [
           "fort",
-          "torch",
-          "horn"
-         ]
+          "plum",
+          "dress"
+         ],
+         "label": "/or/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1179,11 +1213,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like her?",
-       "label": "her",
-       "pre": "Does it sound like ",
+       "title": "Hear /er/?",
+       "label": "/er/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like her?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "fern",
@@ -1209,78 +1243,95 @@
          "word": "basket",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/er.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /er/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "fern": "img/u9pics/fern.webp",
         "letter": "img/u9pics/letter.webp",
         "hammer": "img/u9pics/hammer.webp",
         "ladder": "img/u9pics/ladder.webp",
         "butter": "img/u9pics/butter.webp",
-        "zipper": "img/u9pics/zipper.webp"
+        "zipper": "img/u9pics/zipper.webp",
+        "bath": "img/u3pics/bath.webp",
+        "cat": "img/u1pics/cat.webp",
+        "hill": "img/u1pics/hill.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "fish": "img/u3pics/fish.webp",
+        "clock": "img/u3pics/clock.webp",
+        "pig": "img/u1pics/pig.webp",
+        "sled": "img/u2pics/sled.webp",
+        "tent": "img/u2pics/tent.webp"
        },
        "rounds": [
         {
          "answer": "letter",
          "say": [
-          "letter"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "letter",
-          "ladder",
-          "fern"
-         ]
+          "bath",
+          "cat"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "zipper",
          "say": [
-          "zipper"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "zipper",
-          "butter",
-          "hammer"
-         ]
+          "hill",
+          "crab"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "hammer",
          "say": [
-          "hammer"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "hammer",
-          "zipper",
-          "letter"
-         ]
+          "nest",
+          "fish"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "butter",
          "say": [
-          "butter"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "butter",
-          "fern",
-          "ladder"
-         ]
+          "clock",
+          "pig"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "ladder",
          "say": [
-          "ladder"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "ladder",
-          "hammer",
-          "zipper"
-         ]
+          "sled",
+          "tent"
+         ],
+         "label": "/er/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1715,11 +1766,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like bird?",
-       "label": "bird",
-       "pre": "Does it sound like ",
+       "title": "Hear /er/?",
+       "label": "/er/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like bird?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "girl",
@@ -1745,78 +1796,95 @@
          "word": "fan",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/er.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /er/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "bird": "img/u9pics/bird.webp",
         "girl": "img/u9pics/girl.webp",
         "shirt": "img/u9pics/shirt.webp",
         "skirt": "img/u9pics/skirt.webp",
         "worm": "img/u9pics/worm.webp",
-        "church": "img/u9pics/church.webp"
+        "church": "img/u9pics/church.webp",
+        "moth": "img/u3pics/moth.webp",
+        "cap": "img/u1pics/cap.webp",
+        "bell": "img/u1pics/bell.webp",
+        "drum": "img/u2pics/drum.webp",
+        "desk": "img/u2pics/desk.webp",
+        "dish": "img/u3pics/dish.webp",
+        "rock": "img/u3pics/rock.webp",
+        "doll": "img/u1pics/doll.webp",
+        "plug": "img/u2pics/plug.webp",
+        "lamp": "img/u2pics/lamp.webp"
        },
        "rounds": [
         {
          "answer": "worm",
          "say": [
-          "worm"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "worm",
-          "bird",
-          "skirt"
-         ]
+          "moth",
+          "cap"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "shirt",
          "say": [
-          "shirt"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "shirt",
-          "girl",
-          "church"
-         ]
+          "bell",
+          "drum"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "church",
          "say": [
-          "church"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "church",
-          "worm",
-          "shirt"
-         ]
+          "desk",
+          "dish"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "girl",
          "say": [
-          "girl"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "girl",
-          "skirt",
-          "bird"
-         ]
+          "rock",
+          "doll"
+         ],
+         "label": "/er/"
         },
         {
          "answer": "bird",
          "say": [
-          "bird"
+          "audio/snd/er.mp3"
          ],
          "choices": [
           "bird",
-          "church",
-          "girl"
-         ]
+          "plug",
+          "lamp"
+         ],
+         "label": "/er/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
