@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Build Unit 15 (Sliding Vowels) old-style lesson data (data_u15.js), Teacher Slides and printables.
-Reuses the Units 10-12 builders in tools/build_u1012.py with the lessons in tools/u15_lessons.py.
-Story pages and word pictures are painted separately (img/u151_p01.webp ..., img/u15pics/*.webp), so this
-script does not draw them. Run from the repo root:  python3 tools/build_u15.py"""
+Reuses tools/build_u1012.py with tools/u15_lessons.py. Story pages and word pictures are painted
+separately. Run from the repo root:  python3 tools/build_u15.py
+
+Slides and day sheets use Model / Together / Your turn, never I do / We do / You do, and never
+start an instruction with Listen.
+"""
 import importlib.util, json, os
+from reportlab.pdfbase import pdfmetrics
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(name):
     s = importlib.util.spec_from_file_location(name, os.path.join(ROOT, 'tools', name + '.py'))
@@ -12,7 +16,75 @@ B = load('build_u1012')
 LESSONS = load('u15_lessons').LESSONS
 UNITS = {15: {'name': 'Sliding Vowels', 'sounds': 'oi \u00b7 oy \u00b7 ou \u00b7 ow'}}
 
+def slides_for(L):
+    slides = []
+    for day in L['dayPlan']:
+        fam = []
+        for name, words in day['families']:
+            fam.append(name + ': ' + ', '.join(words))
+        slides.append((day, 'Model', [day['teach'], 'The words: ' + ', '.join(day['ido'])]))
+        slides.append((day, 'Model · blend', ['Blend each word. Touch the team, then say it fast.', ', '.join(day['ido'])]))
+        slides.append((day, 'Together · blend', ['Say it with the class.', ', '.join(day['wedo'])]))
+        slides.append((day, 'Together · spell', ['Spell it together. Say each sound, then write.', ', '.join(day['spell'])]))
+        slides.append((day, 'Your turn · read', ['Read the words on your own.', ', '.join(day['youdo'])]))
+        slides.append((day, 'Your turn · spell', ['The teacher says the word. Students write it.', ', '.join(day['spell'])]))
+        slides.append((day, 'Word families', fam or ['Read the family.']))
+        slides.append((day, 'Review', ['Mix in words you already know.', ', '.join(day['review'])]))
+        slides.append((day, 'Written practice', ['Day page: read, blend, spell, and sort.', 'Lesson %s  ·  %s' % (L['n'], day['label'])]))
+    slides.append((L['dayPlan'][-1], 'Story', ['Read the story.', L['storyTitle'], L['story'][0]['text']]))
+    slides.append((L['dayPlan'][-1], 'End check', ["Zip's Check. The student taps the word they hear.", '10 words. No help during the check.']))
+    return slides
+
+def day_page(doc, L, day, index):
+    c = doc.page()
+    B.pdf_rgb(c, B.ORANGE)
+    c.roundRect(48, 724, 220, 28, 10, fill=1, stroke=0)
+    c.setFillColorRGB(1, 1, 1); c.setFont('Andika-Bold', 12)
+    c.drawCentredString(158, 733, 'Lesson %s  ·  %s' % (L['n'], day['label']))
+    B.pdf_rgb(c, B.INK); c.setFont('Andika-Bold', 22)
+    c.drawString(48, 688, day['focus'])
+    c.setFont('Andika', 12)
+    y = 664
+    for line in [day['teach']]:
+        c.drawString(48, y, line[:95]); y -= 16
+    c.setFont('Andika', 12); c.drawString(48, y, 'Name:')
+    c.line(96, y - 2, 340, y - 2)
+    c.drawString(360, y, 'Date:'); c.line(400, y - 2, 560, y - 2)
+    y -= 36
+    sections = [
+        ('Model  ·  read with the teacher', day['ido']),
+        ('Together  ·  blend, then write', day['wedo']),
+        ('Your turn  ·  read on your own', day['youdo']),
+    ]
+    focus = day['focus'].split(' ')[0].lower()
+    if focus not in ('air', 'are', 'ear', 'ai', 'ay', 'ee', 'ea', 'ey', 'oa', 'oe', 'ow', 'ie', 'igh', 'ei', 'eigh', 'ew', 'ough', 'oi', 'oy', 'ou'):
+        focus = L['focus'][0]
+    for title, words in sections:
+        B.pdf_rgb(c, B.TEAL); c.setFont('Andika-Bold', 14); c.drawString(48, y, title); y -= 28
+        x = 56
+        for w in words:
+            if x > 460:
+                x = 56; y -= 32
+            B.draw_bits(c, x, y, w, 20, focus_part=focus)
+            x += pdfmetrics.stringWidth(w, 'Andika-Bold', 20) + 28
+        y -= 40
+    B.pdf_rgb(c, B.TEAL); c.setFont('Andika-Bold', 14); c.drawString(48, y, 'Your turn  ·  spell. Your teacher says the word.'); y -= 28
+    for i, w in enumerate(day['spell']):
+        B.pdf_rgb(c, B.INK); c.setFont('Andika', 12); c.drawString(56, y, '%d.' % (i + 1))
+        c.setStrokeColorRGB(0.9, 0.84, 0.7); c.line(80, y - 2, 280, y - 2)
+        y -= 28
+    y -= 6
+    B.pdf_rgb(c, B.TEAL); c.setFont('Andika-Bold', 14); c.drawString(48, y, 'Review'); y -= 24
+    B.pdf_rgb(c, B.INK); c.setFont('Andika', 13)
+    c.drawString(56, y, 'Read: ' + ', '.join(day['review'])); y -= 22
+    fam = ';  '.join(name + ' ' + ' '.join(ws) for name, ws in day['families'])
+    for line in [fam[i:i + 80] for i in range(0, len(fam), 80)][:3]:
+        c.drawString(56, y, line); y -= 16
+    doc.c.showPage()
+
 def main():
+    B.slides_for = slides_for
+    B.day_page = day_page
     B.reg_pdf_fonts()
     rows = [B.runtime(L) for L in LESSONS]
     payload = {'units': {str(k): v for k, v in UNITS.items()}, 'lessons': rows}
