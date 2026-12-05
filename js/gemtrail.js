@@ -1939,9 +1939,15 @@
         yesText(item) { return item.text; },
         render(item, status, hit) {
           const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), ' ', h('span', { class: 'gt-blank' }, '\u00a0'), item.punct, ' ', wordNode(item.after, L, { sentence: true }));
-          return h('div', { class: 'u11t-card u11t-picsent' }, pic(item.answer, 'u11t-pic u11t-bigpic'), line,
+          /* The answer's picture stays hidden (a ? card) until the right word is tapped, so it cannot give the answer away. */
+          const ap = pic(item.answer, 'u11t-pic u11t-bigpic');
+          const frame = ap ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, ap) : null;
+          return h('div', { class: 'u11t-card u11t-picsent' }, frame, line,
             choiceRow(L, item.choices, (w, b) => {
-              if (w === item.answer) { const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); } }
+              if (w === item.answer) {
+                const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); }
+                if (frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
+              }
               hit(w === item.answer, b);
             }), status);
         }
