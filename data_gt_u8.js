@@ -85,11 +85,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Ends like match?",
-       "label": "match",
-       "pre": "Does it end like ",
+       "title": "Ends with /ch/?",
+       "label": "/ch/",
+       "pre": "Does it end with ",
        "post": "?",
-       "line": "Does it end like match?",
+       "line": "Does it end with this sound?",
        "items": [
         {
          "word": "catch",
@@ -115,78 +115,95 @@
          "word": "mat",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/ch.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ch/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "match": "img/u8pics/match.webp",
         "witch": "img/u8pics/witch.webp",
         "switch": "img/u8pics/switch.webp",
         "hutch": "img/u8pics/hutch.webp",
         "patch": "img/u8pics/patch.webp",
-        "ditch": "img/u8pics/ditch.webp"
+        "ditch": "img/u8pics/ditch.webp",
+        "sock": "img/u3pics/sock.webp",
+        "mop": "img/u1pics/mop.webp",
+        "plum": "img/u2pics/plum.webp",
+        "dress": "img/u2pics/dress.webp",
+        "mask": "img/u2pics/mask.webp",
+        "shell": "img/u3pics/shell.webp",
+        "man": "img/u1pics/man.webp",
+        "flag": "img/u2pics/flag.webp",
+        "frog": "img/u2pics/frog.webp",
+        "gift": "img/u2pics/gift.webp"
        },
        "rounds": [
         {
          "answer": "witch",
          "say": [
-          "witch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "witch",
-          "ditch",
-          "hutch"
-         ]
+          "sock",
+          "mop"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "patch",
          "say": [
-          "patch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "patch",
-          "match",
-          "switch"
-         ]
+          "plum",
+          "dress"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "hutch",
          "say": [
-          "hutch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "hutch",
-          "witch",
-          "patch"
-         ]
+          "mask",
+          "shell"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "switch",
          "say": [
-          "switch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "switch",
-          "ditch",
-          "match"
-         ]
+          "man",
+          "flag"
+         ],
+         "label": "/ch/"
         },
         {
          "answer": "ditch",
          "say": [
-          "ditch"
+          "audio/snd/ch.mp3"
          ],
          "choices": [
           "ditch",
-          "hutch",
-          "witch"
-         ]
+          "frog",
+          "gift"
+         ],
+         "label": "/ch/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -614,11 +631,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Ends like badge?",
-       "label": "badge",
-       "pre": "Does it end like ",
+       "title": "Ends with /j/?",
+       "label": "/j/",
+       "pre": "Does it end with ",
        "post": "?",
-       "line": "Does it end like badge?",
+       "line": "Does it end with this sound?",
        "items": [
         {
          "word": "edge",
@@ -644,13 +661,14 @@
          "word": "bad",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/j.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /j/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "badge": "img/u8pics/badge.webp",
         "bridge": "img/u8pics/bridge.webp",
@@ -658,65 +676,81 @@
         "hedge": "img/u8pics/hedge.webp",
         "wedge": "img/u8pics/wedge.webp",
         "fudge": "img/u8pics/fudge.webp",
-        "judge": "img/u8pics/judge.webp"
+        "judge": "img/u8pics/judge.webp",
+        "clock": "img/u3pics/clock.webp",
+        "pig": "img/u1pics/pig.webp",
+        "sled": "img/u2pics/sled.webp",
+        "tent": "img/u2pics/tent.webp",
+        "raft": "img/u2pics/raft.webp",
+        "duck": "img/u3pics/duck.webp",
+        "map": "img/u1pics/map.webp",
+        "slug": "img/u2pics/slug.webp",
+        "crib": "img/u2pics/crib.webp",
+        "belt": "img/u2pics/belt.webp"
        },
        "rounds": [
         {
          "answer": "bridge",
          "say": [
-          "bridge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "bridge",
-          "fridge",
-          "hedge"
-         ]
+          "clock",
+          "pig"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "fudge",
          "say": [
-          "fudge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "fudge",
-          "wedge",
-          "badge"
-         ]
+          "sled",
+          "tent"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "judge",
          "say": [
-          "judge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "judge",
-          "fridge",
-          "bridge"
-         ]
+          "raft",
+          "duck"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "wedge",
          "say": [
-          "wedge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "wedge",
-          "hedge",
-          "judge"
-         ]
+          "map",
+          "slug"
+         ],
+         "label": "/j/"
         },
         {
          "answer": "badge",
          "say": [
-          "badge"
+          "audio/snd/j.mp3"
          ],
          "choices": [
           "badge",
-          "fudge",
-          "fridge"
-         ]
+          "crib",
+          "belt"
+         ],
+         "label": "/j/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1188,74 +1222,90 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with this sound.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "child": "img/u8pics/child.webp",
         "gold": "img/u8pics/gold.webp",
         "colt": "img/u8pics/colt.webp",
         "bolt": "img/u8pics/bolt.webp",
         "post": "img/u8pics/post.webp",
-        "blind": "img/u8pics/blind.webp"
+        "blind": "img/u8pics/blind.webp",
+        "rock": "img/u3pics/rock.webp",
+        "doll": "img/u1pics/doll.webp",
+        "plug": "img/u2pics/plug.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "ship": "img/u3pics/ship.webp",
+        "sock": "img/u3pics/sock.webp",
+        "mop": "img/u1pics/mop.webp",
+        "plum": "img/u2pics/plum.webp",
+        "dress": "img/u2pics/dress.webp",
+        "mask": "img/u2pics/mask.webp"
        },
        "rounds": [
         {
          "answer": "colt",
          "say": [
-          "colt"
+          "audio/snd/olt.mp3"
          ],
          "choices": [
           "colt",
-          "bolt",
-          "post"
-         ]
+          "rock",
+          "doll"
+         ],
+         "label": "/ōlt/"
         },
         {
          "answer": "child",
          "say": [
-          "child"
+          "audio/snd/ild.mp3"
          ],
          "choices": [
           "child",
-          "gold",
-          "blind"
-         ]
+          "plug",
+          "lamp"
+         ],
+         "label": "/īld/"
         },
         {
          "answer": "post",
          "say": [
-          "post"
+          "audio/snd/ost.mp3"
          ],
          "choices": [
           "post",
-          "colt",
-          "child"
-         ]
+          "ship",
+          "sock"
+         ],
+         "label": "/ōst/"
         },
         {
          "answer": "gold",
          "say": [
-          "gold"
+          "audio/snd/old.mp3"
          ],
          "choices": [
           "gold",
-          "bolt",
-          "blind"
-         ]
+          "mop",
+          "plum"
+         ],
+         "label": "/ōld/"
         },
         {
          "answer": "bolt",
          "say": [
-          "bolt"
+          "audio/snd/olt.mp3"
          ],
          "choices": [
           "bolt",
-          "post",
-          "gold"
-         ]
+          "dress",
+          "mask"
+         ],
+         "label": "/ōlt/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
