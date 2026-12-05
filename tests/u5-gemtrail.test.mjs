@@ -32,7 +32,7 @@ test('Unit 5 pack: 5.1 silent e and 5.2 tricky e on the gem trail, every file pr
     assert.ok(L.story.length >= 6 && L.story.length <= 10, L.key + ' short story');
     L.story.forEach((p) => { files.push(p.img, p.audio); assert.ok(p.text.split(' ').length <= 16, 'short page: ' + p.text); });
     L.meet.forEach((m) => { files.push('audio/' + m.audio + '.mp3'); if (m.mouth) files.push(m.mouth); (m.sounds || []).forEach((s) => files.push(s)); });
-    assert.equal(JSON.stringify(L.meet.map((m) => m.mode)), '["I do","We do","We do"]');
+    assert.ok(L.meet.every((m) => !m.mode), L.key + ' has no I do / We do / You do tag'); assert.ok(L.meet.every((m) => !/^((I|We|You) do)[.:]/i.test(m.text || '')), L.key + ' teaching line does not announce a phase');
     Object.values(L.pics).forEach((f) => files.push(f));
     assert.equal(L.sentences.length, 4);
     assert.equal(P.ask[L.key].length, 2);
@@ -50,7 +50,7 @@ test('Unit 5 pack: 5.1 silent e and 5.2 tricky e on the gem trail, every file pr
 
 test('Unit 5 is wired in: script before the engine, yellow theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u5\.js"><\/script>\s*(<script src="data_gt_u\d+\.js"><\/script>\s*)*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205pub2'/);
+  assert.match(sw, /const CACHE = 'ir-20261205gem10'/);
   for (const f of ['data_gt_u5.js', 'img/u5-trail-wide.webp', 'img/u5-trail-phone.webp', 'img/u5-bell.webp', 'img/u51g_p1.webp', 'img/u53g_p8.webp', 'img/u5pics/cape.webp', 'audio/u51g_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

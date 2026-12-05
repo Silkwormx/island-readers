@@ -21,11 +21,11 @@ u41 = dict(
   blurb='UFLI glued sounds ang, ing, ong, ung.',
   focus=['ang', 'ing', 'ong', 'ung'], focusKind='glued', vowels='aiou', label='ng', keyword='king',
   meet=[
-    dict(who='zip', mode='I do', audio='u123_p_u41_m1', word='king', chips=['king', 'ring', 'sing', 'long'], cap='n and g are glued. Together they say one sound.',
-         text='I do. Look at king. The letters n and g are glued together. Together they say this sound.', sounds=['audio/ng.mp3']),
-    dict(who='frill', mode='We do', audio='u123_p_u41_m2', big='ng', mouth='img/u4-mouth-ng.webp', chips=['wing', 'song', 'bang', 'hung'], cap='Hum it in your nose. Say it with me.',
-         text='We do. Put a finger on your nose and hum the sound with me.', sounds=['audio/ng.mp3']),
-    dict(who='zip', mode='We do', audio='u123_p_u41_m3', word='sing', chips=['sang', 'sing', 'song', 'sung'], cap='ang, ing, ong, ung. Then add s.',
+    dict(who='zip', audio='u123_p_u41_m1', word='king', chips=['king', 'ring', 'sing', 'long'], cap='n and g are glued. Together they say one sound.',
+         text='Look at king. The letters n and g are glued together. Together they say this sound.', sounds=['audio/ng.mp3']),
+    dict(who='frill', audio='u123_p_u41_m2', big='ng', mouth='img/u4-mouth-ng.webp', chips=['wing', 'song', 'bang', 'hung'], cap='Hum it in your nose. Say it with me.',
+         text='Put a finger on your nose and hum the sound with me.', sounds=['audio/ng.mp3']),
+    dict(who='zip', audio='u123_p_u41_m3', word='sing', chips=['sang', 'sing', 'song', 'sung'], cap='ang, ing, ong, ung. Then add s.',
          text='A vowel goes in front of ng. Say each chunk with me. Then add s.', sounds=['audio/ang.mp3', 'audio/ing.mp3', 'audio/ong.mp3', 'audio/ung.mp3'])
   ],
   hear=[dict(word=w, choices=c) for w, c in [('king', ['king', 'kid', 'kit']), ('song', ['song', 'sock', 'sob']), ('ring', ['ring', 'rip', 'rim']),
@@ -54,11 +54,11 @@ u42 = dict(
   blurb='UFLI glued sounds ank, ink, onk, unk, then mix ng and nk.',
   focus=['ank', 'ink', 'onk', 'unk'], focusKind='glued', vowels='aiou', label='nk', keyword='skunk',
   meet=[
-    dict(who='zip', mode='I do', audio='u123_p_u42_m1', word='ink', chips=['ink', 'sink', 'pink', 'wink'], cap='n and k are glued. Hum, then pop the k.',
-         text='I do. Look at ink. The letters n and k are glued together. Together they say this sound.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
-    dict(who='frill', mode='We do', audio='u123_p_u42_m2', big='nk', mouth='img/u4-mouth-nk.webp', chips=['bank', 'honk', 'junk', 'tank'], cap='Hum in your nose, then pop a little k.',
-         text='We do. Hum in your nose, then pop a little k. Say it with me.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
-    dict(who='zip', mode='We do', audio='u123_p_u42_m3', word='skunk', chips=['sank', 'sink', 'sunk', 'honk'], cap='Read the whole word.',
+    dict(who='zip', audio='u123_p_u42_m1', word='ink', chips=['ink', 'sink', 'pink', 'wink'], cap='n and k are glued. Hum, then pop the k.',
+         text='Look at ink. The letters n and k are glued together. Together they say this sound.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
+    dict(who='frill', audio='u123_p_u42_m2', big='nk', mouth='img/u4-mouth-nk.webp', chips=['bank', 'honk', 'junk', 'tank'], cap='Hum in your nose, then pop a little k.',
+         text='Hum in your nose, then pop a little k. Say it with me.', sounds=['audio/ng.mp3', 'audio/phonemes/k.mp3']),
+    dict(who='zip', audio='u123_p_u42_m3', word='skunk', chips=['sank', 'sink', 'sunk', 'honk'], cap='Read the whole word.',
          text='Now read the whole word. Sound out the start, then say the glued sound.', sounds=[])
   ],
   hear=[dict(word=w, choices=c) for w, c in [('sink', ['sink', 'sing', 'sick']), ('wink', ['wink', 'wing', 'win']), ('bank', ['bank', 'bang', 'back']),

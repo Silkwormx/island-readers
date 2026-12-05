@@ -43,7 +43,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u12g_p_u121_m1",
        "word": "boat",
        "chips": [
@@ -51,11 +50,10 @@
         "boat"
        ],
        "cap": "Bat, boat. The team o a says its name: o.",
-       "text": "I do. Bat. Boat. In boat, the letters o a are a team. They say the name of the letter o. Bat, boat."
+       "text": "Bat. Boat. In boat, the letters o a are a team. They say the name of the letter o. Bat, boat."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u12g_p_u121_m2",
        "big": "oa oe",
        "mouth": "foundation/img/mouths/mouth_o.jpg",
@@ -66,11 +64,10 @@
         "soap"
        ],
        "cap": "Make your mouth round, like an o.",
-       "text": "We do. Make your mouth round, like an o. Say the words with me. Boat, toad, coat, soap."
+       "text": "Make your mouth round, like an o. Say the words with me. Boat, toad, coat, soap."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u12g_p_u121_m3",
        "word": "toe",
        "chips": [
@@ -80,7 +77,7 @@
         "toast"
        ],
        "cap": "oe at the end says the same sound.",
-       "text": "We do. O e at the end of a word says the same sound as o a. Toe. Hoe. Goat. Toast."
+       "text": "O e at the end of a word says the same sound as o a. Toe. Hoe. Goat. Toast."
       }
      ],
      "pa": [
@@ -608,7 +605,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u12g_p_u122_m1",
        "word": "low",
        "chips": [
@@ -616,11 +612,10 @@
         "low"
        ],
        "cap": "Lot, low. ow says the name of the letter o.",
-       "text": "I do. Lot. Low. In low, the letters o w say the name of the letter o. Lot, low."
+       "text": "Lot. Low. In low, the letters o w say the name of the letter o. Lot, low."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u12g_p_u122_m2",
        "big": "ow",
        "mouth": "foundation/img/mouths/mouth_o.jpg",
@@ -631,11 +626,10 @@
         "glow"
        ],
        "cap": "Make your mouth round, like an o.",
-       "text": "We do. Make your mouth round, like an o. Say the words with me. Snow, row, low, glow."
+       "text": "Make your mouth round, like an o. Say the words with me. Snow, row, low, glow."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u12g_p_u122_m3",
        "word": "slow",
        "chips": [
@@ -645,7 +639,7 @@
         "own"
        ],
        "cap": "Read each word with me.",
-       "text": "We do. Read the words with me. Slow. Show. Grow. Own."
+       "text": "Read the words with me. Slow. Show. Grow. Own."
       }
      ],
      "pa": [
@@ -1156,7 +1150,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u12g_p_u123_m1",
        "word": "light",
        "chips": [
@@ -1164,11 +1157,10 @@
         "light"
        ],
        "cap": "Lit, light. i g h says the name of the letter i.",
-       "text": "I do. Lit. Light. In light, the letters i g h work together. They say the name of the letter i. Lit, light."
+       "text": "Lit. Light. In light, the letters i g h work together. They say the name of the letter i. Lit, light."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u12g_p_u123_m2",
        "big": "igh",
        "mouth": "foundation/img/mouths/mouth_i.jpg",
@@ -1179,11 +1171,10 @@
         "high"
        ],
        "cap": "Open wide, then smile.",
-       "text": "We do. Open your mouth wide, then smile. Say the words with me. Night, light, right, high."
+       "text": "Open your mouth wide, then smile. Say the words with me. Night, light, right, high."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u12g_p_u123_m3",
        "word": "pie",
        "chips": [
@@ -1193,7 +1184,7 @@
         "bright"
        ],
        "cap": "ie at the end says the same sound.",
-       "text": "We do. I e at the end of a word says the same sound. Pie. Tie. Lie. Bright."
+       "text": "I e at the end of a word says the same sound. Pie. Tie. Lie. Bright."
       }
      ],
      "pa": [

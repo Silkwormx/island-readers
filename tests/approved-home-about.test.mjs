@@ -48,6 +48,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(home.includes('Zip and Frill sit on a tree root reading a book together.'));
   assert.ok(home.includes('ledgesHome = !/[?&]home=zigzag\\b/'));
   assert.ok(home.includes('if (!ledgesHome) trailBits.push(walkers)'));
+  assert.ok(screens.includes('trail.getBoundingClientRect().top + yScroll'), 'ledge room must ignore map scroll so late lazy-loads do not stretch islands');
   assert.ok(home.includes("class: 'skyfar'"));
   assert.ok(css.includes('.skyhome.ledges .skyfar'));
   const skyfarAt = css.indexOf('.skyhome.ledges .skyfar');
@@ -90,7 +91,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.equal(home.includes('banner, hero,'), false);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.equal(sw.includes('home_banyan_c.jpg'), false);
-  assert.ok(sw.includes('ir-20261205pub2'));
+  assert.ok(sw.includes('ir-20261205gem10'));
   assert.ok(sw.includes('home_zip_frill.webp'));
 });
 

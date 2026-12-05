@@ -27,10 +27,12 @@ for (const [u, hex] of [[1, '#cd7f32'], [2, '#d93a2b'], [3, '#f2765a']]) {
   });
 }
 
-test('nine gems with fire opal, never coral', () => {
+test('ten gems with fire opal and gold, never coral', () => {
   assert.match(gt, /gem_02_fireopal/);
+  assert.match(gt, /gem_10_gold/);
   assert.doesNotMatch(gt, /gem_02_coral/);
-  const imgs = gt.match(/img\/gem_0\d_[a-z]+\.webp/g) || [];
+  const imgs = [...new Set(gt.match(/img\/gem_\d+_[a-z]+\.webp/g) || [])];
+  assert.equal(imgs.length, 10);
   for (const p of imgs) assert.ok(exists(p), p);
 });
 
@@ -172,4 +174,17 @@ test('one clip at a time: playRounds speaks once, and Snd stops then logs each p
   const fill = gt.slice(gt.indexOf('fill(ctx) {'), gt.indexOf('story(ctx)'));
   assert.match(fill, /speak\(item\) \{ return sayText\(item\.say\); \}/);
   assert.doesNotMatch(fill, /speak\(item\)[\s\S]*sayText\(item\.say\)[\s\S]*sayText\(item\.say\)/);
+});
+
+test('the bell awards the 10th gold gem and landings count out of 10', () => {
+  assert.match(gt, /const BELL_GEM = GEMS.length - 1;/);
+  assert.match(gt, /total: GEMS.length/);
+  assert.match(gt, /GEMS.forEach/);
+  assert.match(gt, /gt-endgem/);
+  assert.match(gt, /won.push\(BELL_GEM\)/);
+  assert.match(gt, /audio\/sfx_bell_jingle\.mp3/);
+  const u11 = read('js/u11trail.js');
+  assert.match(u11, /save\(g\) \{ const st = load\(\); st.gems = Array.isArray\(g\) \? g.slice\(\) : \[\]; save\(st\); \}/);
+  const css = read('gemtrail.css');
+  assert.match(css, /\.gt-endgem/);
 });

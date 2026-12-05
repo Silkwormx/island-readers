@@ -42,7 +42,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u13g_p_u131_m1",
        "word": "book",
        "chips": [
@@ -50,11 +49,10 @@
         "book"
        ],
        "cap": "Back, book. The team o o says the sound in book.",
-       "text": "I do. Back. Book. In book, the letters o o are a team. They say the sound in the middle of book. Back, book."
+       "text": "Back. Book. In book, the letters o o are a team. They say the sound in the middle of book. Back, book."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u13g_p_u131_m2",
        "big": "oo",
        "mouth": "foundation/img/mouths/mouth_u_short.jpg",
@@ -65,11 +63,10 @@
         "good"
        ],
        "cap": "Round your lips a little. Keep them loose.",
-       "text": "We do. Round your lips a little, and keep them loose. Say the words with me. Look, cook, foot, good."
+       "text": "Round your lips a little, and keep them loose. Say the words with me. Look, cook, foot, good."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u13g_p_u131_m3",
        "word": "put",
        "chips": [
@@ -79,7 +76,7 @@
         "full"
        ],
        "cap": "Sometimes u says the same sound, as in put.",
-       "text": "We do. Sometimes the letter u says the same sound, like in put. Put. Push. Pull. Full."
+       "text": "Sometimes the letter u says the same sound, like in put. Put. Push. Pull. Full."
       }
      ],
      "pa": [
@@ -682,7 +679,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u13g_p_u132_m1",
        "word": "moon",
        "chips": [
@@ -690,11 +686,10 @@
         "moon"
        ],
        "cap": "Man, moon. Here o o says the sound in moon.",
-       "text": "I do. Man. Moon. In moon, the team o o says a long sound, the sound in moon. Man, moon."
+       "text": "Man. Moon. In moon, the team o o says a long sound, the sound in moon. Man, moon."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u13g_p_u132_m2",
        "big": "oo",
        "mouth": "foundation/img/mouths/mouth_u.jpg",
@@ -705,11 +700,10 @@
         "pool"
        ],
        "cap": "Make your lips small and round.",
-       "text": "We do. Make your lips small and round, like you will blow. Say the words with me. Moon, spoon, food, pool."
+       "text": "Make your lips small and round, like you will blow. Say the words with me. Moon, spoon, food, pool."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u13g_p_u132_m3",
        "word": "boot",
        "chips": [
@@ -719,7 +713,7 @@
         "loop"
        ],
        "cap": "o o has two sounds. Try both.",
-       "text": "We do. The team o o has two sounds. Book has the sound in book. Boot has the sound in moon. Book, boot. Look, loop."
+       "text": "The team o o has two sounds. Book has the sound in book. Boot has the sound in moon. Book, boot. Look, loop."
       }
      ],
      "pa": [
@@ -1318,7 +1312,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u13g_p_u133_m1",
        "word": "new",
        "chips": [
@@ -1326,11 +1319,10 @@
         "new"
        ],
        "cap": "Net, new. e w says the sound in moon.",
-       "text": "I do. Net. New. In new, the letters e w are a team. They say the same sound as in moon. Net, new."
+       "text": "Net. New. In new, the letters e w are a team. They say the same sound as in moon. Net, new."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u13g_p_u133_m2",
        "big": "ew ui ue",
        "mouth": "foundation/img/mouths/mouth_u.jpg",
@@ -1341,11 +1333,10 @@
         "suit"
        ],
        "cap": "Lips small and round.",
-       "text": "We do. Make your lips small and round. Say the words with me. Chew, stew, fruit, suit."
+       "text": "Make your lips small and round. Say the words with me. Chew, stew, fruit, suit."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u13g_p_u133_m3",
        "word": "glue",
        "chips": [
@@ -1355,7 +1346,7 @@
         "true"
        ],
        "cap": "u e at the end says the same sound.",
-       "text": "We do. U e at the end of a word says the same sound. Glue. Blue. Clue. True."
+       "text": "U e at the end of a word says the same sound. Glue. Blue. Clue. True."
       }
      ],
      "pa": [

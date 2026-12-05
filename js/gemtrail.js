@@ -1,6 +1,6 @@
 /* Gem trails for Units 1 to 3 (IR-26, Dec 4 2026). Same layout and flow as the Unit 1 short a trail:
-   open the unit, walk the trail, earn 9 gems (ruby, fire opal, amber, topaz, emerald, aquamarine,
-   sapphire, amethyst, rose quartz), then ring the unit's own bells.
+   open the unit, walk the trail, earn 10 gems (ruby, fire opal, amber, topaz, emerald, aquamarine,
+   sapphire, amethyst, rose quartz, and gold for ringing the bells).
    Every unit has its own look from its Banyan Bells island: bell color and shape, path shape, scenery, badge.
    All lessons in a unit are built from the lesson data (data_u123.js), so one engine serves every lesson.
    Already-built games stay in the sidebar Practice tab. Animations are gentle and switch off for
@@ -23,7 +23,7 @@
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
-  /* Stops unlock in order. The gong or bell opens only after every gem is in. */
+  /* Stops unlock in order. The gong or bell opens after the 9 trail gems are in; ringing it earns the gold gem. */
   const OPEN_ALL = false;
   const FOCUS = '#C95A10';
   const SITTING = 5;
@@ -32,8 +32,10 @@
   const GEMS = [
     ['ruby', 'img/gem_01_ruby.webp'], ['fire opal', 'img/gem_02_fireopal.webp'], ['amber', 'img/gem_03_amber.webp'],
     ['topaz', 'img/gem_04_topaz.webp'], ['emerald', 'img/gem_05_emerald.webp'], ['aquamarine', 'img/gem_06_aquamarine.webp'],
-    ['sapphire', 'img/gem_07_sapphire.webp'], ['amethyst', 'img/gem_08_amethyst.webp'], ['rose quartz', 'img/gem_09_rosequartz.webp']
+    ['sapphire', 'img/gem_07_sapphire.webp'], ['amethyst', 'img/gem_08_amethyst.webp'], ['rose quartz', 'img/gem_09_rosequartz.webp'],
+    ['gold', 'img/gem_10_gold.webp']
   ];
+  const BELL_GEM = GEMS.length - 1;
   /* Unit looks. Bell colors are the home map bell colors exactly (screens.js BELL_HEX / UNIT_BELL). */
   const THEMES = {
     1: {
@@ -350,7 +352,12 @@
     if (x) return x.gems().slice();
     try { const g = JSON.parse(localStorage.getItem(progKey(L)) || '[]'); return Array.isArray(g) ? g : []; } catch (e) { return []; }
   }
-  function saveGems(L, g) { try { localStorage.setItem(progKey(L), JSON.stringify(g)); } catch (e) { /* ignore */ } }
+  function saveGems(L, g) {
+    const x = ext(L);
+    if (x && x.save) { x.save(g); return; }
+    try { localStorage.setItem(progKey(L), JSON.stringify(g)); } catch (e) { /* ignore */ }
+  }
+  function gemLabel(g) { return (g || []).length + ' of ' + GEMS.length + ' gems'; }
   function stopCount(L) { const x = ext(L); if (x && x.stops) return x.stops.length; return stopsOf(L).length; }
   function allGemsIn(L, g) {
     const n = stopCount(L);
@@ -755,14 +762,14 @@
     const list = pts(T);
     const view = shell(app, L, {
       title: 'Lesson ' + L.n + ' \u00b7 ' + L.name, view: 'map', preview: false, confirm: false, teach: true,
-      count: gems.length + ' of ' + STOPS.length + ' gems',
+      count: gemLabel(gems),
       onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
       onBack() { location.hash = '#/u' + L.unit; }
     });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch', 'aria-label': gems.length + ' gems collected' });
-    STOPS.forEach((s, i) => {
+    GEMS.forEach((g, i) => {
       const got = gems.indexOf(i) >= 0;
-      pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: GEMS[i][1], alt: '' }) : null));
+      pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
     const board = h('div', { class: 'u11t-map gt-map', style: 'background-image:url("' + (wide() ? T.wide : T.phone) + '")' },
@@ -795,11 +802,16 @@
     });
     const endP = list[STOPS.length];
     const endLocked = !OPEN_ALL && !allGemsIn(L);
+    const endWon = gems.indexOf(BELL_GEM) >= 0;
+    const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
+      endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
     const end = h('button', {
-      class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open'), type: 'button',
+      class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
-      'aria-label': endLocked ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 gems are in.' : 'Ring the ' + bellOne(T)
-    }, h('img', { src: T.bellImg, alt: '' }));
+      'aria-label': endLocked
+        ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
+        : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
+    }, h('img', { src: T.bellImg, alt: '' }), endGem);
     if (!endLocked || demo()) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.disabled = true;
     board.append(end);
@@ -1736,16 +1748,15 @@
           chips.append(b);
         });
         /* Direct instruction (digraph style): the picture, the big letters, a short caption, and model words.
-           Unit 4 adds a painted mouth picture (m.mouth) and I do / We do tags. */
+           Unit 4 adds a painted mouth picture (m.mouth). Zip and Frill teach without announcing I do / We do / You do. */
         const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
         const bigEl = m.big
           ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big))
           : h('p', { class: 'u11t-letter gt-big' + (String(m.word).length > 5 ? ' gt-bigl' : '') }, wordNode(m.word, L));
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (m.mode ? ' gt-hasmode' : '') },
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
           h('div', { class: 'u11t-conceptrow' },
             h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
             h('div', { class: 'gt-meetword' }, picEl, bigEl)),
-          m.mode ? h('span', { class: 'gt-modetag' }, m.mode) : null,
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
         /* The teaching line, then the real recorded sound clips (never a computer voice for a sound). */
@@ -2147,11 +2158,11 @@
       if (fresh && sitting() >= SITTING && !PREVIEW_NEXT) { location.hash = base(L) + '/trail/bye'; return; }
       location.hash = base(L);
     };
-    const view = shell(app, L, { title: fresh ? 'You got a gem!' : 'Gem safe', view: 'gem', confirm: false, count: gems.length + ' of ' + STOPS.length + ' gems', onNext: after, onBack: after });
+    const view = shell(app, L, { title: fresh ? 'You got a gem!' : 'Gem safe', view: 'gem', confirm: false, count: gemLabel(gems), onNext: after, onBack: after });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch is-big' });
-    STOPS.forEach((s, i) => {
+    GEMS.forEach((g, i) => {
       const got = gems.indexOf(i) >= 0 && (i !== si || !fresh || reduced());
-      pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') + (i === si ? ' is-target' : '') }, got ? h('img', { src: GEMS[i][1], alt: '' }) : null));
+      pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') + (i === si ? ' is-target' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const gem = h('img', { class: 'prize gt-prize', src: GEMS[si][1], alt: GEMS[si][0] });
     const name = cap(GEMS[si][0]) + '!';
@@ -2187,7 +2198,7 @@
     view.auto(fresh ? 3600 : 1800, after);
   }
   function goodbye(app, L) {
-    const view = shell(app, L, { title: 'See you next time', view: 'bye', confirm: false, count: gemsOf(L).length + ' of ' + STOPS.length + ' gems', onNext() { location.hash = base(L); } });
+    const view = shell(app, L, { title: 'See you next time', view: 'bye', confirm: false, count: gemLabel(gemsOf(L)), onNext() { location.hash = base(L); } });
     view.stage.append(h('div', { class: 'u11t-card' }, h('img', { class: 'u11t-pose', src: 'img/u11-zip-frill-cheer.png', alt: 'Zip and Frill wave' }), h('p', { class: 'u11t-line' }, 'Great job, see you next time.')));
     view.setReplay(() => sayText('Great job, see you next time.'));
     sayText('Great job, see you next time.');
@@ -2196,7 +2207,7 @@
   /* ---------- the end: ring this unit's bells ---------- */
   function endPrize(app, L) {
     const T = themeOf(L);
-    const view = shell(app, L, { title: 'Ring the ' + bellsWord(T), view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length + ' gems', onNext() { location.hash = '#/u' + L.unit; }, onBack() { location.hash = base(L); } });
+    const view = shell(app, L, { title: 'Ring the ' + bellsWord(T), view: 'end', confirm: false, count: gemLabel(gemsOf(L)), onNext() { location.hash = '#/u' + L.unit; }, onBack() { location.hash = base(L); } });
     const words = endWords(L);
     let checked = 0;
     const shape = bellOne(T);
@@ -2220,6 +2231,9 @@
         if (checked === words.length) {
           setTimeout(() => {
             if (!view.scr.ok()) return;
+            const won = gemsOf(L);
+            if (won.indexOf(BELL_GEM) < 0) { won.push(BELL_GEM); saveGems(L, won); }
+            view.setCount(gemLabel(won));
             cheer.hidden = false;
             cheerBg.classList.add('is-on');
             if (cheerBg.parentNode) cheerBg.parentNode.classList.add('is-allrung');
@@ -2330,7 +2344,7 @@
         note: L.storyTitle || '',
         href: '#/u' + u + '/' + L.key,
         pages: (L.story || []).map((pg) => pg.img).filter(Boolean),
-        done: gemsOf(L).length, total: STOPS.length,
+        done: gemsOf(L).length, total: GEMS.length,
         slides: (plan(L.key) || {}).slides || ''
       })),
       review: u === 4 ? '#/review3' : (pk && pk.review) || '#/u' + u + '/review',

@@ -1175,7 +1175,7 @@ window.IR_DATA_U5 = {
    },
    "ido2": {
     "voice": "Zip",
-    "text": "I do. Watch me. I look at each letter, then I read the whole word."
+    "text": "Watch me. I look at each letter, then I read the whole word."
    },
    "wedo": {
     "voice": "Frill",
@@ -1183,7 +1183,7 @@ window.IR_DATA_U5 = {
    },
    "wedo2": {
     "voice": "Frill",
-    "text": "We do. Tap each letter and say its sound. Then tap blend it."
+    "text": "Tap each letter and say its sound. Then tap blend it."
    },
    "youdo": {
     "voice": "Frill",
@@ -2515,7 +2515,7 @@ window.IR_DATA_U5 = {
    },
    "ido2": {
     "voice": "Zip",
-    "text": "I do. Watch me. I look at each letter, then I read the whole word."
+    "text": "Watch me. I look at each letter, then I read the whole word."
    },
    "wedo": {
     "voice": "Frill",
@@ -2523,7 +2523,7 @@ window.IR_DATA_U5 = {
    },
    "wedo2": {
     "voice": "Frill",
-    "text": "We do. Tap each letter and say its sound. Then tap blend it."
+    "text": "Tap each letter and say its sound. Then tap blend it."
    },
    "youdo": {
     "voice": "Frill",

@@ -31,7 +31,7 @@ test('Unit 9 pack: 9.1 ar, 9.2 or, 9.3 er and 9.4 ir ur er on the gem trail, eve
     assert.ok(L.story.length >= 5 && L.story.length <= 12, L.key + ' short story');
     L.story.forEach((p) => { files.push(p.img, p.audio); });
     L.meet.forEach((m) => { files.push('audio/' + m.audio + '.mp3'); if (m.mouth) files.push(m.mouth); (m.sounds || []).forEach((s) => files.push(s)); });
-    assert.equal(L.meet[0].mode, 'I do'); assert.ok(L.meet.some((m) => m.mode === 'We do' && m.mouth || L.meet.length >= 3));
+    assert.ok(L.meet.every((m) => !m.mode), L.key + ' has no I do / We do / You do tag'); assert.ok(L.meet.every((m) => !/^((I|We|You) do)[.:]/i.test(m.text || '')), L.key + ' teaching line does not announce a phase'); assert.ok(L.meet.some((m) => m.mouth) || L.meet.length >= 3);
     Object.values(L.pics).forEach((f) => files.push(f));
     assert.equal(L.sentences.length, 4);
     assert.ok(L.practice && /^#\/u9\//.test(L.practice[0].href));
@@ -50,7 +50,7 @@ test('Unit 9 pack: 9.1 ar, 9.2 or, 9.3 er and 9.4 ir ur er on the gem trail, eve
 
 test('Unit 9 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u9\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205pub2'/);
+  assert.match(sw, /const CACHE = 'ir-20261205gem10'/);
   for (const f of ['data_gt_u9.js', 'img/u9-trail-wide.webp', 'img/u9-trail-phone.webp', 'img/u9-bell.webp', 'img/u9pics/car.webp', 'img/u91-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

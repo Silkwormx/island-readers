@@ -462,7 +462,7 @@
     }
     /* 2. I do: Zip blends sound by sound */
     function runIdo(ctx) {
-      ctx.setInstr('I do: watch Zip. Zip looks at each letter, then reads the whole word.', 'ido2'); const st = ctx.stage; let i = 0; const W = N.ido;
+      ctx.setInstr('Watch Zip. Zip looks at each letter, then reads the whole word.', 'ido2'); const st = ctx.stage; let i = 0; const W = N.ido;
       if (IR.zipShow) IR.zipShow.reset();
       const show = async () => { const w = W[i]; ctx.progress(i / W.length); st.innerHTML = ''; const row = tilesFor(w); const out = h('p', { class: 'blendout' }, '\u00a0');
         const play = async () => { Snd.stop(); const id = Snd.id; const ts = $$('.btile', row); out.textContent = '\u00a0';
@@ -478,7 +478,7 @@
     }
     /* 3. We do: tap each letter, then blend */
     function runWedo(ctx) {
-      ctx.setInstr('We do: tap each letter and say its sound. Then tap Blend it.', 'wedo2'); ctx.setNextLabel(''); const st = ctx.stage; let i = 0; const W = N.wedo;
+      ctx.setInstr('Tap each letter and say its sound. Then tap Blend it.', 'wedo2'); ctx.setNextLabel(''); const st = ctx.stage; let i = 0; const W = N.wedo;
       const show = () => { const w = W[i]; ctx.progress(i / W.length); st.innerHTML = ''; const row = tilesFor(w); const out = h('p', { class: 'blendout' }, '\u00a0');
         const blend = h('button', { class: 'btn big primary', type: 'button', disabled: true }, icon('speaker'), 'Blend it');
         $$('.btile', row).forEach((t) => {

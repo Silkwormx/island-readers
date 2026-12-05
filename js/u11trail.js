@@ -586,7 +586,7 @@
       preview: false,
       confirm: false,
       teach: true,
-      count: st.gems.length + ' of ' + STOPS.length,
+      count: st.gems.length + ' of ' + (STOPS.length + 1) + ' gems',
       onNext() { if (here >= STOPS.length) location.hash = '#/u1/u11/trail/end'; else location.hash = '#/u1/u11/trail/' + here; },
       onBack() { location.hash = '#/u1'; }
     });
@@ -597,6 +597,8 @@
       const got = st.gems.indexOf(i) >= 0;
       gems.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: stop.gem, alt: '' }) : null));
     });
+    const goldGot = st.gems.indexOf(STOPS.length) >= 0;
+    gems.append(h('span', { class: 'u11t-gemslot' + (goldGot ? ' got' : '') }, goldGot ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
     const board = h('div', { class: 'u11t-map' },
       h('div', { class: 'u11t-path', html:
         '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
@@ -629,12 +631,14 @@
     });
     const endP = list[STOPS.length];
     const endLocked = here < STOPS.length;
+    const endWon = st.gems.indexOf(STOPS.length) >= 0;
     const end = h('button', {
-      class: 'u11t-end' + (endLocked ? ' is-locked' : ''),
+      class: 'u11t-end' + (endLocked ? ' is-locked' : '') + (endWon ? ' is-won' : ''),
       type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
-      'aria-label': endLocked ? 'Bells. Locked until the gems are in.' : 'Bells'
-    }, h('span', { class: 'u11t-stop-face' }, endLocked ? h('span', { class: 'u11t-lock', html: SVG.lock }) : h('img', { src: 'img/bell_lit.png', alt: '' })));
+      'aria-label': endLocked ? 'Bells. Locked until the gems are in.' : (endWon ? 'Gold gem earned. Bells' : 'Bells. Earn a gold gem.')
+    }, h('span', { class: 'u11t-stop-face' }, endLocked ? h('span', { class: 'u11t-lock', html: SVG.lock }) : h('img', { src: 'img/bell_lit.png', alt: '' })),
+      h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : '') }, endWon ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
     if (!endLocked || demo()) end.addEventListener('click', () => { location.hash = '#/u1/u11/trail/end'; });
     else end.disabled = true;
     board.append(end);
@@ -730,7 +734,7 @@
       title: fresh ? 'Stop clear' : 'Already passed',
       view: 'gem',
       confirm: false,
-      count: st.gems.length + ' of ' + STOPS.length,
+      count: st.gems.length + ' of ' + (STOPS.length + 1) + ' gems',
       onNext() { afterStop(); },
       onBack() { afterStop(); }
     });
@@ -748,7 +752,7 @@
       title: 'See you next time',
       view: 'bye',
       confirm: false,
-      count: load().gems.length + ' of ' + STOPS.length,
+      count: load().gems.length + ' of ' + (STOPS.length + 1) + ' gems',
       onNext() { location.hash = '#/u1/u11'; }
     });
     view.stage.append(h('div', { class: 'u11t-card' },
@@ -2047,7 +2051,7 @@
   function endPrize(app) {
     if (IR.gemTrail && IR.gemTrail.endExt) { IR.gemTrail.endExt(app, 'u11'); return; }
     const view = shell(app, {
-      title: 'Ring the bells', view: 'end', confirm: false, count: STOPS.length + ' of ' + STOPS.length,
+      title: 'Ring the bells', view: 'end', confirm: false, count: load().gems.length + ' of ' + (STOPS.length + 1) + ' gems',
       onNext() { location.hash = '#/u1/u11'; },
       onBack() { location.hash = '#/u1/u11'; }
     });
@@ -2069,6 +2073,9 @@
         if (rung === words.length) {
           setTimeout(() => {
             if (!view.scr.ok()) return;
+            const st = load();
+            if (st.gems.indexOf(STOPS.length) < 0) { st.gems.push(STOPS.length); save(st); }
+            if (view.setCount) view.setCount(st.gems.length + ' of ' + (STOPS.length + 1) + ' gems');
             cheer.hidden = false;
             Snd.seq([SFX.ding, SFX.gong, SFX.done], 160).then(() => sayText('You rang every bell! You can read short a words.'));
             view.glowNext();
@@ -2136,6 +2143,7 @@
     ext: {
       stops: STOPS.map((x) => ({ id: x.id, name: x.name })),
       gems() { return load().gems; },
+      save(g) { const st = load(); st.gems = Array.isArray(g) ? g.slice() : []; save(st); },
       takeFrom() { const st = load(); const f = st.moveFrom; if (f != null) { st.moveFrom = null; save(st); } return f == null ? null : f; }
     }
   };
