@@ -676,9 +676,9 @@
   flex-direction:column-reverse; /* letter or word first, number under it */
   align-items:center;
   justify-content:center;
-  gap:.22rem;
-  line-height:1;
-  padding:.45rem .55rem .5rem!important;
+  gap:.55rem;
+  line-height:1.2;
+  padding:.55rem .55rem .65rem!important;
   overflow:visible;
   box-sizing:border-box;
   min-height:0!important;
@@ -815,9 +815,18 @@
 .gtrail[data-view] .u11t-no,
 .gtrail[data-view] .u11t-bell,
 .gtrail[data-view] .u11t-sortbtn{
-  padding:.45rem .55rem .5rem!important;
+  padding:.55rem .55rem .65rem!important;
   min-height:0!important;
-  height:auto!important
+  height:auto!important;
+  gap:.55rem;
+  line-height:1.2
+}
+.u11trail .u11t-choice > span:not(.irnum),
+.u11trail .gt-tile > span:not(.irnum),
+.gtrail .u11t-choice > span:not(.irnum),
+.gtrail .gt-tile > span:not(.irnum){
+  line-height:1.2;
+  padding-bottom:.06em
 }
 
 /* Practice Build-a-Word and other tile banks: same letter-then-number stack,
