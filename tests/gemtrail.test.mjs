@@ -144,6 +144,9 @@ test('Zip stands off the path and does not cover stones or Frill', () => {
   assert.doesNotMatch(css, /\.gt-marker\{[^}]*margin-top:-1\.35rem/);
   assert.match(gt, /frillPhone:/);
   assert.match(gt, /frillWide:/);
+  assert.match(gt, /if \(frill && boxHit\(stones\[i\], frill, 8\)\) return null;/);
+  assert.match(gt, /if \(!p\) \{ marker.style.visibility = 'hidden'; return; \}/);
+  assert.doesNotMatch(gt, /return tryFeet\(below, true\) \? below : \(tryFeet\(above, true\) \? above : above\)/);
 });
 
 test('Repeat and Next pills are centered under the stage', () => {

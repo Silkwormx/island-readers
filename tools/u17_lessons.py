@@ -1,0 +1,196 @@
+# Original Unit 17 lesson content (Soft c and g). Not copied from any program.
+# Skills follow the Island Readers 22-unit map / UFLI order after Tricky Teams:
+# 17.1 soft c (c says /s/ before e, i, or y); 17.2 soft g (g says /j/ before e, i, or y).
+# Same shape as tools/u16_lessons.py.
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('u1012_lessons', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'u1012_lessons.py'))
+_m = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_m)
+S, hear, build, rhyme, which, sort, check, meet, day = _m.S, _m.hear, _m.build, _m.rhyme, _m.which, _m.sort, _m.check, _m.meet, _m.day
+
+LESSONS = []
+def add(lesson):
+    LESSONS.append(lesson)
+
+add({
+    'key': 'u171', 'n': '17.1', 'unit': 17, 'name': 'soft c',
+    'storyTitle': 'The Nice Ice',
+    'blurb': 'When c is followed by e, i, or y, it is soft. It says /s/, as in ice, nice, face, and cents.',
+    'focus': ['ce', 'ci', 'cy'], 'focusKind': 'pattern', 'vowels': 'aeiou',
+    'label': 'soft c', 'keyword': 'ice',
+    'rec': ['c'],
+    'days': ['ce as in ice', 'cents, cell, and more soft c', 'Mix soft c'],
+    'meet': [
+        meet('zip', 'u171_m1', 'ice', ['ice', 'nice', 'face', 'race'],
+             'c can be soft, as in ice.', 'Ice. Nice. In ice, the letter c is soft. It says the /s/ sound, as in ice. Ice, nice.'),
+        meet('frill', 'u171_m2', 'cents', ['face', 'cents', 'mice', 'place'],
+             'c is soft before e, i, or y.', 'When the letter c is followed by e, i, or y, it is soft. It says the /s/ sound. Say the words with me. Face, cents, mice, place.'),
+        meet('zip', 'u171_m3', 'prince', ['ice', 'cents', 'prince', 'dance'],
+             'soft c says /s/, not /k/.', 'The letter c is soft in ice and in cents. It says the /s/ sound, not the /k/ sound. Ice, cents, prince, dance.'),
+    ],
+    'chant': ['Ice, nice, rice,', 'a slice, and mice!', 'Face, race, place,', 'cents for the prince!'],
+    'hear': [
+        hear('ice', 'ike', 'itch'), hear('nice', 'night', 'nine'),
+        hear('face', 'fake', 'fan'), hear('race', 'rake', 'rain'),
+        hear('place', 'plate', 'play'), hear('cents', 'sends', 'tents'),
+        hear('mice', 'mike', 'miss'), hear('prince', 'price', 'print'),
+    ],
+    'build': [
+        build('ice', 'i', 'ce', 'i', 'ke'), build('nice', 'n', 'ice', 'n', 'ine'),
+        build('face', 'f', 'ace', 'f', 'ake'), build('race', 'r', 'ace', 'r', 'ake'),
+        build('place', 'pl', 'ace', 'pl', 'ate'), build('cents', 'c', 'ents', 's', 'ents'),
+    ],
+    'chains': [['ice', 'nice', 'rice'], ['face', 'race', 'place']],
+    'scramble': ['ice', 'nice', 'face', 'race', 'place', 'cents'],
+    'feed': ['ice', 'nice', 'face', 'race', 'place', 'space', 'cents', 'mice', 'prince', 'dance'],
+    'sentences': [
+        S('Zip and Frill went to the ice.'), S('We can dance on this ice!'),
+        S('A prince had a nice face.'), S('Mice raced on the ice.'),
+        S('Zip spent ten cents on rice.'), S('This is a nice place!'),
+    ],
+    'fishLabel': 'has a soft c',
+    'fishYes': ['ice', 'nice', 'face', 'race', 'place', 'cents', 'mice', 'prince'],
+    'fishNo': ['cat', 'cap', 'cup', 'clip', 'crab', 'duck'],
+    'bins': [{'id': 'ce', 'label': 'soft c'}, {'id': 'hard', 'label': 'hard c'}],
+    'whichChoices': ['ce', 'c'],
+    'whichLabel': 'Tap the letters.',
+    'which': [
+        which('ice', 'ce'), which('nice', 'ce'), which('face', 'ce'), which('cents', 'ce'),
+        which('mice', 'ce'), which('prince', 'ce'), which('place', 'ce'), which('dance', 'ce'),
+    ],
+    'rhyme': [
+        rhyme('ice', 'nice', 'ike', 'itch'), rhyme('face', 'race', 'fake', 'fan'),
+        rhyme('place', 'space', 'plate', 'play'), rhyme('mice', 'rice', 'mike', 'miss'),
+        rhyme('nice', 'twice', 'nine', 'night'), rhyme('cents', 'fence', 'sends', 'tent'),
+    ],
+    'sort': [
+        sort('ice', 'ce'), sort('nice', 'ce'), sort('face', 'ce'), sort('cents', 'ce'),
+        sort('cat', 'hard'), sort('cap', 'hard'), sort('mice', 'ce'), sort('clip', 'hard'),
+    ],
+    'check': [
+        check('ice', 'ike', 'itch'), check('nice', 'night', 'nine'), check('face', 'fake', 'fan'),
+        check('race', 'rake', 'rain'), check('place', 'plate', 'play'), check('cents', 'sends', 'tent'),
+        check('mice', 'mike', 'miss'), check('prince', 'print', 'price'), check('dance', 'damp', 'dent'),
+        check('space', 'spice', 'span'),
+    ],
+    'heart': [],
+    'newWords': [],
+    'pics': ['ice', 'face', 'cents', 'mice', 'prince', 'dance', 'rice', 'place'],
+    'bellExtra': ['ice', 'nice', 'face', 'race', 'place', 'cents', 'mice', 'prince', 'dance', 'space'],
+    'story': [
+        S('Zip and Frill went to the ice.'),
+        S('"We can dance on this ice!" said Frill.'),
+        S('A prince with a nice face did a dance.'),
+        S('Mice raced and slid twice.'),
+        S('Zip spent ten cents on a slice of rice.'),
+        S('"This is a nice place!" said Frill.'),
+    ],
+    'dayPlan': [
+        day('Day 1', 'ce as in ice', 'When c is followed by e, it is soft. It says the /s/ sound, as in ice: ice, nice, face, race.',
+            ['ice', 'nice', 'face', 'race'], ['place', 'space', 'mice'],
+            ['ice', 'nice', 'face', 'race', 'place', 'mice'], ['ice', 'nice', 'face', 'race'],
+            ['ike', 'ice', 'fake', 'face', 'rake', 'race'],
+            [['ce', ['ice', 'nice', 'face', 'race', 'place']]]),
+        day('Day 2', 'cents, cell, and more soft c', 'Soft c can start a word too, as in cents and cell. It still says the /s/ sound.',
+            ['cents', 'cell', 'prince', 'dance'], ['fence', 'since', 'twice', 'voice'],
+            ['cents', 'cell', 'prince', 'dance', 'fence', 'twice'], ['cents', 'prince', 'dance', 'cell'],
+            ['sends', 'cents', 'damp', 'dance', 'print', 'prince'],
+            [['ce', ['cents', 'cell', 'prince', 'dance', 'fence']]]),
+        day('Day 3', 'Mix soft c', 'When c is followed by e, i, or y, it is soft. It says the /s/ sound, not the /k/ sound.',
+            ['ice', 'cents', 'face', 'prince'], ['nice', 'dance', 'mice', 'place'],
+            ['ice', 'cents', 'face', 'prince', 'nice', 'dance'], ['ice', 'cents', 'prince', 'place'],
+            ['ike', 'ice', 'sends', 'cents', 'cap', 'cell'],
+            [['ce', ['ice', 'nice', 'cents', 'prince', 'dance', 'place']]]),
+    ],
+})
+
+add({
+    'key': 'u172', 'n': '17.2', 'unit': 17, 'name': 'soft g',
+    'storyTitle': 'The Giant\'s Gem',
+    'blurb': 'When g is followed by e, i, or y, it is soft. It says /j/, as in gem, giant, cage, and page.',
+    'focus': ['ge', 'gi', 'gy'], 'focusKind': 'pattern', 'vowels': 'aeiou',
+    'label': 'soft g', 'keyword': 'gem',
+    'rec': ['g'],
+    'days': ['ge as in gem and cage', 'gi as in giant and magic', 'Mix soft g'],
+    'meet': [
+        meet('zip', 'u172_m1', 'gem', ['gem', 'cage', 'page', 'age'],
+             'g can be soft, as in gem.', 'Gem. Cage. In gem, the letter g is soft. It says the /j/ sound, as in gem. Gem, cage.'),
+        meet('frill', 'u172_m2', 'giant', ['giant', 'magic', 'gem', 'page'],
+             'g is soft before e, i, or y.', 'When the letter g is followed by e, i, or y, it is soft. It says the /j/ sound. Say the words with me. Giant, magic, gem, page.'),
+        meet('zip', 'u172_m3', 'cage', ['gem', 'giant', 'cage', 'huge'],
+             'soft g says /j/, not /g/.', 'The letter g is soft in gem and in giant. It says the /j/ sound, not the hard /g/ sound. Gem, giant, cage, huge.'),
+    ],
+    'chant': ['Gem, gem, cage,', 'turn the page!', 'Giant, magic, huge,', 'a gem for you!'],
+    'hear': [
+        hear('gem', 'gum', 'got'), hear('cage', 'cake', 'cape'),
+        hear('page', 'pale', 'pay'), hear('age', 'ape', 'ate'),
+        hear('huge', 'hug', 'hose'), hear('giant', 'gift', 'got'),
+        hear('magic', 'magnet', 'mug'), hear('stage', 'stay', 'stag'),
+    ],
+    'build': [
+        build('gem', 'g', 'em', 'g', 'um'), build('cage', 'c', 'age', 'c', 'ake'),
+        build('page', 'p', 'age', 'p', 'ale'), build('huge', 'h', 'uge', 'h', 'ug'),
+        build('giant', 'gi', 'ant', 'g', 'ift'), build('stage', 'st', 'age', 'st', 'ag'),
+    ],
+    'chains': [['age', 'page', 'stage'], ['gem', 'gym']],
+    'scramble': ['gem', 'cage', 'page', 'huge', 'giant', 'stage'],
+    'feed': ['gem', 'cage', 'page', 'age', 'huge', 'giant', 'magic', 'stage', 'change', 'strange'],
+    'sentences': [
+        S('A giant kept a gem in a cage.'), S('That gem is huge!'),
+        S('Frill had a page on magic.'), S('The cage came open.'),
+        S('Zip was gentle and put the gem back.'), S('What a strange age!'),
+    ],
+    'fishLabel': 'has a soft g',
+    'fishYes': ['gem', 'cage', 'page', 'huge', 'giant', 'magic', 'stage', 'age'],
+    'fishNo': ['got', 'gum', 'gift', 'flag', 'frog', 'bag'],
+    'bins': [{'id': 'ge', 'label': 'soft g'}, {'id': 'hard', 'label': 'hard g'}],
+    'whichChoices': ['ge', 'gi', 'g'],
+    'whichLabel': 'Tap the letters.',
+    'which': [
+        which('gem', 'ge'), which('cage', 'ge'), which('page', 'ge'), which('huge', 'ge'),
+        which('giant', 'gi'), which('magic', 'gi'), which('stage', 'ge'), which('age', 'ge'),
+    ],
+    'rhyme': [
+        rhyme('cage', 'page', 'cake', 'cape'), rhyme('page', 'stage', 'pale', 'pay'),
+        rhyme('age', 'cage', 'ape', 'ate'), rhyme('huge', 'stooge', 'hug', 'hose'),
+        rhyme('gem', 'stem', 'gum', 'got'), rhyme('strange', 'change', 'string', 'strong'),
+    ],
+    'sort': [
+        sort('gem', 'ge'), sort('cage', 'ge'), sort('page', 'ge'), sort('giant', 'ge'),
+        sort('got', 'hard'), sort('gum', 'hard'), sort('magic', 'ge'), sort('flag', 'hard'),
+    ],
+    'check': [
+        check('gem', 'gum', 'got'), check('cage', 'cake', 'cape'), check('page', 'pale', 'pay'),
+        check('age', 'ape', 'ate'), check('huge', 'hug', 'hose'), check('giant', 'gift', 'got'),
+        check('magic', 'magnet', 'mug'), check('stage', 'stay', 'stag'), check('change', 'chain', 'chin'),
+        check('strange', 'string', 'strong'),
+    ],
+    'heart': [],
+    'newWords': [],
+    'pics': ['gem', 'cage', 'page', 'giant', 'magic', 'stage', 'huge'],
+    'bellExtra': ['gem', 'cage', 'page', 'age', 'huge', 'giant', 'magic', 'stage', 'change', 'strange'],
+    'story': [
+        S('A giant kept a gem in a cage.'),
+        S('"That gem is huge!" said Zip.'),
+        S('Frill had a page on magic.'),
+        S('The cage came open. The gem fell.'),
+        S('Zip was gentle and put the gem back.'),
+        S('"What a strange age!" said Frill.'),
+    ],
+    'dayPlan': [
+        day('Day 1', 'ge as in gem and cage', 'When g is followed by e, it is soft. It says the /j/ sound, as in gem and cage: gem, cage, page, age.',
+            ['gem', 'cage', 'page', 'age'], ['huge', 'stage', 'change'],
+            ['gem', 'cage', 'page', 'age', 'huge', 'stage'], ['gem', 'cage', 'page', 'huge'],
+            ['gum', 'gem', 'cake', 'cage', 'pale', 'page'],
+            [['ge', ['gem', 'cage', 'page', 'age', 'huge']]]),
+        day('Day 2', 'gi as in giant and magic', 'When g is followed by i, it is soft too. It says the /j/ sound, as in giant and magic.',
+            ['giant', 'magic', 'gem', 'cage'], ['page', 'huge', 'strange', 'change'],
+            ['giant', 'magic', 'gem', 'cage', 'page', 'strange'], ['giant', 'magic', 'gem', 'page'],
+            ['gift', 'giant', 'magnet', 'magic', 'got', 'gem'],
+            [['gi', ['giant', 'magic']], ['ge', ['gem', 'cage', 'page']]]),
+        day('Day 3', 'Mix soft g', 'When g is followed by e, i, or y, it is soft. It says the /j/ sound, not the hard /g/ sound.',
+            ['gem', 'giant', 'cage', 'magic'], ['page', 'huge', 'stage', 'strange'],
+            ['gem', 'giant', 'cage', 'magic', 'page', 'huge'], ['gem', 'giant', 'cage', 'page'],
+            ['gum', 'gem', 'gift', 'giant', 'cake', 'cage'],
+            [['ge', ['gem', 'cage', 'page', 'huge']], ['gi', ['giant', 'magic']]]),
+    ],
+})
