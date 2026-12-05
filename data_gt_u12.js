@@ -86,11 +86,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like boat?",
-       "label": "boat",
-       "pre": "Does it sound like ",
+       "title": "Hear /ō/?",
+       "label": "/ō/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like boat?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "coat",
@@ -116,78 +116,95 @@
          "word": "sock",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_o.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ō/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "boat": "img/u12pics/boat.webp",
         "toad": "img/u12pics/toad.webp",
         "coat": "img/u12pics/coat.webp",
         "soap": "img/u12pics/soap.webp",
         "toast": "img/u12pics/toast.webp",
-        "toe": "img/u12pics/toe.webp"
+        "toe": "img/u12pics/toe.webp",
+        "frog": "img/u2pics/frog.webp",
+        "gift": "img/u2pics/gift.webp",
+        "bath": "img/u3pics/bath.webp",
+        "cat": "img/u1pics/cat.webp",
+        "hill": "img/u1pics/hill.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "fish": "img/u3pics/fish.webp",
+        "clock": "img/u3pics/clock.webp",
+        "pig": "img/u1pics/pig.webp"
        },
        "rounds": [
         {
          "answer": "boat",
          "say": [
-          "boat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "boat",
-          "toad",
-          "coat"
-         ]
+          "frog",
+          "gift"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "toad",
          "say": [
-          "toad"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "toad",
-          "coat",
-          "soap"
-         ]
+          "bath",
+          "cat"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "coat",
          "say": [
-          "coat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "coat",
-          "soap",
-          "toast"
-         ]
+          "hill",
+          "crab"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "soap",
          "say": [
-          "soap"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "soap",
-          "toast",
-          "toe"
-         ]
+          "nest",
+          "fish"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "toast",
          "say": [
-          "toast"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "toast",
-          "toe",
-          "boat"
-         ]
+          "clock",
+          "pig"
+         ],
+         "label": "/ō/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -635,11 +652,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like snow?",
-       "label": "snow",
-       "pre": "Does it sound like ",
+       "title": "Hear /ō/?",
+       "label": "/ō/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like snow?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "row",
@@ -665,77 +682,94 @@
          "word": "glad",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_o.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ō/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "snow": "img/u12pics/snow.webp",
         "rowboat": "img/u12pics/rowboat.webp",
         "glow": "img/u12pics/glow.webp",
         "bowl": "img/u12pics/bowl.webp",
-        "pillow": "img/u12pics/pillow.webp"
+        "pillow": "img/u12pics/pillow.webp",
+        "crib": "img/u2pics/crib.webp",
+        "belt": "img/u2pics/belt.webp",
+        "moth": "img/u3pics/moth.webp",
+        "cap": "img/u1pics/cap.webp",
+        "bell": "img/u1pics/bell.webp",
+        "drum": "img/u2pics/drum.webp",
+        "desk": "img/u2pics/desk.webp",
+        "dish": "img/u3pics/dish.webp",
+        "rock": "img/u3pics/rock.webp",
+        "doll": "img/u1pics/doll.webp"
        },
        "rounds": [
         {
          "answer": "snow",
          "say": [
-          "snow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "snow",
-          "rowboat",
-          "glow"
-         ]
+          "crib",
+          "belt"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "rowboat",
          "say": [
-          "rowboat"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "rowboat",
-          "glow",
-          "bowl"
-         ]
+          "moth",
+          "cap"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "glow",
          "say": [
-          "glow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "glow",
-          "bowl",
-          "pillow"
-         ]
+          "bell",
+          "drum"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "bowl",
          "say": [
-          "bowl"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "bowl",
-          "pillow",
-          "snow"
-         ]
+          "desk",
+          "dish"
+         ],
+         "label": "/ō/"
         },
         {
          "answer": "pillow",
          "say": [
-          "pillow"
+          "audio/snd/long_o.mp3"
          ],
          "choices": [
           "pillow",
-          "snow",
-          "rowboat"
-         ]
+          "rock",
+          "doll"
+         ],
+         "label": "/ō/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -1169,11 +1203,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like night?",
-       "label": "night",
-       "pre": "Does it sound like ",
+       "title": "Hear /ī/?",
+       "label": "/ī/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like night?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "light",
@@ -1199,65 +1233,79 @@
          "word": "pit",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_i.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ī/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "pie": "img/u12pics/pie.webp",
         "night": "img/u12pics/night.webp",
         "light": "img/u12pics/light.webp",
-        "tie": "img/u12pics/tie.webp"
+        "tie": "img/u12pics/tie.webp",
+        "dress": "img/u2pics/dress.webp",
+        "mask": "img/u2pics/mask.webp",
+        "shell": "img/u3pics/shell.webp",
+        "man": "img/u1pics/man.webp",
+        "flag": "img/u2pics/flag.webp",
+        "frog": "img/u2pics/frog.webp",
+        "gift": "img/u2pics/gift.webp",
+        "bath": "img/u3pics/bath.webp"
        },
        "rounds": [
         {
          "answer": "night",
          "say": [
-          "night"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "night",
-          "pie",
-          "tie"
-         ]
+          "dress",
+          "mask"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "light",
          "say": [
-          "light"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "light",
-          "night",
-          "pie"
-         ]
+          "shell",
+          "man"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "tie",
          "say": [
-          "tie"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "tie",
-          "light",
-          "night"
-         ]
+          "flag",
+          "frog"
+         ],
+         "label": "/ī/"
         },
         {
          "answer": "pie",
          "say": [
-          "pie"
+          "audio/snd/long_i.mp3"
          ],
          "choices": [
           "pie",
-          "tie",
-          "light"
-         ]
+          "gift",
+          "bath"
+         ],
+         "label": "/ī/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
