@@ -200,9 +200,36 @@
         { q: 'Who fans Pam?', line: 'Nan fans Pam.', choices: ['Nan', 'Tim', 'fan'] }],
       song: [['Pam the pig has a purple pin, (/p/, /p/!)', 'pig'], ['Five funny fish do a flip and a spin, (/f/, /f/!)', 'fish'],
         ['An itchy insect is in, in, in, (/i/, /i/!)', 'insect'], ['Nine napping newts with a noodle grin! (/n/, /n/!)', 'newt'],
-        ['Happy puppy, puffy muffin, (/p/! /f/!)', 'pup'], ['Kitten at the dinner, nibbling nothing! (/i/! /n/!)', ''], ['/p/, /f/, /i/, /n/, tap the tin! (tap, tap!)', 'tin']] }
+        ['Happy puppy, puffy muffin, (/p/! /f/!)', 'pup'], ['Kitten at the dinner, nibbling nothing! (/i/! /n/!)', ''], ['/p/, /f/, /i/, /n/, tap the tin! (tap, tap!)', 'tin']] },
+    { n: 3, g: 'g3', label: 'o d c u', storyTitle: 'Up, Pup, Up!', keyword: 'octopus, dog, crab, umbrella',
+      blurb: 'Four new letters, o d c u, and a muddy pup.',
+      trail: 'spiral', path: { edge: '#3f3a63', fill: '#fff1d8', dash: '#ff8a3d' },
+      meet: [
+        LETTER('o', 'Ollie the octopus', 'o_ollie_octopus.jpg', 'Round mouth. Open wide.', 'Make a round mouth and open wide.', 'Octopuses open orange oysters!', AL + 'o1.webp', 'Otters often hop on rocks!'),
+        LETTER('d', 'Dai the dog', 'd_dai_dog.jpg', 'Tongue taps. Voice on.', 'Tap your tongue behind your teeth. Voice on.', 'Dogs dig deep damp dirt!', AL + 'd1.webp', 'Ducks do disco dances!'),
+        LETTER('c', 'Coco the crab', 'c_coco_crab.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Crabs clap cute colorful claws!', AL + 'c1.webp', 'Cats cook carrot cake!'),
+        LETTER('u', 'Umbrella', 'u_umbrella.jpg', 'Open a little. Short and quick.', 'Open your mouth a little. Short and quick.', 'Umbrellas pop up, up, up!', AL + 'u1.webp', 'Uncles unpack under umbrellas!')
+      ],
+      yesno: ['d', [['duck', 1], ['cat', 0], ['dot', 1], ['sun', 0], ['drum', 1], ['pup', 0], ['desk', 1], ['cup', 0]]],
+      pick: [R('o', ['otter', 'drum', 'cat']), R('d', ['duck', 'umbrella', 'crab']), R('c', ['cat', 'ox', 'up']), R('u', ['up', 'desk', 'otter']),
+        R('o', ['ox', 'cup', 'desk']), R('d', ['desk', 'crab', 'ox']), R('c', ['crab', 'umbrella', 'drum']), R('u', ['umbrella', 'cat', 'duck'])],
+      bellWords: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'mud', 'pup', 'dot', 'cot', 'mom'],
+      build: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'mud', 'pup', 'dot'], onsets: ['p', 't', 'm', 'c', 's', 'd'], rests: ['ot', 'op', 'at', 'ap', 'up', 'un', 'ud'],
+      picsList: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'pup'],
+      swaps: [SW('cat', 'cap', 'Change t to p.'), SW('cap', 'cup', 'Change a to u.'), SW('cup', 'pup', 'Change c to p.'), SW('pot', 'dot', 'Change p to d.'),
+        SW('dot', 'cot', 'Change d to c.'), SW('mop', 'map', 'Change o to a.'), SW('map', 'mat', 'Change p to t.')],
+      fsort: [['otter', 'o'], ['duck', 'd'], ['cat', 'c'], ['umbrella', 'u'], ['ox', 'o'], ['drum', 'd'], ['crab', 'c'], ['up', 'u']],
+      sentences: ['A pup is in the mud.', 'The pot is on top.', 'The cat is in the sun.', 'A mop is on the cot.', 'I am on the cot.', 'Mom is in the sun.'],
+      heart: ['the', 'is', 'I'], newWords: [], extraPics: ['mom', 'otter', 'ox', 'umbrella', 'up'],
+      story: ['A pup is in the mud. Mud, mud, mud!', 'Mom pats the pup. Pat, pat!', 'The pup sits in a pot.', 'Up, pup, up! It is fun!'],
+      ask: [{ q: 'What is the pup in?', line: 'A pup is in the mud.', choices: ['mud', 'pot', 'sun'] },
+        { q: 'Who pats the pup?', line: 'Mom pats the pup.', choices: ['mom', 'cat', 'pup'] },
+        { q: 'What does the pup sit in next?', line: 'The pup sits in a pot.', choices: ['pot', 'cup', 'top'] }],
+      song: [['An octopus opens an orange pot, (/o/, /o/!)', 'otter'], ['A dog digs dirt in a dotty spot, (/d/, /d/!)', 'pup'],
+        ['A crab claps cups, clap, clap, a lot, (/k/, /k/!)', 'crab'], ['Up pops an umbrella, up on top! (/u/, /u/!)', 'umbrella'],
+        ['Hop on the rocket, muddy puddle, (/o/! /u/! /d/!)', 'mud'], ['Picnic in a bucket, what a muddle! (/k/!)', ''], ['/o/, /d/, /k/, /u/, hop, hop, hop! (hop, hop!)', 'up']] },
   ];
-  const BUILT = [2];
+  const BUILT = [2, 3];
 
   function teamLesson(S) {
     const key = 'u0' + S.n;
