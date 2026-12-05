@@ -100,8 +100,9 @@ test('Unit 6 review mixes every lesson and the printables are linked', () => {
   assert.match(u6, /hideSlides: true/);
   assert.match(screens, /plan\.hideSlides/);
   assert.match(u6, /#\/u6\/review/);
-  assert.match(u6, /kicker: 'Unit Review'/);
-  assert.match(u6, /title: 'Mixed games'/);
+  /* IR-33: the old picker card is gone; the shared landing's Practice strip opens the review. */
+  assert.match(fs.readFileSync(new URL('../js/unitlanding.js', import.meta.url), 'utf8'), /ul-practice/);
+  assert.match(u6, /IR\.unitTeach\[6\]/);
   assert.match(u6, /fromEach\('hear', 2\)/);
   assert.match(u6, /fromEach\('build', 2\)/);
   assert.match(u6, /fromEach\('sentences', 1\)/);

@@ -94,7 +94,8 @@ test('IR-29: reusable song stop, nk song, intros with mouth pictures, shared lan
   for (const f of ['img/u42-song-cover.jpg', 'img/u4-mouth-ng.webp', 'img/u4-mouth-nk.webp']) { assert.ok(exists(f), f); assert.match(read('sw.js'), new RegExp(f.replace('.', '\\.'))); }
   const d = read('data_u4.js');
   assert.match(d, /u4-mouth-ng\.webp/); assert.match(d, /u4-mouth-nk\.webp/);
-  assert.match(gt, /IR\.unitLanding = function/);
+  /* IR-33: the shared landing renderer moved to js/unitlanding.js (c7 design). */
+  assert.match(read('js/unitlanding.js'), /IR\.unitLanding = function/);
   assert.match(gt, /unitLandingFor\(app, u\)/);
   const sc = read('js/screens.js');
   assert.match(sc, /IR\.standardBack = function/);
