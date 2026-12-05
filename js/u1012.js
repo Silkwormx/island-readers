@@ -695,18 +695,6 @@
       only: ['hear', 'bells', 'match', 'build', 'chain', 'scramble', 'feed', 'sentence', 'rhyme']
     };
   }
-  function picker(app, u) {
-    IR.newScreen();
-    const info = unitInfo(u);
-    const lessons = lessonsOf(u).map((L) => ({
-      kicker: 'Lesson ' + IR.kidLesson(L.n), title: L.name, href: '#/u' + u + '/' + L.key,
-      img: IR.pickerScene[L.key], alt: L.storyTitle, note: L.storyTitle
-    }));
-    lessons.push({ kicker: 'Unit Review', title: 'Mixed games', href: '#/u' + u + '/review', img: IR.pickerScene.review, alt: 'Zip and Frill', note: 'Words from every lesson', goLabel: 'Open review' });
-    app.append(h('div', { class: 'screen trailscreen unitpage unitA stepage ngpreview lessonpick u1012page' },
-      h('header', { class: 'uA-top' }, IR.ui.pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit ' + u), info.name), IR.teacherBox(teach(u, 'hub'))),
-      IR.modeBar({ lesson: lessons })));
-  }
   function reviewMenu(app, u) {
     IR.newScreen();
     const cards = stepsFor(mixedLesson(u)).filter((s) => s.group === 'activities').map((s) => ({ id: s.id, title: s.title, href: '#/u' + u + '/review/' + s.id, note: 'Words from every lesson' }));
@@ -762,13 +750,15 @@
   IR.u1012SkillSteps = function () {
     return PACK.lessons.map((L) => ({ key: L.key, n: L.n, name: L.name, unit: L.unit, href: '#/u' + L.unit + '/' + L.key, steps: stepsFor(L).map((s) => Object.assign({}, s, { href: '#/u' + L.unit + '/' + L.key + '/' + s.id })) }));
   };
+  /* The unit home pages are the shared unit landing (js/unitlanding.js). */
+  IR.unitTeach = IR.unitTeach || {}; IR.unitTeach[10] = (key) => teach(10, key); IR.unitTeach[11] = (key) => teach(11, key); IR.unitTeach[12] = (key) => teach(12, key);
   IR.u1012Route = function (hash, app) {
     const m = /^#\/u(10|11|12)(?:\/(.*))?$/.exec(hash);
     if (!m) return false;
     IR._u1012HashWas = IR._u1012Prev || '';
     IR._u1012Prev = hash;
     const u = parseInt(m[1], 10); const rest = (m[2] || '').replace(/\/$/, '');
-    if (!rest) { picker(app, u); return true; }
+    if (!rest) { IR.gemTrail.opening(app, u); return true; }
     if (rest === 'review') { reviewMenu(app, u); return true; }
     const rv = /^review\/([a-z]+)$/.exec(rest);
     if (rv) {

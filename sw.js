@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205zmg';
+const CACHE = 'ir-20261205ul4';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -956,6 +956,27 @@ const ASSETS = [
  "./audio/w_trunk.mp3",
  "./audio/w_wink.mp3",
  "./data_u4.js",
+ "./unitlanding.css",
+ "./js/unitlanding.js",
+ "./js/landinglines.js",
+ "./img/u7-hero.webp",
+ "./img/u8-hero.webp",
+ "./img/u9-hero.webp",
+ "./img/u10-hero.webp",
+ "./img/u11-hero.webp",
+ "./img/u12-hero.webp",
+ "./audio/ul_u1.mp3",
+ "./audio/ul_u2.mp3",
+ "./audio/ul_u3.mp3",
+ "./audio/ul_u4.mp3",
+ "./audio/ul_u5.mp3",
+ "./audio/ul_u6.mp3",
+ "./audio/ul_u7.mp3",
+ "./audio/ul_u8.mp3",
+ "./audio/ul_u9.mp3",
+ "./audio/ul_u10.mp3",
+ "./audio/ul_u11.mp3",
+ "./audio/ul_u12.mp3",
  "./audio/gt_frill_blank_up_a_blanket.mp3",
  "./audio/gt_frill_holds_up_a_blanket.mp3",
  "./audio/gt_it_is_a_blank_colt.mp3",
