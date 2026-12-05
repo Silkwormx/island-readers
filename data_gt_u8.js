@@ -468,7 +468,7 @@
      ],
      "story": [
       {
-       "text": "Zip has an itch on his back. Scratch, scratch!",
+       "text": "Zip has an itch on his back. Scratch!",
        "words": [
         "Zip",
         "has",
@@ -477,8 +477,7 @@
         "on",
         "his",
         "back.",
-        "Scratch,",
-        "scratch!"
+        "Scratch!"
        ],
        "img": "img/u81_p01.webp",
        "audio": "audio/u81_s_1.mp3"
@@ -1089,7 +1088,7 @@
        "audio": "audio/u82_s_5.mp3"
       },
       {
-       "text": "The fudge bits were stuck on the hedge. Zip and Frill sit on the bridge and lick, lick, lick.",
+       "text": "The fudge bits were stuck on the hedge. Zip and Frill fill a cup with them and split it on the bridge.",
        "words": [
         "The",
         "fudge",
@@ -1102,14 +1101,17 @@
         "Zip",
         "and",
         "Frill",
-        "sit",
+        "fill",
+        "a",
+        "cup",
+        "with",
+        "them",
+        "and",
+        "split",
+        "it",
         "on",
         "the",
-        "bridge",
-        "and",
-        "lick,",
-        "lick,",
-        "lick."
+        "bridge."
        ],
        "img": "img/u82_p06.webp",
        "audio": "audio/u82_s_6.mp3"
@@ -1487,44 +1489,47 @@
      ],
      "sentences": [
       {
-       "text": "The child is kind.",
-       "words": [
-        "The",
-        "child",
-        "is",
-        "kind."
-       ]
-      },
-      {
-       "text": "It is cold on the hill.",
+       "text": "It is a gold colt.",
        "words": [
         "It",
         "is",
-        "cold",
-        "on",
-        "the",
-        "hill."
+        "a",
+        "gold",
+        "colt."
        ]
       },
       {
-       "text": "Their colt is gold.",
+       "text": "Its leg is stuck by an old post.",
        "words": [
-        "Their",
+        "Its",
+        "leg",
+        "is",
+        "stuck",
+        "by",
+        "an",
+        "old",
+        "post."
+       ]
+      },
+      {
+       "text": "The colt is wet and cold.",
+       "words": [
+        "The",
         "colt",
         "is",
-        "gold."
+        "wet",
+        "and",
+        "cold."
        ]
       },
       {
-       "text": "There is a bolt on the post.",
+       "text": "Frill holds up a blanket.",
        "words": [
-        "There",
-        "is",
+        "Frill",
+        "holds",
+        "up",
         "a",
-        "bolt",
-        "on",
-        "the",
-        "post."
+        "blanket."
        ]
       }
      ],
@@ -1576,61 +1581,70 @@
        "audio": "audio/u83_s_1.mp3"
       },
       {
-       "text": "It is cold on the hill. The colt is cold.",
+       "text": "Then the colt slips. Its leg is stuck in the mud by an old post.",
        "words": [
-        "It",
-        "is",
-        "cold",
-        "on",
-        "the",
-        "hill.",
-        "The",
-        "colt",
-        "is",
-        "cold."
-       ],
-       "img": "img/u83_p02.webp",
-       "audio": "audio/u83_s_2.mp3"
-      },
-      {
-       "text": "Zip and Frill find the colt by an old post.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "find",
+        "Then",
         "the",
         "colt",
+        "slips.",
+        "Its",
+        "leg",
+        "is",
+        "stuck",
+        "in",
+        "the",
+        "mud",
         "by",
         "an",
         "old",
         "post."
        ],
+       "img": "img/u83_p02.webp",
+       "audio": "audio/u83_s_2.mp3"
+      },
+      {
+       "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+       "words": [
+        "Zip",
+        "and",
+        "Frill",
+        "find",
+        "it.",
+        "Frill",
+        "digs",
+        "out",
+        "the",
+        "mud,",
+        "and",
+        "Zip",
+        "helps",
+        "the",
+        "colt",
+        "up."
+       ],
        "img": "img/u83_p03.webp",
        "audio": "audio/u83_s_3.mp3"
       },
       {
-       "text": "Frill holds up a blanket. The colt is not wild. It is kind.",
+       "text": "The colt is wet and cold. Frill holds up a blanket.",
        "words": [
+        "The",
+        "colt",
+        "is",
+        "wet",
+        "and",
+        "cold.",
         "Frill",
         "holds",
         "up",
         "a",
-        "blanket.",
-        "The",
-        "colt",
-        "is",
-        "not",
-        "wild.",
-        "It",
-        "is",
-        "kind."
+        "blanket."
        ],
        "img": "img/u83_p04.webp",
        "audio": "audio/u83_s_4.mp3"
       },
       {
-       "text": "They fold the blanket on its back. The colt is not cold.",
+       "text": "They fold the blanket on its back. The colt is not wild. It is kind.",
        "words": [
         "They",
         "fold",
@@ -1643,13 +1657,16 @@
         "colt",
         "is",
         "not",
-        "cold."
+        "wild.",
+        "It",
+        "is",
+        "kind."
        ],
        "img": "img/u83_p05.webp",
        "audio": "audio/u83_s_5.mp3"
       },
       {
-       "text": "There is its mom! The colt bolts up the hill to its mom.",
+       "text": "There is its mom! The colt bolts up the hill.",
        "words": [
         "There",
         "is",
@@ -1660,10 +1677,7 @@
         "bolts",
         "up",
         "the",
-        "hill",
-        "to",
-        "its",
-        "mom."
+        "hill."
        ],
        "img": "img/u83_p06.webp",
        "audio": "audio/u83_s_6.mp3"
@@ -2103,8 +2117,8 @@
       "answer": "colt"
      },
      {
-      "q": "What did they find the colt by?",
-      "line": "Zip and Frill find the colt by an old post.",
+      "q": "Where was the colt stuck?",
+      "line": "Its leg is stuck in the mud by an old post.",
       "choices": [
        "post",
        "bolt",
