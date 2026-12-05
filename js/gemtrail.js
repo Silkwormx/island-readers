@@ -1317,7 +1317,7 @@
           if (!tok) return;
           if (/^\s+$/.test(tok)) { box.append(tok); return; }
           const word = h('span', { class: 'u11t-lw' });
-          const slash = /\/(?:[aeiouAEIOU\u0101\u0113\u012b\u014d\u016b\u0103\u012d\u016d]|[a-z]{2,3})\//g;
+          const slash = /\/(?:[a-z\u0101\u0113\u012b\u014d\u016b\u0103\u012d\u016d]{1,3})\//g;
           let last = 0;
           let m;
           let hadSlash = false;
@@ -1772,7 +1772,7 @@
         const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
         const bigEl = m.big
           ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big))
-          : h('p', { class: 'u11t-letter gt-big' }, wordNode(m.word, L));
+          : h('p', { class: 'u11t-letter gt-big' + (String(m.word).length > 5 ? ' gt-bigl' : '') }, wordNode(m.word, L));
         view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (m.mode ? ' gt-hasmode' : '') },
           h('div', { class: 'u11t-conceptrow' },
             h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
