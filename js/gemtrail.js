@@ -178,6 +178,8 @@
   /* Heart words: everything taught up to and including this lesson. The heart floats ABOVE the word. */
   function heartsFor(L) {
     const set = {};
+    /* IR-35 Foundations is its own course: only its own heart words, not those of Units 1 to 13. */
+    if (L.unit === 0) { (L.heart || []).forEach((hw) => { set[String(hw.w).toLowerCase()] = 1; }); return set; }
     for (const x of PACK.lessons) {
       (x.heart || []).forEach((hw) => { set[String(hw.w).toLowerCase()] = 1; });
       /* A heart word that a later lesson teaches as a pattern (put in 13.1, u as in book) loses its heart. */
@@ -190,6 +192,8 @@
      and bell ending, but their stops come from js/u11trail.js. */
   function ext(L) { return L && L.key === 'u11' && IR.u11Trail && IR.u11Trail.ext ? IR.u11Trail.ext : null; }
   function stopsOf(L) {
+    /* IR-35 Foundations: a lesson can list its own stops (id, name, beats). */
+    if (L && L.stops) return L.stops.map((st) => Object.assign({ beats: [st.id] }, st));
     if (L && L.key === 'u12') {
       return [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1));
     }
@@ -239,7 +243,13 @@
     return 'Read the word. Tap its blend.';
   }
   function lessonOf(key) { return PACK.lessons.filter((x) => x.key === key)[0]; }
-  function themeOf(L) { return THEMES[L.unit]; }
+  /* IR-35: a lesson can lay its own scenery and trail shape over its unit's theme (each Foundations team has its own). */
+  const LTHEME = {};
+  function themeOf(L) {
+    const T = THEMES[L.unit];
+    if (!L || !L.theme || !T) return T;
+    return LTHEME[L.key] || (LTHEME[L.key] = Object.assign({}, T, L.theme));
+  }
   function lessonsIn(u) { return PACK.lessons.filter((x) => x.unit === u); }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
 
@@ -272,6 +282,8 @@
   function focusSpan(w, L) {
     const s = String(w).toLowerCase();
     const list = (L.focus || []).slice().sort((a, b) => b.length - a.length);
+    /* IR-35 Foundations: a word's first letter is the focus (Team 1: a m s t). */
+    if (L.focusKind === 'letters') return /^[a-z]/.test(s) ? [0, 1] : null;
     if (L.focusKind === 'blend') { for (const f of list) if (s.indexOf(f) === 0) return [0, f.length]; return null; }
     if (L.focusKind === 'endblend') {
       const bare = s.replace(/[^a-z]+$/, '');
@@ -388,9 +400,9 @@
     return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="' + T.bell + '" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + T.bell + '" stroke="#5a4632" stroke-width=".45"/></svg>';
   }
   function unitBadge(T, small) {
-    return h('div', { class: 'gt-badge' + (small ? ' is-small' : ''), style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark, 'aria-label': 'Unit ' + T.unit + ', ' + T.name },
+    return h('div', { class: 'gt-badge' + (small ? ' is-small' : ''), style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark, 'aria-label': (T.kicker || 'Unit ' + T.unit) + ', ' + T.name },
       h('span', { class: 'gt-badge-bell', html: bellSvg(T) }),
-      h('span', { class: 'gt-badge-txt' }, h('b', null, 'Unit ' + T.unit), h('span', null, T.name)));
+      h('span', { class: 'gt-badge-txt' }, h('b', null, T.kicker || 'Unit ' + T.unit), h('span', null, T.name)));
   }
 
   /* ---------- sidebar: Home, Trail, Practice, Library ---------- */
@@ -405,6 +417,8 @@
       { id: 'practice', label: 'Practice', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>', href: (L ? lessonBase : '#/u' + T.unit + '/' + lessonsIn(T.unit)[0].key) + '/practice' },
       { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library/u' + T.unit }
     );
+    /* Foundations has no numbered Library page: its Library button opens the Team 1 story. */
+    if (T.unit === 0 && L) items.forEach((it) => { if (it.id === 'library') it.href = lessonBase + '/story'; });
     const nav = h('nav', { class: 'gt-side', 'aria-label': 'Unit ' + T.unit + ' menu', style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft });
     items.forEach((it) => {
       const b = h('button', { class: 'gt-sidebtn' + (it.id === here ? ' is-here' : ''), type: 'button', 'aria-current': it.id === here ? 'page' : null },
@@ -628,6 +642,9 @@
     lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
       wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
+    /* IR-35 Foundations (unit 0): a lowercase e drawn on the sand: along the crossbar, up and round the top, down the left side and out along the bottom to the sprout bell. */
+    eloop: { label: 'lowercase e: crossbar, loop over the top, tail along the bottom', phone: [[24,72],[50,73],[78,71],[84,58],[60,49],[32,50],[12,62],[16,82],[46,91],[80,89]],
+      wide: [[14,70],[30,70],[46,70],[62,66],[60,55],[44,50],[24,53],[8,64],[14,82],[40,91]] },
     zed: { label: 'big Z: across, a long diagonal back, across again', phone: [[12,92],[48,93],[86,89],[66,80],[44,72],[22,64],[12,52],[36,50],[62,54],[44,38]],
       wide: [[8,90],[27,91],[46,90],[64,84],[50,72],[34,64],[16,56],[26,44],[46,42],[64,48]] },
   };
@@ -761,7 +778,7 @@
     const here = hereOf(L);
     const list = pts(T);
     const view = shell(app, L, {
-      title: 'Lesson ' + L.n + ' \u00b7 ' + L.name, view: 'map', preview: false, confirm: false, teach: true,
+      title: L.mapTitle || ('Lesson ' + L.n + ' \u00b7 ' + L.name), view: 'map', preview: false, confirm: false, teach: true,
       count: gemLabel(gems),
       onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
       onBack() { location.hash = '#/u' + L.unit; }
@@ -1782,7 +1799,7 @@
     },
     build(ctx) {
       const L = ctx.L;
-      const list = L.build.slice(0, 6);
+      const list = L.build.slice(0, L.buildN || 6);
       let i = 0;
       function show() {
         if (i >= list.length) { ctx.next(); return; }
@@ -1809,7 +1826,7 @@
                 tile.classList.remove('nudge'); void tile.offsetWidth; tile.classList.add('nudge');
                 const want = row.querySelector('[data-w="' + parts[step][0] + '"]');
                 if (want) want.classList.add('u11t-hint');
-                status.textContent = 'Listen: ' + b.word;
+                status.textContent = (L.unit === 0 ? '' : 'Listen: ') + b.word;
                 sayText(b.word);
                 return;
               }
@@ -1849,7 +1866,7 @@
     },
     pics(ctx) {
       const L = ctx.L;
-      const words = Object.keys(L.pics || {}).filter((w) => focusSpan(w, L)).slice(0, 6);
+      const words = (L.picsList || Object.keys(L.pics || {})).filter((w) => focusSpan(w, L)).slice(0, L.picsN || 6);
       const items = words.map((w) => ({ answer: w, choices: shuffle([w].concat(others(L, w, 2))) }));
       playRounds(ctx, {
         title: 'Picture match', view: 'picsent', items: items,
@@ -1910,7 +1927,7 @@
     },
     fill(ctx) {
       const L = ctx.L;
-      const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(others(L, x.answer, 2))) }));
+      const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(others(L, x.answer, 2))) }));
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', items: items,
         speak(item) { return sayText(item.say); },
@@ -2271,7 +2288,7 @@
     if (L.practice) games = L.practice.map((x) => ({ id: x.id, title: x.title, href: x.href, min: x.min || 3 }));
     if (L.key === 'u42') games = ((IR.nk && IR.nk.steps) || []).filter((x) => x.group === 'activities' || x.group === 'extra').map((x) => ({ id: x.id, title: x.title, href: '#/nk/' + x.id, min: 3 }));
     const tabs = h('div', { class: 'gt-lessontabs' });
-    lessonsIn(L.unit).forEach((x) => {
+    (L.unit === 0 ? [] : lessonsIn(L.unit)).forEach((x) => {
       const b = h('button', { class: 'gt-ltab' + (x.key === L.key ? ' is-here' : ''), type: 'button' }, 'Lesson ' + IR.kidLesson(x.n) + ' \u00b7 ' + x.name);
       b.addEventListener('click', () => { location.hash = base(x) + '/practice'; });
       tabs.append(b);
@@ -2288,7 +2305,7 @@
   /* ---------- library rows for these stories ---------- */
   function books() {
     const done = readsDone();
-    return PACK.lessons.filter((L) => THEMES[L.unit] && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
+    return PACK.lessons.filter((L) => THEMES[L.unit] && L.unit !== 0 && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
       id: L.key, title: L.storyTitle, thumb: L.story[0].img, blurb: L.story[0].text, unit: L.unit,
       lessonKey: L.key, lessonName: L.name, lessonN: L.n,
       lessonLabel: 'Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name,
@@ -2310,7 +2327,7 @@
     GEMS.forEach((g) => out.add(gemLine(g[0])));
     PACK.lessons.filter((L) => THEMES[L.unit]).forEach((L) => {
       if (L.key === 'u11') { out.add('You rang every gong! You can read short a words.'); return; }
-      out.add(fishQ(L));
+      if (L.fishLabel) out.add(fishQ(L));
       out.add('You rang every ' + bellOne(THEMES[L.unit]) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.');
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
@@ -2318,6 +2335,8 @@
       (L.pa || []).forEach((g) => { if (g && g.line) out.add(g.line); });
       if (L.sortPrompt) out.add(L.sortPrompt);
     });
+    /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
+    PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));
     return Array.from(out);
   }
 
@@ -2333,8 +2352,8 @@
       if (own && (own.slides || (own.files && own.files.length))) return own;
       return extTeach ? (extTeach(key) || own || {}) : (own || {});
     };
-    IR.unitLanding(app, {
-      unit: u, name: T.name, sounds: T.sounds,
+    const cfg = {
+      unit: u, kicker: T.kicker || '', name: T.name, sounds: T.sounds,
       bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft,
       scene: T.opening, sceneAlt: T.openingAlt || '',
       intro: T.intro,
@@ -2352,7 +2371,10 @@
       hub: plan('hub'),
       gems: GEMS.map((g) => g[1]),
       say: (text) => sayText(text)
-    });
+    };
+    /* IR-35 Foundations: the pack builds its own cards (seven teams) and sets the Slides and Printables lists. */
+    if (pk && pk.landing) pk.landing(cfg, { gemsOf: gemsOf, lessonOf: lessonOf, total: GEMS.length, soundOff: () => !!(IR.foundationsSoundOff && IR.foundationsSoundOff()) });
+    IR.unitLanding(app, cfg);
   }
   function unit4Hub(app) { unitLandingFor(app, 4); }
 
@@ -2383,6 +2405,13 @@
     has(u) { return !!THEMES[u]; },
     route4: route4,
     registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },
+    /* IR-35: a data pack can add its own play beats (js/foundation/trail.js). kit gives them the engine's own pieces. */
+    registerPlay(name, fn) { PLAY[name] = fn; },
+    get kit() {
+      return { shell: shell, sayText: sayText, cueWord: cueWord, whenDone: whenDone, playRounds: playRounds, choiceRow: choiceRow, wordNode: wordNode, pic: pic, badge: badge,
+        speakerBtn: speakerBtn, cheerBuddy: cheerBuddy, sparkle: sparkle, goAfterRight: goAfterRight, stopName: stopName, reduced: reduced, SFX: SFX, FOCUS: FOCUS, ART: ART,
+        others: others, realWords: realWords, themeOf: themeOf };
+    },
     songStopFor: songStopFor,
     lessonsIn: lessonsIn,
     wants(L, sub) { return !!THEMES[L.unit] && (!sub || /^(trail|practice|story)(\/|$)/.test(sub)); },
@@ -2391,7 +2420,7 @@
     open(app, L, sub) {
       const rest = sub || '';
       if (!rest) { map(app, L); return; }
-      if (rest === 'story') { readStory(app, L, '#/library/u' + L.unit); return; }
+      if (rest === 'story') { readStory(app, L, L.unit === 0 ? '#/u0' : '#/library/u' + L.unit); return; }
       if (rest === 'practice') { practice(app, L); return; }
       const pm = /^practice\/([a-z]+)$/.exec(rest);
       if (pm && IR.u123Step) { if (!IR.u123Step(app, L, pm[1], base(L) + '/practice')) practice(app, L); return; }
@@ -2417,7 +2446,8 @@
     sidebar(unit, key, here) { const L = key ? lessonOf(key) : null; return THEMES[unit] ? sidebar(THEMES[unit], L, here) : null; },
     books: books,
     spoken: spoken,
-    themes: THEMES,
+    /* Unit 0 (Foundations) is not a numbered unit: the Library and Practice pickers do not list it. */
+    themes: Object.keys(THEMES).filter((k) => k !== '0').reduce((o, k) => { o[k] = THEMES[k]; return o; }, {}),
     stops: STOPS,
     standBeside: standBeside,
     trails: TRAILS,

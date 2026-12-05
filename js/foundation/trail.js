@@ -1,0 +1,138 @@
+/* Foundations gem trail (IR-35): the stops that are special to "Learn the letters".
+   The engine (js/gemtrail.js) runs every other stop. This file adds three beats through IR.gemTrail.registerPlay:
+     fmeet   meet the letters: for each letter a creature + mouth page, then two alliteration pages, each with its own picture
+     fsort   first letter sort: a picture and its word, tap the letter it starts with
+     fchain  swap a letter: a picture and its word change into another picture and word
+   Every item has a picture. The spoken direction plays on the first question only; a right answer moves on by itself.
+   Letter sounds come from Justine's recordings through IR.voice.phoneme (silent until a sound is in the app). */
+(function () {
+  'use strict';
+  const IR = window.IR;
+  if (!IR || !IR.gemTrail || !IR.gemTrail.registerPlay) return;
+  const { h, shuffle, Snd } = IR;
+  const K = () => IR.gemTrail.kit;
+  const sleep = (ms) => (IR.sleep ? IR.sleep(ms) : Promise.resolve());
+  const soon = () => !!(IR.foundationsSoundOff && IR.foundationsSoundOff());
+
+  function pagesOf(L) {
+    const out = [];
+    L.fmeet.forEach((m) => {
+      out.push({ kind: 'letter', m: m });
+      m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1 }));
+    });
+    return out;
+  }
+  /* "Moles make mighty mud mountains." with the first letter of every word colored. */
+  function allitLine(text, id) {
+    const box = h('span', { class: 'ft-sentence-in' });
+    String(text).split(/(\s+)/).forEach((tok) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { box.append(tok); return; }
+      const at = tok.search(/[A-Za-z]/);
+      if (at >= 0 && tok[at].toLowerCase() === id) {
+        box.append(tok.slice(0, at), h('span', { class: 'ft-hit', style: 'color:' + K().FOCUS }, tok[at]), tok.slice(at + 1));
+      } else box.append(tok);
+    });
+    return box;
+  }
+
+  function fmeet(ctx) {
+    const L = ctx.L;
+    const k = K();
+    const pages = pagesOf(L);
+    let n = 0;
+    function show() {
+      if (n >= pages.length) { ctx.next(); return; }
+      const pg = pages[n];
+      const m = pg.m;
+      const view = k.shell(ctx.app, L, {
+        title: k.stopName(L, 0), view: 'fmeet', count: (n + 1) + ' of ' + pages.length,
+        onNext() { n++; show(); }, onBack() { if (n > 0) { n--; show(); } else ctx.prev(); }
+      });
+      let play;
+      if (pg.kind === 'letter') {
+        const chip = h('button', { class: 'ft-sound', type: 'button', 'aria-label': 'Hear the sound of ' + m.id },
+          h('b', null, '/' + m.id + '/'), soon() ? h('span', { class: 'ft-soon' }, 'Sound coming soon') : null);
+        chip.addEventListener('click', () => { Snd.stop(); IR.voice.phoneme(m.id); });
+        view.stage.append(h('div', { class: 'u11t-card ft-card ft-letter' },
+          h('p', { class: 'ft-big' }, h('span', { style: 'color:' + k.FOCUS }, m.big)),
+          h('div', { class: 'ft-row' },
+            h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-creature', src: m.art, alt: m.name }), h('figcaption', null, m.name)),
+            h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-mouth', src: m.mouth, alt: 'A mouth saying ' + m.id }), h('figcaption', null, m.tip))),
+          chip));
+        play = () => k.sayText(m.say).then(() => (view.scr.ok() ? sleep(250) : null))
+          .then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null)).then(() => (view.scr.ok() ? sleep(350) : null))
+          .then(() => (view.scr.ok() ? k.sayText(m.tipLine) : null));
+      } else {
+        view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' },
+          h('div', { class: 'ft-allit-pic' },
+            h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
+            h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
+          h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
+        play = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
+      }
+      view.setReplay(play);
+      Promise.resolve(play()).then(() => { if (view.scr.ok()) view.glowNext(); });
+    }
+    show();
+  }
+
+  function fsort(ctx) {
+    const L = ctx.L;
+    const k = K();
+    const bins = L.bins.slice(0, 4);
+    const items = shuffle(L.fsort.slice()).map((s) => ({ answer: s.bin, word: s.word }));
+    k.playRounds(ctx, {
+      title: k.stopName(L, 4), view: 'fsort', items: items,
+      instr() { return L.sortPrompt; },
+      itemSay(item) { return k.sayText(item.word); },
+      after(item) { return k.sayText(item.word); },
+      hint(item) { return k.cueWord(item.word); },
+      hintText(item) { return item.word; },
+      yesText(item) { return item.word; },
+      render(item, status, hit) {
+        const row = h('div', { class: 'gt-bins ft-bins' });
+        bins.forEach((bn, i) => {
+          const b = h('button', { class: 'u11t-choice gt-bin', type: 'button', 'data-w': bn.id, 'aria-label': (i + 1) + '. ' + bn.label }, k.badge(i + 1), h('span', { class: 'gt-chunk' }, bn.label));
+          b.addEventListener('click', () => hit(bn.id === item.answer, b));
+          row.append(b);
+        });
+        return h('div', { class: 'u11t-card gt-sortcard ft-sortcard' },
+          k.pic(item.word, 'u11t-pic u11t-bigpic ft-sortpic'),
+          h('div', { class: 'u11t-ask' }, k.speakerBtn(() => k.sayText(item.word), 'Hear the word'), h('p', { class: 'u11t-sortword gt-sortword' }, k.wordNode(item.word, L))),
+          h('p', { class: 'u11t-prompt' }, L.sortPrompt),
+          row, status);
+      }
+    });
+  }
+
+  function fchain(ctx) {
+    const L = ctx.L;
+    const k = K();
+    const pool = Array.from(new Set(L.swaps.map((s) => s.to).concat(L.swaps.map((s) => s.from))));
+    const items = L.swaps.map((s) => ({ from: s.from, line: s.line, answer: s.to,
+      choices: shuffle([s.to].concat(shuffle(pool.filter((w) => w !== s.to && w !== s.from)).slice(0, 2))) }));
+    k.playRounds(ctx, {
+      title: k.stopName(L, 5), view: 'fchain', items: items,
+      speak(item, first) { return first ? k.sayText('Change one letter.').then(() => k.sayText(item.line)) : k.sayText(item.line); },
+      render(item, status, hit, first) {
+        return h('div', { class: 'u11t-card ft-chaincard' },
+          k.pic(item.from, 'u11t-pic ft-chainpic'),
+          h('div', { class: 'gt-chainfrom ft-chainfrom' },
+            h('span', { class: 'gt-chainwas' }, k.wordNode(item.from, L)), h('span', { class: 'gt-arrow', 'aria-hidden': 'true' }, '\u2192'), h('span', { class: 'gt-chainq' }, '?')),
+          h('div', { class: 'u11t-ask' }, k.speakerBtn(() => k.sayText(item.line), 'Hear it again'), h('p', { class: 'u11t-prompt' }, (first ? 'Change one letter. ' : '') + item.line)),
+          k.choiceRow(L, item.choices, (w, b) => hit(w === item.answer, b), true), status);
+      }
+    });
+  }
+
+  /* #/foundation is now the Foundations landing (seven team cards). The older team pages stay at #/foundation/letters/gN. */
+  const prevRoute = IR.foundationRoute;
+  IR.foundationRoute = function (hash, app) {
+    if (hash === '#/foundation' || hash === '#/foundation/') return IR.gemTrail.route4('#/u0', app);
+    return prevRoute ? prevRoute(hash, app) : false;
+  };
+  IR.gemTrail.registerPlay('fmeet', fmeet);
+  IR.gemTrail.registerPlay('fsort', fsort);
+  IR.gemTrail.registerPlay('fchain', fchain);
+})();
