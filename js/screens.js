@@ -387,7 +387,7 @@
       ['Sliding Vowels', 'oi \u00b7 oy \u00b7 ou \u00b7 ow', 3, ['yellow', 'yellow']], ['Tricky Teams', 'ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3, ['green', 'green']],
       ['Soft c and g', 'soft c \u00b7 soft g', 2, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
       ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 3, ['pink', 'pink']],
-      ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 6, ['gold']]];
+      ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 3, ['gold', 'gold', 'gold']]];
     const BUILT = 4, BUILT_ID = 'i3';
     const place = trailPlace();
     const atFoundations = continueTarget().href.indexOf('#/foundation') === 0;
@@ -2614,7 +2614,7 @@
     ['ar \u00b7 or \u00b7 er \u00b7 ir \u00b7 ur', 4], ['air \u00b7 are \u00b7 ear', 2], ['ai \u00b7 ay \u00b7 ee \u00b7 ea \u00b7 ey', 2], ['oa \u00b7 ow \u00b7 oe \u00b7 ie \u00b7 igh', 3],
     ['oo \u00b7 ew \u00b7 ui \u00b7 ue', 4], ['au \u00b7 aw \u00b7 augh \u00b7 ea', 2], ['oi \u00b7 oy \u00b7 ou \u00b7 ow', 3], ['ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3],
     ['soft c \u00b7 soft g', 2], ['kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2], ['-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2], ['double \u00b7 drop e \u00b7 y to i', 3],
-    ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2], ['-tion \u00b7 -ture \u00b7 -ment', 6]];
+    ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2], ['-tion \u00b7 -ture \u00b7 -ment', 3]];
   function trailPlace() {
     const finished = {
       4: islandDone('i3'),

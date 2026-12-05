@@ -992,3 +992,9 @@
 .gt-u21 .gt-stop.is-now .u11t-stop-face::before{content:'';position:absolute;inset:-8px;border-radius:50%;padding:4px;pointer-events:none;
   background:conic-gradient(#d93a2b,#f2c21b,#2fa84f,#5fb4ec,#8e3fc9,#d93a2b);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Unit 22 (Big Endings, the last unit): gold bells with a soft gold shine on the current gem and the
+   end-of-trail bell stop. Same two-bell unit style, no new unlock rules. */
+.gt-u22 .gt-stop.is-now .u11t-stop-face{box-shadow:0 0 0 4px var(--bell),0 0 0 7px #fff3c4,0 0 16px 6px rgba(212,160,23,.5),0 3px 0 rgba(43,37,64,.28)}
+.gt-u22 .gt-badge{background:linear-gradient(135deg,#fff8dc,#f3d77a 45%,#d4a017);color:#4a3405}
+/* Unit 22: long ending words (basement, construction) stay inside the sort card on a phone. */
+.gt-u22 .gt-sortword{font-size:clamp(2.2rem,min(10vh,11vw),5rem)}

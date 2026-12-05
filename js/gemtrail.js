@@ -713,8 +713,14 @@
       wide: [[10,93],[25,88],[39,85],[52,85],[64,84],[74,81],[85,74],[79,58],[85,42],[90,20]] },
     horseshoe: { label: 'horseshoe: along the bottom, round the far bend, and back along the top to the bells', phone: [[17,86],[17,73],[17,60],[17,47],[19,34],[30,21],[50,18],[70,22],[80,34],[77,46]],
       wide: [[13,83],[30,83],[48,83],[66,83],[84,80],[89,64],[78,53],[56,53],[36,51],[20,44]] },
+    /* Unit 22: a figure eight (infinity sign) lying across the whole meadow, round the pond loop, over the
+       crossing and round the flower loop, then up the short spur to the two gold bells (on the phone the eight
+       stands up, pond loop first, and ends under the bells at the top). Not the Unit 21 horseshoe,
+       20 hopstones, 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
+    infinity: { label: 'figure eight: round one loop, over the crossing, round the other, up to the bells', phone: [[30,64],[11,76],[26,90],[50,93],[75,90],[91,76],[70,64],[26,53],[16,46],[50,35]],
+      wide: [[40,80],[24,89],[9,79],[8,60],[38,57],[60,80],[78,89],[93,70],[80,52],[73,40]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
