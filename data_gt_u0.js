@@ -148,7 +148,9 @@
     desk: 'img/u2pics/desk.webp', crab: 'img/u2pics/crab.webp', gift: 'img/u2pics/gift.webp', fish: 'img/u3pics/fish.webp', duck: 'img/u3pics/duck.webp',
     ink: 'img/u4pics/ink.webp', lemon: 'img/u7pics/lemon.webp', robot: 'img/u7pics/robot.webp', zero: 'img/u7pics/zero.webp', worm: 'img/u9pics/worm.webp',
     yarn: 'img/u9pics/yarn.webp', zipper: 'img/u9pics/zipper.webp', jar: 'img/u9pics/jar.webp', rain: 'img/u11pics/rain.webp', newt: 'img/u13pics/newt.webp',
-    kite: 'img/u5_c_kite.webp', mat: FI + 'scenes/mat.jpg', box: FI + 'letters/x_box.jpg', dog: P0 + 'gus.webp'
+    kite: 'img/u5_c_kite.webp', mat: FI + 'scenes/mat.jpg', box: FI + 'letters/x_box.jpg',
+    king: 'img/u4pics/king.webp', kitten: 'img/u7pics/kitten.webp', girl: 'img/u9pics/girl.webp', goose: 'img/u13pics/goose.webp', zip: 'img/u9pics/zipper.webp',
+    elephant: ST + 'allit-e-elephants.jpg'
   };
   const picOf = (w) => HAVE[w] || (P0 + w + '.webp');
   const LETTER = (id, name, art, tip, tipLine, l1, i1, l2) => ({
@@ -228,8 +230,62 @@
       song: [['An octopus opens an orange pot, (/o/, /o/!)', 'otter'], ['A dog digs dirt in a dotty spot, (/d/, /d/!)', 'pup'],
         ['A crab claps cups, clap, clap, a lot, (/k/, /k/!)', 'crab'], ['Up pops an umbrella, up on top! (/u/, /u/!)', 'umbrella'],
         ['Hop on the rocket, muddy puddle, (/o/! /u/! /d/!)', 'mud'], ['Picnic in a bucket, what a muddle! (/k/!)', ''], ['/o/, /d/, /k/, /u/, hop, hop, hop! (hop, hop!)', 'up']] },
+    { n: 4, g: 'g4', label: 'g b e k', storyTitle: 'A Bug in Bed', keyword: 'goat, ball, elephant, kite',
+      blurb: 'Four new letters, g b e k, and Ben and a big bug.',
+      trail: 'hill', path: { edge: '#2f5d1e', fill: '#fdf3d0', dash: '#e5533d' },
+      meet: [
+        LETTER('g', 'Gogo the goat', 'g_gogo_goat.jpg', 'Back of your tongue. Voice on.', 'Lift the back of your tongue. Voice on.', 'Goats gulp green grapes!', AL + 'g1.webp', 'Gorillas gobble gumdrops!'),
+        LETTER('b', 'Bani the ball', 'b_bani_ball.jpg', 'Lips together. Pop, voice on.', 'Lips together, then pop. Voice on.', 'Bears bounce big blue balls!', AL + 'b1.webp', 'Bunnies bake banana bread!'),
+        LETTER('e', 'Ellie the elephant', 'e_ellie_elephant.jpg', 'Smile a little. Jaw drops.', 'Smile a little and drop your jaw.', 'Elephants enter the elevator!', ST + 'allit-e-elephants.jpg', 'Elves exercise with eggs!'),
+        LETTER('k', 'Kiko the kite', 'k_kiko_kite.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Kangaroos kick kites!', AL + 'k1.webp', 'Koalas kiss kittens!')
+      ],
+      yesno: ['b', [['bag', 1], ['dog', 0], ['bed', 1], ['kite', 0], ['bug', 1], ['egg', 0], ['bat', 1], ['goat', 0]]],
+      pick: [R('g', ['goat', 'bed', 'kite']), R('b', ['bug', 'egg', 'dog']), R('e', ['egg', 'king', 'bag']), R('k', ['kite', 'gift', 'bed']),
+        R('g', ['gift', 'bat', 'elephant']), R('b', ['bat', 'kitten', 'goat']), R('e', ['elephant', 'bug', 'dog']), R('k', ['kitten', 'egg', 'bag'])],
+      bellWords: ['bag', 'bug', 'bed', 'pig', 'dog', 'pen', 'ten', 'bat', 'mug', 'egg', 'sun', 'Ben'],
+      build: ['bag', 'bug', 'bed', 'pig', 'dog', 'pen', 'ten', 'bat', 'mug'], onsets: ['b', 'p', 'd', 't', 'm', 'g'], rests: ['ag', 'ug', 'ed', 'ig', 'og', 'en', 'at'],
+      picsList: ['bag', 'bug', 'bed', 'pig', 'dog', 'ten', 'bat', 'mug'],
+      swaps: [SW('bag', 'bug', 'Change a to u.'), SW('bug', 'mug', 'Change b to m.'), SW('mug', 'mud', 'Change g to d.'), SW('pen', 'ten', 'Change p to t.'),
+        SW('ten', 'tin', 'Change e to i.'), SW('bat', 'cat', 'Change b to c.'), SW('cat', 'cap', 'Change t to p.')],
+      fsort: [['goat', 'g'], ['bag', 'b'], ['egg', 'e'], ['kite', 'k'], ['gift', 'g'], ['bed', 'b'], ['elephant', 'e'], ['king', 'k']],
+      sentences: ['Ben is in bed.', 'A big bug is on a bed.', 'The dog digs in the mud.', 'Get the bag, Ben!', 'Ten pigs sit in a pen.', 'A bat is on the mug.'],
+      heart: ['the', 'is'], newWords: ['ben'], extraPics: ['ben', 'goat', 'kitten', 'king', 'gift', 'elephant'],
+      story: ['Ben is in bed.', 'A big bug is in the bed, on Ben!', 'Ben gets up. The bug gets up!', 'Ben and the bug sit in the sun. Fun!'],
+      ask: [{ q: 'Who is in bed?', line: 'Ben is in bed.', choices: ['Ben', 'bug', 'dog'] },
+        { q: 'What is in the bed?', line: 'A big bug is in the bed, on Ben!', choices: ['bug', 'pig', 'egg'] },
+        { q: 'Where do Ben and the bug sit?', line: 'Ben and the bug sit in the sun. Fun!', choices: ['sun', 'bed', 'bag'] }],
+      song: [['A goat at the gate gulps a great green grape, (/g/, /g/!)', 'goat'], ['A bat with a ball bounces back into shape, (/b/, /b/!)', 'bat'],
+        ['An elephant exits the elevator door, (/e/, /e/!)', 'elephant'], ['A kid flies a kite and she kicks for more! (/k/, /k/!)', 'kite'],
+        ['Wiggle, wiggle, bubble, bubble, (/g/! /b/!)', 'bug'], ['Seven silly monkeys in a muddle! (/e/! /k/!)', ''], ['/g/, /b/, /e/, /k/, yee-haw, double! (yee-haw!)', 'egg']] },
+    { n: 5, g: 'g5', label: 'h r l w', storyTitle: 'The Red Wig', keyword: 'hat, robin, lily, wave',
+      blurb: 'Four new letters, h r l w, and a hen with a red wig.',
+      trail: 'pond', path: { edge: '#6b3f1d', fill: '#fff6e0', dash: '#3fa7c9' },
+      meet: [
+        LETTER('h', 'Hana the hat', 'h_hana_hat.jpg', 'Open wide. Puff of air.', 'Open your mouth and push out a little puff of air.', 'Hippos hop on hot hills!', AL + 'h1.webp', 'Hens hum and do the hula!'),
+        LETTER('r', 'Ruri the robin', 'r_ruri_robin.jpg', 'Round lips. Growl a little.', 'Round your lips and growl like a little motor.', 'Robins race round red rocks!', AL + 'r1.webp', 'Rabbits ride rafts in the rain!'),
+        LETTER('l', 'Lili the lily', 'l_lili_lily.jpg', 'Tongue up. Sing it.', 'Put your tongue up behind your teeth and sing it.', 'Lizards lick lime lollipops!', AL + 'l1.webp', 'Lazy lions lounge on logs!'),
+        LETTER('w', 'Wawa the wave', 'w_wawa_wave.jpg', 'Round lips. Little kiss.', 'Make round lips, like a little kiss.', 'Walruses wiggle and wave!', AL + 'w1.webp', 'Worms wear wild wigs!')
+      ],
+      yesno: ['h', [['hat', 1], ['rat', 0], ['hen', 1], ['log', 0], ['hut', 1], ['wig', 0], ['hill', 1], ['web', 0]]],
+      pick: [R('h', ['hat', 'rug', 'log']), R('r', ['rat', 'wig', 'leg']), R('l', ['log', 'hen', 'web']), R('w', ['wig', 'lid', 'hut']),
+        R('h', ['hen', 'robin', 'lemon']), R('r', ['robin', 'worm', 'hat']), R('l', ['lemon', 'hill', 'wig']), R('w', ['worm', 'rain', 'hen'])],
+      bellWords: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig', 'web', 'hut', 'hug', 'wind'],
+      build: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig', 'web', 'hut'], onsets: ['h', 'r', 'l', 'w', 'b', 'm'], rests: ['at', 'en', 'ug', 'og', 'eg', 'id', 'ig', 'eb', 'ut'],
+      picsList: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig'],
+      swaps: [SW('hat', 'rat', 'Change h to r.'), SW('rat', 'mat', 'Change r to m.'), SW('log', 'leg', 'Change o to e.'), SW('wig', 'pig', 'Change w to p.'),
+        SW('hen', 'pen', 'Change h to p.'), SW('rug', 'hug', 'Change r to h.'), SW('hut', 'hat', 'Change u to a.')],
+      fsort: [['hat', 'h'], ['rat', 'r'], ['log', 'l'], ['wig', 'w'], ['hen', 'h'], ['rug', 'r'], ['leg', 'l'], ['web', 'w']],
+      sentences: ['A hen is in a hut.', 'The rat is on the rug.', 'A wig is on a log.', 'Hug the hen!', 'The lid is red.', 'A web is on the hill.'],
+      heart: ['the', 'is'], newWords: [], extraPics: ['robin', 'lemon', 'worm', 'rain', 'hill'],
+      story: ['A hen got a red wig.', 'The wind lifts the wig!', 'The wig lands on a big rat.', 'The rat hops and runs. Run, rat, run!'],
+      ask: [{ q: 'Who got a red wig?', line: 'A hen got a red wig.', choices: ['hen', 'rat', 'dog'] },
+        { q: 'What lifts the wig?', line: 'The wind lifts the wig!', choices: ['wind', 'hen', 'log'] },
+        { q: 'Who does the wig land on?', line: 'The wig lands on a big rat.', choices: ['rat', 'hen', 'hut'] }],
+      song: [['A hen in a hat hops high on a hill, (/h/, /h/!)', 'hen'], ['A robin runs round and she cannot keep still, (/r/, /r/!)', 'robin'],
+        ['A lazy lamb licks a lollipop, still! (/l/, /l/!)', ''], ['A wave washes in with a whoosh and a spill! (/w/, /w/!)', ''],
+        ['Ahead! A carrot! A yellow balloon! (/h/! /r/! /l/!)', ''], ['Away, away, it is up past the moon! (/w/, /w/!)', 'wind'], ['/h/, /r/, /l/, /w/, sing it with a spoon! (ding, ding!)', 'wig']] },
   ];
-  const BUILT = [2, 3];
+  const BUILT = [2, 3, 4];
 
   function teamLesson(S) {
     const key = 'u0' + S.n;

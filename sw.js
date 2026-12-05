@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205f0i';
+const CACHE = 'ir-20261205f0j';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -7594,7 +7594,39 @@ const ASSETS = [
  "./img/f03_p03.webp",
  "./img/f03_p04.webp",
  "./img/f03-trail-wide.webp",
- "./img/f03-trail-phone.webp"
+ "./img/f03-trail-phone.webp",
+ "./foundation/img/objects/bag.jpg",
+ "./img/f0pics/bug.webp",
+ "./foundation/img/objects/bed.jpg",
+ "./img/f0pics/dog.webp",
+ "./img/f0pics/ten.webp",
+ "./img/f0pics/bat.webp",
+ "./img/f0pics/mug.webp",
+ "./img/f0pics/egg.webp",
+ "./foundation/img/objects/log.jpg",
+ "./img/f0pics/ben.webp",
+ "./img/f0pics/goat.webp",
+ "./foundation/img/story/allit-e-elephants.jpg",
+ "./foundation/img/letters/g_gogo_goat.jpg",
+ "./foundation/img/mouths/mouth_g.jpg",
+ "./img/f0allit/g1.webp",
+ "./img/f0allit/g2.webp",
+ "./foundation/img/letters/b_bani_ball.jpg",
+ "./foundation/img/mouths/mouth_b.jpg",
+ "./img/f0allit/b1.webp",
+ "./img/f0allit/b2.webp",
+ "./foundation/img/mouths/mouth_e.jpg",
+ "./img/f0allit/e2.webp",
+ "./foundation/img/letters/k_kiko_kite.jpg",
+ "./foundation/img/mouths/mouth_k.jpg",
+ "./img/f0allit/k1.webp",
+ "./img/f0allit/k2.webp",
+ "./img/f04_p01.webp",
+ "./img/f04_p02.webp",
+ "./img/f04_p03.webp",
+ "./img/f04_p04.webp",
+ "./img/f04-trail-wide.webp",
+ "./img/f04-trail-phone.webp"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
