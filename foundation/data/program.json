@@ -371,15 +371,15 @@
   {
    "letter": "e",
    "group": "G4",
-   "sound": "/e/ as in egg",
-   "keyword": "egg",
-   "character": "egg",
-   "concept": "A plain egg in a nest. The egg is the picture for /e/.",
-   "chant": "the egg the egg cracks: /e/ /e/ /e/!",
-   "action": "Tap your fist on your palm like cracking an egg for each /e/.",
+   "sound": "/e/ as in elephant",
+   "keyword": "elephant",
+   "character": "elephant",
+   "concept": "A friendly elephant shaped like the letter e. The elephant is the picture for /e/.",
+   "chant": "the elephant the elephant trumpets: /e/ /e/ /e/!",
+   "action": "Swing your arm like an elephant trunk for each /e/.",
    "formation": "Start in the middle. Go straight across to the right, then curve up, back and around. Stop open.",
-   "art": "img/letters/e_egg.jpg",
-   "cue": "'Think of the egg' + crack the egg",
+   "art": "img/letters/e_ellie_elephant.jpg",
+   "cue": "'Think of the elephant' + swing the trunk",
    "capital": "E"
   },
   {
@@ -6559,10 +6559,10 @@
       "cue": "'Think of the ball' + bounce fists"
      },
      "e": {
-      "picture": "the egg beside the plain e: 'the egg makes an e shape. This is e. e says /e/.' Trace e over the egg, then trace the plain e.",
-      "outline": "Plain e over a faint the egg: 'Can you still see the egg? This is e.' Cover the egg: child says /e/ from the letter alone.",
+      "picture": "the elephant beside the plain e: 'the elephant makes an e shape. This is e. e says /e/.' Trace e over the elephant, then trace the plain e.",
+      "outline": "Plain e over a faint elephant: 'Can you still see the elephant? This is e.' Cover the elephant: child says /e/ from the letter alone.",
       "plain": "Plain lowercase e only, in 2-3 fonts. 'Same letter, different clothes. What does it say?'",
-      "cue": "'Think of the egg' + crack the egg"
+      "cue": "'Think of the elephant' + swing the trunk"
      },
      "k": {
       "picture": "the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k.",
@@ -6685,7 +6685,7 @@
      "id": "meet",
      "step": "Meet the letter",
      "minutes": 3,
-     "what_to_do": "the egg beside the plain e: 'the egg makes an e shape. This is e. e says /e/.' Trace e over the egg, then trace the plain e. Chant and action. the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k. Chant and action. Look-alike sort (i/e/a, 1 min): Mouth shape ladder: /i/ small smile, /e/ jaw drops a little, /a/ jaw drops wide. Hand under the chin feels it go down."
+     "what_to_do": "the elephant beside the plain e: 'the elephant makes an e shape. This is e. e says /e/.' Trace e over the elephant, then trace the plain e. Chant and action. the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k. Chant and action. Look-alike sort (i/e/a, 1 min): Mouth shape ladder: /i/ small smile, /e/ jaw drops a little, /a/ jaw drops wide. Hand under the chin feels it go down."
     },
     {
      "id": "trace",
@@ -7048,10 +7048,10 @@
       "cue": "'Think of the ball' + bounce fists"
      },
      "e": {
-      "picture": "the egg beside the plain e: 'the egg makes an e shape. This is e. e says /e/.' Trace e over the egg, then trace the plain e.",
-      "outline": "Plain e over a faint the egg: 'Can you still see the egg? This is e.' Cover the egg: child says /e/ from the letter alone.",
+      "picture": "the elephant beside the plain e: 'the elephant makes an e shape. This is e. e says /e/.' Trace e over the elephant, then trace the plain e.",
+      "outline": "Plain e over a faint elephant: 'Can you still see the elephant? This is e.' Cover the elephant: child says /e/ from the letter alone.",
       "plain": "Plain lowercase e only, in 2-3 fonts. 'Same letter, different clothes. What does it say?'",
-      "cue": "'Think of the egg' + crack the egg"
+      "cue": "'Think of the elephant' + swing the trunk"
      },
      "k": {
       "picture": "the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k.",
@@ -7544,10 +7544,10 @@
       "cue": "'Think of the ball' + bounce fists"
      },
      "e": {
-      "picture": "the egg beside the plain e: 'the egg makes an e shape. This is e. e says /e/.' Trace e over the egg, then trace the plain e.",
-      "outline": "Plain e over a faint the egg: 'Can you still see the egg? This is e.' Cover the egg: child says /e/ from the letter alone.",
+      "picture": "the elephant beside the plain e: 'the elephant makes an e shape. This is e. e says /e/.' Trace e over the elephant, then trace the plain e.",
+      "outline": "Plain e over a faint elephant: 'Can you still see the elephant? This is e.' Cover the elephant: child says /e/ from the letter alone.",
       "plain": "Plain lowercase e only, in 2-3 fonts. 'Same letter, different clothes. What does it say?'",
-      "cue": "'Think of the egg' + crack the egg"
+      "cue": "'Think of the elephant' + swing the trunk"
      },
      "k": {
       "picture": "the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k.",
@@ -8020,10 +8020,10 @@
       "cue": "'Think of the ball' + bounce fists"
      },
      "e": {
-      "picture": "the egg beside the plain e: 'the egg makes an e shape. This is e. e says /e/.' Trace e over the egg, then trace the plain e.",
-      "outline": "Plain e over a faint the egg: 'Can you still see the egg? This is e.' Cover the egg: child says /e/ from the letter alone.",
+      "picture": "the elephant beside the plain e: 'the elephant makes an e shape. This is e. e says /e/.' Trace e over the elephant, then trace the plain e.",
+      "outline": "Plain e over a faint elephant: 'Can you still see the elephant? This is e.' Cover the elephant: child says /e/ from the letter alone.",
       "plain": "Plain lowercase e only, in 2-3 fonts. 'Same letter, different clothes. What does it say?'",
-      "cue": "'Think of the egg' + crack the egg"
+      "cue": "'Think of the elephant' + swing the trunk"
      },
      "k": {
       "picture": "the kite beside the plain k: 'the kite makes a k shape. This is k. k says /k/.' Trace k over the kite, then trace the plain k.",

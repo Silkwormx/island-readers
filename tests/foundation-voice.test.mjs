@@ -41,9 +41,11 @@ test('story lines and Foundations words have recordings', () => {
 
 test('computer-made letter sounds stay off until a human recording is listed', () => {
   const voice = read('js/foundation/voice.js');
-  assert.match(voice, /const RECORDED = \[\];/);
+  assert.match(voice, /const RECORDED = \(window\.IR_PHONEMES_RECORDED \|\| \[\]\)\.slice\(\);/);
+  assert.match(read('js/foundation/recorded.js'), /window\.IR_PHONEMES_RECORDED = \[\];/, 'no recording is listed until her files are converted');
   assert.match(voice, /const PLAY_COMPUTER_SOUNDS = false;/);
-  assert.match(voice, /c: 'k'/, 'c plays the k recording');
+  assert.match(voice, /c: 'c'/, 'c, x and q each have their own recording file');
+  assert.match(voice, /x: 'x', q: 'q'/);
   const letters = read('js/foundation/letters.js');
   assert.doesNotMatch(letters, /a: 'audio\/phonemes\/a\.mp3'/);
 });
