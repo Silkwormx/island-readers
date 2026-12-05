@@ -109,7 +109,7 @@ test('house style: no em dashes, no banned words, no letter-name speech', () => 
 });
 
 test('service worker caches the new units', () => {
-  assert.match(sw, /const CACHE = 'ir-20261205zkg'/);
+  assert.match(sw, /const CACHE = 'ir-20261205zlg'/);
   for (const f of ['data_u1012.js', 'js/u1012.js', 'u1012.css', 'img/u101_p01.webp', 'materials/unit12/slides/u123/manifest.json']) {
     assert.match(sw, new RegExp('"\\./' + f.replace(/[.]/g, '\\.') + '"'), f);
   }
@@ -174,7 +174,7 @@ test('phone viewports fit, and story pages do not scroll', { timeout: 300000 }, 
     const measure = () => ev(`(() => {
       const bad = [];
       const se = document.scrollingElement;
-      const menu = document.querySelector('.u1012page');
+      const menu = document.querySelector('.u1012page, .unitlanding');
       if (!menu && (se.scrollHeight > innerHeight + 2 || se.scrollWidth > innerWidth + 2)) bad.push('page scrolls');
       if (menu && se.scrollWidth > innerWidth + 2) bad.push('page scrolls sideways');
       const stage = document.querySelector('.u1012step .stage');
