@@ -641,6 +641,9 @@
       wide: [[68,90],[52,92],[36,90],[20,88],[8,76],[22,62],[40,66],[58,60],[67,50],[46,44]] },
     lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
       wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
+    /* IR-39 Unit 15: a long playground-slide swoop, dip then rise to the yellow bells. Not the Unit 14 saw or Unit 13 Z. */
+    swoop: { label: 'playground slide swoop, dip then rise to the bells', phone: [[10,93],[28,90],[48,92],[70,88],[86,78],[78,62],[58,54],[36,58],[22,46],[48,32]],
+      wide: [[7,91],[20,84],[34,91],[50,82],[62,88],[70,74],[60,58],[46,52],[36,46],[54,32]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     /* IR-35 Foundations (unit 0): a lowercase e drawn on the sand: along the crossbar, up and round the top, down the left side and out along the bottom to the sprout bell. */
     eloop: { label: 'lowercase e: crossbar, loop over the top, tail along the bottom', phone: [[24,72],[50,73],[78,71],[84,58],[60,49],[32,50],[12,62],[16,82],[46,91],[80,89]],
@@ -651,7 +654,7 @@
     saw: { label: 'saw teeth: a zigzag of sharp teeth up the clifftop, like the blade of a saw', phone: [[12,94],[32,92],[23,81],[42,79],[33,68],[53,66],[44,55],[64,53],[55,42],[54,28]],
       wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
