@@ -2946,7 +2946,7 @@
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/find')) findScreen();
-    else if ((m = /^#\/teachers\/slides\/(u1[0-3]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
+    else if ((m = /^#\/teachers\/slides\/(u1[0-4]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
     else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
     else if (hash.startsWith('#/placement/classic')) IR.placementClassic.render(app, (n) => {

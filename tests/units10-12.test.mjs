@@ -25,7 +25,7 @@ test('Units 10 to 12 load and open from home', () => {
   assert.equal(data.units['11'].name, 'Long A and E Teams');
   assert.equal(data.units['12'].name, 'Long O and I Teams');
   assert.deepEqual(data.lessons.map((l) => l.key), KEYS);
-  assert.match(js, /units: \[10, 11, 12, 13\]/);
+  assert.match(js, /units: \[10, 11, 12, 13, 14\]/);
   assert.match(js, /chair', 'share', 'clear'/);
 });
 
@@ -109,7 +109,7 @@ test('house style: no em dashes, no banned words, no letter-name speech', () => 
 });
 
 test('service worker caches the new units', () => {
-  assert.match(sw, /const CACHE = 'ir-20261205gem10'/);
+  assert.match(sw, /const CACHE = 'ir-20261205u14a'/);
   for (const f of ['data_u1012.js', 'js/u1012.js', 'u1012.css', 'img/u101_p01.webp', 'materials/unit12/slides/u123/manifest.json']) {
     assert.match(sw, new RegExp('"\\./' + f.replace(/[.]/g, '\\.') + '"'), f);
   }
