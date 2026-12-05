@@ -1277,8 +1277,14 @@
         title: 'Read and choose', view: 'fill', game: 'fill', demo: 'Read. Tap the missing word.', items: items,
         speak(item) { return sayText(item.ask); },
         render(item, status, hit) {
-          const row = choiceRow(item.choices, (w, b) => hit(w === item.answer, b));
-          return h('div', { class: 'u11t-card u11t-picsent' }, picNode(item.pic, 'u11t-pic u11t-bigpic'),
+          /* The picture stays hidden (a ? card) until the right word is tapped. */
+          const pn = picNode(item.pic, 'u11t-pic u11t-bigpic');
+          const frame = pn ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, pn) : null;
+          const row = choiceRow(item.choices, (w, b) => {
+            if (w === item.answer && frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
+            hit(w === item.answer, b);
+          });
+          return h('div', { class: 'u11t-card u11t-picsent' }, frame,
             h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'u11t-blank' }, '\u00a0'), wordNode(item.after)),
             row, status);
         }
