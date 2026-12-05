@@ -1,0 +1,196 @@
+# Original Unit 18 lesson content (Silent Letters). Not copied from any program.
+# Skills follow the Island Readers 22-unit map / UFLI order after Soft c and g:
+# 18.1 kn, wr (beginning silent letters); 18.2 mb, gn, gh.
+# Same shape as tools/u17_lessons.py.
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('u1012_lessons', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'u1012_lessons.py'))
+_m = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_m)
+S, hear, build, rhyme, which, sort, check, meet, day = _m.S, _m.hear, _m.build, _m.rhyme, _m.which, _m.sort, _m.check, _m.meet, _m.day
+
+LESSONS = []
+def add(lesson):
+    LESSONS.append(lesson)
+
+add({
+    'key': 'u181', 'n': '18.1', 'unit': 18, 'name': 'kn, wr',
+    'storyTitle': 'The Wrong Knot',
+    'blurb': 'Some letters stay quiet at the start of a word. kn says /n/, as in knot and knee. wr says /r/, as in wrap and write.',
+    'focus': ['kn', 'wr'], 'focusKind': 'pattern', 'vowels': 'aeiou',
+    'label': 'kn and wr', 'keyword': 'knot',
+    'rec': ['n', 'r'],
+    'days': ['kn as in knot and knee', 'wr as in wrap and write', 'Mix kn and wr'],
+    'meet': [
+        meet('zip', 'u181_m1', 'knot', ['knot', 'knock', 'knee', 'knife'],
+             'kn says /n/, as in knot.', 'Knot. The k is silent. kn says the /n/ sound, as in knot, knock, and knee. Knot, knock.'),
+        meet('frill', 'u181_m2', 'wrap', ['wrap', 'write', 'wrong', 'wreck'],
+             'wr says /r/, as in wrap.', 'Wrap. The w is silent. wr says the /r/ sound, as in wrap, write, and wrong. Wrap, write.'),
+        meet('zip', 'u181_m3', 'write', ['knot', 'wrap', 'knock', 'write'],
+             'k is silent in kn. w is silent in wr.', 'The k is silent in knot. The w is silent in wrap. kn says /n/. wr says /r/. Knot, wrap, knock, write.'),
+    ],
+    'chant': ['Knot, knock, knee,', 'a knife for me!', 'Wrap, write, wrong,', 'the wreck is gone!'],
+    'hear': [
+        hear('knot', 'not', 'net'), hear('knock', 'lock', 'neck'),
+        hear('knee', 'key', 'need'), hear('knife', 'life', 'nine'),
+        hear('wrap', 'rap', 'rip'), hear('write', 'rite', 'white'),
+        hear('wrong', 'song', 'ring'), hear('wreck', 'reck', 'rack'),
+    ],
+    'build': [
+        build('knot', 'kn', 'ot', 'n', 'et'), build('knock', 'kn', 'ock', 'l', 'ock'),
+        build('knee', 'kn', 'ee', 'k', 'ey'), build('wrap', 'wr', 'ap', 'r', 'ip'),
+        build('write', 'wr', 'ite', 'r', 'ite'), build('wrong', 'wr', 'ong', 'r', 'ing'),
+    ],
+    'chains': [['knot', 'knock', 'know'], ['wrap', 'write', 'wrong']],
+    'scramble': ['knot', 'knock', 'knee', 'wrap', 'write', 'wrong'],
+    'feed': ['knot', 'knock', 'knee', 'knife', 'know', 'wrap', 'write', 'wrong', 'wreck', 'wrist'],
+    'sentences': [
+        S('Zip had a crate to wrap.'), S('He tied a knot, but the knot was wrong!'),
+        S('Zip knocked on the crate.'), S('Frill wrote a note.'),
+        S('A wren wrecked the wrap.'), S('Zip tied a new knot, and it held tight.'),
+    ],
+    'fishLabel': 'has a silent k or w',
+    'fishYes': ['knot', 'knock', 'knee', 'knife', 'know', 'wrap', 'write', 'wrong', 'wreck', 'wrist'],
+    'fishNo': ['not', 'lock', 'key', 'life', 'rap', 'song'],
+    'bins': [{'id': 'kn', 'label': 'kn  /n/'}, {'id': 'wr', 'label': 'wr  /r/'}],
+    'whichChoices': ['kn', 'wr', 'n'],
+    'whichLabel': 'Tap the letters.',
+    'which': [
+        which('knot', 'kn'), which('knock', 'kn'), which('knee', 'kn'), which('knife', 'kn'),
+        which('wrap', 'wr'), which('write', 'wr'), which('wrong', 'wr'), which('wreck', 'wr'),
+    ],
+    'rhyme': [
+        rhyme('knot', 'hot', 'net', 'not'), rhyme('knock', 'lock', 'neck', 'nick'),
+        rhyme('knee', 'see', 'key', 'need'), rhyme('wrap', 'trap', 'rip', 'rap'),
+        rhyme('write', 'kite', 'white', 'rate'), rhyme('wrong', 'song', 'ring', 'rang'),
+    ],
+    'sort': [
+        sort('knot', 'kn'), sort('knock', 'kn'), sort('knee', 'kn'), sort('knife', 'kn'),
+        sort('wrap', 'wr'), sort('write', 'wr'), sort('wrong', 'wr'), sort('wreck', 'wr'),
+    ],
+    'check': [
+        check('knot', 'not', 'net'), check('knock', 'lock', 'neck'), check('knee', 'key', 'need'),
+        check('knife', 'life', 'nine'), check('know', 'now', 'no'), check('wrap', 'rap', 'rip'),
+        check('write', 'white', 'rate'), check('wrong', 'song', 'ring'), check('wreck', 'rack', 'rock'),
+        check('wrist', 'rest', 'list'),
+    ],
+    'heart': [],
+    'newWords': [],
+    'pics': ['knot', 'knock', 'knee', 'knife', 'wrap', 'write', 'wrong', 'wreck', 'wrist', 'wren'],
+    'bellExtra': ['knot', 'knock', 'knee', 'knife', 'know', 'wrap', 'write', 'wrong', 'wreck', 'wrist'],
+    'story': [
+        S('Zip had a crate to wrap.'),
+        S('He tied a knot, but the knot was wrong!'),
+        S('Zip knocked on the crate. Knock, knock!'),
+        S('Frill wrote a note: "Try a new knot."'),
+        S('A wren flew down and wrecked the wrap.'),
+        S('Zip tied the knot the right way, and the wrap held tight.'),
+    ],
+    'dayPlan': [
+        day('Day 1', 'kn as in knot and knee', 'When a word starts with kn, the k is silent. kn says the /n/ sound, as in knot, knock, and knee.',
+            ['knot', 'knock', 'knee', 'knife'], ['know', 'knew', 'knit'],
+            ['knot', 'knock', 'knee', 'knife', 'know', 'knit'], ['knot', 'knock', 'knee', 'knife'],
+            ['not', 'knot', 'lock', 'knock', 'key', 'knee'],
+            [['kn', ['knot', 'knock', 'knee', 'knife', 'know']]]),
+        day('Day 2', 'wr as in wrap and write', 'When a word starts with wr, the w is silent. wr says the /r/ sound, as in wrap, write, and wrong.',
+            ['wrap', 'write', 'wrong', 'wreck'], ['wrist', 'wrote', 'wren'],
+            ['wrap', 'write', 'wrong', 'wreck', 'wrist', 'wren'], ['wrap', 'write', 'wrong', 'wreck'],
+            ['rap', 'wrap', 'white', 'write', 'song', 'wrong'],
+            [['wr', ['wrap', 'write', 'wrong', 'wreck', 'wrist']]]),
+        day('Day 3', 'Mix kn and wr', 'k is silent in kn, and w is silent in wr. kn says /n/, as in knot. wr says /r/, as in wrap.',
+            ['knot', 'wrap', 'knock', 'write'], ['knee', 'wrong', 'knife', 'wreck'],
+            ['knot', 'wrap', 'knock', 'write', 'knee', 'wrong'], ['knot', 'wrap', 'knock', 'write'],
+            ['not', 'knot', 'rap', 'wrap', 'key', 'knee'],
+            [['kn', ['knot', 'knock', 'knee', 'knife']], ['wr', ['wrap', 'write', 'wrong', 'wreck']]]),
+    ],
+})
+
+add({
+    'key': 'u182', 'n': '18.2', 'unit': 18, 'name': 'mb, gn, gh',
+    'storyTitle': 'The Climbing Lamb',
+    'blurb': 'Some letters stay quiet at the end of a word, or in a team. mb says /m/, as in lamb. gn says /n/, as in sign. gh can say /g/, as in ghost.',
+    'focus': ['mb', 'gn', 'gh'], 'focusKind': 'pattern', 'vowels': 'aeiou',
+    'label': 'mb, gn, and gh', 'keyword': 'lamb',
+    'rec': ['m', 'n', 'g'],
+    'days': ['mb as in lamb and climb', 'gn and gh as in sign and ghost', 'Mix mb, gn, and gh'],
+    'meet': [
+        meet('zip', 'u182_m1', 'lamb', ['lamb', 'comb', 'thumb', 'climb'],
+             'mb says /m/, as in lamb.', 'Lamb. The b is silent. mb says the /m/ sound, as in lamb, comb, and climb. Lamb, climb.'),
+        meet('frill', 'u182_m2', 'sign', ['sign', 'gnat', 'gnome', 'gnaw'],
+             'gn says /n/, as in sign.', 'Sign. The g is silent. gn says the /n/ sound, as in sign, gnat, and gnome. Sign, gnome.'),
+        meet('zip', 'u182_m3', 'ghost', ['ghost', 'lamb', 'sign', 'climb'],
+             'gh can say /g/, as in ghost.', 'Ghost. The h is silent. gh says the /g/ sound, as in ghost. mb says /m/. gn says /n/. Ghost, lamb, sign.'),
+    ],
+    'chant': ['Lamb, comb, thumb,', 'time to climb!', 'Sign, gnat, gnome,', 'a ghost at home!'],
+    'hear': [
+        hear('lamb', 'lamp', 'lab'), hear('comb', 'come', 'cone'),
+        hear('thumb', 'thump', 'tub'), hear('climb', 'clam', 'clip'),
+        hear('sign', 'sine', 'sun'), hear('gnat', 'nat', 'net'),
+        hear('gnome', 'name', 'home'), hear('ghost', 'goat', 'got'),
+    ],
+    'build': [
+        build('lamb', 'la', 'mb', 'la', 'mp'), build('comb', 'co', 'mb', 'co', 'me'),
+        build('thumb', 'thu', 'mb', 'thu', 'mp'), build('climb', 'cli', 'mb', 'cli', 'p'),
+        build('sign', 'si', 'gn', 'si', 'ne'), build('ghost', 'g', 'host', 'g', 'oat'),
+    ],
+    'chains': [['lamb', 'comb', 'climb'], ['sign', 'gnat', 'gnome']],
+    'scramble': ['lamb', 'comb', 'thumb', 'climb', 'sign', 'ghost'],
+    'feed': ['lamb', 'comb', 'thumb', 'climb', 'crumb', 'sign', 'gnat', 'gnome', 'gnaw', 'ghost'],
+    'sentences': [
+        S('A lamb had to climb to the sign.'), S('A gnome left a crumb and a comb by the sign.'),
+        S('Zip saw a ghost by the gate.'), S('Frill held up her thumb.'),
+        S('The lamb did climb to the sign.'), S('The gnome and the lamb had a snack of crumbs.'),
+    ],
+    'fishLabel': 'has a silent b, g, or h',
+    'fishYes': ['lamb', 'comb', 'thumb', 'climb', 'crumb', 'sign', 'gnat', 'gnome', 'ghost'],
+    'fishNo': ['lamp', 'lab', 'come', 'sun', 'goat', 'gate'],
+    'bins': [{'id': 'mb', 'label': 'mb  /m/'}, {'id': 'gn', 'label': 'gn  /n/'}, {'id': 'gh', 'label': 'gh  /g/'}],
+    'whichChoices': ['mb', 'gn', 'gh'],
+    'whichLabel': 'Tap the letters.',
+    'which': [
+        which('lamb', 'mb'), which('comb', 'mb'), which('thumb', 'mb'), which('climb', 'mb'),
+        which('sign', 'gn'), which('gnat', 'gn'), which('gnome', 'gn'), which('ghost', 'gh'),
+    ],
+    'rhyme': [
+        rhyme('lamb', 'ham', 'lamp', 'lab'), rhyme('comb', 'home', 'come', 'cone'),
+        rhyme('thumb', 'drum', 'thump', 'tub'), rhyme('climb', 'time', 'clam', 'clip'),
+        rhyme('sign', 'line', 'sun', 'sine'), rhyme('ghost', 'toast', 'goat', 'got'),
+    ],
+    'sort': [
+        sort('lamb', 'mb'), sort('comb', 'mb'), sort('thumb', 'mb'), sort('climb', 'mb'),
+        sort('sign', 'gn'), sort('gnat', 'gn'), sort('gnome', 'gn'), sort('ghost', 'gh'),
+    ],
+    'check': [
+        check('lamb', 'lamp', 'lab'), check('comb', 'come', 'cone'), check('thumb', 'thump', 'tub'),
+        check('climb', 'clam', 'clip'), check('crumb', 'crust', 'cram'), check('sign', 'sun', 'sine'),
+        check('gnat', 'net', 'nat'), check('gnome', 'name', 'home'), check('gnaw', 'now', 'new'),
+        check('ghost', 'goat', 'got'),
+    ],
+    'heart': [],
+    'newWords': [],
+    'pics': ['lamb', 'comb', 'thumb', 'climb', 'crumb', 'sign', 'gnat', 'gnome', 'ghost', 'gnaw'],
+    'bellExtra': ['lamb', 'comb', 'thumb', 'climb', 'crumb', 'sign', 'gnat', 'gnome', 'gnaw', 'ghost'],
+    'story': [
+        S('A lamb had to climb to the sign.'),
+        S('A gnome left a crumb and a comb by the sign.'),
+        S('Zip saw a ghost by the gate.'),
+        S('"Climb!" said Frill, and she held up her thumb.'),
+        S('The lamb did climb all the way to the sign.'),
+        S('The gnome, the lamb, and the ghost had a snack of crumbs.'),
+    ],
+    'dayPlan': [
+        day('Day 1', 'mb as in lamb and climb', 'When a word ends with mb, the b is silent. mb says the /m/ sound, as in lamb, comb, thumb, and climb.',
+            ['lamb', 'comb', 'thumb', 'climb'], ['crumb', 'limb', 'numb'],
+            ['lamb', 'comb', 'thumb', 'climb', 'crumb', 'limb'], ['lamb', 'comb', 'thumb', 'climb'],
+            ['lamp', 'lamb', 'come', 'comb', 'thump', 'thumb'],
+            [['mb', ['lamb', 'comb', 'thumb', 'climb', 'crumb']]]),
+        day('Day 2', 'gn and gh as in sign and ghost', 'gn says the /n/ sound, as in sign and gnome. The g is silent. gh can say the /g/ sound, as in ghost. The h is silent.',
+            ['sign', 'gnat', 'gnome', 'ghost'], ['gnaw', 'sign', 'ghost', 'gnome'],
+            ['sign', 'gnat', 'gnome', 'ghost', 'gnaw', 'sign'], ['sign', 'gnat', 'gnome', 'ghost'],
+            ['sun', 'sign', 'name', 'gnome', 'goat', 'ghost'],
+            [['gn', ['sign', 'gnat', 'gnome', 'gnaw']], ['gh', ['ghost']]]),
+        day('Day 3', 'Mix mb, gn, and gh', 'b is silent in mb, g is silent in gn, and h is silent in gh. mb says /m/, gn says /n/, and gh can say /g/.',
+            ['lamb', 'sign', 'climb', 'ghost'], ['comb', 'gnome', 'thumb', 'gnat'],
+            ['lamb', 'sign', 'climb', 'ghost', 'comb', 'gnome'], ['lamb', 'sign', 'climb', 'ghost'],
+            ['lamp', 'lamb', 'sun', 'sign', 'goat', 'ghost'],
+            [['mb', ['lamb', 'comb', 'thumb', 'climb']], ['gn', ['sign', 'gnome', 'gnat']], ['gh', ['ghost']]]),
+    ],
+})

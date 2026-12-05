@@ -688,8 +688,12 @@
     /* Unit 14: a saw-tooth zigzag up the windy clifftop meadow, like the teeth of a saw (aw as in saw). */
     saw: { label: 'saw teeth: a zigzag of sharp teeth up the clifftop, like the blade of a saw', phone: [[12,94],[32,92],[23,81],[42,79],[33,68],[53,66],[44,55],[64,53],[55,42],[54,28]],
       wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
+    /* Unit 18: a fishhook / shepherd's crook: up the painted shaft, then over the curl to the dark-blue bells.
+       Not the Unit 17 crescent, Unit 16 ridge, Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
+    hook: { label: 'fishhook / shepherd\'s crook: up the shaft and over the curl to the bells', phone: [[44,90],[60,84],[74,74],[78,62],[66,50],[55,41],[48,30],[54,19],[68,14],[84,19]],
+      wide: [[50,90],[63,88],[74,80],[77,66],[72,52],[65,40],[61,28],[63,15],[72,9],[82,14]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
@@ -743,10 +747,14 @@
     segs(list).forEach((s) => { for (let t = 0; t <= 20; t++) samples.push(bez(s, t / 20)); });
     function onBoard(b) { return b.x0 >= 1 && b.x1 <= 99 && b.y0 >= 1 && b.y1 <= 99; }
     function hitsStone(b) { return stones.some((s) => boxHit(b, s, 0.2)); }
-    function hitsFrill(b) { return frill ? boxHit(b, frill, 0.6) : false; }
-    /* If this stone sits at Frill's feet (Unit 17 crescent stop 1), hide the
-       walker rather than drawing a mini Zip on her dress or beside her hem. */
+    /* A painted Zip on the trail art (zipPhone / zipWide) counts like Frill: the mini walker never
+       stands on him, and hides at a stop that sits beside him (Unit 18 phone stop 1). */
+    const zb = isWide ? T.zipWide : T.zipPhone;
+    const zipArt = zb && zb.length === 4 ? { x0: zb[0], y0: zb[1], x1: zb[2], y1: zb[3] } : null;
+    function hitsFrill(b) { return (frill ? boxHit(b, frill, 0.6) : false) || (zipArt ? boxHit(b, zipArt, 0.6) : false); }
+    /* If this stone sits at Frill's feet, hide the walker rather than drawing a mini Zip on her. */
     if (frill && boxHit(stones[i], frill, 8)) return null;
+    if (zipArt && boxHit(stones[i], zipArt, 8)) return null;
     function hitsPath(b) {
       for (let k = 0; k < samples.length; k++) {
         const s = samples[k];

@@ -2995,7 +2995,15 @@
     { n: 11, id: 'u11', href: '#/u11', test: (hs) => /^#\/u11(\/|$)/.test(hs) },
     { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) },
     { n: 13, id: 'u13', href: '#/u13', test: (hs) => /^#\/u13(\/|$)/.test(hs) },
-    { n: 17, id: 'u17', href: '#/u17', test: (hs) => /^#\/u17(\/|$)/.test(hs) }];
+    { n: 14, id: 'u14', href: '#/u14', test: (hs) => /^#\/u14(\/|$)/.test(hs) },
+    { n: 15, id: 'u15', href: '#/u15', test: (hs) => /^#\/u15(\/|$)/.test(hs) },
+    { n: 16, id: 'u16', href: '#/u16', test: (hs) => /^#\/u16(\/|$)/.test(hs) },
+    { n: 17, id: 'u17', href: '#/u17', test: (hs) => /^#\/u17(\/|$)/.test(hs) },
+    { n: 18, id: 'u18', href: '#/u18', test: (hs) => /^#\/u18(\/|$)/.test(hs) },
+    { n: 19, id: 'u19', href: '#/u19', test: (hs) => /^#\/u19(\/|$)/.test(hs) },
+    { n: 20, id: 'u20', href: '#/u20', test: (hs) => /^#\/u20(\/|$)/.test(hs) },
+    { n: 21, id: 'u21', href: '#/u21', test: (hs) => /^#\/u21(\/|$)/.test(hs) },
+    { n: 22, id: 'u22', href: '#/u22', test: (hs) => /^#\/u22(\/|$)/.test(hs) }];
   /* IR-29: ONE return button, one place, one style. On every game and activity screen of Units 1 to 4 the way back to
      the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Trail pill
      on the gem trail stops). The unit landing page keeps Home in that spot. Trail stops and lesson maps already use
