@@ -776,7 +776,7 @@
     const L = PACK.lessons.filter((x) => x.key === lm[1] && x.unit === u)[0];
     if (!L) return false;
     const sub = lm[2] || '';
-    if (!sub) { lessonMenu(app, L); return true; }
+    if (!sub || sub === 'more') { lessonMenu(app, L); return true; }
     if (sub === 'result') { resultPage(app, L); return true; }
     const STEPS = stepsFor(L);
     const i = STEPS.findIndex((s) => s.id === sub);

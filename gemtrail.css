@@ -620,6 +620,11 @@
   .gtrail[data-view="fill"] .u11t-choices { flex-wrap: nowrap; gap: .5rem; }
   .gtrail[data-view="fill"] .u11t-choice { min-width: 0; flex: 1 1 0; font-size: clamp(1.25rem, 6vw, 1.9rem); padding-left: .15rem; padding-right: .15rem; overflow: hidden; }
 }
+/* Phones: three longer words (hilltop, student) in the picture-match row. */
+@media (max-width: 520px) {
+  .gtrail .u11t-picsent .u11t-choices { flex-wrap: nowrap; gap: .4rem; }
+  .gtrail .u11t-picsent .u11t-choice { min-width: 0; flex: 1 1 0; font-size: clamp(1.05rem, 5vw, 1.5rem); padding-left: .1rem; padding-right: .1rem; overflow: hidden; }
+}
 
 /* With the bottom Back hidden, the Next pill keeps a full 44px tap target. */
 .screen.has-stdback .lesson-nav .btn.next{min-height:44px}
