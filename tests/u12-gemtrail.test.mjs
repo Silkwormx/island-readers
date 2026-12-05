@@ -77,5 +77,5 @@ test('Unit 12 lessons have 9 stops: meet, song + 2 sound games, words, story, qu
   assert.ok(G.has(12));
   const lines = G.spoken();
   assert.ok(lines.length > 40);
-  assert.ok(lines.includes('Does it sound like boat?'));
+  assert.ok(lines.includes('Do you hear this sound?'));
 });
