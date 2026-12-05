@@ -28,7 +28,7 @@
     return h('span', { class: 'bframe' }, h('img', { src: src, alt: alt || '' }));
   };
   IR.storyCovers = { '7.1': 'img/cover_u71.webp', '7.2': 'img/cover_u72.webp', '7.3': 'img/cover_u73.webp', '8.1': 'img/cover_u81.webp', '8.2': 'img/cover_u82.webp', '8.3': 'img/cover_u83.webp', '9.1': 'img/cover_u91.webp', '9.2': 'img/cover_u92.webp', '9.3': 'img/cover_u93.webp', '9.4': 'img/cover_u94.webp',
-    '10.1': 'img/cover_u101.webp', '10.2': 'img/cover_u102.webp', '11.1': 'img/cover_u111.webp', '11.2': 'img/cover_u112.webp', '12.1': 'img/cover_u121.webp', '12.2': 'img/cover_u122.webp', '12.3': 'img/cover_u123.webp', '13.1': 'img/cover_u131.webp', '13.2': 'img/cover_u132.webp', '13.3': 'img/cover_u133.webp',
+    '10.1': 'img/cover_u101.webp', '10.2': 'img/cover_u102.webp', '11.1': 'img/cover_u111.webp', '11.2': 'img/cover_u112.webp', '12.1': 'img/cover_u121.webp', '12.2': 'img/cover_u122.webp', '12.3': 'img/cover_u123.webp', '13.1': 'img/cover_u131.webp', '13.2': 'img/cover_u132.webp', '13.3': 'img/cover_u133.webp', '14.1': 'img/cover_u141.webp', '14.2': 'img/cover_u142.webp',
     '1.1': 'img/cover_u11.webp',
     '1.2': 'img/cover_u12.webp',
     '1.3': 'img/cover_u13.webp',
@@ -109,18 +109,26 @@
      Round-skip Back and Next stay off the screen. Correct answers still move on by themselves. */
   /* Keep Next (and Back, once the story has pages) in the bottom bar. Phone story
      screens were hiding Next, and the in-page button sat below the fold. */
+  /* Run after the tap that opened a page, so that same tap cannot start a second copy of a clip (an echo). */
+  IR.afterOpenTap = function (fn) {
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          Promise.resolve(typeof fn === 'function' ? fn() : fn).then(resolve, () => resolve(false));
+        });
+      });
+    });
+  };
   /* Story pages read themselves once when the page opens, at a normal pace, then wait for Next.
-     Pages never turn on their own. If a direction is still talking, the page waits for it to finish. */
+     Pages never turn on their own. Stops any leftover clip, then plays this page once after the opening tap. */
   IR.readPage = function (src) {
     const Snd = IR.Snd;
     const tok = (IR._pageTok = (IR._pageTok || 0) + 1);
-    let waited = 0;
-    const go = () => {
-      if (tok !== IR._pageTok) return;
-      if (Snd.playing && waited < 8000) { waited += 150; setTimeout(go, 150); return; }
-      Snd.play(src);
-    };
-    setTimeout(go, 300);
+    Snd.stop();
+    return IR.afterOpenTap(() => {
+      if (tok !== IR._pageTok) return false;
+      return Snd.play(src).then((ok) => (tok === IR._pageTok ? ok : false), () => false);
+    });
   };
   IR.pinStoryNav = function (onBack) {
     const nav = document.querySelector('.lesson-nav');

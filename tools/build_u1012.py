@@ -384,7 +384,7 @@ def slides_for(L):
         fam = []
         for name, words in day['families']:
             fam.append(name + ': ' + ', '.join(words))
-        slides.append((day, 'I do', [day['teach'], 'Listen: ' + ', '.join(day['ido'])]))
+        slides.append((day, 'I do', [day['teach'], 'Model: ' + ', '.join(day['ido'])]))
         slides.append((day, 'I do · blend', ['Blend each word. Touch the team, then say it fast.', ', '.join(day['ido'])]))
         slides.append((day, 'We do · blend', ['Say it with the class.', ', '.join(day['wedo'])]))
         slides.append((day, 'We do · spell', ['Spell it together. Say each sound, then write.', ', '.join(day['spell'])]))

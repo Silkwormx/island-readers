@@ -437,7 +437,8 @@
   window.IR.foundationsSoundOff = function () {
     if (!window.IR.FOUNDATIONS_COMING_SOON) return false;
     const hash = (typeof location !== 'undefined' && location.hash || '').split('?')[0];
-    return hash === '#/foundation' || hash.indexOf('#/foundation/') === 0;
+    /* IR-35: the Foundations trail lives at #/u0 and is silent until the flag is off too. */
+    return hash === '#/foundation' || hash.indexOf('#/foundation/') === 0 || hash === '#/u0' || hash.indexOf('#/u0/') === 0;
   };
   if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
 })();

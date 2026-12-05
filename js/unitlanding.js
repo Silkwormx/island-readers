@@ -1,4 +1,4 @@
-/* Shared unit landing (IR-33, Dec 2026). The first screen when any unit 1 to 13 opens.
+/* Shared unit landing (IR-33, Dec 2026). The first screen when any unit 1 to 14 opens.
    Approved design "c7": Home pill top left; Slides (teacher only) and Printables pills top right;
    a full-width unit scene with a cream ribbon (bell, "Unit N · Title", sounds, round speaker);
    tappable lesson cards (story scene, number, gems, next-lesson highlight); then a matching
@@ -48,21 +48,50 @@
     u123: 'img/u123_p05.webp',
     u131: 'img/u131_p06.webp',
     u132: 'img/u132_p04.webp',
-    u133: 'img/u133_p05.webp'
+    u133: 'img/u133_p05.webp',
+    u141: 'img/u141_p05.webp',
+    u142: 'img/u142_p04.webp',
+    u151: 'img/u151_p06.webp',
+    u152: 'img/u152_p05.webp',
+    u153: 'img/u153_p06.webp',
+    u161: 'img/u161_p06.webp',
+    u162: 'img/u162_p05.webp',
+    u163: 'img/u163_p06.webp',
+    u171: 'img/u171_p06.webp',
+    u172: 'img/u172_p06.webp',
+    u181: 'img/u181_p06.webp',
+    u182: 'img/u182_p06.webp',
+    u191: 'img/u191_p06.webp',
+    u192: 'img/u192_p06.webp',
+    u201: 'img/u201_p06.webp',
+    u202: 'img/u202_p06.webp',
+    u203: 'img/u203_p06.webp',
+    u211: 'img/u211_p06.webp',
+    u212: 'img/u212_p01.webp',
+    u221: 'img/u221_p01.webp',
+    u222: 'img/u222_p01.webp',
+    u223: 'img/u223_p01.webp'
   };
   /* Story thumbnails for the Stories strip: the story's first page, unless that page has no characters
      (the old orange bell) or is the cat picture. */
-  const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp' };
+  const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp', u15: 'img/u153_p06.webp', u16: 'img/u163_p06.webp', u17: 'img/u172_p06.webp', u18: 'img/u182_p06.webp', u19: 'img/u192_p06.webp', u20: 'img/u203_p06.webp' };
   const GAME_THUMBS = ['foundation/img/games/build.jpg', 'foundation/img/games/sort.jpg', 'foundation/img/games/hunt.jpg'];
   /* Where each unit scene is cropped on wide screens, so the ribbon sits below Zip's and Frill's faces. */
-  const SCENE_POS = { 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%' };
-  const SCENE_POS_PHONE = { 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%' };
+  const SCENE_POS = { 0: 'center 12%', 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%', 14: 'center 30%', 15: 'center 28%', 16: 'center 30%', 17: 'center 32%', 18: 'center 32%', 19: 'center 18%', 20: 'center 12%', 21: 'center 40%', 22: 'center 40%' };
+  const SCENE_POS_PHONE = { 0: 'center 50%', 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%', 14: 'center 20%', 15: 'center 18%', 16: 'center 16%', 17: 'center 14%', 18: 'center 14%', 19: 'center 14%', 20: 'center 14%', 21: 'center 14%', 22: 'center 14%' };
   /* IR-33: Units 7 to 12 each get their own landing hero (own setting, time of day and Zip and Frill moment).
      The trail keeps its own cheer images; only the landing banner uses these. */
   const HERO = {
     7: 'img/u7-hero.webp', 8: 'img/u8-hero.webp', 9: 'img/u9-hero.webp',
     10: 'img/u10-hero.webp', 11: 'img/u11-hero.webp', 12: 'img/u12-hero.webp',
-    13: 'img/u13-hero.webp'
+    0: 'img/f0-hero.webp', 13: 'img/u13-hero.webp', 14: 'img/u14-hero.webp', 15: 'img/u15-hero.webp',
+    16: 'img/u16-hero.webp',
+    17: 'img/u17-hero.webp',
+    18: 'img/u18-hero.webp',
+    19: 'img/u19-hero.webp',
+    20: 'img/u20-hero.webp',
+    21: 'img/u21-hero.webp',
+    22: 'img/u22-hero.webp'
   };
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -80,11 +109,13 @@
     book: '<path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/>',
     gamepad: '<rect x="2.4" y="7.8" width="19.2" height="10.4" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.1 11v4.2M6 13.1h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.15" cy="12.15" r="1.1" fill="currentColor"/><circle cx="17.45" cy="14.2" r="1.1" fill="currentColor"/>'
   };
-  function bellSvg(fill, edge) {
+  /* rainbow: the Unit 21 bell uses the home map's rainbow gradient (RAIN_SVG in js/screens.js). */
+  function bellSvg(fill, edge, rainbow) {
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 16 16');
     s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = '<path fill="' + fill + '" stroke="' + edge + '" stroke-width=".55" d="M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z"/><circle cx="8" cy="13.15" r="1.15" fill="' + fill + '" stroke="' + edge + '" stroke-width=".45"/>';
+    if (rainbow) fill = 'url(#ul-rainbow)';
+    s.innerHTML = (rainbow ? '<defs><linearGradient id="ul-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs>' : '') + '<path fill="' + fill + '" stroke="' + edge + '" stroke-width=".55" d="M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z"/><circle cx="8" cy="13.15" r="1.15" fill="' + fill + '" stroke="' + edge + '" stroke-width=".45"/>';
     return s;
   }
   function go(href) {
@@ -118,7 +149,7 @@
   function slidesPill(cfg) {
     const decks = [];
     if (cfg.hub && cfg.hub.slides) decks.push({ title: 'Unit ' + cfg.unit + ' slides', href: cfg.hub.slides });
-    cfg.lessons.forEach((L) => { if (L.slides && !decks.some((d) => d.href === L.slides)) decks.push({ title: 'Lesson ' + L.n + ' \u00b7 ' + L.title, href: L.slides }); });
+    cfg.lessons.forEach((L) => { if (L.slides && !decks.some((d) => d.href === L.slides)) decks.push({ title: L.deckLabel || ('Lesson ' + L.n + ' \u00b7 ' + L.title), href: L.slides }); });
     if (!decks.length) return null;
     const btn = pill('Slides', 'slides', 'ul-slides');
     btn.setAttribute('aria-label', 'Slides, this unit\u2019s slideshows');
@@ -141,7 +172,7 @@
     return popPill('', btn, files.map((f) => h('a', { class: 'ul-poplink' + (f.small ? ' tmsmall' : ''), href: f.href, target: '_blank', rel: 'noopener' }, f.title)));
   }
   function lessonArt(L) {
-    return CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
+    return L.art || CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
   }
   function storyThumbs(cfg) {
     const out = [];
@@ -173,7 +204,7 @@
       if (Snd && Snd.stop) Snd.stop();
       const clip = window.IR_LANDING_LINES && window.IR_LANDING_LINES[u];
       if (clip && Snd && Snd.play) Snd.play(clip);
-      else if (cfg.say) cfg.say('Unit ' + u + '. ' + cfg.name + '.');
+      else if (cfg.say) cfg.say((cfg.kicker || 'Unit ' + u) + '. ' + cfg.name + '.');
     });
     const wide = window.matchMedia && window.matchMedia('(min-width: 801px)').matches;
     const pos = (wide ? SCENE_POS[u] : SCENE_POS_PHONE[u]) || '';
@@ -181,7 +212,7 @@
       h('img', { class: 'ul-scene', src: HERO[u] || cfg.scene, alt: cfg.sceneAlt || '', style: pos ? 'object-position:' + pos : null }),
       h('div', { class: 'ul-ribbon' + (String(cfg.sounds || '').length > 34 ? ' is-long' : '') }, spk,
         h('div', { class: 'ul-ribbon-txt' },
-          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632')), 'Unit ' + u + ' \u00b7 ' + cfg.name),
+          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632', !!cfg.rainbow)), (cfg.kicker || 'Unit ' + u) + ' \u00b7 ' + cfg.name),
           cfg.sounds ? h('p', null, cfg.sounds) : null)));
 
     const cards = h('div', { class: 'ul-lessons ul-n' + cfg.lessons.length });

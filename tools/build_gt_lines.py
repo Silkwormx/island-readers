@@ -24,6 +24,16 @@ def spoken(t):
         if not after: return before + ' ...'
         if not before: return '... ' + after
         return before + ' ... hmm ... ' + after
+    # The suffix -ly on its own is said "lee", not spelled L Y (Unit 19).
+    t = re.sub(r'(?<![A-Za-z])-?ly\b', 'lee', t)
+    # Prefixes on their own (Unit 21): un-, re-, pre- are said as sounds, not spelled or read as "Re".
+    t = re.sub(r'(?<![A-Za-z-])(un|re|pre)-?(?![A-Za-z])', lambda m: {'un': 'uhn', 're': 'ree', 'pre': 'pree'}[m.group(1).lower()], t, flags=re.I)
+    # Unit 22 endings on their own are said as sounds: -tion "shun", -ture "cher" (written chur so the voice does
+    # not say "share"), -ment "ment". Slashes are not read.
+    t = re.sub(r't-i-o-n', 't, i, o, n', t); t = re.sub(r't-u-r-e', 't, u, r, e', t)
+    t = re.sub(r'/(\w+)/', r'\1', t)
+    t = re.sub(r'(?<![A-Za-z])-?(tion|ture|cher)(?![A-Za-z])', lambda m: {'tion': 'shun', 'ture': 'chur', 'cher': 'chur'}[m.group(1).lower()], t, flags=re.I)
+    t = t.replace(' + ', ' plus ')
     # Letter pairs are said as letters: "sh, ch, or th" is "S H, C H, or T H".
     return re.sub(r'\b(sh|ch|th|ck|wh|ff|ll|ss|zz)\b(?=[,?.!]| or| and| words|$)', lambda m: ' '.join(m.group(1).upper()), t)
 

@@ -1860,8 +1860,14 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         scene,
         h('p', { class: 'u11t-line' }, wordNode(page.line))));
-      view.setReplay(() => sayText(page.line));
-      sayText(page.line).then(() => { if (view.scr.ok()) view.glowNext(); });
+      view.setReplay(() => { Snd.stop(); return sayText(page.line); });
+      /* Play once on the next frames so the tap that opened this page cannot
+         unlock a second copy of the same clip (that sounded like an echo). */
+      Snd.stop();
+      (IR.afterOpenTap || ((fn) => new Promise((r) => requestAnimationFrame(() => r(fn())))))(() => {
+        if (!view.scr.ok()) return false;
+        return sayText(page.line).then(() => { if (view.scr.ok()) view.glowNext(); });
+      });
     }
     /* Questions after the story: the question is read aloud, and every answer is a picture with its word. */
     function showAsk() {
@@ -1916,10 +1922,13 @@
             h('p', { class: 'u11t-prompt' }, q.q)),
           row, status));
       }
-      view.setReplay(() => sayText(q.q));
+      view.setReplay(() => { Snd.stop(); return sayText(q.q); });
       view.setBack(() => { if (i > 0) { i--; show(); } });
       draw();
-      sayText(q.q);
+      Snd.stop();
+      (IR.afterOpenTap || ((fn) => new Promise((r) => requestAnimationFrame(() => r(fn())))))(() => {
+        if (view.scr.ok()) sayText(q.q);
+      });
     }
     show();
   }

@@ -7,7 +7,7 @@ import edge_tts
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = 'en-US-AriaNeural'
 UNITS = {1: 'Short Vowels', 2: 'Blends', 3: 'Digraphs', 4: 'Glued Sounds', 5: 'Silent e', 6: 'Endings',
-         7: 'Syllables', 8: 'Tricky Sounds', 9: 'Bossy R', 10: 'More Bossy R', 11: 'Long A and E Teams', 12: 'Long O and I Teams', 13: 'The oo Sounds'}
+         7: 'Syllables', 8: 'Tricky Sounds', 9: 'Bossy R', 10: 'More Bossy R', 11: 'Long A and E Teams', 12: 'Long O and I Teams', 13: 'The oo Sounds', 14: 'The au Sounds'}, 15: 'Sliding Vowels'}
 
 async def one(u, name):
     out = os.path.join(ROOT, 'audio/ul_u%d.mp3' % u)

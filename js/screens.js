@@ -385,9 +385,9 @@
       ['Long A & E Teams', 'ai \u00b7 ay \u00b7 ee \u00b7 ea \u00b7 ey', 2, ['silver']], ['Long O & I Teams', 'oa \u00b7 ow \u00b7 oe \u00b7 ie \u00b7 igh', 3, ['red', 'red']],
       ['The oo Sounds', 'oo \u00b7 u \u00b7 ew \u00b7 ui \u00b7 ue', 3, ['teal', 'teal']], ['The au Sounds', 'au \u00b7 aw \u00b7 augh \u00b7 ea', 2, ['orange', 'orange']],
       ['Sliding Vowels', 'oi \u00b7 oy \u00b7 ou \u00b7 ow', 3, ['yellow', 'yellow']], ['Tricky Teams', 'ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3, ['green', 'green']],
-      ['Soft c and g', 'soft c \u00b7 soft g', 1, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
-      ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 6, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 4, ['pink', 'pink']],
-      ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 5, ['rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 6, ['gold']]];
+      ['Soft c and g', 'soft c \u00b7 soft g', 2, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
+      ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 3, ['pink', 'pink']],
+      ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 3, ['gold', 'gold', 'gold']]];
     const BUILT = 4, BUILT_ID = 'i3';
     const place = trailPlace();
     const atFoundations = continueTarget().href.indexOf('#/foundation') === 0;
@@ -2613,8 +2613,8 @@
     ['a_e \u00b7 i_e \u00b7 o_e \u00b7 u_e', 2], ['-s \u00b7 -es \u00b7 -ed \u00b7 -ing', 3], ['closed \u00b7 open', 3], ['tch \u00b7 dge \u00b7 -ild \u00b7 -old', 3],
     ['ar \u00b7 or \u00b7 er \u00b7 ir \u00b7 ur', 4], ['air \u00b7 are \u00b7 ear', 2], ['ai \u00b7 ay \u00b7 ee \u00b7 ea \u00b7 ey', 2], ['oa \u00b7 ow \u00b7 oe \u00b7 ie \u00b7 igh', 3],
     ['oo \u00b7 ew \u00b7 ui \u00b7 ue', 4], ['au \u00b7 aw \u00b7 augh \u00b7 ea', 2], ['oi \u00b7 oy \u00b7 ou \u00b7 ow', 3], ['ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3],
-    ['soft c \u00b7 soft g', 1], ['kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2], ['-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 6], ['double \u00b7 drop e \u00b7 y to i', 4],
-    ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 5], ['-tion \u00b7 -ture \u00b7 -ment', 6]];
+    ['soft c \u00b7 soft g', 2], ['kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2], ['-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2], ['double \u00b7 drop e \u00b7 y to i', 3],
+    ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2], ['-tion \u00b7 -ture \u00b7 -ment', 3]];
   function trailPlace() {
     const finished = {
       4: islandDone('i3'),
@@ -2946,7 +2946,7 @@
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/find')) findScreen();
-    else if ((m = /^#\/teachers\/slides\/(u1[0-3]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
+    else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
     else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
     else if (hash.startsWith('#/placement/classic')) IR.placementClassic.render(app, (n) => {
@@ -2993,27 +2993,45 @@
     { n: 9, id: 'u9', href: '#/u9', test: (hs) => /^#\/u9(\/|$)/.test(hs) },
     { n: 10, id: 'u10', href: '#/u10', test: (hs) => /^#\/u10(\/|$)/.test(hs) },
     { n: 11, id: 'u11', href: '#/u11', test: (hs) => /^#\/u11(\/|$)/.test(hs) },
-    { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) }];
+    { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) },
+    { n: 13, id: 'u13', href: '#/u13', test: (hs) => /^#\/u13(\/|$)/.test(hs) },
+    { n: 14, id: 'u14', href: '#/u14', test: (hs) => /^#\/u14(\/|$)/.test(hs) },
+    { n: 15, id: 'u15', href: '#/u15', test: (hs) => /^#\/u15(\/|$)/.test(hs) },
+    { n: 16, id: 'u16', href: '#/u16', test: (hs) => /^#\/u16(\/|$)/.test(hs) },
+    { n: 17, id: 'u17', href: '#/u17', test: (hs) => /^#\/u17(\/|$)/.test(hs) },
+    { n: 18, id: 'u18', href: '#/u18', test: (hs) => /^#\/u18(\/|$)/.test(hs) },
+    { n: 19, id: 'u19', href: '#/u19', test: (hs) => /^#\/u19(\/|$)/.test(hs) },
+    { n: 20, id: 'u20', href: '#/u20', test: (hs) => /^#\/u20(\/|$)/.test(hs) },
+    { n: 21, id: 'u21', href: '#/u21', test: (hs) => /^#\/u21(\/|$)/.test(hs) },
+    { n: 22, id: 'u22', href: '#/u22', test: (hs) => /^#\/u22(\/|$)/.test(hs) }];
   /* IR-29: ONE return button, one place, one style. On every game and activity screen of Units 1 to 4 the way back to
      the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Trail pill
      on the gem trail stops). The unit landing page keeps Home in that spot. Trail stops and lesson maps already use
      .u11t-unit (js/gemtrail.js), so they are skipped here. */
   IR.standardBack = function (hash) {
-    const r = (IR.UNIT_ROUTES || []).filter((x) => x.n <= 4 && x.test(hash))[0];
-    return r ? { n: r.n, href: '#/u' + r.n } : null;
+    const r = (IR.UNIT_ROUTES || []).filter((x) => x.test(hash))[0];
+    if (!r) return null;
+    /* Older pack games such as Rhyme Call live at #/u17/u171/rhyme and should
+       return to the lesson trail, same as other trail games. */
+    const lesson = /^#\/u(\d+)\/(u\d+)\/([a-z]+)$/.exec(hash);
+    if (lesson && !/^(trail|practice|story|read)$/.test(lesson[3])) {
+      return { n: r.n, href: '#/u' + lesson[1] + '/' + lesson[2], label: 'Back to Trail' };
+    }
+    if (r.n <= 4) return { n: r.n, href: '#/u' + r.n, label: 'Back to Unit' };
+    return null;
   };
   function addUnitBack() {
     const hash = location.hash || '';
     const std = IR.standardBack(hash);
     const scr = app.querySelector(':scope > .screen');
     if (!std || !scr) return;
-    if (/^#\/u[1-4]$/.test(hash)) return;                                  /* unit landing: Home */
+    if (/^#\/u\d+$/.test(hash)) return;                                  /* unit landing: Home */
     if (scr.querySelector('.u11t-unit, .u11t-home')) return;                /* trail map, trail stops, song, end screens */
     if (scr.classList.contains('placement') || scr.querySelector('.pagenav .homebtn:not(.pageback)')) return;   /* screens that show Home keep it */
     if (scr.querySelector('.ir-stdback')) return;
-    const label = 'Back to Unit';
+    const label = std.label || 'Back to Unit';
     const go = () => { IR.Snd.stop(); location.hash = std.href; };
-    let btn = scr.querySelector('.pagenav .pageback');
+    let btn = scr.querySelector('.lesson-top .pagenav .pageback, .pagenav .pageback');
     if (!btn) {
       btn = h('button', { class: 'back homebtn pageback', type: 'button' });
       const host = scr.querySelector('.lesson-top, .uA-top, .unitbar, header') || scr;
