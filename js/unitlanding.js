@@ -55,8 +55,8 @@
   const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp' };
   const GAME_THUMBS = ['foundation/img/games/build.jpg', 'foundation/img/games/sort.jpg', 'foundation/img/games/hunt.jpg'];
   /* Where each unit scene is cropped on wide screens, so the ribbon sits below Zip's and Frill's faces. */
-  const SCENE_POS = { 0: 'center 92%', 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%' };
-  const SCENE_POS_PHONE = { 0: 'center 30%', 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%' };
+  const SCENE_POS = { 0: 'center 12%', 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%' };
+  const SCENE_POS_PHONE = { 0: 'center 50%', 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%' };
   /* IR-33: Units 7 to 12 each get their own landing hero (own setting, time of day and Zip and Frill moment).
      The trail keeps its own cheer images; only the landing banner uses these. */
   const HERO = {

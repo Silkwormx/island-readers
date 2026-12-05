@@ -378,7 +378,7 @@ def reuse(team, n, day):
     if team == "team4" and n in (128, 130, 132, 134):
         # e is the elephant now, not the egg: swap the middle tile of the word that comes alive
         x0, y0, x1, y1 = 622, 250, 931, 559
-        ele = Image.open(LET("e_elephant.jpg")).convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        ele = Image.open(LET("e_ellie_elephant.jpg")).convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)
         mask = Image.new("L", ele.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, ele.width - 1, ele.height - 1), radius=18, fill=255)
         im.paste(ele, (x0, y0), mask)
@@ -475,7 +475,7 @@ def bonus_section(team, label, pages, exclude, replace, patch):
 
 def elephant_tile(im):
     x0, y0, x1, y1 = 622, 250, 931, 559
-    ele = Image.open(LET("e_elephant.jpg")).convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    ele = Image.open(LET("e_ellie_elephant.jpg")).convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)
     mask = Image.new("L", ele.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, ele.width - 1, ele.height - 1), radius=18, fill=255)
     im.paste(ele, (x0, y0), mask)
@@ -548,7 +548,7 @@ def build_team4():
     add = lambda day, im: S.append((day, im))
     add(None, old(T, 1))
     add(None, s_team([("g", LET("g_gogo_goat.jpg"), "goat"), ("b", LET("b_bani_ball.jpg"), "ball"),
-                      ("e", LET("e_elephant.jpg"), "elephant"), ("k", LET("k_kiko_kite.jpg"), "kite")], "Team 4: g b e k"))
+                      ("e", LET("e_ellie_elephant.jpg"), "elephant"), ("k", LET("k_kiko_kite.jpg"), "kite")], "Team 4: g b e k"))
     add(None, s_menu([("Day 1", "Meet g b e k"), ("Day 2", "Blend and read"), ("Day 3", "Big and little, read more")]))
     add(None, s_cheat("Team 4", "Cheat sheet: our 4 new sounds", "Sound, keyword, cue",
                       ["g  /g/  goat: back of the tongue", "b  /b/  ball: lips pop", "e  /e/  elephant: smile a little", "k  /k/  kite: back of the tongue"],
@@ -560,7 +560,7 @@ def build_team4():
     for letter, art, kw, cue, sent, img in [
         ("g", "g_gogo_goat.jpg", "goat", "Back of the tongue. Voice on.", "Goats gobble green grapes!", LET("g_gogo_goat.jpg")),
         ("b", "b_bani_ball.jpg", "ball", "Lips together, then pop. Voice on.", "Bats bounce big blue balls!", LET("b_bani_ball.jpg")),
-        ("e", "e_elephant.jpg", "elephant", "Smile a little. Mouth a little open.", "Elephants exit the elevator!", STORY("allit-e-elephants.jpg")),
+        ("e", "e_ellie_elephant.jpg", "elephant", "Smile a little. Mouth a little open.", "Elephants exit the elevator!", STORY("allit-e-elephants.jpg")),
         ("k", "k_kiko_kite.jpg", "kite", "Back of the tongue. Quick and quiet.", "Kids kick kites in the sky!", LET("k_kiko_kite.jpg"))]:
         add(D1, s_meet(D1, letter, LET(art), kw, cue))
         add(D1, s_allit(D1, letter, sent, img))
@@ -620,10 +620,10 @@ def build_team4():
     ex = {2, 3, 4, 171, 76, 85, 77, 103, 112, 136, 145, 163} | set(range(5, 27)) | {12, 13, 25}
     rep = {52: plural_slide("Bonus", "bag", "bags", OBJ("bag")), 53: plural_slide("Bonus", "bed", "beds", OBJ("bed")),
            54: plural_slide("Bonus", "pen", "pens", OBJ("pen")),
-           82: s_nametag("Bonus", "e", LET("e_elephant.jpg"), "/e/"), 115: s_nametag("Bonus", "e", LET("e_elephant.jpg"), "/e/"),
+           82: s_nametag("Bonus", "e", LET("e_ellie_elephant.jpg"), "/e/"), 115: s_nametag("Bonus", "e", LET("e_ellie_elephant.jpg"), "/e/"),
            117: s_fade("Bonus", "g", LET("g_gogo_goat.jpg"), "goat"), 118: s_fade("Bonus", "b", LET("b_bani_ball.jpg"), "ball"),
            148: s_fade("Bonus", "g", LET("g_gogo_goat.jpg"), "goat"), 149: s_fade("Bonus", "b", LET("b_bani_ball.jpg"), "ball"),
-           150: s_fade("Bonus", "e", LET("e_elephant.jpg"), "elephant"), 151: s_fade("Bonus", "k", LET("k_kiko_kite.jpg"), "kite")}
+           150: s_fade("Bonus", "e", LET("e_ellie_elephant.jpg"), "elephant"), 151: s_fade("Bonus", "k", LET("k_kiko_kite.jpg"), "kite")}
     patch = lambda n, im: elephant_tile(im) if n in (153, 155, 157, 159, 161) else im
     S.append(("Bonus", s_bonus_title("Team 4", ["Extra practice from the old Days 4 and 5.", "Use it any time after Day 3."])))
     S.extend(bonus_section(T, "Bonus", [n for n in range(1, 173) if n not in used], ex, rep, patch))
