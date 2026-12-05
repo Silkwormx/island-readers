@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205f0k';
+const CACHE = 'ir-20261205f0l';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -7659,7 +7659,25 @@ const ASSETS = [
  "./img/f05_p03.webp",
  "./img/f05_p04.webp",
  "./img/f05-trail-wide.webp",
- "./img/f05-trail-phone.webp"
+ "./img/f05-trail-phone.webp",
+ "./img/f0pics/jog.webp",
+ "./foundation/img/letters/x_box.jpg",
+ "./img/f0pics/quilt.webp",
+ "./img/f0pics/yo-yo.webp",
+ "./img/f0pics/queen.webp",
+ "./foundation/img/letters/j_jojo_jellyfish.jpg",
+ "./img/f0allit/j2.webp",
+ "./foundation/img/letters/y_yumi_purple_yam.jpg",
+ "./img/f0allit/y2.webp",
+ "./img/f0allit/x2.webp",
+ "./foundation/img/letters/q_quinn_quail.jpg",
+ "./img/f0allit/q2.webp",
+ "./img/f06_p01.webp",
+ "./img/f06_p02.webp",
+ "./img/f06_p03.webp",
+ "./img/f06_p04.webp",
+ "./img/f06-trail-wide.webp",
+ "./img/f06-trail-phone.webp"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);

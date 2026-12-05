@@ -27,3 +27,8 @@
 @media (max-width: 700px) {
   .gt-u0[data-view="map"] .u11t-top .acttitle { min-height: 3.65rem; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
 }
+
+/* First letter sort with an odd number of letters (Team 6: j y q): the last tile sits centered on its own row. */
+.ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .3rem)}
+/* Letters with tails (g j p q y) keep clear of the number under them. */
+.gt-u0 .gt-bin > :not(.irnum),.gt-u0 .u11t-choice > :not(.irnum),.gt-u0 .gt-tile > :not(.irnum){line-height:1.3;padding-bottom:.06em}

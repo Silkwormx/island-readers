@@ -337,7 +337,7 @@
         ['A zigzag cloud zips across the zoo, (/z/, /z/!)', 'zigzag'], ['A zebra on a zipline says, "Zoom! Zoom to you!" (/z/, /z/!)', 'zebra'],
         ['Seven lizards in a river, dizzy, buzzy, fizz! (/v/! /z/!)', ''], ['A puzzle in the oven? What a silly quiz!', ''], ['/v/ and /z/, now you know how it is! (bzzz!)', 'zap']] },
   ];
-  const BUILT = [2, 3, 4, 5];
+  const BUILT = [2, 3, 4, 5, 6];
 
   function teamLesson(S) {
     const key = 'u0' + S.n;
