@@ -49,6 +49,13 @@
   function focusSpan(w, L) {
     const s = String(w).toLowerCase();
     const list = (L.focus || []).slice().sort((a, b) => b.length - a.length);
+    if (L.focusKind === 'prefix') {
+      /* Unit 21: the prefix only, at the start of a real prefixed word (not un in fun, re in there). */
+      const lead = (s.match(/^[^a-z]*/) || [''])[0].length, b = s.replace(/[^a-z]/g, '');
+      if (L.focusWords && L.focusWords.indexOf(b) < 0) return null;
+      for (const f of list) if (b.length > f.length + 1 && b.indexOf(f) === 0) return [lead, lead + f.length];
+      return null;
+    }
     for (const f of list) {
       let i = s.indexOf(f);
       while (i >= 0) {

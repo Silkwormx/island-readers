@@ -296,6 +296,14 @@
       for (const f of list) if (bare.length > f.length + 1 && bare.slice(-f.length) === f && (!L.focusWords || L.focusWords.indexOf(bare) >= 0)) return [bare.length - f.length, bare.length];
       return null;
     }
+    /* Unit 21: only the real prefix at the start of a target word (unlock, redo), never un in fun or re in there. */
+    if (L.focusKind === 'prefix') {
+      const lead = (s.match(/^[^a-z]*/) || [''])[0].length;
+      const bare = s.replace(/[^a-z]/g, '');
+      if (L.focusWords && L.focusWords.indexOf(bare) < 0) return null;
+      for (const f of list) if (bare.length > f.length + 1 && bare.indexOf(f) === 0) return [lead, lead + f.length];
+      return null;
+    }
     if (L.focusKind === 'syllable') {
       const sp = (L.syl || {})[s.replace(/[^a-z]/g, '')];
       return sp ? [0, sp[0].length] : null;
@@ -404,7 +412,10 @@
 
   /* ---------- the unit badge and the bell ---------- */
   const BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
+  /* Unit 21 rings rainbow bells: same five stops as the home map's rainbow pin bell (RAIN_SVG in js/screens.js). */
+  const RAIN_DEF = '<defs><linearGradient id="gtbell-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs>';
   function bellSvg(T) {
+    if (T.rainbow) return '<svg viewBox="0 0 16 16" aria-hidden="true">' + RAIN_DEF + '<path fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".45"/></svg>';
     return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="' + T.bell + '" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + T.bell + '" stroke="#5a4632" stroke-width=".45"/></svg>';
   }
   function unitBadge(T, small) {
@@ -700,8 +711,10 @@
        (a hockey stick: long and low, then a sharp climb). Not the 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     hopstones: { label: 'stepping-stone hop across the lagoon, then up the cliff to the bells', phone: [[20,94],[38,87],[56,79],[80,73],[78,64],[72,55],[74,45],[72,34],[74,23],[80,12]],
       wide: [[10,93],[25,88],[39,85],[52,85],[64,84],[74,81],[85,74],[79,58],[85,42],[90,20]] },
+    horseshoe: { label: 'horseshoe: along the bottom, round the far bend, and back along the top to the bells', phone: [[17,86],[17,73],[17,60],[17,47],[19,34],[30,21],[50,18],[70,22],[80,34],[77,46]],
+      wide: [[13,83],[30,83],[48,83],[66,83],[84,80],[89,64],[78,53],[56,53],[36,51],[20,44]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
@@ -1911,7 +1924,7 @@
         function drawTiles() {
           row.innerHTML = '';
           shuffle(parts[step].slice()).forEach((t, n) => {
-            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix') ? 'gt-chunk' : '' }, t));
+            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && (L.focusKind === 'blend' || L.focusKind === 'prefix') || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix') ? 'gt-chunk' : '' }, t));
             tile.addEventListener('click', () => {
               if (locked) return;
               if (t !== parts[step][0]) {
@@ -1926,7 +1939,7 @@
               const slot = slots.children[step];
               slot.textContent = t;
               slot.classList.add('is-in');
-              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix'))) slot.style.color = FOCUS;
+              if ((step === 0 && (L.focusKind === 'blend' || L.focusKind === 'prefix')) || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix'))) slot.style.color = FOCUS;
               step++;
               if (step < 2) { drawTiles(); return; }
               locked = true;
@@ -2449,7 +2462,7 @@
     };
     const cfg = {
       unit: u, kicker: T.kicker || '', name: T.name, sounds: T.sounds,
-      bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft,
+      bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft, rainbow: !!T.rainbow,
       scene: T.opening, sceneAlt: T.openingAlt || '',
       intro: T.intro,
       lessons: ls.map((L) => ({
