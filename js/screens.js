@@ -2993,27 +2993,37 @@
     { n: 9, id: 'u9', href: '#/u9', test: (hs) => /^#\/u9(\/|$)/.test(hs) },
     { n: 10, id: 'u10', href: '#/u10', test: (hs) => /^#\/u10(\/|$)/.test(hs) },
     { n: 11, id: 'u11', href: '#/u11', test: (hs) => /^#\/u11(\/|$)/.test(hs) },
-    { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) }];
+    { n: 12, id: 'u12', href: '#/u12', test: (hs) => /^#\/u12(\/|$)/.test(hs) },
+    { n: 13, id: 'u13', href: '#/u13', test: (hs) => /^#\/u13(\/|$)/.test(hs) },
+    { n: 17, id: 'u17', href: '#/u17', test: (hs) => /^#\/u17(\/|$)/.test(hs) }];
   /* IR-29: ONE return button, one place, one style. On every game and activity screen of Units 1 to 4 the way back to
      the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Trail pill
      on the gem trail stops). The unit landing page keeps Home in that spot. Trail stops and lesson maps already use
      .u11t-unit (js/gemtrail.js), so they are skipped here. */
   IR.standardBack = function (hash) {
-    const r = (IR.UNIT_ROUTES || []).filter((x) => x.n <= 4 && x.test(hash))[0];
-    return r ? { n: r.n, href: '#/u' + r.n } : null;
+    const r = (IR.UNIT_ROUTES || []).filter((x) => x.test(hash))[0];
+    if (!r) return null;
+    /* Older pack games such as Rhyme Call live at #/u17/u171/rhyme and should
+       return to the lesson trail, same as other trail games. */
+    const lesson = /^#\/u(\d+)\/(u\d+)\/([a-z]+)$/.exec(hash);
+    if (lesson && !/^(trail|practice|story|read)$/.test(lesson[3])) {
+      return { n: r.n, href: '#/u' + lesson[1] + '/' + lesson[2], label: 'Back to Trail' };
+    }
+    if (r.n <= 4) return { n: r.n, href: '#/u' + r.n, label: 'Back to Unit' };
+    return null;
   };
   function addUnitBack() {
     const hash = location.hash || '';
     const std = IR.standardBack(hash);
     const scr = app.querySelector(':scope > .screen');
     if (!std || !scr) return;
-    if (/^#\/u[1-4]$/.test(hash)) return;                                  /* unit landing: Home */
+    if (/^#\/u\d+$/.test(hash)) return;                                  /* unit landing: Home */
     if (scr.querySelector('.u11t-unit, .u11t-home')) return;                /* trail map, trail stops, song, end screens */
     if (scr.classList.contains('placement') || scr.querySelector('.pagenav .homebtn:not(.pageback)')) return;   /* screens that show Home keep it */
     if (scr.querySelector('.ir-stdback')) return;
-    const label = 'Back to Unit';
+    const label = std.label || 'Back to Unit';
     const go = () => { IR.Snd.stop(); location.hash = std.href; };
-    let btn = scr.querySelector('.pagenav .pageback');
+    let btn = scr.querySelector('.lesson-top .pagenav .pageback, .pagenav .pageback');
     if (!btn) {
       btn = h('button', { class: 'back homebtn pageback', type: 'button' });
       const host = scr.querySelector('.lesson-top, .uA-top, .unitbar, header') || scr;
