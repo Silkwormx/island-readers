@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205u14a';
+const CACHE = 'ir-20261205u14b';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -995,6 +995,7 @@ const ASSETS = [
  "./audio/gt_the_fawn_sat_on_the_lawn.mp3",
  "./audio/gt_the_hawk_has_big_claws.mp3",
  "./audio/gt_unit_the_au_sounds_tap_start.mp3",
+ "./audio/gt_unit_the_au_sounds_tap_a_lesson.mp3",
  "./audio/gt_what_did_frill_cut_the_bread_with.mp3",
  "./audio/gt_what_did_frill_make_the_fake_hawk_from.mp3",
  "./audio/gt_what_did_zip_bake.mp3",
@@ -1157,7 +1158,13 @@ const ASSETS = [
  "./img/u14pics/fawn.webp",
  "./img/u14pics/feather.webp",
  "./img/u14pics/hawk.webp",
+ "./img/u14pics/clap.webp",
+ "./img/u14pics/hat.webp",
  "./img/u14pics/head.webp",
+ "./img/u14pics/three.webp",
+ "./img/u14pics/sweet.webp",
+ "./img/u14pics/sweat.webp",
+ "./img/u14pics/heed.webp",
  "./img/u14pics/paw.webp",
  "./img/u14pics/saw.webp",
  "./img/u14pics/shawl.webp",

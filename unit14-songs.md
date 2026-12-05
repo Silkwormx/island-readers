@@ -75,14 +75,14 @@ Feather, sweater, breakfast, bread! (eh!)
 
 ### On-screen version
 ```
-/ĕ/, /ĕ/, e-a says /ĕ/! (/ĕ/!)
-Bread, head, thread, spread! (/ĕ/!)
+/e/, /e/, e-a says /e/! (/e/!)
+Bread, head, thread, spread! (/e/!)
 I baked a big bread and it grew and it spread, (Puff!)
 It rose up so high that it sat on my head! (Bonk!)
 I tied it with thread and a feather instead, (Swish!)
 So I sleep in my sweater with bread on my head! (Snore!)
-/ĕ/, /ĕ/, e-a says /ĕ/! (/ĕ/!)
-Feather, sweater, breakfast, bread! (/ĕ/!)
+/e/, /e/, e-a says /e/! (/e/!)
+Feather, sweater, breakfast, bread! (/e/!)
 ```
 
 ### Suno style prompts (pick one)

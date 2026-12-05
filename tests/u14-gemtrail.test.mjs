@@ -32,6 +32,10 @@ test('Unit 14 pack: u141, u142 (aw au augh, ea as in bread) on the gem trail, ev
       const n = (g.items || g.rounds).length;
       assert.ok(n >= 4 && n <= 6, L.key + ' ' + g.title + ' has 4 to 6 items');
       (g.rounds || []).forEach((r) => r.choices.forEach((c) => assert.ok((g.pics || L.pics)[c], 'pic for ' + c)));
+      (g.items || []).forEach((it) => {
+        const src = (g.pics && g.pics[it.word]) || (L.pics && L.pics[it.word]);
+        assert.ok(src && exists(src), L.key + ' ' + g.title + ' has a picture for ' + it.word);
+      });
     }
     assert.equal(L.story.length, 6, L.key + ' six story pages');
     L.story.forEach((p) => { files.push(p.img, p.audio); });
@@ -54,10 +58,25 @@ test('Unit 14 pack: u141, u142 (aw au augh, ea as in bread) on the gem trail, ev
   assert.doesNotMatch(txt, /\bfat\b/i);
 });
 
+test('Unit 14.2 lyrics, intro and short e use /e/, not Tap Start', () => {
+  const P = pack();
+  assert.equal(P.themes[14].intro, 'Unit 14. The au Sounds. Tap a lesson.');
+  assert.doesNotMatch(P.themes[14].intro, /Tap Start/);
+  const song = P.songs.u142;
+  const texts = song.lyrics.map((row) => row.text).join('\n');
+  assert.match(texts, /So I sleep in my sweater with bread on my head!/);
+  assert.doesNotMatch(texts, /wear my bread hat/);
+  assert.match(texts, /\/e\//);
+  assert.doesNotMatch(texts, /\u0115/); // ĕ
+  assert.equal(P.lessons[1].pa[0].title, 'Hear /e/?');
+  assert.ok(exists('img/u14pics/heed.webp') && exists('img/u14pics/sweat.webp') && exists('img/u14pics/sweet.webp') && exists('img/u14pics/three.webp'));
+});
+
+
 test('Unit 14 is wired in: scripts, orange theme, the new saw trail, cache bumped', () => {
   assert.match(html, /<script src="data_u14\.js"><\/script>/);
   assert.match(html, /<script src="data_gt_u14\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261205u14a'/);
+  assert.match(sw, /const CACHE = 'ir-20261205u14b'/);
   for (const f of ['data_u14.js', 'data_gt_u14.js', 'img/u14-trail-wide.webp', 'img/u14-trail-phone.webp', 'img/u14-bell.webp', 'img/u14-hero.webp', 'img/u14pics/saw.webp', 'img/u141-song-cover.jpg', 'img/sky/stops/u14.webp', 'audio/ul_u14.mp3']) {
     assert.ok(exists(f), f);
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);

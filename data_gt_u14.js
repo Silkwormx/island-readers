@@ -89,6 +89,14 @@
        "pre": "Do you hear ",
        "post": "?",
        "line": "Do you hear this sound?",
+       "pics": {
+        "hawk": "img/u14pics/hawk.webp",
+        "hat": "img/u14pics/hat.webp",
+        "claw": "img/u14pics/claw.webp",
+        "clap": "img/u14pics/clap.webp",
+        "yawn": "img/u14pics/yawn.webp",
+        "yarn": "img/u9pics/yarn.webp"
+       },
        "items": [
         {
          "word": "hawk",
@@ -715,11 +723,19 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ĕ/?",
-       "label": "/ĕ/",
+       "title": "Hear /e/?",
+       "label": "/e/",
        "pre": "Do you hear ",
        "post": "?",
        "line": "Do you hear this sound?",
+       "pics": {
+        "head": "img/u14pics/head.webp",
+        "heed": "img/u14pics/heed.webp",
+        "thread": "img/u14pics/thread.webp",
+        "three": "img/u14pics/three.webp",
+        "sweat": "img/u14pics/sweat.webp",
+        "sweet": "img/u14pics/sweet.webp"
+       },
        "items": [
         {
          "word": "head",
@@ -751,7 +767,7 @@
       {
        "type": "pick",
        "title": "Find the sound",
-       "prompt": "Tap the picture with /ĕ/.",
+       "prompt": "Tap the picture with /e/.",
        "line": "Tap the picture with this sound.",
        "pics": {
         "bread": "img/u14pics/bread.webp",
@@ -781,7 +797,7 @@
           "mask",
           "cat"
          ],
-         "label": "/ĕ/"
+         "label": "/e/"
         },
         {
          "answer": "head",
@@ -793,7 +809,7 @@
           "plum",
           "bath"
          ],
-         "label": "/ĕ/"
+         "label": "/e/"
         },
         {
          "answer": "feather",
@@ -805,7 +821,7 @@
           "mop",
           "crab"
          ],
-         "label": "/ĕ/"
+         "label": "/e/"
         },
         {
          "answer": "sweater",
@@ -817,7 +833,7 @@
           "duck",
           "doll"
          ],
-         "label": "/ĕ/"
+         "label": "/e/"
         },
         {
          "answer": "thread",
@@ -829,7 +845,7 @@
           "frog",
           "clock"
          ],
-         "label": "/ĕ/"
+         "label": "/e/"
         }
        ],
        "gap": 300
@@ -1291,7 +1307,7 @@
      "stopNames": {
       "meet": "Meet the au sounds"
      },
-     "intro": "Unit 14. The au Sounds. Tap Start.",
+     "intro": "Unit 14. The au Sounds. Tap a lesson.",
      "wideP": [
       [
        5,
@@ -1530,12 +1546,12 @@
      },
      "lyrics": [
       {
-       "text": "/ĕ/, /ĕ/, e-a says /ĕ/! (/ĕ/!)",
+       "text": "/e/, /e/, e-a says /e/! (/e/!)",
        "at": 0,
        "pics": []
       },
       {
-       "text": "Bread, head, thread, spread! (/ĕ/!)",
+       "text": "Bread, head, thread, spread! (/e/!)",
        "at": 4,
        "pics": []
       },
@@ -1569,12 +1585,12 @@
        ]
       },
       {
-       "text": "/ĕ/, /ĕ/, e-a says /ĕ/! (/ĕ/!)",
+       "text": "/e/, /e/, e-a says /e/! (/e/!)",
        "at": 24,
        "pics": []
       },
       {
-       "text": "Feather, sweater, breakfast, bread! (/ĕ/!)",
+       "text": "Feather, sweater, breakfast, bread! (/e/!)",
        "at": 28,
        "pics": [
         "feather",

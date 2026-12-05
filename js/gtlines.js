@@ -660,6 +660,7 @@ window.IR_GT_LINES = {
   'unit silent e tap start': 'audio/gt_unit_silent_e_tap_start.mp3',
   'unit syllables tap start': 'audio/gt_unit_syllables_tap_start.mp3',
   'unit the au sounds tap start': 'audio/gt_unit_the_au_sounds_tap_start.mp3',
+  'unit the au sounds tap a lesson': 'audio/gt_unit_the_au_sounds_tap_a_lesson.mp3',
   'unit the oo sounds tap start': 'audio/gt_unit_the_oo_sounds_tap_start.mp3',
   'unit tricky sounds tap start': 'audio/gt_unit_tricky_sounds_tap_start.mp3',
   'we blank a plan': 'audio/gt_we_blank_a_plan.mp3',
