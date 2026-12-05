@@ -24,7 +24,7 @@
      "unit": 11,
      "name": "ai, ay",
      "cardTitle": "ai, ay",
-     "storyTitle": "Rain on the Trail",
+     "storyTitle": "Snail Mail",
      "blurb": "UFLI vowel teams ai and ay: they say the name of the letter a.",
      "routine": {
       "songName": "Sing and hear ai and ay"
@@ -388,57 +388,48 @@
      ],
      "sentences": [
       {
-       "text": "Rain hits the trail. Zip and Frill wait.",
+       "text": "It is a gray day with rain.",
        "words": [
-        "Rain",
-        "hits",
-        "the",
-        "trail.",
-        "Zip",
-        "and",
-        "Frill",
-        "wait."
-       ]
-      },
-      {
-       "text": "The paint on the cart runs in the rain.",
-       "words": [
-        "The",
-        "paint",
-        "on",
-        "the",
-        "cart",
-        "runs",
-        "in",
-        "the",
+        "It",
+        "is",
+        "a",
+        "gray",
+        "day",
+        "with",
         "rain."
        ]
       },
       {
-       "text": "They stay on the trail till the sun is back.",
+       "text": "Zip naps in the hay.",
        "words": [
-        "They",
-        "stay",
-        "on",
+        "Zip",
+        "naps",
+        "in",
         "the",
-        "trail",
-        "till",
-        "the",
-        "sun",
-        "is",
-        "back."
+        "hay."
        ]
       },
       {
-       "text": "A ray of sun hits the bay.",
+       "text": "A snail comes up the trail.",
        "words": [
         "A",
-        "ray",
-        "of",
-        "sun",
-        "hits",
+        "snail",
+        "comes",
+        "up",
         "the",
-        "bay."
+        "trail."
+       ]
+      },
+      {
+       "text": "The mail is wet from the rain.",
+       "words": [
+        "The",
+        "mail",
+        "is",
+        "wet",
+        "from",
+        "the",
+        "rain."
        ]
       }
      ],
@@ -465,108 +456,125 @@
      ],
      "story": [
       {
-       "text": "Rain hits the trail. Zip and Frill wait.",
+       "text": "Frill is waiting for the mail. It is a gray day with rain.",
        "words": [
-        "Rain",
-        "hits",
-        "the",
-        "trail.",
-        "Zip",
-        "and",
         "Frill",
-        "wait."
-       ],
-       "img": "img/u111_p01.webp",
-       "audio": "audio/u111_s_1.mp3"
-      },
-      {
-       "text": "The paint on the cart runs in the rain.",
-       "words": [
-        "The",
-        "paint",
-        "on",
-        "the",
-        "cart",
-        "runs",
-        "in",
-        "the",
-        "rain."
-       ],
-       "img": "img/u111_p02.webp",
-       "audio": "audio/u111_s_2.mp3"
-      },
-      {
-       "text": "They stay on the trail till the sun is back.",
-       "words": [
-        "They",
-        "stay",
-        "on",
-        "the",
-        "trail",
-        "till",
-        "the",
-        "sun",
         "is",
-        "back."
-       ],
-       "img": "img/u111_p03.webp",
-       "audio": "audio/u111_s_3.mp3"
-      },
-      {
-       "text": "A ray of sun hits the bay. The rain stops.",
-       "words": [
-        "A",
-        "ray",
-        "of",
-        "sun",
-        "hits",
+        "waiting",
+        "for",
         "the",
-        "bay.",
-        "The",
-        "rain",
-        "stops."
-       ],
-       "img": "img/u111_p04.webp",
-       "audio": "audio/u111_s_4.mp3"
-      },
-      {
-       "text": "Zip and Frill play in the bay. The paint is a mess.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "play",
-        "in",
-        "the",
-        "bay.",
-        "The",
-        "paint",
+        "mail.",
+        "It",
         "is",
         "a",
-        "mess."
+        "gray",
+        "day",
+        "with",
+        "rain."
        ],
-       "img": "img/u111_p05.webp",
-       "audio": "audio/u111_s_5.mp3"
+       "img": "img/u111n_p01.webp",
+       "audio": "audio/u111n_s_1.mp3"
       },
       {
-       "text": "They stay and paint the cart again. Frill says the day is fair.",
+       "text": "\"Who brings the mail on this trail?\" says Zip. \"A snail,\" says Frill.",
+       "words": [
+        "\"Who",
+        "brings",
+        "the",
+        "mail",
+        "on",
+        "this",
+        "trail?\"",
+        "says",
+        "Zip.",
+        "\"A",
+        "snail,\"",
+        "says",
+        "Frill."
+       ],
+       "img": "img/u111n_p02.webp",
+       "audio": "audio/u111n_s_2.mp3"
+      },
+      {
+       "text": "They wait. Zip naps in the hay.",
        "words": [
         "They",
-        "stay",
-        "and",
-        "paint",
+        "wait.",
+        "Zip",
+        "naps",
+        "in",
         "the",
-        "cart",
-        "again.",
-        "Frill",
-        "says",
-        "the",
-        "day",
-        "is",
-        "fair."
+        "hay."
        ],
-       "img": "img/u111_p06.webp",
-       "audio": "audio/u111_s_6.mp3"
+       "img": "img/u111n_p03.webp",
+       "audio": "audio/u111n_s_3.mp3"
+      },
+      {
+       "text": "At last, a snail comes up the trail with a pail of mail.",
+       "words": [
+        "At",
+        "last,",
+        "a",
+        "snail",
+        "comes",
+        "up",
+        "the",
+        "trail",
+        "with",
+        "a",
+        "pail",
+        "of",
+        "mail."
+       ],
+       "img": "img/u111n_p04.webp",
+       "audio": "audio/u111n_s_4.mp3"
+      },
+      {
+       "text": "The mail is wet from the rain. The paint on the stamp ran.",
+       "words": [
+        "The",
+        "mail",
+        "is",
+        "wet",
+        "from",
+        "the",
+        "rain.",
+        "The",
+        "paint",
+        "on",
+        "the",
+        "stamp",
+        "ran."
+       ],
+       "img": "img/u111n_p05.webp",
+       "audio": "audio/u111n_s_5.mp3"
+      },
+      {
+       "text": "Frill opens the mail. It is from Zip! It says, \"Can we play today?\" Zip sent it ten days back.",
+       "words": [
+        "Frill",
+        "opens",
+        "the",
+        "mail.",
+        "It",
+        "is",
+        "from",
+        "Zip!",
+        "It",
+        "says,",
+        "\"Can",
+        "we",
+        "play",
+        "today?\"",
+        "Zip",
+        "sent",
+        "it",
+        "ten",
+        "days",
+        "back."
+       ],
+       "img": "img/u111n_p06.webp",
+       "audio": "audio/u111n_s_6.mp3"
       }
      ]
     },
@@ -576,7 +584,7 @@
      "unit": 11,
      "name": "ee, ea, ey",
      "cardTitle": "ee, ea, ey",
-     "storyTitle": "The Key and the Bee",
+     "storyTitle": "The Monkey with the Key",
      "blurb": "UFLI vowel teams ee, ea, and ey: they say the name of the letter e.",
      "routine": {
       "songName": "Sing and hear ee, ea, ey"
@@ -946,60 +954,42 @@
      ],
      "sentences": [
       {
-       "text": "A key sits up in the tree. Frill sees it.",
+       "text": "Zip has the key.",
        "words": [
-        "A",
-        "key",
-        "sits",
-        "up",
-        "in",
-        "the",
-        "tree.",
-        "Frill",
-        "sees",
-        "it."
-       ]
-      },
-      {
-       "text": "A bee is on the leaf. Zip can not reach the key.",
-       "words": [
-        "A",
-        "bee",
-        "is",
-        "on",
-        "the",
-        "leaf.",
         "Zip",
-        "can",
-        "not",
-        "reach",
+        "has",
         "the",
         "key."
        ]
       },
       {
-       "text": "The bee zips to the beach.",
+       "text": "A monkey leaps from a tree.",
        "words": [
-        "The",
-        "bee",
-        "zips",
-        "to",
-        "the",
-        "beach."
+        "A",
+        "monkey",
+        "leaps",
+        "from",
+        "a",
+        "tree."
        ]
       },
       {
-       "text": "The key drops in the sand. Frill grabs it.",
+       "text": "We need that key.",
        "words": [
-        "The",
-        "key",
-        "drops",
-        "in",
-        "the",
-        "sand.",
+        "We",
+        "need",
+        "that",
+        "key."
+       ]
+      },
+      {
+       "text": "Frill holds up a peach.",
+       "words": [
         "Frill",
-        "grabs",
-        "it."
+        "holds",
+        "up",
+        "a",
+        "peach."
        ]
       }
      ],
@@ -1027,110 +1017,126 @@
      ],
      "story": [
       {
-       "text": "A key sits up in the tree. Frill sees it.",
+       "text": "Zip and Frill have a chest of treats at the beach. Zip has the key.",
+       "words": [
+        "Zip",
+        "and",
+        "Frill",
+        "have",
+        "a",
+        "chest",
+        "of",
+        "treats",
+        "at",
+        "the",
+        "beach.",
+        "Zip",
+        "has",
+        "the",
+        "key."
+       ],
+       "img": "img/u112n_p01.webp",
+       "audio": "audio/u112n_s_1.mp3"
+      },
+      {
+       "text": "A monkey leaps from a tree and grabs the key!",
        "words": [
         "A",
-        "key",
+        "monkey",
+        "leaps",
+        "from",
+        "a",
+        "tree",
+        "and",
+        "grabs",
+        "the",
+        "key!"
+       ],
+       "img": "img/u112n_p02.webp",
+       "audio": "audio/u112n_s_2.mp3"
+      },
+      {
+       "text": "The monkey sits up in the tree. It will not let go of the key.",
+       "words": [
+        "The",
+        "monkey",
         "sits",
         "up",
         "in",
         "the",
         "tree.",
-        "Frill",
-        "sees",
-        "it."
-       ],
-       "img": "img/u112_p01.webp",
-       "audio": "audio/u112_s_1.mp3"
-      },
-      {
-       "text": "A bee is on the leaf. Zip can not reach the key.",
-       "words": [
-        "A",
-        "bee",
-        "is",
-        "on",
-        "the",
-        "leaf.",
-        "Zip",
-        "can",
+        "It",
+        "will",
         "not",
-        "reach",
+        "let",
+        "go",
+        "of",
         "the",
         "key."
        ],
-       "img": "img/u112_p02.webp",
-       "audio": "audio/u112_s_2.mp3"
+       "img": "img/u112n_p03.webp",
+       "audio": "audio/u112n_s_3.mp3"
       },
       {
-       "text": "A donkey is on the beach. The bee zips past it.",
+       "text": "\"We need that key,\" says Zip. Frill holds up a peach. \"Deal?\"",
        "words": [
-        "A",
-        "donkey",
-        "is",
-        "on",
-        "the",
-        "beach.",
-        "The",
-        "bee",
-        "zips",
-        "past",
-        "it."
-       ],
-       "img": "img/u112_p03.webp",
-       "audio": "audio/u112_s_3.mp3"
-      },
-      {
-       "text": "The key drops in the sand. Frill grabs it.",
-       "words": [
-        "The",
-        "key",
-        "drops",
-        "in",
-        "the",
-        "sand.",
+        "\"We",
+        "need",
+        "that",
+        "key,\"",
+        "says",
+        "Zip.",
         "Frill",
-        "grabs",
-        "it."
-       ],
-       "img": "img/u112_p04.webp",
-       "audio": "audio/u112_s_4.mp3"
-      },
-      {
-       "text": "The key fits a green box of cream and tea.",
-       "words": [
-        "The",
-        "key",
-        "fits",
+        "holds",
+        "up",
         "a",
-        "green",
-        "box",
-        "of",
-        "cream",
-        "and",
-        "tea."
+        "peach.",
+        "\"Deal?\""
        ],
-       "img": "img/u112_p05.webp",
-       "audio": "audio/u112_s_5.mp3"
+       "img": "img/u112n_p04.webp",
+       "audio": "audio/u112n_s_4.mp3"
       },
       {
-       "text": "The stick will not break. The box pops. They eat the cream.",
+       "text": "The monkey drops the key and eats the peach in one bite.",
        "words": [
         "The",
-        "stick",
-        "will",
-        "not",
-        "break.",
-        "The",
-        "box",
-        "pops.",
-        "They",
-        "eat",
+        "monkey",
+        "drops",
         "the",
-        "cream."
+        "key",
+        "and",
+        "eats",
+        "the",
+        "peach",
+        "in",
+        "one",
+        "bite."
        ],
-       "img": "img/u112_p06.webp",
-       "audio": "audio/u112_s_6.mp3"
+       "img": "img/u112n_p05.webp",
+       "audio": "audio/u112n_s_5.mp3"
+      },
+      {
+       "text": "Zip opens the chest. The monkey peeks in. \"Take a break,\" says Frill. \"Eat with us!\"",
+       "words": [
+        "Zip",
+        "opens",
+        "the",
+        "chest.",
+        "The",
+        "monkey",
+        "peeks",
+        "in.",
+        "\"Take",
+        "a",
+        "break,\"",
+        "says",
+        "Frill.",
+        "\"Eat",
+        "with",
+        "us!\""
+       ],
+       "img": "img/u112n_p06.webp",
+       "audio": "audio/u112n_s_6.mp3"
       }
      ]
     }
@@ -1452,46 +1458,46 @@
    "ask": {
     "u111": [
      {
-      "q": "What ran in the rain?",
-      "line": "The paint on the cart runs in the rain.",
+      "q": "What fell on the trail?",
+      "line": "It is a gray day with rain.",
       "choices": [
-       "paint",
-       "hay",
-       "bay"
+       "rain",
+       "tea",
+       "hay"
       ],
-      "answer": "paint"
+      "answer": "rain"
      },
      {
-      "q": "Where did Zip and Frill play?",
-      "line": "Zip and Frill play in the bay.",
+      "q": "Where did Zip nap?",
+      "line": "Zip naps in the hay.",
       "choices": [
-       "bay",
        "hay",
-       "train"
+       "bay",
+       "tree"
       ],
-      "answer": "bay"
+      "answer": "hay"
      }
     ],
     "u112": [
      {
-      "q": "What was up in the tree?",
-      "line": "A key sits up in the tree.",
+      "q": "What did the monkey grab?",
+      "line": "A monkey leaps from a tree and grabs the key!",
       "choices": [
        "key",
        "bee",
-       "leaf"
+       "tea"
       ],
       "answer": "key"
      },
      {
-      "q": "What was the bee on?",
-      "line": "A bee is on the leaf.",
+      "q": "Where did the monkey sit?",
+      "line": "The monkey sits up in the tree.",
       "choices": [
-       "leaf",
        "tree",
-       "tea"
+       "beach",
+       "leaf"
       ],
-      "answer": "leaf"
+      "answer": "tree"
      }
     ]
    },

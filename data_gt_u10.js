@@ -24,7 +24,7 @@
      "unit": 10,
      "name": "air, are",
      "cardTitle": "air, are",
-     "storyTitle": "The Fair Chair",
+     "storyTitle": "The Hare at the Fair",
      "blurb": "UFLI r-controlled air and are: two spellings, one sound.",
      "routine": {
       "songName": "Sing and hear air and are"
@@ -385,47 +385,45 @@
      ],
      "sentences": [
       {
-       "text": "The pair of chairs is at the fair.",
+       "text": "The hare was the chair game champ.",
        "words": [
         "The",
-        "pair",
-        "of",
-        "chairs",
-        "is",
-        "at",
+        "hare",
+        "was",
         "the",
-        "fair."
+        "chair",
+        "game",
+        "champ."
        ]
       },
       {
-       "text": "I care, and I share.",
+       "text": "Zip got just air.",
        "words": [
-        "I",
-        "care,",
-        "and",
-        "I",
-        "share."
-       ]
-      },
-      {
-       "text": "Frill has a spare chair.",
-       "words": [
-        "Frill",
-        "has",
-        "a",
-        "spare",
-        "chair."
-       ]
-      },
-      {
-       "text": "A scare is in the air.",
-       "words": [
-        "A",
-        "scare",
-        "is",
-        "in",
-        "the",
+        "Zip",
+        "got",
+        "just",
         "air."
+       ]
+      },
+      {
+       "text": "Zip and Frill sat as a pair.",
+       "words": [
+        "Zip",
+        "and",
+        "Frill",
+        "sat",
+        "as",
+        "a",
+        "pair."
+       ]
+      },
+      {
+       "text": "That is not fair!",
+       "words": [
+        "That",
+        "is",
+        "not",
+        "fair!"
        ]
       }
      ],
@@ -452,117 +450,132 @@
      ],
      "story": [
       {
-       "text": "Zip and Frill go to the fair. Zip has a red chair.",
+       "text": "Zip and Frill went to the fair. The chair game champ was a hare in a red cap.",
        "words": [
         "Zip",
         "and",
         "Frill",
-        "go",
+        "went",
         "to",
         "the",
         "fair.",
-        "Zip",
-        "has",
-        "a",
-        "red",
-        "chair."
-       ],
-       "img": "img/u101_p01.webp",
-       "audio": "audio/u101_s_1.mp3"
-      },
-      {
-       "text": "The wind hits hard. The chair tips on the stair.",
-       "words": [
-        "The",
-        "wind",
-        "hits",
-        "hard.",
         "The",
         "chair",
-        "tips",
-        "on",
-        "the",
-        "stair."
+        "game",
+        "champ",
+        "was",
+        "a",
+        "hare",
+        "in",
+        "a",
+        "red",
+        "cap."
        ],
-       "img": "img/u101_p02.webp",
-       "audio": "audio/u101_s_2.mp3"
+       "img": "img/u101n_p01.webp",
+       "audio": "audio/u101n_s_1.mp3"
       },
       {
-       "text": "Frill has a spare chair. Frill will share it.",
+       "text": "When the bell rang, the hare got a chair. Zip got just air. Bump!",
        "words": [
-        "Frill",
-        "has",
+        "When",
+        "the",
+        "bell",
+        "rang,",
+        "the",
+        "hare",
+        "got",
         "a",
-        "spare",
         "chair.",
-        "Frill",
-        "will",
-        "share",
-        "it."
+        "Zip",
+        "got",
+        "just",
+        "air.",
+        "Bump!"
        ],
-       "img": "img/u101_p03.webp",
-       "audio": "audio/u101_s_3.mp3"
+       "img": "img/u101n_p02.webp",
+       "audio": "audio/u101n_s_2.mp3"
       },
       {
-       "text": "Zip and Frill sit and grin. They care for the pair of chairs.",
+       "text": "\"That hare is fast,\" said Zip. Frill had a plan. \"We can share.\"",
        "words": [
-        "Zip",
-        "and",
+        "\"That",
+        "hare",
+        "is",
+        "fast,\"",
+        "said",
+        "Zip.",
         "Frill",
-        "sit",
-        "and",
-        "grin.",
-        "They",
-        "care",
-        "for",
-        "the",
-        "pair",
-        "of",
-        "chairs."
-       ],
-       "img": "img/u101_p04.webp",
-       "audio": "audio/u101_s_4.mp3"
-      },
-      {
-       "text": "A big bird lands on the stair. Zip has a scare.",
-       "words": [
-        "A",
-        "big",
-        "bird",
-        "lands",
-        "on",
-        "the",
-        "stair.",
-        "Zip",
-        "has",
+        "had",
         "a",
-        "scare."
+        "plan.",
+        "\"We",
+        "can",
+        "share.\""
        ],
-       "img": "img/u101_p05.webp",
-       "audio": "audio/u101_s_5.mp3"
+       "img": "img/u101n_p03.webp",
+       "audio": "audio/u101n_s_3.mp3"
       },
       {
-       "text": "The bird lifts off. Zip and Frill share a snack. Zip will not wear a hat.",
+       "text": "The bell rang. Zip and Frill sat in one chair as a pair.",
        "words": [
         "The",
-        "bird",
-        "lifts",
-        "off.",
+        "bell",
+        "rang.",
         "Zip",
         "and",
         "Frill",
-        "share",
+        "sat",
+        "in",
+        "one",
+        "chair",
+        "as",
         "a",
-        "snack.",
-        "Zip",
-        "will",
-        "not",
-        "wear",
-        "a",
-        "hat."
+        "pair."
        ],
-       "img": "img/u101_p06.webp",
-       "audio": "audio/u101_s_6.mp3"
+       "img": "img/u101n_p04.webp",
+       "audio": "audio/u101n_s_4.mp3"
+      },
+      {
+       "text": "The hare stared. \"Two in one chair? That is not fair!\"",
+       "words": [
+        "The",
+        "hare",
+        "stared.",
+        "\"Two",
+        "in",
+        "one",
+        "chair?",
+        "That",
+        "is",
+        "not",
+        "fair!\""
+       ],
+       "img": "img/u101n_p05.webp",
+       "audio": "audio/u101n_s_5.mp3"
+      },
+      {
+       "text": "\"It is fair if you share,\" said Frill. The hare gave Frill his red cap to wear.",
+       "words": [
+        "\"It",
+        "is",
+        "fair",
+        "if",
+        "you",
+        "share,\"",
+        "said",
+        "Frill.",
+        "The",
+        "hare",
+        "gave",
+        "Frill",
+        "his",
+        "red",
+        "cap",
+        "to",
+        "wear."
+       ],
+       "img": "img/u101n_p06.webp",
+       "audio": "audio/u101n_s_6.mp3"
       }
      ]
     },
@@ -572,7 +585,7 @@
      "unit": 10,
      "name": "ear",
      "cardTitle": "ear",
-     "storyTitle": "Hear the Gear",
+     "storyTitle": "The Best Beard of the Year",
      "blurb": "UFLI r-controlled ear: the sound in hear.",
      "routine": {
       "songName": "Sing and hear ear"
@@ -917,54 +930,44 @@
      ],
      "sentences": [
       {
-       "text": "Frill can hear a tap near the dock.",
-       "words": [
-        "Frill",
-        "can",
-        "hear",
-        "a",
-        "tap",
-        "near",
-        "the",
-        "dock."
-       ]
-      },
-      {
-       "text": "Zip has a fear of the bell this year.",
+       "text": "Zip did not have a beard.",
        "words": [
         "Zip",
-        "has",
+        "did",
+        "not",
+        "have",
         "a",
-        "fear",
-        "of",
-        "the",
-        "bell",
-        "this",
-        "year."
+        "beard."
        ]
       },
       {
-       "text": "A gear is stuck. The bell will not ring.",
+       "text": "Then a bear came near.",
+       "words": [
+        "Then",
+        "a",
+        "bear",
+        "came",
+        "near."
+       ]
+      },
+      {
+       "text": "Zip had a fear.",
+       "words": [
+        "Zip",
+        "had",
+        "a",
+        "fear."
+       ]
+      },
+      {
+       "text": "A pear fell in the beard.",
        "words": [
         "A",
-        "gear",
-        "is",
-        "stuck.",
-        "The",
-        "bell",
-        "will",
-        "not",
-        "ring."
-       ]
-      },
-      {
-       "text": "Frill can clear the gear.",
-       "words": [
-        "Frill",
-        "can",
-        "clear",
+        "pear",
+        "fell",
+        "in",
         "the",
-        "gear."
+        "beard."
        ]
       }
      ],
@@ -994,110 +997,124 @@
      ],
      "story": [
       {
-       "text": "Frill hears a tap near the dock.",
+       "text": "It was the Best Beard of the Year contest. Zip did not have a beard.",
        "words": [
-        "Frill",
-        "hears",
-        "a",
-        "tap",
-        "near",
+        "It",
+        "was",
         "the",
-        "dock."
-       ],
-       "img": "img/u102_p01.webp",
-       "audio": "audio/u102_s_1.mp3"
-      },
-      {
-       "text": "Zip and Frill fear a big storm. The year is wet.",
-       "words": [
+        "Best",
+        "Beard",
+        "of",
+        "the",
+        "Year",
+        "contest.",
         "Zip",
-        "and",
-        "Frill",
-        "fear",
-        "a",
-        "big",
-        "storm.",
-        "The",
-        "year",
-        "is",
-        "wet."
-       ],
-       "img": "img/u102_p02.webp",
-       "audio": "audio/u102_s_2.mp3"
-      },
-      {
-       "text": "A gear is stuck in the bell. The bell will not ring.",
-       "words": [
-        "A",
-        "gear",
-        "is",
-        "stuck",
-        "in",
-        "the",
-        "bell.",
-        "The",
-        "bell",
-        "will",
+        "did",
         "not",
-        "ring."
+        "have",
+        "a",
+        "beard."
        ],
-       "img": "img/u102_p03.webp",
-       "audio": "audio/u102_s_3.mp3"
+       "img": "img/u102n_p01.webp",
+       "audio": "audio/u102n_s_1.mp3"
       },
       {
-       "text": "Frill can clear the gear. Zip holds the bell.",
+       "text": "\"I can fix that,\" said Frill. She stuck moss on his chin.",
        "words": [
-        "Frill",
+        "\"I",
         "can",
-        "clear",
-        "the",
-        "gear.",
-        "Zip",
-        "holds",
-        "the",
-        "bell."
+        "fix",
+        "that,\"",
+        "said",
+        "Frill.",
+        "She",
+        "stuck",
+        "moss",
+        "on",
+        "his",
+        "chin."
        ],
-       "img": "img/u102_p04.webp",
-       "audio": "audio/u102_s_4.mp3"
+       "img": "img/u102n_p02.webp",
+       "audio": "audio/u102n_s_2.mp3"
       },
       {
-       "text": "The gear pops out. The bell is clear.",
+       "text": "Then a bear came near. Its beard was as big as a rug!",
        "words": [
-        "The",
-        "gear",
-        "pops",
-        "out.",
-        "The",
-        "bell",
-        "is",
-        "clear."
+        "Then",
+        "a",
+        "bear",
+        "came",
+        "near.",
+        "Its",
+        "beard",
+        "was",
+        "as",
+        "big",
+        "as",
+        "a",
+        "rug!"
        ],
-       "img": "img/u102_p05.webp",
-       "audio": "audio/u102_s_5.mp3"
+       "img": "img/u102n_p03.webp",
+       "audio": "audio/u102n_s_3.mp3"
       },
       {
-       "text": "Zip and Frill hear the bell. A pear sits by the dock. A bear is not near.",
+       "text": "Zip had a fear. \"That bear will win,\" he said.",
        "words": [
         "Zip",
-        "and",
-        "Frill",
-        "hear",
-        "the",
-        "bell.",
+        "had",
+        "a",
+        "fear.",
+        "\"That",
+        "bear",
+        "will",
+        "win,\"",
+        "he",
+        "said."
+       ],
+       "img": "img/u102n_p04.webp",
+       "audio": "audio/u102n_s_4.mp3"
+      },
+      {
+       "text": "A pear fell in the beard. The bear did not mind. He ate it.",
+       "words": [
         "A",
         "pear",
-        "sits",
-        "by",
+        "fell",
+        "in",
         "the",
-        "dock.",
-        "A",
+        "beard.",
+        "The",
         "bear",
-        "is",
+        "did",
         "not",
-        "near."
+        "mind.",
+        "He",
+        "ate",
+        "it."
        ],
-       "img": "img/u102_p06.webp",
-       "audio": "audio/u102_s_6.mp3"
+       "img": "img/u102n_p05.webp",
+       "audio": "audio/u102n_s_5.mp3"
+      },
+      {
+       "text": "The bear got the prize. Zip clapped so hard, his moss beard fell off.",
+       "words": [
+        "The",
+        "bear",
+        "got",
+        "the",
+        "prize.",
+        "Zip",
+        "clapped",
+        "so",
+        "hard,",
+        "his",
+        "moss",
+        "beard",
+        "fell",
+        "off."
+       ],
+       "img": "img/u102n_p06.webp",
+       "audio": "audio/u102n_s_6.mp3"
       }
      ]
     }
@@ -1408,46 +1425,46 @@
    "ask": {
     "u101": [
      {
-      "q": "What did Zip have at the fair?",
-      "line": "Zip has a red chair.",
+      "q": "What did the hare get when the bell rang?",
+      "line": "When the bell rang, the hare got a chair.",
       "choices": [
        "chair",
        "stair",
-       "pair"
+       "gear"
       ],
       "answer": "chair"
      },
      {
-      "q": "What did Zip sit on?",
-      "line": "Zip sits on the stair.",
+      "q": "What was Frill’s plan?",
+      "line": "Frill had a plan. We can share.",
       "choices": [
-       "stair",
-       "chair",
-       "pair"
+       "share",
+       "pair",
+       "hair"
       ],
-      "answer": "stair"
+      "answer": "share"
      }
     ],
     "u102": [
      {
-      "q": "What was stuck in the bell?",
-      "line": "A gear is stuck in the bell.",
+      "q": "What did Zip not have?",
+      "line": "Zip did not have a beard.",
       "choices": [
+       "beard",
        "gear",
-       "beard",
-       "year"
-      ],
-      "answer": "gear"
-     },
-     {
-      "q": "What was on the gear?",
-      "line": "The beard of moss is on the gear.",
-      "choices": [
-       "beard",
-       "year",
        "ear"
       ],
       "answer": "beard"
+     },
+     {
+      "q": "It was the Best Beard of the what?",
+      "line": "It was the Best Beard of the Year contest.",
+      "choices": [
+       "year",
+       "ear",
+       "gear"
+      ],
+      "answer": "year"
      }
     ]
    },
