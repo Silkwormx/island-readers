@@ -284,6 +284,14 @@
       for (const f of list) if (bare.length > f.length + 1 && bare.slice(-f.length) === f && (!L.focusWords || L.focusWords.indexOf(bare) >= 0)) return [bare.length - f.length, bare.length];
       return null;
     }
+    /* Unit 21: only the real prefix at the start of a target word (unlock, redo), never un in fun or re in there. */
+    if (L.focusKind === 'prefix') {
+      const lead = (s.match(/^[^a-z]*/) || [''])[0].length;
+      const bare = s.replace(/[^a-z]/g, '');
+      if (L.focusWords && L.focusWords.indexOf(bare) < 0) return null;
+      for (const f of list) if (bare.length > f.length + 1 && bare.indexOf(f) === 0) return [lead, lead + f.length];
+      return null;
+    }
     if (L.focusKind === 'syllable') {
       const sp = (L.syl || {})[s.replace(/[^a-z]/g, '')];
       return sp ? [0, sp[0].length] : null;
@@ -384,7 +392,10 @@
 
   /* ---------- the unit badge and the bell ---------- */
   const BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
+  /* Unit 21 rings rainbow bells: same five stops as the home map's rainbow pin bell (RAIN_SVG in js/screens.js). */
+  const RAIN_DEF = '<defs><linearGradient id="gtbell-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs>';
   function bellSvg(T) {
+    if (T.rainbow) return '<svg viewBox="0 0 16 16" aria-hidden="true">' + RAIN_DEF + '<path fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".45"/></svg>';
     return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="' + T.bell + '" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + T.bell + '" stroke="#5a4632" stroke-width=".45"/></svg>';
   }
   function unitBadge(T, small) {
@@ -493,6 +504,18 @@
     if (u === 4) return U4_TEACH[key] || { files: U4_TEACH.u41.files.concat(U4_TEACH.u42.files), hideSlides: true };
     return IR.u123Teach ? IR.u123Teach(u, key) : {};
   }
+  /* Same fallback the unit home uses (IR.unitTeach). Packs often omit teach, which left the
+     trail Printables pill in the Coming soon style. At 1100px and up that style is washed out. */
+  function planTeach(u, key) {
+    const own = teachOf(u, key);
+    if (own && (own.slides || (own.files && own.files.length))) return own;
+    const ext = IR.unitTeach && IR.unitTeach[u];
+    if (ext) {
+      const fromExt = ext(key);
+      if (fromExt && (fromExt.slides || (fromExt.files && fromExt.files.length))) return fromExt;
+    }
+    return own || {};
+  }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
   function shell(app, L, o) {
@@ -528,8 +551,16 @@
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
     const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
-    const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
-    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4)) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teachOf(L.unit, L.key))));
+    const titleEl = h('h2', { class: 'acttitle' });
+    if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
+    else titleEl.append(o.title || '');
+    const top = h('div', { class: 'u11t-top' }, titleEl);
+    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
+      const plan = planTeach(L.unit, L.key);
+      /* The map stays compact: Printables only. Slides stay on the unit home. */
+      const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
+      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+    }
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
       isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
@@ -630,8 +661,18 @@
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     zed: { label: 'big Z: across, a long diagonal back, across again', phone: [[12,92],[48,93],[86,89],[66,80],[44,72],[22,64],[12,52],[36,50],[62,54],[44,38]],
       wide: [[8,90],[27,91],[46,90],[64,84],[50,72],[34,64],[16,56],[26,44],[46,42],[64,48]] },
+    /* Unit 18: a fishhook / shepherd's crook: up the painted shaft, then over the curl to the dark-blue bells.
+       Not the Unit 17 crescent, Unit 16 ridge, Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
+    hook: { label: 'fishhook / shepherd\'s crook: up the shaft and over the curl to the bells', phone: [[44,90],[60,84],[74,74],[78,62],[66,50],[55,41],[48,30],[54,19],[68,14],[84,19]],
+      wide: [[50,90],[63,88],[74,80],[77,66],[72,52],[65,40],[61,28],[63,15],[72,9],[82,14]] },
+    /* Unit 19: a wide staircase, one gem per step, from the sand at bottom left up to the purple bells at top right
+       (tall, taller, tallest). Not the Unit 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
+    stairs: { label: 'staircase: along the bottom step, then up step by step to the bells', phone: [[18,84],[25,75],[30,66],[48,57],[60,50],[68,43],[62,35],[64,28],[72,22],[78,15]],
+      wide: [[22,88],[40,86],[52,76],[58,68],[66,60],[72,52],[78,44],[84,35],[88,26],[91,16]] },
+    horseshoe: { label: 'horseshoe: along the bottom, round the far bend, and back along the top to the bells', phone: [[17,86],[17,73],[17,60],[17,47],[19,34],[30,21],[50,18],[70,22],[80,34],[77,46]],
+      wide: [[13,83],[30,83],[48,83],[66,83],[84,80],[89,64],[78,53],[56,53],[36,51],[20,44]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 18: 'hook', 19: 'stairs', 21: 'horseshoe' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
@@ -685,7 +726,14 @@
     segs(list).forEach((s) => { for (let t = 0; t <= 20; t++) samples.push(bez(s, t / 20)); });
     function onBoard(b) { return b.x0 >= 1 && b.x1 <= 99 && b.y0 >= 1 && b.y1 <= 99; }
     function hitsStone(b) { return stones.some((s) => boxHit(b, s, 0.2)); }
-    function hitsFrill(b) { return frill ? boxHit(b, frill, 0.6) : false; }
+    /* A painted Zip on the trail art (zipPhone / zipWide) counts like Frill: the mini walker never
+       stands on him, and hides at a stop that sits beside him (Unit 18 phone stop 1). */
+    const zb = isWide ? T.zipWide : T.zipPhone;
+    const zipArt = zb && zb.length === 4 ? { x0: zb[0], y0: zb[1], x1: zb[2], y1: zb[3] } : null;
+    function hitsFrill(b) { return (frill ? boxHit(b, frill, 0.6) : false) || (zipArt ? boxHit(b, zipArt, 0.6) : false); }
+    /* If this stone sits at Frill's feet, hide the walker rather than drawing a mini Zip on her. */
+    if (frill && boxHit(stones[i], frill, 8)) return null;
+    if (zipArt && boxHit(stones[i], zipArt, 8)) return null;
     function hitsPath(b) {
       for (let k = 0; k < samples.length; k++) {
         const s = samples[k];
@@ -731,13 +779,20 @@
       const dn = { x: p.x + nudges[k], y: below.y };
       if (tryFeet(dn, true)) return dn;
     }
-    return tryFeet(below, true) ? below : above;
+    /* No safe place: hide the walker. Never fall back onto Frill. */
+    return null;
   }
   function walk(marker, list, fromI, toI, scr, done, T) {
-    const put = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
+    const put = (p) => {
+      if (!p) { marker.style.visibility = 'hidden'; return; }
+      marker.style.visibility = 'visible';
+      marker.style.left = p.x + '%';
+      marker.style.top = p.y + '%';
+    };
     const place = (idx) => put(standBeside(list, idx, T));
     if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const spots = list.map((_, i) => standBeside(list, i, T));
+    if (!spots[fromI] || !spots[toI]) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const sg = segs(spots);
     const samples = [];
     for (let i = fromI; i < toI; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));
@@ -761,7 +816,10 @@
     const here = hereOf(L);
     const list = pts(T);
     const view = shell(app, L, {
-      title: 'Lesson ' + L.n + ' \u00b7 ' + L.name, view: 'map', preview: false, confirm: false, teach: true,
+      title: [h('span', { class: 'gt-lessonnum' }, 'Lesson ' + L.n),
+        h('span', { class: 'gt-lessondot', 'aria-hidden': 'true' }, '\u00a0\u00b7\u00a0'),
+        h('span', { class: 'gt-lessonname' }, L.name)],
+      view: 'map', preview: false, confirm: false, teach: true,
       count: gemLabel(gems),
       onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
       onBack() { location.hash = '#/u' + L.unit; }
@@ -1802,7 +1860,7 @@
         function drawTiles() {
           row.innerHTML = '';
           shuffle(parts[step].slice()).forEach((t, n) => {
-            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix') ? 'gt-chunk' : '' }, t));
+            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && (L.focusKind === 'blend' || L.focusKind === 'prefix') || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix') ? 'gt-chunk' : '' }, t));
             tile.addEventListener('click', () => {
               if (locked) return;
               if (t !== parts[step][0]) {
@@ -1817,7 +1875,7 @@
               const slot = slots.children[step];
               slot.textContent = t;
               slot.classList.add('is-in');
-              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix'))) slot.style.color = FOCUS;
+              if ((step === 0 && (L.focusKind === 'blend' || L.focusKind === 'prefix')) || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix'))) slot.style.color = FOCUS;
               step++;
               if (step < 2) { drawTiles(); return; }
               locked = true;
@@ -2335,7 +2393,7 @@
     };
     IR.unitLanding(app, {
       unit: u, name: T.name, sounds: T.sounds,
-      bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft,
+      bell: T.bell, bellDark: T.bellDark, bellSoft: T.bellSoft, rainbow: !!T.rainbow,
       scene: T.opening, sceneAlt: T.openingAlt || '',
       intro: T.intro,
       lessons: ls.map((L) => ({
