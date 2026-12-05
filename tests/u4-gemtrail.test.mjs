@@ -40,7 +40,7 @@ test('Unit 4 is wired in: script tag, router, continue links, practice and servi
   assert.match(screens, /'#\/u4\/u41'/);
   assert.match(screens, /'#\/u4\/u42'/);
   assert.match(gt, /IR\.unitHrefs\.push\(\{ ?units: ?\[4\]/);
-  assert.match(sw, /const CACHE = 'ir-20261205zif'/);
+  assert.match(sw, /const CACHE = 'ir-20261205zjf'/);
   for (const f of ['data_u4.js', 'img/u4-trail-wide.webp', 'img/u4-trail-phone.webp', 'img/u4-bell.webp', 'img/u41-song-cover.jpg', 'img/u4pics/king.webp']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
     assert.ok(exists(f), f);
