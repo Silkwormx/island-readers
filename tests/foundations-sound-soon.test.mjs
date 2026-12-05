@@ -11,7 +11,7 @@ test('Foundations sound is behind one flag and the cache is bumped', () => {
   const sw = read('sw.js');
   assert.match(core, /FOUNDATIONS_COMING_SOON:\s*true/);
   assert.match(core, /foundationsSoundOff/);
-  assert.match(sw, /const CACHE = 'ir-20261205pub2'/);
+  assert.match(sw, /const CACHE = 'ir-20261205f0a'/);
   assert.doesNotMatch(sw, /const CACHE = 'ir-20261204zb'/);
 });
 
@@ -92,6 +92,13 @@ test('foundationsSoundOff is true only on Foundations routes when the flag is on
   assert.equal(IR.foundationsSoundOff(), true);
   ctx.location.hash = '#/foundation/sample/meet';
   assert.equal(IR.foundationsSoundOff(), true);
+  /* IR-35: the Foundations gem trail (#/u0) is silent too, but Unit 1 to 13 routes and #/u10 are not. */
+  ctx.location.hash = '#/u0';
+  assert.equal(IR.foundationsSoundOff(), true);
+  ctx.location.hash = '#/u0/u01/trail/3';
+  assert.equal(IR.foundationsSoundOff(), true);
+  ctx.location.hash = '#/u10/u101';
+  assert.equal(IR.foundationsSoundOff(), false);
   IR.FOUNDATIONS_COMING_SOON = false;
   ctx.location.hash = '#/foundation/letters/g1';
   assert.equal(IR.foundationsSoundOff(), false);

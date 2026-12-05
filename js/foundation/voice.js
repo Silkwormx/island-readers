@@ -14,16 +14,18 @@
   const Snd = IR.Snd;
 
   /* ---- letter sounds ----
-     Put a sound's key here once her own recording is saved at the path in FILES (for example audio/phonemes/f.mp3).
-     The 13 files that are in audio/phonemes today (a d e ee i k m n oh p s t u) were made with espeak-ng, a computer voice,
-     not recorded by a person (d.mp3 is silent, and k p t are tiny clicks). They stay in the repo but do not play
-     unless PLAY_COMPUTER_SOUNDS is turned on. */
-  const RECORDED = [];
+     Her own recordings live at audio/phonemes/<letter>.mp3 (a.mp3 to z.mp3, 26 files; c, x and q have their own files).
+     tools/foundation_sounds.py converts her voice memos into those files and writes js/foundation/recorded.js, which lists
+     the letters that now have a recording (IR_PHONEMES_RECORDED). Only listed sounds play.
+     The 13 older files in audio/phonemes (a d e ee i k m n oh p s t u) were made with espeak-ng, a computer voice, not recorded
+     by a person (d.mp3 is silent, and k p t are tiny clicks). They do not play unless PLAY_COMPUTER_SOUNDS is turned on,
+     and her recordings replace the a, d, e, i, k, m, n, p, s, t, u names. */
+  const RECORDED = (window.IR_PHONEMES_RECORDED || []).slice();
   const PLAY_COMPUTER_SOUNDS = false;
   const COMPUTER_MADE = ['a', 'd', 'e', 'ee', 'i', 'k', 'm', 'n', 'oh', 'p', 's', 't', 'u'];
   const FILES = {
-    a: 'a', m: 'm', s: 's', t: 't', p: 'p', f: 'f', i: 'i', n: 'n', o: 'o', d: 'd', c: 'k', k: 'k', u: 'u',
-    g: 'g', b: 'b', e: 'e', h: 'h', r: 'r', l: 'l', w: 'w', j: 'j', y: 'y', x: 'ks', q: 'kw', v: 'v', z: 'z',
+    a: 'a', m: 'm', s: 's', t: 't', p: 'p', f: 'f', i: 'i', n: 'n', o: 'o', d: 'd', c: 'c', k: 'k', u: 'u',
+    g: 'g', b: 'b', e: 'e', h: 'h', r: 'r', l: 'l', w: 'w', j: 'j', y: 'y', x: 'x', q: 'q', v: 'v', z: 'z',
     ee: 'ee', oh: 'oh', th: 'th', ng: 'ng', nk: 'nk',
     /* spellings of a sound that a line might use */
     ah: 'a', mmm: 'm', sss: 's', nnn: 'n', fff: 'f', lll: 'l', rrr: 'r', vvv: 'v', zzz: 'z', eh: 'e', ih: 'i', uh: 'u'
