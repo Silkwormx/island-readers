@@ -383,7 +383,7 @@
       ['Syllables', 'closed \u00b7 open', 3, ['lblue']], ['Tricky Sounds', 'tch \u00b7 dge \u00b7 -ild \u00b7 -old', 3, ['dblue']],
       ['Bossy R', 'ar \u00b7 or \u00b7 er \u00b7 ir \u00b7 ur', 4, ['purple']], ['More Bossy R', 'air \u00b7 are \u00b7 ear', 2, ['pink']],
       ['Long A & E Teams', 'ai \u00b7 ay \u00b7 ee \u00b7 ea \u00b7 ey', 2, ['silver']], ['Long O & I Teams', 'oa \u00b7 ow \u00b7 oe \u00b7 ie \u00b7 igh', 3, ['red', 'red']],
-      ['The oo Sounds', 'oo \u00b7 ew \u00b7 ui \u00b7 ue', 4, ['coral', 'coral']], ['The au Sounds', 'au \u00b7 aw \u00b7 augh \u00b7 ea', 2, ['orange', 'orange']],
+      ['The oo Sounds', 'oo \u00b7 u \u00b7 ew \u00b7 ui \u00b7 ue', 3, ['teal', 'teal']], ['The au Sounds', 'au \u00b7 aw \u00b7 augh \u00b7 ea', 2, ['orange', 'orange']],
       ['Sliding Vowels', 'oi \u00b7 oy \u00b7 ou \u00b7 ow', 3, ['yellow', 'yellow']], ['Tricky Teams', 'ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3, ['green', 'green']],
       ['Soft c and g', 'soft c \u00b7 soft g', 1, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
       ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 6, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 4, ['pink', 'pink']],
@@ -2557,8 +2557,8 @@
   }
 
   /* Same color names as the home bell cards (TILES). Hex values match the card swatches. */
-  const UNIT_BELL = [null, 'gong', 'red', 'coral', 'orange', 'yellow', 'green', 'lblue', 'dblue', 'purple', 'pink', 'silver', 'red', 'coral', 'orange', 'yellow', 'green', 'lblue', 'dblue', 'purple', 'pink', 'rainbow', 'gold'];
-  const BELL_HEX = { gong: '#CD7F32', red: '#d93a2b', coral: '#f2765a', orange: '#f08a1c', yellow: '#f2c21b', green: '#2fa84f', lblue: '#5fb4ec', dblue: '#1f3f8f', purple: '#8e3fc9', pink: '#e8609a', silver: '#c0c4cc', gold: '#d4a017' };
+  const UNIT_BELL = [null, 'gong', 'red', 'coral', 'orange', 'yellow', 'green', 'lblue', 'dblue', 'purple', 'pink', 'silver', 'red', 'teal', 'orange', 'yellow', 'green', 'lblue', 'dblue', 'purple', 'pink', 'rainbow', 'gold'];
+  const BELL_HEX = { gong: '#CD7F32', red: '#d93a2b', coral: '#f2765a', orange: '#f08a1c', yellow: '#f2c21b', green: '#2fa84f', lblue: '#5fb4ec', dblue: '#1f3f8f', purple: '#8e3fc9', pink: '#e8609a', silver: '#c0c4cc', gold: '#d4a017', teal: '#12a19c' };
   const BELL_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="#5a4632" stroke-width=".55" d="M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z"/><circle cx="8" cy="13.15" r="1.15" fill="currentColor" stroke="#5a4632" stroke-width=".45"/></svg>';
   const RAIN_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="pinbell-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs><path fill="url(#pinbell-rainbow)" stroke="#5a4632" stroke-width=".55" d="M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z"/><circle cx="8" cy="13.15" r="1.15" fill="url(#pinbell-rainbow)" stroke="#5a4632" stroke-width=".45"/></svg>';
   function pinBell(n) {
@@ -2940,7 +2940,7 @@
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/find')) findScreen();
-    else if ((m = /^#\/teachers\/slides\/(u1[012]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
+    else if ((m = /^#\/teachers\/slides\/(u1[0-3]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
     else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
     else if (hash.startsWith('#/placement/classic')) IR.placementClassic.render(app, (n) => {

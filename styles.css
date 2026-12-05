@@ -2017,7 +2017,7 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
 .tdots{display:inline-flex;gap:.25rem}
 .tdot{display:inline-block;width:1.05rem;height:1.05rem;border-radius:50%;box-sizing:border-box;border:1px solid rgba(0,0,0,.25)}
 .td-red{background:#d93a2b}.td-coral{background:#f2765a}.td-orange{background:#f08a1c}.td-yellow{background:#f2c21b}.td-green{background:#2fa84f}.td-lblue{background:#5fb4ec}.td-dblue{background:#1f3f8f}.td-purple{background:#8e3fc9}.td-pink{background:#e8609a}
-.td-silver{background:#c0c4cc;border:2px solid #8a8f99}.td-gold{background:#d4a017;border:2px solid #9c7410}.td-gong{background:#9a6a2f;border:2px solid #6b4718}
+.td-silver{background:#c0c4cc;border:2px solid #8a8f99}.td-gold{background:#d4a017;border:2px solid #9c7410}.td-gong{background:#9a6a2f;border:2px solid #6b4718}.td-teal{background:#12a19c}
 .td-rainbow{background:conic-gradient(#d93a2b 0 40deg,#f2765a 0 80deg,#f08a1c 0 120deg,#f2c21b 0 160deg,#2fa84f 0 200deg,#5fb4ec 0 240deg,#1f3f8f 0 280deg,#8e3fc9 0 320deg,#e8609a 0 360deg)}
 .tnum{font-size:1.45rem;font-weight:700;line-height:1.2}
 .tname{font-size:1.05rem;font-weight:700;line-height:1.3;letter-spacing:.01em}

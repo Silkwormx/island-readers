@@ -178,6 +178,8 @@
     const set = {};
     for (const x of PACK.lessons) {
       (x.heart || []).forEach((hw) => { set[String(hw.w).toLowerCase()] = 1; });
+      /* A heart word that a later lesson teaches as a pattern (put in 13.1, u as in book) loses its heart. */
+      (x.unheart || []).forEach((w) => { delete set[String(w).toLowerCase()]; });
       if (x.key === L.key) break;
     }
     return set;
@@ -284,6 +286,8 @@
       const sp = (L.syl || {})[s.replace(/[^a-z]/g, '')];
       return sp ? [0, sp[0].length] : null;
     }
+    /* A few whole words light one letter group outside the focus list (13.1: the u in put, push, pull, full). */
+    if (L.focusExtra) { const fx = L.focusExtra[s.replace(/[^a-z]/g, '')]; if (fx) { const i = s.indexOf(fx); if (i >= 0) return [i, i + fx.length]; } }
     if (L.focusKind === 'tricky') { const bare = s.replace(/[^a-z]/g, ''); return (L.focusWords || []).indexOf(bare) >= 0 ? [0, bare.length] : null; }
     for (const f of list) { const i = s.indexOf(f); if (i >= 0) return [i, i + f.length]; }
     return null;
@@ -616,8 +620,11 @@
       wide: [[68,90],[52,92],[36,90],[20,88],[8,76],[22,62],[40,66],[58,60],[67,50],[46,44]] },
     lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
       wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
+    /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
+    zed: { label: 'big Z: across, a long diagonal back, across again', phone: [[12,92],[48,93],[86,89],[66,80],[44,72],[22,64],[12,52],[36,50],[62,54],[44,38]],
+      wide: [[8,90],[27,91],[46,90],[64,84],[50,72],[34,64],[16,56],[26,44],[46,42],[64,48]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
