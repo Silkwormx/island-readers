@@ -583,9 +583,52 @@
 .gtrail .gt-endbig{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);height:min(30vh,15rem);width:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 .5rem .6rem rgba(60,30,0,.35));transition:opacity .6s ease}
 .gtrail .gt-endcard.is-allrung .gt-endbig{opacity:0}
 @media (min-width:700px) and (orientation:landscape){ .gtrail .gt-endbig{display:none} }
-/* IR-29: on phones the lesson map title sat under "Back to Unit". Keep it in the space to the right of that button. */
+/* IR-29 / IR-39: on phones the lesson map title sat under "Back to Unit" and
+   the Printables pill could strand a letter ("soft" / "c"). Stack the title
+   under the Back and Printables row: "Lesson 17.1" then "soft c". */
 @media (max-width:520px){
-  .gtrail[data-view="map"] .u11t-top .acttitle{padding-left:11.6rem!important;padding-right:.2rem;font-size:1.05rem!important;line-height:1.2;text-align:center}
+  .gtrail[data-view="map"] .u11t-top{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:.15rem .4rem .1rem;
+    min-height:0
+  }
+  .gtrail[data-view="map"] .u11t-teach{
+    position:absolute;
+    top:.15rem;
+    right:.25rem;
+    z-index:6;
+    padding:0;
+    justify-content:flex-end
+  }
+  .gtrail[data-view="map"] .u11t-teach .teachcorner{
+    order:0;
+    flex:none;
+    width:auto;
+    margin:0
+  }
+  .gtrail[data-view="map"] .u11t-teach .teachbox{
+    min-height:1.8rem;
+    min-width:auto;
+    padding:.1rem .45rem;
+    font-size:.72rem
+  }
+  .gtrail[data-view="map"] .u11t-top .acttitle{
+    padding:2.55rem .15rem 0!important;
+    font-size:1.05rem!important;
+    line-height:1.2;
+    text-align:center;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0
+  }
+  .gtrail[data-view="map"] .acttitle .gt-lessondot{display:none}
+  .gtrail[data-view="map"] .acttitle .gt-lessonname{white-space:nowrap}
 }
 
 /* IR-29 Unit 4 direct instruction: the painted mouth picture */
@@ -864,16 +907,79 @@
   flex:none
 }
 
-/* Heart marks sit in padding above their own word, so a wrap cannot
-   park the heart on the pattern word in the line above. */
+/* Heart marks sit in the flow above their own word, so a wrap cannot
+   park the heart on a different word in the line above. */
+.gtrail .u11t-storyline,
+.u11trail .u11t-storyline,
+.gtrail .u11t-sentline,
+.u11trail .u11t-sentline{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-end;
+  column-gap:.28em;
+  row-gap:.12em;
+  max-width:100%;
+  white-space:normal
+}
+.gtrail .u11t-storyline .u11t-sentline,
+.u11trail .u11t-storyline .u11t-sentline,
+.gt-sent .u11t-sentline{
+  display:contents
+}
+.gtrail .u11t-w,
+.u11trail .u11t-w{
+  display:inline-flex;
+  flex-direction:row;
+  align-items:baseline;
+  white-space:nowrap;
+  position:relative;
+  line-height:inherit
+}
 .gtrail .u11t-hw,
 .u11trail .u11t-hw{
-  padding-top:.72em;
-  margin-top:.08em
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  white-space:nowrap;
+  position:relative;
+  padding-top:0;
+  margin-top:0;
+  vertical-align:bottom;
+  line-height:inherit
 }
 .gtrail .u11t-hwmark,
 .u11trail .u11t-hwmark{
+  position:static;
+  left:auto;
+  top:auto;
   bottom:auto;
-  top:0;
+  transform:none;
   line-height:1
+}
+
+/* Phone trail map: keep "Lesson 17.1" and "soft c" together, and leave room
+   for Back to Unit and the Printables pill so a letter is never stranded. */
+.gtrail .acttitle{
+  overflow-wrap:normal;
+  word-break:normal
+}
+.gtrail[data-view="map"] .acttitle{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  column-gap:0;
+  row-gap:0;
+  max-width:100%
+}
+.gtrail[data-view="map"] .acttitle .gt-lessonname{white-space:nowrap}
+
+/* Older pack games (Rhyme Call and the rest): keep the universal top-left
+   Back pill visible after wireUnitControls folds the header nav. */
+.u1012step.has-stdback .lesson-top .pagenav.ir-stdnav,
+.u789step.has-stdback .lesson-top .pagenav.ir-stdnav,
+.u6step.has-stdback .lesson-top .pagenav.ir-stdnav{
+  display:inline-flex!important
 }

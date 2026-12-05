@@ -316,12 +316,18 @@
   }
   function wordNode(text, L, opts) {
     const hearts = heartsFor(L);
-    const box = h('span', { class: 'u11t-wd' });
+    const sentence = !!(opts && opts.sentence);
+    const box = h('span', { class: sentence ? 'u11t-wd u11t-sentline' : 'u11t-wd' });
     const parts = String(text).split(/(\s+)/);
-    const multi = parts.filter((t) => /\S/.test(t)).length > 1 || (opts && opts.sentence);
+    const multi = parts.filter((t) => /\S/.test(t)).length > 1 || sentence;
+    function pack(cls, bits) {
+      const w = h('span', { class: cls });
+      bits.forEach((b) => { if (b !== '' && b != null) w.append(b); });
+      return w;
+    }
     parts.forEach((tok) => {
       if (!tok) return;
-      if (/^\s+$/.test(tok)) { box.append(tok); return; }
+      if (/^\s+$/.test(tok)) { if (!sentence) box.append(tok); return; }
       const bare = tok.replace(/[^A-Za-z]/g, '');
       if (multi && hearts[bare.toLowerCase()]) {
         box.append(h('span', { class: 'u11t-hw', 'aria-label': bare + ', heart word' },
@@ -331,21 +337,23 @@
       }
       const lead = tok.match(/^[^A-Za-z]*/)[0];
       const sp = focusSpan(bare, L);
-      if (!sp) { box.append(tok); return; }
+      const tail = tok.slice(lead.length + bare.length);
+      if (!sp) { box.append(sentence ? pack('u11t-w', [tok]) : tok); return; }
       const core = tok.slice(lead.length, lead.length + bare.length);
+      let bits;
       if (L.focusKind === 'vce') {
         const mk = vceMarks(bare, L);
-        box.append(lead + core.slice(0, mk[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core[mk[0]]), core.slice(mk[0] + 1, mk[1]),
-          h('span', { class: 'gt-chunk gt-silente', style: 'color:' + FOCUS }, core[mk[1]]), core.slice(mk[1] + 1) + tok.slice(lead.length + bare.length));
-        return;
-      }
-      if (L.focusKind === 'syllable') {
+        bits = [lead + core.slice(0, mk[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core[mk[0]]), core.slice(mk[0] + 1, mk[1]),
+          h('span', { class: 'gt-chunk gt-silente', style: 'color:' + FOCUS }, core[mk[1]]), core.slice(mk[1] + 1) + tail];
+      } else if (L.focusKind === 'syllable') {
         /* Two-part words: the first part is colored, the second stays dark, so the split shows. */
-        box.append(lead, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(0, sp[1])), h('span', { class: 'gt-syl2' }, core.slice(sp[1])), tok.slice(lead.length + bare.length));
-        return;
+        bits = [lead, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(0, sp[1])), h('span', { class: 'gt-syl2' }, core.slice(sp[1])), tail];
+      } else {
+        bits = [lead + core.slice(0, sp[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(sp[0], sp[1])),
+          core.slice(sp[1]) + tail];
       }
-      box.append(lead + core.slice(0, sp[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(sp[0], sp[1])),
-        core.slice(sp[1]) + tok.slice(lead.length + bare.length));
+      if (sentence) box.append(pack('u11t-w', bits));
+      else bits.forEach((b) => box.append(b));
     });
     return box;
   }
@@ -554,7 +562,10 @@
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
     const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
-    const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
+    const titleEl = h('h2', { class: 'acttitle' });
+    if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
+    else titleEl.append(o.title || '');
+    const top = h('div', { class: 'u11t-top' }, titleEl);
     if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
       const plan = planTeach(L.unit, L.key);
       /* The map stays compact: Printables only. Slides stay on the unit home. */
@@ -664,6 +675,10 @@
     /* IR-39 Unit 16: a mountain-ridge switchback that zigzags up to the green bells. Not the Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
     ridge: { label: 'mountain ridge switchback, zigzags up to the bells', phone: [[12,94],[34,90],[58,92],[80,84],[60,74],[32,68],[50,60],[74,52],[48,40],[58,28]],
       wide: [[12,90],[40,86],[68,90],[82,76],[60,64],[32,68],[18,54],[42,46],[70,42],[56,28]] },
+    /* IR-39 Unit 17: a big letter-C crescent opening to the right, up to the light-blue bells.
+       Not the Unit 16 ridge, Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
+    crescent: { label: 'letter-C crescent opening to the right, up to the bells', phone: [[78,90],[56,94],[32,90],[16,78],[12,62],[16,46],[32,34],[54,28],[74,32],[88,22]],
+      wide: [[78,88],[58,92],[36,88],[18,76],[14,60],[20,44],[38,34],[58,30],[76,36],[88,24]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     /* IR-35 Foundations (unit 0): a lowercase e drawn on the sand: along the crossbar, up and round the top, down the left side and out along the bottom to the sprout bell. */
     eloop: { label: 'lowercase e: crossbar, loop over the top, tail along the bottom', phone: [[24,72],[50,73],[78,71],[84,58],[60,49],[32,50],[12,62],[16,82],[46,91],[80,89]],
@@ -674,7 +689,7 @@
     saw: { label: 'saw teeth: a zigzag of sharp teeth up the clifftop, like the blade of a saw', phone: [[12,94],[32,92],[23,81],[42,79],[33,68],[53,66],[44,55],[64,53],[55,42],[54,28]],
       wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
@@ -729,6 +744,9 @@
     function onBoard(b) { return b.x0 >= 1 && b.x1 <= 99 && b.y0 >= 1 && b.y1 <= 99; }
     function hitsStone(b) { return stones.some((s) => boxHit(b, s, 0.2)); }
     function hitsFrill(b) { return frill ? boxHit(b, frill, 0.6) : false; }
+    /* If this stone sits at Frill's feet (Unit 17 crescent stop 1), hide the
+       walker rather than drawing a mini Zip on her dress or beside her hem. */
+    if (frill && boxHit(stones[i], frill, 8)) return null;
     function hitsPath(b) {
       for (let k = 0; k < samples.length; k++) {
         const s = samples[k];
@@ -765,7 +783,9 @@
       const dn = { x: p.x, y: p.y + r + zipH + gap + extras[k] };
       if (tryFeet(dn, false)) return dn;
     }
-    /* Last resort: allow a slight graze of the path, never a stone or Frill. */
+    /* Last resort: allow a slight graze of the path, never a stone or Frill.
+       Walk farther along x so Zip is not left standing on Frill when the
+       stone sits at her feet (Unit 17 crescent stop 1). */
     if (tryFeet(above, true)) return above;
     if (tryFeet(below, true)) return below;
     for (let k = 0; k < nudges.length; k++) {
@@ -774,13 +794,40 @@
       const dn = { x: p.x + nudges[k], y: below.y };
       if (tryFeet(dn, true)) return dn;
     }
-    return tryFeet(below, true) ? below : above;
+    const sweep = [];
+    for (let x = p.x; x >= 6; x -= 1.2) sweep.push(x);
+    for (let x = p.x + 1.2; x <= 94; x += 1.2) sweep.push(x);
+    const ys = [above.y, below.y, p.y - r - gap - 2, p.y, Math.min(97, p.y + 2)];
+    for (let a = 0; a < 2; a++) {
+      for (let yi = 0; yi < ys.length; yi++) {
+        for (let xi = 0; xi < sweep.length; xi++) {
+          const f = { x: sweep[xi], y: ys[yi] };
+          if (tryFeet(f, a === 1)) return f;
+        }
+      }
+    }
+    /* Prefer any on-board spot that misses Frill over standing on her dress. */
+    for (let yi = 0; yi < ys.length; yi++) {
+      for (let xi = 0; xi < sweep.length; xi++) {
+        const f = { x: sweep[xi], y: ys[yi] };
+        const b = zipBox(f, isWide);
+        if (onBoard(b) && !hitsFrill(b)) return f;
+      }
+    }
+    /* No safe place: hide the walker. Never fall back onto Frill. */
+    return null;
   }
   function walk(marker, list, fromI, toI, scr, done, T) {
-    const put = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
+    const put = (p) => {
+      if (!p) { marker.style.visibility = 'hidden'; return; }
+      marker.style.visibility = 'visible';
+      marker.style.left = p.x + '%';
+      marker.style.top = p.y + '%';
+    };
     const place = (idx) => put(standBeside(list, idx, T));
     if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const spots = list.map((_, i) => standBeside(list, i, T));
+    if (!spots[fromI] || !spots[toI]) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const sg = segs(spots);
     const samples = [];
     for (let i = fromI; i < toI; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));
@@ -804,7 +851,10 @@
     const here = hereOf(L);
     const list = pts(T);
     const view = shell(app, L, {
-      title: L.mapTitle || ('Lesson ' + L.n + ' \u00b7 ' + L.name), view: 'map', preview: false, confirm: false, teach: true,
+      title: L.mapTitle || [h('span', { class: 'gt-lessonnum' }, 'Lesson ' + L.n),
+        h('span', { class: 'gt-lessondot', 'aria-hidden': 'true' }, '\u00a0\u00b7\u00a0'),
+        h('span', { class: 'gt-lessonname' }, L.name)],
+      view: 'map', preview: false, confirm: false, teach: true,
       count: gemLabel(gems),
       onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
       onBack() { location.hash = '#/u' + L.unit; }
@@ -2115,7 +2165,7 @@
       });
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
-        h('p', { class: 'u11t-line' }, wordNode(p.text, L, { sentence: true }))));
+        h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
       /* Unit 4 pages keep their first recordings (p.audio). */
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
       const play = () => Snd.play(src);
