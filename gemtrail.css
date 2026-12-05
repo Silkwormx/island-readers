@@ -854,3 +854,17 @@
   margin:0;
   flex:none
 }
+
+/* Heart marks sit in padding above their own word, so a wrap cannot
+   park the heart on the pattern word in the line above. */
+.gtrail .u11t-hw,
+.u11trail .u11t-hw{
+  padding-top:.72em;
+  margin-top:.08em
+}
+.gtrail .u11t-hwmark,
+.u11trail .u11t-hwmark{
+  bottom:auto;
+  top:0;
+  line-height:1
+}

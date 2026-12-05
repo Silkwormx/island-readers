@@ -647,8 +647,11 @@
       wide: [[14,70],[30,70],[46,70],[62,66],[60,55],[44,50],[24,53],[8,64],[14,82],[40,91]] },
     zed: { label: 'big Z: across, a long diagonal back, across again', phone: [[12,92],[48,93],[86,89],[66,80],[44,72],[22,64],[12,52],[36,50],[62,54],[44,38]],
       wide: [[8,90],[27,91],[46,90],[64,84],[50,72],[34,64],[16,56],[26,44],[46,42],[64,48]] },
+    /* Unit 14: a saw-tooth zigzag up the windy clifftop meadow, like the teeth of a saw (aw as in saw). */
+    saw: { label: 'saw teeth: a zigzag of sharp teeth up the clifftop, like the blade of a saw', phone: [[12,94],[32,92],[23,81],[42,79],[33,68],[53,66],[44,55],[64,53],[55,42],[54,28]],
+      wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);

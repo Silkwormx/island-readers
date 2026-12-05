@@ -25,7 +25,7 @@ test('Units 10 to 12 load and open from home', () => {
   assert.equal(data.units['11'].name, 'Long A and E Teams');
   assert.equal(data.units['12'].name, 'Long O and I Teams');
   assert.deepEqual(data.lessons.map((l) => l.key), KEYS);
-  assert.match(js, /units: \[10, 11, 12, 13\]/);
+  assert.match(js, /units: \[10, 11, 12, 13, 14\]/);
   assert.match(js, /chair', 'share', 'clear'/);
 });
 
