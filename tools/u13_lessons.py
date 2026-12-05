@@ -29,7 +29,7 @@ add({
     'chant': ['Book, look, cook,', 'a hook in the brook.', 'Put, push, pull,', 'the bull is full.'],
     'hear': [
         hear('book', 'back', 'buck'), hear('look', 'lock', 'lick'),
-        hear('cook', 'cake', 'kick'), hear('foot', 'fat', 'fit'),
+        hear('cook', 'cake', 'kick'), hear('foot', 'feet', 'fit'),
         hear('good', 'gold', 'gate'), hear('wood', 'wed', 'wade'),
         hear('push', 'posh', 'pass'), hear('pull', 'pal', 'pill'),
     ],
@@ -48,7 +48,7 @@ add({
     ],
     'fishLabel': 'has the sound in book',
     'fishYes': ['book', 'look', 'good', 'foot', 'hood', 'push'],
-    'fishNo': ['back', 'lock', 'gate', 'fat', 'rain', 'cut'],
+    'fishNo': ['back', 'lock', 'gate', 'fan', 'rain', 'cut'],
     'bins': [{'id': 'oo', 'label': 'oo'}, {'id': 'u', 'label': 'u'}],
     'whichChoices': ['oo', 'u'],
     'whichLabel': 'Tap the letters that say the sound in book.',
@@ -68,7 +68,7 @@ add({
     'check': [
         check('book', 'back', 'buck'), check('look', 'lock', 'lake'), check('cook', 'cake', 'kick'),
         check('hook', 'hack', 'hike'), check('good', 'gold', 'gate'), check('wood', 'wed', 'wade'),
-        check('foot', 'fat', 'feet'), check('stood', 'stud', 'stand'), check('push', 'posh', 'pass'),
+        check('foot', 'fit', 'feet'), check('stood', 'stud', 'stand'), check('push', 'posh', 'pass'),
         check('pull', 'pal', 'pill'),
     ],
     'heart': [],
@@ -97,7 +97,7 @@ add({
         day('Day 3', 'Mix oo and u', 'Mix the two spellings. Same sound, different letters.',
             ['book', 'put', 'wood', 'push'], ['foot', 'full', 'hook', 'bull'],
             ['book', 'put', 'wood', 'push', 'foot', 'full', 'hook', 'bull'], ['book', 'put', 'foot', 'full'],
-            ['back', 'book', 'pass', 'push', 'fat', 'foot'],
+            ['back', 'book', 'pass', 'push', 'fan', 'foot'],
             [['oo', ['book', 'wood', 'foot', 'hook']], ['u', ['put', 'push', 'full', 'bull']]]),
     ],
 })

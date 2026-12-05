@@ -102,7 +102,7 @@ window.IR_DATA_U13 = {
      "word": "foot",
      "choices": [
       "foot",
-      "fat",
+      "feet",
       "fit"
      ]
     },
@@ -318,7 +318,7 @@ window.IR_DATA_U13 = {
     "back",
     "lock",
     "gate",
-    "fat",
+    "fan",
     "rain",
     "cut"
    ],
@@ -368,7 +368,7 @@ window.IR_DATA_U13 = {
     "wed",
     "pal",
     "pass",
-    "fat"
+    "fan"
    ],
    "days": [
     "oo as in book",
@@ -567,7 +567,7 @@ window.IR_DATA_U13 = {
      "word": "foot",
      "choices": [
       "foot",
-      "fat",
+      "fit",
       "feet"
      ]
     },

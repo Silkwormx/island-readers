@@ -234,7 +234,7 @@
        "word": "foot",
        "choices": [
         "foot",
-        "fit",
+        "feet",
         "fit"
        ]
       },
@@ -378,7 +378,7 @@
       "back",
       "lock",
       "gate",
-      "fit",
+      "fan",
       "rain",
       "cut"
      ],
