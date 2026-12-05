@@ -718,6 +718,9 @@
     function onBoard(b) { return b.x0 >= 1 && b.x1 <= 99 && b.y0 >= 1 && b.y1 <= 99; }
     function hitsStone(b) { return stones.some((s) => boxHit(b, s, 0.2)); }
     function hitsFrill(b) { return frill ? boxHit(b, frill, 0.6) : false; }
+    /* If this stone sits at Frill's feet (Unit 17 crescent stop 1), hide the
+       walker rather than drawing a mini Zip on her dress or beside her hem. */
+    if (frill && boxHit(stones[i], frill, 8)) return null;
     function hitsPath(b) {
       for (let k = 0; k < samples.length; k++) {
         const s = samples[k];
@@ -785,13 +788,20 @@
         if (onBoard(b) && !hitsFrill(b)) return f;
       }
     }
-    return tryFeet(below, true) ? below : (tryFeet(above, true) ? above : above);
+    /* No safe place: hide the walker. Never fall back onto Frill. */
+    return null;
   }
   function walk(marker, list, fromI, toI, scr, done, T) {
-    const put = (p) => { marker.style.left = p.x + '%'; marker.style.top = p.y + '%'; };
+    const put = (p) => {
+      if (!p) { marker.style.visibility = 'hidden'; return; }
+      marker.style.visibility = 'visible';
+      marker.style.left = p.x + '%';
+      marker.style.top = p.y + '%';
+    };
     const place = (idx) => put(standBeside(list, idx, T));
     if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const spots = list.map((_, i) => standBeside(list, i, T));
+    if (!spots[fromI] || !spots[toI]) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const sg = segs(spots);
     const samples = [];
     for (let i = fromI; i < toI; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));

@@ -86,3 +86,22 @@ test('Unit 17 trail shape crescent is registered and not swoop, saw, ridge, or z
   assert.doesNotMatch(gt, /17:\s*'ridge'/);
   assert.doesNotMatch(gt, /17:\s*'zed'/);
 });
+
+test('Unit 17 Frill box covers her hem, and the walker hides when a stone sits at her feet', () => {
+  const T = pack().themes[17];
+  // Wide stop 1 is at her feet; the box must reach far enough left that a
+  // generous hit test treats that stone as on Frill, so the walker hides.
+  assert.ok(T.frillWide[0] <= 56, 'frillWide left edge covers the ice beside her');
+  assert.ok(T.frillWide[1] <= 26);
+  assert.ok(T.frillWide[2] >= 99);
+  assert.ok(T.frillWide[3] >= 96);
+  assert.ok(T.frillPhone[0] <= 50);
+  assert.ok(T.frillPhone[3] >= 96);
+  assert.match(gt, /if \(frill && boxHit\(stones\[i\], frill, 8\)\) return null;/);
+  assert.match(gt, /if \(!p\) \{ marker.style.visibility = 'hidden'; return; \}/);
+});
+
+test('Unit 17 service worker cache is bumped', () => {
+  const sw = read('sw.js');
+  assert.match(sw, /const CACHE = 'ir-20261205u17c';/);
+});
