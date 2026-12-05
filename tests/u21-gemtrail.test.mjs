@@ -105,7 +105,7 @@ test('Unit 21 rainbow bells use the home map rainbow stops in the trail and on t
 
 test('Unit 21 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261206pub1';/);
+  assert.match(sw, /const CACHE = 'ir-20261206zl1';/);
   assert.ok(sw.includes('"./data_gt_u21.js"') && sw.includes('"./data_u21.js"'));
 });
 

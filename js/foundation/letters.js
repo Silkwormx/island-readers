@@ -940,7 +940,7 @@
     k: [{ src: 'foundation/img/letters/k_kiko_kite.jpg', name: 'kite' }, { src: 'foundation/img/objects/key.jpg', name: 'key' }],
     h: [{ src: 'foundation/img/letters/h_hana_hat.jpg', name: 'hat' }, { src: 'foundation/img/objects/hen.jpg', name: 'hen' }],
     r: [{ src: 'foundation/img/letters/r_ruri_robin.jpg', name: 'robin' }, { src: 'foundation/img/objects/rat.jpg', name: 'rat' }],
-    l: [{ src: 'foundation/img/letters/l_lili_lily.jpg', name: 'lily' }, { src: 'foundation/img/objects/leaf.jpg', name: 'leaf' }],
+    l: [{ src: 'foundation/img/objects/lily.jpg', name: 'lily' }, { src: 'foundation/img/objects/leaf.jpg', name: 'leaf' }],
     w: [{ src: 'foundation/img/letters/w_wawa_wave.jpg', name: 'wave' }, { src: 'foundation/img/objects/web.jpg', name: 'web' }],
     j: [
       { src: 'foundation/img/objects/jam.jpg', name: 'jam', word: 'jam' },
