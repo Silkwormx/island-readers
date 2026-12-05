@@ -89,7 +89,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261205f0b'/);
+  assert.match(sw, /const CACHE = 'ir-20261205f0c'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -138,4 +138,23 @@ test('Foundations lines are spoken by the shared builder and the engine exposes 
   vm.runInNewContext(read('js/gtlines.js'), { window: gl });
   const key = (t) => t.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
   for (const l of lines) if (/foundations|change m to s|this is the letter m|who sat at a mat/i.test(l)) assert.ok(gl.IR_GT_LINES[key(l)], 'clip for ' + l);
+});
+
+test('r2: each team card is one painted scene of that team\'s letter creatures; e is the elephant', () => {
+  const js = read('data_gt_u0.js');
+  for (let n = 1; n <= 7; n++) {
+    assert.ok(exists('img/f0-team' + n + '.webp'), 'team ' + n + ' scene');
+    assert.ok(sw.includes('"./img/f0-team' + n + '.webp"'), 'sw caches team ' + n);
+    assert.ok(js.includes("g" + n + ": 'img/f0-team" + n + ".webp'"), 'card ' + n + ' uses its scene');
+    assert.ok(!exists('img/f0-card-team' + n + '.webp'), 'old strip of tiles is gone');
+  }
+  assert.ok(exists('foundation/img/letters/e_ellie_elephant.jpg'));
+  assert.ok(sw.includes('"./foundation/img/letters/e_ellie_elephant.jpg"'));
+  const prog = JSON.parse(read('foundation/data/program.json'));
+  const e = JSON.stringify(prog).match(/"art":"img\/letters\/e_[a-z_]+\.jpg"/g) || [];
+  assert.ok(e.includes('"art":"img/letters/e_ellie_elephant.jpg"'));
+  assert.ok(!e.some((x) => /e_egg/.test(x)), 'the e letter no longer shows the egg');
+  assert.doesNotMatch(read("js/foundation/letters.js"), /letters\/e_elephant\.jpg/);
+  assert.match(read('js/unitlanding.js'), /0: 'center 66%'/);
+  assert.match(read('foundationtrail.css'), /gt-u0\[data-view="map"\] \.u11t-top \.acttitle/);
 });

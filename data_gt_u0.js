@@ -121,7 +121,7 @@
     practice: SOUNDS.map((id) => ({ id: 'f' + id, title: OLD_TITLE[id], href: '#/foundation/letters/g1/play/' + id })),
     story: STORY
   };
-  const TEAM_ART = { g1: 'img/f01_p04.webp', g2: 'img/f0-card-team2.webp', g3: 'img/f0-card-team3.webp', g4: 'img/f0-card-team4.webp', g5: 'img/f0-card-team5.webp', g6: 'img/f0-card-team6.webp', g7: 'img/f0-card-team7.webp' };
+  const TEAM_ART = { g1: 'img/f0-team1.webp', g2: 'img/f0-team2.webp', g3: 'img/f0-team3.webp', g4: 'img/f0-team4.webp', g5: 'img/f0-team5.webp', g6: 'img/f0-team6.webp', g7: 'img/f0-team7.webp' };
   const SLIDES = (g) => '#/foundation/slides/' + g;
 
   const SPOKEN = ['Foundations. Learn the letters.', 'Change one letter.', 'Tap the letter it starts with.'];

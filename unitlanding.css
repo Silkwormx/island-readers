@@ -167,3 +167,9 @@
   .unitlanding .ul-card,.unitlanding .ul-strip,.unitlanding .ul-pill{transition:transform .12s ease}
   .unitlanding .ul-card:active,.unitlanding .ul-strip:active,.unitlanding .ul-pill:active{transform:translateY(2px)}
 }
+
+/* IR-35 r2: the Foundations banner is a crowd of letter creatures, so on laptops it gets a taller band than a unit scene
+   (the ribbon still sits on the bottom edge). */
+@media (min-width: 801px) {
+  .unitlanding.ul-u0 .ul-scene{aspect-ratio:16/5.6;max-height:58vh}
+}

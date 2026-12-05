@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205f0b';
+const CACHE = 'ir-20261205f0c';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -7501,15 +7501,17 @@ const ASSETS = [
  "./data_gt_u0.js",
  "./foundationtrail.css",
  "./img/f0-bell.webp",
- "./img/f0-card-team2.webp",
- "./img/f0-card-team3.webp",
- "./img/f0-card-team4.webp",
- "./img/f0-card-team5.webp",
- "./img/f0-card-team6.webp",
- "./img/f0-card-team7.webp",
  "./img/f0-cheer-phone.webp",
  "./img/f0-cheer.webp",
  "./img/f0-hero.webp",
+ "./img/f0-team1.webp",
+ "./img/f0-team2.webp",
+ "./img/f0-team3.webp",
+ "./img/f0-team4.webp",
+ "./img/f0-team5.webp",
+ "./img/f0-team6.webp",
+ "./img/f0-team7.webp",
+ "./foundation/img/letters/e_ellie_elephant.jpg",
  "./img/f0-trail-phone.webp",
  "./img/f0-trail-wide.webp",
  "./img/f01_p01.webp",
