@@ -363,7 +363,9 @@
       practice: SOUNDS.map((id) => ({ id: 'f' + id, title: OLD_TITLE[id], href: '#/foundation/letters/' + S.g + '/play/' + id })),
       story: S.story.map((t, i) => PG(S.n, i + 1, t)),
       theme: {
-        wide: 'img/f0' + S.n + '-trail-wide.webp', phone: 'img/f0' + S.n + '-trail-phone.webp', trail: S.trail, path: S.path,
+        wide: 'img/f0' + S.n + '-trail-wide.webp', phone: 'img/f0' + S.n + '-trail-phone.webp',
+        cheer: 'img/f0' + S.n + '-cheer.webp', cheerPhone: 'img/f0' + S.n + '-cheer-phone.webp',
+        trail: S.trail, path: S.path,
         frillWide: null, frillPhone: null, scenery: [], intro: 'Team ' + S.n + '. ' + S.label.split(' ').join(', ') + '. Tap Start.'
       }
     };

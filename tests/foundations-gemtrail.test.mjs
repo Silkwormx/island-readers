@@ -89,7 +89,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261205f0m'/);
+  assert.match(sw, /const CACHE = 'ir-20261205f0n'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -159,4 +159,26 @@ test('r2: each team card is one painted scene of that team\'s letter creatures; 
   assert.match(read('js/unitlanding.js'), /SCENE_POS_PHONE = \{ 0: 'center 50%'/);
   assert.match(read('unitlanding.css'), /ul-u0 \.ul-scene\{aspect-ratio:16\/7\.6/);
   assert.match(read('foundationtrail.css'), /gt-u0\[data-view="map"\] \.u11t-top \.acttitle/);
+});
+
+test('each Foundations team has its own cheer art of that team\'s letters', () => {
+  const P = pack();
+  assert.equal(P.lessons.length, 7, 'all seven teams are on the gem trail');
+  const T0 = P.themes[0];
+  assert.equal(T0.cheer, 'img/f0-cheer.webp');
+  assert.equal(T0.cheerPhone, 'img/f0-cheer-phone.webp');
+  assert.ok(exists(T0.cheer) && exists(T0.cheerPhone));
+  const seen = new Set([T0.cheer, T0.cheerPhone]);
+  P.lessons.slice(1).forEach((L) => {
+    assert.ok(L.theme && L.theme.cheer && L.theme.cheerPhone, L.key + ' has its own cheer');
+    assert.ok(exists(L.theme.cheer), L.theme.cheer);
+    assert.ok(exists(L.theme.cheerPhone), L.theme.cheerPhone);
+    assert.notEqual(L.theme.cheer, T0.cheer, L.key + ' does not reuse Team 1 cheer');
+    assert.notEqual(L.theme.cheerPhone, T0.cheerPhone, L.key + ' does not reuse Team 1 cheerPhone');
+    assert.ok(!seen.has(L.theme.cheer), L.key + ' cheer is unique');
+    seen.add(L.theme.cheer);
+    seen.add(L.theme.cheerPhone);
+    assert.ok(sw.includes('"./' + L.theme.cheer + '"'), 'sw caches ' + L.theme.cheer);
+    assert.ok(sw.includes('"./' + L.theme.cheerPhone + '"'), 'sw caches ' + L.theme.cheerPhone);
+  });
 });
