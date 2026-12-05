@@ -130,16 +130,16 @@
         "paint": "img/u11pics/paint.webp",
         "hay": "img/u11pics/hay.webp",
         "bay": "img/u11pics/bay.webp",
-        "desk": "img/u2pics/desk.webp",
-        "dish": "img/u3pics/dish.webp",
-        "rock": "img/u3pics/rock.webp",
-        "doll": "img/u1pics/doll.webp",
-        "plug": "img/u2pics/plug.webp",
-        "lamp": "img/u2pics/lamp.webp",
-        "ship": "img/u3pics/ship.webp",
+        "pig": "img/u1pics/pig.webp",
+        "drum": "img/u2pics/drum.webp",
+        "gift": "img/u2pics/gift.webp",
         "sock": "img/u3pics/sock.webp",
-        "mop": "img/u1pics/mop.webp",
-        "plum": "img/u2pics/plum.webp"
+        "bell": "img/u1pics/bell.webp",
+        "crib": "img/u2pics/crib.webp",
+        "mask": "img/u2pics/mask.webp",
+        "cat": "img/u1pics/cat.webp",
+        "plum": "img/u2pics/plum.webp",
+        "tent": "img/u2pics/tent.webp"
        },
        "rounds": [
         {
@@ -149,8 +149,8 @@
          ],
          "choices": [
           "rain",
-          "desk",
-          "dish"
+          "pig",
+          "drum"
          ],
          "label": "/ā/"
         },
@@ -161,8 +161,8 @@
          ],
          "choices": [
           "train",
-          "rock",
-          "doll"
+          "gift",
+          "sock"
          ],
          "label": "/ā/"
         },
@@ -173,8 +173,8 @@
          ],
          "choices": [
           "paint",
-          "plug",
-          "lamp"
+          "bell",
+          "crib"
          ],
          "label": "/ā/"
         },
@@ -185,8 +185,8 @@
          ],
          "choices": [
           "hay",
-          "ship",
-          "sock"
+          "mask",
+          "cat"
          ],
          "label": "/ā/"
         },
@@ -197,8 +197,8 @@
          ],
          "choices": [
           "bay",
-          "mop",
-          "plum"
+          "plum",
+          "tent"
          ],
          "label": "/ā/"
         }
@@ -684,16 +684,16 @@
         "leaf": "img/u11pics/leaf.webp",
         "beach": "img/u11pics/beach.webp",
         "tea": "img/u11pics/tea.webp",
-        "gift": "img/u2pics/gift.webp",
-        "bath": "img/u3pics/bath.webp",
-        "cat": "img/u1pics/cat.webp",
-        "hill": "img/u1pics/hill.webp",
-        "crab": "img/u2pics/crab.webp",
-        "nest": "img/u2pics/nest.webp",
-        "fish": "img/u3pics/fish.webp",
+        "doll": "img/u1pics/doll.webp",
+        "frog": "img/u2pics/frog.webp",
+        "belt": "img/u2pics/belt.webp",
         "clock": "img/u3pics/clock.webp",
-        "pig": "img/u1pics/pig.webp",
-        "sled": "img/u2pics/sled.webp"
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp",
+        "sled": "img/u2pics/sled.webp",
+        "lamp": "img/u2pics/lamp.webp"
        },
        "rounds": [
         {
@@ -703,8 +703,8 @@
          ],
          "choices": [
           "bee",
-          "gift",
-          "bath"
+          "doll",
+          "frog"
          ],
          "label": "/ē/"
         },
@@ -715,8 +715,8 @@
          ],
          "choices": [
           "tree",
-          "cat",
-          "hill"
+          "belt",
+          "clock"
          ],
          "label": "/ē/"
         },
@@ -727,8 +727,8 @@
          ],
          "choices": [
           "key",
-          "crab",
-          "nest"
+          "flag",
+          "dress"
          ],
          "label": "/ē/"
         },
@@ -740,7 +740,7 @@
          "choices": [
           "leaf",
           "fish",
-          "clock"
+          "cap"
          ],
          "label": "/ē/"
         },
@@ -751,8 +751,8 @@
          ],
          "choices": [
           "beach",
-          "pig",
-          "sled"
+          "sled",
+          "lamp"
          ],
          "label": "/ē/"
         }
