@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261205f0g';
+const CACHE = 'ir-20261205f0h';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -7523,7 +7523,43 @@ const ASSETS = [
  "./img/f0pics/sat.webp",
  "./img/f0pics/tam.webp",
  "./js/foundation/recorded.js",
- "./js/foundation/trail.js"
+ "./js/foundation/trail.js",
+ "./foundation/img/story/single-pin.jpg",
+ "./foundation/img/story/single-fin.jpg",
+ "./foundation/img/story/single-pan.jpg",
+ "./img/f0pics/nap.webp",
+ "./img/f0pics/tin.webp",
+ "./img/f0pics/sip.webp",
+ "./img/f0pics/pam.webp",
+ "./img/f0pics/tim.webp",
+ "./img/f0pics/nan.webp",
+ "./img/f0pics/net.webp",
+ "./img/f0pics/insect.webp",
+ "./foundation/img/objects/pen.jpg",
+ "./foundation/img/objects/pup.jpg",
+ "./foundation/img/letters/p_puku_pufferfish.jpg",
+ "./foundation/img/mouths/mouth_p.jpg",
+ "./foundation/img/story/allit-p-pigs.jpg",
+ "./img/f0allit/p2.webp",
+ "./foundation/img/letters/f_fumi_fish.jpg",
+ "./foundation/img/mouths/mouth_f.jpg",
+ "./foundation/img/story/allit-f-fish.jpg",
+ "./img/f0allit/f2.webp",
+ "./foundation/img/letters/i_iggy_insect.jpg",
+ "./foundation/img/mouths/mouth_i.jpg",
+ "./foundation/img/story/allit-i-insects.jpg",
+ "./img/f0allit/i2.webp",
+ "./foundation/img/letters/n_nobu_noodle.jpg",
+ "./foundation/img/mouths/mouth_n.jpg",
+ "./foundation/img/story/allit-n-newts.jpg",
+ "./img/f0allit/n2.webp",
+ "./img/f02_p01.webp",
+ "./img/f02_p02.webp",
+ "./img/f02_p03.webp",
+ "./img/f02_p04.webp",
+ "./img/f02-trail-wide.webp",
+ "./img/f02-trail-phone.webp",
+ "./foundation/img/letters/team1_together.png"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);

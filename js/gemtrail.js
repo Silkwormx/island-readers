@@ -243,7 +243,13 @@
     return 'Read the word. Tap its blend.';
   }
   function lessonOf(key) { return PACK.lessons.filter((x) => x.key === key)[0]; }
-  function themeOf(L) { return THEMES[L.unit]; }
+  /* IR-35: a lesson can lay its own scenery and trail shape over its unit's theme (each Foundations team has its own). */
+  const LTHEME = {};
+  function themeOf(L) {
+    const T = THEMES[L.unit];
+    if (!L || !L.theme || !T) return T;
+    return LTHEME[L.key] || (LTHEME[L.key] = Object.assign({}, T, L.theme));
+  }
   function lessonsIn(u) { return PACK.lessons.filter((x) => x.unit === u); }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
 

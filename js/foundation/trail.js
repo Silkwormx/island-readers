@@ -69,7 +69,7 @@
             h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
           h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
-        play = () => Snd.play(pg.ln.say);
+        play = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
       }
       view.setReplay(play);
       Promise.resolve(play()).then(() => { if (view.scr.ok()) view.glowNext(); });
