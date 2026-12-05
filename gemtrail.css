@@ -821,29 +821,30 @@
 }
 
 /* Practice Build-a-Word and other tile banks: same letter-then-number stack,
-   so the classroom numbers cannot sit on the chunks. Scoped so Units 7-9
-   sentence boards can still line the number up beside the word. */
-.nkstep .bank > .tile,
-.nkstep .slot > .tile,
-.u123step .bank > .tile,
-.u123step .slot > .tile,
-.u5step .activity:not(.sentact) .bank > .tile,
-.u5step .activity:not(.sentact) .slot > .tile,
-.u6step .activity:not(.sentact) .bank > .tile,
-.u6step .activity:not(.sentact) .slot > .tile{
+   so the classroom numbers cannot sit on the chunks. Includes the Unit 4.1
+   ng lesson screen (plain .lessonscreen). Scoped so Units 7-9 sentence
+   boards can still line the number up beside the word. */
+.lessonscreen .activity:not(.sentact) .bank > .tile,
+.lessonscreen .activity:not(.sentact) .slot > .tile{
   flex-direction:column-reverse!important;
   align-items:center;
   justify-content:center;
   gap:.15rem;
   overflow:visible;
   height:auto!important;
+  max-height:none!important;
   min-height:4.8rem;
-  padding:.35rem .6rem .45rem!important
+  padding:.35rem .6rem .55rem!important;
+  align-self:center
 }
-.nkstep .tile .irnum,
-.u123step .tile .irnum,
-.u5step .activity:not(.sentact) .tile .irnum,
-.u6step .activity:not(.sentact) .tile .irnum{
+@media (min-width:900px){
+  .lessonscreen .activity:not(.sentact) .bank > .tile,
+  .lessonscreen .activity:not(.sentact) .slot > .tile{
+    min-height:6.6rem;
+    padding:.45rem .7rem .65rem!important
+  }
+}
+.lessonscreen .activity:not(.sentact) .tile .irnum{
   position:static!important;
   left:auto!important;
   top:auto!important;
