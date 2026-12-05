@@ -14,6 +14,12 @@
      older Units 1 to 3 lists (library, skills, practice) do not change. */
   const P4 = window.IR_DATA_U4;
   const PACK = { units: Object.assign({}, P123.units, P4 ? P4.units : {}), lessons: P123.lessons.concat(P4 ? P4.lessons : []) };
+  /* Units 5 and up (IR-30) join the same engine as data packs: each data_gt_uN.js pushes
+     { units, lessons, themes, ask, kind, songs, teach, review } onto window.IR_GT_PACKS. */
+  const PACKS = (window.IR_GT_PACKS || []).slice();
+  PACKS.forEach((p) => { Object.assign(PACK.units, p.units || {}); PACK.lessons = PACK.lessons.concat(p.lessons || []); });
+  const PACK_UNITS = {};
+  PACKS.forEach((p) => Object.keys(p.themes || {}).forEach((u) => { PACK_UNITS[u] = p; }));
   const { h, icon, shuffle, Snd } = IR;
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
@@ -99,6 +105,7 @@
       intro: 'Unit 4. Glued sounds. Tap Start.'
     }
   };
+  PACKS.forEach((p) => Object.assign(THEMES, p.themes || {}));
   const LESSON_UNIT = {};
   PACK.lessons.forEach((L) => { if (THEMES[L.unit]) LESSON_UNIT[L.key] = L.unit; });
   const KIND = { u11: 'short a', u12: 'short i and short o', u13: 'short u and short e', u14: 'floss', u21: 'l-blend', u22: 'r-blend', u23: 's-blend', u24: 'ending blend', u31: 'sh, ch, and th', u32: 'ck and wh', u41: 'glued sound', u42: 'glued sound' };
@@ -149,6 +156,7 @@
       { q: 'What did Frill light?', line: 'Frill lit the lamp. They sat on a log and had a plum.', choices: ['lamp', 'plant', 'gift'], answer: 'lamp' }
     ]
   };
+  PACKS.forEach((p) => { Object.assign(KIND, p.kind || {}); Object.assign(ASK, p.ask || {}); });
   const NGHEAR_LINE = 'Do you hear this sound?';
   const BLEND_LINE = 'Blend the sounds. Tap the picture.';
   const STOPS = [
@@ -198,6 +206,16 @@
     if (L && L.key === 'u14') {
       return [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1));
     }
+    if (L && L.routine) {
+      /* IR-30 lesson routine: direct instruction, the song stop with two sound games, word games,
+         story, questions, fill in the blank. A lesson can swap a word game (routine.swap: { chain: 'yesno' }). */
+      const R = L.routine;
+      return songStopFor(L, R.paBeats || ['pa1', 'pa2'], R.songName).map((st) => {
+        const to = R.swap && R.swap[st.id];
+        if (!to) return st;
+        return { id: to, name: (R.names && R.names[to]) || st.name, beats: [to] };
+      });
+    }
     return STOPS.map(function (s) { return Object.assign({ beats: [s.id] }, s); });
   }
   function stopName(L, i) {
@@ -206,9 +224,10 @@
     const list = stopsOf(L);
     const T = themeOf(L);
     const id = list[i] ? list[i].id : '';
-    return (T && T.stopNames && T.stopNames[id]) || (list[i] ? list[i].name : '');
+    return (L.stopNames && L.stopNames[id]) || (T && T.stopNames && T.stopNames[id]) || (list[i] ? list[i].name : '');
   }
   function sortPrompt(L) {
+    if (L.sortPrompt) return L.sortPrompt;
     if (L.focusKind === 'vowel') return 'Read the word. Tap its vowel.';
     if (L.focusKind === 'floss') return 'Read the word. Is it a floss word?';
     if (L.focusKind === 'digraph') return 'Read the word. Tap its digraph.';
@@ -255,8 +274,27 @@
       for (const f of list) if (bare.length > f.length && bare.slice(-f.length) === f) return [bare.length - f.length, bare.length];
       return null;
     }
+    if (L.focusKind === 'vce') { const mk = vceMarks(s, L); return mk ? [mk[0], mk[1] + 1] : null; }
+    if (L.focusKind === 'suffix') {
+      const bare = s.replace(/[^a-z]+$/, '');
+      for (const f of list) if (bare.length > f.length + 1 && bare.slice(-f.length) === f && (!L.focusWords || L.focusWords.indexOf(bare) >= 0)) return [bare.length - f.length, bare.length];
+      return null;
+    }
+    if (L.focusKind === 'syllable') {
+      const sp = (L.syl || {})[s.replace(/[^a-z]/g, '')];
+      return sp ? [0, sp[0].length] : null;
+    }
+    if (L.focusKind === 'tricky') { const bare = s.replace(/[^a-z]/g, ''); return (L.focusWords || []).indexOf(bare) >= 0 ? [0, bare.length] : null; }
     for (const f of list) { const i = s.indexOf(f); if (i >= 0) return [i, i + f.length]; }
     return null;
+  }
+  /* Silent e: the vowel and the final e light up, the consonant between them stays dark (c-a-k-e). */
+  function vceMarks(s, L) {
+    const bare = String(s).toLowerCase().replace(/[^a-z]/g, '');
+    if (L.focusWords && L.focusWords.indexOf(bare) < 0) return null;
+    const m = /([aeiou])([b-df-hj-np-tv-z])e(s|d)?$/.exec(bare);
+    if (!m || bare.length < 3) return null;
+    return [m.index, m.index + 2];
   }
   function wordNode(text, L, opts) {
     const hearts = heartsFor(L);
@@ -277,6 +315,17 @@
       const sp = focusSpan(bare, L);
       if (!sp) { box.append(tok); return; }
       const core = tok.slice(lead.length, lead.length + bare.length);
+      if (L.focusKind === 'vce') {
+        const mk = vceMarks(bare, L);
+        box.append(lead + core.slice(0, mk[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core[mk[0]]), core.slice(mk[0] + 1, mk[1]),
+          h('span', { class: 'gt-chunk gt-silente', style: 'color:' + FOCUS }, core[mk[1]]), core.slice(mk[1] + 1) + tok.slice(lead.length + bare.length));
+        return;
+      }
+      if (L.focusKind === 'syllable') {
+        /* Two-part words: the first part is colored, the second stays dark, so the split shows. */
+        box.append(lead, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(0, sp[1])), h('span', { class: 'gt-syl2' }, core.slice(sp[1])), tok.slice(lead.length + bare.length));
+        return;
+      }
       box.append(lead + core.slice(0, sp[0]), h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, core.slice(sp[0], sp[1])),
         core.slice(sp[1]) + tok.slice(lead.length + bare.length));
     });
@@ -429,6 +478,7 @@
       { title: 'Slides (PowerPoint)', href: 'teachers/nk/Lesson3.2_nk_Slide_Presentation.pptx' }] }
   };
   function teachOf(u, key) {
+    if (PACK_UNITS[u]) return (PACK_UNITS[u].teach && (PACK_UNITS[u].teach[key] || PACK_UNITS[u].teach.hub)) || { files: [], hideSlides: true };
     if (u === 4) return U4_TEACH[key] || { files: U4_TEACH.u41.files.concat(U4_TEACH.u42.files), hideSlides: true };
     return IR.u123Teach ? IR.u123Teach(u, key) : {};
   }
@@ -1128,6 +1178,7 @@
       marks: groupMarks(['ck', 'wh'], 'ckwh')
     },
   };
+  PACKS.forEach((p) => Object.assign(SONG_REGISTRY, p.songs || {}));
   function songStopFor(L, extraBeats, name) {
     /* meet (direct instruction) first, then ONE song stop that may carry the lesson's ear games, then the rest of the usual stops. */
     return [Object.assign({ beats: ['meet'] }, STOPS[0]), { id: 'song', name: name || 'Sing the song', beats: ['song'].concat(extraBeats || []) }].concat(STOPS.slice(2));
@@ -1266,7 +1317,7 @@
           if (!tok) return;
           if (/^\s+$/.test(tok)) { box.append(tok); return; }
           const word = h('span', { class: 'u11t-lw' });
-          const slash = /\/(?:[aeiouAEIOU]|ng|nk)\//g;
+          const slash = /\/(?:[aeiouAEIOU\u0101\u0113\u012b\u014d\u016b\u0103\u012d\u016d]|[a-z]{2,3})\//g;
           let last = 0;
           let m;
           let hadSlash = false;
@@ -1696,6 +1747,9 @@
       });
     },
 
+    pa1(ctx) { paGame(ctx, (ctx.L.pa || [])[0]); },
+    pa2(ctx) { paGame(ctx, (ctx.L.pa || [])[1]); },
+
     meet(ctx) {
       const L = ctx.L;
       let k = 0;
@@ -1769,7 +1823,7 @@
         function drawTiles() {
           row.innerHTML = '';
           shuffle(parts[step].slice()).forEach((t, n) => {
-            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued') ? 'gt-chunk' : '' }, t));
+            const tile = h('button', { class: 'u11t-choice gt-tile', type: 'button', 'data-w': t, 'aria-label': (n + 1) + '. ' + t }, badge(n + 1), h('span', { class: step === 0 && L.focusKind === 'blend' || step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix') ? 'gt-chunk' : '' }, t));
             tile.addEventListener('click', () => {
               if (locked) return;
               if (t !== parts[step][0]) {
@@ -1784,7 +1838,7 @@
               const slot = slots.children[step];
               slot.textContent = t;
               slot.classList.add('is-in');
-              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued'))) slot.style.color = FOCUS;
+              if ((step === 0 && L.focusKind === 'blend') || (step === 1 && (L.focusKind === 'endblend' || L.focusKind === 'glued' || L.focusKind === 'suffix'))) slot.style.color = FOCUS;
               step++;
               if (step < 2) { drawTiles(); return; }
               locked = true;
@@ -1924,6 +1978,99 @@
       });
     }
   };
+
+  /* ---------- sound games for Units 5 and up (IR-30), all from lesson data ----------
+     yesno: one big picture, "Do you hear /a/?" Yes or No.
+     pick:  hear the parts (words, syllables, or recorded sound clips) while dots light up, tap 1 of 3 pictures.
+     beats: hear the word, tap how many beats (claps) it has.
+     The spoken direction plays only on the first question; a right answer moves on by itself. */
+  function paSay(part) { return /^audio\//.test(part) ? Snd.play(part) : sayText(part); }
+  function paPic(g, w) { const src = (g.pics && g.pics[w]) || ALLPICS[String(w).toLowerCase()]; return src ? h('img', { class: 'u11t-pic u11t-bigpic gt-earpic', src: src, alt: w }) : null; }
+  function paGame(ctx, g) {
+    if (!g) { ctx.next(); return; }
+    const L = ctx.L;
+    const lead = () => sayText(g.line).then(() => (g.clip ? (IR.sleep ? IR.sleep(250) : null) : null)).then(() => (g.clip ? Snd.play(g.clip) : null)).then(() => (IR.sleep ? IR.sleep(300) : null));
+    const label = () => h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, g.label || '');
+    if (g.type === 'yesno') {
+      const items = shuffle(g.items.map((x) => Object.assign({}, x)));
+      playRounds(ctx, {
+        title: g.title, view: 'pa-yesno', items: items,
+        speak(item, first) { return first ? lead().then(() => sayText(item.word)) : sayText(item.word); },
+        after(item) { return sayText(item.word); },
+        hint(item) { return cueWord(item.word); },
+        hintText(item) { return item.answer === 'yes' ? 'Yes, ' + item.word + ' has ' + g.label + '.' : 'No ' + g.label + ' in ' + item.word + '.'; },
+        yesText(item) { return item.answer === 'yes' ? 'Yes! ' + item.word : 'Right, no ' + g.label + ' in ' + item.word + '.'; },
+        render(item, status, hit) {
+          const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-w': 'yes', 'aria-label': '1. Yes' }, badge(1), 'Yes');
+          const no = h('button', { class: 'u11t-no', type: 'button', 'data-w': 'no', 'aria-label': '2. No' }, badge(2), 'No');
+          yes.addEventListener('click', () => hit(item.answer === 'yes', yes));
+          no.addEventListener('click', () => hit(item.answer === 'no', no));
+          return h('div', { class: 'u11t-card gt-earcard' }, paPic(g, item.word),
+            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.word), 'Hear the word'),
+              h('p', { class: 'u11t-prompt' }, g.pre || 'Do you hear ', label(), g.post || '?')),
+            h('div', { class: 'u11t-yn' }, yes, no));
+        }
+      });
+      return;
+    }
+    if (g.type === 'beats') {
+      const items = shuffle(g.items.map((x) => Object.assign({}, x, { answer: String(x.n) })));
+      const clap = (n) => h('span', { class: 'gt-claps', 'aria-hidden': 'true' }, ...Array.from({ length: n }, () => h('i', { class: 'gt-clap' })));
+      playRounds(ctx, {
+        title: g.title, view: 'pa-beats', items: items,
+        speak(item, first) { return first ? lead().then(() => sayText(item.word)) : sayText(item.word); },
+        after(item) { return sayText(item.word); },
+        hint(item) { return cueWord(item.word); },
+        hintText(item) { return item.word + ' has ' + item.n + (item.n === 1 ? ' beat.' : ' beats.'); },
+        yesText(item) { return 'Yes! ' + item.word + ', ' + item.n + (item.n === 1 ? ' beat.' : ' beats.'); },
+        render(item, status, hit) {
+          const row = h('div', { class: 'u11t-yn gt-beatrow' });
+          (g.counts || [1, 2, 3]).forEach((n, k) => {
+            const b = h('button', { class: 'u11t-choice gt-beatbtn', type: 'button', 'data-w': String(n), 'aria-label': (k + 1) + '. ' + n + (n === 1 ? ' beat' : ' beats') }, badge(k + 1), h('b', { class: 'gt-beatn' }, String(n)), clap(n));
+            b.addEventListener('click', () => hit(String(n) === item.answer, b));
+            row.append(b);
+          });
+          return h('div', { class: 'u11t-card gt-earcard' }, paPic(g, item.word),
+            h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.word), 'Hear the word'), h('p', { class: 'u11t-prompt' }, g.prompt || 'How many beats?')),
+            row);
+        }
+      });
+      return;
+    }
+    /* pick */
+    const rounds = g.rounds.map((r) => Object.assign({}, r, { choices: shuffle(r.choices.slice()) }));
+    let dotsEl = null;
+    function sayParts(item) {
+      const dots = dotsEl ? Array.from(dotsEl.children) : [];
+      dots.forEach((d) => d.classList.remove('is-on'));
+      let p = Promise.resolve();
+      item.say.forEach((x, n) => {
+        p = p.then(() => { if (dots[n]) dots[n].classList.add('is-on'); return whenDone(paSay(x), 1800); }).then(() => (IR.sleep ? IR.sleep(g.gap || 420) : null));
+      });
+      return p;
+    }
+    playRounds(ctx, {
+      title: g.title, view: 'pa-pick', items: rounds,
+      speak(item, first) { return first ? sayText(g.line).then(() => sayParts(item)) : sayParts(item); },
+      after(item) { return sayText(item.answer); },
+      hint(item) { return sayParts(item).then(() => sayText(item.answer)); },
+      hintText(item) { return item.answer; },
+      yesText(item) { return 'Yes! ' + item.answer; },
+      render(item, status, hit) {
+        dotsEl = item.say.length > 1 ? h('div', { class: 'gt-sounddots', 'aria-hidden': 'true' }, ...item.say.map(() => h('i', { class: 'gt-sounddot' }))) : null;
+        const row = h('div', { class: 'u11t-choices u11t-sort u11t-askrow gt-picrow' });
+        item.choices.forEach((w, n) => {
+          const b = h('button', { class: 'u11t-choice u11t-sortbtn gt-picchoice', type: 'button', 'data-n': String(n + 1), 'data-w': w, 'aria-label': (n + 1) + '. ' + w },
+            badge(n + 1), h('img', { class: 'u11t-pic', src: (g.pics && g.pics[w]) || ALLPICS[w], alt: '' }));
+          b.addEventListener('click', () => hit(w === item.answer, b));
+          row.append(b);
+        });
+        return h('div', { class: 'u11t-card gt-earcard' },
+          h('div', { class: 'u11t-ask' }, speakerBtn(() => sayParts(item), 'Hear it again'), h('p', { class: 'u11t-prompt' }, g.prompt || 'Tap the picture.')),
+          dotsEl, row);
+      }
+    });
+  }
 
   /* ---------- story: each page reads itself once, then waits for Next. No motion on the page. ---------- */
   function readStory(app, L, backHash, onDone, onBack, mode) {
@@ -2139,6 +2286,7 @@
     let games = steps ? steps.steps.filter((s) => s.group === 'activities').map((s) => ({ id: s.id, title: s.title, href: base(L) + '/practice/' + s.id, min: 3 })) : [];
     /* Unit 4: the games already built for ng (#/lesson/N) and nk (#/nk/id) stay here. */
     if (L.key === 'u41') games = (IR.LESSONS || []).map((x, n) => ({ id: x.id, title: x.title, href: '#/lesson/' + (n + 1), min: 3 })).filter((x) => x.id !== 'intro' && x.id !== 'listen');
+    if (L.practice) games = L.practice.map((x) => ({ id: x.id, title: x.title, href: x.href, min: x.min || 3 }));
     if (L.key === 'u42') games = ((IR.nk && IR.nk.steps) || []).filter((x) => x.group === 'activities' || x.group === 'extra').map((x) => ({ id: x.id, title: x.title, href: '#/nk/' + x.id, min: 3 }));
     const tabs = h('div', { class: 'gt-lessontabs' });
     lessonsIn(L.unit).forEach((x) => {
@@ -2185,6 +2333,8 @@
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
+      (L.pa || []).forEach((g) => { if (g && g.line) out.add(g.line); });
+      if (L.sortPrompt) out.add(L.sortPrompt);
     });
     return Array.from(out);
   }
@@ -2226,34 +2376,40 @@
     const SCENE = { u41: 'img/pick_ng.webp', u42: 'img/pick_nk.webp' };
     const lessons = lessonsIn(u).map((L) => ({
       n: L.n, key: L.key,
-      title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : L.name,
+      title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : (L.cardTitle || L.name),
       href: '#/u' + u + '/' + L.key,
       img: IR.pickerScene[L.key] || SCENE[L.key],
       alt: L.storyTitle || L.name,
       note: L.storyTitle || '',
       done: gemsOf(L).length, total: STOPS.length
     }));
-    IR.unitLanding(app, { unit: u, name: T.name, lessons: lessons, review: '#/u' + u + '/review', teach: teachOf(u, 'hub'), cls: u === 4 ? 'u4lessons gt-u4' : '' });
+    const pk = PACK_UNITS[u];
+    IR.unitLanding(app, { unit: u, name: T.name, lessons: lessons, review: pk ? pk.review : '#/u' + u + '/review', teach: teachOf(u, 'hub'), cls: u === 4 ? 'u4lessons gt-u4' : 'gt-u' + u });
   }
   function unit4Hub(app) { unitLandingFor(app, 4); }
 
   /* Unit 4 has no older u-route, so the gem trail answers #/u4 itself (js/screens.js calls this first). */
   function route4(hash, app) {
-    const m = /^#\/u4(?:\/(.*))?$/.exec(hash);
+    const m = /^#\/u(\d+)(?:\/(.*))?$/.exec(hash);
     if (!m) return false;
-    const rest = (m[1] || '').replace(/\/$/, '');
-    if (!rest) { unit4Hub(app); return true; }
-    if (rest === 'review') { location.replace('#/review3'); return true; }
-    const lm = /^(u4\d)(?:\/(.*))?$/.exec(rest);
+    const u = parseInt(m[1], 10);
+    /* Unit 4, and every unit that has a gem trail data pack (Units 5 and up, IR-30). */
+    if (u !== 4 && !PACK_UNITS[u]) return false;
+    const rest = (m[2] || '').replace(/\/$/, '');
+    if (!rest) { unitLandingFor(app, u); return true; }
+    if (rest === 'review') { if (u === 4) { location.replace('#/review3'); return true; } return false; }
+    const lm = new RegExp('^(u' + u + '\\d)(?:/(.*))?$').exec(rest);
     const L = lm ? lessonOf(lm[1]) : null;
     if (!L) return false;
     const sub = lm[2] || '';
     if (sub === 'read') { readStory(app, L, base(L)); return true; }
+    if (u !== 4 && !IR.gemTrail.wants(L, sub)) return false;
     IR.gemTrail.open(app, L, IR.gemTrail.wants(L, sub) ? sub : '');
     return true;
   }
   IR.unitHrefs = IR.unitHrefs || [];
   if (P4) IR.unitHrefs.push({ units: [4], href: () => '#/u4' });
+  Object.keys(PACK_UNITS).forEach((u) => IR.unitHrefs.push({ units: [parseInt(u, 10)], href: () => '#/u' + u }));
 
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
