@@ -130,16 +130,16 @@
         "hutch": "img/u8pics/hutch.webp",
         "patch": "img/u8pics/patch.webp",
         "ditch": "img/u8pics/ditch.webp",
-        "sock": "img/u3pics/sock.webp",
-        "mop": "img/u1pics/mop.webp",
-        "plum": "img/u2pics/plum.webp",
-        "dress": "img/u2pics/dress.webp",
-        "mask": "img/u2pics/mask.webp",
-        "shell": "img/u3pics/shell.webp",
-        "man": "img/u1pics/man.webp",
-        "flag": "img/u2pics/flag.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "doll": "img/u1pics/doll.webp",
         "frog": "img/u2pics/frog.webp",
-        "gift": "img/u2pics/gift.webp"
+        "belt": "img/u2pics/belt.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp"
        },
        "rounds": [
         {
@@ -149,8 +149,8 @@
          ],
          "choices": [
           "witch",
-          "sock",
-          "mop"
+          "crab",
+          "nest"
          ],
          "label": "/ch/"
         },
@@ -161,8 +161,8 @@
          ],
          "choices": [
           "patch",
-          "plum",
-          "dress"
+          "doll",
+          "frog"
          ],
          "label": "/ch/"
         },
@@ -173,8 +173,8 @@
          ],
          "choices": [
           "hutch",
-          "mask",
-          "shell"
+          "belt",
+          "clock"
          ],
          "label": "/ch/"
         },
@@ -185,8 +185,8 @@
          ],
          "choices": [
           "switch",
-          "man",
-          "flag"
+          "flag",
+          "dress"
          ],
          "label": "/ch/"
         },
@@ -197,8 +197,8 @@
          ],
          "choices": [
           "ditch",
-          "frog",
-          "gift"
+          "fish",
+          "cap"
          ],
          "label": "/ch/"
         }
@@ -677,16 +677,16 @@
         "wedge": "img/u8pics/wedge.webp",
         "fudge": "img/u8pics/fudge.webp",
         "judge": "img/u8pics/judge.webp",
-        "clock": "img/u3pics/clock.webp",
-        "pig": "img/u1pics/pig.webp",
-        "sled": "img/u2pics/sled.webp",
-        "tent": "img/u2pics/tent.webp",
-        "raft": "img/u2pics/raft.webp",
-        "duck": "img/u3pics/duck.webp",
-        "map": "img/u1pics/map.webp",
-        "slug": "img/u2pics/slug.webp",
+        "drum": "img/u2pics/drum.webp",
+        "gift": "img/u2pics/gift.webp",
+        "sock": "img/u3pics/sock.webp",
+        "bell": "img/u1pics/bell.webp",
         "crib": "img/u2pics/crib.webp",
-        "belt": "img/u2pics/belt.webp"
+        "mask": "img/u2pics/mask.webp",
+        "cat": "img/u1pics/cat.webp",
+        "plum": "img/u2pics/plum.webp",
+        "tent": "img/u2pics/tent.webp",
+        "bath": "img/u3pics/bath.webp"
        },
        "rounds": [
         {
@@ -696,8 +696,8 @@
          ],
          "choices": [
           "bridge",
-          "clock",
-          "pig"
+          "drum",
+          "gift"
          ],
          "label": "/j/"
         },
@@ -708,8 +708,8 @@
          ],
          "choices": [
           "fudge",
-          "sled",
-          "tent"
+          "sock",
+          "bell"
          ],
          "label": "/j/"
         },
@@ -720,8 +720,8 @@
          ],
          "choices": [
           "judge",
-          "raft",
-          "duck"
+          "crib",
+          "mask"
          ],
          "label": "/j/"
         },
@@ -732,8 +732,8 @@
          ],
          "choices": [
           "wedge",
-          "map",
-          "slug"
+          "cat",
+          "plum"
          ],
          "label": "/j/"
         },
@@ -744,8 +744,8 @@
          ],
          "choices": [
           "badge",
-          "crib",
-          "belt"
+          "tent",
+          "bath"
          ],
          "label": "/j/"
         }
@@ -1232,16 +1232,16 @@
         "bolt": "img/u8pics/bolt.webp",
         "post": "img/u8pics/post.webp",
         "blind": "img/u8pics/blind.webp",
-        "rock": "img/u3pics/rock.webp",
-        "doll": "img/u1pics/doll.webp",
-        "plug": "img/u2pics/plug.webp",
-        "lamp": "img/u2pics/lamp.webp",
-        "ship": "img/u3pics/ship.webp",
-        "sock": "img/u3pics/sock.webp",
-        "mop": "img/u1pics/mop.webp",
-        "plum": "img/u2pics/plum.webp",
+        "frog": "img/u2pics/frog.webp",
+        "belt": "img/u2pics/belt.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
         "dress": "img/u2pics/dress.webp",
-        "mask": "img/u2pics/mask.webp"
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp",
+        "sled": "img/u2pics/sled.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "shell": "img/u3pics/shell.webp"
        },
        "rounds": [
         {
@@ -1251,8 +1251,8 @@
          ],
          "choices": [
           "colt",
-          "rock",
-          "doll"
+          "frog",
+          "belt"
          ],
          "label": "/ōlt/"
         },
@@ -1263,8 +1263,8 @@
          ],
          "choices": [
           "child",
-          "plug",
-          "lamp"
+          "clock",
+          "flag"
          ],
          "label": "/īld/"
         },
@@ -1275,8 +1275,8 @@
          ],
          "choices": [
           "post",
-          "ship",
-          "sock"
+          "dress",
+          "fish"
          ],
          "label": "/ōst/"
         },
@@ -1287,8 +1287,8 @@
          ],
          "choices": [
           "gold",
-          "mop",
-          "plum"
+          "cap",
+          "sled"
          ],
          "label": "/ōld/"
         },
@@ -1299,8 +1299,8 @@
          ],
          "choices": [
           "bolt",
-          "dress",
-          "mask"
+          "lamp",
+          "shell"
          ],
          "label": "/ōlt/"
         }
