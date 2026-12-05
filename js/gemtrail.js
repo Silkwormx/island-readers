@@ -627,11 +627,14 @@
       wide: [[68,90],[52,92],[36,90],[20,88],[8,76],[22,62],[40,66],[58,60],[67,50],[46,44]] },
     lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
       wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
+    /* IR-39 Unit 16: a mountain-ridge switchback that zigzags up to the green bells. Not the Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
+    ridge: { label: 'mountain ridge switchback, zigzags up to the bells', phone: [[12,94],[34,90],[58,92],[80,84],[60,74],[32,68],[50,60],[74,52],[48,40],[58,28]],
+      wide: [[12,90],[40,86],[68,90],[82,76],[60,64],[32,68],[18,54],[42,46],[70,42],[56,28]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     zed: { label: 'big Z: across, a long diagonal back, across again', phone: [[12,92],[48,93],[86,89],[66,80],[44,72],[22,64],[12,52],[36,50],[62,54],[44,38]],
       wide: [[8,90],[27,91],[46,90],[64,84],[50,72],[34,64],[16,56],[26,44],[46,42],[64,48]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 16: 'ridge' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
