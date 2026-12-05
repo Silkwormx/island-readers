@@ -42,7 +42,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u8g_p_u81_m1",
        "word": "match",
        "chips": [
@@ -50,11 +49,10 @@
         "match"
        ],
        "cap": "Mat, match. Tch is a new sound at the end.",
-       "text": "I do. Mat. Match. At the end of match, the three letters t c h work together as one sound. Mat, match."
+       "text": "Mat. Match. At the end of match, the three letters t c h work together as one sound. Mat, match."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u8g_p_u81_m2",
        "big": "tch",
        "mouth": "foundation/img/mouths/mouth_j.jpg",
@@ -65,11 +63,10 @@
         "hutch"
        ],
        "cap": "Round your lips and push out a quick puff.",
-       "text": "We do. Round your lips and push the air out in a quick puff. Say the words with me. Catch, hatch, ditch, hutch."
+       "text": "Round your lips and push the air out in a quick puff. Say the words with me. Catch, hatch, ditch, hutch."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u8g_p_u81_m3",
        "word": "much",
        "chips": [
@@ -79,7 +76,7 @@
         "which"
        ],
        "cap": "A few words use just ch. Learn them.",
-       "text": "We do. A few words end with just c h. Much. Such. Rich. Which. We know them by heart."
+       "text": "A few words end with just c h. Much. Such. Rich. Which. We know them by heart."
       }
      ],
      "pa": [
@@ -587,7 +584,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u8g_p_u82_m1",
        "word": "badge",
        "chips": [
@@ -595,11 +591,10 @@
         "badge"
        ],
        "cap": "Bad, badge. Dge is a new sound at the end.",
-       "text": "I do. Bad. Badge. At the end of badge, the three letters d g e work together as one sound. The e is silent. Bad, badge."
+       "text": "Bad. Badge. At the end of badge, the three letters d g e work together as one sound. The e is silent. Bad, badge."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u8g_p_u82_m2",
        "big": "dge",
        "mouth": "foundation/img/mouths/mouth_j.jpg",
@@ -610,11 +605,10 @@
         "wedge"
        ],
        "cap": "Round your lips and turn your voice on.",
-       "text": "We do. Round your lips and turn your voice on. Say the words with me. Edge, ledge, hedge, wedge."
+       "text": "Round your lips and turn your voice on. Say the words with me. Edge, ledge, hedge, wedge."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u8g_p_u82_m3",
        "word": "bridge",
        "chips": [
@@ -624,7 +618,7 @@
         "judge"
        ],
        "cap": "A short vowel, then dge. Read them with me.",
-       "text": "We do. Bridge. Fridge. Fudge. Judge. A short vowel, then d g e. Read them with me."
+       "text": "Bridge. Fridge. Fudge. Judge. A short vowel, then d g e. Read them with me."
       }
      ],
      "pa": [
@@ -1146,7 +1140,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u8g_p_u83_m1",
        "word": "wild",
        "chips": [
@@ -1154,11 +1147,10 @@
         "wild"
        ],
        "cap": "will, wild. The i says its name.",
-       "text": "I do. Will has a short i. Wild has the letters i l d, so the i says its name. Will, wild."
+       "text": "Will has a short i. Wild has the letters i l d, so the i says its name. Will, wild."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u8g_p_u83_m2",
        "big": "ild ind",
        "mouth": "foundation/img/mouths/mouth_i.jpg",
@@ -1169,11 +1161,10 @@
         "find"
        ],
        "cap": "Smile wide. The i says its name.",
-       "text": "We do. Smile wide. The i says its name. Say the words with me. Child, mild, kind, find."
+       "text": "Smile wide. The i says its name. Say the words with me. Child, mild, kind, find."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u8g_p_u83_m3",
        "big": "old olt ost",
        "mouth": "foundation/img/mouths/mouth_o.jpg",
@@ -1184,7 +1175,7 @@
         "most"
        ],
        "cap": "Make your mouth round. The o says its name.",
-       "text": "We do. Make your mouth round. The o says its name. Say the words with me. Gold, cold, colt, most."
+       "text": "Make your mouth round. The o says its name. Say the words with me. Gold, cold, colt, most."
       }
      ],
      "pa": [

@@ -1026,9 +1026,15 @@
       const sideEl = trail.closest('.skyhome').querySelector('.homeside');
       const fixed = sideEl && getComputedStyle(sideEl).position === 'fixed';
       const limit = fixed ? sideEl.getBoundingClientRect().top : window.innerHeight;
-      /* The third laptop sign sits on the underside. Leave room for it and its shadow so it stays on the first screen. */
+      /* The third laptop sign sits on the underside. Leave room for it and its shadow so it stays on the first screen.
+         Use the trail's unshifted top. A late lazy-load (Unit 13 and later) re-runs this while the map is scrolled;
+         counting the scrolled top used to inflate avail, stretch every island, and drop the sign far below the art. */
       const slack = narrow ? 8 : 16;
-      const room = limit - trail.getBoundingClientRect().top - slack;
+      const screen = trail.closest('.screen');
+      const yScroll = (screen && screen.scrollHeight > screen.clientHeight + 1)
+        ? screen.scrollTop
+        : ((document.scrollingElement && document.scrollingElement.scrollTop) || 0);
+      const room = limit - (trail.getBoundingClientRect().top + yScroll) - slack;
       /* Laptop islands stay the size they have on a 1280x800 screen, even if the window is taller. */
       const avail = Math.max(narrow ? 500 : 540, narrow ? room : Math.min(room, 610));
       let rowH = Math.round((avail - 12) / (narrow ? 3.15 : 3.48));
