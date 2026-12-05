@@ -956,6 +956,8 @@ const ASSETS = [
  "./audio/w_trunk.mp3",
  "./audio/w_wink.mp3",
  "./data_u4.js",
+ "./audio/gt_in_a_flash_the_rabbit_grabs_the_muffin_and_dashes_to_the_cac.mp3",
+ "./audio/gt_where_did_the_rabbit_dash_with_the_muffin.mp3",
  "./audio/snd/syl_bit.mp3",
  "./audio/snd/syl_fin.mp3",
  "./audio/snd/syl_kin.mp3",
