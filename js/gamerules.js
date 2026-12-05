@@ -109,18 +109,26 @@
      Round-skip Back and Next stay off the screen. Correct answers still move on by themselves. */
   /* Keep Next (and Back, once the story has pages) in the bottom bar. Phone story
      screens were hiding Next, and the in-page button sat below the fold. */
+  /* Run after the tap that opened a page, so that same tap cannot start a second copy of a clip (an echo). */
+  IR.afterOpenTap = function (fn) {
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          Promise.resolve(typeof fn === 'function' ? fn() : fn).then(resolve, () => resolve(false));
+        });
+      });
+    });
+  };
   /* Story pages read themselves once when the page opens, at a normal pace, then wait for Next.
-     Pages never turn on their own. If a direction is still talking, the page waits for it to finish. */
+     Pages never turn on their own. Stops any leftover clip, then plays this page once after the opening tap. */
   IR.readPage = function (src) {
     const Snd = IR.Snd;
     const tok = (IR._pageTok = (IR._pageTok || 0) + 1);
-    let waited = 0;
-    const go = () => {
-      if (tok !== IR._pageTok) return;
-      if (Snd.playing && waited < 8000) { waited += 150; setTimeout(go, 150); return; }
-      Snd.play(src);
-    };
-    setTimeout(go, 300);
+    Snd.stop();
+    return IR.afterOpenTap(() => {
+      if (tok !== IR._pageTok) return false;
+      return Snd.play(src).then((ok) => (tok === IR._pageTok ? ok : false), () => false);
+    });
   };
   IR.pinStoryNav = function (onBack) {
     const nav = document.querySelector('.lesson-nav');

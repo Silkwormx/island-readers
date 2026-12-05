@@ -2075,9 +2075,11 @@
         h('p', { class: 'u11t-line' }, wordNode(p.text, L, { sentence: true }))));
       /* Unit 4 pages keep their first recordings (p.audio). */
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
-      const play = () => (IR.readPage ? IR.readPage(src) : Snd.play(src));
-      view.setReplay(play);
-      Promise.resolve(play()).then(() => { if (view.scr.ok()) view.glowNext(); });
+      const play = () => Snd.play(src);
+      view.setReplay(() => { Snd.stop(); return play(); });
+      /* Play once after the opening tap, so that tap cannot start a second copy of the same clip. */
+      const start = IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play()));
+      Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
     function question() {
       const q = ask[i - pages.length];
@@ -2107,8 +2109,9 @@
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
         row), status);
-      view.setReplay(() => sayText(q.q));
-      sayText(q.q);
+      view.setReplay(() => { Snd.stop(); return sayText(q.q); });
+      Snd.stop();
+      (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => { if (view.scr.ok()) sayText(q.q); });
     }
     show();
   }
