@@ -86,11 +86,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like rain?",
-       "label": "rain",
-       "pre": "Does it sound like ",
+       "title": "Hear /ā/?",
+       "label": "/ā/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like rain?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "wait",
@@ -116,77 +116,94 @@
          "word": "plan",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_a.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ā/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "rain": "img/u11pics/rain.webp",
         "train": "img/u11pics/train.webp",
         "paint": "img/u11pics/paint.webp",
         "hay": "img/u11pics/hay.webp",
-        "bay": "img/u11pics/bay.webp"
+        "bay": "img/u11pics/bay.webp",
+        "desk": "img/u2pics/desk.webp",
+        "dish": "img/u3pics/dish.webp",
+        "rock": "img/u3pics/rock.webp",
+        "doll": "img/u1pics/doll.webp",
+        "plug": "img/u2pics/plug.webp",
+        "lamp": "img/u2pics/lamp.webp",
+        "ship": "img/u3pics/ship.webp",
+        "sock": "img/u3pics/sock.webp",
+        "mop": "img/u1pics/mop.webp",
+        "plum": "img/u2pics/plum.webp"
        },
        "rounds": [
         {
          "answer": "rain",
          "say": [
-          "rain"
+          "audio/snd/long_a.mp3"
          ],
          "choices": [
           "rain",
-          "train",
-          "paint"
-         ]
+          "desk",
+          "dish"
+         ],
+         "label": "/ā/"
         },
         {
          "answer": "train",
          "say": [
-          "train"
+          "audio/snd/long_a.mp3"
          ],
          "choices": [
           "train",
-          "paint",
-          "hay"
-         ]
+          "rock",
+          "doll"
+         ],
+         "label": "/ā/"
         },
         {
          "answer": "paint",
          "say": [
-          "paint"
+          "audio/snd/long_a.mp3"
          ],
          "choices": [
           "paint",
-          "hay",
-          "bay"
-         ]
+          "plug",
+          "lamp"
+         ],
+         "label": "/ā/"
         },
         {
          "answer": "hay",
          "say": [
-          "hay"
+          "audio/snd/long_a.mp3"
          ],
          "choices": [
           "hay",
-          "bay",
-          "rain"
-         ]
+          "ship",
+          "sock"
+         ],
+         "label": "/ā/"
         },
         {
          "answer": "bay",
          "say": [
-          "bay"
+          "audio/snd/long_a.mp3"
          ],
          "choices": [
           "bay",
-          "rain",
-          "train"
-         ]
+          "mop",
+          "plum"
+         ],
+         "label": "/ā/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
@@ -622,11 +639,11 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Sounds like bee?",
-       "label": "bee",
-       "pre": "Does it sound like ",
+       "title": "Hear /ē/?",
+       "label": "/ē/",
+       "pre": "Do you hear ",
        "post": "?",
-       "line": "Does it sound like bee?",
+       "line": "Do you hear this sound?",
        "items": [
         {
          "word": "tree",
@@ -652,78 +669,95 @@
          "word": "kit",
          "answer": "no"
         }
-       ]
+       ],
+       "clip": "audio/snd/long_e.mp3"
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "title": "Find the sound",
+       "prompt": "Tap the picture with /ē/.",
+       "line": "Tap the picture with this sound.",
        "pics": {
         "bee": "img/u11pics/bee.webp",
         "tree": "img/u11pics/tree.webp",
         "key": "img/u11pics/key.webp",
         "leaf": "img/u11pics/leaf.webp",
         "beach": "img/u11pics/beach.webp",
-        "tea": "img/u11pics/tea.webp"
+        "tea": "img/u11pics/tea.webp",
+        "gift": "img/u2pics/gift.webp",
+        "bath": "img/u3pics/bath.webp",
+        "cat": "img/u1pics/cat.webp",
+        "hill": "img/u1pics/hill.webp",
+        "crab": "img/u2pics/crab.webp",
+        "nest": "img/u2pics/nest.webp",
+        "fish": "img/u3pics/fish.webp",
+        "clock": "img/u3pics/clock.webp",
+        "pig": "img/u1pics/pig.webp",
+        "sled": "img/u2pics/sled.webp"
        },
        "rounds": [
         {
          "answer": "bee",
          "say": [
-          "bee"
+          "audio/snd/long_e.mp3"
          ],
          "choices": [
           "bee",
-          "tree",
-          "key"
-         ]
+          "gift",
+          "bath"
+         ],
+         "label": "/ē/"
         },
         {
          "answer": "tree",
          "say": [
-          "tree"
+          "audio/snd/long_e.mp3"
          ],
          "choices": [
           "tree",
-          "key",
-          "leaf"
-         ]
+          "cat",
+          "hill"
+         ],
+         "label": "/ē/"
         },
         {
          "answer": "key",
          "say": [
-          "key"
+          "audio/snd/long_e.mp3"
          ],
          "choices": [
           "key",
-          "leaf",
-          "beach"
-         ]
+          "crab",
+          "nest"
+         ],
+         "label": "/ē/"
         },
         {
          "answer": "leaf",
          "say": [
-          "leaf"
+          "audio/snd/long_e.mp3"
          ],
          "choices": [
           "leaf",
-          "beach",
-          "tea"
-         ]
+          "fish",
+          "clock"
+         ],
+         "label": "/ē/"
         },
         {
          "answer": "beach",
          "say": [
-          "beach"
+          "audio/snd/long_e.mp3"
          ],
          "choices": [
           "beach",
-          "tea",
-          "bee"
-         ]
+          "pig",
+          "sled"
+         ],
+         "label": "/ē/"
         }
-       ]
+       ],
+       "gap": 300
       }
      ],
      "hear": [
