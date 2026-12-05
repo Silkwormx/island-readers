@@ -130,16 +130,16 @@
         "stair": "img/u10pics/stair.webp",
         "pair": "img/u10pics/pair.webp",
         "share": "img/u10pics/share.webp",
-        "fish": "img/u3pics/fish.webp",
-        "clock": "img/u3pics/clock.webp",
-        "pig": "img/u1pics/pig.webp",
-        "sled": "img/u2pics/sled.webp",
+        "sock": "img/u3pics/sock.webp",
+        "bell": "img/u1pics/bell.webp",
+        "crib": "img/u2pics/crib.webp",
+        "mask": "img/u2pics/mask.webp",
+        "cat": "img/u1pics/cat.webp",
+        "plum": "img/u2pics/plum.webp",
         "tent": "img/u2pics/tent.webp",
-        "raft": "img/u2pics/raft.webp",
-        "duck": "img/u3pics/duck.webp",
-        "map": "img/u1pics/map.webp",
-        "slug": "img/u2pics/slug.webp",
-        "crib": "img/u2pics/crib.webp"
+        "bath": "img/u3pics/bath.webp",
+        "mop": "img/u1pics/mop.webp",
+        "crab": "img/u2pics/crab.webp"
        },
        "rounds": [
         {
@@ -149,8 +149,8 @@
          ],
          "choices": [
           "chair",
-          "fish",
-          "clock"
+          "sock",
+          "bell"
          ],
          "label": "/air/"
         },
@@ -161,8 +161,8 @@
          ],
          "choices": [
           "hair",
-          "pig",
-          "sled"
+          "crib",
+          "mask"
          ],
          "label": "/air/"
         },
@@ -173,8 +173,8 @@
          ],
          "choices": [
           "stair",
-          "tent",
-          "raft"
+          "cat",
+          "plum"
          ],
          "label": "/air/"
         },
@@ -185,8 +185,8 @@
          ],
          "choices": [
           "pair",
-          "duck",
-          "map"
+          "tent",
+          "bath"
          ],
          "label": "/air/"
         },
@@ -197,8 +197,8 @@
          ],
          "choices": [
           "share",
-          "slug",
-          "crib"
+          "mop",
+          "crab"
          ],
          "label": "/air/"
         }
@@ -676,14 +676,14 @@
         "gear": "img/u10pics/gear.webp",
         "beard": "img/u10pics/beard.webp",
         "year": "img/u10pics/year.webp",
-        "dish": "img/u3pics/dish.webp",
-        "rock": "img/u3pics/rock.webp",
-        "doll": "img/u1pics/doll.webp",
-        "plug": "img/u2pics/plug.webp",
+        "clock": "img/u3pics/clock.webp",
+        "flag": "img/u2pics/flag.webp",
+        "dress": "img/u2pics/dress.webp",
+        "fish": "img/u3pics/fish.webp",
+        "cap": "img/u1pics/cap.webp",
+        "sled": "img/u2pics/sled.webp",
         "lamp": "img/u2pics/lamp.webp",
-        "ship": "img/u3pics/ship.webp",
-        "sock": "img/u3pics/sock.webp",
-        "mop": "img/u1pics/mop.webp"
+        "shell": "img/u3pics/shell.webp"
        },
        "rounds": [
         {
@@ -693,8 +693,8 @@
          ],
          "choices": [
           "gear",
-          "dish",
-          "rock"
+          "clock",
+          "flag"
          ],
          "label": "/ear/"
         },
@@ -705,8 +705,8 @@
          ],
          "choices": [
           "beard",
-          "doll",
-          "plug"
+          "dress",
+          "fish"
          ],
          "label": "/ear/"
         },
@@ -717,8 +717,8 @@
          ],
          "choices": [
           "year",
-          "lamp",
-          "ship"
+          "cap",
+          "sled"
          ],
          "label": "/ear/"
         },
@@ -729,8 +729,8 @@
          ],
          "choices": [
           "ear",
-          "sock",
-          "mop"
+          "lamp",
+          "shell"
          ],
          "label": "/ear/"
         }
