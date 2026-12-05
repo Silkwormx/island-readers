@@ -599,7 +599,7 @@
      "unit": 9,
      "name": "or, ore",
      "cardTitle": "or, ore",
-     "storyTitle": "The Storm at the Shore",
+     "storyTitle": "The Fort and the Snort",
      "blurb": "UFLI r-controlled or and ore: the bossy r changes the o.",
      "routine": {
       "songName": "Sing and hear or and ore"
@@ -965,44 +965,51 @@
      ],
      "sentences": [
       {
-       "text": "I got corn at the store.",
+       "text": "Frill put a torch on the porch.",
        "words": [
-        "I",
-        "got",
-        "corn",
-        "at",
-        "the",
-        "store."
-       ]
-      },
-      {
-       "text": "Does the storm stop?",
-       "words": [
-        "Does",
-        "the",
-        "storm",
-        "stop?"
-       ]
-      },
-      {
-       "text": "Honk the horn for more!",
-       "words": [
-        "Honk",
-        "the",
-        "horn",
-        "for",
-        "more!"
-       ]
-      },
-      {
-       "text": "The torch is on the porch.",
-       "words": [
-        "The",
+        "Frill",
+        "put",
+        "a",
         "torch",
-        "is",
         "on",
         "the",
         "porch."
+       ]
+      },
+      {
+       "text": "At sunset, a storm hit the shore.",
+       "words": [
+        "At",
+        "sunset,",
+        "a",
+        "storm",
+        "hit",
+        "the",
+        "shore."
+       ]
+      },
+      {
+       "text": "But a snort came from the fort!",
+       "words": [
+        "But",
+        "a",
+        "snort",
+        "came",
+        "from",
+        "the",
+        "fort!"
+       ]
+      },
+      {
+       "text": "Mort is the boss of the fort.",
+       "words": [
+        "Mort",
+        "is",
+        "the",
+        "boss",
+        "of",
+        "the",
+        "fort."
        ]
       }
      ],
@@ -1015,7 +1022,7 @@
       }
      ],
      "newWords": [
-      "shore"
+      "Mort"
      ],
      "pics": {
       "corn": "img/u9pics/corn.webp",
@@ -1037,112 +1044,132 @@
      ],
      "story": [
       {
-       "text": "Zip and Frill went to the shore.",
+       "text": "Zip and Frill made a fort on the shore. Frill put a torch on the porch.",
        "words": [
         "Zip",
         "and",
         "Frill",
-        "went",
-        "to",
-        "the",
-        "shore."
-       ],
-       "img": "img/u92_p01.webp",
-       "audio": "audio/u92_s_1.mp3"
-      },
-      {
-       "text": "Frill got corn and a fork from the store.",
-       "words": [
-        "Frill",
-        "got",
-        "corn",
-        "and",
-        "a",
-        "fork",
-        "from",
-        "the",
-        "store."
-       ],
-       "img": "img/u92_p02.webp",
-       "audio": "audio/u92_s_2.mp3"
-      },
-      {
-       "text": "Then a big storm hit the shore. Drip, drip, drop!",
-       "words": [
-        "Then",
-        "a",
-        "big",
-        "storm",
-        "hit",
-        "the",
-        "shore.",
-        "Drip,",
-        "drip,",
-        "drop!"
-       ],
-       "img": "img/u92_p03.webp",
-       "audio": "audio/u92_s_3.mp3"
-      },
-      {
-       "text": "Zip and Frill ran to a fort on the shore.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "ran",
-        "to",
+        "made",
         "a",
         "fort",
         "on",
         "the",
-        "shore."
-       ],
-       "img": "img/u92_p04.webp",
-       "audio": "audio/u92_s_4.mp3"
-      },
-      {
-       "text": "In the fort, they lit a torch and had corn.",
-       "words": [
-        "In",
-        "the",
-        "fort,",
-        "they",
-        "lit",
+        "shore.",
+        "Frill",
+        "put",
         "a",
         "torch",
-        "and",
-        "had",
-        "corn."
+        "on",
+        "the",
+        "porch."
        ],
-       "img": "img/u92_p05.webp",
-       "audio": "audio/u92_s_5.mp3"
+       "img": "img/u92n_p01.webp",
+       "audio": "audio/u92n_s_1.mp3"
       },
       {
-       "text": "Does the storm stop? Yes! The storm is done. Zip and Frill run back to the shore for more fun.",
+       "text": "At sunset, a storm hit the shore. Zip and Frill ran for the fort with a sack of corn.",
        "words": [
-        "Does",
-        "the",
+        "At",
+        "sunset,",
+        "a",
         "storm",
-        "stop?",
-        "Yes!",
+        "hit",
+        "the",
+        "shore.",
+        "Zip",
+        "and",
+        "Frill",
+        "ran",
+        "for",
+        "the",
+        "fort",
+        "with",
+        "a",
+        "sack",
+        "of",
+        "corn."
+       ],
+       "img": "img/u92n_p02.webp",
+       "audio": "audio/u92n_s_2.mp3"
+      },
+      {
+       "text": "But a snort came from the fort!",
+       "words": [
+        "But",
+        "a",
+        "snort",
+        "came",
+        "from",
+        "the",
+        "fort!"
+       ],
+       "img": "img/u92n_p03.webp",
+       "audio": "audio/u92n_s_3.mp3"
+      },
+      {
+       "text": "Zip held up the torch. \"Is it a shark with horns?\" he said.",
+       "words": [
+        "Zip",
+        "held",
+        "up",
+        "the",
+        "torch.",
+        "\"Is",
+        "it",
+        "a",
+        "shark",
+        "with",
+        "horns?\"",
+        "he",
+        "said."
+       ],
+       "img": "img/u92n_p04.webp",
+       "audio": "audio/u92n_s_4.mp3"
+      },
+      {
+       "text": "It was a short dog named Mort. He had his nose in the corn.",
+       "words": [
+        "It",
+        "was",
+        "a",
+        "short",
+        "dog",
+        "named",
+        "Mort.",
+        "He",
+        "had",
+        "his",
+        "nose",
+        "in",
+        "the",
+        "corn."
+       ],
+       "img": "img/u92n_p05.webp",
+       "audio": "audio/u92n_s_5.mp3"
+      },
+      {
+       "text": "The storm is done. Does Mort want to go? Nope. Mort is the boss of the fort.",
+       "words": [
         "The",
         "storm",
         "is",
         "done.",
-        "Zip",
-        "and",
-        "Frill",
-        "run",
-        "back",
+        "Does",
+        "Mort",
+        "want",
         "to",
+        "go?",
+        "Nope.",
+        "Mort",
+        "is",
         "the",
-        "shore",
-        "for",
-        "more",
-        "fun."
+        "boss",
+        "of",
+        "the",
+        "fort."
        ],
-       "img": "img/u92_p06.webp",
-       "audio": "audio/u92_s_6.mp3"
+       "img": "img/u92n_p06.webp",
+       "audio": "audio/u92n_s_6.mp3"
       }
      ]
     },
@@ -1701,7 +1728,7 @@
      "unit": 9,
      "name": "ir, ur, and er",
      "cardTitle": "ir, ur, and er",
-     "storyTitle": "The Bird and the Worm",
+     "storyTitle": "The Worm Who Could Surf",
      "blurb": "UFLI r-controlled ir, ur, er, and wor: different spellings, one sound.",
      "routine": {
       "songName": "Sing and hear ir, ur, er"
@@ -2074,45 +2101,49 @@
      ],
      "sentences": [
       {
-       "text": "The bird can chirp.",
+       "text": "The bird sat on a birch.",
        "words": [
         "The",
         "bird",
-        "can",
-        "chirp."
+        "sat",
+        "on",
+        "a",
+        "birch."
        ]
       },
       {
-       "text": "The girl has a red shirt.",
+       "text": "The worm hopped on a bit of bark.",
        "words": [
         "The",
-        "girl",
-        "has",
-        "a",
-        "red",
-        "shirt."
-       ]
-      },
-      {
-       "text": "I heard the worm in the dirt.",
-       "words": [
-        "I",
-        "heard",
-        "the",
         "worm",
-        "in",
-        "the",
-        "dirt."
+        "hopped",
+        "on",
+        "a",
+        "bit",
+        "of",
+        "bark."
        ]
       },
       {
-       "text": "Turn left at the church.",
+       "text": "It got up and surfed!",
        "words": [
-        "Turn",
-        "left",
-        "at",
+        "It",
+        "got",
+        "up",
+        "and",
+        "surfed!"
+       ]
+      },
+      {
+       "text": "Zip wants to learn from the worm.",
+       "words": [
+        "Zip",
+        "wants",
+        "to",
+        "learn",
+        "from",
         "the",
-        "church."
+        "worm."
        ]
       }
      ],
@@ -2147,113 +2178,128 @@
      ],
      "story": [
       {
-       "text": "A small bird sat on a birch.",
+       "text": "A bird sat on a birch. The bird wanted a worm for lunch.",
        "words": [
         "A",
-        "small",
         "bird",
         "sat",
         "on",
         "a",
-        "birch."
-       ],
-       "img": "img/u94_p01.webp",
-       "audio": "audio/u94_s_1.mp3"
-      },
-      {
-       "text": "The bird spots a worm in the dirt.",
-       "words": [
+        "birch.",
         "The",
         "bird",
-        "spots",
+        "wanted",
         "a",
         "worm",
-        "in",
-        "the",
-        "dirt."
+        "for",
+        "lunch."
        ],
-       "img": "img/u94_p02.webp",
-       "audio": "audio/u94_s_2.mp3"
+       "img": "img/u94n_p01.webp",
+       "audio": "audio/u94n_s_1.mp3"
       },
       {
-       "text": "The worm curls up and digs fast in the dirt.",
+       "text": "The worm heard the bird. It did not curl up. It had a plan.",
        "words": [
         "The",
         "worm",
-        "curls",
-        "up",
-        "and",
-        "digs",
-        "fast",
-        "in",
-        "the",
-        "dirt."
-       ],
-       "img": "img/u94_p03.webp",
-       "audio": "audio/u94_s_3.mp3"
-      },
-      {
-       "text": "Zip and Frill heard the bird chirp, chirp, chirp.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
         "heard",
         "the",
-        "bird",
-        "chirp,",
-        "chirp,",
-        "chirp."
-       ],
-       "img": "img/u94_p04.webp",
-       "audio": "audio/u94_s_4.mp3"
-      },
-      {
-       "text": "Frill gets a cup of corn for the bird. The bird pecks the corn first.",
-       "words": [
-        "Frill",
-        "gets",
-        "a",
-        "cup",
-        "of",
-        "corn",
-        "for",
-        "the",
         "bird.",
-        "The",
-        "bird",
-        "pecks",
-        "the",
-        "corn",
-        "first."
+        "It",
+        "did",
+        "not",
+        "curl",
+        "up.",
+        "It",
+        "had",
+        "a",
+        "plan."
        ],
-       "img": "img/u94_p05.webp",
-       "audio": "audio/u94_s_5.mp3"
+       "img": "img/u94n_p02.webp",
+       "audio": "audio/u94n_s_2.mp3"
       },
       {
-       "text": "The worm is safe in the dirt. Zip and Frill twirl in the sun. What a fun morning!",
+       "text": "The worm hopped on a bit of bark and slid to the surf.",
        "words": [
         "The",
         "worm",
-        "is",
-        "safe",
-        "in",
-        "the",
-        "dirt.",
-        "Zip",
-        "and",
-        "Frill",
-        "twirl",
-        "in",
-        "the",
-        "sun.",
-        "What",
+        "hopped",
+        "on",
         "a",
-        "fun",
-        "morning!"
+        "bit",
+        "of",
+        "bark",
+        "and",
+        "slid",
+        "to",
+        "the",
+        "surf."
        ],
-       "img": "img/u94_p06.webp",
-       "audio": "audio/u94_s_6.mp3"
+       "img": "img/u94n_p03.webp",
+       "audio": "audio/u94n_s_3.mp3"
+      },
+      {
+       "text": "A big wave came. The worm got up on the bark and surfed!",
+       "words": [
+        "A",
+        "big",
+        "wave",
+        "came.",
+        "The",
+        "worm",
+        "got",
+        "up",
+        "on",
+        "the",
+        "bark",
+        "and",
+        "surfed!"
+       ],
+       "img": "img/u94n_p04.webp",
+       "audio": "audio/u94n_s_4.mp3"
+      },
+      {
+       "text": "The bird dipped in. Splash! It got wet, but no worm.",
+       "words": [
+        "The",
+        "bird",
+        "dipped",
+        "in.",
+        "Splash!",
+        "It",
+        "got",
+        "wet,",
+        "but",
+        "no",
+        "worm."
+       ],
+       "img": "img/u94n_p05.webp",
+       "audio": "audio/u94n_s_5.mp3"
+      },
+      {
+       "text": "\"I heard of surf dogs, but not surf worms!\" said Frill. Zip wants to learn from the worm.",
+       "words": [
+        "\"I",
+        "heard",
+        "of",
+        "surf",
+        "dogs,",
+        "but",
+        "not",
+        "surf",
+        "worms!\"",
+        "said",
+        "Frill.",
+        "Zip",
+        "wants",
+        "to",
+        "learn",
+        "from",
+        "the",
+        "worm."
+       ],
+       "img": "img/u94n_p06.webp",
+       "audio": "audio/u94n_s_6.mp3"
       }
      ]
     }
@@ -2797,24 +2843,24 @@
     ],
     "u92": [
      {
-      "q": "What did Frill get at the store?",
-      "line": "Frill got corn and a fork from the store.",
+      "q": "What did Frill put on the porch?",
+      "line": "Frill put a torch on the porch.",
       "choices": [
-       "corn",
        "torch",
-       "horn"
+       "horn",
+       "fork"
       ],
-      "answer": "corn"
+      "answer": "torch"
      },
      {
-      "q": "Where did Zip and Frill run?",
-      "line": "Zip and Frill ran to a fort on the shore.",
+      "q": "What did Mort have his nose in?",
+      "line": "He had his nose in the corn.",
       "choices": [
-       "fort",
-       "torch",
-       "cork"
+       "corn",
+       "cork",
+       "core"
       ],
-      "answer": "fort"
+      "answer": "corn"
      }
     ],
     "u93": [
@@ -2841,24 +2887,24 @@
     ],
     "u94": [
      {
-      "q": "What sat on a birch?",
-      "line": "A small bird sat on a birch.",
+      "q": "Who wanted the worm for lunch?",
+      "line": "The bird wanted a worm for lunch.",
       "choices": [
        "bird",
-       "worm",
+       "shark",
        "girl"
       ],
       "answer": "bird"
      },
      {
-      "q": "What did the bird spot in the dirt?",
-      "line": "The bird spots a worm in the dirt.",
+      "q": "What did the worm do on the wave?",
+      "line": "The worm got up on the bark and surfed!",
       "choices": [
-       "worm",
-       "shirt",
-       "church"
+       "surf",
+       "stir",
+       "curl"
       ],
-      "answer": "worm"
+      "answer": "surf"
      }
     ]
    },
