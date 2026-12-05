@@ -507,6 +507,18 @@
     if (u === 4) return U4_TEACH[key] || { files: U4_TEACH.u41.files.concat(U4_TEACH.u42.files), hideSlides: true };
     return IR.u123Teach ? IR.u123Teach(u, key) : {};
   }
+  /* Same fallback the unit home uses (IR.unitTeach). Packs often omit teach, which left the
+     trail Printables pill in the Coming soon style. At 1100px and up that style is washed out. */
+  function planTeach(u, key) {
+    const own = teachOf(u, key);
+    if (own && (own.slides || (own.files && own.files.length))) return own;
+    const ext = IR.unitTeach && IR.unitTeach[u];
+    if (ext) {
+      const fromExt = ext(key);
+      if (fromExt && (fromExt.slides || (fromExt.files && fromExt.files.length))) return fromExt;
+    }
+    return own || {};
+  }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
   function shell(app, L, o) {
@@ -543,7 +555,12 @@
     });
     const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
-    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4)) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teachOf(L.unit, L.key))));
+    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
+      const plan = planTeach(L.unit, L.key);
+      /* The map stays compact: Printables only. Slides stay on the unit home. */
+      const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
+      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+    }
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
       isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
@@ -644,6 +661,9 @@
     /* IR-39 Unit 15: a long playground-slide swoop, dip then rise to the yellow bells. Not the Unit 14 saw or Unit 13 Z. */
     swoop: { label: 'playground slide swoop, dip then rise to the bells', phone: [[10,93],[28,90],[48,92],[70,88],[86,78],[78,62],[58,54],[36,58],[22,46],[48,32]],
       wide: [[7,91],[20,84],[34,91],[50,82],[62,88],[70,74],[60,58],[46,52],[36,46],[54,32]] },
+    /* IR-39 Unit 16: a mountain-ridge switchback that zigzags up to the green bells. Not the Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
+    ridge: { label: 'mountain ridge switchback, zigzags up to the bells', phone: [[12,94],[34,90],[58,92],[80,84],[60,74],[32,68],[50,60],[74,52],[48,40],[58,28]],
+      wide: [[12,90],[40,86],[68,90],[82,76],[60,64],[32,68],[18,54],[42,46],[70,42],[56,28]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     /* IR-35 Foundations (unit 0): a lowercase e drawn on the sand: along the crossbar, up and round the top, down the left side and out along the bottom to the sprout bell. */
     eloop: { label: 'lowercase e: crossbar, loop over the top, tail along the bottom', phone: [[24,72],[50,73],[78,71],[84,58],[60,49],[32,50],[12,62],[16,82],[46,91],[80,89]],
@@ -654,7 +674,7 @@
     saw: { label: 'saw teeth: a zigzag of sharp teeth up the clifftop, like the blade of a saw', phone: [[12,94],[32,92],[23,81],[42,79],[33,68],[53,66],[44,55],[64,53],[55,42],[54,28]],
       wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
   };
-  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop' };
+  const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge' };
   function trailName(T) {
     if (T && T.trail) return T.trail;
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
