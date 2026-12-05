@@ -93,14 +93,15 @@
         { type: 'beats', title: 'Count the parts', prompt: 'How many parts?', line: 'How many parts do you hear?', counts: [1, 2],
           pics: pickPics(['rabbit', 'muffin', 'cactus', 'picnic', 'kitten']),
           items: [{ word: 'rabbit', n: 2 }, { word: 'nap', n: 1 }, { word: 'muffin', n: 2 }, { word: 'pen', n: 1 }, { word: 'cactus', n: 2 }, { word: 'picnic', n: 2 }] },
-        { type: 'pick', title: 'Find the picture', prompt: 'Tap the picture you hear.', line: 'Tap the picture you hear.',
-          pics: pickPics(['rabbit', 'kitten', 'muffin', 'napkin', 'basket', 'helmet', 'magnet', 'cactus']),
+        /* IR-30: the parts are heard as two separate syllable clips (audio/snd/syl_*.mp3), then the child blends them. */
+        { type: 'pick', title: 'Put the parts together', prompt: 'Blend the two parts. Tap the picture.', line: 'Hear the two parts. Tap the word they make.', gap: 520,
+          pics: pickPics(['rabbit', 'kitten', 'muffin', 'napkin', 'picnic', 'basket', 'helmet', 'magnet', 'cactus']),
           rounds: [
-            { answer: 'rabbit', say: ['rabbit'], choices: ['rabbit', 'kitten', 'muffin'] },
-            { answer: 'napkin', say: ['napkin'], choices: ['napkin', 'basket', 'helmet'] },
-            { answer: 'magnet', say: ['magnet'], choices: ['magnet', 'cactus', 'rabbit'] },
-            { answer: 'basket', say: ['basket'], choices: ['basket', 'napkin', 'kitten'] },
-            { answer: 'muffin', say: ['muffin'], choices: ['muffin', 'helmet', 'magnet'] }
+            { answer: 'rabbit', say: ['audio/snd/syl_rab.mp3', 'audio/snd/syl_bit.mp3'], choices: ['rabbit', 'kitten', 'muffin'] },
+            { answer: 'napkin', say: ['audio/snd/syl_nap.mp3', 'audio/snd/syl_kin.mp3'], choices: ['napkin', 'basket', 'helmet'] },
+            { answer: 'kitten', say: ['audio/snd/syl_kit.mp3', 'audio/snd/syl_ten.mp3'], choices: ['kitten', 'cactus', 'rabbit'] },
+            { answer: 'picnic', say: ['audio/snd/syl_pic.mp3', 'audio/snd/syl_nic.mp3'], choices: ['picnic', 'napkin', 'magnet'] },
+            { answer: 'muffin', say: ['audio/snd/syl_muf.mp3', 'audio/snd/syl_fin.mp3'], choices: ['muffin', 'helmet', 'picnic'] }
           ] }
       ],
       hear: [
