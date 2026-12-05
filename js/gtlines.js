@@ -174,6 +174,7 @@ window.IR_GT_LINES = {
   'frill winks at zip': 'audio/gt_frill_winks_at_zip.mp3',
   'grab the crab has the drum': 'audio/gt_grab_the_crab_has_the_drum.mp3',
   'great job see you next time': 'audio/gt_great_job_see_you_next_time.mp3',
+  'hear the two parts tap the word they make': 'audio/gt_hear_the_two_parts_tap_the_word_they_make.mp3',
   'hear the two small words tap the big word': 'audio/gt_hear_the_two_small_words_tap_the_big_word.mp3',
   'hop the bug hid in a red cup': 'audio/gt_hop_the_bug_hid_in_a_red_cup.mp3',
   'how many beats do you hear': 'audio/gt_how_many_beats_do_you_hear.mp3',
