@@ -43,7 +43,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u11g_p_u111_m1",
        "word": "rain",
        "chips": [
@@ -51,11 +50,10 @@
         "rain"
        ],
        "cap": "Ran, rain. The team a i says its name: a.",
-       "text": "I do. Ran. Rain. In rain, the letters a i are a team. They say the name of the letter a. Ran, rain."
+       "text": "Ran. Rain. In rain, the letters a i are a team. They say the name of the letter a. Ran, rain."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u11g_p_u111_m2",
        "big": "ai ay",
        "mouth": "foundation/img/mouths/mouth_a.jpg",
@@ -66,11 +64,10 @@
         "play"
        ],
        "cap": "ai in the middle, ay at the end.",
-       "text": "We do. A i is in the middle of a word. A y is at the end. They say the same sound. Say the words with me. Rain, wait, day, play."
+       "text": "A i is in the middle of a word. A y is at the end. They say the same sound. Say the words with me. Rain, wait, day, play."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u11g_p_u111_m3",
        "word": "trail",
        "chips": [
@@ -80,7 +77,7 @@
         "way"
        ],
        "cap": "Read each word with me.",
-       "text": "We do. Read the words with me. Trail. Paint. Stay. Way."
+       "text": "Read the words with me. Trail. Paint. Stay. Way."
       }
      ],
      "pa": [
@@ -604,7 +601,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u11g_p_u112_m1",
        "word": "bee",
        "chips": [
@@ -612,11 +608,10 @@
         "bee"
        ],
        "cap": "Bed, bee. The team e e says its name: e.",
-       "text": "I do. Bed. Bee. In bee, the letters e e are a team. They say the name of the letter e. Bed, bee."
+       "text": "Bed. Bee. In bee, the letters e e are a team. They say the name of the letter e. Bed, bee."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u11g_p_u112_m2",
        "big": "ee ea",
        "mouth": "foundation/img/mouths/mouth_e.jpg",
@@ -627,11 +622,10 @@
         "leaf"
        ],
        "cap": "Smile wide, like for a photo.",
-       "text": "We do. Smile wide, like for a photo. E e and e a often say the same sound. Say the words with me. Bee, tree, beach, leaf."
+       "text": "Smile wide, like for a photo. E e and e a often say the same sound. Say the words with me. Bee, tree, beach, leaf."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u11g_p_u112_m3",
        "word": "key",
        "chips": [
@@ -641,7 +635,7 @@
         "money"
        ],
        "cap": "ey at the end can say e too.",
-       "text": "We do. At the end of some words, e y says the same sound. Key. Donkey. Honey. Money."
+       "text": "At the end of some words, e y says the same sound. Key. Donkey. Honey. Money."
       }
      ],
      "pa": [

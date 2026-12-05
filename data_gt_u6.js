@@ -48,18 +48,18 @@
       stopNames: { meet: 'Meet the endings' },
       focus: ['es', 's'], focusKind: 'suffix', vowels: 'aiou', label: '-s', keyword: 'cats',
       meet: [
-        { who: 'zip', mode: 'I do', audio: 'u6g_p_u61_m1', word: 'cats', chips: ['cat', 'cats'],
+        { who: 'zip', audio: 'u6g_p_u61_m1', word: 'cats', chips: ['cat', 'cats'],
           cap: 'Add s to cat. More than one: cats.',
-          text: 'I do. Here is cat. I add s at the end. Now it means more than one. Cat, cats. The s says this sound.', sounds: [SND('s')] },
-        { who: 'frill', mode: 'We do', audio: 'u6g_p_u61_m2', big: 's', mouth: M('s'), chips: ['hats', 'cups', 'maps', 'packs'],
+          text: 'Here is cat. I add s at the end. Now it means more than one. Cat, cats. The s says this sound.', sounds: [SND('s')] },
+        { who: 'frill', audio: 'u6g_p_u61_m2', big: 's', mouth: M('s'), chips: ['hats', 'cups', 'maps', 'packs'],
           cap: 'Teeth together, let the air hiss.',
-          text: 'We do. Put your teeth together and let the air hiss. Say it with me. Hats, cups, maps, packs.', sounds: [SND('s')] },
-        { who: 'zip', mode: 'We do', audio: 'u6g_p_u61_m3', big: 's', mouth: M('z'), chips: ['bugs', 'dogs', 'hugs', 'pigs'],
+          text: 'Put your teeth together and let the air hiss. Say it with me. Hats, cups, maps, packs.', sounds: [SND('s')] },
+        { who: 'zip', audio: 'u6g_p_u61_m3', big: 's', mouth: M('z'), chips: ['bugs', 'dogs', 'hugs', 'pigs'],
           cap: 'Sometimes the s buzzes. Say it with me.',
-          text: 'We do. Sometimes the s buzzes, like a bee. Say it with me. Bugs, dogs, hugs, pigs.', sounds: [SND('z')] },
-        { who: 'frill', mode: 'I do', audio: 'u6g_p_u61_m4', word: 'boxes', chips: ['box', 'boxes', 'dish', 'dishes'],
+          text: 'Sometimes the s buzzes, like a bee. Say it with me. Bugs, dogs, hugs, pigs.', sounds: [SND('z')] },
+        { who: 'frill', audio: 'u6g_p_u61_m4', word: 'boxes', chips: ['box', 'boxes', 'dish', 'dishes'],
           cap: 'Box and dish already hiss, so add es.',
-          text: 'I do. Box already ends with a hiss, so I add e s. Box, boxes. Dish, dishes. Hear the extra beat.', sounds: [SND('iz')] }
+          text: 'Box already ends with a hiss, so I add e s. Box, boxes. Dish, dishes. Hear the extra beat.', sounds: [SND('iz')] }
       ],
       pa: [
         { type: 'pick', title: 'One or more?', prompt: 'Tap the picture you hear.', line: 'Tap the picture you hear.',
@@ -109,18 +109,18 @@
       stopNames: { meet: 'Meet -ed' },
       focus: ['ed'], focusKind: 'suffix', vowels: 'aiou', label: '-ed', keyword: 'jumped',
       meet: [
-        { who: 'zip', mode: 'I do', audio: 'u6g_p_u62_m1', word: 'jumped', chips: ['jump', 'jumped'],
+        { who: 'zip', audio: 'u6g_p_u62_m1', word: 'jumped', chips: ['jump', 'jumped'],
           cap: 'Add ed to jump. It already happened.',
-          text: 'I do. Here is jump. I add e d at the end. Now it already happened. Jump, jumped. The ed says this sound.', sounds: [SND('t_cut')] },
-        { who: 'frill', mode: 'We do', audio: 'u6g_p_u62_m2', big: 'ed', mouth: M('t'), chips: ['jumped', 'helped', 'packed', 'missed'],
+          text: 'Here is jump. I add e d at the end. Now it already happened. Jump, jumped. The ed says this sound.', sounds: [SND('t_cut')] },
+        { who: 'frill', audio: 'u6g_p_u62_m2', big: 'ed', mouth: M('t'), chips: ['jumped', 'helped', 'packed', 'missed'],
           cap: 'Tongue taps up. A quick sound.',
-          text: 'We do. Tap your tongue up behind your teeth, quick. Say it with me. Jumped, helped, packed, missed.', sounds: [SND('t_cut')] },
-        { who: 'zip', mode: 'We do', audio: 'u6g_p_u62_m3', big: 'ed', mouth: M('d'), chips: ['filled', 'hugged', 'banged', 'rubbed'],
+          text: 'Tap your tongue up behind your teeth, quick. Say it with me. Jumped, helped, packed, missed.', sounds: [SND('t_cut')] },
+        { who: 'zip', audio: 'u6g_p_u62_m3', big: 'ed', mouth: M('d'), chips: ['filled', 'hugged', 'banged', 'rubbed'],
           cap: 'Turn your voice on. Another quick sound.',
-          text: 'We do. Turn your voice on and tap your tongue. Say it with me. Filled, hugged, banged, rubbed.', sounds: [SND('d_cut')] },
-        { who: 'frill', mode: 'We do', audio: 'u6g_p_u62_m4', word: 'landed', chips: ['landed', 'rested', 'melted', 'handed'],
+          text: 'Turn your voice on and tap your tongue. Say it with me. Filled, hugged, banged, rubbed.', sounds: [SND('d_cut')] },
+        { who: 'frill', audio: 'u6g_p_u62_m4', word: 'landed', chips: ['landed', 'rested', 'melted', 'handed'],
           cap: 'After t or d, ed is a whole extra beat.',
-          text: 'We do. After a t or a d, the ending is a whole extra beat. Say it with me. Landed, rested, melted, handed.', sounds: [SND('ed_cut')] }
+          text: 'After a t or a d, the ending is a whole extra beat. Say it with me. Landed, rested, melted, handed.', sounds: [SND('ed_cut')] }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the end', label: '/t/', pre: 'Do you hear ', post: ' at the end?',
@@ -164,15 +164,15 @@
       stopNames: { meet: 'Meet -ing' },
       focus: ['ing'], focusKind: 'suffix', vowels: 'aiou', label: '-ing', keyword: 'hanging',
       meet: [
-        { who: 'frill', mode: 'I do', audio: 'u6g_p_u63_m1', word: 'hanging', chips: ['hang', 'hanging'],
+        { who: 'frill', audio: 'u6g_p_u63_m1', word: 'hanging', chips: ['hang', 'hanging'],
           cap: 'Add ing to hang. It is happening now.',
-          text: 'I do. Here is hang. I add i n g at the end. Now it is happening right now. Hang, hanging. The ending says this sound.', sounds: ['audio/ing.mp3'] },
-        { who: 'zip', mode: 'We do', audio: 'u6g_p_u63_m2', big: 'ing', mouth: 'img/u4-mouth-ng.webp', chips: ['lifting', 'ringing', 'helping', 'jumping'],
+          text: 'Here is hang. I add i n g at the end. Now it is happening right now. Hang, hanging. The ending says this sound.', sounds: ['audio/ing.mp3'] },
+        { who: 'zip', audio: 'u6g_p_u63_m2', big: 'ing', mouth: 'img/u4-mouth-ng.webp', chips: ['lifting', 'ringing', 'helping', 'jumping'],
           cap: 'Hum in your nose. Say it with me.',
-          text: 'We do. Hum in your nose at the end. Say it with me. Lifting, ringing, helping, jumping.', sounds: ['audio/ing.mp3'] },
-        { who: 'frill', mode: 'We do', audio: 'u6g_p_u63_m3', word: 'hanging', chips: ['hangs', 'hanging'],
+          text: 'Hum in your nose at the end. Say it with me. Lifting, ringing, helping, jumping.', sounds: ['audio/ing.mp3'] },
+        { who: 'frill', audio: 'u6g_p_u63_m3', word: 'hanging', chips: ['hangs', 'hanging'],
           cap: 'Hangs and hanging do different jobs.',
-          text: 'We do. Hangs and hanging do different jobs. Hangs ends with s. Hanging ends with i n g. Read them with me.' }
+          text: 'Hangs and hanging do different jobs. Hangs ends with s. Hanging ends with i n g. Read them with me.' }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the end', label: '/ing/', pre: 'Do you hear ', post: ' at the end?',

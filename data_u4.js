@@ -27,7 +27,6 @@ window.IR_DATA_U4 = {
    "meet": [
     {
      "who": "zip",
-     "mode": "I do",
      "audio": "u123_p_u41_m1",
      "word": "king",
      "chips": [
@@ -37,14 +36,13 @@ window.IR_DATA_U4 = {
       "long"
      ],
      "cap": "n and g are glued. Together they say one sound.",
-     "text": "I do. Look at king. The letters n and g are glued together. Together they say this sound.",
+     "text": "Look at king. The letters n and g are glued together. Together they say this sound.",
      "sounds": [
       "audio/ng.mp3"
      ]
     },
     {
      "who": "frill",
-     "mode": "We do",
      "audio": "u123_p_u41_m2",
      "big": "ng",
      "mouth": "img/u4-mouth-ng.webp",
@@ -55,14 +53,13 @@ window.IR_DATA_U4 = {
       "hung"
      ],
      "cap": "Hum it in your nose. Say it with me.",
-     "text": "We do. Put a finger on your nose and hum the sound with me.",
+     "text": "Put a finger on your nose and hum the sound with me.",
      "sounds": [
       "audio/ng.mp3"
      ]
     },
     {
      "who": "zip",
-     "mode": "We do",
      "audio": "u123_p_u41_m3",
      "word": "sing",
      "chips": [
@@ -586,7 +583,6 @@ window.IR_DATA_U4 = {
    "meet": [
     {
      "who": "zip",
-     "mode": "I do",
      "audio": "u123_p_u42_m1",
      "word": "ink",
      "chips": [
@@ -596,7 +592,7 @@ window.IR_DATA_U4 = {
       "wink"
      ],
      "cap": "n and k are glued. Hum, then pop the k.",
-     "text": "I do. Look at ink. The letters n and k are glued together. Together they say this sound.",
+     "text": "Look at ink. The letters n and k are glued together. Together they say this sound.",
      "sounds": [
       "audio/ng.mp3",
       "audio/phonemes/k.mp3"
@@ -604,7 +600,6 @@ window.IR_DATA_U4 = {
     },
     {
      "who": "frill",
-     "mode": "We do",
      "audio": "u123_p_u42_m2",
      "big": "nk",
      "mouth": "img/u4-mouth-nk.webp",
@@ -615,7 +610,7 @@ window.IR_DATA_U4 = {
       "tank"
      ],
      "cap": "Hum in your nose, then pop a little k.",
-     "text": "We do. Hum in your nose, then pop a little k. Say it with me.",
+     "text": "Hum in your nose, then pop a little k. Say it with me.",
      "sounds": [
       "audio/ng.mp3",
       "audio/phonemes/k.mp3"
@@ -623,7 +618,6 @@ window.IR_DATA_U4 = {
     },
     {
      "who": "zip",
-     "mode": "We do",
      "audio": "u123_p_u42_m3",
      "word": "skunk",
      "chips": [

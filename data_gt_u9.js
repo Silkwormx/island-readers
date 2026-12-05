@@ -42,7 +42,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u9g_p_u91_m1",
        "word": "car",
        "mouth": "foundation/img/mouths/mouth_a.jpg",
@@ -51,11 +50,10 @@
         "car"
        ],
        "cap": "Cat, car. The bossy r changes the a.",
-       "text": "I do. Cat. Car. In car, the r is bossy. It changes the sound of the a. Cat, car."
+       "text": "Cat. Car. In car, the r is bossy. It changes the sound of the a. Cat, car."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u9g_p_u91_m2",
        "big": "ar",
        "mouth": "foundation/img/mouths/mouth_a.jpg",
@@ -66,11 +64,10 @@
         "far"
        ],
        "cap": "Open wide, like at the doctor.",
-       "text": "We do. Open your mouth wide, like at the doctor. Say the words with me. Car, jar, star, far."
+       "text": "Open your mouth wide, like at the doctor. Say the words with me. Car, jar, star, far."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u9g_p_u91_m3",
        "word": "farm",
        "chips": [
@@ -80,7 +77,7 @@
         "cart"
        ],
        "cap": "Read each word with me.",
-       "text": "We do. Read the words with me. Farm. Barn. Yarn. Cart."
+       "text": "Read the words with me. Farm. Barn. Yarn. Cart."
       }
      ],
      "pa": [
@@ -618,7 +615,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u9g_p_u92_m1",
        "word": "corn",
        "chips": [
@@ -626,11 +622,10 @@
         "corn"
        ],
        "cap": "Cot, corn. The bossy r changes the o.",
-       "text": "I do. Cot. Corn. The r is bossy again. It changes the sound of the o. Cot, corn."
+       "text": "Cot. Corn. The r is bossy again. It changes the sound of the o. Cot, corn."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u9g_p_u92_m2",
        "big": "or",
        "mouth": "foundation/img/mouths/mouth_o.jpg",
@@ -641,11 +636,10 @@
         "storm"
        ],
        "cap": "Make your mouth round.",
-       "text": "We do. Make your mouth round. Say the words with me. Corn, fork, horn, storm."
+       "text": "Make your mouth round. Say the words with me. Corn, fork, horn, storm."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u9g_p_u92_m3",
        "word": "more",
        "chips": [
@@ -655,7 +649,7 @@
         "snore"
        ],
        "cap": "ore says the same sound. The e is silent.",
-       "text": "We do. O r e says the same sound as o r. The e at the end is silent. More. Store. Shore. Snore."
+       "text": "O r e says the same sound as o r. The e at the end is silent. More. Store. Shore. Snore."
       }
      ],
      "pa": [
@@ -1197,7 +1191,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u9g_p_u93_m1",
        "word": "her",
        "chips": [
@@ -1205,11 +1198,10 @@
         "her"
        ],
        "cap": "He, her. The bossy r changes the e.",
-       "text": "I do. He. Her. The r is bossy again. It changes the sound of the e. He, her."
+       "text": "He. Her. The r is bossy again. It changes the sound of the e. He, her."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u9g_p_u93_m2",
        "big": "er",
        "mouth": "foundation/img/mouths/mouth_r.jpg",
@@ -1220,11 +1212,10 @@
         "perch"
        ],
        "cap": "Curl your tongue back a little.",
-       "text": "We do. Curl your tongue back a little. Say the words with me. Her, fern, herd, perch."
+       "text": "Curl your tongue back a little. Say the words with me. Her, fern, herd, perch."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u9g_p_u93_m3",
        "word": "sister",
        "chips": [
@@ -1234,7 +1225,7 @@
         "hammer"
        ],
        "cap": "At the end of a word, er is very common.",
-       "text": "We do. At the end of a word, e r is very common. Sister. Letter. Butter. Hammer."
+       "text": "At the end of a word, e r is very common. Sister. Letter. Butter. Hammer."
       }
      ],
      "pa": [
@@ -1749,7 +1740,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u9g_p_u94_m1",
        "word": "bird",
        "mouth": "foundation/img/mouths/mouth_r.jpg",
@@ -1758,11 +1748,10 @@
         "bird"
        ],
        "cap": "Bid, bird. Same sound as her.",
-       "text": "I do. Bid. Bird. The r is bossy again. In bird, the i makes the same sound as e r. Bid, bird."
+       "text": "Bid. Bird. The r is bossy again. In bird, the i makes the same sound as e r. Bid, bird."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u9g_p_u94_m2",
        "big": "ir ur",
        "mouth": "foundation/img/mouths/mouth_r.jpg",
@@ -1773,11 +1762,10 @@
         "burn"
        ],
        "cap": "ir, ur, and er all say the same sound.",
-       "text": "We do. I r, u r, and e r all say the same sound. Say the words with me. Girl, shirt, fur, burn."
+       "text": "I r, u r, and e r all say the same sound. Say the words with me. Girl, shirt, fur, burn."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u9g_p_u94_m3",
        "word": "worm",
        "chips": [
@@ -1787,7 +1775,7 @@
         "worst"
        ],
        "cap": "w o r says the same sound too.",
-       "text": "We do. W o r says that sound too. Worm. Word. Work. Worst."
+       "text": "W o r says that sound too. Worm. Word. Work. Worst."
       }
      ],
      "pa": [

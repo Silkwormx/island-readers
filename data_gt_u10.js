@@ -43,7 +43,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u10g_p_u101_m1",
        "word": "fair",
        "chips": [
@@ -51,11 +50,10 @@
         "fair"
        ],
        "cap": "Far, fair. The letters a i r say air.",
-       "text": "I do. Far. Fair. In fair, the letters a i r make a new sound. It sounds like air. Far, fair."
+       "text": "Far. Fair. In fair, the letters a i r make a new sound. It sounds like air. Far, fair."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u10g_p_u101_m2",
        "big": "air",
        "mouth": "foundation/img/mouths/mouth_a.jpg",
@@ -66,11 +64,10 @@
         "stair"
        ],
        "cap": "Open your mouth a little and smile.",
-       "text": "We do. Open your mouth a little and smile. Say the words with me. Fair, hair, chair, stair."
+       "text": "Open your mouth a little and smile. Say the words with me. Fair, hair, chair, stair."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u10g_p_u101_m3",
        "word": "care",
        "chips": [
@@ -80,7 +77,7 @@
         "spare"
        ],
        "cap": "a r e says the same sound. The e is silent.",
-       "text": "We do. A r e says the same sound as a i r. The e at the end is silent. Care. Share. Scare. Spare."
+       "text": "A r e says the same sound as a i r. The e at the end is silent. Care. Share. Scare. Spare."
       }
      ],
      "pa": [
@@ -603,7 +600,6 @@
      "meet": [
       {
        "who": "zip",
-       "mode": "I do",
        "audio": "u10g_p_u102_m1",
        "word": "hear",
        "chips": [
@@ -611,11 +607,10 @@
         "hear"
        ],
        "cap": "He, hear. The letters e a r say ear.",
-       "text": "I do. He. Hear. In hear, the letters e a r work together. It sounds like ear. He, hear."
+       "text": "He. Hear. In hear, the letters e a r work together. It sounds like ear. He, hear."
       },
       {
        "who": "frill",
-       "mode": "We do",
        "audio": "u10g_p_u102_m2",
        "big": "ear",
        "mouth": "foundation/img/mouths/mouth_e.jpg",
@@ -626,11 +621,10 @@
         "fear"
        ],
        "cap": "Smile wide, like for a photo.",
-       "text": "We do. Smile wide, like for a photo. Say the words with me. Hear, near, year, fear."
+       "text": "Smile wide, like for a photo. Say the words with me. Hear, near, year, fear."
       },
       {
        "who": "zip",
-       "mode": "We do",
        "audio": "u10g_p_u102_m3",
        "word": "clear",
        "chips": [
@@ -640,7 +634,7 @@
         "dear"
        ],
        "cap": "Read each word with me.",
-       "text": "We do. Read the words with me. Clear. Gear. Beard. Dear."
+       "text": "Read the words with me. Clear. Gear. Beard. Dear."
       }
      ],
      "pa": [

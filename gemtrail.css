@@ -579,8 +579,7 @@
   .gtrail[data-view="map"] .u11t-top .acttitle{padding-left:11.6rem!important;padding-right:.2rem;font-size:1.05rem!important;line-height:1.2;text-align:center}
 }
 
-/* IR-29 Unit 4 direct instruction: I do / We do tag and the painted mouth picture */
-.gtrail .gt-modetag{display:inline-block;align-self:center;margin:.1rem 0 -.1rem;padding:.12rem .8rem;border-radius:999px;background:var(--bellSoft,#fde8d2);color:var(--bellDark,#7a4413);border:2px solid var(--bell,#f08a1c);font-weight:700;font-size:1rem}
+/* IR-29 Unit 4 direct instruction: the painted mouth picture */
 .gtrail .gt-mouthpic{object-fit:cover}
 
 /* IR-29 universal return button: the "Back to Unit" pill on every game and activity of Units 1 to 4 looks and sits exactly like

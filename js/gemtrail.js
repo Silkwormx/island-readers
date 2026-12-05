@@ -1736,16 +1736,15 @@
           chips.append(b);
         });
         /* Direct instruction (digraph style): the picture, the big letters, a short caption, and model words.
-           Unit 4 adds a painted mouth picture (m.mouth) and I do / We do tags. */
+           Unit 4 adds a painted mouth picture (m.mouth). Zip and Frill teach without announcing I do / We do / You do. */
         const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
         const bigEl = m.big
           ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big))
           : h('p', { class: 'u11t-letter gt-big' + (String(m.word).length > 5 ? ' gt-bigl' : '') }, wordNode(m.word, L));
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (m.mode ? ' gt-hasmode' : '') },
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
           h('div', { class: 'u11t-conceptrow' },
             h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
             h('div', { class: 'gt-meetword' }, picEl, bigEl)),
-          m.mode ? h('span', { class: 'gt-modetag' }, m.mode) : null,
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
         /* The teaching line, then the real recorded sound clips (never a computer voice for a sound). */
