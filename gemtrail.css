@@ -82,9 +82,18 @@
 .gt-stoplabel{position:absolute;top:100%;left:50%;transform:translate(-50%,.35rem);white-space:nowrap;padding:.28rem .6rem .32rem;border-radius:.6rem;
   background:#FFF8E7;border:2px solid var(--bell);font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540;pointer-events:none;overflow:visible;line-height:1.25;z-index:5}
 .gt-end{width:auto;padding:0}
-.gt-end img{width:3.6rem;height:auto;display:block;transform-origin:50% 6%;filter:drop-shadow(0 3px 2px rgba(43,37,64,.35))}
-.gt-end.is-locked img{opacity:.8;filter:saturate(.7) drop-shadow(0 3px 2px rgba(43,37,64,.3))}
-.gt-end.is-open img{animation:gt-ring 2.4s ease-in-out infinite}
+.gt-end > img{width:3.6rem;height:auto;display:block;transform-origin:50% 6%;filter:drop-shadow(0 3px 2px rgba(43,37,64,.35))}
+.gt-end.is-locked > img{opacity:.8;filter:saturate(.7) drop-shadow(0 3px 2px rgba(43,37,64,.3))}
+.gt-end.is-open > img{animation:gt-ring 2.4s ease-in-out infinite}
+.gt-endgem{position:absolute;left:78%;top:62%;width:1.55rem;height:1.55rem;pointer-events:none;z-index:2;box-shadow:0 2px 0 rgba(43,37,64,.25)}
+.gt-endgem.got{width:1.9rem;height:1.9rem;border:0;background:transparent;box-shadow:none}
+.gt-endgem.got img{width:1.9rem;height:1.9rem;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(43,37,64,.4))}
+.gt-end.is-locked .gt-endgem{opacity:.75;filter:saturate(.7)}
+@media (max-width: 430px){
+  .gt-pouch{gap:.16rem;padding:.12rem .3rem}
+  .gt-pouch .u11t-gemslot{width:1.05rem;height:1.05rem}
+  .gt-pouch .u11t-gemslot img{width:.82rem;height:.82rem}
+}
 .gt-scenery{position:absolute;z-index:1;transform:translate(-50%,-100%);height:auto;pointer-events:none;border-radius:.6rem;filter:drop-shadow(0 3px 2px rgba(43,37,64,.3))}
 .gt-sway{transform-origin:50% 100%;animation:gt-sway 4s ease-in-out infinite}
 .gt-scenery.gt-idle{border-radius:0;transform-origin:50% 100%;animation:gt-breathe 3.2s ease-in-out infinite}
