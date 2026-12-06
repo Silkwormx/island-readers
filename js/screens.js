@@ -642,9 +642,9 @@
       }
     });
     const tabs = h('nav', { class: 'hometabs', 'aria-label': 'Places' },
-      aboutDrop, trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
+      trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
       sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
-    /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
+    /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
       IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
@@ -674,7 +674,7 @@
         h('div', { class: 'zfhead' }, h('h2', { class: 'zfline' }, 'Learn to read with Zip and Frill'), readAloudBtn()),
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
-    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
+    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
     if (ledgesHome) standOnTrail(grid, hereUnit, null, null, null, null, null);
     else standOnTrail(grid, hereUnit, zipFig, frillFig, zipImg, frillImg, paintIntoScene);
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
