@@ -57,6 +57,11 @@ test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache',
   assert.ok(exists('img/u14pics/clap.webp'));
   assert.ok(exists('img/f0pics/wind.webp'));
   assert.ok(exists('img/u6pics/sand.webp'));
+  for (const w of ['blot','flip','glad','plan','brim','prop','trip','stop','snap','smell','camp','west']) {
+    const src = 'img/u2pics/' + w + '.webp';
+    assert.ok(exists(src), src);
+    assert.match(gt, new RegExp("src: '" + src + "'"));
+  }
 });
 
 test('Unit 2 song files are 96 kbps mono MP3s with timed lyric lines', () => {
