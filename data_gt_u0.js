@@ -454,6 +454,38 @@
         marks: () => null
       },
       ...SONG2,
+      u02: {
+        src: 'audio/songs/u02.mp3', cutEnd: null, title: 'Cowabunga',
+        letters: ['p', 'f', 'i', 'n'],
+        pics: {
+          pig: { src: 'img/u1pics/pig.webp', alt: 'pig' }, pin: { src: 'foundation/img/story/single-pin.jpg', alt: 'pin' },
+          pan: { src: 'foundation/img/story/single-pan.jpg', alt: 'pan' }, fish: { src: 'img/u3pics/fish.webp', alt: 'fish' },
+          insect: { src: 'img/f0pics/insect.webp', alt: 'insect' }, nest: { src: 'img/u2pics/nest.webp', alt: 'nest' },
+          newt: { src: 'img/u13pics/newt.webp', alt: 'newt' }
+        },
+        lyrics: [
+          { text: 'P says /p/! (/p/!)', at: 2.98, pics: [] },
+          { text: 'F says /f/! (/f/!)', at: 4.30, pics: [] },
+          { text: 'I says /i/! (/i/!)', at: 7.40, pics: [] },
+          { text: 'N says /n/! (/n/!)', at: 9.20, pics: [] },
+          { text: '/p/, /p/, pig! (/p/, /p/, pig!)', at: 10.95, pics: ['pig'] },
+          { text: '/p/, /p/, pin!', at: 12.35, pics: ['pin'] },
+          { text: '/p/, /p/, pan!', at: 13.65, pics: ['pan'] },
+          { text: '/f/, /f/, fish! (/f/, /f/, fish!)', at: 15.00, pics: ['fish'] },
+          { text: 'P says /p/! (/p/!)', at: 17.20, pics: [] },
+          { text: 'F says /f/! (/f/!)', at: 18.55, pics: [] },
+          { text: 'I says /i/! (/i/!)', at: 21.65, pics: [] },
+          { text: 'N says /n/! (/n/!)', at: 23.45, pics: [] },
+          { text: '/i/, /i/, insect! (/i/, /i/, insect!)', at: 25.25, pics: ['insect'] },
+          { text: '/i/, /i/, inchworm! (/i/, /i/, inchworm!)', at: 28.80, pics: [] },
+          { text: '/n/, /n/, nest! (/n/, /n/, nest!)', at: 32.00, pics: ['nest'] },
+          { text: '/n/, /n/, newt! (/n/, /n/, newt!)', at: 35.55, pics: ['newt'] },
+          { text: '/p/, /f/, /i/, /n/!', at: 39.05, pics: [] },
+          { text: 'Now you know them!', at: 41.00, pics: [] },
+          { text: 'Cowabunga!', at: 43.12, pics: [] }
+        ],
+        marks: () => null
+      },
       u04: {
         src: 'audio/songs/u04.mp3', cutEnd: null, title: 'Gee Says Guh',
         letters: ['g', 'b', 'e', 'k'],

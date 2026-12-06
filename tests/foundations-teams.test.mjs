@@ -46,10 +46,11 @@ for (const L of teams) {
     L.story.forEach((p) => files.push(p.img));
     Object.values(L.pics).forEach((f) => files.push(f));
     files.push(L.theme.wide, L.theme.phone);
-    if (L.key === 'u04') {
-      const sg = P.songs.u04;
-      assert.equal(sg.src, 'audio/songs/u04.mp3');
-      assert.equal(sg.title, 'Gee Says Guh');
+    const liveSongs = { u02: 'Cowabunga', u04: 'Gee Says Guh' };
+    if (liveSongs[L.key]) {
+      const sg = P.songs[L.key];
+      assert.equal(sg.src, 'audio/songs/' + L.key + '.mp3');
+      assert.equal(sg.title, liveSongs[L.key]);
       assert.ok(!sg.cover, 'no cover thumbnail next to the letter row');
       files.push(sg.src);
       Object.values(sg.pics).forEach((pic) => files.push(pic.src));

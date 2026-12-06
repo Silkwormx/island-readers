@@ -412,6 +412,7 @@ const ASSETS = [
   "./audio/gt_read_each_word_out_loud_then_tap_its_gong_to_check.mp3",
   "./audio/gt_tap_the_word_you_hear.mp3",
   "./audio/songs/u01.mp3",
+  "./audio/songs/u02.mp3",
   "./audio/songs/u04.mp3",
   "./audio/songs/u11_short_a.mp3",
   "./img/u11-song-cover.jpg",
