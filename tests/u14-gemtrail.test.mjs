@@ -76,7 +76,7 @@ test('Unit 14.2 lyrics, intro and short e use /e/, not Tap Start', () => {
 test('Unit 14 is wired in: scripts, orange theme, the new saw trail, cache bumped', () => {
   assert.match(html, /<script src="data_u14\.js"><\/script>/);
   assert.match(html, /<script src="data_gt_u14\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261207back1'/);
+  assert.match(sw, /const CACHE = 'ir-20261207back2'/);
   for (const f of ['data_u14.js', 'data_gt_u14.js', 'img/u14-trail-wide.webp', 'img/u14-trail-phone.webp', 'img/u14-bell.webp', 'img/u14-hero.webp', 'img/u14pics/saw.webp', 'img/u141-song-cover.jpg', 'img/sky/stops/u14.webp', 'audio/ul_u14.mp3']) {
     assert.ok(exists(f), f);
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
