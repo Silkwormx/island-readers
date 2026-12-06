@@ -984,13 +984,17 @@
   display:inline-flex!important
 }
 
-/* Unit 21 rainbow bells: the next gem and the unit badge use the home map's rainbow (same stops as .trailpin.rainbow). */
-/* list view next gem, and the map's current gem ring, use the rainbow too */
-.gt-u21 .gt-stone.is-next .gt-stone-n{background:conic-gradient(#d93a2b,#f2c21b,#2fa84f,#5fb4ec,#8e3fc9,#d93a2b);border-color:#5a4632;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.gt-u21 .gt-badge{border-color:transparent;background:linear-gradient(#FFF8E7,#FFF8E7) padding-box,linear-gradient(90deg,#d93a2b,#f2c21b,#2fa84f,#5fb4ec,#8e3fc9) border-box}
+/* Unit 21: six solid rainbow-order colors (not a striped bell) on the next gem and the unit badge. */
+.gt-u21 .gt-stone.is-next .gt-stone-n{background:conic-gradient(#d93a2b 0 60deg,#f08a1c 0 120deg,#f2c21b 0 180deg,#2fa84f 0 240deg,#5fb4ec 0 300deg,#8e3fc9 0 360deg);border-color:#5a4632;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.gt-u21 .gt-badge{border-color:transparent;background:linear-gradient(#FFF8E7,#FFF8E7) padding-box,conic-gradient(#d93a2b 0 60deg,#f08a1c 0 120deg,#f2c21b 0 180deg,#2fa84f 0 240deg,#5fb4ec 0 300deg,#8e3fc9 0 360deg) border-box}
+.gt-u21 .gt-badge-bell{width:3.1rem;height:1.45rem}
+.gt-u21 .gt-badge.is-small .gt-badge-bell{width:2.4rem;height:1.15rem}
+.gt-u21 .gt-end > img{width:9.2rem;height:4.6rem;object-fit:contain;opacity:0}
+/* The painted trail already shows the six solid bells on the arch, so the clickable marker stays invisible on top of them. */
+.gt-u21 .gt-endgem{left:100%;top:42%}
 .gt-u21 .gt-stop.is-now .u11t-stop-face{position:relative;box-shadow:0 3px 0 rgba(43,37,64,.28)}
 .gt-u21 .gt-stop.is-now .u11t-stop-face::before{content:'';position:absolute;inset:-8px;border-radius:50%;padding:4px;pointer-events:none;
-  background:conic-gradient(#d93a2b,#f2c21b,#2fa84f,#5fb4ec,#8e3fc9,#d93a2b);
+  background:conic-gradient(#d93a2b 0 60deg,#f08a1c 0 120deg,#f2c21b 0 180deg,#2fa84f 0 240deg,#5fb4ec 0 300deg,#8e3fc9 0 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* Unit 22 (Big Endings, the last unit): gold bells with a soft gold shine on the current gem and the
    end-of-trail bell stop. Same two-bell unit style, no new unlock rules. */
