@@ -423,7 +423,6 @@
     songs: {
       u01: {
         src: null, cutEnd: null, title: 'The a m s t Song',
-        cover: { src: FI + 'letters/team1_together.png', alt: 'Four friendly letter creatures: an apple a, a mangrove m, a sea snake s and a sea turtle t' },
         letters: ['a', 'm', 's', 't'],
         pics: {
           apple: { src: PICS.apple, alt: 'apple' }, mango: { src: PICS.mango, alt: 'mango' }, sun: { src: PICS.sun, alt: 'sun' },
@@ -439,7 +438,46 @@
         ],
         marks: () => null
       },
-      ...SONG2
+      ...SONG2,
+      u05: {
+        src: 'audio/songs/u05.mp3', cutEnd: null, title: 'Huff and Growl',
+        letters: ['h', 'r', 'l', 'w'],
+        pics: {
+          hat: { src: 'foundation/img/objects/hat.jpg', alt: 'hat' }, hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' },
+          rat: { src: 'foundation/img/objects/rat.jpg', alt: 'rat' }, rug: { src: 'img/f0pics/rug.webp', alt: 'rug' },
+          log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }, leg: { src: 'img/f0pics/leg.webp', alt: 'leg' },
+          wig: { src: 'img/f0pics/wig.webp', alt: 'wig' }, web: { src: 'foundation/img/objects/web.jpg', alt: 'web' }
+        },
+        lyrics: [
+          { text: 'Snap your fingers, here we go!', at: 4.24, pics: [] },
+          { text: 'H says /h/! (/h/!)', at: 8.28, pics: [] },
+          { text: 'Like a puppy panting, /h/! (/h/!)', at: 9.92, pics: [] },
+          { text: 'R says /r/! (/r/!)', at: 11.76, pics: [] },
+          { text: 'Like a puppy growling, /r/! (/r/!)', at: 13.74, pics: [] },
+          { text: 'L says /l/! (/l/!)', at: 15.68, pics: [] },
+          { text: 'Tongue up top and sing it, /l/! (/l/!)', at: 17.60, pics: [] },
+          { text: 'Double-u says /w/! (/w/!)', at: 19.48, pics: [] },
+          { text: 'Make your lips go round, /w/! (/w/!)', at: 21.26, pics: [] },
+          { text: '/h/, /h/, hat!', at: 23.14, pics: ['hat'] },
+          { text: '/h/, /h/, hen!', at: 25.10, pics: ['hen'] },
+          { text: '/r/, /r/, rat!', at: 27.10, pics: ['rat'] },
+          { text: '/r/, /r/, rug!', at: 28.64, pics: ['rug'] },
+          { text: '/l/, /l/, log!', at: 31.06, pics: ['log'] },
+          { text: '/l/, /l/, leg!', at: 32.80, pics: ['leg'] },
+          { text: '/w/, /w/, wig! (/w/, /w/, wig!)', at: 34.26, pics: ['wig'] },
+          { text: '/w/, /w/, web! (/w/, /w/, web!)', at: 37.04, pics: ['web'] },
+          { text: 'Shh, shh...', at: 42.18, pics: [] },
+          { text: "What's the sound in rug? (/r/!)", at: 43.58, pics: ['rug'] },
+          { text: "What's the sound in web? (/w/!)", at: 46.76, pics: ['web'] },
+          { text: "What's the sound in hat? (/h/!)", at: 48.82, pics: ['hat'] },
+          { text: "What's the sound in hat? (/h/!)", at: 50.66, pics: ['hat'] },
+          { text: "What's the sound in log? (/l/!)", at: 52.88, pics: ['log'] },
+          { text: '/h/, /r/, /l/, /w/!', at: 55.84, pics: [] },
+          { text: 'Now you know them!', at: 59.58, pics: [] },
+          { text: 'Take a bow!', at: 60.80, pics: [] }
+        ],
+        marks: () => null
+      }
     },
     review: '#/u0/u01/practice',
     spoken: SPOKEN,
