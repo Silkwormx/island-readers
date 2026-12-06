@@ -2241,7 +2241,7 @@
       ] },
       { name: 'Unit 6 \u00b7 Endings', sounds: [
         { s: '-s -es', lesson: 'Lesson 6.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u61', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'foundation/slides/Lesson6.1_Endings_s_es.pdf', wordlist: 'materials/unit6/Lesson6.1_WordList_s_es.pdf', pack: 'materials/unit6/Lesson6.1_Teacher_Led_Checks.pdf' },
-        { s: '-ed', lesson: 'Lesson 6.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u62', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'foundation/slides/Lesson6.2_Endings_ed.pdf', wordlist: 'materials/unit6/Lesson6.2_WordList_ed.pdf', pack: 'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf' },
+        { s: '-ed', lesson: 'Lesson 6.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u62', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit6/Lesson6.2_Slides.pdf', wordlist: 'materials/unit6/Lesson6.2_WordList_ed.pdf', pack: 'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf' },
         { s: '-ing', lesson: 'Lesson 6.3', days: [1, 2].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u63', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'foundation/slides/Lesson6.3_Endings_ing.pdf', wordlist: 'materials/unit6/Lesson6.3_WordList_ing.pdf', pack: 'materials/unit6/Lesson6.3_Teacher_Led_Checks.pdf' }
       ] },
       { name: 'Unit 7 \u00b7 Syllables', sounds: [
@@ -2307,9 +2307,9 @@
       { label: 'Day 3', start: 49, end: 77 }
     ],
     u62: [
-      { label: 'Day 1', start: 1, end: 21 },
-      { label: 'Day 2', start: 22, end: 43 },
-      { label: 'Day 3', start: 44, end: 74 }
+      { label: 'Day 1', start: 1, end: 22 },
+      { label: 'Day 2', start: 23, end: 44 },
+      { label: 'Day 3', start: 45, end: 69 }
     ],
     u63: [
       { label: 'Day 1', start: 1, end: 20 },
