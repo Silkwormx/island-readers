@@ -17,9 +17,9 @@
      Her own recordings live at audio/phonemes/<letter>.mp3 (a.mp3 to z.mp3, 26 files; c, x and q have their own files).
      tools/foundation_sounds.py converts her voice memos into those files and writes js/foundation/recorded.js, which lists
      the letters that now have a recording (IR_PHONEMES_RECORDED). Only listed sounds play.
-     The 13 older files in audio/phonemes (a d e ee i k m n oh p s t u) were made with espeak-ng, a computer voice, not recorded
-     by a person (d.mp3 is silent, and k p t are tiny clicks). They do not play unless PLAY_COMPUTER_SOUNDS is turned on,
-     and her recordings replace the a, d, e, i, k, m, n, p, s, t, u names. */
+     All 26 letter files (a.mp3 to z.mp3) are now her own voice, recorded Dec 6 2026. The older computer-made a d e i k m n p s t u files
+     were replaced by hers. ee.mp3 and oh.mp3 are still computer-made (long vowels, not recorded yet), so they do not play unless
+     PLAY_COMPUTER_SOUNDS is turned on. */
   const RECORDED = (window.IR_PHONEMES_RECORDED || []).slice();
   const PLAY_COMPUTER_SOUNDS = false;
   const COMPUTER_MADE = ['a', 'd', 'e', 'ee', 'i', 'k', 'm', 'n', 'oh', 'p', 's', 't', 'u'];

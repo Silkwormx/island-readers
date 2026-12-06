@@ -435,7 +435,7 @@
        and only then do stops lock in order. Nothing is locked while IR.studentLocks() is false. */
     MODE: 'teacher',
     /* When true, Foundations stays open but plays no audio (letter sounds, words, songs, instructions, slides). Flip to false to turn sound back on. */
-    FOUNDATIONS_COMING_SOON: true,
+    FOUNDATIONS_COMING_SOON: false,
     /* Repeat/Next sit in .teacher-controls. Set false (and drop the html class) for a student build. */
     teacherControls: true };
   window.IR.foundationsSoundOff = function () {

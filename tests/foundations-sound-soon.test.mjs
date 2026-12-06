@@ -9,7 +9,7 @@ const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
 test('Foundations sound is behind one flag and the cache is bumped', () => {
   const core = read('js/core.js');
   const sw = read('sw.js');
-  assert.match(core, /FOUNDATIONS_COMING_SOON:\s*true/);
+  assert.match(core, /FOUNDATIONS_COMING_SOON:\s*false/);
   assert.match(core, /foundationsSoundOff/);
   assert.match(sw, /const CACHE = 'ir-20261206h1718c'/);
   assert.doesNotMatch(sw, /const CACHE = 'ir-20261204zb'/);
@@ -78,7 +78,13 @@ test('foundationsSoundOff is true only on Foundations routes when the flag is on
   ctx.document.documentElement = { classList: { add() {}, toggle() {} } };
   vm.runInNewContext(core, ctx);
   const IR = ctx.window.IR;
-  assert.equal(IR.FOUNDATIONS_COMING_SOON, true);
+  assert.equal(IR.FOUNDATIONS_COMING_SOON, false);
+  /* Her 26 letter sounds are in, so the flag is off. The mute switch still works when it is turned back on. */
+  ctx.location.hash = '#/foundation/letters/g1';
+  assert.equal(IR.foundationsSoundOff(), false);
+  ctx.location.hash = '#/u0';
+  assert.equal(IR.foundationsSoundOff(), false);
+  IR.FOUNDATIONS_COMING_SOON = true;
   assert.equal(typeof IR.foundationsSoundOff, 'function');
   ctx.location.hash = '#/home';
   assert.equal(IR.foundationsSoundOff(), false);

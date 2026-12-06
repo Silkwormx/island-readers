@@ -71,7 +71,7 @@ def write_list():
     have = sorted(json.load(open(MANIFEST))) if os.path.exists(MANIFEST) else []
     have = [x for x in have if x in LETTERS and os.path.exists(os.path.join(OUT, x + '.mp3'))]
     open(LIST_JS, 'w').write('/* Letters whose own recording is in audio/phonemes/<letter>.mp3. Written by tools/foundation_sounds.py (do not edit by hand).\n'
-                             '   Empty until Justine\'s 26 recordings are converted. The letter-sound parts of the games stay silent ("Sound coming soon") until then. */\n'
+                             '   A letter not on the list stays silent. All 26 of Justine\'s recordings are in. */\n'
                              'window.IR_PHONEMES_RECORDED = %s;\n' % json.dumps(have))
     json.dump(have, open(MANIFEST, 'w'))
     return have

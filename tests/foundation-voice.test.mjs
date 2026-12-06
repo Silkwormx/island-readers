@@ -39,10 +39,12 @@ test('story lines and Foundations words have recordings', () => {
   }
 });
 
-test('computer-made letter sounds stay off until a human recording is listed', () => {
+test('computer-made letter sounds stay off; all 26 of her recordings are listed and on disk', () => {
   const voice = read('js/foundation/voice.js');
   assert.match(voice, /const RECORDED = \(window\.IR_PHONEMES_RECORDED \|\| \[\]\)\.slice\(\);/);
-  assert.match(read('js/foundation/recorded.js'), /window\.IR_PHONEMES_RECORDED = \[\];/, 'no recording is listed until her files are converted');
+  const listed = JSON.parse(read('js/foundation/recorded.js').match(/window\.IR_PHONEMES_RECORDED = (\[.*\]);/)[1]);
+  assert.deepEqual(listed, 'abcdefghijklmnopqrstuvwxyz'.split(''), 'all 26 recordings are listed');
+  for (const l of listed) assert.ok(fs.existsSync(new URL('audio/phonemes/' + l + '.mp3', root)), 'her recording of ' + l);
   assert.match(voice, /const PLAY_COMPUTER_SOUNDS = false;/);
   assert.match(voice, /c: 'c'/, 'c, x and q each have their own recording file');
   assert.match(voice, /x: 'x', q: 'q'/);

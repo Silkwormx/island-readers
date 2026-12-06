@@ -99,7 +99,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(gt, /eloop:\s*\{/);
   assert.match(read('js/foundation/trail.js'), /hash === '#\/foundation'[\s\S]*route4\('#\/u0'/);
   assert.match(read('js/core.js'), /hash === '#\/u0' \|\| hash\.indexOf\('#\/u0\/'\) === 0/);
-  assert.match(read('js/core.js'), /FOUNDATIONS_COMING_SOON:\s*true/, 'the coming soon mode stays on until her sounds are in');
+  assert.match(read('js/core.js'), /FOUNDATIONS_COMING_SOON:\s*false/, 'the coming soon mode is off now that her 26 sounds are in');
   assert.match(read('js/unitlanding.js'), /cfg\.kicker \|\| 'Unit ' \+ u/);
 });
 
