@@ -1,10 +1,11 @@
-/* Home sidebar: About is a full-width blue bar above the picture.
+/* Home sidebar: About is a full-width teal bar above the picture.
    The other entries stay square (icon on top, short label under it) in a tidy grid under the picture.
+   The left column (About, picture, caption and squares) is sized to fit the visible screen.
    Loaded last so it wins over the older stacked-pill rules in styles.css. Home screen only (.skyhome). */
 
-/* About bar, above the home picture. Uses the site teal so it reads as a blue rectangle. */
+/* About bar, above the home picture. Site teal with cream text. */
 .screen.skyhome .homeside .about-drop{
-  display:block;width:100%;flex:none;margin:0;box-sizing:border-box;position:static;
+  display:block;width:100%;flex:none;margin:0 auto;box-sizing:border-box;position:static;
 }
 .screen.skyhome .homeside .about-drop > .hometab.hometile-about{
   box-sizing:border-box;display:flex!important;flex-direction:row;align-items:center;justify-content:center;
@@ -31,8 +32,8 @@
 
 /* Square tiles under the picture: three equal columns, two rows. No leftover tile. */
 .screen.skyhome .homeside .hometabs{
-  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));justify-items:stretch;align-items:stretch;
-  gap:8px;width:100%;margin:0!important;box-sizing:border-box;
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));justify-items:stretch;align-items:stretch;justify-content:center;
+  gap:8px;width:100%;margin:0 auto!important;box-sizing:border-box;
 }
 .screen.skyhome .homeside .hometabs > .sidedrop{display:contents}
 .screen.skyhome .homeside .hometabs .hometab{
@@ -50,12 +51,12 @@
 .screen.skyhome .homeside .hometabs .hometab[aria-expanded="true"]{outline:3px solid #2B2540;outline-offset:1px}
 .screen.skyhome .homeside .hometabs .hometab-ico,
 .screen.skyhome .homeside .hometabs .hometab-ico .ico{
-  display:flex;align-items:center;justify-content:center;flex:none;width:30px!important;height:30px!important;
+  display:flex;align-items:center;justify-content:center;flex:none;width:clamp(16px, 26%, 30px)!important;height:clamp(16px, 26%, 30px)!important;
 }
 .screen.skyhome .homeside .hometabs .hometab-ico svg{width:100%;height:100%}
 .screen.skyhome .homeside .hometabs .hometab-ico{color:#B8530F}
 .screen.skyhome .homeside .hometabs .hometab-name{
-  display:block;font-size:.84rem!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  display:block;font-size:clamp(.7rem, 2.2vh, .84rem)!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
 }
 
 /* The About and Sight Words panels open over the whole sidebar, then close with the X. */
@@ -67,33 +68,99 @@
 .screen.skyhome .homeside .sidedrop-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:0 12px 12px;font-size:1rem;line-height:1.45}
 .screen.skyhome .homeside .sidedrop-x{width:2.75rem;height:2.75rem}
 
+/* Laptop: fit About, picture, caption and two rows of squares in the visible height.
+   When the window is short, the picture and the squares shrink together and stay the same width.
+   3.85 is 2 square rows plus a 16:9 picture of the same width as those three squares. */
 @media (min-width:1000px){
-  .screen.skyhome .homeside{position:sticky;overflow:hidden!important}
+  .screen.skyhome .homeside{
+    position:sticky;overflow:hidden!important;
+    --home-gap:8px;
+    --home-room:calc(100vh - var(--side-top, 7.6rem) - 12px);
+    --home-room:calc(100dvh - var(--side-top, 7.6rem) - 12px);
+    --home-stack:calc(var(--home-room) - 5.8rem);
+    --home-tile-max:calc((var(--home-stack) - 10px) / 3.85);
+  }
+  .screen.skyhome .homeside .about-drop,
+  .screen.skyhome .homeside .homefeature,
+  .screen.skyhome .homeside .hometabs{
+    width:min(100%, calc(3 * var(--home-tile-max) + 2 * var(--home-gap)))!important;
+    max-width:100%;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%;max-width:100%;flex:none}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    display:block;width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:none!important;object-fit:contain!important;object-position:center top!important;
+  }
+  .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--home-gap)}
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
   .screen.skyhome .homeside .sidedrop-panel{position:absolute;inset:0}
   .screen.skyhome .homeside:has(.sidedrop.is-open){overflow:hidden!important}
 }
-/* Tablet: the sidebar is full width, so six equal squares sit in one row under the picture. */
+
+/* Tablet: six equal squares in one row under the picture. Shrink the picture first if the window is short. */
 @media (min-width:600px) and (max-width:999px){
-  .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
-}
-@media (max-width:999px){
-  /* The picture should be as wide as the About bar and the square tiles under it. */
+  .screen.skyhome .homeside,
+  .screen.skyhome .homepanel{
+    --home-gap:8px;
+    --home-room:calc(100vh - 5.4rem);
+    --home-room:calc(100dvh - 5.4rem);
+    --home-stack:calc(var(--home-room) - 5.2rem);
+    --home-tile-max:min(7.5rem, calc((var(--home-stack) - 16px) * 0.22));
+  }
+  .screen.skyhome .homeside .hometabs{
+    grid-template-columns:repeat(6, minmax(0, 1fr));gap:var(--home-gap);
+    width:100%;
+  }
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
   .screen.skyhome .homeside .homefeature .zfpics{width:100%}
   .screen.skyhome .homeside .homefeature .homeart,
   .screen.skyhome .homeside .homefeature .zfpics img.homeart{
-    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:calc(var(--home-stack) - var(--home-tile-max) - var(--home-gap))!important;
     object-fit:contain!important;object-position:center center!important;
   }
+}
+
+@media (max-width:999px){
   .screen.skyhome .homeside .hometabs{gap:6px}
   .screen.skyhome .homeside .hometabs .hometab{gap:3px;border-width:3px!important;border-radius:.9rem}
-  .screen.skyhome .homeside .hometabs .hometab-ico,
-  .screen.skyhome .homeside .hometabs .hometab-ico .ico{width:26px!important;height:26px!important}
-  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.8rem!important}
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:clamp(.68rem, 2.4vh, .8rem)!important}
   .screen.skyhome .homeside .about-drop > .hometab.hometile-about{min-height:2.6rem!important;padding:.4rem .75rem!important;border-radius:.9rem}
   .screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-name{font-size:1rem!important}
   /* Phone: the panels open as a sheet at the bottom of the screen. */
   .screen.skyhome .homeside .sidedrop-panel{position:fixed;left:.6rem;right:.6rem;bottom:.6rem;top:auto;max-height:82vh;max-height:82dvh;z-index:60}
 }
+
+/* Phone: fit the title plus the About, picture and squares card on the first screen. */
+@media (max-width:599px){
+  .screen.skyhome .homeside,
+  .screen.skyhome .homepanel{
+    --home-gap:6px;
+    --home-room:calc(100vh - 5.3rem);
+    --home-room:calc(100dvh - 5.3rem);
+    --home-stack:calc(var(--home-room) - 5.4rem);
+    --home-tile-max:calc((var(--home-stack) - 10px) / 3.85);
+  }
+  .screen.skyhome .homeside .about-drop,
+  .screen.skyhome .homeside .homefeature,
+  .screen.skyhome .homeside .hometabs{
+    width:min(100%, calc(3 * var(--home-tile-max) + 2 * var(--home-gap)))!important;
+    max-width:100%;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--home-gap)}
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%;max-width:100%}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
 @media (max-width:340px){
-  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.74rem!important}
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.7rem!important}
 }
