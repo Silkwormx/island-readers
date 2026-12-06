@@ -2765,6 +2765,12 @@
       if (ext(L)) { map(app, L); return; }
       if (t === 'end') { if (!allGemsIn(L) && IR.studentLocks()) { map(app, L); return; } endPrize(app, L); return; }
       if (t === 'bye') { goodbye(app, L); return; }
+      if (t === 'song') {
+        /* Slide decks link here (Song Stop slide): the teacher opens the lesson song even when the stop is still locked on this device. */
+        const si = stopsOf(L).findIndex((st) => st.id === 'song');
+        if (si >= 0) { runStop(app, L, si); return; }
+        map(app, L); return;
+      }
       const m = /^(\d+)$/.exec(t);
       if (m) {
         const si = parseInt(m[1], 10);

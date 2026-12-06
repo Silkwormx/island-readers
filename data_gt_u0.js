@@ -590,6 +590,41 @@
           { text: 'Whoa-oh!', at: 48.50, pics: [] }
         ],
         marks: () => null
+      },
+      u07: {
+        src: 'audio/songs/u07.mp3', cutEnd: null, title: 'Vee and Zee',
+        letters: ['v', 'z'],
+        pics: {
+          van: { src: picOf('van'), alt: 'van' },
+          vet: { src: picOf('vet'), alt: 'vet' },
+          vest: { src: picOf('vest'), alt: 'vest' },
+          zip: { src: picOf('zip'), alt: 'zipper' },
+          zebra: { src: picOf('zebra'), alt: 'zebra' },
+          zigzag: { src: picOf('zigzag'), alt: 'zigzag' }
+        },
+        lyrics: [
+          { text: 'Two last letters, hey hey!', at: 5.10, pics: [] },
+          { text: 'Vee and Zee come out to play!', at: 9.80, pics: [] },
+          { text: 'Vee starts van! (v-v-van!)', at: 13.20, pics: ['van'] },
+          { text: 'Top teeth on your lip! (v-v-van!)', at: 15.00, pics: ['van'] },
+          { text: 'Zee says zzz! (zzz!)', at: 17.00, pics: [] },
+          { text: 'Buzz like a bee, zzz! (zzz!)', at: 19.20, pics: [] },
+          { text: 'v-v-van! (v-v-van!)', at: 21.50, pics: ['van'] },
+          { text: 'v-v-vet! (v-v-vet!)', at: 23.40, pics: ['vet'] },
+          { text: 'v-v-vest! (v-v-vest!)', at: 25.30, pics: ['vest'] },
+          { text: 'Feel your lip go buzz, you bet!', at: 27.20, pics: [] },
+          { text: 'zzz, zzz, zip! (zzz, zzz, zip!)', at: 29.50, pics: ['zip'] },
+          { text: 'zzz, zzz, zebra! (zzz, zzz, zebra!)', at: 31.60, pics: ['zebra'] },
+          { text: 'zzz, zzz, zigzag! (zzz, zzz, zigzag!)', at: 33.90, pics: ['zigzag'] },
+          { text: 'Teeth together, buzz along!', at: 36.20, pics: [] },
+          { text: 'Van! Say the start! (v-v-van!)', at: 38.50, pics: ['van'] },
+          { text: 'Zip! Say the start! (zzz-zip!)', at: 40.50, pics: ['zip'] },
+          { text: 'Vet! Say the start! (v-v-vet!)', at: 42.80, pics: ['vet'] },
+          { text: 'Zebra! Say the start! (zzz-zebra!)', at: 45.00, pics: ['zebra'] },
+          { text: 'v-v-van, zzz-zip, v-v-vet, zzz-zoom!', at: 51.80, pics: [] },
+          { text: 'Now you know them! Yeah!', at: 58.70, pics: [] }
+        ],
+        marks: () => null
       }
     },
     review: '#/u0/u01/practice',
