@@ -159,8 +159,10 @@
 }
 /* A 3-lesson unit on a phone: the odd last card spans both columns so the grid stays tidy. */
 @media (max-width:800px){
-  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child,
-  .unitlanding .ul-lessons.ul-n7 .ul-card:last-child{grid-column:1 / -1}
+  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child{grid-column:1 / -1}
+  /* Foundations Team 7: a full-width strip showed only a thin band of the art, cutting off the bottom of the z
+     (it read as a 7). Keep the odd last card the same size as the others, centered, so v and the whole cloud-and-bolt z show. */
+  .unitlanding .ul-lessons.ul-n7 .ul-card:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - .225rem)}
   .unitlanding .ul-lessons.ul-n3 .ul-card:last-child .ul-img{height:6.4rem}
 }
 @media (prefers-reduced-motion:no-preference){
