@@ -256,6 +256,19 @@
   /* ---------- sound ---------- */
   function W(w) { return 'audio/w_' + String(w).toLowerCase().replace(/[^a-z]/g, '') + '.mp3'; }
   function lineKey(text) { return String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* Last resort for a line with no recording: say the words one by one. A word with no clip is skipped (Snd.seq used to stop there and leave the rest silent). */
+  function seqSoft(files) {
+    Snd.stop(); const id = Snd.id;
+    return (async () => {
+      for (const f of files) {
+        if (Snd.id !== id) return false;
+        await Snd.play(f, { keep: true });
+        if (Snd.id !== id) return false;
+        await IR.sleep(70);
+      }
+      return true;
+    })();
+  }
   function sayText(text) {
     const k = lineKey(text);
     const clip = (window.IR_GT_LINES && IR_GT_LINES[k]) || (window.IR_U11_LINES && IR_U11_LINES[k]);
@@ -263,7 +276,7 @@
     if (k.split(' ').length === 1) return Snd.play(W(k));
     if (window.console && console.warn) console.warn('gem trail line has no clip:', k);
     const files = k.replace(/\bblank\b/g, '').split(/\s+/).filter(Boolean).map(W);
-    return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
+    return files.length ? seqSoft(files) : Promise.resolve(false);
   }
   /* A hint says the word once. Saying it twice in a row, 350 ms apart, sounded like an echo (Dec 6). */
   function cueWord(w) { return sayText(w); }
