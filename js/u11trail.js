@@ -184,13 +184,26 @@
   function lineKey(text) {
     return String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  /* Last resort for a line with no recording: say the words one by one. A word with no clip is skipped (Snd.seq used to stop there and leave the rest silent). */
+  function seqSoft(files) {
+    Snd.stop(); const id = Snd.id;
+    return (async () => {
+      for (const f of files) {
+        if (Snd.id !== id) return false;
+        await Snd.play(f, { keep: true });
+        if (Snd.id !== id) return false;
+        await IR.sleep(70);
+      }
+      return true;
+    })();
+  }
   function sayText(text) {
     const key = lineKey(text);
     const clip = window.IR_U11_LINES && IR_U11_LINES[key];
     if (clip) return Snd.play(clip);
     if (window.console && console.warn) console.warn('u11 line has no clip:', key);
     const files = String(text).replace(/\bblank\b/gi, '').split(/\s+/).filter(Boolean).map(W);
-    return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
+    return files.length ? seqSoft(files) : Promise.resolve(false);
   }
   function partsOf(word) {
     const letters = String(word).toLowerCase().replace(/[^a-z]/g, '').split('');
@@ -203,9 +216,8 @@
     files.push(W(word));
     return { files: files, missing: missing };
   }
-  function cueWord(word) {
-    return sayText(word).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(word));
-  }
+  /* A hint says the word once. Saying it twice, 350 ms apart, sounded like an echo (fixed in the gem trails Dec 6, here Dec 7). */
+  function cueWord(word) { return sayText(word); }
   /* Audio play() promises never resolve if another clip stops them, so a cap keeps the game moving. */
   function whenDone(p, cap) {
     return new Promise((resolve) => {
