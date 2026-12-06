@@ -45,10 +45,20 @@ for (const L of teams) {
     });
     L.story.forEach((p) => files.push(p.img));
     Object.values(L.pics).forEach((f) => files.push(f));
-    files.push(L.theme.wide, L.theme.phone, P.songs[L.key].cover.src);
+    files.push(L.theme.wide, L.theme.phone);
+    if (L.key === 'u06') {
+      const sg = P.songs.u06;
+      assert.equal(sg.src, 'audio/songs/u06.mp3');
+      assert.equal(sg.title, 'Jay Says Juh');
+      assert.ok(!sg.cover, 'no cover thumbnail next to the letter row');
+      files.push(sg.src);
+      Object.values(sg.pics).forEach((pic) => files.push(pic.src));
+    } else {
+      files.push(P.songs[L.key].cover.src);
+      assert.equal(P.songs[L.key].src, null, 'song placeholder');
+      assert.equal(P.songs[L.key].title, 'The ' + TEAMS[n - 1] + ' Song');
+    }
     for (const f of files) { assert.ok(exists(f), 'missing ' + f); assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f); }
-    assert.equal(P.songs[L.key].src, null, 'song placeholder');
-    assert.equal(P.songs[L.key].title, 'The ' + TEAMS[n - 1] + ' Song');
     assert.ok(P.teach[L.key].slides.endsWith('/g' + n));
     assert.ok(exists(P.teach[L.key].files[0].href));
   });
