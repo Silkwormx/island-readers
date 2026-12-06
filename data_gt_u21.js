@@ -1332,7 +1332,7 @@
      "bellName": "rainbow",
      "rainbow": true,
      "trail": "horseshoe",
-     "openingAlt": "Zip and Frill wave from a grassy hilltop. A sandy path curves around a lagoon like a horseshoe and ends at two rainbow bells under a rainbow.",
+     "openingAlt": "Zip and Frill cheer under a wooden arch hung with six solid bells, red, orange, yellow, green, blue and purple, with a rainbow over the sea.",
      "zipWide": [
       54,
       11,

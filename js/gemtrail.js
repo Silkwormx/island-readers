@@ -265,7 +265,8 @@
     const files = k.replace(/\bblank\b/g, '').split(/\s+/).filter(Boolean).map(W);
     return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
   }
-  function cueWord(w) { return sayText(w).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(w)); }
+  /* A hint says the word once. Saying it twice in a row, 350 ms apart, sounded like an echo (Dec 6). */
+  function cueWord(w) { return sayText(w); }
   /* Audio play() promises never resolve if another clip stops them, so a cap keeps
      the game moving: Next lights up at once, auto-advance still waits for the word
      when it can, and a wrong tap does not leave the choices locked. */
@@ -412,10 +413,21 @@
 
   /* ---------- the unit badge and the bell ---------- */
   const BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
-  /* Unit 21 rings rainbow bells: same five stops as the home map's rainbow pin bell (RAIN_SVG in js/screens.js). */
-  const RAIN_DEF = '<defs><linearGradient id="gtbell-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs>';
+  /* Unit 21: six solid bells in rainbow order (never a striped bell). */
+  const RAIN_BELL_COLORS = ['#d93a2b', '#f08a1c', '#f2c21b', '#2fa84f', '#5fb4ec', '#8e3fc9'];
+  const RAIN_BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
+  function rainBellsMarkup() {
+    let g = '';
+    RAIN_BELL_COLORS.forEach((c, i) => {
+      g += '<g transform="translate(' + (i * 6.1) + ',0) scale(0.38)"><path fill="' + c + '" stroke="#5a4632" stroke-width=".7" d="' + RAIN_BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + c + '" stroke="#5a4632" stroke-width=".6"/></g>';
+    });
+    return g;
+  }
+  function rainBellsSvg() {
+    return '<svg viewBox="0 0 36.6 16" aria-hidden="true">' + rainBellsMarkup() + '</svg>';
+  }
   function bellSvg(T) {
-    if (T.rainbow) return '<svg viewBox="0 0 16 16" aria-hidden="true">' + RAIN_DEF + '<path fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".45"/></svg>';
+    if (T.rainbow) return rainBellsSvg();
     return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="' + T.bell + '" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + T.bell + '" stroke="#5a4632" stroke-width=".45"/></svg>';
   }
   function unitBadge(T, small) {
@@ -551,16 +563,17 @@
     const stage = h('div', { class: 'u11t-stage' });
     const countEl = h('p', { class: 'qcount' }, o.count || '');
     const isMap = o.view === 'map';
+    const trailLab = isMap ? 'Back to Unit' : IR.backToLabel(T);
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
-      'aria-label': isMap ? 'Back to Unit' : 'Back to Trail'
-    }, icon('back'), isMap ? 'Back to Unit' : 'Back to Trail');
+      'aria-label': trailLab
+    }, icon('back'), trailLab);
     const back = h('button', { class: 'ir-btn ir-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
     const repeat = h('button', { class: 'ir-btn ir-repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
     const forward = h('button', { class: 'ir-btn ir-forward', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
     let screen = null;
     function go(dest) {
-      /* Back to Unit / Trail leaves at once. Earned gems stay saved. */
+      /* Back to Unit / Back to Unit N leaves at once. Earned gems stay saved. */
       Snd.stop();
       clearTimeout(timer);
       location.hash = dest;
@@ -913,7 +926,7 @@
     board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
-      const locked = !OPEN_ALL && i > here;
+      const locked = !OPEN_ALL && IR.studentLocks() && i > here;
       const done = gems.indexOf(i) >= 0;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: GEMS[i][1], alt: '' }));
@@ -924,12 +937,12 @@
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
         'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
       }, face);
-      if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
-      else btn.disabled = true;
+      if (!locked) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
+      else btn.addEventListener('click', () => IR.stillLocked(btn));
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = !OPEN_ALL && !allGemsIn(L);
+    const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L);
     const endWon = gems.indexOf(BELL_GEM) >= 0;
     const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
       endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
@@ -940,8 +953,8 @@
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
     }, h('img', { src: T.bellImg, alt: '' }), endGem);
-    if (!endLocked || demo()) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
-    else end.disabled = true;
+    if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
+    else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
@@ -970,11 +983,19 @@
      The next slide comes in about 1.35s in both student and teacher (smart board) mode.
      Next can skip at once (teacher skip-ahead). */
   const AFTER_RIGHT = 1350;
-  function goAfterRight(view, fn) {
+  /* Dec 6: Read and choose moved on before the whole sentence was read. When the answer is spoken (said), the next slide
+     waits for that clip to finish, then a short pause (at least AFTER_RIGHT in all). whenDone caps a hung clip. */
+  const AFTER_SAID = 700;
+  function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
-    view.auto(AFTER_RIGHT, go);
+    if (!said) { view.auto(AFTER_RIGHT, go); return go; }
+    const t0 = Date.now();
+    whenDone(said, 20000).then(() => {
+      if (moved || !view.scr.ok()) return;
+      view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
+    });
     return go;
   }
   function playRounds(ctx, o) {
@@ -1018,8 +1039,8 @@
         status.textContent = o.yesText ? o.yesText(item) : 'Yes. ' + ans;
         Snd.play(SFX.ding);
         cheerBuddy(view.screen);
-        if (o.after) o.after(item); else sayText(ans);
-        goAfterRight(view, goOn);
+        const said = o.after ? o.after(item) : sayText(ans);
+        goAfterRight(view, goOn, said);
       }, first);
       /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
       view.stage.append(body, status);
@@ -1181,73 +1202,159 @@
         return m;
       }
     },
-    /* IR-30 Units 2 and 3 song stops (Dec 2026). Lyrics and Suno prompts: /workspace/ir-30-notes/unit2-songs.md and unit3-songs.md.
-       src stays null until Justine's MP3 is in, so the stop shows the lyrics and "Song coming soon." Line times are placeholders. */
+    /* IR-30 Units 2 and 3 song stops (Dec 2026). Unit 2 (u21-u24) plays the approved
+       Suno takes in audio/songs/u21.mp3 through u24.mp3, with line times from the recordings.
+       Unit 3 (u31, u32) still has src: null until those MP3s are in. */
     u21: {
-      src: null, cutEnd: null, title: "The Slug Who Climbed the Cliff",
+      src: 'audio/songs/u21.mp3', cutEnd: null, title: "The Slug Who Climbed the Cliff",
       cover: { src: 'img/u21-song-cover.jpg', alt: 'A proud slug in a scarf sleds down a cliff waving a red flag' },
       letters: ['bl', 'cl', 'fl', 'gl', 'pl', 'sl'],
-      pics: { cliff: { src: 'img/u2pics/cliff.webp', alt: 'cliff' }, flag: { src: 'img/u2pics/flag.webp', alt: 'flag' }, plum: { src: 'img/u2pics/plum.webp', alt: 'plum' }, sled: { src: 'img/u2pics/sled.webp', alt: 'sled' }, slug: { src: 'img/u2pics/slug.webp', alt: 'slug' } },
+      pics: {
+        blot: { src: 'img/u2pics/blot.webp', alt: 'blot' },
+        clap: { src: 'img/u14pics/clap.webp', alt: 'clap' },
+        cliff: { src: 'img/u2pics/cliff.webp', alt: 'cliff' },
+        clip: { src: 'img/u2pics/clip.webp', alt: 'clip' },
+        flag: { src: 'img/u2pics/flag.webp', alt: 'flag' },
+        flip: { src: 'img/u2pics/flip.webp', alt: 'flip' },
+        glad: { src: 'img/u2pics/glad.webp', alt: 'glad' },
+        plan: { src: 'img/u2pics/plan.webp', alt: 'plan' },
+        plug: { src: 'img/u2pics/plug.webp', alt: 'plug' },
+        plum: { src: 'img/u2pics/plum.webp', alt: 'plum' },
+        sled: { src: 'img/u2pics/sled.webp', alt: 'sled' },
+        slug: { src: 'img/u2pics/slug.webp', alt: 'slug' },
+        sniff: { src: 'img/u2pics/sniff.webp', alt: 'sniff' }
+      },
       lyrics: [
-        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 0, pics: [] },
-        { text: "Two sounds glide, so blend them well! (Blend!)", at: 4, pics: [] },
-        { text: "A slug with a flag went up the cliff, (Slow!)", at: 8, pics: ['slug', 'flag', 'cliff'] },
-        { text: "He clung to a plum and he gave it a sniff, (Mmm!)", at: 12, pics: ['plum'] },
-        { text: "At the top he said, \"Flag planted. Plan complete!\" (Clap!)", at: 16, pics: [] },
-        { text: "Then he slid back down on a sled. So neat! (Whee!)", at: 20, pics: ['sled'] },
-        { text: "/bl/, /cl/, /fl/, /gl/, /pl/, /sl/! (/sl/!)", at: 24, pics: [] },
-        { text: "Flag, clip, plum, sled! (/sl/!)", at: 28, pics: [] }
+        { text: "Two sounds slide. Do not stop in the gap!", at: 3.96, pics: [] },
+        { text: "/f/, /l/... /fl/, /fl/, flag! (flag!)", at: 8.06, pics: ['flag'] },
+        { text: "/k/, /l/... /cl/, /cl/, clap! (clap!)", at: 10.90, pics: ['clap'] },
+        { text: "/p/, /l/... /pl/, /pl/, plum! (plum!)", at: 12.82, pics: ['plum'] },
+        { text: "/bl/, /bl/, blot! /cl/, /cl/, clip! /fl/, /fl/, flip!", at: 15.66, pics: ['blot', 'clip', 'flip'] },
+        { text: "/gl/, /gl/, glad! /pl/, /pl/, plug! /sl/, /sl/, slug!", at: 19.50, pics: ['glad', 'plug', 'slug'] },
+        { text: "Two sounds slide, so blend them well!", at: 23.48, pics: [] },
+        { text: "(Blend!)", at: 27.36, pics: [] },
+        { text: "A slug with a flag went up the cliff, (Slow!)", at: 31.28, pics: ['slug', 'flag', 'cliff'] },
+        { text: "He had a plum and he did a sniff, (Mmm!)", at: 35.34, pics: ['plum', 'sniff'] },
+        { text: "At the top he said, \"Flag is up! Plan is set!\" (Clap!)", at: 38.40, pics: ['flag', 'plan', 'clap'] },
+        { text: "Then he slid back down on a sled. You bet! (Whee!)", at: 42.46, pics: ['sled'] },
+        { text: "/bl/, /bl/, blot! /cl/, /cl/, clip! /fl/, /fl/, flip!", at: 46.88, pics: ['blot', 'clip', 'flip'] },
+        { text: "/gl/, /gl/, glad! /pl/, /pl/, plug! /sl/, /sl/, slug!", at: 50.20, pics: ['glad', 'plug', 'slug'] },
+        { text: "Two sounds slide, so blend them well!", at: 53.70, pics: [] },
+        { text: "(Blend!)", at: 57.98, pics: [] },
+        { text: "Flag, clap, plum, sled! (/sl/, /sl/, sled!)", at: 59.90, pics: ['flag', 'clap', 'plum', 'sled'] }
       ],
       marks: groupMarks(['bl', 'cl', 'fl', 'gl', 'pl', 'sl'], 'start')
     },
     u22: {
-      src: null, cutEnd: null, title: "The Crab Drum Band",
+      src: 'audio/songs/u22.mp3', cutEnd: null, title: "The Crab Drum Band",
       cover: { src: 'img/u22-song-cover.jpg', alt: 'A crab drums while a frog in a flowery dress plays a trumpet by a grill' },
       letters: ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'],
-      pics: { crab: { src: 'img/u2pics/crab.webp', alt: 'crab' }, dress: { src: 'img/u2pics/dress.webp', alt: 'dress' }, drill: { src: 'img/u2pics/drill.webp', alt: 'drill' }, drum: { src: 'img/u2pics/drum.webp', alt: 'drum' }, frog: { src: 'img/u2pics/frog.webp', alt: 'frog' }, grill: { src: 'img/u2pics/grill.webp', alt: 'grill' }, grin: { src: 'img/u2pics/grin.webp', alt: 'grin' } },
+      pics: {
+        brim: { src: 'img/u2pics/brim.webp', alt: 'brim' },
+        crab: { src: 'img/u2pics/crab.webp', alt: 'crab' },
+        dress: { src: 'img/u2pics/dress.webp', alt: 'dress' },
+        drill: { src: 'img/u2pics/drill.webp', alt: 'drill' },
+        drum: { src: 'img/u2pics/drum.webp', alt: 'drum' },
+        frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
+        grill: { src: 'img/u2pics/grill.webp', alt: 'grill' },
+        grin: { src: 'img/u2pics/grin.webp', alt: 'grin' },
+        prop: { src: 'img/u2pics/prop.webp', alt: 'prop' },
+        trip: { src: 'img/u2pics/trip.webp', alt: 'trip' }
+      },
       lyrics: [
-        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 0, pics: [] },
-        { text: "Slide to the r and the word comes through! (Woo!)", at: 4, pics: [] },
-        { text: "A crab on a drum had a groove so grand, (Bam!)", at: 8, pics: ['crab', 'drum'] },
-        { text: "A frog in a dress joined the crab's brass band, (Toot!)", at: 12, pics: ['frog', 'dress'] },
-        { text: "The grill went sizzle, the drill went brrr, (Brrr!)", at: 16, pics: ['grill', 'drill'] },
-        { text: "And the crowd all grinned and yelled, \"Encore!\" (Encore!)", at: 20, pics: ['grin'] },
-        { text: "/br/, /cr/, /dr/, /fr/, /gr/, /pr/, /tr/! (/tr/!)", at: 24, pics: [] },
-        { text: "Crab, drum, frog, grin! (/gr/!)", at: 28, pics: [] }
+        { text: "Two sounds slide to the r!", at: 7.20, pics: [] },
+        { text: "/k/, /r/... /cr/, /cr/, crab! (crab!)", at: 9.64, pics: ['crab'] },
+        { text: "/d/, /r/... /dr/, /dr/, drum! (drum!)", at: 12.26, pics: ['drum'] },
+        { text: "/f/, /r/... /fr/, /fr/, frog! (frog!)", at: 13.68, pics: ['frog'] },
+        { text: "/br/, /br/, brim! /cr/, /cr/, crab! /dr/, /dr/, drum!", at: 15.12, pics: ['brim', 'crab', 'drum'] },
+        { text: "/fr/, /fr/, frog! /gr/, /gr/, grin! /pr/, /pr/, prop! /tr/, /tr/, trip!", at: 18.82, pics: ['frog', 'grin', 'prop', 'trip'] },
+        { text: "Slide to the r, here comes the word!", at: 22.42, pics: [] },
+        { text: "(Word!)", at: 26.80, pics: [] },
+        { text: "A crab on a drum had a bam so grand, (Bam!)", at: 29.54, pics: ['crab', 'drum'] },
+        { text: "A frog in a dress got in the brass band, (Toot!)", at: 32.80, pics: ['frog', 'dress'] },
+        { text: "The grill went hiss, the drill went brrr, (Brrr!)", at: 35.92, pics: ['grill', 'drill'] },
+        { text: "And we all grinned and said, \"One more!\" (One more!)", at: 39.12, pics: ['grin'] },
+        { text: "/br/, /br/, brim! /cr/, /cr/, crab! /dr/, /dr/, drum!", at: 42.90, pics: ['brim', 'crab', 'drum'] },
+        { text: "/fr/, /fr/, frog! /gr/, /gr/, grin! /pr/, /pr/, prop! /tr/, /tr/, trip!", at: 45.50, pics: ['frog', 'grin', 'prop', 'trip'] },
+        { text: "Slide to the r, here comes the word!", at: 48.12, pics: [] },
+        { text: "(Word!)", at: 52.00, pics: [] },
+        { text: "Crab, drum, frog, grin! (/gr/, /gr/, grin!)", at: 53.84, pics: ['crab', 'drum', 'frog', 'grin'] }
       ],
       marks: groupMarks(['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'], 'start')
     },
     u23: {
-      src: null, cutEnd: null, title: "Stunt Snail",
+      src: 'audio/songs/u23.mp3', cutEnd: null, title: "Stop",
       cover: { src: 'img/u23-song-cover.jpg', alt: 'A snail in sunglasses spins on a skateboard as his snack spills' },
       letters: ['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'],
-      pics: { skip: { src: 'img/u2pics/skip.webp', alt: 'skip' }, sniff: { src: 'img/u2pics/sniff.webp', alt: 'sniff' }, spill: { src: 'img/u2pics/spill.webp', alt: 'spill' }, spin: { src: 'img/u2pics/spin.webp', alt: 'spin' }, step: { src: 'img/u2pics/step.webp', alt: 'step' }, swim: { src: 'img/u2pics/swim.webp', alt: 'swim' } },
+      pics: {
+        grin: { src: 'img/u2pics/grin.webp', alt: 'grin' },
+        skip: { src: 'img/u2pics/skip.webp', alt: 'skip' },
+        smell: { src: 'img/u2pics/smell.webp', alt: 'smell' },
+        snap: { src: 'img/u2pics/snap.webp', alt: 'snap' },
+        spin: { src: 'img/u2pics/spin.webp', alt: 'spin' },
+        stop: { src: 'img/u2pics/stop.webp', alt: 'stop' },
+        swim: { src: 'img/u2pics/swim.webp', alt: 'swim' }
+      },
       lyrics: [
-        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 0, pics: [] },
-        { text: "Start with the s, then slide on through! (Slide!)", at: 4, pics: [] },
-        { text: "A snail on a skateboard did a spin, (Spin!)", at: 8, pics: ['spin'] },
-        { text: "He swam a lap with a smug little grin, (Splash!)", at: 12, pics: ['swim'] },
-        { text: "He skipped a step and he spilled his snack, (Oops!)", at: 16, pics: ['skip', 'step', 'spill'] },
-        { text: "He sniffed and said, \"Stunt!\" and he skated back. (Swoosh!)", at: 20, pics: ['sniff'] },
-        { text: "/sk/, /sm/, /sn/, /sp/, /st/, /sw/! (/sw/!)", at: 24, pics: [] },
-        { text: "Spin, swim, skip, step! (/st/!)", at: 28, pics: [] }
+        { text: "Start with /s/, then slide on in!", at: 1.34, pics: [] },
+        { text: "/s/, /t/... /st/, /st/, stop! (stop!)", at: 4.40, pics: ['stop'] },
+        { text: "/s/, /p/... /sp/, /sp/, spin! (spin!)", at: 6.36, pics: ['spin'] },
+        { text: "/s/, /w/... /sw/, /sw/, swim! (swim!)", at: 8.60, pics: ['swim'] },
+        { text: "Stop! Spin! Swim! (Stop! Spin! Swim!)", at: 10.36, pics: ['stop', 'spin', 'swim'] },
+        { text: "Snap! Skip! Smell! (Snap! Skip! Smell!)", at: 14.40, pics: ['snap', 'skip', 'smell'] },
+        { text: "/s/ up front, then slide on in!", at: 18.34, pics: [] },
+        { text: "(Slide on in!)", at: 23.32, pics: [] },
+        { text: "Stan can swim and Stan can spin, (Spin!)", at: 26.40, pics: ['swim', 'spin'] },
+        { text: "Stan can skip and snap and grin, (Snap!)", at: 31.00, pics: ['skip', 'snap', 'grin'] },
+        { text: "Stan slips, skids, and lands with a plop, (Oops!)", at: 34.32, pics: [] },
+        { text: "He stands up fast and spins on top! (Ta-da!)", at: 38.86, pics: ['spin'] },
+        { text: "Stop! Spin! Swim! (Stop! Spin! Swim!)", at: 42.96, pics: ['stop', 'spin', 'swim'] },
+        { text: "Snap! Skip! Smell! (Snap! Skip! Smell!)", at: 46.56, pics: ['snap', 'skip', 'smell'] },
+        { text: "/s/ up front, then slide on in!", at: 50.30, pics: [] },
+        { text: "(Slide on in!)", at: 55.44, pics: [] },
+        { text: "Stop, spin, swim, skip! (Slide on in!)", at: 57.60, pics: ['stop', 'spin', 'swim', 'skip'] }
       ],
       marks: groupMarks(['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'], 'start')
     },
     u24: {
-      src: null, cutEnd: null, title: "The Raft Trip Shanty",
+      src: 'audio/songs/u24.mp3', cutEnd: null, title: "The Raft Trip Shanty",
       cover: { src: 'img/u24-song-cover.jpg', alt: 'Two kids cheer on a tiny raft piled high with a tent, a lamp, a gift and a laughing mask' },
       letters: ['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'],
-      pics: { desk: { src: 'img/u2pics/desk.webp', alt: 'desk' }, gift: { src: 'img/u2pics/gift.webp', alt: 'gift' }, hand: { src: 'img/u2pics/hand.webp', alt: 'hand' }, lamp: { src: 'img/u2pics/lamp.webp', alt: 'lamp' }, mask: { src: 'img/u2pics/mask.webp', alt: 'mask' }, raft: { src: 'img/u2pics/raft.webp', alt: 'raft' }, tent: { src: 'img/u2pics/tent.webp', alt: 'tent' } },
+      pics: {
+        belt: { src: 'img/u2pics/belt.webp', alt: 'belt' },
+        camp: { src: 'img/u2pics/camp.webp', alt: 'camp' },
+        desk: { src: 'img/u2pics/desk.webp', alt: 'desk' },
+        gift: { src: 'img/u2pics/gift.webp', alt: 'gift' },
+        grin: { src: 'img/u2pics/grin.webp', alt: 'grin' },
+        hand: { src: 'img/u2pics/hand.webp', alt: 'hand' },
+        lamp: { src: 'img/u2pics/lamp.webp', alt: 'lamp' },
+        mask: { src: 'img/u2pics/mask.webp', alt: 'mask' },
+        nest: { src: 'img/u2pics/nest.webp', alt: 'nest' },
+        raft: { src: 'img/u2pics/raft.webp', alt: 'raft' },
+        sand: { src: 'img/u6pics/sand.webp', alt: 'sand' },
+        tent: { src: 'img/u2pics/tent.webp', alt: 'tent' },
+        west: { src: 'img/u2pics/west.webp', alt: 'west' },
+        wind: { src: 'img/f0pics/wind.webp', alt: 'wind' }
+      },
       lyrics: [
-        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 0, pics: [] },
-        { text: "The blend is at the end, so hold it tight! (Tight!)", at: 4, pics: [] },
-        { text: "We packed a tent and a lamp on a raft, (Heave!)", at: 8, pics: ['tent', 'lamp', 'raft'] },
-        { text: "A gift, a desk, and a mask that laughed, (Ha!)", at: 12, pics: ['gift', 'desk', 'mask'] },
-        { text: "The wind blew west and the raft went fast, (Whoosh!)", at: 16, pics: [] },
-        { text: "We camped on the sand and we slept at last. (Yawn!)", at: 20, pics: ['hand'] },
-        { text: "/nd/, /nt/, /mp/, /st/, /sk/, /lt/, /ft/! (/ft/!)", at: 24, pics: [] },
-        { text: "Tent, lamp, raft, gift! (/ft/!)", at: 28, pics: [] }
+        { text: "The blend is at the end.", at: 2.40, pics: [] },
+        { text: "Listen for two sounds!", at: 5.36, pics: [] },
+        { text: "han... hand! (hand!)", at: 7.14, pics: ['hand'] },
+        { text: "ten... tent! (tent!)", at: 8.82, pics: ['tent'] },
+        { text: "lam... lamp! (lamp!)", at: 10.10, pics: ['lamp'] },
+        { text: "Hand! Tent! Lamp! (Hand! Tent! Lamp!)", at: 12.02, pics: ['hand', 'tent', 'lamp'] },
+        { text: "Nest! Desk! Belt! Raft! (Nest! Desk! Belt! Raft!)", at: 14.12, pics: ['nest', 'desk', 'belt', 'raft'] },
+        { text: "The blend is at the end, so say it last!", at: 16.86, pics: [] },
+        { text: "(Last!)", at: 21.22, pics: [] },
+        { text: "We pack a tent and a lamp on a raft, (Heave!)", at: 21.88, pics: ['tent', 'lamp', 'raft'] },
+        { text: "A gift, a desk, and a mask with a grin, (Ha!)", at: 24.40, pics: ['gift', 'desk', 'mask', 'grin'] },
+        { text: "The wind went west and the raft went fast, (Gust!)", at: 26.74, pics: ['wind', 'west', 'raft'] },
+        { text: "We camp on the sand and we rest at last. (Yawn!)", at: 29.18, pics: ['camp', 'sand'] },
+        { text: "Hand! Tent! Lamp! (Hand! Tent! Lamp!)", at: 33.12, pics: ['hand', 'tent', 'lamp'] },
+        { text: "Nest! Desk! Belt! Raft! (Nest! Desk! Belt! Raft!)", at: 35.66, pics: ['nest', 'desk', 'belt', 'raft'] },
+        { text: "The blend is at the end, so say it last!", at: 37.74, pics: [] },
+        { text: "(Last!)", at: 40.80, pics: [] },
+        { text: "Hand, tent, lamp, raft! (Raft!)", at: 42.66, pics: ['hand', 'tent', 'lamp', 'raft'] }
       ],
       marks: groupMarks(['nd', 'nt', 'mp', 'st', 'sk', 'lt', 'ft'], 'end')
     },
@@ -1291,128 +1398,130 @@
     /* meet (direct instruction) first, then ONE song stop that may carry the lesson's ear games, then the rest of the usual stops. */
     return [Object.assign({ beats: ['meet'] }, STOPS[0]), { id: 'song', name: name || 'Sing the song', beats: ['song'].concat(extraBeats || []) }].concat(STOPS.slice(2));
   }
+  /* Songs written straight into the engine (Unit 1). Hoisted so the Songs index reads the same data the song stop plays. */
+  const INLINE_SONGS = {
+    u12: {
+      src: 'audio/songs/u12_short_io.mp3',
+      cutEnd: 31.55,
+      title: 'Itchy Igloo',
+      cover: { src: 'img/u12-igloo.jpg', alt: 'igloo' },
+      mouths: [
+        { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
+        { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
+      ],
+      pics: {
+        octopus: { src: 'foundation/img/letters/o_ollie_octopus.jpg', alt: 'octopus' },
+        pig: { src: 'img/u1pics/pig.webp', alt: 'pig' },
+        frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
+        log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }
+      },
+      lyrics: [
+        { text: 'I says /i/! (/i/!)', at: 1.20, pics: [] },
+        { text: 'O says /o/! (/o/!)', at: 3.42, pics: [] },
+        { text: 'Smile for /i/, drop your jaw for /o/!', at: 5.42, pics: [] },
+        { text: '/i/, /i/, /i/! (/i/, /i/, /i/!)', at: 9.16, pics: [] },
+        { text: '/o/, /o/, /o/! (/o/, /o/, /o/!)', at: 12.50, pics: [] },
+        { text: 'Itchy igloo starts with /i/,', at: 16.30, pics: [] },
+        { text: 'Octopus and otter start with /o/!', at: 19.80, pics: ['octopus'] },
+        { text: 'A pig did a jig, (/i/!)', at: 23.44, pics: ['pig'] },
+        { text: 'A frog on a log, (/o/!)', at: 25.24, pics: ['frog', 'log'] },
+        { text: '/i/ and /o/, hip hip hooray!', at: 26.56, pics: [] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const SHORT_I = { i: 1, itchy: 1, igloo: 1, itch: 1, pig: 1, jig: 1, did: 1, hip: 1 };
+        const SHORT_O = { o: 1, otter: 1, frog: 1, log: 1, hop: 1, drop: 1, on: 1, octopus: { 0: 1 } };
+        const spec = SHORT_I[bare] ? 'i' : (SHORT_O[bare] ? 'o' : null);
+        if (!spec) return null;
+        if (spec === 'o' && SHORT_O[bare] && typeof SHORT_O[bare] === 'object') return SHORT_O[bare];
+        const marks = {};
+        for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+        return marks;
+      }
+    },
+    /* Full uncut "Double It Up" for the Unit 1 floss lesson. On-screen lines use real letters. */
+    u14: {
+      src: 'audio/songs/u1_floss.mp3',
+      cutEnd: null,
+      title: 'Double it up',
+      cover: { src: 'img/u14-song-cover.jpg', alt: 'Double It Up' },
+      letters: ['ff', 'll', 'ss', 'zz'],
+      pics: {
+        hill: { src: 'img/u1pics/hill.webp', alt: 'hill' }
+      },
+      lyrics: [
+        { text: 'Short vowel, then F, L, S, Z,', at: 9.40, pics: [] },
+        { text: 'Double it up! (Double it up!)', at: 12.30, pics: [] },
+        { text: 'At the end of a little word,', at: 14.18, pics: [] },
+        { text: 'Double it up! (Double it up!)', at: 16.34, pics: [] },
+        { text: 'A puff of wind, a hill so tall,', at: 18.92, pics: ['hill'] },
+        { text: 'Puff has two Fs, hill has two Ls!', at: 21.36, pics: ['hill'] },
+        { text: 'Kiss and mess and fuzz, you see,', at: 23.76, pics: [] },
+        { text: 'Double it up, one, two, three!', at: 25.64, pics: [] },
+        { text: 'English can be funny, that is true,', at: 28.04, pics: [] },
+        { text: 'Some words break the rule, it\'s nothing new!', at: 32.38, pics: [] },
+        { text: 'But most of the time, here\'s what you do...', at: 36.98, pics: [] },
+        { text: 'F, L, S, Z, double it up!', at: 41.94, pics: [] },
+        { text: 'Floss, floss, floss! Double it up!', at: 46.22, pics: [] }
+      ],
+      marks(tok) {
+        /* Explicit floss words only. Highlight the double-letter ending, never a regex. */
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const FLOSS = { puff: 'ff', hill: 'll', kiss: 'ss', mess: 'ss', fuzz: 'zz', floss: 'ss' };
+        const end = FLOSS[bare];
+        if (!end) return null;
+        const at = bare.length - 2;
+        if (bare.slice(at) !== end) return null;
+        const marks = {};
+        marks[at] = 1;
+        marks[at + 1] = 1;
+        return marks;
+      }
+    },
+    /* Full uncut "Pup in a Tub" for Lesson 1.3 short e and short u. Isolated sounds use /e/ and /u/. */
+    u13: {
+      src: 'audio/songs/u1_short_e_u.mp3',
+      cutEnd: null,
+      title: 'Pup in a Tub',
+      cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+      mouths: [
+        { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
+        { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
+      ],
+      pics: {
+        egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
+        pup: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+        hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' }
+      },
+      lyrics: [
+        { text: '/e/, /e/, /e/! Like a wobbly egg!', at: 5.00, pics: ['egg'] },
+        { text: '/u/, /u/, /u/! Like a big tug, ugh!', at: 10.02, pics: [] },
+        { text: '/e/ for e, and /u/ for u,', at: 14.60, pics: [] },
+        { text: 'Short /e/, short /u/, I hear you!', at: 18.64, pics: [] },
+        { text: 'A pup in a tub got stuck in the mud, (/u/!)', at: 22.94, pics: ['pup'] },
+        { text: 'Ted the hen said, "Get the net!" (/e/!)', at: 26.00, pics: ['hen'] },
+        { text: 'Pup, tub, mud, (/u/, /u/, /u/!)', at: 27.98, pics: ['pup'] },
+        { text: 'Ted, hen, net, (/e/, /e/, /e/!)', at: 30.56, pics: ['hen'] },
+        { text: '/e/, /e/, /e/! /u/, /u/, /u/!', at: 32.96, pics: [] },
+        { text: 'The pup got out, now that was fun!', at: 37.34, pics: ['pup'] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const SHORT_E = { e: 1, egg: 1, ted: 1, hen: 1, get: 1, net: 1, said: 1, bed: 1, ed: 1 };
+        const SHORT_U = { u: 1, tug: 1, pup: 1, tub: 1, stuck: 1, mud: 1, fun: 1, up: 1, us: 1, bug: 1, cup: 1 };
+        const spec = SHORT_E[bare] ? 'e' : (SHORT_U[bare] ? 'u' : null);
+        if (!spec) return null;
+        const marks = {};
+        for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+        return marks;
+      }
+    }
+  };
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
       const key = ctx.L && ctx.L.key;
-      const SONGS = {
-        u12: {
-          src: 'audio/songs/u12_short_io.mp3',
-          cutEnd: 31.55,
-          title: 'Itchy Igloo',
-          cover: { src: 'img/u12-igloo.jpg', alt: 'igloo' },
-          mouths: [
-            { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
-            { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
-          ],
-          pics: {
-            octopus: { src: 'foundation/img/letters/o_ollie_octopus.jpg', alt: 'octopus' },
-            pig: { src: 'img/u1pics/pig.webp', alt: 'pig' },
-            frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
-            log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }
-          },
-          lyrics: [
-            { text: 'I says /i/! (/i/!)', at: 1.20, pics: [] },
-            { text: 'O says /o/! (/o/!)', at: 3.42, pics: [] },
-            { text: 'Smile for /i/, drop your jaw for /o/!', at: 5.42, pics: [] },
-            { text: '/i/, /i/, /i/! (/i/, /i/, /i/!)', at: 9.16, pics: [] },
-            { text: '/o/, /o/, /o/! (/o/, /o/, /o/!)', at: 12.50, pics: [] },
-            { text: 'Itchy igloo starts with /i/,', at: 16.30, pics: [] },
-            { text: 'Octopus and otter start with /o/!', at: 19.80, pics: ['octopus'] },
-            { text: 'A pig did a jig, (/i/!)', at: 23.44, pics: ['pig'] },
-            { text: 'A frog on a log, (/o/!)', at: 25.24, pics: ['frog', 'log'] },
-            { text: '/i/ and /o/, hip hip hooray!', at: 26.56, pics: [] }
-          ],
-          marks(tok) {
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const SHORT_I = { i: 1, itchy: 1, igloo: 1, itch: 1, pig: 1, jig: 1, did: 1, hip: 1 };
-            const SHORT_O = { o: 1, otter: 1, frog: 1, log: 1, hop: 1, drop: 1, on: 1, octopus: { 0: 1 } };
-            const spec = SHORT_I[bare] ? 'i' : (SHORT_O[bare] ? 'o' : null);
-            if (!spec) return null;
-            if (spec === 'o' && SHORT_O[bare] && typeof SHORT_O[bare] === 'object') return SHORT_O[bare];
-            const marks = {};
-            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
-            return marks;
-          }
-        },
-        /* Full uncut "Double It Up" for the Unit 1 floss lesson. On-screen lines use real letters. */
-        u14: {
-          src: 'audio/songs/u1_floss.mp3',
-          cutEnd: null,
-          title: 'Double it up',
-          cover: { src: 'img/u14-song-cover.jpg', alt: 'Double It Up' },
-          letters: ['ff', 'll', 'ss', 'zz'],
-          pics: {
-            hill: { src: 'img/u1pics/hill.webp', alt: 'hill' }
-          },
-          lyrics: [
-            { text: 'Short vowel, then F, L, S, Z,', at: 9.40, pics: [] },
-            { text: 'Double it up! (Double it up!)', at: 12.30, pics: [] },
-            { text: 'At the end of a little word,', at: 14.18, pics: [] },
-            { text: 'Double it up! (Double it up!)', at: 16.34, pics: [] },
-            { text: 'A puff of wind, a hill so tall,', at: 18.92, pics: ['hill'] },
-            { text: 'Puff has two Fs, hill has two Ls!', at: 21.36, pics: ['hill'] },
-            { text: 'Kiss and mess and fuzz, you see,', at: 23.76, pics: [] },
-            { text: 'Double it up, one, two, three!', at: 25.64, pics: [] },
-            { text: 'English can be funny, that is true,', at: 28.04, pics: [] },
-            { text: 'Some words break the rule, it\'s nothing new!', at: 32.38, pics: [] },
-            { text: 'But most of the time, here\'s what you do...', at: 36.98, pics: [] },
-            { text: 'F, L, S, Z, double it up!', at: 41.94, pics: [] },
-            { text: 'Floss, floss, floss! Double it up!', at: 46.22, pics: [] }
-          ],
-          marks(tok) {
-            /* Explicit floss words only. Highlight the double-letter ending, never a regex. */
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const FLOSS = { puff: 'ff', hill: 'll', kiss: 'ss', mess: 'ss', fuzz: 'zz', floss: 'ss' };
-            const end = FLOSS[bare];
-            if (!end) return null;
-            const at = bare.length - 2;
-            if (bare.slice(at) !== end) return null;
-            const marks = {};
-            marks[at] = 1;
-            marks[at + 1] = 1;
-            return marks;
-          }
-        },
-        /* Full uncut "Pup in a Tub" for Lesson 1.3 short e and short u. Isolated sounds use /e/ and /u/. */
-        u13: {
-          src: 'audio/songs/u1_short_e_u.mp3',
-          cutEnd: null,
-          title: 'Pup in a Tub',
-          cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
-          mouths: [
-            { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
-            { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
-          ],
-          pics: {
-            egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
-            pup: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
-            hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' }
-          },
-          lyrics: [
-            { text: '/e/, /e/, /e/! Like a wobbly egg!', at: 5.00, pics: ['egg'] },
-            { text: '/u/, /u/, /u/! Like a big tug, ugh!', at: 10.02, pics: [] },
-            { text: '/e/ for e, and /u/ for u,', at: 14.60, pics: [] },
-            { text: 'Short /e/, short /u/, I hear you!', at: 18.64, pics: [] },
-            { text: 'A pup in a tub got stuck in the mud, (/u/!)', at: 22.94, pics: ['pup'] },
-            { text: 'Ted the hen said, "Get the net!" (/e/!)', at: 26.00, pics: ['hen'] },
-            { text: 'Pup, tub, mud, (/u/, /u/, /u/!)', at: 27.98, pics: ['pup'] },
-            { text: 'Ted, hen, net, (/e/, /e/, /e/!)', at: 30.56, pics: ['hen'] },
-            { text: '/e/, /e/, /e/! /u/, /u/, /u/!', at: 32.96, pics: [] },
-            { text: 'The pup got out, now that was fun!', at: 37.34, pics: ['pup'] }
-          ],
-          marks(tok) {
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const SHORT_E = { e: 1, egg: 1, ted: 1, hen: 1, get: 1, net: 1, said: 1, bed: 1, ed: 1 };
-            const SHORT_U = { u: 1, tug: 1, pup: 1, tub: 1, stuck: 1, mud: 1, fun: 1, up: 1, us: 1, bug: 1, cup: 1 };
-            const spec = SHORT_E[bare] ? 'e' : (SHORT_U[bare] ? 'u' : null);
-            if (!spec) return null;
-            const marks = {};
-            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
-            return marks;
-          }
-        }
-      };
+      const SONGS = INLINE_SONGS;
       const cfg = SONGS[key] || SONG_REGISTRY[key];
       if (!cfg) return;
       const SONG_SRC = cfg.src;
@@ -1758,8 +1867,7 @@
           if (btn) btn.classList.add('right');
           cheerBuddy(view.screen);
           status.textContent = 'Yes. ' + item.pos;
-          sayText(item.word);
-          goAfterRight(view, goOn);
+          goAfterRight(view, goOn, sayText(item.word));
         }
         const playWord = () => sayText(item.word);
         view.setReplay(playWord);
@@ -1955,8 +2063,7 @@
               status.textContent = b.word;
               Snd.play(SFX.ding);
               cheerBuddy(view.screen);
-              sayText(b.word);
-              goAfterRight(view, () => { i++; show(); });
+              goAfterRight(view, () => { i++; show(); }, sayText(b.word));
             });
             row.append(tile);
           });
@@ -2091,6 +2198,7 @@
      pick:  hear the parts (words, syllables, or recorded sound clips) while dots light up, tap 1 of 3 pictures.
      beats: hear the word, tap how many beats (claps) it has.
      The spoken direction plays only on the first question; a right answer moves on by itself. */
+  let paTok = 0;
   function paSay(part) { return /^audio\//.test(part) ? Snd.play(part) : sayText(part); }
   function paPic(g, w) { const src = (g.pics && g.pics[w]) || ALLPICS[String(w).toLowerCase()]; return src ? h('img', { class: 'u11t-pic u11t-bigpic gt-earpic', src: src, alt: w }) : null; }
   function paGame(ctx, g) {
@@ -2147,6 +2255,19 @@
     /* pick */
     const rounds = g.rounds.map((r) => Object.assign({}, r, { choices: shuffle(r.choices.slice()) }));
     let dotsEl = null;
+    let rowEl = null;
+    /* Dec 6: each picture says its word (wool read as yarn when it was silent). The picture lights while its word plays. */
+    function sayChoices(item) {
+      let p = Promise.resolve();
+      item.choices.forEach((w) => {
+        p = p.then(() => {
+          const b = rowEl && rowEl.querySelector('[data-w="' + w + '"]');
+          if (b) b.classList.add('gt-saying');
+          return whenDone(sayText(w), 2200).then(() => { if (b) b.classList.remove('gt-saying'); });
+        }).then(() => (IR.sleep ? IR.sleep(260) : null));
+      });
+      return p;
+    }
     function sayParts(item) {
       const dots = dotsEl ? Array.from(dotsEl.children) : [];
       dots.forEach((d) => d.classList.remove('is-on'));
@@ -2158,18 +2279,27 @@
     }
     playRounds(ctx, {
       title: g.title, view: 'pa-pick', items: rounds,
-      speak(item, first) { return first ? sayText(g.line).then(() => sayParts(item)) : sayParts(item); },
+      speak(item, first) {
+        const tok = (paTok = paTok + 1);
+        const parts = () => sayParts(item).then(() => (tok === paTok && rowEl && rowEl.isConnected ? sayChoices(item) : null));
+        return first ? sayText(g.line).then(() => parts()) : parts();
+      },
       after(item) { return sayText(item.answer); },
-      hint(item) { return sayParts(item).then(() => sayText(item.answer)); },
+      /* A wrong tap says the tapped picture's word, then the sound again and the right word. */
+      hint(item) {
+        const t = item.tapped && item.tapped !== item.answer ? whenDone(sayText(item.tapped), 2200).then(() => (IR.sleep ? IR.sleep(300) : null)) : Promise.resolve();
+        return t.then(() => sayParts(item)).then(() => sayText(item.answer));
+      },
       hintText(item) { return item.answer; },
       yesText(item) { return 'Yes! ' + item.answer; },
       render(item, status, hit) {
         dotsEl = item.say.length > 1 ? h('div', { class: 'gt-sounddots', 'aria-hidden': 'true' }, ...item.say.map(() => h('i', { class: 'gt-sounddot' }))) : null;
         const row = h('div', { class: 'u11t-choices u11t-sort u11t-askrow gt-picrow' });
+        rowEl = row;
         item.choices.forEach((w, n) => {
           const b = h('button', { class: 'u11t-choice u11t-sortbtn gt-picchoice', type: 'button', 'data-n': String(n + 1), 'data-w': w, 'aria-label': (n + 1) + '. ' + w },
-            badge(n + 1), h('img', { class: 'u11t-pic', src: (g.pics && g.pics[w]) || ALLPICS[w], alt: '' }));
-          b.addEventListener('click', () => hit(w === item.answer, b));
+            badge(n + 1), h('img', { class: 'u11t-pic', src: (g.pics && g.pics[w]) || ALLPICS[w], alt: w }));
+          b.addEventListener('click', () => { item.tapped = w; hit(w === item.answer, b); });
           row.append(b);
         });
         return h('div', { class: 'u11t-card gt-earcard' },
@@ -2226,8 +2356,7 @@
         status.textContent = q.line;
         if (ok) {
           Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6);
-          sayText(q.line);
-          goAfterRight(view, () => { i++; show(); });
+          goAfterRight(view, () => { i++; show(); }, sayText(q.line));
         } else {
           b.classList.add('nudge');
           if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); }
@@ -2273,6 +2402,48 @@
   function bellOne(T) { return T.shape === 'gong' ? 'gong' : 'bell'; }
   function bellsWord(T) { return T.shape === 'gong' ? 'gongs' : T.bellName + ' bells'; }
   function ringSfx(T) { return (T.ring && SFX[T.ring]) || SFX.ding; }
+  /* Dec 6: the bell ending names the lesson's own sounds ("You can read oo words, like book!"), not a generic "ending".
+     [what the screen shows, how the voice says it]. Letter teams are said as letter names so the voice does not guess. */
+  const END_READ = {
+    u61: ['-s and -es words', 'words with s and e s endings'], u62: ['-ed words', 'words with e d endings'], u63: ['-ing words', 'words with i n g endings'],
+    u81: ['tch words', 'T C H words'], u82: ['dge words', 'D G E words'],
+    u83: ['words like wild, cold, find, colt, and most', 'words like wild, cold, find, colt, and most'],
+    u91: ['ar words', 'A R words'], u92: ['or and ore words', 'O R and O R E words'], u93: ['er words', 'E R words'],
+    u94: ['ir, ur, and er words', 'I R, U R, and E R words'],
+    u101: ['air and are words', 'A I R and A R E words'], u102: ['ear words', 'E A R words'],
+    u111: ['ai and ay words', 'A I and A Y words'], u112: ['ee, ea, and ey words', 'E E, E A, and E Y words'],
+    u121: ['oa and oe words', 'O A and O E words'], u122: ['ow words, like snow', 'O W words, like snow'], u123: ['ie and igh words', 'I E and I G H words'],
+    u131: ['oo words, like book', 'O O words, like book'], u132: ['oo words, like moon', 'O O words, like moon'],
+    u133: ['ew, ui, and ue words', 'E W, U I, and U E words'],
+    u141: ['aw, au, and augh words', 'A W, A U, and A U G H words'], u142: ['ea words, like bread', 'E A words, like bread'],
+    u151: ['oi and oy words', 'O I and O Y words'], u152: ['ou words, like out', 'O U words, like out'], u153: ['ow words, like cow', 'O W words, like cow'],
+    u161: ['ei and eigh words', 'E I and E I G H words'], u162: ['ew words, like new', 'E W words, like new'], u163: ['ough words', 'O U G H words'],
+    u171: ['soft c words', 'soft C words'], u172: ['soft g words', 'soft G words'],
+    u181: ['kn and wr words', 'K N and W R words'], u182: ['mb, gn, and gh words', 'M B, G N, and G H words'],
+    u191: ['-er and -est words', 'words with er and est'], u192: ['-ly and -ful words', 'words with lee and full'],
+    u201: ['double letter words, like hopping', 'double letter words, like hopping'],
+    u202: ['drop the e words, like baking', 'drop the e words, like baking'],
+    u203: ['change y to i words, like happiest', 'change y to i words, like happiest'],
+    u211: ['un- and dis- words', 'words with uhn and dis'], u212: ['re- and pre- words', 'words with ree and pree'],
+    u221: ['-tion words', 'words with shun'], u222: ['-ture words', 'words with chur'], u223: ['-ment words', 'words with ment']
+  };
+  function canRead(L) {
+    if (L.key === 'u11') return 'short a words';
+    const r = END_READ[L.key];
+    return r ? r[0] : (KIND[L.key] || 'blend') + ' words';
+  }
+  function endLineFor(L) {
+    if (L.key === 'u11') return 'You rang every gong! You can read short a words.';
+    return 'You rang every ' + bellOne(themeOf(L)) + '! You can read ' + canRead(L) + '.';
+  }
+  /* How the voice says a line when it differs from the text (tools/build_gt_lines.py). */
+  function sayAs() {
+    const out = {};
+    PACK.lessons.filter((L) => THEMES[L.unit] && END_READ[L.key]).forEach((L) => {
+      out[lineKey(endLineFor(L))] = 'You rang every ' + bellOne(themeOf(L)) + '! You can read ' + END_READ[L.key][1] + '.';
+    });
+    return out;
+  }
   function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
   function celebrate(app, L, si, xo) {
@@ -2343,10 +2514,11 @@
     let checked = 0;
     const shape = bellOne(T);
     const introLine = 'Read each word out loud. Then tap its ' + shape + ' to check.';
-    const endLine = 'You rang every ' + shape + '! You can read ' + (KIND[L.key] || 'blend') + ' words.';
+    const endLine = endLineFor(L);
     const JINGLE = 'audio/sfx_bell_jingle.mp3';
     /* When every bell is checked, the scene softly changes to Zip and Frill cheering, painted into it. */
-    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + shape + '!'));
+    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + shape + '!'),
+      h('p', { class: 'u11t-line gt-canread' }, 'You can read ' + canRead(L) + '!'));
     const cheerBg = h('div', { class: 'gt-cheerbg', role: 'img', 'aria-label': 'Zip and Frill cheer', style: T.cheer ? 'background-image:url(' + (wide() ? T.cheer : (T.cheerPhone || T.cheer)) + ')' : '' });
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     words.forEach((w, n) => {
@@ -2436,13 +2608,13 @@
       'Read each word out loud. Then tap its gong to check.',
       'Read each word out loud. Then tap its bell to check.',
       'You got all the gems! Tap each gong and read its word.',
-      'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.']);
+      'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.', 'This one is still locked.']);
     Object.keys(THEMES).forEach((u) => out.add(THEMES[u].intro));
     GEMS.forEach((g) => out.add(gemLine(g[0])));
     PACK.lessons.filter((L) => THEMES[L.unit]).forEach((L) => {
-      if (L.key === 'u11') { out.add('You rang every gong! You can read short a words.'); return; }
+      if (L.key === 'u11') { out.add(endLineFor(L)); return; }
       if (L.fishLabel) out.add(fishQ(L));
-      out.add('You rang every ' + bellOne(THEMES[L.unit]) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.');
+      out.add(endLineFor(L));
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
@@ -2515,9 +2687,59 @@
   if (P4) IR.unitHrefs.push({ units: [4], href: () => '#/u4' });
   Object.keys(PACK_UNITS).forEach((u) => IR.unitHrefs.push({ units: [parseInt(u, 10)], href: () => '#/u' + u }));
 
+  /* ---------- Songs index (home page Songs) ----------
+     One row per lesson that has a song stop, in course order. Everything is read from the same data the song stop plays:
+     the song registry (Units 2 and up, from the data_gt_uN.js packs), the Unit 1 songs, and Unit 1.1's own trail.
+     A row has src only when an MP3 is wired in. */
+  const U11_SONG = { title: 'Open Wide, Say /a/', src: 'audio/songs/u11_short_a.mp3', cover: { src: 'img/u11-song-cover.jpg', alt: 'Open Wide, Say /a/' } };
+  function songIndex() {
+    const rows = [];
+    PACK.lessons.forEach((L, i) => {
+      const hasStop = L.key === 'u11' || stopsOf(L).some((st) => (st.beats || [st.id]).indexOf('song') >= 0);
+      if (!hasStop) return;
+      const cfg = L.key === 'u11' ? U11_SONG : (INLINE_SONGS[L.key] || SONG_REGISTRY[L.key]);
+      if (!cfg) return;
+      const T = THEMES[L.unit] || {};
+      rows.push({
+        key: L.key, unit: L.unit, order: i,
+        unitName: L.unit === 0 ? 'Foundations' : 'Unit ' + L.unit,
+        unitTitle: T.name || '',
+        bell: T.bell || '#CD7F32',
+        lessonLabel: L.unit === 0 ? L.name : 'Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name,
+        title: cfg.title,
+        src: cfg.src || null,
+        cover: cfg.cover || null
+      });
+    });
+    return rows.map((r, n) => [r, n]).sort((a, b) => (a[0].unit - b[0].unit) || (a[1] - b[1])).map((x) => x[0]);
+  }
+  /* Opens one song on its own page. Back goes straight to the Songs index. */
+  function songPlayer(app, key) {
+    const L = lessonOf(key);
+    if (!L) return false;
+    const leave = () => { Snd.stop(); clearTimeout(timer); location.hash = '#/songs'; };
+    const ctx = { app: app, L: L, si: 0, next: leave, prev: leave };
+    if (ext(L)) { if (!IR.u11Trail || !IR.u11Trail.song) return false; IR.u11Trail.song(ctx); } else PLAY.song(ctx);
+    const old = app.querySelector('.u11t-unit');
+    if (old) {
+      const btn = old.cloneNode(true);
+      btn.setAttribute('aria-label', 'Back to Songs');
+      btn.lastChild.textContent = 'Back to Songs';
+      old.replaceWith(btn);
+      btn.addEventListener('click', leave);
+    }
+    /* On its own page the song has no next stop: Back to Songs is the way out. */
+    const fwd = app.querySelector('.ir-forward');
+    if (fwd) fwd.style.display = 'none';
+    return true;
+  }
+
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
+    songIndex: songIndex,
+    songPlayer: songPlayer,
     route4: route4,
+    sayAs: sayAs,
     registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },
     /* IR-35: a data pack can add its own play beats (js/foundation/trail.js). kit gives them the engine's own pieces. */
     registerPlay(name, fn) { PLAY[name] = fn; },
@@ -2541,7 +2763,7 @@
       const t = rest.replace(/^trail\/?/, '');
       if (!t) { map(app, L); return; }
       if (ext(L)) { map(app, L); return; }
-      if (t === 'end') { if (!allGemsIn(L) && !demo()) { map(app, L); return; } endPrize(app, L); return; }
+      if (t === 'end') { if (!allGemsIn(L) && IR.studentLocks()) { map(app, L); return; } endPrize(app, L); return; }
       if (t === 'bye') { goodbye(app, L); return; }
       if (t === 'song') {
         /* Slide decks link here (Song Stop slide): the teacher opens the lesson song even when the stop is still locked on this device. */
@@ -2552,7 +2774,7 @@
       const m = /^(\d+)$/.exec(t);
       if (m) {
         const si = parseInt(m[1], 10);
-        if (si > hereOf(L) && !demo()) { map(app, L); return; }
+        if (si > hereOf(L) && IR.studentLocks()) { map(app, L); return; }
         runStop(app, L, si);
         return;
       }

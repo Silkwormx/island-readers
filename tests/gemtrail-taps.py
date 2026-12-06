@@ -199,7 +199,7 @@ def run_viewport(p, label, w, h, touch):
                 after = state(pg)
         if after['right'] or after['buddy']:
             shot(key + '-' + game + '-lit')
-        later, how = wait_advance(pg, before, 2500)
+        later, how = wait_advance(pg, before, 9000)  # Read and choose now waits for the whole sentence first
         if how == 'auto':
             log(f'  {game}: registered and auto-advanced ({before["count"]} -> {later["count"]})')
             return True

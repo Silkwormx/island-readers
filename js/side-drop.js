@@ -59,10 +59,11 @@
     const tab = h('button', {
       class: (opts.tabClass || 'hometab') + ' sidedrop-tab',
       type: 'button',
-      'aria-expanded': 'false'
+      'aria-expanded': 'false',
+      'aria-label': opts.short ? opts.label : null
     },
       opts.ico ? h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, IR.icon(opts.ico)) : null,
-      h('span', { class: 'hometab-name sidedrop-label' }, opts.label));
+      h('span', { class: 'hometab-name sidedrop-label' }, opts.short || opts.label));
     const wrap = h('div', { class: 'sidedrop' + (opts.extraClass ? ' ' + opts.extraClass : '') });
     const item = {
       isOpen() { return !panel.hidden; },

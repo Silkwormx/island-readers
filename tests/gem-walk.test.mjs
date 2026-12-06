@@ -23,7 +23,7 @@ test('finishing a gem returns to the lesson trail, and gongs wait for every gem'
   assert.doesNotMatch(gtAfter, /PREVIEW_NEXT\) \{ location\.hash = base\(L\) \+ '\/trail\/end'/);
 
   const openEnd = gt.slice(gt.indexOf("if (t === 'end')"), gt.indexOf("if (t === 'end')") + 280);
-  assert.match(openEnd, /!allGemsIn\(L\) && !demo\(\)/);
+  assert.match(openEnd, /!allGemsIn\(L\) && IR\.studentLocks\(\)/);
   assert.doesNotMatch(openEnd, /PREVIEW_NEXT/);
   assert.match(gt, /onNext\(\) \{ location\.hash = base\(L\) \+ '\/trail\/' \+ \(allGemsIn\(L\) \? 'end' : here\); \}/);
 

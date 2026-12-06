@@ -8,6 +8,8 @@ import edge_tts
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
+# Lines the voice says differently from the text (bell endings name letter teams as letters).
+SAYAS = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js'), '--sayas'], cwd=ROOT))
 DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|what|change|build)\b|\?|change one sound', re.I)
 
 def key(t):
@@ -50,8 +52,9 @@ async def one(t, sem):
             try:
                 tmp = out + '.raw.mp3'
                 story = not DIRECTION.search(t) and 'blank' not in k.split()
-                rate, tempo = ('-20%', 0.8) if story else ('-12%', None)
-                await edge_tts.Communicate(replace_read_present(spoken(t)), VOICE, rate=rate).save(tmp)
+                # Dec 6: no rubberband stretch (it sounded like an echo). The slow read-aloud pace comes from the voice rate.
+                rate, tempo = (('-15%' if len(k.split()) == 1 else '-36%'), None) if story else ('-12%', None)
+                await edge_tts.Communicate(replace_read_present(SAYAS.get(k) or spoken(t)), VOICE, rate=rate).save(tmp)
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
                                 ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',
                                 '-ac', '1', '-b:a', '64k', out], check=True)

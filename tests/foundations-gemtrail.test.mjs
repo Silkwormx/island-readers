@@ -44,10 +44,12 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
   const T = P.themes[0];
   files.push(T.bellImg, T.opening, T.wide, T.phone, T.cheer, T.cheerPhone);
   Object.values(P.songs.u01.pics).forEach((p) => files.push(p.src));
-  files.push(P.songs.u01.cover.src);
+  assert.ok(!P.songs.u01.cover, 'no cover thumbnail next to the letter row');
   P.landing({ lessons: [] }, { lessonOf: () => L, soundOff: () => true, gemsOf: () => [], total: 10 });
   for (const f of files) assert.ok(exists(f), 'missing ' + f);
-  assert.equal(P.songs.u01.src, null, 'song stop is a placeholder until the MP3 is in');
+  assert.equal(P.songs.u01.src, 'audio/songs/u01.mp3');
+  assert.ok(exists('audio/songs/u01.mp3'), 'Team 1 song MP3 is in the app');
+  assert.ok(sw.includes('"./audio/songs/u01.mp3"'), 'sw caches the Team 1 song');
   assert.equal(T.bell, '#8cc63f');
   assert.equal(T.trail, 'eloop');
   assert.equal(T.wideP.length, 10); assert.equal(T.phoneP.length, 10);
@@ -89,7 +91,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261206zl4'/);
+  assert.match(sw, /const CACHE = 'ir-20261206pub2'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -97,7 +99,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(gt, /eloop:\s*\{/);
   assert.match(read('js/foundation/trail.js'), /hash === '#\/foundation'[\s\S]*route4\('#\/u0'/);
   assert.match(read('js/core.js'), /hash === '#\/u0' \|\| hash\.indexOf\('#\/u0\/'\) === 0/);
-  assert.match(read('js/core.js'), /FOUNDATIONS_COMING_SOON:\s*true/, 'the coming soon mode stays on until her sounds are in');
+  assert.match(read('js/core.js'), /FOUNDATIONS_COMING_SOON:\s*false/, 'the coming soon mode is off now that her 26 sounds are in');
   assert.match(read('js/unitlanding.js'), /cfg\.kicker \|\| 'Unit ' \+ u/);
 });
 

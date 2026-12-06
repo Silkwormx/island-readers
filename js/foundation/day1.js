@@ -124,7 +124,7 @@
     const instr = h('div', { class: 'instr' });
     const stage = h('div', { class: 'stage' });
     const topNav = IR.ui && IR.ui.pageNav
-      ? IR.ui.pageNav(() => { clearWait(); location.hash = back; }, /^#\/foundation\//.test(String(back)) ? 'Back to Trail' : undefined)
+      ? IR.ui.pageNav(() => { clearWait(); location.hash = back; }, /^#\/foundation\//.test(String(back)) ? IR.backToLabel(0) : undefined)
       : h('button', { class: 'xbtn', type: 'button', 'aria-label': 'Back', onclick: () => { clearWait(); Snd.stop(); location.hash = back; } }, icon('close'));
     const roundEl = h('p', { class: lesson ? 'llkidprog' : 'qcount llround', 'aria-live': 'polite' }, '');
     const header = !isGame && lesson

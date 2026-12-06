@@ -15,12 +15,13 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261206zl4'/);
+  assert.match(sw, /const CACHE = 'ir-20261206pub2'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
   assert.doesNotMatch(screens, /class: 'homebook'/);
-  assert.match(screens, /class: 'skybook'/);
+  /* The Library button now sits in the square sidebar tiles (it used to float in the map corner). */
+  assert.match(screens, /tab\('#\/library', 'Library', 'book'\)/);
   assert.match(screens, /h\('div', \{ class: 'homepanel' \}, hero, tabs\)/);
   assert.match(screens, /h\('div', \{ class: 'bellslot' \}, grid\)/);
 });
@@ -28,7 +29,7 @@ test('short a trail is wired and other units stay on the old route', () => {
 test('preview Next is one flag, and exits sit in the top corners', () => {
   assert.match(trail, /const PREVIEW_NEXT = true/);
   assert.match(trail, /Back to Unit/);
-  assert.match(trail, /Back to Trail/);
+  assert.match(trail, /IR\.backToLabel\(1\)/);
   assert.doesNotMatch(trail, /Leave this game\?/);
   assert.doesNotMatch(trail, /u11t-leave/);
   assert.match(css, /\.u11t-unit/);
@@ -104,7 +105,7 @@ test('picture and sentence and read and choose show the real item, not a stuck W
   assert.doesNotMatch(js, /setCount\('Watch'\)/);
   assert.match(js, /function whenDone\(p, cap\)/);
   assert.match(js, /const AFTER_RIGHT = 1350/);
-  assert.match(js, /function goAfterRight\(view, fn\)/);
+  assert.match(js, /function goAfterRight\(view, fn, said\)/);
   assert.ok(([...js.matchAll(/goAfterRight\(view,/g)]).length >= 5, 'goAfterRight on short-a games');
   const helper = js.slice(js.indexOf('function goAfterRight'), js.indexOf('const HEART'));
   assert.doesNotMatch(helper, /teach/i);
@@ -129,8 +130,7 @@ test('library is unit-only from the sidebar and from a home unit picker', () => 
   assert.match(gt, /href: '#\/library\/u' \+ T\.unit/);
   assert.match(gt, /lessonLabel:/);
   assert.doesNotMatch(js, /Unit 2 and later stories come from the gem trails/);
-  assert.match(screens, /class: 'skybook'/);
-  assert.match(screens, /location\.hash = '#\/library'/);
+  assert.match(screens, /tab\('#\/library', 'Library', 'book'\)/);
 });
 
 test('home Practice opens a unit picker and stays inside one unit', () => {

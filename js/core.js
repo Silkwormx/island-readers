@@ -67,6 +67,7 @@
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     bucket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.8 11.2a2 2 0 01-2 1.8H7.8a2 2 0 01-2-1.8z" fill="currentColor"/><path d="M7 8a5 5 0 0110 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     badge: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 38L12 60l12-5 8 7 8-7 12 5-8-22z" fill="#E8603C"/><circle cx="32" cy="26" r="22" fill="#F4B63F" stroke="#B87800" stroke-width="3"/><circle cx="32" cy="26" r="15" fill="#FFE08A" stroke="#B87800" stroke-width="2"/><path d="M32 15l3.2 6.6 7.2.9-5.3 5 1.4 7.2L32 31.2l-6.5 3.5 1.4-7.2-5.3-5 7.2-.9z" fill="#E8603C"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.5l11-2.2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="18.2" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="17.6" cy="16.2" rx="3" ry="2.4" fill="currentColor"/></svg>',
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>'
   };
   function icon(name, cls) { return h('span', { class: 'ico ' + (cls || ''), html: ICON[name] }); }
@@ -430,8 +431,11 @@
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,
+    /* Dec 6 2026: 'teacher' (this build) opens every stop, lesson and bell. A later student-mode button sets MODE = 'student',
+       and only then do stops lock in order. Nothing is locked while IR.studentLocks() is false. */
+    MODE: 'teacher',
     /* When true, Foundations stays open but plays no audio (letter sounds, words, songs, instructions, slides). Flip to false to turn sound back on. */
-    FOUNDATIONS_COMING_SOON: true,
+    FOUNDATIONS_COMING_SOON: false,
     /* Repeat/Next sit in .teacher-controls. Set false (and drop the html class) for a student build. */
     teacherControls: true };
   window.IR.foundationsSoundOff = function () {
@@ -441,4 +445,36 @@
     return hash === '#/foundation' || hash.indexOf('#/foundation/') === 0 || hash === '#/u0' || hash.indexOf('#/u0/') === 0;
   };
   if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
+  /* Locks only apply in student mode (not built yet). Teacher mode and the demo unlock everything. */
+  window.IR.studentLocks = function () { return window.IR.MODE === 'student' && !window.IR.DEMO_UNLOCK_ALL; };
+  /* A locked button is never silent: a short, gentle message on screen and spoken. */
+  window.IR.STILL_LOCKED = 'This one is still locked.';
+  window.IR.stillLocked = function (btn) {
+    Snd.stop();
+    $$('.toast').forEach((t) => t.remove());
+    const t = h('div', { class: 'toast toast-locked', role: 'status' }, window.IR.STILL_LOCKED);
+    document.body.append(t); setTimeout(() => t.remove(), 2600);
+    if (btn) { btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); }
+    const clip = (window.IR_GT_LINES && window.IR_GT_LINES['this one is still locked']) || 'audio/gt_this_one_is_still_locked.mp3';
+    return Snd.play(clip, { manual: true });
+  };
+  /* Dec 6 2026: the pill that used to say "Back to Trail" now names the unit
+     (or Foundations, or a review pack). The destination is unchanged. */
+  window.IR.backToLabel = function (place) {
+    if (place && typeof place === 'object') {
+      const pack = place.packName || place.reviewName;
+      if (pack) return 'Back to ' + pack;
+      if (place.kicker && Number(place.unit) === 0) return 'Back to ' + place.kicker;
+      if (place.unit != null) place = place.unit;
+    }
+    const s = String(place == null ? '' : place);
+    if (/foundation/i.test(s) || s === '0' || /^#\/u0(\/|$)/.test(s)) return 'Back to Foundations';
+    const m = /^#\/u(\d+)/.exec(s) || /^(?:unit\s*)?(\d+)$/i.exec(s);
+    if (m) return Number(m[1]) === 0 ? 'Back to Foundations' : 'Back to Unit ' + Number(m[1]);
+    if (/^#\/(island3|nk|review3)(\/|$)/.test(s) || s === '4') return 'Back to Unit 4';
+    if (/^#\/review5/.test(s)) return 'Back to Unit 5';
+    if (/review reef/i.test(s) || /^#\/(reef\d*|review-reef)/.test(s)) return 'Back to Review Reef';
+    if (s && s.charAt(0) !== '#') return 'Back to ' + s;
+    return 'Back to Unit';
+  };
 })();

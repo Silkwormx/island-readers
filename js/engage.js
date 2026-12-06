@@ -168,10 +168,10 @@
     let review = null;
     if (o.review) {
       const r = o.review;
-      review = r.open
+      review = (r.open || !IR.studentLocks())
         ? h('button', { class: 'u5card u5review', type: 'button', onclick: function () { IR.Snd.stop(); location.hash = r.href; } },
           h('span', { class: 'u5name' }, r.title), h('span', { class: 'u5min' }, r.note || ''))
-        : h('div', { class: 'u5card u5review locked' },
+        : h('button', { class: 'u5card u5review locked', type: 'button', onclick: function (e) { IR.stillLocked(e.currentTarget); } },
           h('span', { class: 'u5name' }, r.title), h('span', { class: 'u5min' }, r.note || ''));
     }
     return h('main', { class: 'u5main' },
