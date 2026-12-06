@@ -20,7 +20,8 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
   assert.doesNotMatch(screens, /class: 'homebook'/);
-  assert.match(screens, /class: 'skybook'/);
+  /* The Library button now sits in the square sidebar tiles (it used to float in the map corner). */
+  assert.match(screens, /tab\('#\/library', 'Library', 'book'\)/);
   assert.match(screens, /h\('div', \{ class: 'homepanel' \}, hero, tabs\)/);
   assert.match(screens, /h\('div', \{ class: 'bellslot' \}, grid\)/);
 });
@@ -129,8 +130,7 @@ test('library is unit-only from the sidebar and from a home unit picker', () => 
   assert.match(gt, /href: '#\/library\/u' \+ T\.unit/);
   assert.match(gt, /lessonLabel:/);
   assert.doesNotMatch(js, /Unit 2 and later stories come from the gem trails/);
-  assert.match(screens, /class: 'skybook'/);
-  assert.match(screens, /location\.hash = '#\/library'/);
+  assert.match(screens, /tab\('#\/library', 'Library', 'book'\)/);
 });
 
 test('home Practice opens a unit picker and stays inside one unit', () => {

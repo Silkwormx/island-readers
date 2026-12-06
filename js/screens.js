@@ -595,19 +595,12 @@
     });
     const cards = [foundations];
     for (let n = 1; n <= 22; n++) cards.push(unit(n));
-    const BOOK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7.5h20.2c2.2 0 3.8 1.7 3.8 3.8v26.2c0 1.5-1.2 2.6-2.6 2.6H16.2c-2.6 0-4.7-2-4.7-4.6V11.2c0-2 1.6-3.7 2.5-3.7z" fill="#C4552A" stroke="#6E3018" stroke-width="1.7"/><path d="M11.5 11.2v24.3c0 2.6 2.1 4.6 4.7 4.6" fill="#A33B1C" stroke="#6E3018" stroke-width="1.7"/><path d="M16.2 11.2h18.4c.8 0 1.4.6 1.4 1.4v22.2c0 .5-.3.9-.8 1.1-2.4.7-5.6.5-8.2-.8-2.2-1.1-5.4-1-8-.2-1.2.4-2.8-.4-2.8-1.7V12.6c0-.8.6-1.4 1.4-1.4z" fill="#FFF6E4" stroke="#E2C48A" stroke-width="1.1"/><path d="M19.2 16.2h12.2M19.2 20.2h12.2M19.2 24.2h8.4" stroke="#C9841A" stroke-width="1.25" stroke-linecap="round"/><path d="M16.2 7.5v32.6" stroke="#6E3018" stroke-width="1.5"/><circle cx="33.2" cy="30.4" r="2.15" fill="#E2B15A" stroke="#8A5A22" stroke-width="1.1"/><path d="M36.2 6.4c5.4 1 8.2 6.4 5.2 10.8-4.4-.7-8-5.4-5.2-10.8z" fill="#2E9E6B" stroke="#1B5E38" stroke-width="1.2"/></svg>';
-    const library = h('button', {
-      class: 'skybook',
-      type: 'button',
-      'aria-label': 'Library. Opens the Library.',
-      onclick: () => { Snd.stop(); location.hash = '#/library'; }
-    }, h('span', { class: 'skybookart', html: BOOK, 'aria-hidden': 'true' }), h('b', null, 'Library'));
     const NS = 'http://www.w3.org/2000/svg';
     const pathSvg = document.createElementNS(NS, 'svg');
     pathSvg.setAttribute('class', 'skypath');
     pathSvg.setAttribute('aria-hidden', 'true');
     const skyfar = ledgesHome ? h('div', { class: 'skyfar', 'aria-hidden': 'true' }) : null;
-    const trailBits = [pathSvg, library].concat(cards);
+    const trailBits = [pathSvg].concat(cards);
     const zipImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zipA.webp' });
     const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zip-show/frill-glide.webp' });
     const tuft = () => h('img', { class: 'skygrass', alt: '', src: 'img/sky/grass_tuft.webp' });
@@ -616,15 +609,17 @@
     const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
     if (!ledgesHome) trailBits.push(walkers);
     const grid = h('div', { class: 'bellpath skytrail', id: 'skymap' }, ...trailBits);
-    const tab = (href, name, icoName) => h('a', { class: 'hometab', href: href, 'aria-label': name },
+    /* Square sidebar tiles: icon on top, short label under it. aria-label keeps the full name. */
+    const tab = (href, name, icoName, shortName) => h('a', { class: 'hometab', href: href, 'aria-label': name },
       h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, icon(icoName)),
-      h('span', { class: 'hometab-name' }, name));
+      h('span', { class: 'hometab-name' }, shortName || name));
     IR.resetSideGroup('home');
     const aboutDrop = IR.sideDrop({
       group: 'home',
       label: 'About Island Readers',
+      short: 'About',
       ico: 'info',
-      tabClass: 'btn big aboutbtn',
+      tabClass: 'hometab hometile-about',
       extraClass: 'about-drop',
       fill(body) { aboutNodes().forEach((node) => body.append(node)); }
     });
@@ -633,10 +628,11 @@
       type: 'button',
       'aria-label': 'Trail Map and Placement Test',
       onclick: () => openTrailMap()
-    }, h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, icon('map')), h('span', { class: 'hometab-name' }, 'Trail Map and Placement Test'));
+    }, h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, icon('map')), h('span', { class: 'hometab-name' }, 'Trail Map'));
     const sightDrop = IR.sideDrop({
       group: 'home',
       label: 'Sight Word Practice',
+      short: 'Sight Words',
       ico: 'star',
       fill(body) {
         for (let n = 1; n <= 4; n++) {
@@ -645,8 +641,9 @@
         body.append(h('p', { class: 'drop-soon' }, 'Units 9 and 10 come later.'));
       }
     });
-    const tabs = h('nav', { class: 'hometabs', 'aria-label': 'More places' },
-      trailBtn, sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
+    const tabs = h('nav', { class: 'hometabs', 'aria-label': 'Places' },
+      aboutDrop, trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
+      sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
     /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
       IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
@@ -677,7 +674,7 @@
         h('div', { class: 'zfhead' }, h('h2', { class: 'zfline' }, 'Learn to read with Zip and Frill'), readAloudBtn()),
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
-    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, aboutDrop, h('div', { class: 'homepanel' }, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
+    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
     if (ledgesHome) standOnTrail(grid, hereUnit, null, null, null, null, null);
     else standOnTrail(grid, hereUnit, zipFig, frillFig, zipImg, frillImg, paintIntoScene);
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
@@ -686,8 +683,7 @@
       if (!side || !scr || !side.isConnected) { window.removeEventListener('resize', layoutHome); return; }
       const nav = side.querySelector('.hometabs');
       const tabEls = nav ? [...nav.querySelectorAll('.hometab')] : [];
-      const aboutBtn = side.querySelector('.aboutbtn');
-      const panelBtns = aboutBtn ? [aboutBtn, ...tabEls] : tabEls;
+      const panelBtns = tabEls;
       const heroEl = side.querySelector('.homefeature');
       const pics = side.querySelector('.zfpics');
       const artEl = side.querySelector('.homeart');
@@ -729,15 +725,7 @@
       };
       const sideOverflow = () => side.scrollHeight > side.clientHeight + 2;
       const heroOverflow = () => !!(heroEl && heroEl.scrollHeight > heroEl.clientHeight + 2);
-      if (buttonPast() || sideOverflow() || heroOverflow()) {
-        side.style.gap = '6px';
-        if (nav) nav.style.gap = '6px';
-        panelBtns.forEach((t) => {
-          t.style.height = '48px';
-          t.style.minHeight = '48px';
-          t.style.maxHeight = '48px';
-        });
-      }
+      /* The square tiles keep their size. Only the picture shrinks to make room. */
       if (pics && (buttonPast() || heroOverflow())) {
         const btn = goBtn ? goBtn.getBoundingClientRect() : null;
         const box = limits();
@@ -2987,6 +2975,7 @@
       setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
     });
     else if (hash.startsWith('#/library') && IR.u11Trail) IR.u11Trail.library(app, hash);
+    else if (hash.startsWith('#/songs') && IR.songsScreen) IR.songsScreen(app, hash);
     else if (hash.startsWith('#/island3')) trailScreen();
     else if (hash.startsWith('#/check')) checkScreen();
     else if (hash.startsWith('#/result')) { IR.newScreen(); app.append(h('div', { class: 'screen resultscreen' })); IR.renderResult($('.resultscreen')); $('.resultscreen').prepend(h('div', { class: 'unitbar' }, pageNav('#/island3'))); }

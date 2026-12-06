@@ -1312,128 +1312,130 @@
     /* meet (direct instruction) first, then ONE song stop that may carry the lesson's ear games, then the rest of the usual stops. */
     return [Object.assign({ beats: ['meet'] }, STOPS[0]), { id: 'song', name: name || 'Sing the song', beats: ['song'].concat(extraBeats || []) }].concat(STOPS.slice(2));
   }
+  /* Songs written straight into the engine (Unit 1). Hoisted so the Songs index reads the same data the song stop plays. */
+  const INLINE_SONGS = {
+    u12: {
+      src: 'audio/songs/u12_short_io.mp3',
+      cutEnd: 31.55,
+      title: 'Itchy Igloo',
+      cover: { src: 'img/u12-igloo.jpg', alt: 'igloo' },
+      mouths: [
+        { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
+        { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
+      ],
+      pics: {
+        octopus: { src: 'foundation/img/letters/o_ollie_octopus.jpg', alt: 'octopus' },
+        pig: { src: 'img/u1pics/pig.webp', alt: 'pig' },
+        frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
+        log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }
+      },
+      lyrics: [
+        { text: 'I says /i/! (/i/!)', at: 1.20, pics: [] },
+        { text: 'O says /o/! (/o/!)', at: 3.42, pics: [] },
+        { text: 'Smile for /i/, drop your jaw for /o/!', at: 5.42, pics: [] },
+        { text: '/i/, /i/, /i/! (/i/, /i/, /i/!)', at: 9.16, pics: [] },
+        { text: '/o/, /o/, /o/! (/o/, /o/, /o/!)', at: 12.50, pics: [] },
+        { text: 'Itchy igloo starts with /i/,', at: 16.30, pics: [] },
+        { text: 'Octopus and otter start with /o/!', at: 19.80, pics: ['octopus'] },
+        { text: 'A pig did a jig, (/i/!)', at: 23.44, pics: ['pig'] },
+        { text: 'A frog on a log, (/o/!)', at: 25.24, pics: ['frog', 'log'] },
+        { text: '/i/ and /o/, hip hip hooray!', at: 26.56, pics: [] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const SHORT_I = { i: 1, itchy: 1, igloo: 1, itch: 1, pig: 1, jig: 1, did: 1, hip: 1 };
+        const SHORT_O = { o: 1, otter: 1, frog: 1, log: 1, hop: 1, drop: 1, on: 1, octopus: { 0: 1 } };
+        const spec = SHORT_I[bare] ? 'i' : (SHORT_O[bare] ? 'o' : null);
+        if (!spec) return null;
+        if (spec === 'o' && SHORT_O[bare] && typeof SHORT_O[bare] === 'object') return SHORT_O[bare];
+        const marks = {};
+        for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+        return marks;
+      }
+    },
+    /* Full uncut "Double It Up" for the Unit 1 floss lesson. On-screen lines use real letters. */
+    u14: {
+      src: 'audio/songs/u1_floss.mp3',
+      cutEnd: null,
+      title: 'Double it up',
+      cover: { src: 'img/u14-song-cover.jpg', alt: 'Double It Up' },
+      letters: ['ff', 'll', 'ss', 'zz'],
+      pics: {
+        hill: { src: 'img/u1pics/hill.webp', alt: 'hill' }
+      },
+      lyrics: [
+        { text: 'Short vowel, then F, L, S, Z,', at: 9.40, pics: [] },
+        { text: 'Double it up! (Double it up!)', at: 12.30, pics: [] },
+        { text: 'At the end of a little word,', at: 14.18, pics: [] },
+        { text: 'Double it up! (Double it up!)', at: 16.34, pics: [] },
+        { text: 'A puff of wind, a hill so tall,', at: 18.92, pics: ['hill'] },
+        { text: 'Puff has two Fs, hill has two Ls!', at: 21.36, pics: ['hill'] },
+        { text: 'Kiss and mess and fuzz, you see,', at: 23.76, pics: [] },
+        { text: 'Double it up, one, two, three!', at: 25.64, pics: [] },
+        { text: 'English can be funny, that is true,', at: 28.04, pics: [] },
+        { text: 'Some words break the rule, it\'s nothing new!', at: 32.38, pics: [] },
+        { text: 'But most of the time, here\'s what you do...', at: 36.98, pics: [] },
+        { text: 'F, L, S, Z, double it up!', at: 41.94, pics: [] },
+        { text: 'Floss, floss, floss! Double it up!', at: 46.22, pics: [] }
+      ],
+      marks(tok) {
+        /* Explicit floss words only. Highlight the double-letter ending, never a regex. */
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const FLOSS = { puff: 'ff', hill: 'll', kiss: 'ss', mess: 'ss', fuzz: 'zz', floss: 'ss' };
+        const end = FLOSS[bare];
+        if (!end) return null;
+        const at = bare.length - 2;
+        if (bare.slice(at) !== end) return null;
+        const marks = {};
+        marks[at] = 1;
+        marks[at + 1] = 1;
+        return marks;
+      }
+    },
+    /* Full uncut "Pup in a Tub" for Lesson 1.3 short e and short u. Isolated sounds use /e/ and /u/. */
+    u13: {
+      src: 'audio/songs/u1_short_e_u.mp3',
+      cutEnd: null,
+      title: 'Pup in a Tub',
+      cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+      mouths: [
+        { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
+        { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
+      ],
+      pics: {
+        egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
+        pup: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
+        hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' }
+      },
+      lyrics: [
+        { text: '/e/, /e/, /e/! Like a wobbly egg!', at: 5.00, pics: ['egg'] },
+        { text: '/u/, /u/, /u/! Like a big tug, ugh!', at: 10.02, pics: [] },
+        { text: '/e/ for e, and /u/ for u,', at: 14.60, pics: [] },
+        { text: 'Short /e/, short /u/, I hear you!', at: 18.64, pics: [] },
+        { text: 'A pup in a tub got stuck in the mud, (/u/!)', at: 22.94, pics: ['pup'] },
+        { text: 'Ted the hen said, "Get the net!" (/e/!)', at: 26.00, pics: ['hen'] },
+        { text: 'Pup, tub, mud, (/u/, /u/, /u/!)', at: 27.98, pics: ['pup'] },
+        { text: 'Ted, hen, net, (/e/, /e/, /e/!)', at: 30.56, pics: ['hen'] },
+        { text: '/e/, /e/, /e/! /u/, /u/, /u/!', at: 32.96, pics: [] },
+        { text: 'The pup got out, now that was fun!', at: 37.34, pics: ['pup'] }
+      ],
+      marks(tok) {
+        const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
+        const SHORT_E = { e: 1, egg: 1, ted: 1, hen: 1, get: 1, net: 1, said: 1, bed: 1, ed: 1 };
+        const SHORT_U = { u: 1, tug: 1, pup: 1, tub: 1, stuck: 1, mud: 1, fun: 1, up: 1, us: 1, bug: 1, cup: 1 };
+        const spec = SHORT_E[bare] ? 'e' : (SHORT_U[bare] ? 'u' : null);
+        if (!spec) return null;
+        const marks = {};
+        for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
+        return marks;
+      }
+    }
+  };
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
       const key = ctx.L && ctx.L.key;
-      const SONGS = {
-        u12: {
-          src: 'audio/songs/u12_short_io.mp3',
-          cutEnd: 31.55,
-          title: 'Itchy Igloo',
-          cover: { src: 'img/u12-igloo.jpg', alt: 'igloo' },
-          mouths: [
-            { src: 'foundation/img/mouths/mouth_i.jpg', alt: 'Mouth for short i', letter: 'i' },
-            { src: 'foundation/img/mouths/mouth_o.jpg', alt: 'Mouth for short o', letter: 'o' }
-          ],
-          pics: {
-            octopus: { src: 'foundation/img/letters/o_ollie_octopus.jpg', alt: 'octopus' },
-            pig: { src: 'img/u1pics/pig.webp', alt: 'pig' },
-            frog: { src: 'img/u2pics/frog.webp', alt: 'frog' },
-            log: { src: 'foundation/img/objects/log.jpg', alt: 'log' }
-          },
-          lyrics: [
-            { text: 'I says /i/! (/i/!)', at: 1.20, pics: [] },
-            { text: 'O says /o/! (/o/!)', at: 3.42, pics: [] },
-            { text: 'Smile for /i/, drop your jaw for /o/!', at: 5.42, pics: [] },
-            { text: '/i/, /i/, /i/! (/i/, /i/, /i/!)', at: 9.16, pics: [] },
-            { text: '/o/, /o/, /o/! (/o/, /o/, /o/!)', at: 12.50, pics: [] },
-            { text: 'Itchy igloo starts with /i/,', at: 16.30, pics: [] },
-            { text: 'Octopus and otter start with /o/!', at: 19.80, pics: ['octopus'] },
-            { text: 'A pig did a jig, (/i/!)', at: 23.44, pics: ['pig'] },
-            { text: 'A frog on a log, (/o/!)', at: 25.24, pics: ['frog', 'log'] },
-            { text: '/i/ and /o/, hip hip hooray!', at: 26.56, pics: [] }
-          ],
-          marks(tok) {
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const SHORT_I = { i: 1, itchy: 1, igloo: 1, itch: 1, pig: 1, jig: 1, did: 1, hip: 1 };
-            const SHORT_O = { o: 1, otter: 1, frog: 1, log: 1, hop: 1, drop: 1, on: 1, octopus: { 0: 1 } };
-            const spec = SHORT_I[bare] ? 'i' : (SHORT_O[bare] ? 'o' : null);
-            if (!spec) return null;
-            if (spec === 'o' && SHORT_O[bare] && typeof SHORT_O[bare] === 'object') return SHORT_O[bare];
-            const marks = {};
-            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
-            return marks;
-          }
-        },
-        /* Full uncut "Double It Up" for the Unit 1 floss lesson. On-screen lines use real letters. */
-        u14: {
-          src: 'audio/songs/u1_floss.mp3',
-          cutEnd: null,
-          title: 'Double it up',
-          cover: { src: 'img/u14-song-cover.jpg', alt: 'Double It Up' },
-          letters: ['ff', 'll', 'ss', 'zz'],
-          pics: {
-            hill: { src: 'img/u1pics/hill.webp', alt: 'hill' }
-          },
-          lyrics: [
-            { text: 'Short vowel, then F, L, S, Z,', at: 9.40, pics: [] },
-            { text: 'Double it up! (Double it up!)', at: 12.30, pics: [] },
-            { text: 'At the end of a little word,', at: 14.18, pics: [] },
-            { text: 'Double it up! (Double it up!)', at: 16.34, pics: [] },
-            { text: 'A puff of wind, a hill so tall,', at: 18.92, pics: ['hill'] },
-            { text: 'Puff has two Fs, hill has two Ls!', at: 21.36, pics: ['hill'] },
-            { text: 'Kiss and mess and fuzz, you see,', at: 23.76, pics: [] },
-            { text: 'Double it up, one, two, three!', at: 25.64, pics: [] },
-            { text: 'English can be funny, that is true,', at: 28.04, pics: [] },
-            { text: 'Some words break the rule, it\'s nothing new!', at: 32.38, pics: [] },
-            { text: 'But most of the time, here\'s what you do...', at: 36.98, pics: [] },
-            { text: 'F, L, S, Z, double it up!', at: 41.94, pics: [] },
-            { text: 'Floss, floss, floss! Double it up!', at: 46.22, pics: [] }
-          ],
-          marks(tok) {
-            /* Explicit floss words only. Highlight the double-letter ending, never a regex. */
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const FLOSS = { puff: 'ff', hill: 'll', kiss: 'ss', mess: 'ss', fuzz: 'zz', floss: 'ss' };
-            const end = FLOSS[bare];
-            if (!end) return null;
-            const at = bare.length - 2;
-            if (bare.slice(at) !== end) return null;
-            const marks = {};
-            marks[at] = 1;
-            marks[at + 1] = 1;
-            return marks;
-          }
-        },
-        /* Full uncut "Pup in a Tub" for Lesson 1.3 short e and short u. Isolated sounds use /e/ and /u/. */
-        u13: {
-          src: 'audio/songs/u1_short_e_u.mp3',
-          cutEnd: null,
-          title: 'Pup in a Tub',
-          cover: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
-          mouths: [
-            { src: 'foundation/img/mouths/mouth_e.jpg', alt: 'Mouth for short e', letter: 'e' },
-            { src: 'foundation/img/mouths/mouth_u_short.jpg', alt: 'Relaxed open mouth for short u', letter: 'u' }
-          ],
-          pics: {
-            egg: { src: 'foundation/img/letters/e_egg.jpg', alt: 'egg' },
-            pup: { src: 'foundation/img/objects/pup.jpg', alt: 'pup' },
-            hen: { src: 'foundation/img/objects/hen.jpg', alt: 'hen' }
-          },
-          lyrics: [
-            { text: '/e/, /e/, /e/! Like a wobbly egg!', at: 5.00, pics: ['egg'] },
-            { text: '/u/, /u/, /u/! Like a big tug, ugh!', at: 10.02, pics: [] },
-            { text: '/e/ for e, and /u/ for u,', at: 14.60, pics: [] },
-            { text: 'Short /e/, short /u/, I hear you!', at: 18.64, pics: [] },
-            { text: 'A pup in a tub got stuck in the mud, (/u/!)', at: 22.94, pics: ['pup'] },
-            { text: 'Ted the hen said, "Get the net!" (/e/!)', at: 26.00, pics: ['hen'] },
-            { text: 'Pup, tub, mud, (/u/, /u/, /u/!)', at: 27.98, pics: ['pup'] },
-            { text: 'Ted, hen, net, (/e/, /e/, /e/!)', at: 30.56, pics: ['hen'] },
-            { text: '/e/, /e/, /e/! /u/, /u/, /u/!', at: 32.96, pics: [] },
-            { text: 'The pup got out, now that was fun!', at: 37.34, pics: ['pup'] }
-          ],
-          marks(tok) {
-            const bare = String(tok).replace(/[^A-Za-z]/g, '').toLowerCase();
-            const SHORT_E = { e: 1, egg: 1, ted: 1, hen: 1, get: 1, net: 1, said: 1, bed: 1, ed: 1 };
-            const SHORT_U = { u: 1, tug: 1, pup: 1, tub: 1, stuck: 1, mud: 1, fun: 1, up: 1, us: 1, bug: 1, cup: 1 };
-            const spec = SHORT_E[bare] ? 'e' : (SHORT_U[bare] ? 'u' : null);
-            if (!spec) return null;
-            const marks = {};
-            for (let i = 0; i < bare.length; i++) if (bare[i] === spec) marks[i] = 1;
-            return marks;
-          }
-        }
-      };
+      const SONGS = INLINE_SONGS;
       const cfg = SONGS[key] || SONG_REGISTRY[key];
       if (!cfg) return;
       const SONG_SRC = cfg.src;
@@ -2599,8 +2601,57 @@
   if (P4) IR.unitHrefs.push({ units: [4], href: () => '#/u4' });
   Object.keys(PACK_UNITS).forEach((u) => IR.unitHrefs.push({ units: [parseInt(u, 10)], href: () => '#/u' + u }));
 
+  /* ---------- Songs index (home page Songs) ----------
+     One row per lesson that has a song stop, in course order. Everything is read from the same data the song stop plays:
+     the song registry (Units 2 and up, from the data_gt_uN.js packs), the Unit 1 songs, and Unit 1.1's own trail.
+     A row has src only when an MP3 is wired in. */
+  const U11_SONG = { title: 'Open Wide, Say /a/', src: 'audio/songs/u11_short_a.mp3', cover: { src: 'img/u11-song-cover.jpg', alt: 'Open Wide, Say /a/' } };
+  function songIndex() {
+    const rows = [];
+    PACK.lessons.forEach((L, i) => {
+      const hasStop = L.key === 'u11' || stopsOf(L).some((st) => (st.beats || [st.id]).indexOf('song') >= 0);
+      if (!hasStop) return;
+      const cfg = L.key === 'u11' ? U11_SONG : (INLINE_SONGS[L.key] || SONG_REGISTRY[L.key]);
+      if (!cfg) return;
+      const T = THEMES[L.unit] || {};
+      rows.push({
+        key: L.key, unit: L.unit, order: i,
+        unitName: L.unit === 0 ? 'Foundations' : 'Unit ' + L.unit,
+        unitTitle: T.name || '',
+        bell: T.bell || '#CD7F32',
+        lessonLabel: L.unit === 0 ? L.name : 'Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name,
+        title: cfg.title,
+        src: cfg.src || null,
+        cover: cfg.cover || null
+      });
+    });
+    return rows.map((r, n) => [r, n]).sort((a, b) => (a[0].unit - b[0].unit) || (a[1] - b[1])).map((x) => x[0]);
+  }
+  /* Opens one song on its own page. Back goes straight to the Songs index. */
+  function songPlayer(app, key) {
+    const L = lessonOf(key);
+    if (!L) return false;
+    const leave = () => { Snd.stop(); clearTimeout(timer); location.hash = '#/songs'; };
+    const ctx = { app: app, L: L, si: 0, next: leave, prev: leave };
+    if (ext(L)) { if (!IR.u11Trail || !IR.u11Trail.song) return false; IR.u11Trail.song(ctx); } else PLAY.song(ctx);
+    const old = app.querySelector('.u11t-unit');
+    if (old) {
+      const btn = old.cloneNode(true);
+      btn.setAttribute('aria-label', 'Back to Songs');
+      btn.lastChild.textContent = 'Back to Songs';
+      old.replaceWith(btn);
+      btn.addEventListener('click', leave);
+    }
+    /* On its own page the song has no next stop: Back to Songs is the way out. */
+    const fwd = app.querySelector('.ir-forward');
+    if (fwd) fwd.style.display = 'none';
+    return true;
+  }
+
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
+    songIndex: songIndex,
+    songPlayer: songPlayer,
     route4: route4,
     sayAs: sayAs,
     registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },

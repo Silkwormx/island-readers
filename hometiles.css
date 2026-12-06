@@ -1,0 +1,63 @@
+/* Home sidebar: square tiles (icon on top, short label under it) so every entry fits without scrolling.
+   Loaded last so it wins over the older stacked-pill rules in styles.css. Home screen only (.skyhome). */
+.screen.skyhome .homeside .hometabs{
+  display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;
+  gap:8px;width:100%;margin:0!important;box-sizing:border-box;
+}
+.screen.skyhome .homeside .hometabs > .sidedrop{display:contents}
+.screen.skyhome .homeside .hometabs .hometab{
+  box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  flex:0 0 calc((100% - 24px) / 4);width:calc((100% - 24px) / 4)!important;
+  align-self:flex-start;aspect-ratio:1 / 1;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:4px 3px!important;gap:5px;
+  border:3px solid #C9841A!important;border-radius:1rem;
+  background:linear-gradient(180deg,#FFE7B8,#F6C56A)!important;color:#3A2400!important;
+  box-shadow:0 3px 0 #C9841A!important;
+  font-family:Andika,sans-serif;font-weight:700;letter-spacing:0;text-align:center;text-decoration:none;white-space:normal;cursor:pointer;
+}
+.screen.skyhome .homeside .hometabs .hometab:active{transform:translateY(2px);box-shadow:0 1px 0 #C9841A!important}
+.screen.skyhome .homeside .hometabs .hometab:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .homeside .hometabs .hometab.hometile-about{
+  border-color:#7EB8B8!important;background:#E4F6F6!important;color:#085E5C!important;box-shadow:0 3px 0 #7EB8B8!important;
+}
+.screen.skyhome .homeside .hometabs .hometab.hometile-about.is-open,
+.screen.skyhome .homeside .hometabs .hometab[aria-expanded="true"]{outline:3px solid #2B2540;outline-offset:1px}
+.screen.skyhome .homeside .hometabs .hometab-ico,
+.screen.skyhome .homeside .hometabs .hometab-ico .ico{
+  display:flex;align-items:center;justify-content:center;flex:none;width:30px!important;height:30px!important;
+}
+.screen.skyhome .homeside .hometabs .hometab-ico svg{width:100%;height:100%}
+.screen.skyhome .homeside .hometabs .hometab:not(.hometile-about) .hometab-ico{color:#B8530F}
+.screen.skyhome .homeside .hometabs .hometab.hometile-about .hometab-ico{color:#0E7C7C}
+.screen.skyhome .homeside .hometabs .hometab-name{
+  display:block;font-size:.84rem!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+}
+
+/* The About and Sight Words panels open over the whole sidebar, then close with the X. */
+.screen.skyhome .homeside .sidedrop-panel{
+  margin:0;box-sizing:border-box;flex-direction:column;z-index:30;
+  background:#FFFDF8;border:3px solid #C9841A;border-radius:1rem;box-shadow:0 8px 20px rgba(70,46,20,.22);
+}
+.screen.skyhome .homeside .sidedrop-panel:not([hidden]){display:flex}
+.screen.skyhome .homeside .sidedrop-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:0 12px 12px;font-size:1rem;line-height:1.45}
+.screen.skyhome .homeside .sidedrop-x{width:2.75rem;height:2.75rem}
+
+@media (min-width:1000px){
+  .screen.skyhome .homeside{position:sticky;overflow:hidden!important}
+  .screen.skyhome .homeside .sidedrop-panel{position:absolute;inset:0}
+  .screen.skyhome .homeside:has(.sidedrop.is-open){overflow:hidden!important}
+}
+@media (max-width:999px){
+  .screen.skyhome .homeside .hometabs{gap:6px}
+  .screen.skyhome .homeside .hometabs .hometab{
+    flex:0 0 calc((100% - 18px) / 4);width:calc((100% - 18px) / 4)!important;gap:3px;border-width:3px!important;border-radius:.9rem;
+  }
+  .screen.skyhome .homeside .hometabs .hometab-ico,
+  .screen.skyhome .homeside .hometabs .hometab-ico .ico{width:26px!important;height:26px!important}
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.8rem!important}
+  /* Phone: the panels open as a sheet at the bottom of the screen. */
+  .screen.skyhome .homeside .sidedrop-panel{position:fixed;left:.6rem;right:.6rem;bottom:.6rem;top:auto;max-height:82vh;max-height:82dvh;z-index:60}
+}
+@media (max-width:340px){
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.74rem!important}
+}
