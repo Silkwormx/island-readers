@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261206zl4';
+const CACHE = 'ir-20261206snd1';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -81,6 +81,32 @@ const ASSETS = [
  "./audio/hx_what.mp3",
  "./audio/ing.mp3",
  "./audio/ng.mp3",
+ "./audio/phonemes/a.mp3",
+ "./audio/phonemes/b.mp3",
+ "./audio/phonemes/c.mp3",
+ "./audio/phonemes/d.mp3",
+ "./audio/phonemes/e.mp3",
+ "./audio/phonemes/f.mp3",
+ "./audio/phonemes/g.mp3",
+ "./audio/phonemes/h.mp3",
+ "./audio/phonemes/i.mp3",
+ "./audio/phonemes/j.mp3",
+ "./audio/phonemes/k.mp3",
+ "./audio/phonemes/l.mp3",
+ "./audio/phonemes/m.mp3",
+ "./audio/phonemes/n.mp3",
+ "./audio/phonemes/o.mp3",
+ "./audio/phonemes/p.mp3",
+ "./audio/phonemes/q.mp3",
+ "./audio/phonemes/r.mp3",
+ "./audio/phonemes/s.mp3",
+ "./audio/phonemes/t.mp3",
+ "./audio/phonemes/u.mp3",
+ "./audio/phonemes/v.mp3",
+ "./audio/phonemes/w.mp3",
+ "./audio/phonemes/x.mp3",
+ "./audio/phonemes/y.mp3",
+ "./audio/phonemes/z.mp3",
  "./audio/u53_p_feed.mp3",
  "./audio/u51_p_feed.mp3",
  "./audio/u51_p_sort.mp3",
