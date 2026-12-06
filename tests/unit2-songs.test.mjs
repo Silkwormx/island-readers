@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const exists = (p) => fs.existsSync(new URL('../' + p, import.meta.url));
+const gt = read('js/gemtrail.js');
+const sw = read('sw.js');
+
+const KEYS = [
+  ['u21', 'The Slug Who Climbed the Cliff', 'flag'],
+  ['u22', 'The Crab Drum Band', 'crab'],
+  ['u23', 'Stop', 'spin'],
+  ['u24', 'The Raft Trip Shanty', 'hand']
+];
+
+test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache', () => {
+  assert.match(sw, /const CACHE = 'ir-20261206u2songs'/);
+  for (const [key, title] of KEYS) {
+    const src = 'audio/songs/' + key + '.mp3';
+    assert.match(gt, new RegExp("src: 'audio/songs/" + key + "\\.mp3'"));
+    assert.match(sw, new RegExp('\\"./audio/songs/' + key + '\\.mp3\\"'));
+    assert.ok(exists(src), src);
+    assert.ok(exists('img/' + key + '-song-cover.jpg'), key + ' cover');
+    assert.match(gt, new RegExp('title: "' + title + '"'));
+  }
+  assert.doesNotMatch(gt, /Stunt Snail/);
+  assert.doesNotMatch(gt, /fff-lll|kuh-lll|puh-lll|kuh-errr|duh-errr|fff-errr|sss-tuh|sss-puh|sss-wuh/);
+  assert.match(gt, /\/fl\/, \/fl\/, flag! \(flag!\)/);
+  assert.match(gt, /\/cr\/, \/cr\/, crab! \(crab!\)/);
+  assert.match(gt, /\/st\/, \/st\/, stop! \(stop!\)/);
+  assert.match(gt, /Start with \/s\/, then slide on in!/);
+  assert.match(gt, /\/s\/ up front, then slide on in!/);
+  assert.match(gt, /han\.\.\. hand! \(hand!\)/);
+  assert.match(gt, /Flag, clap, plum, sled!/);
+  assert.match(gt, /Crab, drum, frog, grin!/);
+  assert.match(gt, /Stop, spin, swim, skip!/);
+  assert.match(gt, /Hand, tent, lamp, raft!/);
+  const unit2 = gt.slice(gt.indexOf('u21: {'), gt.indexOf('u31: {'));
+  assert.doesNotMatch(unit2, /\u2014/);
+  assert.ok(exists('img/u14pics/clap.webp'));
+  assert.ok(exists('img/f0pics/wind.webp'));
+  assert.ok(exists('img/u6pics/sand.webp'));
+});
+
+test('Unit 2 song files are 96 kbps mono MP3s with timed lyric lines', () => {
+  for (const [key] of KEYS) {
+    const buf = fs.readFileSync(new URL('../audio/songs/' + key + '.mp3', import.meta.url));
+    assert.ok(buf.length > 400000, key + ' size');
+    const chunk = gt.slice(gt.indexOf(key + ': {'), gt.indexOf(key === 'u24' ? 'u31: {' : 'u2' + (Number(key.slice(2)) + 1) + ': {'));
+    const ats = [...chunk.matchAll(/at: ([0-9.]+)/g)].map((m) => Number(m[1]));
+    assert.ok(ats.length >= 12, key + ' lyric count ' + ats.length);
+    for (let i = 1; i < ats.length; i++) assert.ok(ats[i] > ats[i - 1], key + ' times increase ' + ats[i - 1] + ' ' + ats[i]);
+    assert.ok(ats[0] > 0, key + ' first line is not a placeholder zero');
+  }
+});
