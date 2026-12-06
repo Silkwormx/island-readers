@@ -4355,3 +4355,23 @@ html:not(.teacher-controls) .teacher-controls{display:none!important}
   min-height:36px;height:38px;min-width:36px;padding:.05rem .55rem;
   font-size:.75rem;line-height:1;border-radius:999px
 }
+
+/* SPARK decks (Unit 2 sample): teacher notes, reveal layer, timer and song buttons, light entrance motion. */
+.slide-stage .slide-reveal{position:absolute;inset:0;margin:auto;background:transparent;box-shadow:none;z-index:1}
+.slide-tools{position:absolute;right:1rem;bottom:9%;display:flex;gap:.5rem;z-index:3}
+.slide-tools:empty{display:none}
+.slide-tool{min-height:48px;padding:.3rem 1.1rem;border-radius:999px;border:3px solid #2b2540;background:#fff;color:#2b2540;font-family:Andika,sans-serif;font-weight:700;font-size:1.2rem;display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;box-shadow:0 3px 0 #2b2540;cursor:pointer}
+.slide-tool.slide-link{background:#2b2540;color:#fff}
+.slide-tool.slide-timer{min-width:6.5rem;justify-content:center;font-variant-numeric:tabular-nums}
+.slide-tool.slide-timer.done{background:#C2456B;color:#fff;animation:irTimeBounce .5s ease-in-out 3}
+.slide-tool.slide-timer.done.still{animation:none}
+.slide-notesbtn{margin-left:auto;min-height:36px;padding:.1rem .8rem;border-radius:.6rem;border:2px solid #fff;background:transparent;color:#fff;font-family:Andika,sans-serif;font-weight:700;font-size:1rem}
+.slide-notesbtn[aria-pressed="true"]{background:#F2C21B;border-color:#F2C21B;color:#2b2540}
+.slide-notes{flex:none;max-height:26vh;overflow:auto;background:#FFFDF6;border-top:3px solid #E8D6B8;padding:.55rem 1rem;font-family:Andika,sans-serif;font-size:1.05rem;line-height:1.45;color:#2b2540}
+.slide-img.fx-pop{animation:irSlidePop .38s ease-out}
+.slide-img.fx-rise{animation:irSlideRise .42s ease-out}
+.slide-reveal.on{animation:irSlidePop .4s ease-out}
+@keyframes irSlidePop{0%{transform:scale(.95);opacity:.5}60%{transform:scale(1.012);opacity:1}100%{transform:none;opacity:1}}
+@keyframes irSlideRise{0%{transform:translateY(12px);opacity:.4}100%{transform:none;opacity:1}}
+@keyframes irTimeBounce{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.slide-img.fx-pop,.slide-img.fx-rise,.slide-reveal.on,.slide-tool.slide-timer.done{animation:none}}

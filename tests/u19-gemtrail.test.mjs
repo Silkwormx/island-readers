@@ -94,7 +94,7 @@ test('Unit 19 home tiles count two lessons for Suffixes and for Soft c and g', (
 
 test('Unit 19 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261206pub2';/);
+  assert.match(sw, /const CACHE = 'ir-20261206spk1';/);
 });
 
 test('Unit 19 songs have no audio yet and use the approved titles', () => {

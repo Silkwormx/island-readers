@@ -88,7 +88,7 @@ test('Units 1-3 and 7-9 play the deck in the app', async () => {
     await ev(`document.querySelector('.slide-forward').click()`);
     await new Promise((r) => setTimeout(r, 200));
     const next = await ev(`document.querySelector('.slide-count').textContent`);
-    assert.equal(next, '2 of 67');
+    assert.equal(next, '2 of 59');
     await open('#/teachers/slides/ng', 390, 844);
     const ng = await ev(look);
     assert.equal(ng.calm, false, 'Unit 4 deck should keep its own player');
