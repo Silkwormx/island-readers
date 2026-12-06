@@ -15,7 +15,7 @@ const KEYS = [
 ];
 
 test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache', () => {
-  assert.match(sw, /const CACHE = 'ir-20261206u2songs'/);
+  assert.match(sw, /const CACHE = 'ir-20261206u2sung'/);
   for (const [key, title] of KEYS) {
     const src = 'audio/songs/' + key + '.mp3';
     assert.match(gt, new RegExp("src: 'audio/songs/" + key + "\\.mp3'"));
@@ -34,6 +34,22 @@ test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache',
   assert.match(gt, /han\.\.\. hand! \(hand!\)/);
   assert.match(gt, /Flag, clap, plum, sled!/);
   assert.match(gt, /Crab, drum, frog, grin!/);
+  assert.match(gt, /Two sounds slide to the r!/);
+  assert.doesNotMatch(gt, /Two sounds\. Slide to the r/);
+  assert.match(gt, /A crab on a drum had a bam so grand, \(Bam!\)/);
+  assert.match(gt, /A frog in a dress got in the brass band, \(Toot!\)/);
+  assert.match(gt, /The grill went hiss, the drill went brrr, \(Brrr!\)/);
+  assert.doesNotMatch(gt, /groove so grand/);
+  assert.doesNotMatch(gt, /joined the crab/);
+  assert.doesNotMatch(gt, /grill went sizzle/);
+  assert.match(gt.slice(gt.indexOf('u22: {'), gt.indexOf('u23: {')), /grill went hiss/);
+  assert.doesNotMatch(gt.slice(gt.indexOf('u22: {'), gt.indexOf('u23: {')), /sizzle|groove|joined/);
+  assert.match(gt, /Stan can swim and Stan can spin, \(Spin!\)/);
+  assert.match(gt, /Stan can skip and snap and grin, \(Snap!\)/);
+  assert.match(gt, /Stan slips, skids, and lands with a plop, \(Oops!\)/);
+  assert.match(gt, /He stands up fast and spins on top! \(Ta-da!\)/);
+  assert.doesNotMatch(gt, /He slips, he skids/);
+
   assert.match(gt, /Stop, spin, swim, skip!/);
   assert.match(gt, /Hand, tent, lamp, raft!/);
   const unit2 = gt.slice(gt.indexOf('u21: {'), gt.indexOf('u31: {'));
