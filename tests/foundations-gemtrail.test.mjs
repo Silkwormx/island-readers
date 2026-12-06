@@ -47,7 +47,9 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
   files.push(P.songs.u01.cover.src);
   P.landing({ lessons: [] }, { lessonOf: () => L, soundOff: () => true, gemsOf: () => [], total: 10 });
   for (const f of files) assert.ok(exists(f), 'missing ' + f);
-  assert.equal(P.songs.u01.src, null, 'song stop is a placeholder until the MP3 is in');
+  assert.equal(P.songs.u01.src, 'audio/songs/u01.mp3');
+  assert.ok(exists('audio/songs/u01.mp3'), 'Team 1 song MP3 is in the app');
+  assert.ok(sw.includes('"./audio/songs/u01.mp3"'), 'sw caches the Team 1 song');
   assert.equal(T.bell, '#8cc63f');
   assert.equal(T.trail, 'eloop');
   assert.equal(T.wideP.length, 10); assert.equal(T.phoneP.length, 10);
