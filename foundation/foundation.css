@@ -686,3 +686,9 @@ body.fs-sound-off img.llstoryart {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* Dec 7 2026: Teacher Back in the Foundations lesson footer (the games use the shared .lesson-nav Back). */
+.ll-day1 .ll1foot{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.ll-day1 .ll1foot .pbar{flex:1 0 100%;margin:0}
+.ll-day1 .ll1foot .stepback{order:-1;margin-right:auto;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;min-width:7rem;padding:.3rem 1rem;
+  background:#fff;color:var(--ink,#2b2540);border:3px solid var(--ink,#2b2540);border-radius:999px;box-shadow:0 3px 0 var(--ink,#2b2540);font-family:Andika,sans-serif;font-weight:700;font-size:1.1rem}
