@@ -44,7 +44,7 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
   const T = P.themes[0];
   files.push(T.bellImg, T.opening, T.wide, T.phone, T.cheer, T.cheerPhone);
   Object.values(P.songs.u01.pics).forEach((p) => files.push(p.src));
-  files.push(P.songs.u01.cover.src);
+  assert.ok(!P.songs.u01.cover, 'no cover thumbnail next to the letter row');
   P.landing({ lessons: [] }, { lessonOf: () => L, soundOff: () => true, gemsOf: () => [], total: 10 });
   for (const f of files) assert.ok(exists(f), 'missing ' + f);
   assert.equal(P.songs.u01.src, 'audio/songs/u01.mp3');
