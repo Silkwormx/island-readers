@@ -76,7 +76,7 @@
       try {
         const u = new SpeechSynthesisUtterance(spoken);
         u.lang = 'en-US';
-        u.rate = 0.92;
+        u.rate = 1.1;
         u.onend = () => resolve();
         u.onerror = () => resolve();
         speechSynthesis.cancel();
@@ -723,7 +723,7 @@
       try {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'en-US';
-        u.rate = 0.9;
+        u.rate = 1.08;
         u.onend = fin;
         u.onerror = fin;
         speechSynthesis.cancel();

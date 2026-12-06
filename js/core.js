@@ -272,6 +272,15 @@
       document.body.append(b);
     },
     hideFallback() { this.blocked = false; const b = $('#soundfix'); if (b) b.remove(); },
+    /* Foundations (#/u0/... and #/foundation/...) read-aloud runs 1.2x faster than the recordings (Dec 7: "she reads everything too slow").
+       Pitch is kept (preservesPitch). Justine's letter sounds (audio/phonemes/), songs and sound effects always play at 1x. */
+    FOUNDATION_RATE: 1.2,
+    rateFor(src) {
+      const s = String(src || '');
+      if (!/^#\/(u0|foundation)(\/|$)/.test(location.hash || '')) return 1;
+      if (/audio\/(phonemes|songs)\/|sfx_|^data:/.test(s)) return 1;
+      return this.FOUNDATION_RATE;
+    },
     /* Resolves true when it finished, false on error/rejection. If another sound stops it, it never resolves (the old flow is cancelled). */
     play(src, opts) {
       opts = opts || {};
@@ -293,6 +302,8 @@
         a.addEventListener('ended', hs[0]); a.addEventListener('error', hs[1]); a.addEventListener('playing', hs[2]);
         this.playing = true;
         try { a.src = src; a.currentTime = 0; } catch (e) { /* */ }
+        /* Loading a new src resets the rate, so it is set after the src, every time. */
+        try { const r = this.rateFor(src); a.defaultPlaybackRate = r; a.playbackRate = r; a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* */ }
         if (opts.onTime) { const tick = () => { if (done || this.id !== id) return; opts.onTime(a.currentTime); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
         /* watchdog: 'ended' is not reliable on every device; also detect a stalled or never-started element */
         timer = setInterval(() => {
