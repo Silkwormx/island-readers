@@ -1,28 +1,28 @@
 {
  "title": "Lesson 6.2 · -ed",
  "format": "spark",
- "count": 59,
+ "count": 69,
  "days": [
   {
    "day": 1,
    "label": "Day 1",
    "start": 1,
-   "end": 18,
+   "end": 22,
    "page": 1
   },
   {
    "day": 2,
    "label": "Day 2",
-   "start": 19,
-   "end": 34,
-   "page": 19
+   "start": 23,
+   "end": 44,
+   "page": 23
   },
   {
    "day": 3,
    "label": "Day 3",
-   "start": 35,
-   "end": 59,
-   "page": 35
+   "start": 45,
+   "end": 69,
+   "page": 45
   }
  ],
  "slides": [
@@ -84,259 +84,321 @@
   "slide-056.jpg",
   "slide-057.jpg",
   "slide-058.jpg",
-  "slide-059.jpg"
+  "slide-059.jpg",
+  "slide-060.jpg",
+  "slide-061.jpg",
+  "slide-062.jpg",
+  "slide-063.jpg",
+  "slide-064.jpg",
+  "slide-065.jpg",
+  "slide-066.jpg",
+  "slide-067.jpg",
+  "slide-068.jpg",
+  "slide-069.jpg"
  ],
  "extras": {
   "1": {
-   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: -ed /t/, -ed /d/. Have whiteboards and markers ready, and the word list for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
+   "notes": "Set Up. Read the mission aloud (a hook, students do not need to decode it). Have whiteboards and markers ready, and the word list for the end. Pace for about 20 minutes: 3 minutes Set Up, 9 Power-Up (reading and the spelling routine), 7 Adventure (dictation and fixing mistakes), 1 Reflect and Kudos. If you run short, skip the Beat the Timer or the second sentence, never the dictation. Teacher background: this lesson is about SPELLING as much as reading. Kids hear /ed/, /d/ or /t/ but must always write e d. Words that double a letter (hugged, hopped) or drop an e (hoped) are not in this lesson; they come later (Unit 20), so none of them appear in the spelling work.",
    "fx": "rise"
   },
   "2": {
-   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "notes": "Quick review of Unit 5 and the endings, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. On Day 1 this is the previous unit (silent e, ng, nk) and Lesson 6.1 (-s, -es). Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
    "fx": "pop"
   },
   "3": {
-   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: dishes, cups, maps, kite, rings, foxes. Error correction: touch each sound, blend, reread.",
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: dishes, cups, maps, kite, rings, foxes. Error correction: cover the ending, read the base word, uncover and add the ending.",
    "fx": "pop"
   },
   "4": {
-   "notes": "I do. Read \"jump.\" Act it out once. Then add the ending: \"jumped.\" Say: \"When I add e d, it already happened. I jump now. Last week I jumped.\" Students echo both words. Then quick oral check: say a word and students show thumbs up if it already happened (jumped, helped) and thumbs down if it is now (jump, help). Error correction: if a student says the ending as a separate word (\"jump ed\"), model the smooth word once and have them repeat it. The line under the pictures is for you to read aloud.",
+   "notes": "Read \"land.\" Act it out once. Then add the ending: \"landed.\" Say: \"When I add e d, it already happened. I land now. Yesterday I landed.\" Students echo both words. Quick oral check: say a word and students show thumbs up if it already happened (landed, rested) and thumbs down if it is now (land, rest). Error correction: if a student says the ending as a separate word (\"land ed\"), model the smooth word once and have them repeat it.",
    "fx": "rise"
   },
   "5": {
-   "notes": "I do. Read the base word \"jump,\" then add the ending: \"jumped.\" Say just the end sound: \"/t/.\" Your voice is off: the tongue taps up behind the top teeth, a quick puff. Check: hand on your throat, no buzz. Show the mouth picture as you say it. After a quiet end sound like p, k, s, sh, ch: ed says /t/. Students echo the end sound 3 times, then the word. Error correction: if a student reads \"jumped\" with the wrong ending sound, say \"Listen: jump, jumped,\" point to the last sound of the base word (p) and ask \"Voice on or off? Is it t or d?\" Then reread.",
-   "fx": "rise"
+   "notes": "ANCHOR slide, shown every day. First time: take a full minute; it is the big idea of the lesson. Today you teach /ed/ and /d/. Say the three words and have students say just the ending: landed /ed/, filled /d/, jumped /t/. Ask: \"What do we write at the end of all three?\" Tap Next: e d, every time. Chant together: \"Hear it three ways. Write it one way: e d.\" Students air-write e, d. Error correction when a student writes t or d for the ending (jumpt, filld): \"You heard /t/ (or /d/), so your ears are working. But the ending is always e d. Say the base word, write it, add e d, read it back.\"",
+   "fx": "pop",
+   "reveal": "slide-005r.jpg"
   },
   "6": {
-   "notes": "We do. Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: missed, packed, helped, jumped. Then point at random and have everyone read. Error correction: stop at the word, touch each sound (base word first, then the ending /t/), blend it together, then the group rereads the word. Go back to it once more before moving on.",
-   "fx": "pop"
-  },
-  "7": {
-   "notes": "I do. Read the base word \"fill,\" then add the ending: \"filled.\" Say just the end sound: \"/d/.\" Your voice is on: the tongue taps up behind the top teeth. Check: hand on your throat, it buzzes. Show the mouth picture as you say it. After a voice-on end sound like l, g, n, m, b: ed says /d/. Students echo the end sound 3 times, then the word. Error correction: if a student reads \"filled\" with the wrong ending sound, say \"Listen: fill, filled,\" point to the last sound of the base word (l) and ask \"Voice on or off? Is it t or d?\" Then reread.",
+   "notes": "Read the base word \"land,\" then add the ending: \"landed.\" Say just the end sound: \"/ed/.\" The base word ends in t or d, so e d is a whole extra beat: /ed/. Clap it: land (1) ed (2). Mouth: a quick /i/ then the tongue taps up behind the top teeth for /d/. Show the mouth picture as you say it. Students echo the end sound 3 times, then the word. Then say: \"I hear /ed/, but I write e d.\" Students air-write e d. Error correction: if a student reads \"landed\" with the wrong ending sound, say \"Listen: land, landed,\" touch the last sound of the base word (d) and ask \"Clap or no clap? Buzz or quiet?\" Then reread.",
    "fx": "rise"
   },
-  "8": {
-   "notes": "We do. Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: rubbed, filled, banged, hugged. Then point at random and have everyone read. Error correction: stop at the word, touch each sound (base word first, then the ending /d/), blend it together, then the group rereads the word. Go back to it once more before moving on.",
+  "7": {
+   "notes": "Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: landed, melted, rested, handed. Then point at random and have everyone read. Error correction: stop at the word, cover the ending, read the base word, uncover and add the ending /ed/, then reread the whole word. Go back to it once more before moving on. If a student says \"land-ed\" as two words, model it smooth.",
    "fx": "pop"
+  },
+  "8": {
+   "notes": "Point to a word, everyone reads it and claps the beats, then shows 1 or 2 fingers. Tap Next to show the beat dots. Two beats only when the base word ends in t or d (landed, rested, melted). Error correction: if a student claps two beats on filled, say \"fill, filled: still one beat,\" clap it with them, and recheck.",
+   "fx": "pop",
+   "reveal": "slide-008r.jpg"
   },
   "9": {
-   "notes": "Heart word \"for\". Say it, then tap the sounds: the letters you can sound out are regular, the heart goes over the part to learn by heart (or). Students say it, spell it aloud while writing it in the air, then say it again. Read the sentence together. Error correction: if a student sounds it out, say \"This is a heart word. We know it by heart,\" point to the heart, say it, and have them repeat.",
-   "fx": "pop"
+   "notes": "Read the base word \"fill,\" then add the ending: \"filled.\" Say just the end sound: \"/d/.\" Voice on: hand on your throat, it buzzes (l, n, m, g, b and every vowel sound do this). The tongue taps up behind the top teeth, and the ending is one quick beat, no clap. Show the mouth picture as you say it. Students echo the end sound 3 times, then the word. Then say: \"I hear /d/, but I write e d.\" Students air-write e d. Error correction: if a student reads \"filled\" with the wrong ending sound, say \"Listen: fill, filled,\" touch the last sound of the base word (l) and ask \"Clap or no clap? Buzz or quiet?\" Then reread.",
+   "fx": "rise"
   },
   "10": {
-   "notes": "You do. Whiteboards: say one word at a time, not in list order (try missed, filled, packed, hugged). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
+   "notes": "Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: spilled, filled, banged, yelled. Then point at random and have everyone read. Error correction: stop at the word, cover the ending, read the base word, uncover and add the ending /d/, then reread the whole word. Go back to it once more before moving on. If a student says \"spill-ed\" as two words, model it smooth.",
    "fx": "pop"
   },
   "11": {
-   "notes": "Beat the Timer. Tap the timer button (30 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
-   "timer": 30
+   "notes": "Base word first. Point to each base word: students read it. Then tap Next to uncover e d and everyone reads the whole word. Bases: fill, yell, melt, rest, spill, land. Ask for each one: \"Clap or no clap? Buzz or quiet?\" to decide the ending sound. Error correction: if a student guesses from the first letters, cover the ending again, read the base word, then add e d and blend.",
+   "fx": "pop",
+   "reveal": "slide-011r.jpg"
   },
   "12": {
-   "notes": "Mystery word. Read the clue aloud: \"It ends with ed and says /t/ at the end. Zip did it up and down on the bed.\" Students write their guess on whiteboards, then \"Boards up.\" Tap Next to reveal. Everyone reads the word. Error correction: if the spelling is off, tap the tiles one sound at a time and let them fix the board.",
-   "fx": "pop",
-   "reveal": "slide-012r.jpg"
+   "notes": "Teach the 4-step spelling routine with \"packed.\" (1) Say the base word: pack. (2) Write the base word. (3) Add e d. (4) Read it back: packed. Students tap a finger for each step as they say it, then do it on whiteboards with \"landed.\" This routine is on every dictation slide. Error correction (spelling the ending with t or d): \"You heard /t/ at the end of packed, so your ears are working. The ending is always e d. Say pack, write pack, add e d.\" If the ending is left off (jump for jumped): \"Read it back. Does it say jumped? It already happened, so add e d.\" Doubling: do not teach it here. Only spell the words on these slides. If a student asks about hugged or hopped say: \"Good eye. That has a special rule we learn later in Unit 20.\" Words that drop an e (hoped) are also later.",
+   "fx": "rise"
   },
   "13": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
+   "notes": "GUIDED DICTATION. Most help: the base word is already written, so students only add the ending. Say the steps out loud together for every word. Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: 1. rested. 2. landed. 3. filled. Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): \"You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d.\" Then run the routine with the word: \"Say the base word: rest. Write rest. Add e d. Read it back: rested.\" The student erases only the wrong ending and writes e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-013r.jpg"
   },
   "14": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
+   "notes": "Fix the spelling. Zip wrote \"landid\" for \"landed.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /ed/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: land. Write land. Add e d. Read it back: landed.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
+   "fx": "pop",
+   "reveal": "slide-014r.jpg"
   },
   "15": {
-   "notes": "Silly sentence pick. Everyone reads both sentences in a whisper. On \"Show me,\" students hold up 1 or 2 fingers for the silly one. Tap Next to reveal. Ask one student to say why it is silly. Error correction: if picks split, reread both together slowly, word by word.",
+   "notes": "Fix the spelling. Zip wrote \"filld\" for \"filled.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /d/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: fill. Write fill. Add e d. Read it back: filled.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
    "fx": "pop",
    "reveal": "slide-015r.jpg"
   },
   "16": {
-   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
-   "link": {
-    "label": "Play the song",
-    "href": "#/u6/u62/trail/song"
-   }
+   "notes": "Heart word \"for\". Say it, then tap the sounds: the letters you can sound out are regular, the heart goes over the part to learn by heart (or). Students say it, spell it aloud while writing it in the air, then say it again. Read the sentence together. Error correction: if a student sounds it out, say \"This is a heart word. We know it by heart,\" point to the heart, say it, and have them repeat.",
+   "fx": "pop"
   },
   "17": {
-   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Lesson 6.2 word list. Read it to a partner, then circle 3 words that end in /t/. Students work alone; model the first item, then let them go.",
-   "fx": "rise"
+   "notes": "Whiteboards: say one word at a time, not in list order (try melted, rested, filled, spilled). Students say the base word, write the whole word (base word, then e d), then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board ends in t or d, say \"Listen: you hear /d/, and we write e d,\" and have the student fix just the ending. If the ending is missing, ask \"Did it already happen?\"",
+   "fx": "pop"
   },
   "18": {
-   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.",
    "fx": "rise"
   },
   "19": {
-   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: -ed /ed/. Have whiteboards and markers ready, and the word list for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.",
    "fx": "rise"
   },
   "20": {
-   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
-   "fx": "pop"
+   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
+   "link": {
+    "label": "Play the song",
+    "href": "#/u6/u62/trail/song"
+   }
   },
   "21": {
-   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: missed, rubbed, helped, yelled, hugged, packed. Error correction: touch each sound, blend, reread.",
-   "fx": "pop"
+   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Then ask: \"What do we always write at the end?\" (e d). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Lesson 6.2 word list. Read the /ed/ and /d/ words. Then write 3 of them: base word first, then e d. Students work alone; model the first item, then let them go.",
+   "fx": "rise"
   },
   "22": {
-   "notes": "I do. Read the base word \"land,\" then add the ending: \"landed.\" Say just the end sound: \"/ed/.\" It is a whole extra beat: a quick /i/ then /d/. Clap it: land (1), ed (2). Show the mouth picture as you say it. After t or d: ed is a whole extra beat, /ed/. Students echo the end sound 3 times, then the word. Error correction: if a student reads \"landed\" with the wrong ending sound, say \"Listen: land, landed,\" point to the last sound of the base word (d) and ask \"Voice on or off? Is it t or d?\" Then reread.",
+   "notes": "Kudos. Read these words together one last time, fast. Point out the coral e d on each: \"You hear it three ways, you write it one way.\" Name one specific thing the group did well today. Silent cheer or high fives.",
    "fx": "rise"
   },
   "23": {
-   "notes": "We do. Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: landed, handed, melted, rested. Then point at random and have everyone read. Error correction: stop at the word, touch each sound (base word first, then the ending /ed/), blend it together, then the group rereads the word. Go back to it once more before moving on.",
-   "fx": "pop"
+   "notes": "Set Up. Read the mission aloud (a hook, students do not need to decode it). Have whiteboards and markers ready, and the word list for the end. Pace for about 20 minutes: 3 minutes Set Up, 9 Power-Up (reading and the spelling routine), 7 Adventure (dictation and fixing mistakes), 1 Reflect and Kudos. If you run short, skip the Beat the Timer or the second sentence, never the dictation. Teacher background: this lesson is about SPELLING as much as reading. Kids hear /ed/, /d/ or /t/ but must always write e d. Words that double a letter (hugged, hopped) or drop an e (hoped) are not in this lesson; they come later (Unit 20), so none of them appear in the spelling work.",
+   "fx": "rise"
   },
   "24": {
-   "notes": "We do. Point to a word, everyone reads it and claps the beats, then shows 1 or 2 fingers. Tap Next to show the beat dots. Two beats only when the base word ends in t or d (landed, rested, melted). Error correction: if a student claps two beats on jumped, say \"jump, jumped: still one beat,\" clap it with them, and recheck.",
-   "fx": "pop",
-   "reveal": "slide-024r.jpg"
+   "notes": "Quick review of Unit 5 and the endings, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Cards with a slash are the ending sounds from the last day: say the sound, then read the word. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "fx": "pop"
   },
   "25": {
-   "notes": "Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.",
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: rested, spilled, landed, yelled, filled, melted. Error correction: cover the ending, read the base word, uncover and add the ending.",
    "fx": "pop"
   },
   "26": {
-   "notes": "You do. Whiteboards: say one word at a time, not in list order (try packed, rested, hugged, lifted). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
-   "fx": "pop"
+   "notes": "Read the base word \"jump,\" then add the ending: \"jumped.\" Say just the end sound: \"/t/.\" Voice off: hand on your throat, quiet. The tongue taps up behind the top teeth with a small puff of air. Quiet end sounds: p, k, s, sh, ch, f, x. One quick beat, no clap. Show the mouth picture as you say it. Students echo the end sound 3 times, then the word. Then say: \"I hear /t/, but I write e d.\" Students air-write e d. Error correction: if a student reads \"jumped\" with the wrong ending sound, say \"Listen: jump, jumped,\" touch the last sound of the base word (p) and ask \"Clap or no clap? Buzz or quiet?\" Then reread.",
+   "fx": "rise"
   },
   "27": {
-   "notes": "Beat the Timer. Tap the timer button (25 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
-   "timer": 25
+   "notes": "Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: packed, jumped, missed, helped. Then point at random and have everyone read. Error correction: stop at the word, cover the ending, read the base word, uncover and add the ending /t/, then reread the whole word. Go back to it once more before moving on. If a student says \"pack-ed\" as two words, model it smooth.",
+   "fx": "pop"
   },
   "28": {
-   "notes": "Sound sort game. Point to a word: everyone whispers it, then shows 1 finger for /t/, 2 for /d/, 3 for /ed/. Call one student to say which bin, then tap Next to see every word sorted. Answers: packed /t/, hugged /d/, jumped /t/, rested /ed/, filled /d/, landed /ed/. Error correction: say the base word, then the word with the ending, and ask \"What sound do you hear at the very end?\"",
-   "fx": "pop",
-   "reveal": "slide-028r.jpg"
+   "notes": "The rule, in order. 1) Does the base word end in t or d? Then e d adds a beat, /ed/ (landed, rested). 2) If not, hand on your throat and say the last sound of the base word. Buzz: /d/ (filled, yelled, banged). 3) Quiet: /t/ (jumped, helped, packed, missed, wished, fixed). Quiet sounds are p, k, s, sh, ch, f and x. Do a few oral examples with base words: rest (clap), hum, pack (quiet), fill (buzz). Then remind: all three are written e d. Error correction: if a student calls a /t/ word /d/ (jumped), ask \"Hand on your throat for the p in jump. Buzz or quiet?\" Then reread.",
+   "fx": "rise"
   },
   "29": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
+   "notes": "ANCHOR slide, shown every day. Quick reminder, 20 seconds. Blue is the base word, coral is e d. Say the three words and have students say just the ending: landed /ed/, filled /d/, jumped /t/. Ask: \"What do we write at the end of all three?\" Tap Next: e d, every time. Chant together: \"Hear it three ways. Write it one way: e d.\" Students air-write e, d. Error correction when a student writes t or d for the ending (jumpt, filld): \"You heard /t/ (or /d/), so your ears are working. But the ending is always e d. Say the base word, write it, add e d, read it back.\"",
+   "fx": "pop",
+   "reveal": "slide-029r.jpg"
   },
   "30": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
+   "notes": "Point to a word: everyone whispers it, then shows fingers for the bin (1 finger /ed/, 2 fingers /d/, 3 fingers /t/). Ask one student how they know: clap, buzz or quiet. Tap Next to see every word sorted. Answers: packed (/t/), yelled (/d/), jumped (/t/), rested (/ed/), filled (/d/), landed (/ed/). Remind: every one of these is written e d. Error correction: say the base word, then the word, and ask \"What sound do you hear at the very end?\"",
+   "fx": "pop",
+   "reveal": "slide-030r.jpg"
   },
   "31": {
-   "notes": "Joke time. Partners read the two speech bubbles, one each, then swap. Encourage a funny voice. Then the whole group reads it once. Quick talk: \"What made it funny?\" Error correction: same as sentences, tap and blend the missed word, then reread the bubble.",
-   "fx": "rise"
+   "notes": "Base word first. Point to each base word: students read it. Then tap Next to uncover e d and everyone reads the whole word. Bases: pack, fix, miss, wish, help, jump. Ask for each one: \"Clap or no clap? Buzz or quiet?\" to decide the ending sound. Error correction: if a student guesses from the first letters, cover the ending again, read the base word, then add e d and blend.",
+   "fx": "pop",
+   "reveal": "slide-031r.jpg"
   },
   "32": {
-   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
-   "link": {
-    "label": "Play the song",
-    "href": "#/u6/u62/trail/song"
-   }
+   "notes": "GUIDED DICTATION. Most help: the base word is already written, so students only add the ending. Say the steps out loud together for every word. Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: 1. helped. 2. packed. 3. jumped. Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): \"You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d.\" Then run the routine with the word: \"Say the base word: help. Write help. Add e d. Read it back: helped.\" The student erases only the wrong ending and writes e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-032r.jpg"
   },
   "33": {
-   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Lesson 6.2 word list. Read the /ed/ words, clap the two beats, then write 3 of them. Students work alone; model the first item, then let them go.",
-   "fx": "rise"
+   "notes": "GUIDED DICTATION. Some help: students write the whole word. Say the 4 steps together for the first word, then let them whisper the steps alone. Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: 1. filled. 2. jumped. 3. packed. 4. landed. Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): \"You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d.\" Then run the routine with the word: \"Say the base word: fill. Write fill. Add e d. Read it back: filled.\" The student erases only the wrong ending and writes e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-033r.jpg"
   },
   "34": {
-   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
-   "fx": "rise"
+   "notes": "Fix the spelling. Zip wrote \"jumpt\" for \"jumped.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /t/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: jump. Write jump. Add e d. Read it back: jumped.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
+   "fx": "pop",
+   "reveal": "slide-034r.jpg"
   },
   "35": {
-   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: Mix it up. Have whiteboards and markers ready, and the word list for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
-   "fx": "rise"
+   "notes": "Fix the spelling. Zip wrote \"packt\" for \"packed.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /t/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: pack. Write pack. Add e d. Read it back: packed.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
+   "fx": "pop",
+   "reveal": "slide-035r.jpg"
   },
   "36": {
-   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
-   "fx": "pop"
-  },
-  "37": {
-   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: handed, melted, banged, bumped, tested, wished. Error correction: touch each sound, blend, reread.",
-   "fx": "pop"
-  },
-  "38": {
-   "notes": "We do. Partner A reads the base word, Partner B reads it with the ending, then swap. Listen for the end sound: /t/, /d/ or the extra beat /ed/. Error correction: cover the ending, read the base, uncover and add the ending; ask \"Is there a t or d at the end of the base word? Then it gets the extra beat.\"",
-   "fx": "pop"
-  },
-  "39": {
    "notes": "Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.",
    "fx": "pop"
   },
-  "40": {
-   "notes": "You do. Whiteboards: say one word at a time, not in list order (try melted, wished, yelled, handed). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
+  "37": {
+   "notes": "Whiteboards: say one word at a time, not in list order (try filled, lifted, packed, wished). Students say the base word, write the whole word (base word, then e d), then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board ends in t or d, say \"Listen: you hear /t/, and we write e d,\" and have the student fix just the ending. If the ending is missing, ask \"Did it already happen?\"",
    "fx": "pop"
   },
+  "38": {
+   "notes": "Beat the Timer. Tap the timer button (25 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, cover the ending, read the base word, add the ending, restart the round.",
+   "timer": 25
+  },
+  "39": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "40": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
   "41": {
-   "notes": "Beat the Timer. Tap the timer button (20 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
-   "timer": 20
+   "notes": "Joke time. Partners read the two speech bubbles, one each, then swap. Encourage a funny voice. Then the whole group reads it once. Quick talk: \"What made it funny?\" Note: pinched ends in /t/ (a quiet ch). Error correction: tap and blend the missed word, then reread the bubble.",
+   "fx": "rise"
   },
   "42": {
-   "notes": "Fix the word. Zip wrote \"jumpt\" for \"jumped.\" Students write the right spelling on whiteboards, then \"Boards up.\" Tap Next to reveal. It sounds like /t/, but we spell the ending e d. Error correction: say the base word, write it, then add the ending as one chunk.",
-   "fx": "pop",
-   "reveal": "slide-042r.jpg"
-  },
-  "43": {
-   "notes": "Word chain on whiteboards. Say: \"Write jump.\" Then: now write jumped; change /j/ to /b/: bumped; change /b/ to /p/: pumped; now write pumps; now write pump. Students change only one sound each time and read the new word. Tap Next to reveal the whole chain, then everyone reads it. Error correction: say the old and new word slowly and ask \"Which sound changed?\"",
-   "fx": "pop",
-   "reveal": "slide-043r.jpg"
-  },
-  "44": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
-  },
-  "45": {
-   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
-   "fx": "rise"
-  },
-  "46": {
-   "notes": "Silly sentence pick. Everyone reads both sentences in a whisper. On \"Show me,\" students hold up 1 or 2 fingers for the silly one. Tap Next to reveal. Ask one student to say why it is silly. Error correction: if picks split, reread both together slowly, word by word.",
-   "fx": "pop",
-   "reveal": "slide-046r.jpg"
-  },
-  "47": {
-   "notes": "Story page 1 of 10. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "48": {
-   "notes": "Story page 2 of 10. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "49": {
-   "notes": "Story page 3 of 10. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "50": {
-   "notes": "Story page 4 of 10. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "51": {
-   "notes": "Story page 5 of 10. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "52": {
-   "notes": "Story page 6 of 10. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "53": {
-   "notes": "Story page 7 of 10. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "54": {
-   "notes": "Story page 8 of 10. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "55": {
-   "notes": "Story page 9 of 10. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "56": {
-   "notes": "Story page 10 of 10. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
-   "fx": "rise"
-  },
-  "57": {
    "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
    "link": {
     "label": "Play the song",
     "href": "#/u6/u62/trail/song"
    }
   },
+  "43": {
+   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Then ask: \"What do we always write at the end?\" (e d). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Lesson 6.2 word list. Read the /t/ words to a partner. Then write 3 of them: base word first, then e d. Students work alone; model the first item, then let them go.",
+   "fx": "rise"
+  },
+  "44": {
+   "notes": "Kudos. Read these words together one last time, fast. Point out the coral e d on each: \"You hear it three ways, you write it one way.\" Name one specific thing the group did well today. Silent cheer or high fives.",
+   "fx": "rise"
+  },
+  "45": {
+   "notes": "Set Up. Read the mission aloud (a hook, students do not need to decode it). Have whiteboards and markers ready, and the word list for the end. Pace for about 20 minutes: 3 minutes Set Up, 9 Power-Up (reading and the spelling routine), 7 Adventure (dictation and fixing mistakes), 1 Reflect and Kudos. If you run short, skip the Beat the Timer or the second sentence, never the dictation. Teacher background: this lesson is about SPELLING as much as reading. Kids hear /ed/, /d/ or /t/ but must always write e d. Words that double a letter (hugged, hopped) or drop an e (hoped) are not in this lesson; they come later (Unit 20), so none of them appear in the spelling work.",
+   "fx": "rise"
+  },
+  "46": {
+   "notes": "Quick review of Unit 5 and the endings, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Cards with a slash are the ending sounds from the last day: say the sound, then read the word. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "fx": "pop"
+  },
+  "47": {
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: handed, melted, banged, bumped, tested, wished. Error correction: cover the ending, read the base word, uncover and add the ending.",
+   "fx": "pop"
+  },
+  "48": {
+   "notes": "ANCHOR slide, shown every day. Quick reminder, 20 seconds. Blue is the base word, coral is e d. Say the three words and have students say just the ending: landed /ed/, filled /d/, jumped /t/. Ask: \"What do we write at the end of all three?\" Tap Next: e d, every time. Chant together: \"Hear it three ways. Write it one way: e d.\" Students air-write e, d. Error correction when a student writes t or d for the ending (jumpt, filld): \"You heard /t/ (or /d/), so your ears are working. But the ending is always e d. Say the base word, write it, add e d, read it back.\"",
+   "fx": "pop",
+   "reveal": "slide-048r.jpg"
+  },
+  "49": {
+   "notes": "GUIDED DICTATION. Some help: students write the whole word. Say the 4 steps together for the first word, then let them whisper the steps alone. Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: 1. helped. 2. yelled. 3. jumped. 4. rested. Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): \"You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d.\" Then run the routine with the word: \"Say the base word: help. Write help. Add e d. Read it back: helped.\" The student erases only the wrong ending and writes e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-049r.jpg"
+  },
+  "50": {
+   "notes": "GUIDED DICTATION. On their own: no steps out loud, students use them in their heads. Walk the room and watch the endings. Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: 1. handed. 2. fixed. 3. melted. 4. kissed. 5. spilled. Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): \"You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d.\" Then run the routine with the word: \"Say the base word: hand. Write hand. Add e d. Read it back: handed.\" The student erases only the wrong ending and writes e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-050r.jpg"
+  },
+  "51": {
+   "notes": "SENTENCE DICTATION. Say each sentence twice, then once slowly in chunks. Students write it on whiteboards, say each -ed word as they write (base word first, then e d), and reread the sentence. Sentences: 1. \"Zip jumped and landed.\" 2. \"Frill filled a box for Zip.\" Tap Next: -ed words show the base in blue and e d in coral. Students check capital, spaces, end mark and every e d. Heart words keep their heart. Error correction for spelling with t or d (or i): say \"You heard /t/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: jump. Write jump. Add e d. Read it back: jumped.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word.",
+   "fx": "pop",
+   "reveal": "slide-051r.jpg"
+  },
+  "52": {
+   "notes": "Fix the spelling. Zip wrote \"helpt\" for \"helped.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /t/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: help. Write help. Add e d. Read it back: helped.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
+   "fx": "pop",
+   "reveal": "slide-052r.jpg"
+  },
+  "53": {
+   "notes": "Fix the spelling. Zip wrote \"restid\" for \"rested.\" Students write the right spelling on whiteboards (base word first, then e d), then \"Boards up.\" Tap Next to reveal. Error correction for spelling with t or d (or i): say \"You heard /ed/ at the end, so your ear is working. But the ending is always e d.\" Then run the routine: \"Say the base word: rest. Write rest. Add e d. Read it back: rested.\" Have the student erase only the wrong ending and write e d. Do not re-teach the whole word. Ask: \"What did Zip hear? What do we always write?\" ",
+   "fx": "pop",
+   "reveal": "slide-053r.jpg"
+  },
+  "54": {
+   "notes": "Whiteboards: say one word at a time, not in list order (try tested, lifted, handed, bumped). Students say the base word, write the whole word (base word, then e d), then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board ends in t or d, say \"Listen: you hear /t/, and we write e d,\" and have the student fix just the ending. If the ending is missing, ask \"Did it already happen?\"",
+   "fx": "pop"
+  },
+  "55": {
+   "notes": "Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.",
+   "fx": "pop"
+  },
+  "56": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "57": {
+   "notes": "Story page 1 of 10. Everyone reads the page together. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
   "58": {
-   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Gem Trail: Lesson 6.2. Play Hear and tap and the -ed sort on your own. Students work alone; model the first item, then let them go.",
+   "notes": "Story page 2 of 10. Partners take turns, one line each, then the group rereads. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
    "fx": "rise"
   },
   "59": {
-   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
+   "notes": "Story page 3 of 10. Everyone reads the page together. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "60": {
+   "notes": "Story page 4 of 10. Partners take turns, one line each, then the group rereads. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "61": {
+   "notes": "Story page 5 of 10. Everyone reads the page together. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "62": {
+   "notes": "Story page 6 of 10. Partners take turns, one line each, then the group rereads. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "63": {
+   "notes": "Story page 7 of 10. Everyone reads the page together. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "64": {
+   "notes": "Story page 8 of 10. Partners take turns, one line each, then the group rereads. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "65": {
+   "notes": "Story page 9 of 10. Everyone reads the page together. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "66": {
+   "notes": "Story page 10 of 10. Partners take turns, one line each, then the group rereads. Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.",
+   "fx": "rise"
+  },
+  "67": {
+   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
+   "link": {
+    "label": "Play the song",
+    "href": "#/u6/u62/trail/song"
+   }
+  },
+  "68": {
+   "notes": "Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Then ask: \"What do we always write at the end?\" (e d). Note who shows sideways or down for the teacher-led check. On your own (Unit 6 has no student workbook): Gem Trail: Lesson 6.2. Play Hear and tap and the -ed sort, then write 3 words from the word list. Students work alone; model the first item, then let them go.",
+   "fx": "rise"
+  },
+  "69": {
+   "notes": "Kudos. Read these words together one last time, fast. Point out the coral e d on each: \"You hear it three ways, you write it one way.\" Name one specific thing the group did well today. Silent cheer or high fives.",
    "fx": "rise"
   }
  }
