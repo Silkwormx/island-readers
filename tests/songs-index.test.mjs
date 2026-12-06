@@ -54,7 +54,7 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261207spk2'"));
+  assert.ok(sw.includes("const CACHE = 'ir-20261207spk3'"));
   assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');

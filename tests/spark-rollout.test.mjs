@@ -7,7 +7,9 @@ const read = (p) => readFileSync(root + p, 'utf8');
 
 /* SPARK rollout after the Unit 2 sample (Dec 7, 2026). Add each upgraded deck here. */
 const DECKS = [
-  { key: 'u62', dir: 'materials/unit6/slides/u62/', song: '#/u6/u62/trail/song', own: /On your own/ }
+  { key: 'u62', dir: 'materials/unit6/slides/u62/', song: '#/u6/u62/trail/song', own: /On your own/ },
+  ...['u11', 'u12', 'u13', 'u14'].map((k) => ({ key: k, dir: 'materials/unit1/slides/' + k + '/', song: '#/u1/' + k + '/trail/song', own: /Unit 1 independent workbook, page \d+/ })),
+  ...['u31', 'u32'].map((k) => ({ key: k, dir: 'materials/unit3/slides/' + k + '/', song: '#/u3/' + k + '/trail/song', own: /Unit 3 independent workbook, page \d+/ }))
 ];
 
 test('rolled-out SPARK decks: 3 days, SPARK order, notes, games, song stop, own practice', () => {
@@ -41,7 +43,9 @@ test('rolled-out SPARK decks: 3 days, SPARK order, notes, games, song stop, own 
   }
 });
 
-test('the slide player opens every rolled-out deck', () => {
+test('the slide player opens every rolled-out deck, and Song Stop links reach a song', () => {
   const s = read('js/screens.js');
   for (const D of DECKS) assert.ok(s.includes(D.key), D.key + ' is routed');
+  assert.match(read('js/u11trail.js'), /rest === 'song'/);
+  assert.match(read('js/gemtrail.js'), /beats \|\| \[\]\)\.indexOf\('song'\)/);
 });
