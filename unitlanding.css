@@ -160,11 +160,11 @@
 }
 /* A 3-lesson unit on a phone: the odd last card spans both columns so the grid stays tidy. */
 @media (max-width:800px){
-  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child{grid-column:1 / -1}
+  /* Dec 6: the odd third lesson card stays card-sized and centered too (a full-width strip cut off the top and bottom of its picture). */
+  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - .225rem)}
   /* Foundations Team 7: a full-width strip showed only a thin band of the art, cutting off the bottom of the z
      (it read as a 7). Keep the odd last card the same size as the others, centered, so v and the whole cloud-and-bolt z show. */
   .unitlanding .ul-lessons.ul-n7 .ul-card:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - .225rem)}
-  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child .ul-img{height:6.4rem}
 }
 @media (prefers-reduced-motion:no-preference){
   .unitlanding .ul-card,.unitlanding .ul-strip,.unitlanding .ul-pill{transition:transform .12s ease}
@@ -178,4 +178,15 @@
 }
 @media (max-width: 800px) {
   .unitlanding.ul-u0 .ul-scene{aspect-ratio:16/9;max-height:40vh}
+}
+
+/* Dec 6 2026: every lesson card shows its whole 16:9 picture (a fixed height cut off heads and tops, "can't see the whole image").
+   Two-lesson units stay a comfortable size on wide screens. */
+.unitlanding .ul-img,
+.unitlanding .ul-lessons.ul-n2 .ul-img,
+.unitlanding .ul-lessons.ul-n3 .ul-img,
+.unitlanding .ul-lessons.ul-n7 .ul-img{height:auto;aspect-ratio:16/9}
+.unitlanding .ul-img img{object-position:center}
+@media (min-width:801px){
+  .unitlanding .ul-lessons.ul-n2{width:min(100%,44rem);margin:0 auto}
 }

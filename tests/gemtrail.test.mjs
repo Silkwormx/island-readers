@@ -84,7 +84,7 @@ test('stops unlock in order and the end gong waits for every gem', () => {
 test('correct answers auto-advance after a short cheer, and cannot stall on a hung sound', () => {
   assert.match(gt, /function whenDone\(p, cap\)/);
   assert.match(gt, /const AFTER_RIGHT = 1350/);
-  assert.match(gt, /function goAfterRight\(view, fn\)/);
+  assert.match(gt, /function goAfterRight\(view, fn, said\)/);
   const hits = [...gt.matchAll(/goAfterRight\(view,/g)];
   assert.ok(hits.length >= 3, 'goAfterRight on playRounds, build, and story questions, got ' + hits.length);
   assert.ok(1350 >= 1200 && 1350 <= 1500);

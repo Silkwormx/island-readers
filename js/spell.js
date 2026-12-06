@@ -27,6 +27,7 @@
   const doneId = (lesson, step) => 'spell_' + lesson + '_' + step;
   function unlocked(lessonId, index) {
     if (IR.DEMO_UNLOCK_ALL) return true;
+    if (!IR.studentLocks || !IR.studentLocks()) return true;   /* teacher mode: every step is open */
     if (IR.S && IR.S().settings && IR.S().settings.openAll) return true;
     if (index <= 0) return true;
     return IR.isDone(doneId(lessonId, STEPS[index - 1].id));
@@ -87,7 +88,7 @@
         className: 'stopcard bigbox spellstop stepcard' + (done ? ' done' : '') + (open ? '' : ' locked'),
         label: 'Spelling step ' + (i + 1) + '. ' + s.title + (open ? '' : '. Locked until the step before is done.'),
         href: go,
-        onOpen: open ? null : function () {},
+        onOpen: open ? null : function (e) { IR.stillLocked(e && e.currentTarget); },
         kids: [
           h('span', { class: 'bkind' }, 'Step ' + (i + 1)),
           done ? h('span', { class: 'bstar' }, h('span', { class: 'sstar on', 'aria-hidden': 'true' }, icon('star'))) : null,

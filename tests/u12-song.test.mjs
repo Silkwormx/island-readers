@@ -55,7 +55,7 @@ test('pageNav shows Home only on unit pages', () => {
   const screens = read('js/screens.js');
   assert.match(screens, /if \(up === '#\/home'\) return h\('div', \{ class: 'pagenav' \}, homeButton\(\)\)/);
   assert.match(screens, /Back to Unit/);
-  assert.match(screens, /Back to Trail/);
+  assert.match(screens, /IR\.backToLabel\(up\)/);
   assert.match(gt, /if \(!L\) \{/);
   assert.match(gt, /items\.push\(\{ id: 'home', label: 'Home'/);
 });

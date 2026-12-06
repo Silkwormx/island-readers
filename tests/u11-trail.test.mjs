@@ -28,7 +28,7 @@ test('short a trail is wired and other units stay on the old route', () => {
 test('preview Next is one flag, and exits sit in the top corners', () => {
   assert.match(trail, /const PREVIEW_NEXT = true/);
   assert.match(trail, /Back to Unit/);
-  assert.match(trail, /Back to Trail/);
+  assert.match(trail, /IR\.backToLabel\(1\)/);
   assert.doesNotMatch(trail, /Leave this game\?/);
   assert.doesNotMatch(trail, /u11t-leave/);
   assert.match(css, /\.u11t-unit/);
@@ -104,7 +104,7 @@ test('picture and sentence and read and choose show the real item, not a stuck W
   assert.doesNotMatch(js, /setCount\('Watch'\)/);
   assert.match(js, /function whenDone\(p, cap\)/);
   assert.match(js, /const AFTER_RIGHT = 1350/);
-  assert.match(js, /function goAfterRight\(view, fn\)/);
+  assert.match(js, /function goAfterRight\(view, fn, said\)/);
   assert.ok(([...js.matchAll(/goAfterRight\(view,/g)]).length >= 5, 'goAfterRight on short-a games');
   const helper = js.slice(js.indexOf('function goAfterRight'), js.indexOf('const HEART'));
   assert.doesNotMatch(helper, /teach/i);

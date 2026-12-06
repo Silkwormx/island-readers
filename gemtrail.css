@@ -493,7 +493,7 @@
 }
 .gtrail .u11t-nav,.u11trail .u11t-nav{position:relative;z-index:8}
 .gtrail[data-view="map"] .u11t-bar{position:absolute;top:.13rem;left:.27rem;z-index:6;background:transparent;padding:.15rem}
-/* One back pill everywhere (Dec 2026): the trail map's Back to Unit looks exactly like the Back to Trail pill inside a stop. */
+/* One back pill everywhere (Dec 2026): the trail map's Back to Unit looks exactly like the Back to Unit N pill inside a stop. */
 .gtrail[data-view="map"] .u11t-unit{background:#fff;color:#2B2540;border:2px solid #5c5648;border-radius:.55rem}
 
 /* Build a word: picture takes leftover space; tiles and gaps shrink so the page does not scroll. */
@@ -635,7 +635,7 @@
 .gtrail .gt-mouthpic{object-fit:cover}
 
 /* IR-29 universal return button: the "Back to Unit" pill on every game and activity of Units 1 to 4 looks and sits exactly like
-   the Back to Trail pill on the trail stops (.u11t-unit): top left, white, dark border, same height and type. */
+   the Back to Unit N pill on the trail stops (.u11t-unit): top left, white, dark border, same height and type. */
 .screen .pagenav .homebtn.ir-stdback{
   display:inline-flex;align-items:center;justify-content:center;gap:.35rem;height:3rem!important;min-height:0!important;margin:0;padding:0 .9rem!important;
   font:700 1.15rem/1 Andika,sans-serif!important;background:#fff!important;color:#2B2540!important;border:2px solid #5c5648!important;border-radius:.55rem!important;
@@ -1002,3 +1002,8 @@
 .gt-u22 .gt-badge{background:linear-gradient(135deg,#fff8dc,#f3d77a 45%,#d4a017);color:#4a3405}
 /* Unit 22: long ending words (basement, construction) stay inside the sort card on a phone. */
 .gt-u22 .gt-sortword{font-size:clamp(2.2rem,min(10vh,11vw),5rem)}
+
+/* Dec 6: Find the sound says each picture's word; the picture lights while its word plays. */
+.gtrail .gt-picchoice.gt-saying{box-shadow:0 0 0 4px var(--bell),0 4px 0 var(--bellDark);transform:translateY(-2px)}
+/* Dec 6: the bell ending names the lesson's sounds under "You rang every bell!" */
+.gt-endcard .gt-bellcheer .gt-canread{font-size:clamp(1.15rem,3.4vh,2rem);margin-top:.3rem}
