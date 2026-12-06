@@ -1607,23 +1607,48 @@
       const lyricBox = h('div', { class: 'u11t-lyrics', 'aria-live': 'polite' });
       const lyricScroll = h('div', { class: 'u11t-lyricsscroll' });
       lyricBox.append(lyricScroll);
-      const picRow = h('div', { class: 'u11t-songpics is-start', hidden: true });
-      const seenPics = {};
+      /* Pictures live in their own row above the lyrics (never on top of them). While the song plays the row
+         shows only the pictures for the line being sung, three at most; the next group replaces them and
+         finished lines clear. Before play and after the song the row is hidden and the full lyrics show. */
+      const HAS_PICS = Object.keys(SONG_PICS).length > 0;
+      const picRow = h('div', { class: 'u11t-songpics', hidden: true, 'aria-hidden': 'true' });
+      let picKey = '';
+      let mode = 'list';
+      function picsFor(i) {
+        const row = LYRICS[i];
+        const ids = ((row && row.pics) || []).filter((id) => SONG_PICS[id]);
+        if (ids.length <= 3) return ids;
+        /* More than three words in one line: first three, then the last three as the line goes on. */
+        const start = row.at || 0;
+        const end = LYRICS[i + 1] ? LYRICS[i + 1].at : (audio.duration || start + 4);
+        const frac = end > start ? ((audio.currentTime || 0) - start) / (end - start) : 0;
+        return frac < 0.5 ? ids.slice(0, 3) : ids.slice(-3);
+      }
       function showPics(ids) {
-        (ids || []).forEach((id) => {
-          if (seenPics[id] || !SONG_PICS[id]) return;
-          seenPics[id] = 1;
+        const key = (ids || []).join('|');
+        if (key === picKey) return;
+        picKey = key;
+        picRow.textContent = '';
+        (ids || []).slice(0, 3).forEach((id) => {
           const p = SONG_PICS[id];
+          if (!p) return;
           picRow.append(h('div', { class: 'u11t-songpic is-pop' },
             h('img', { src: p.src, alt: p.alt }),
             h('p', null, lyricBits(id))));
-          picRow.hidden = false;
-          picRow.classList.add('is-in');
         });
+        picRow.classList.toggle('is-in', !!(ids && ids.length));
+      }
+      function setMode(m) {
+        mode = m;
+        lyricBox.classList.toggle('is-focus', m === 'focus');
+        lyricBox.classList.toggle('is-list', m !== 'focus');
+        picRow.hidden = !(m === 'focus' && HAS_PICS);
+        if (m !== 'focus') showPics([]);
       }
       LYRICS.forEach((row, i) => {
-        lyricScroll.append(h('p', { class: 'u11t-lyric' + (i === 0 ? ' is-on' : ''), 'data-i': String(i) }, lyricBits(row.text)));
+        lyricScroll.append(h('p', { class: 'u11t-lyric', 'data-i': String(i) }, lyricBits(row.text)));
       });
+      setMode('list');
       function syncPlayBtn() {
         playBtn.innerHTML = '';
         playBtn.append(icon(playing ? 'pause' : 'play'));
@@ -1631,34 +1656,37 @@
         playBtn.classList.toggle('is-on', playing);
         playBtn.disabled = !available;
       }
-      function centerCurrent() {
-        const box = lyricBox;
-        const on = lyricScroll.querySelector('.u11t-lyric.is-on');
-        if (!on) return;
-        /* The sung line sits near the top of the lyric box, just under the play button,
-           not in the middle of a tall empty box. */
-        const room = Math.max(0, box.clientHeight - on.offsetHeight);
-        const anchor = Math.min(Math.floor(room / 2), 6);
-        lyricScroll.style.paddingTop = anchor + 'px';
-        lyricScroll.style.paddingBottom = room + 'px';
-        const boxR = box.getBoundingClientRect();
-        const elR = on.getBoundingClientRect();
-        const delta = elR.top - (boxR.top + anchor);
-        if (reduced() || Math.abs(delta) < 1) box.scrollTop += delta;
-        else {
-          try { box.scrollTo({ top: box.scrollTop + delta, behavior: 'smooth' }); }
-          catch (e) { box.scrollTop += delta; }
-        }
-        const cap = 18;
-        lyricScroll.querySelectorAll('.u11t-lyric').forEach((el) => {
-          const r = el.getBoundingClientRect();
-          el.classList.toggle('is-edge', r.bottom < boxR.top + cap || r.top > boxR.bottom - cap);
+      /* Focus mode: only the line being sung and the next lines show (CSS reads these classes), so
+         finished lines are gone and the words always have room. List mode shows every line. */
+      function paint(i) {
+        if (mode !== 'focus') setMode('focus');
+        lyricBox.scrollTop = 0;
+        lyricBox.querySelectorAll('.u11t-lyric').forEach((el, n) => {
+          const d = n - i;
+          el.classList.toggle('is-on', d === 0);
+          el.classList.toggle('is-p1', d === -1);
+          for (let k = 1; k <= 4; k++) el.classList.toggle('is-n' + k, d === k);
+        });
+        if (HAS_PICS) showPics(picsFor(i));
+        fitLines();
+      }
+      /* Drop any upcoming (or dim past) line that would not fully fit, so a line is never cut in half. */
+      function fitLines() {
+        if (!lyricBox.classList.contains('is-focus')) return;
+        const lines = Array.from(lyricBox.querySelectorAll('.u11t-lyric'));
+        lines.forEach((el) => el.classList.remove('is-cut'));
+        const room = lyricBox.getBoundingClientRect().bottom;
+        lines.forEach((el) => {
+          if (el.classList.contains('is-on') || getComputedStyle(el).display === 'none') return;
+          if (el.getBoundingClientRect().bottom > room + 0.5) el.classList.add('is-cut');
         });
       }
-      function paint(i) {
-        lyricBox.querySelectorAll('.u11t-lyric').forEach((el, n) => el.classList.toggle('is-on', n === i));
-        if (LYRICS[i]) showPics(LYRICS[i].pics);
-        requestAnimationFrame(centerCurrent);
+      function showAllLyrics() {
+        setMode('list');
+        lyricBox.querySelectorAll('.u11t-lyric').forEach((el) => {
+          el.classList.remove('is-on', 'is-p1', 'is-n1', 'is-n2', 'is-n3', 'is-n4');
+        });
+        lyricBox.scrollTop = 0;
       }
       function lineAt() {
         const tm = audio.currentTime || 0;
@@ -1669,13 +1697,14 @@
       audio.addEventListener('timeupdate', () => { if (view.scr.ok() && playing) paint(lineAt()); });
       audio.addEventListener('ended', () => {
         playing = false;
-        paint(LYRICS.length - 1);
+        showAllLyrics();
         syncPlayBtn();
         if (view.scr.ok()) view.glowNext();
       });
       audio.addEventListener('error', () => {
         available = false;
         playing = false;
+        showAllLyrics();
         status.textContent = 'The song file is not in the app yet.';
         syncPlayBtn();
       });
@@ -1688,11 +1717,13 @@
         playing = true;
         syncPlayBtn();
         status.textContent = '';
+        paint(lineAt());
         if (p && p.then) {
           return p.then(() => true, () => {
             playing = false;
             available = audio.error ? false : available;
             if (!available) status.textContent = 'The song file is not in the app yet.';
+            if (!available) showAllLyrics();
             syncPlayBtn();
             return false;
           });
@@ -1726,8 +1757,7 @@
         h('div', { class: 'u11t-songhead' }, ...headKids),
         playBtn, status, picRow, lyricBox));
       syncPlayBtn();
-      requestAnimationFrame(centerCurrent);
-      if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) centerCurrent(); }).observe(lyricBox);
+      if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) fitLines(); }).observe(lyricBox);
     },
     where(ctx) {
       const key = ctx.L && ctx.L.key;

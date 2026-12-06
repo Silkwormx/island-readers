@@ -950,8 +950,6 @@
       let available = true;
       let playing = false;
       let cur = 0;
-      let seenStart = false;
-      let seenMid = false;
       const origStop = Snd.stop.bind(Snd);
       let hooked = true;
       function haltSong() {
@@ -988,7 +986,7 @@
           h('img', { src: PICS[p.id].src, alt: PICS[p.id].alt }),
           h('p', null, wordNode(p.word))));
       });
-      MID_PICS.forEach((p) => {
+      MID_PICS.slice(0, 3).forEach((p) => {
         midRow.append(h('div', { class: 'u11t-songpic' },
           h('img', { src: PICS[p.id].src, alt: PICS[p.id].alt }),
           h('p', null, wordNode(p.word))));
@@ -1005,7 +1003,7 @@
         return box;
       }
       LYRICS.forEach((row, i) => {
-        lyricScroll.append(h('p', { class: 'u11t-lyric' + (i === 0 ? ' is-on' : ''), 'data-i': String(i) }, lyricBits(row.text)));
+        lyricScroll.append(h('p', { class: 'u11t-lyric', 'data-i': String(i) }, lyricBits(row.text)));
       });
       function syncPlayBtn() {
         playBtn.innerHTML = '';
@@ -1014,44 +1012,48 @@
         playBtn.classList.toggle('is-on', playing);
         playBtn.disabled = !available;
       }
+      /* Same rules as the other song pages: while playing, only the line being sung and the next lines show,
+         pictures (three at most, in their own row) belong to the current line, and the whole lyric list
+         comes back when the song ends. */
+      function setMode(m) {
+        lyricBox.classList.toggle('is-focus', m === 'focus');
+        lyricBox.classList.toggle('is-list', m !== 'focus');
+        if (m !== 'focus') { startRow.hidden = true; midRow.hidden = true; }
+      }
       function paint(i) {
         cur = i;
-        const nodes = lyricBox.querySelectorAll('.u11t-lyric');
-        nodes.forEach((el, n) => {
-          el.classList.toggle('is-on', n === i);
+        setMode('focus');
+        lyricBox.scrollTop = 0;
+        lyricBox.querySelectorAll('.u11t-lyric').forEach((el, n) => {
+          const d = n - i;
+          el.classList.toggle('is-on', d === 0);
+          el.classList.toggle('is-p1', d === -1);
+          for (let k = 1; k <= 4; k++) el.classList.toggle('is-n' + k, d === k);
         });
         const sec = LYRICS[i] && LYRICS[i].section;
-        if (sec === 'start') seenStart = true;
-        if (sec === 'middle') seenMid = true;
-        if (seenStart) { startRow.hidden = false; startRow.classList.add('is-in'); }
-        if (seenMid) { midRow.hidden = false; midRow.classList.add('is-in'); }
-        requestAnimationFrame(centerCurrent);
+        startRow.hidden = sec !== 'start';
+        midRow.hidden = sec !== 'middle';
+        startRow.classList.toggle('is-in', sec === 'start');
+        midRow.classList.toggle('is-in', sec === 'middle');
+        fitLines();
       }
-      function centerCurrent() {
-        const box = lyricBox;
-        const on = lyricScroll.querySelector('.u11t-lyric.is-on');
-        if (!on) return;
-        /* The sung line sits near the top of the lyric box, just under the play button,
-           not in the middle of a tall empty box. */
-        const room = Math.max(0, box.clientHeight - on.offsetHeight);
-        const anchor = Math.min(Math.floor(room / 2), 6);
-        lyricScroll.style.paddingTop = anchor + 'px';
-        lyricScroll.style.paddingBottom = room + 'px';
-        const boxR = box.getBoundingClientRect();
-        const elR = on.getBoundingClientRect();
-        const delta = elR.top - (boxR.top + anchor);
-        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || Math.abs(delta) < 1) box.scrollTop += delta;
-        else {
-          try { box.scrollTo({ top: box.scrollTop + delta, behavior: 'smooth' }); }
-          catch (e) { box.scrollTop += delta; }
-        }
-        const cap = 18;
-        lyricScroll.querySelectorAll('.u11t-lyric').forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const hidden = r.bottom < boxR.top + cap || r.top > boxR.bottom - cap;
-          el.classList.toggle('is-edge', hidden);
+      /* Drop any upcoming (or dim past) line that would not fully fit, so a line is never cut in half. */
+      function fitLines() {
+        if (!lyricBox.classList.contains('is-focus')) return;
+        const lines = Array.from(lyricBox.querySelectorAll('.u11t-lyric'));
+        lines.forEach((el) => el.classList.remove('is-cut'));
+        const room = lyricBox.getBoundingClientRect().bottom;
+        lines.forEach((el) => {
+          if (el.classList.contains('is-on') || getComputedStyle(el).display === 'none') return;
+          if (el.getBoundingClientRect().bottom > room + 0.5) el.classList.add('is-cut');
         });
+      }
+      function showAllLyrics() {
+        setMode('list');
+        lyricBox.querySelectorAll('.u11t-lyric').forEach((el) => {
+          el.classList.remove('is-on', 'is-p1', 'is-n1', 'is-n2', 'is-n3', 'is-n4');
+        });
+        lyricBox.scrollTop = 0;
       }
       function lineAt() {
         const t = audio.currentTime || 0;
@@ -1064,7 +1066,7 @@
       audio.addEventListener('timeupdate', () => { if (view.scr.ok() && playing) paint(lineAt()); });
       audio.addEventListener('ended', () => {
         playing = false;
-        paint(LYRICS.length - 1);
+        showAllLyrics();
         syncPlayBtn();
         if (view.scr.ok()) view.glowNext();
       });
@@ -1083,11 +1085,13 @@
         playing = true;
         syncPlayBtn();
         status.textContent = '';
+        paint(lineAt());
         if (p && p.then) {
           return p.then(() => true, () => {
             playing = false;
             available = audio.error ? false : available;
             if (!available) status.textContent = 'The song file is not in the app yet.';
+            if (!available) showAllLyrics();
             syncPlayBtn();
             return false;
           });
@@ -1118,10 +1122,8 @@
         midRow,
         lyricBox));
       syncPlayBtn();
-      requestAnimationFrame(centerCurrent);
-      if (window.ResizeObserver) {
-        new ResizeObserver(() => { if (view.scr.ok()) centerCurrent(); }).observe(lyricBox);
-      }
+      setMode('list');
+      if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) fitLines(); }).observe(lyricBox);
     },
     where(ctx) {
       const DEMO = 'Where is the aa sound? Beginning, middle, or end?';
