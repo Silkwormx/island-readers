@@ -2436,6 +2436,11 @@
     const stage = h('div', { class: 'slide-stage' });
     const img = h('img', { class: 'slide-img', alt: sound + ' week slide' });
     const videoBox = h('div', { class: 'slide-video', hidden: '' });
+    /* SPARK decks (manifest "extras"): a reveal layer, teacher notes, a Beat the Timer countdown, a song link, light entrance motion. */
+    const reveal = h('img', { class: 'slide-img slide-reveal', alt: '', hidden: '' });
+    const tools = h('div', { class: 'slide-tools' });
+    const notesBtn = h('button', { class: 'btn slide-notesbtn', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Teacher notes', hidden: '' }, 'Notes');
+    const notesBox = h('div', { class: 'slide-notes', hidden: '' });
     const SLIDE_VIDEO = {
       ng: { file: 'teachers/ng/slides/04.jpg', src: 'video/ng_cartoon_small.mp4', captions: 'video/ng_cartoon_captions.json', title: 'Zip and Frill: The Nose Hum' }
     };
@@ -2446,10 +2451,11 @@
     const top = h('div', { class: 'slide-top' },
       calm ? null : pageNav('#/teachers'),
       h('h1', { class: 'slide-title' }, sound + ' week slides'),
+      notesBtn,
       counter);
     if (!calm) stage.append(prev, next);
-    stage.append(img, videoBox);
-    root.append(top, jumps, stage);
+    stage.append(img, reveal, videoBox, tools);
+    root.append(top, jumps, stage, notesBox);
     let fullBtn = null;
     if (calm) {
       const home = h('button', { class: 'btn big ir-btn', type: 'button', 'aria-label': 'Home' }, icon('home'), 'Home');
@@ -2483,6 +2489,84 @@
     app.append(root);
     let slides = []; let days = []; let i = 0; let keyHandler = null;
     let videoStop = null;
+    let extras = {}; let slideBase = ''; let revealed = false; let timerId = null;
+    let notesOn = false;
+    try { notesOn = sessionStorage.getItem('ir_slide_notes') === '1'; } catch (e) {}
+    function slideExtra() { return (slides.length && extras[String(i + 1)]) || null; }
+    function motionOk() {
+      if (document.body.classList.contains('calm')) return false;
+      return !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+    function setReveal(on) {
+      revealed = on;
+      reveal.hidden = !on;
+      reveal.classList.remove('on');
+      if (on && motionOk()) { void reveal.offsetWidth; reveal.classList.add('on'); }
+      const rb = tools.querySelector('.slide-revealbtn');
+      if (rb) rb.textContent = on ? 'Hide' : 'Reveal';
+    }
+    function setNotes(on) {
+      notesOn = on;
+      try { sessionStorage.setItem('ir_slide_notes', on ? '1' : '0'); } catch (e) {}
+      notesBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const ex = slideExtra();
+      notesBox.hidden = !(on && ex && ex.notes);
+    }
+    notesBtn.addEventListener('click', () => setNotes(!notesOn));
+    function timerButton(secs) {
+      const b = h('button', { class: 'btn slide-tool slide-timer', type: 'button', 'aria-label': 'Start the ' + secs + ' second timer' }, '\u23F1 ' + secs + ' s');
+      b.addEventListener('click', () => {
+        stopTimer();
+        let left = secs;
+        b.classList.remove('done');
+        b.textContent = '\u23F1 ' + left;
+        timerId = setInterval(() => {
+          left -= 1;
+          if (left > 0) { b.textContent = '\u23F1 ' + left; return; }
+          stopTimer();
+          b.textContent = 'Time!';
+          if (motionOk()) b.classList.add('done');
+          else b.classList.add('done', 'still');
+        }, 1000);
+      });
+      return b;
+    }
+    function placeTools() {
+      /* Keep the timer, reveal and song buttons on the slide picture (it is letterboxed inside the stage). */
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const dw = Math.min(r.width, r.height * 16 / 9); const dh = dw * 9 / 16;
+      tools.style.right = Math.round((r.width - dw) / 2 + dw * 0.015) + 'px';
+      tools.style.bottom = Math.round((r.height - dh) / 2 + dh * 0.1) + 'px';
+    }
+    window.addEventListener('resize', placeTools);
+    function paintExtras() {
+      const ex = slideExtra();
+      stopTimer();
+      revealed = false; reveal.hidden = true; reveal.classList.remove('on');
+      tools.innerHTML = '';
+      img.classList.remove('fx-pop', 'fx-rise');
+      if (!ex) { notesBtn.hidden = true; notesBox.hidden = true; return; }
+      if (ex.fx && motionOk()) { void img.offsetWidth; img.classList.add('fx-' + ex.fx); }
+      notesBtn.hidden = !ex.notes;
+      notesBtn.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+      notesBox.textContent = ex.notes || '';
+      notesBox.hidden = !(notesOn && ex.notes);
+      if (ex.reveal) {
+        reveal.src = slideBase + ex.reveal;
+        const rb = h('button', { class: 'btn slide-tool slide-revealbtn', type: 'button' }, 'Reveal');
+        rb.addEventListener('click', () => setReveal(!revealed));
+        tools.append(rb);
+      }
+      if (ex.timer) tools.append(timerButton(ex.timer));
+      requestAnimationFrame(placeTools);
+      if (ex.link && ex.link.href) {
+        const a = h('a', { class: 'btn slide-tool slide-link', href: ex.link.href }, '\u25B6 ' + (ex.link.label || 'Open'));
+        a.addEventListener('click', () => { if (typeof Snd !== 'undefined' && Snd.stop) Snd.stop(); });
+        tools.append(a);
+      }
+    }
     function dayStart(day) { return day.start || day.page || 1; }
     function clearVideo() {
       if (videoStop) videoStop();
@@ -2512,6 +2596,7 @@
       const spec = SLIDE_VIDEO[sound];
       if (spec && slides[i] === spec.file) showVideo(spec);
       else { clearVideo(); img.src = slides[i]; }
+      paintExtras();
       counter.textContent = calm ? ((i + 1) + ' of ' + slides.length) : ((i + 1) + ' / ' + slides.length);
       prev.disabled = i <= 0; next.disabled = i >= slides.length - 1;
       const backBtn = root.querySelector('.slide-back');
@@ -2525,7 +2610,13 @@
       });
       root.focus({ preventScroll: true });
     }
-    function go(d) { if (!slides.length) return; i = Math.max(0, Math.min(slides.length - 1, i + d)); show(); }
+    function go(d) {
+      if (!slides.length) return;
+      const ex = slideExtra();
+      if (ex && ex.reveal && d > 0 && !revealed) { setReveal(true); return; }
+      if (ex && ex.reveal && d < 0 && revealed) { setReveal(false); return; }
+      i = Math.max(0, Math.min(slides.length - 1, i + d)); show();
+    }
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     keyHandler = (e) => {
@@ -2534,16 +2625,21 @@
       else if (e.key === 'Home') { e.preventDefault(); i = 0; show(); }
       else if (e.key === 'End') { e.preventDefault(); i = slides.length - 1; show(); }
       else if (e.key === 'Escape') { location.hash = '#/teachers'; }
+      else if ((e.key === 'n' || e.key === 'N') && slideExtra() && slideExtra().notes) { e.preventDefault(); setNotes(!notesOn); }
     };
     window.addEventListener('keydown', keyHandler);
     const oldCleanup = IR._slideCleanup; if (typeof oldCleanup === 'function') oldCleanup();
     IR._slideCleanup = () => {
+      stopTimer();
+      window.removeEventListener('resize', placeTools);
       window.removeEventListener('keydown', keyHandler);
       if (root._onFs) document.removeEventListener('fullscreenchange', root._onFs);
     };
     const slideRoot = /^u[123789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/' }[sound];
     fetch(slideRoot ? slideRoot + 'manifest.json' : 'teachers/' + sound + '/slides.json').then((r) => r.json()).then((man) => {
       slides = (man.slides || []).map((name) => (slideRoot && name.indexOf('/') < 0) ? slideRoot + name : name);
+      extras = (man.extras && typeof man.extras === 'object') ? man.extras : {};
+      slideBase = slideRoot || '';
       days = (man.days && man.days.length) ? man.days : ((WEEK_DAYS[sound] || []).slice());
       jumps.innerHTML = '';
       days.forEach((day, index) => {
