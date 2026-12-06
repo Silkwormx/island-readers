@@ -2147,6 +2147,7 @@
       map(app);
     },
     library: library,
+    song: (ctx) => PLAY.song(ctx),
     books: BOOKS,
     /* Read by js/gemtrail.js: this trail's stops and saved gems. */
     ext: {
