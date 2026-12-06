@@ -1,96 +1,297 @@
 {
-  "title": "Lesson 3.2 \u00b7 ck and wh",
-  "count": 67,
-  "days": [
-    {
-      "day": 1,
-      "label": "Day 1",
-      "start": 1,
-      "end": 20,
-      "page": 1
-    },
-    {
-      "day": 2,
-      "label": "Day 2",
-      "start": 21,
-      "end": 40,
-      "page": 21
-    },
-    {
-      "day": 3,
-      "label": "Day 3",
-      "start": 41,
-      "end": 67,
-      "page": 41
-    }
-  ],
-  "slides": [
-    "slide-001.jpg",
-    "slide-002.jpg",
-    "slide-003.jpg",
-    "slide-004.jpg",
-    "slide-005.jpg",
-    "slide-006.jpg",
-    "slide-007.jpg",
-    "slide-008.jpg",
-    "slide-009.jpg",
-    "slide-010.jpg",
-    "slide-011.jpg",
-    "slide-012.jpg",
-    "slide-013.jpg",
-    "slide-014.jpg",
-    "slide-015.jpg",
-    "slide-016.jpg",
-    "slide-017.jpg",
-    "slide-018.jpg",
-    "slide-019.jpg",
-    "slide-020.jpg",
-    "slide-021.jpg",
-    "slide-022.jpg",
-    "slide-023.jpg",
-    "slide-024.jpg",
-    "slide-025.jpg",
-    "slide-026.jpg",
-    "slide-027.jpg",
-    "slide-028.jpg",
-    "slide-029.jpg",
-    "slide-030.jpg",
-    "slide-031.jpg",
-    "slide-032.jpg",
-    "slide-033.jpg",
-    "slide-034.jpg",
-    "slide-035.jpg",
-    "slide-036.jpg",
-    "slide-037.jpg",
-    "slide-038.jpg",
-    "slide-039.jpg",
-    "slide-040.jpg",
-    "slide-041.jpg",
-    "slide-042.jpg",
-    "slide-043.jpg",
-    "slide-044.jpg",
-    "slide-045.jpg",
-    "slide-046.jpg",
-    "slide-047.jpg",
-    "slide-048.jpg",
-    "slide-049.jpg",
-    "slide-050.jpg",
-    "slide-051.jpg",
-    "slide-052.jpg",
-    "slide-053.jpg",
-    "slide-054.jpg",
-    "slide-055.jpg",
-    "slide-056.jpg",
-    "slide-057.jpg",
-    "slide-058.jpg",
-    "slide-059.jpg",
-    "slide-060.jpg",
-    "slide-061.jpg",
-    "slide-062.jpg",
-    "slide-063.jpg",
-    "slide-064.jpg",
-    "slide-065.jpg",
-    "slide-066.jpg",
-    "slide-067.jpg"
-  ]
+ "title": "Lesson 3.2 · ck and wh",
+ "format": "spark",
+ "count": 50,
+ "days": [
+  {
+   "day": 1,
+   "label": "Day 1",
+   "start": 1,
+   "end": 15,
+   "page": 1
+  },
+  {
+   "day": 2,
+   "label": "Day 2",
+   "start": 16,
+   "end": 30,
+   "page": 16
+  },
+  {
+   "day": 3,
+   "label": "Day 3",
+   "start": 31,
+   "end": 50,
+   "page": 31
+  }
+ ],
+ "slides": [
+  "slide-001.jpg",
+  "slide-002.jpg",
+  "slide-003.jpg",
+  "slide-004.jpg",
+  "slide-005.jpg",
+  "slide-006.jpg",
+  "slide-007.jpg",
+  "slide-008.jpg",
+  "slide-009.jpg",
+  "slide-010.jpg",
+  "slide-011.jpg",
+  "slide-012.jpg",
+  "slide-013.jpg",
+  "slide-014.jpg",
+  "slide-015.jpg",
+  "slide-016.jpg",
+  "slide-017.jpg",
+  "slide-018.jpg",
+  "slide-019.jpg",
+  "slide-020.jpg",
+  "slide-021.jpg",
+  "slide-022.jpg",
+  "slide-023.jpg",
+  "slide-024.jpg",
+  "slide-025.jpg",
+  "slide-026.jpg",
+  "slide-027.jpg",
+  "slide-028.jpg",
+  "slide-029.jpg",
+  "slide-030.jpg",
+  "slide-031.jpg",
+  "slide-032.jpg",
+  "slide-033.jpg",
+  "slide-034.jpg",
+  "slide-035.jpg",
+  "slide-036.jpg",
+  "slide-037.jpg",
+  "slide-038.jpg",
+  "slide-039.jpg",
+  "slide-040.jpg",
+  "slide-041.jpg",
+  "slide-042.jpg",
+  "slide-043.jpg",
+  "slide-044.jpg",
+  "slide-045.jpg",
+  "slide-046.jpg",
+  "slide-047.jpg",
+  "slide-048.jpg",
+  "slide-049.jpg",
+  "slide-050.jpg"
+ ],
+ "extras": {
+  "1": {
+   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: ck. Have whiteboards and markers ready, and the workbook for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
+   "fx": "rise"
+  },
+  "2": {
+   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "fx": "pop"
+  },
+  "3": {
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: much, thin, path, fish, chop, shed. Error correction: touch each sound, blend, reread.",
+   "fx": "pop"
+  },
+  "4": {
+   "notes": "I do. Point to ck: \"These two letters, ck, together  says /k/.\" Show the mouth picture: Back of the tongue goes up, mouth open, a quick cough sound. Read the keyword: \"duck.\" Students echo /k/ three times, then the word, then write ck in the air. Two letters, one sound: sweep one finger under both letters. Error correction: if a student says the wrong sound, point to the mouth picture, model /k/ once, have everyone echo, then go back to the keyword. If they say two sounds (for example /s/ /h/), cover one letter, then uncover: \"Two letters, one sound.\"",
+   "fx": "rise"
+  },
+  "5": {
+   "notes": "We do. Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: sock, rock, kick, back. Then point at random and have everyone read. Error correction: stop at the word, touch each sound (/k/ first), blend it together, then the group rereads the word. Go back to it once more before moving on.",
+   "fx": "pop"
+  },
+  "6": {
+   "notes": "Heart word \"who\". Say it, then tap the sounds: the letters you can sound out are regular, the heart goes over the part to learn by heart (o). Students say it, spell it aloud while writing it in the air, then say it again. Read the sentence together. Error correction: if a student sounds it out, say \"This is a heart word. We know it by heart,\" point to the heart, say it, and have them repeat.",
+   "fx": "pop"
+  },
+  "7": {
+   "notes": "You do. Whiteboards: say one word at a time, not in list order (try back, luck, sock, kick). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
+   "fx": "pop"
+  },
+  "8": {
+   "notes": "Beat the Timer. Tap the timer button (30 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
+   "timer": 30
+  },
+  "9": {
+   "notes": "Mystery word. Read the clue aloud: \"It ends with ck. It goes on a foot.\" Students write their guess on whiteboards, then \"Boards up.\" Tap Next to reveal. Everyone reads the word. Error correction: if the spelling is off, tap the tiles one sound at a time and let them fix the board.",
+   "fx": "pop",
+   "reveal": "slide-009r.jpg"
+  },
+  "10": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "11": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "12": {
+   "notes": "Silly sentence pick. Everyone reads both sentences in a whisper. On \"Show me,\" students hold up 1 or 2 fingers for the silly one. Tap Next to reveal. Ask one student to say why it is silly. Error correction: if picks split, reread both together slowly, word by word.",
+   "fx": "pop",
+   "reveal": "slide-012r.jpg"
+  },
+  "13": {
+   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
+   "link": {
+    "label": "Play the song",
+    "href": "#/u3/u32/trail/song"
+   }
+  },
+  "14": {
+   "notes": "Reflect. Point to each blend: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. Then hand out the Unit 3 independent workbook, page 6 (Look, read, circle). Students work alone. Quick model of the first item, then let them go.",
+   "fx": "rise"
+  },
+  "15": {
+   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
+   "fx": "rise"
+  },
+  "16": {
+   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: wh. Have whiteboards and markers ready, and the workbook for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
+   "fx": "rise"
+  },
+  "17": {
+   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "fx": "pop"
+  },
+  "18": {
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: neck, tick, kick, pack, back, rock. Error correction: touch each sound, blend, reread.",
+   "fx": "pop"
+  },
+  "19": {
+   "notes": "I do. Point to wh: \"These two letters, wh, together  says /w/.\" Show the mouth picture: Lips make a small circle, then open. Read the keyword: \"whip.\" Students echo /w/ three times, then the word, then write wh in the air. Two letters, one sound: sweep one finger under both letters. Error correction: if a student says the wrong sound, point to the mouth picture, model /w/ once, have everyone echo, then go back to the keyword. If they say two sounds (for example /s/ /h/), cover one letter, then uncover: \"Two letters, one sound.\"",
+   "fx": "rise"
+  },
+  "20": {
+   "notes": "We do. Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: whiz, when, which, whip. Then point at random and have everyone read. Error correction: stop at the word, touch each sound (/w/ first), blend it together, then the group rereads the word. Go back to it once more before moving on.",
+   "fx": "pop"
+  },
+  "21": {
+   "notes": "Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.",
+   "fx": "pop"
+  },
+  "22": {
+   "notes": "You do. Whiteboards: say one word at a time, not in list order (try which, whip, duck, when). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
+   "fx": "pop"
+  },
+  "23": {
+   "notes": "Beat the Timer. Tap the timer button (25 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
+   "timer": 25
+  },
+  "24": {
+   "notes": "Fix the word. The picture is \"duck\" but the word says \"duc.\" Students say the picture word slowly, find the missing sound, and write the fixed word on whiteboards. Tap Next to reveal. Error correction: say both words slowly (\"duc\" vs \"duck\") and ask \"Which sound did you hear that is not there?\"",
+   "fx": "pop",
+   "reveal": "slide-024r.jpg"
+  },
+  "25": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "26": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "27": {
+   "notes": "Joke time. Partners read the two speech bubbles, one each, then swap. Encourage a funny voice. Then the whole group reads it once. Quick talk: \"What made it funny?\" Error correction: same as sentences, tap and blend the missed word, then reread the bubble.",
+   "fx": "rise"
+  },
+  "28": {
+   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
+   "link": {
+    "label": "Play the song",
+    "href": "#/u3/u32/trail/song"
+   }
+  },
+  "29": {
+   "notes": "Reflect. Point to each blend: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. Then hand out the Unit 3 independent workbook, page 7 (Read, trace, write). Students work alone. Quick model of the first item, then let them go.",
+   "fx": "rise"
+  },
+  "30": {
+   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
+   "fx": "rise"
+  },
+  "31": {
+   "notes": "Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: Mix all digraphs. Have whiteboards and markers ready, and the workbook for the end. Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.",
+   "fx": "rise"
+  },
+  "32": {
+   "notes": "Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.",
+   "fx": "pop"
+  },
+  "33": {
+   "notes": "Everyone reads each word on your tap, then read the row backwards. Words: fish, moth, which, chip, when, sock. Error correction: touch each sound, blend, reread.",
+   "fx": "pop"
+  },
+  "34": {
+   "notes": "Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.",
+   "fx": "pop"
+  },
+  "35": {
+   "notes": "You do. Whiteboards: say one word at a time, not in list order (try path, neck, chop, whiz). Students write it, then \"Boards up.\" Then partners take turns reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.",
+   "fx": "pop"
+  },
+  "36": {
+   "notes": "Beat the Timer. Tap the timer button (20 seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Round 3 (optional): read it backwards. Keep it light: the class plays against the clock, not each other. Error correction: pause the clock, model the missed word sound by sound, restart the round.",
+   "timer": 20
+  },
+  "37": {
+   "notes": "Mystery word. Read the clue aloud: \"It ends with ck. It says quack.\" Students write their guess on whiteboards, then \"Boards up.\" Tap Next to reveal. Everyone reads the word. Error correction: if the spelling is off, tap the tiles one sound at a time and let them fix the board.",
+   "fx": "pop",
+   "reveal": "slide-037r.jpg"
+  },
+  "38": {
+   "notes": "Sort game. Point to a word: everyone whispers it, then shows fingers for the bin (1 finger for the first bin, 2 for the second, and so on). Call one student to say which bin, then tap Next to see every word sorted. Answers: much (ch), shop (sh), fish (sh), duck (ck), chin (ch), rock (ck), whip (wh), when (wh). Error correction: say the base word, then the word with the ending, and ask \"What sound do you hear at the very end?\"",
+   "fx": "pop",
+   "reveal": "slide-038r.jpg"
+  },
+  "39": {
+   "notes": "Word chain on whiteboards. Say: \"Write back.\" Then: change /b/ to /p/: pack; change /a/ to /i/: pick; change /p/ to /k/: kick; change /k/ to /t/: tick; change /i/ to /a/: tack; change /t/ to /s/: sack; change /a/ to /o/: sock. Students change only one sound each time and read the new word. Tap Next to reveal the whole chain, then everyone reads it. Error correction: say the old and new word slowly and ask \"Which sound changed?\"",
+   "fx": "pop",
+   "reveal": "slide-039r.jpg"
+  },
+  "40": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "41": {
+   "notes": "Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, have the reader tap the sounds and blend, then reread the whole sentence from the start so it makes sense.",
+   "fx": "rise"
+  },
+  "42": {
+   "notes": "Story page 1 of 6. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "43": {
+   "notes": "Story page 2 of 6. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "44": {
+   "notes": "Story page 3 of 6. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "45": {
+   "notes": "Story page 4 of 6. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "46": {
+   "notes": "Story page 5 of 6. Everyone reads the page together. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "47": {
+   "notes": "Story page 6 of 6. Partners take turns, one line each, then the group rereads. Error correction: tap and blend the missed word, then reread the line. Ask one quick question after the page (who, what, or where).",
+   "fx": "rise"
+  },
+  "48": {
+   "notes": "Song Stop, about 1 minute. Tap \"Play the song\" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.",
+   "link": {
+    "label": "Play the song",
+    "href": "#/u3/u32/trail/song"
+   }
+  },
+  "49": {
+   "notes": "Reflect. Point to each blend: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. Then hand out the Unit 3 independent workbook, page 8 (Read and sort, then Finish the sentence (page 9)). Students work alone. Quick model of the first item, then let them go.",
+   "fx": "rise"
+  },
+  "50": {
+   "notes": "Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, \"You kept the blends smooth\"). Silent cheer or high fives.",
+   "fx": "rise"
+  }
+ }
 }
