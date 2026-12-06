@@ -94,7 +94,7 @@
         Snd.stop();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'en-US';
-        u.rate = rate || 1.08;   /* 1.2x of the old 0.9 */
+        u.rate = rate || 0.9;
         let done = false;
         const fin = () => { if (done) return; done = true; resolve(true); };
         u.onend = fin; u.onerror = fin;

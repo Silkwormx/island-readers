@@ -11,7 +11,7 @@ const end = data.indexOf('u07: {', start);
 const block = data.slice(start, end);
 
 test('Team 6 Jay Says Juh is wired with slash sounds and a fresh cache', () => {
-  assert.match(sw, /const CACHE = 'ir-20261207fv12'/);
+  assert.match(sw, /const CACHE = 'ir-20261207u2spk'/);
   assert.match(sw, /"\.\/audio\/songs\/u06\.mp3"/);
   assert.ok(exists('audio/songs/u06.mp3'), 'u06.mp3');
   assert.match(block, /src: 'audio\/songs\/u06\.mp3'/);
