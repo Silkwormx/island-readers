@@ -93,19 +93,29 @@ test('Unit 21 home tiles count two lessons for Prefixes with rainbow bells', () 
   assert.equal(bells[21], 'rainbow', 'UNIT_BELL for Unit 21 is the rainbow');
 });
 
-test('Unit 21 rainbow bells use the home map rainbow stops in the trail and on the landing page', () => {
+test('Unit 21 rainbow bells are six solid colors, never a striped bell', () => {
   assert.match(gt, /T\.rainbow/);
-  assert.match(gt, /gtbell-rainbow/);
-  for (const c of ['#d93a2b', '#f2c21b', '#2fa84f', '#5fb4ec', '#8e3fc9']) assert.ok(gt.includes(c), c);
+  assert.doesNotMatch(gt, /gtbell-rainbow|linearGradient id="gtbell-rainbow"/);
+  const colors = ['#d93a2b', '#f08a1c', '#f2c21b', '#2fa84f', '#5fb4ec', '#8e3fc9'];
+  for (const c of colors) assert.ok(gt.includes(c), 'gemtrail ' + c);
   const ul = read('js/unitlanding.js');
-  assert.match(ul, /ul-rainbow/);
+  assert.doesNotMatch(ul, /ul-rainbow|linearGradient id="ul-rainbow"/);
   assert.match(ul, /!!cfg\.rainbow/);
+  for (const c of colors) assert.ok(ul.includes(c), 'landing ' + c);
+  const sc = read('js/screens.js');
+  assert.doesNotMatch(sc, /pinbell-rainbow|linearGradient id="pinbell-rainbow"/);
+  for (const c of colors) assert.ok(sc.includes(c), 'map ' + c);
+  const css = read('styles.css');
+  assert.match(css, /\.trailpin\.rainbow\{/);
+  assert.doesNotMatch(css, /\.trailpin\.rainbow\{background:conic-gradient\(#d93a2b,#f2c21b/);
   assert.match(read('gemtrail.css'), /\.gt-u21 \.gt-stone\.is-next \.gt-stone-n\{background:conic-gradient/);
+  assert.match(read('gemtrail.css'), /#f08a1c 0 120deg/);
+  assert.match(read('gemtrail.css'), /\.gt-u21 \.gt-end > img\{[^}]*opacity:0/);
 });
 
 test('Unit 21 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261206zl4';/);
+  assert.match(sw, /const CACHE = 'ir-20261206h1718c';/);
   assert.ok(sw.includes('"./data_gt_u21.js"') && sw.includes('"./data_u21.js"'));
 });
 

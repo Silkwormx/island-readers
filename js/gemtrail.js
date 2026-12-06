@@ -412,10 +412,21 @@
 
   /* ---------- the unit badge and the bell ---------- */
   const BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
-  /* Unit 21 rings rainbow bells: same five stops as the home map's rainbow pin bell (RAIN_SVG in js/screens.js). */
-  const RAIN_DEF = '<defs><linearGradient id="gtbell-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93a2b"/><stop offset=".25" stop-color="#f2c21b"/><stop offset=".5" stop-color="#2fa84f"/><stop offset=".75" stop-color="#5fb4ec"/><stop offset="1" stop-color="#8e3fc9"/></linearGradient></defs>';
+  /* Unit 21: six solid bells in rainbow order (never a striped bell). */
+  const RAIN_BELL_COLORS = ['#d93a2b', '#f08a1c', '#f2c21b', '#2fa84f', '#5fb4ec', '#8e3fc9'];
+  const RAIN_BELL_PATH = 'M8 1.2a.85.85 0 0 1 .85.85v.3A4.5 4.5 0 0 1 13.1 6.8v2.2l1.15 1.8H1.75L2.9 9V6.8A4.5 4.5 0 0 1 7.15 2.35v-.3A.85.85 0 0 1 8 1.2z';
+  function rainBellsMarkup() {
+    let g = '';
+    RAIN_BELL_COLORS.forEach((c, i) => {
+      g += '<g transform="translate(' + (i * 6.1) + ',0) scale(0.38)"><path fill="' + c + '" stroke="#5a4632" stroke-width=".7" d="' + RAIN_BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + c + '" stroke="#5a4632" stroke-width=".6"/></g>';
+    });
+    return g;
+  }
+  function rainBellsSvg() {
+    return '<svg viewBox="0 0 36.6 16" aria-hidden="true">' + rainBellsMarkup() + '</svg>';
+  }
   function bellSvg(T) {
-    if (T.rainbow) return '<svg viewBox="0 0 16 16" aria-hidden="true">' + RAIN_DEF + '<path fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="url(#gtbell-rainbow)" stroke="#5a4632" stroke-width=".45"/></svg>';
+    if (T.rainbow) return rainBellsSvg();
     return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="' + T.bell + '" stroke="#5a4632" stroke-width=".55" d="' + BELL_PATH + '"/><circle cx="8" cy="13.15" r="1.15" fill="' + T.bell + '" stroke="#5a4632" stroke-width=".45"/></svg>';
   }
   function unitBadge(T, small) {
