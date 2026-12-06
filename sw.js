@@ -414,6 +414,7 @@ const ASSETS = [
   "./audio/songs/u01.mp3",
   "./audio/songs/u02.mp3",
   "./audio/songs/u04.mp3",
+  "./audio/songs/u05.mp3",
   "./audio/songs/u11_short_a.mp3",
   "./img/u11-song-cover.jpg",
   "./audio/songs/u12_short_io.mp3",
