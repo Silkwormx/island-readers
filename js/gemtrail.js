@@ -2344,12 +2344,14 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
-      /* Unit 4 pages keep their first recordings (p.audio). */
+      /* Unit 4 pages keep their first recordings (p.audio). If a page file is missing,
+         fall back to the gem-trail line clip (or word-by-word as a last resort). */
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
-      const play = () => Snd.play(src);
+      const play = () => Snd.play(src).then((ok) => ok || sayText(p.text));
       view.setReplay(() => { Snd.stop(); return play(); });
       /* Play once after the opening tap, so that tap cannot start a second copy of the same clip. */
-      const start = IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play()));
+      const start = IR.startPageAudio ? IR.startPageAudio(play)
+        : (IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play())));
       Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
     function question() {
@@ -2633,6 +2635,8 @@
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => { if (g && g.line) out.add(g.line); });
       if (L.sortPrompt) out.add(L.sortPrompt);
+      /* Foundations Teams 2-7 had no audio/<key>_s_<n>.mp3 page files. Their story lines need a clip so the fallback can play a full line. */
+      if (L.unit === 0) (L.story || []).forEach((pg) => { if (pg && pg.text) out.add(pg.text); });
     });
     /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
     PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));

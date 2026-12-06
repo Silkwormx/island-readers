@@ -11,7 +11,7 @@ test('Foundations sound is behind one flag and the cache is bumped', () => {
   const sw = read('sw.js');
   assert.match(core, /FOUNDATIONS_COMING_SOON:\s*false/);
   assert.match(core, /foundationsSoundOff/);
-  assert.match(sw, /const CACHE = 'ir-20261207clip'/);
+  assert.match(sw, /const CACHE = 'ir-20261207echo2'/);
   assert.doesNotMatch(sw, /const CACHE = 'ir-20261204zb'/);
 });
 

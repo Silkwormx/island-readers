@@ -10,7 +10,7 @@ VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
 # Lines the voice says differently from the text (bell endings name letter teams as letters).
 SAYAS = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js'), '--sayas'], cwd=ROOT))
-DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|what|change|build|this is the letter)\b|\?|change one sound', re.I)
+DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|this is the letter|foundations|open|lips|teeth|make|lift|push|top teeth|meet)\b|\?|change one sound|tap start', re.I)
 
 def key(t):
     t = re.sub(r'[^a-z\s]', ' ', t.lower())

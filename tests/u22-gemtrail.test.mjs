@@ -103,7 +103,7 @@ test('Unit 22 gold finish is styling only', () => {
 
 test('Unit 22 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207clip';/);
+  assert.match(sw, /const CACHE = 'ir-20261207echo2';/);
   assert.ok(sw.includes('"./data_gt_u22.js"') && sw.includes('"./data_u22.js"'));
 });
 
