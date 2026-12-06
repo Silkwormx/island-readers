@@ -2148,6 +2148,7 @@
       if (!rest) { map(app); return; }
       if (rest === 'end') { endPrize(app); return; }
       if (rest === 'bye') { goodbye(app); return; }
+      if (rest === 'song') { runStop(app, 0, 0, 0); return; }   /* Song Stop slide: stop 1 opens with the song */
       const find = /^find\/(.+)$/.exec(rest);
       if (find) { openFind(app, find[1]); return; }
       const m = /^(\d+)$/.exec(rest);
