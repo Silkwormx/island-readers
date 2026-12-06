@@ -430,6 +430,9 @@
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,
+    /* Dec 6 2026: 'teacher' (this build) opens every stop, lesson and bell. A later student-mode button sets MODE = 'student',
+       and only then do stops lock in order. Nothing is locked while IR.studentLocks() is false. */
+    MODE: 'teacher',
     /* When true, Foundations stays open but plays no audio (letter sounds, words, songs, instructions, slides). Flip to false to turn sound back on. */
     FOUNDATIONS_COMING_SOON: true,
     /* Repeat/Next sit in .teacher-controls. Set false (and drop the html class) for a student build. */
@@ -441,4 +444,17 @@
     return hash === '#/foundation' || hash.indexOf('#/foundation/') === 0 || hash === '#/u0' || hash.indexOf('#/u0/') === 0;
   };
   if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
+  /* Locks only apply in student mode (not built yet). Teacher mode and the demo unlock everything. */
+  window.IR.studentLocks = function () { return window.IR.MODE === 'student' && !window.IR.DEMO_UNLOCK_ALL; };
+  /* A locked button is never silent: a short, gentle message on screen and spoken. */
+  window.IR.STILL_LOCKED = 'This one is still locked.';
+  window.IR.stillLocked = function (btn) {
+    Snd.stop();
+    $$('.toast').forEach((t) => t.remove());
+    const t = h('div', { class: 'toast toast-locked', role: 'status' }, window.IR.STILL_LOCKED);
+    document.body.append(t); setTimeout(() => t.remove(), 2600);
+    if (btn) { btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); }
+    const clip = (window.IR_GT_LINES && window.IR_GT_LINES['this one is still locked']) || 'audio/gt_this_one_is_still_locked.mp3';
+    return Snd.play(clip, { manual: true });
+  };
 })();

@@ -218,11 +218,17 @@
   /* After a correct answer, the next slide comes in about 1.35s in both
      student and teacher (smart board) mode. Next can skip at once. */
   const AFTER_RIGHT = 1350;
-  function goAfterRight(view, fn) {
+  /* Dec 6: when the answer or sentence is spoken (said), wait for it to finish plus a short pause before the next slide. */
+  function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
-    view.auto(AFTER_RIGHT, go);
+    if (!said) { view.auto(AFTER_RIGHT, go); return go; }
+    const t0 = Date.now();
+    whenDone(said, 20000).then(() => {
+      if (moved || !view.scr.ok()) return;
+      view.auto(Math.max(700, AFTER_RIGHT - (Date.now() - t0)), go);
+    });
     return go;
   }
   /* Heart words in Unit 1: I and a (a word by itself says /u/). The heart sits ABOVE the word. */
@@ -609,7 +615,7 @@
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
       const stop = STOPS[i];
-      const locked = i > here;
+      const locked = IR.studentLocks() && i > here;
       const done = st.gems.indexOf(i) >= 0;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: stop.gem, alt: '' }));
@@ -619,18 +625,18 @@
         class: 'u11t-stop' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (!locked && !done && i === here ? ' is-now' : ''),
         type: 'button',
         style: 'left:' + p.x + '%;top:' + p.y + '%',
-        'aria-label': (locked ? 'Locked. ' : '') + stop.name + (locked && demo() ? '. Open in this sample.' : '')
+        'aria-label': (locked ? 'Locked. ' : '') + stop.name
       }, face);
-      if (!locked || demo()) btn.addEventListener('click', () => {
+      if (!locked) btn.addEventListener('click', () => {
         if (!done && sitting() >= DOSE.sittingDefault && !PREVIEW_NEXT) { location.hash = '#/u1/u11/trail/bye'; return; }
         if (!done && stop.book && longerCount() >= DOSE.longerPerSitting && !PREVIEW_NEXT) { location.hash = '#/u1/u11/trail/bye'; return; }
         location.hash = '#/u1/u11/trail/' + i;
       });
-      else btn.disabled = true;
+      else btn.addEventListener('click', () => IR.stillLocked(btn));
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = here < STOPS.length;
+    const endLocked = IR.studentLocks() && here < STOPS.length;
     const endWon = st.gems.indexOf(STOPS.length) >= 0;
     const end = h('button', {
       class: 'u11t-end' + (endLocked ? ' is-locked' : '') + (endWon ? ' is-won' : ''),
@@ -639,8 +645,8 @@
       'aria-label': endLocked ? 'Bells. Locked until the gems are in.' : (endWon ? 'Gold gem earned. Bells' : 'Bells. Earn a gold gem.')
     }, h('span', { class: 'u11t-stop-face' }, endLocked ? h('span', { class: 'u11t-lock', html: SVG.lock }) : h('img', { src: 'img/bell_lit.png', alt: '' })),
       h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : '') }, endWon ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
-    if (!endLocked || demo()) end.addEventListener('click', () => { location.hash = '#/u1/u11/trail/end'; });
-    else end.disabled = true;
+    if (!endLocked) end.addEventListener('click', () => { location.hash = '#/u1/u11/trail/end'; });
+    else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
     if (st.moveFrom != null) { st.moveFrom = null; save(st); }
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, gems, board));
@@ -869,8 +875,7 @@
         if (item.wasWrong && !item.again) {
           queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, answer: ans, line: item.line, before: item.before, after: item.after, pic: item.pic, choices: item.choices, say: item.say, yes: item.yes, again: 1 });
         }
-        sayText(item.full || item.line || item.say || ans);
-        goAfterRight(view, goOn);
+        goAfterRight(view, goOn, sayText(item.full || item.line || item.say || ans));
       });
       view.stage.append(body);
       if (item.guide) {
@@ -1199,8 +1204,7 @@
           if (btn) btn.classList.add('right');
           if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
           status.textContent = 'Yes. ' + item.pos;
-          sayText(item.word);
-          goAfterRight(view, goOn);
+          goAfterRight(view, goOn, sayText(item.word));
         }
         const playWord = () => sayText(item.word);
         view.setReplay(playWord);
@@ -1367,8 +1371,7 @@
           if (item.wasWrong && !item.again) {
             queue.splice(Math.min(queue.length, i + 3), 0, { word: item.word, yes: item.yes, answer: item.answer, again: 1 });
           }
-          sayText(item.word);
-          goAfterRight(view, goOn);
+          goAfterRight(view, goOn, sayText(item.word));
         }
         const yes = h('button', { class: 'u11t-yes', type: 'button', 'data-n': '1', 'aria-label': '1. Yes' }, badge(1), 'Yes');
         const no = h('button', { class: 'u11t-no', type: 'button', 'data-n': '2', 'aria-label': '2. No' }, badge(2), 'No');
@@ -1496,8 +1499,7 @@
             }
             status.textContent = word;
             if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
-            sayText(word);
-            goAfterRight(view, () => { i++; show(); });
+            goAfterRight(view, () => { i++; show(); }, sayText(word));
           });
           row.append(b);
         });
@@ -1912,8 +1914,7 @@
           b.classList.add('right');
           status.textContent = q.line;
           if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
-          sayText(q.line);
-          goAfterRight(view, () => { i++; show(); });
+          goAfterRight(view, () => { i++; show(); }, sayText(q.line));
         }
         const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
         spk.addEventListener('click', () => sayText(q.q));
@@ -2140,7 +2141,7 @@
       if (m) {
         const si = parseInt(m[1], 10);
         const here = markerIndex(load().gems);
-        if (si > here && !demo()) { map(app); return; }
+        if (si > here && IR.studentLocks()) { map(app); return; }
         runStop(app, si, 0, 0);
         return;
       }

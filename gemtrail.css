@@ -998,3 +998,8 @@
 .gt-u22 .gt-badge{background:linear-gradient(135deg,#fff8dc,#f3d77a 45%,#d4a017);color:#4a3405}
 /* Unit 22: long ending words (basement, construction) stay inside the sort card on a phone. */
 .gt-u22 .gt-sortword{font-size:clamp(2.2rem,min(10vh,11vw),5rem)}
+
+/* Dec 6: Find the sound says each picture's word; the picture lights while its word plays. */
+.gtrail .gt-picchoice.gt-saying{box-shadow:0 0 0 4px var(--bell),0 4px 0 var(--bellDark);transform:translateY(-2px)}
+/* Dec 6: the bell ending names the lesson's sounds under "You rang every bell!" */
+.gt-endcard .gt-bellcheer .gt-canread{font-size:clamp(1.15rem,3.4vh,2rem);margin-top:.3rem}

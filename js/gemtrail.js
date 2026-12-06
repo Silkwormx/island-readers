@@ -265,7 +265,8 @@
     const files = k.replace(/\bblank\b/g, '').split(/\s+/).filter(Boolean).map(W);
     return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
   }
-  function cueWord(w) { return sayText(w).then(() => (IR.sleep ? IR.sleep(350) : null)).then(() => sayText(w)); }
+  /* A hint says the word once. Saying it twice in a row, 350 ms apart, sounded like an echo (Dec 6). */
+  function cueWord(w) { return sayText(w); }
   /* Audio play() promises never resolve if another clip stops them, so a cap keeps
      the game moving: Next lights up at once, auto-advance still waits for the word
      when it can, and a wrong tap does not leave the choices locked. */
@@ -913,7 +914,7 @@
     board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
-      const locked = !OPEN_ALL && i > here;
+      const locked = !OPEN_ALL && IR.studentLocks() && i > here;
       const done = gems.indexOf(i) >= 0;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: GEMS[i][1], alt: '' }));
@@ -924,12 +925,12 @@
         type: 'button', style: 'left:' + p.x + '%;top:' + p.y + '%;--i:' + i,
         'aria-label': (locked ? 'Locked. ' : '') + (i + 1) + '. ' + stopName(L, i) + (done ? '. Gem in the pouch.' : '')
       }, face);
-      if (!locked || demo()) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
-      else btn.disabled = true;
+      if (!locked) btn.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/' + i; });
+      else btn.addEventListener('click', () => IR.stillLocked(btn));
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = !OPEN_ALL && !allGemsIn(L);
+    const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L);
     const endWon = gems.indexOf(BELL_GEM) >= 0;
     const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
       endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
@@ -940,8 +941,8 @@
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
     }, h('img', { src: T.bellImg, alt: '' }), endGem);
-    if (!endLocked || demo()) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
-    else end.disabled = true;
+    if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
+    else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
@@ -970,11 +971,19 @@
      The next slide comes in about 1.35s in both student and teacher (smart board) mode.
      Next can skip at once (teacher skip-ahead). */
   const AFTER_RIGHT = 1350;
-  function goAfterRight(view, fn) {
+  /* Dec 6: Read and choose moved on before the whole sentence was read. When the answer is spoken (said), the next slide
+     waits for that clip to finish, then a short pause (at least AFTER_RIGHT in all). whenDone caps a hung clip. */
+  const AFTER_SAID = 700;
+  function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
-    view.auto(AFTER_RIGHT, go);
+    if (!said) { view.auto(AFTER_RIGHT, go); return go; }
+    const t0 = Date.now();
+    whenDone(said, 20000).then(() => {
+      if (moved || !view.scr.ok()) return;
+      view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
+    });
     return go;
   }
   function playRounds(ctx, o) {
@@ -1018,8 +1027,8 @@
         status.textContent = o.yesText ? o.yesText(item) : 'Yes. ' + ans;
         Snd.play(SFX.ding);
         cheerBuddy(view.screen);
-        if (o.after) o.after(item); else sayText(ans);
-        goAfterRight(view, goOn);
+        const said = o.after ? o.after(item) : sayText(ans);
+        goAfterRight(view, goOn, said);
       }, first);
       /* Status has its own strip under the card, so 'Yes. flag' is never hidden by the '1 of 6' counter. */
       view.stage.append(body, status);
@@ -1758,8 +1767,7 @@
           if (btn) btn.classList.add('right');
           cheerBuddy(view.screen);
           status.textContent = 'Yes. ' + item.pos;
-          sayText(item.word);
-          goAfterRight(view, goOn);
+          goAfterRight(view, goOn, sayText(item.word));
         }
         const playWord = () => sayText(item.word);
         view.setReplay(playWord);
@@ -1955,8 +1963,7 @@
               status.textContent = b.word;
               Snd.play(SFX.ding);
               cheerBuddy(view.screen);
-              sayText(b.word);
-              goAfterRight(view, () => { i++; show(); });
+              goAfterRight(view, () => { i++; show(); }, sayText(b.word));
             });
             row.append(tile);
           });
@@ -2091,6 +2098,7 @@
      pick:  hear the parts (words, syllables, or recorded sound clips) while dots light up, tap 1 of 3 pictures.
      beats: hear the word, tap how many beats (claps) it has.
      The spoken direction plays only on the first question; a right answer moves on by itself. */
+  let paTok = 0;
   function paSay(part) { return /^audio\//.test(part) ? Snd.play(part) : sayText(part); }
   function paPic(g, w) { const src = (g.pics && g.pics[w]) || ALLPICS[String(w).toLowerCase()]; return src ? h('img', { class: 'u11t-pic u11t-bigpic gt-earpic', src: src, alt: w }) : null; }
   function paGame(ctx, g) {
@@ -2147,6 +2155,19 @@
     /* pick */
     const rounds = g.rounds.map((r) => Object.assign({}, r, { choices: shuffle(r.choices.slice()) }));
     let dotsEl = null;
+    let rowEl = null;
+    /* Dec 6: each picture says its word (wool read as yarn when it was silent). The picture lights while its word plays. */
+    function sayChoices(item) {
+      let p = Promise.resolve();
+      item.choices.forEach((w) => {
+        p = p.then(() => {
+          const b = rowEl && rowEl.querySelector('[data-w="' + w + '"]');
+          if (b) b.classList.add('gt-saying');
+          return whenDone(sayText(w), 2200).then(() => { if (b) b.classList.remove('gt-saying'); });
+        }).then(() => (IR.sleep ? IR.sleep(260) : null));
+      });
+      return p;
+    }
     function sayParts(item) {
       const dots = dotsEl ? Array.from(dotsEl.children) : [];
       dots.forEach((d) => d.classList.remove('is-on'));
@@ -2158,18 +2179,27 @@
     }
     playRounds(ctx, {
       title: g.title, view: 'pa-pick', items: rounds,
-      speak(item, first) { return first ? sayText(g.line).then(() => sayParts(item)) : sayParts(item); },
+      speak(item, first) {
+        const tok = (paTok = paTok + 1);
+        const parts = () => sayParts(item).then(() => (tok === paTok && rowEl && rowEl.isConnected ? sayChoices(item) : null));
+        return first ? sayText(g.line).then(() => parts()) : parts();
+      },
       after(item) { return sayText(item.answer); },
-      hint(item) { return sayParts(item).then(() => sayText(item.answer)); },
+      /* A wrong tap says the tapped picture's word, then the sound again and the right word. */
+      hint(item) {
+        const t = item.tapped && item.tapped !== item.answer ? whenDone(sayText(item.tapped), 2200).then(() => (IR.sleep ? IR.sleep(300) : null)) : Promise.resolve();
+        return t.then(() => sayParts(item)).then(() => sayText(item.answer));
+      },
       hintText(item) { return item.answer; },
       yesText(item) { return 'Yes! ' + item.answer; },
       render(item, status, hit) {
         dotsEl = item.say.length > 1 ? h('div', { class: 'gt-sounddots', 'aria-hidden': 'true' }, ...item.say.map(() => h('i', { class: 'gt-sounddot' }))) : null;
         const row = h('div', { class: 'u11t-choices u11t-sort u11t-askrow gt-picrow' });
+        rowEl = row;
         item.choices.forEach((w, n) => {
           const b = h('button', { class: 'u11t-choice u11t-sortbtn gt-picchoice', type: 'button', 'data-n': String(n + 1), 'data-w': w, 'aria-label': (n + 1) + '. ' + w },
-            badge(n + 1), h('img', { class: 'u11t-pic', src: (g.pics && g.pics[w]) || ALLPICS[w], alt: '' }));
-          b.addEventListener('click', () => hit(w === item.answer, b));
+            badge(n + 1), h('img', { class: 'u11t-pic', src: (g.pics && g.pics[w]) || ALLPICS[w], alt: w }));
+          b.addEventListener('click', () => { item.tapped = w; hit(w === item.answer, b); });
           row.append(b);
         });
         return h('div', { class: 'u11t-card gt-earcard' },
@@ -2226,8 +2256,7 @@
         status.textContent = q.line;
         if (ok) {
           Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6);
-          sayText(q.line);
-          goAfterRight(view, () => { i++; show(); });
+          goAfterRight(view, () => { i++; show(); }, sayText(q.line));
         } else {
           b.classList.add('nudge');
           if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); }
@@ -2273,6 +2302,48 @@
   function bellOne(T) { return T.shape === 'gong' ? 'gong' : 'bell'; }
   function bellsWord(T) { return T.shape === 'gong' ? 'gongs' : T.bellName + ' bells'; }
   function ringSfx(T) { return (T.ring && SFX[T.ring]) || SFX.ding; }
+  /* Dec 6: the bell ending names the lesson's own sounds ("You can read oo words, like book!"), not a generic "ending".
+     [what the screen shows, how the voice says it]. Letter teams are said as letter names so the voice does not guess. */
+  const END_READ = {
+    u61: ['-s and -es words', 'words with s and e s endings'], u62: ['-ed words', 'words with e d endings'], u63: ['-ing words', 'words with i n g endings'],
+    u81: ['tch words', 'T C H words'], u82: ['dge words', 'D G E words'],
+    u83: ['words like wild, cold, find, colt, and most', 'words like wild, cold, find, colt, and most'],
+    u91: ['ar words', 'A R words'], u92: ['or and ore words', 'O R and O R E words'], u93: ['er words', 'E R words'],
+    u94: ['ir, ur, and er words', 'I R, U R, and E R words'],
+    u101: ['air and are words', 'A I R and A R E words'], u102: ['ear words', 'E A R words'],
+    u111: ['ai and ay words', 'A I and A Y words'], u112: ['ee, ea, and ey words', 'E E, E A, and E Y words'],
+    u121: ['oa and oe words', 'O A and O E words'], u122: ['ow words, like snow', 'O W words, like snow'], u123: ['ie and igh words', 'I E and I G H words'],
+    u131: ['oo words, like book', 'O O words, like book'], u132: ['oo words, like moon', 'O O words, like moon'],
+    u133: ['ew, ui, and ue words', 'E W, U I, and U E words'],
+    u141: ['aw, au, and augh words', 'A W, A U, and A U G H words'], u142: ['ea words, like bread', 'E A words, like bread'],
+    u151: ['oi and oy words', 'O I and O Y words'], u152: ['ou words, like out', 'O U words, like out'], u153: ['ow words, like cow', 'O W words, like cow'],
+    u161: ['ei and eigh words', 'E I and E I G H words'], u162: ['ew words, like new', 'E W words, like new'], u163: ['ough words', 'O U G H words'],
+    u171: ['soft c words', 'soft C words'], u172: ['soft g words', 'soft G words'],
+    u181: ['kn and wr words', 'K N and W R words'], u182: ['mb, gn, and gh words', 'M B, G N, and G H words'],
+    u191: ['-er and -est words', 'words with er and est'], u192: ['-ly and -ful words', 'words with lee and full'],
+    u201: ['double letter words, like hopping', 'double letter words, like hopping'],
+    u202: ['drop the e words, like baking', 'drop the e words, like baking'],
+    u203: ['change y to i words, like happiest', 'change y to i words, like happiest'],
+    u211: ['un- and dis- words', 'words with uhn and dis'], u212: ['re- and pre- words', 'words with ree and pree'],
+    u221: ['-tion words', 'words with shun'], u222: ['-ture words', 'words with chur'], u223: ['-ment words', 'words with ment']
+  };
+  function canRead(L) {
+    if (L.key === 'u11') return 'short a words';
+    const r = END_READ[L.key];
+    return r ? r[0] : (KIND[L.key] || 'blend') + ' words';
+  }
+  function endLineFor(L) {
+    if (L.key === 'u11') return 'You rang every gong! You can read short a words.';
+    return 'You rang every ' + bellOne(themeOf(L)) + '! You can read ' + canRead(L) + '.';
+  }
+  /* How the voice says a line when it differs from the text (tools/build_gt_lines.py). */
+  function sayAs() {
+    const out = {};
+    PACK.lessons.filter((L) => THEMES[L.unit] && END_READ[L.key]).forEach((L) => {
+      out[lineKey(endLineFor(L))] = 'You rang every ' + bellOne(themeOf(L)) + '! You can read ' + END_READ[L.key][1] + '.';
+    });
+    return out;
+  }
   function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
   function celebrate(app, L, si, xo) {
@@ -2343,10 +2414,11 @@
     let checked = 0;
     const shape = bellOne(T);
     const introLine = 'Read each word out loud. Then tap its ' + shape + ' to check.';
-    const endLine = 'You rang every ' + shape + '! You can read ' + (KIND[L.key] || 'blend') + ' words.';
+    const endLine = endLineFor(L);
     const JINGLE = 'audio/sfx_bell_jingle.mp3';
     /* When every bell is checked, the scene softly changes to Zip and Frill cheering, painted into it. */
-    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + shape + '!'));
+    const cheer = h('div', { class: 'u11t-bellcheer gt-bellcheer', hidden: true }, h('p', { class: 'u11t-line' }, 'You rang every ' + shape + '!'),
+      h('p', { class: 'u11t-line gt-canread' }, 'You can read ' + canRead(L) + '!'));
     const cheerBg = h('div', { class: 'gt-cheerbg', role: 'img', 'aria-label': 'Zip and Frill cheer', style: T.cheer ? 'background-image:url(' + (wide() ? T.cheer : (T.cheerPhone || T.cheer)) + ')' : '' });
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     words.forEach((w, n) => {
@@ -2436,13 +2508,13 @@
       'Read each word out loud. Then tap its gong to check.',
       'Read each word out loud. Then tap its bell to check.',
       'You got all the gems! Tap each gong and read its word.',
-      'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.']);
+      'You got all the gems! Tap each bell and read its word.', 'Great job, see you next time.', 'This one is still locked.']);
     Object.keys(THEMES).forEach((u) => out.add(THEMES[u].intro));
     GEMS.forEach((g) => out.add(gemLine(g[0])));
     PACK.lessons.filter((L) => THEMES[L.unit]).forEach((L) => {
-      if (L.key === 'u11') { out.add('You rang every gong! You can read short a words.'); return; }
+      if (L.key === 'u11') { out.add(endLineFor(L)); return; }
       if (L.fishLabel) out.add(fishQ(L));
-      out.add('You rang every ' + bellOne(THEMES[L.unit]) + '! You can read ' + (KIND[L.key] || 'blend') + ' words.');
+      out.add(endLineFor(L));
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
@@ -2518,6 +2590,7 @@
   IR.gemTrail = {
     has(u) { return !!THEMES[u]; },
     route4: route4,
+    sayAs: sayAs,
     registerSong(key, cfg) { SONG_REGISTRY[key] = cfg; },
     /* IR-35: a data pack can add its own play beats (js/foundation/trail.js). kit gives them the engine's own pieces. */
     registerPlay(name, fn) { PLAY[name] = fn; },
@@ -2541,12 +2614,12 @@
       const t = rest.replace(/^trail\/?/, '');
       if (!t) { map(app, L); return; }
       if (ext(L)) { map(app, L); return; }
-      if (t === 'end') { if (!allGemsIn(L) && !demo()) { map(app, L); return; } endPrize(app, L); return; }
+      if (t === 'end') { if (!allGemsIn(L) && IR.studentLocks()) { map(app, L); return; } endPrize(app, L); return; }
       if (t === 'bye') { goodbye(app, L); return; }
       const m = /^(\d+)$/.exec(t);
       if (m) {
         const si = parseInt(m[1], 10);
-        if (si > hereOf(L) && !demo()) { map(app, L); return; }
+        if (si > hereOf(L) && IR.studentLocks()) { map(app, L); return; }
         runStop(app, L, si);
         return;
       }

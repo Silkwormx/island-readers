@@ -109,7 +109,7 @@
          "answer": "yes"
         },
         {
-         "word": "posh",
+         "word": "pass",
          "answer": "no"
         }
        ],

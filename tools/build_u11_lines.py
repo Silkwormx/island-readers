@@ -77,7 +77,7 @@ async def one(t, sem):
                 tmp = out + '.raw.mp3'
                 words = k.split()
                 if len(words) == 1: rate, tempo = '-15%', None
-                elif all(w in DECODABLE for w in words): rate, tempo = '-20%', 0.75
+                elif all(w in DECODABLE for w in words): rate, tempo = '-40%', None   # Dec 6: no stretch (it sounded like an echo)
                 else: rate, tempo = '-12%', None
                 await edge_tts.Communicate(replace_read_present(spoken(t)), VOICE, rate=rate).save(tmp)
                 # trim leading/trailing silence, keep a short natural tail, mono 48k
