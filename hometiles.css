@@ -4,7 +4,7 @@
 
 /* About bar, above the home picture. Uses the site teal so it reads as a blue rectangle. */
 .screen.skyhome .homeside .about-drop{
-  display:block;width:100%;flex:none;margin:0;box-sizing:border-box;
+  display:block;width:100%;flex:none;margin:0;box-sizing:border-box;position:static;
 }
 .screen.skyhome .homeside .about-drop > .hometab.hometile-about{
   box-sizing:border-box;display:flex!important;flex-direction:row;align-items:center;justify-content:center;
@@ -77,6 +77,13 @@
   .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
 }
 @media (max-width:999px){
+  /* The picture should be as wide as the About bar and the square tiles under it. */
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
   .screen.skyhome .homeside .hometabs{gap:6px}
   .screen.skyhome .homeside .hometabs .hometab{gap:3px;border-width:3px!important;border-radius:.9rem}
   .screen.skyhome .homeside .hometabs .hometab-ico,
