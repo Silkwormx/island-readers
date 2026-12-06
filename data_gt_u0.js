@@ -422,20 +422,35 @@
     },
     songs: {
       u01: {
-        src: null, cutEnd: null, title: 'The a m s t Song',
+        src: 'audio/songs/u01.mp3', cutEnd: null, title: 'The a m s t Song',
         cover: { src: FI + 'letters/team1_together.png', alt: 'Four friendly letter creatures: an apple a, a mangrove m, a sea snake s and a sea turtle t' },
         letters: ['a', 'm', 's', 't'],
         pics: {
-          apple: { src: PICS.apple, alt: 'apple' }, mango: { src: PICS.mango, alt: 'mango' }, sun: { src: PICS.sun, alt: 'sun' },
-          snake: { src: PICS.snake, alt: 'snake' }, top: { src: PICS.top, alt: 'top' }, turtle: { src: PICS.turtle, alt: 'turtle' }
+          ant: { src: PICS.ant, alt: 'ant' }, apple: { src: PICS.apple, alt: 'apple' },
+          map: { src: 'img/u1pics/map.webp', alt: 'map' }, monkey: { src: PICS.monkey, alt: 'monkey' },
+          sun: { src: PICS.sun, alt: 'sun' }, snake: { src: PICS.snake, alt: 'snake' },
+          top: { src: PICS.top, alt: 'top' }, turtle: { src: PICS.turtle, alt: 'turtle' }
         },
         lyrics: [
-          { text: '/a/, /m/, /s/, /t/, here we go!', at: 0, pics: [] },
-          { text: 'Apple, apple, /a/, /a/, /a/!', at: 4, pics: ['apple'] },
-          { text: 'Mango, mango, /m/, /m/, /m/!', at: 8, pics: ['mango'] },
-          { text: 'Sun and snake, /s/, /s/, /s/!', at: 12, pics: ['sun', 'snake'] },
-          { text: 'Top and turtle, /t/, /t/, /t/!', at: 16, pics: ['top', 'turtle'] },
-          { text: '/a/, /m/, /s/, /t/, hip hooray!', at: 20, pics: [] }
+          { text: 'A says /a/! (/a/!)', at: 1.20, pics: [] },
+          { text: 'M says /m/! (/m/!)', at: 3.60, pics: [] },
+          { text: 'S says /s/! (/s/!)', at: 5.95, pics: [] },
+          { text: 'T says /t/! (/t/!)', at: 8.40, pics: [] },
+          { text: '/a/, /a/, ant! (/a/, /a/, ant!)', at: 10.75, pics: ['ant'] },
+          { text: '/a/, /a/, apple! (/a/, /a/, apple!)', at: 13.20, pics: ['apple'] },
+          { text: '/m/, /m/, map! (/m/, /m/, map!)', at: 16.15, pics: ['map'] },
+          { text: '/m/, /m/, monkey! (/m/, /m/, monkey!)', at: 18.00, pics: ['monkey'] },
+          { text: 'A says /a/! (/a/!)', at: 21.00, pics: [] },
+          { text: 'M says /m/! (/m/!)', at: 23.40, pics: [] },
+          { text: 'S says /s/! (/s/!)', at: 25.15, pics: [] },
+          { text: 'T says /t/! (/t/!)', at: 27.00, pics: [] },
+          { text: '/s/, /s/, sun! (/s/, /s/, sun!)', at: 29.40, pics: ['sun'] },
+          { text: '/s/, /s/, snake! (/s/, /s/, snake!)', at: 31.80, pics: ['snake'] },
+          { text: '/t/, /t/, top! (/t/, /t/, top!)', at: 34.20, pics: ['top'] },
+          { text: '/t/, /t/, turtle! (/t/, /t/, turtle!)', at: 36.55, pics: ['turtle'] },
+          { text: '/a/, /m/, /s/, /t/!', at: 39.50, pics: [] },
+          { text: 'Now you know them!', at: 43.80, pics: [] },
+          { text: 'Yee-haw!', at: 46.74, pics: [] }
         ],
         marks: () => null
       },
