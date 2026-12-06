@@ -2316,24 +2316,24 @@
       { label: 'Day 2', start: 21, end: 43 }
     ],
     u11: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 14 },
+      { label: 'Day 2', start: 15, end: 29 },
+      { label: 'Day 3', start: 30, end: 48 }
     ],
     u12: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 15 },
+      { label: 'Day 2', start: 16, end: 30 },
+      { label: 'Day 3', start: 31, end: 50 }
     ],
     u13: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 15 },
+      { label: 'Day 2', start: 16, end: 30 },
+      { label: 'Day 3', start: 31, end: 50 }
     ],
     u14: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 17 },
+      { label: 'Day 2', start: 18, end: 34 },
+      { label: 'Day 3', start: 35, end: 54 }
     ],
     u21: [
       { label: 'Day 1', start: 1, end: 20 },
@@ -2356,14 +2356,14 @@
       { label: 'Day 3', start: 41, end: 71 }
     ],
     u31: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 15 },
+      { label: 'Day 2', start: 16, end: 30 },
+      { label: 'Day 3', start: 31, end: 52 }
     ],
     u32: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 15 },
+      { label: 'Day 2', start: 16, end: 30 },
+      { label: 'Day 3', start: 31, end: 50 }
     ],
     u71: [
       { label: 'Day 1', start: 1, end: 20 },

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""SPARK slide decks (Set Up, Power-Up, Adventure, Reflect, Kudos) for Unit 2, Island 1 Blends.
+"""SPARK slide decks (Set Up, Power-Up, Adventure, Reflect, Kudos).
 
-Dec 6, 2026. Rebuilds materials/unit2/slides/u21..u24 (3 days each) and Lesson2.x_Slides.pdf.
+Dec 6, 2026: Unit 2 sample (materials/unit2/slides/u21..u24, Lesson2.x_Slides.pdf, content in tools/spark_u2_content.py).
+Dec 7, 2026: rollout. Each unit has its own content file (tools/spark_u6_content.py, ...) with a UNIT config
+(kicker, output folder, art folder, data file, which earlier data files count as taught words).
 Slides are written as HTML/CSS, rendered to 1280x720 JPG in headless Chrome (free tools only: Python,
 Playwright, Pillow), and described in manifest.json:
   slides   the JPG files in order
@@ -16,7 +18,20 @@ taught (short vowels, floss, the blends taught so far, heart words). Run from th
 """
 import html, json, os, random, re, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spark_u2_content import LESSONS, L_BLENDS, R_BLENDS, S_BLENDS
+import spark_u2_content
+from spark_u2_content import L_BLENDS, R_BLENDS, S_BLENDS
+import spark_u6_content, spark_u1_content, spark_u3_content
+U2 = dict(num=2, kicker='Island 1 Blends', out='materials/unit2', art='img/slides/u2', pdf=True, data='data_u123.js')
+CONTENT = [(spark_u1_content, spark_u1_content.UNIT), (spark_u2_content, U2), (spark_u3_content, spark_u3_content.UNIT), (spark_u6_content, spark_u6_content.UNIT)]
+LESSONS = []
+for _mod, _U in CONTENT:
+    for _L in _mod.LESSONS:
+        _L['_U'] = _U
+        if _L.get('kind') in ('suffix', 'grapheme'):   # same shape as the blend lessons: banks per focus sound, day blends = day focus
+            _L['banks'] = {k: v['bank'] for k, v in _L['focus'].items()}
+            for _D in _L['days']: _D['blends'] = _D['focus']
+        LESSONS.append(_L)
+SHARED_ART = 'img/slides/u2'   # game show, reflect and kudos scenes are shared by every unit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1280, 720
@@ -25,17 +40,19 @@ BASE_HEART = ['the', 'a', 'i', 'is', 'to', 'of', 'and', 'you', 'what', 'has', 'h
 LESSON_HEART = {'u21': ['we'], 'u22': ['we', 'from'], 'u23': ['we', 'from', 'do'], 'u24': ['we', 'from', 'do', 'they']}
 NAMES = ['zip', 'frill', 'fran', 'fred']
 # Which letters get the heart (the part you cannot sound out). "a" and "I" are not marked, to keep lines clean.
-HEART_PART = {'we': 'e', 'from': 'o', 'do': 'o', 'they': 'ey', 'the': 'e', 'to': 'o', 'of': 'of', 'you': 'ou',
+HEART_PART = {'put': 'u', 'want': 'a', 'who': 'o', 'where': 'ere', 'for': 'or', 'we': 'e', 'from': 'o', 'do': 'o', 'they': 'ey', 'the': 'e', 'to': 'o', 'of': 'of', 'you': 'ou',
               'what': 'a', 'was': 'as', 'said': 'ai'}  # is/has/his/as (s says /z/) are not marked, to keep lines calm
-MOUTH = lambda c: 'foundation/img/mouths/mouth_%s.jpg' % c
+MOUTH = lambda c: ('foundation/img/mouths/mouth_%s.jpg' % c) if len(c) == 1 or c == 'u_short' else ('img/slides/mouths/mouth_%s.jpg' % c)
 
 def esc(s): return html.escape(s, quote=True)
 
 # ---------------- taught-sounds check ----------------
 def scope(L, day_index):
+    if L['_U']['num'] != 2:
+        return ('rule' if L['_U'].get('rule', True) else 'strict'), allowed_words(L['_U'], L), set(BASE_HEART) | {L['heart'].lower()}
     onsets = set('b c d f g h j k l m n p r s t v w y z'.split()) | {'qu'}
     endings = set()
-    order = [x['key'] for x in LESSONS]
+    order = [x['key'] for x in LESSONS if x['_U']['num'] == 2]
     k = order.index(L['key'])
     if k >= 0: onsets |= set(L_BLENDS) if k > 0 else set()
     if k >= 1: onsets |= set(L_BLENDS)
@@ -49,9 +66,57 @@ def scope(L, day_index):
     hearts = set(BASE_HEART) | set(LESSON_HEART[L['key']])
     return onsets, endings, hearts
 
+# ---- later units: taught words come from the app's own lesson lists (Units 1 to this lesson) plus a rule check
+SKIP_KEYS = {'meet', 'blurb', 'cap', 'fishLabel', 'whichLabel', 'sortPrompt', 'label', 'name', 'storyTitle', 'audio', 'img', 'sound', 'voice', 'who', 'say', 'id', 'type', 'routine', 'stopNames'}
+_ALLOWED = {}
+def allowed_words(U, L):
+    key = U.get('allow_upto') or L['key']
+    if key in _ALLOWED: return _ALLOWED[key]
+    out = set()
+    def walk(x, k=None):
+        if k in SKIP_KEYS: return
+        if isinstance(x, dict):
+            for kk, v in x.items(): walk(v, kk)
+        elif isinstance(x, list):
+            for v in x: walk(v, k)
+        elif isinstance(x, str) and '/' not in x and '.' not in x.rstrip('.!?,"'):
+            out.update(t.lower() for t in re.findall(r"[A-Za-z]+", x))
+        elif isinstance(x, str) and '/' not in x:
+            out.update(t.lower() for t in re.findall(r"[A-Za-z]+", x))
+    order = [l['key'] for l in LESSONS]
+    for f in U.get('allow_from', []):
+        s = open(os.path.join(ROOT, f), encoding='utf-8').read()
+        d = json.loads(s[s.index('{'):s.rindex('}') + 1])
+        ls = d.get('lessons') if isinstance(d.get('lessons'), list) else None
+        if ls is not None:
+            for l in ls:
+                walk(l)
+                if l.get('key') == key: break
+        else: walk(d)
+    _ALLOWED[key] = out
+    return out
+
+ON2 = set('bl cl fl gl pl sl br cr dr fr gr pr tr sc sk sm sn sp st sw tw sh ch th wh qu'.split()) | {'spl', 'spr', 'str', 'scr', 'shr', 'thr', 'squ'}
+CO2 = set('ff ll ss zz ck ng nk sh ch tch th nd nt mp st sk lt ft lk lp sp pt ct xt nch lch nth'.split())
+def rule_ok(w):
+    onsets = set('b c d f g h j k l m n p r s t v w y z'.split()) | ON2
+    codas = set('b d f g k l m n p s t x z'.split()) | CO2
+    def base(x):
+        m = re.fullmatch(r'([^aeiou]*)([aeiou])([^aeiou]*)', x)
+        if m and (m.group(1) == '' or m.group(1) in onsets) and (m.group(3) == '' or m.group(3) in codas): return True
+        m = re.fullmatch(r'([^aeiou]*)([aeiou])([^aeiou])e', x)  # silent e (Unit 5)
+        return bool(m and (m.group(1) == '' or m.group(1) in onsets))
+    if base(w): return True
+    for suf in ('es', 'ed', 's'):
+        if w.endswith(suf) and len(w) > len(suf) + 1:
+            b = w[:-len(suf)]
+            if base(b) or (suf == 'ed' and base(b + 'e')) or (len(b) > 2 and b[-1] == b[-2] and b[-1] not in 'lsfz' and base(b[:-1])): return True
+    return False
+
 def decodable(word, onsets, endings, hearts):
     w = word.lower()
     if w in hearts or w in NAMES: return True
+    if onsets in ('rule', 'strict'): return w in endings or (onsets == 'rule' and rule_ok(w))   # later units: endings holds the taught word set
     codas = set('b d f g k l m n p s t x z'.split()) | {'ff', 'll', 'ss', 'zz'} | endings
     def ok(x):
         m = re.fullmatch(r'([^aeiou]*)([aeiou])([^aeiou]*)', x)
@@ -76,15 +141,29 @@ for n in list(PICS):
 for f in os.listdir(os.path.join(ROOT, 'img/u2pics')):
     PICS[os.path.splitext(f)[0]] = 'img/u2pics/' + f  # Unit 2 art wins
 
-def load_u123():
-    s = open(os.path.join(ROOT, 'data_u123.js'), encoding='utf-8').read()
+def load_data(U):
+    s = open(os.path.join(ROOT, U['data']), encoding='utf-8').read()
     return {l['key']: l for l in json.loads(s[s.index('{'):s.rindex('}') + 1])['lessons']}
+
+def lab(L, b):
+    """How a focus item is written on the slide: cl, -nd, or /t/ for a suffix sound."""
+    if L.get('kind') == 'suffix': return '/%s/' % L['focus'][b]['say']
+    if L.get('kind') == 'grapheme': return L['focus'][b]['g']
+    return ('-' + b) if L['pos'] == 'end' else b
 
 # ---------------- html bits ----------------
 def word_html(w, L, focus=None, cls='w'):
-    """Highlight the blend (start or end) in teal."""
+    """Highlight the blend (start or end) in teal. Grapheme lessons: the focus letters wherever they are."""
     out = esc(w)
-    blends = [focus] if focus else list(L['banks'].keys())
+    if L.get('kind') == 'grapheme':
+        gs = [L['focus'][focus]['g']] if focus in L.get('focus', {}) else sorted({f['g'] for f in L['focus'].values()}, key=len, reverse=True)
+        low = w.lower()
+        for g in gs:
+            i = low.rfind(g) if L['pos'] == 'end' else low.find(g)
+            if i >= 0:
+                out = esc(w[:i]) + '<b class="bl">%s</b>' % esc(w[i:i + len(g)]) + esc(w[i + len(g):]); break
+        return '<span class="%s">%s</span>' % (cls, out)
+    blends = L['hl'] if L.get('hl') else ([focus] if focus else list(L['banks'].keys()))
     if L['pos'] == 'end':
         for b in sorted(blends, key=len, reverse=True):
             if w.lower().endswith(b):
@@ -95,8 +174,9 @@ def word_html(w, L, focus=None, cls='w'):
                 out = '<b class="bl">%s</b>' % esc(w[:len(b)]) + esc(w[len(b):]); break
     return '<span class="%s">%s</span>' % (cls, out)
 
-def heart_word(w):
-    low = w.lower(); part = HEART_PART.get(low)
+FORCE_PART = {'i': 'I', 'a': 'a', 'is': 's', 'has': 's', 'his': 's', 'as': 's', 'and': 'and'}
+def heart_word(w, force=False):
+    low = w.lower(); part = HEART_PART.get(low) or (FORCE_PART.get(low) if force else None)
     if not part: return esc(w)
     i = low.rfind(part) if low != 'of' else 0
     return '<span class="nw">%s<span class="hp">%s<i class="ht">&#10084;</i></span>%s</span>' % (esc(w[:i]), esc(w[i:i + len(part)]), esc(w[i + len(part):]))
@@ -255,6 +335,56 @@ body{background:#888;font-family:Andika,sans-serif;font-variant-ligatures:none;f
 .storytxt{font-size:46px;line-height:1.55;max-width:520px;letter-spacing:.02em;word-spacing:.1em}
 .storytxt p+p{margin-top:14px}
 .tag{font-size:26px;font-weight:700;color:#7A6650}
+.blendcard .snd{font-size:46px;font-weight:700;color:#C2456B;text-align:center;margin-top:-6px}
+.bubble.tr::after{left:auto;right:60px}
+.beatw{display:inline-flex;flex-direction:column;align-items:center}
+.beats{font-style:normal;color:#C2456B;font-size:34px;letter-spacing:8px;line-height:1}
+.pairs{display:grid;grid-template-columns:repeat(2,auto);gap:16px 70px}
+.pair{display:flex;align-items:center;gap:22px}
+.pair .w{font-size:62px}
+.pair i{font-style:normal;font-size:40px;color:#7A6650}
+.bins{display:flex;gap:26px;width:100%;justify-content:center}
+.bin{width:330px;min-height:250px;background:#fff;border-radius:24px;box-shadow:0 5px 0 #E8D6B8;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 16px}
+.bin .binh{font-size:44px;font-weight:700;color:#C2456B}
+.bin .w{font-size:54px}
+.tight .body{gap:12px}.tight .blendcard .g{font-size:140px}.tight .kw img{width:185px;height:185px;margin-bottom:6px}.tight .mouth img{width:135px;height:135px}.tight .teach{gap:36px}.tight .kw .w{font-size:56px}
+.sbase{color:#3A6DB5;font-weight:700}.sed{color:#C2456B;font-weight:700}
+.acards{display:flex;gap:34px;justify-content:center}
+.acard{background:#fff;border-radius:28px;box-shadow:0 6px 0 #E8D6B8;padding:16px 30px 18px;text-align:center;min-width:330px}
+.acard .aw{font-size:88px;line-height:1.25;letter-spacing:.04em;white-space:nowrap}
+.acard .hear{font-size:24px;color:#7A6650;font-weight:700}
+.blankend{display:inline-block;width:1.3em;height:.95em;border:5px dashed #C2456B;border-radius:14px;vertical-align:-.12em;margin-left:.05em;background:#FFF1F4}
+.pill{display:inline-block;font-size:38px;font-weight:700;color:#fff;background:#0E7C7C;border-radius:30px;padding:0 24px 4px;margin-bottom:6px}
+.pill.sm{font-size:28px;margin:0 0 0 18px}.pill.big{font-size:50px;padding:2px 26px 8px;margin:0;min-width:150px;text-align:center}
+.say.big2{font-size:46px}.say.big2 b{color:#C2456B}
+.say.tip{font-size:30px;color:#0E7C7C;margin-top:-10px}.say.tip2{font-size:32px;color:#C2456B;margin-top:-14px}
+.steps{display:flex;gap:22px}
+.step{background:#fff;border-radius:26px;box-shadow:0 6px 0 #E8D6B8;padding:16px 18px 22px;width:262px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.step b{font-size:32px;line-height:1.2}.step .ex{font-size:64px;letter-spacing:.04em;line-height:1.25;margin-top:6px}
+.num2{font-style:normal;flex:none;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#2B2540;color:#fff;font-size:30px;font-weight:700}
+.rules{display:flex;flex-direction:column;gap:12px;width:1160px}
+.rrow{display:flex;align-items:center;gap:30px;background:#fff;border-radius:26px;box-shadow:0 5px 0 #E8D6B8;padding:8px 30px 12px}
+.rq{flex:1;display:flex;flex-direction:column}.rq b{font-size:33px;line-height:1.2;white-space:nowrap}.rq span{font-size:26px;color:#7A6650}
+.rex{font-size:40px;font-weight:700;color:#3A6DB5;white-space:nowrap}
+.dict{display:flex;flex-direction:column;gap:14px;align-items:center}
+.dict.tight{gap:8px}
+.drow{display:flex;align-items:center;gap:26px;background:#fff;border-radius:22px;box-shadow:0 5px 0 #E8D6B8;padding:8px 36px 12px 20px;min-width:760px}
+.dict.tight .drow{padding:2px 30px 6px 16px}
+.dw{font-size:62px;letter-spacing:.05em;line-height:1.2}.dict.tight .dw{font-size:52px}
+.wline{display:inline-block;width:150px;border-bottom:7px solid #CDB49A;height:.75em;vertical-align:baseline;margin-left:8px}
+.wline.long{width:420px;margin-left:0}
+.sdict{display:flex;flex-direction:column;gap:22px;align-items:center}
+.srow{display:flex;align-items:center;gap:22px}
+.sent.sm{font-size:56px;padding:12px 40px 16px;min-width:820px;text-align:left}.sline{background:#fff;border-radius:26px;box-shadow:0 5px 0 #E8D6B8;padding:34px 40px 22px;min-width:900px}.sline .wline.long{width:820px}
+.sw{white-space:nowrap}
+.board.sfx{left:432px;width:470px}.board.sfx .w{font-size:52px;padding:0 8px 6px}
+.chips span span{padding:0;background:none;box-shadow:none;font-size:inherit;border-radius:0}
+.fixw.ok ins{color:#C2456B;background:#FFE9EE}
+.pair .w{font-size:76px}
+.sed.cov{display:inline-block;background:#F2A65A;color:transparent;border-radius:12px;box-shadow:0 4px 0 #C9772F;width:1.4em;vertical-align:baseline;margin-left:6px}
+.fixw .sbase,.fixw.ok .sbase{color:#3A6DB5}
+.pair .w{white-space:nowrap}
+.fixw s{text-decoration:line-through;text-decoration-color:#C2456B;text-decoration-thickness:6px;color:#C2456B}
 """
 
 # ---------------- teacher notes ----------------
@@ -282,6 +412,31 @@ def note_mixed(words):
     return ('You do. Whiteboards: say one word at a time, not in list order (try %s). Students write it, then "Boards up." Then partners take turns '
             'reading the whole list, one word each. Error correction: if a board is missing a sound, say the word slowly and tap a finger per sound, '
             'then have the student fix the board. If a reader guesses from the first letters, cover the end and have them blend it sound by sound.') % ', '.join(words[:4][::-1])
+
+MOUTH_TIP = {'a': 'Open wide, jaw drops, like you will bite an apple.', 'i': 'Smile a little, mouth just open, quick sound.', 'o': 'Round, open mouth, like at the doctor: say ahh.',
+             'u': 'Mouth relaxed and a little open, sound from the belly, like uh.', 'e': 'Smile a bit, jaw a little lower than for i.',
+             'l': 'Tongue tip up behind the top teeth.', 's': 'Teeth close, air hisses like a snake.', 'f': 'Top teeth on the bottom lip, blow.', 'z': 'Teeth close, voice on, buzz like a bee.',
+             'sh': 'Lips round and push forward, teeth close, quiet air: the quiet sound.', 'ch': 'Lips forward, tongue pops off the roof of the mouth: a sneeze sound.',
+             'th': 'Tongue tip peeks out between the teeth, blow air.', 'k': 'Back of the tongue goes up, mouth open, a quick cough sound.', 'w': 'Lips make a small circle, then open.'}
+
+def note_grapheme(b, f, L):
+    g, x = f['g'], f['say']
+    two = len(g) > 1
+    return ('I do. Point to %s: "%s%s says /%s/." Show the mouth picture: %s Read the keyword: "%s." Students echo /%s/ three times, then the word, then write %s in the air. '
+            '%sError correction: if a student says the wrong sound, point to the mouth picture, model /%s/ once, have everyone echo, then go back to the keyword.%s') % (
+        g, 'These two letters, ' + g + ', together ' if two else '', '' if two else g, x, MOUTH_TIP.get(f['mouths'][0], MOUTH_TIP.get(x, '')), f['kw'], x, g,
+        ('Two letters, one sound: sweep one finger under both letters. ' if two else ''),
+        x, (' If they say two sounds (for example /s/ /h/), cover one letter, then uncover: "Two letters, one sound."' if two and g not in ('ll', 'ss', 'ff', 'zz') else
+            (' For floss words: after one short vowel at the end, f, l, s and z get doubled, and the two letters make one sound.' if two else '')))
+
+def note_suffix(b, f):
+    how = {'t': 'Your voice is off: the tongue taps up behind the top teeth, a quick puff. Check: hand on your throat, no buzz.',
+           'd': 'Your voice is on: the tongue taps up behind the top teeth. Check: hand on your throat, it buzzes.',
+           'ed': 'It is a whole extra beat: a quick /i/ then /d/. Clap it: land (1), ed (2).'}[b]
+    return ('I do. Read the base word "%s," then add the ending: "%s." Say just the end sound: "/%s/." %s Show the mouth picture as you say it. %s '
+            'Students echo the end sound 3 times, then the word. Error correction: if a student reads "%s" with the wrong ending sound, say "Listen: %s, %s," '
+            'point to the last sound of the base word (%s) and ask "Voice on or off? Is it t or d?" Then reread.') % (
+        f['base'], f['kw'], f['say'], how, f['rule'], f['kw'], f['base'], f['kw'], f['base'][-1])
 
 # ---------------- slides ----------------
 class Deck:
@@ -312,24 +467,76 @@ def build_day(deck, di):
     # ---- Set Up
     today = blends or list(L['banks'].keys())
     label = D.get('label')
-    inner = ('<div class="kick">Island 1 Blends%s</div><h1>%s</h1><div class="today">%s</div>'
-             '<div class="mission"><b>Mission:</b> %s</div>') % ((' &middot; ' + esc(label)) if label else '', esc(L['name']), ''.join('<span>%s</span>' % esc(('-' + b) if L['pos'] == 'end' else b) for b in today),
+    U = L['_U']; suffix = L.get('kind') == 'suffix'
+    inner = ('<div class="kick">%s%s</div><h1>%s</h1><div class="today">%s</div>'
+             '<div class="mission"><b>Mission:</b> %s</div>') % (esc(U['kicker']), (' &middot; ' + esc(label)) if label else '', esc(L['name']), ''.join('<span>%s</span>' % esc(lab(L, b)) for b in today),
                                                                 esc(D.get('mission') or 'Mix every blend, chain words, and read the story.'))
-    add(art_slide(L, day, 'S', 'img/slides/u2/%s.webp' % L['setupArt'], inner, side=L['setupSide']),
-        ('Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: %s. Have whiteboards and markers ready, and the workbook for the end. '
-         'Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.') % (label or ', '.join(today)), fx='rise')
+    add(art_slide(L, day, 'S', '%s/%s.webp' % (U['art'], L['setupArt']), inner, side=L['setupSide']),
+        ('Set Up. Read the mission aloud (it is a hook, students do not need to decode it). Today: %s. Have whiteboards and markers ready, and the %s for the end. '
+         'Pace: about 2 minutes for Set Up, 10 for Power-Up, 10 for Adventure, 3 for Reflect and Kudos.') % (label or ', '.join(('%s %s' % (L['name'], lab(L, b))) if suffix else b for b in today), 'word list' if L.get('onyourown') else 'workbook'), fx='rise')
     cols = min(len(D['review']), 5 if len(D['review']) > 6 else len(D['review']))
-    cards = ''.join('<div class="card2"><div class="g">%s</div><div class="e">%s</div></div>' % (esc(g), esc(e)) for g, e in D['review'])
+    cards = ''.join('<div class="card2"><div class="g">%s</div>%s</div>' % (esc(g), ('<div class="e">%s</div>' % esc(e)) if e else '') for g, e in D['review'])
     add(frame(L, day, 'S', '<div class="cards" style="grid-template-columns:repeat(%d,190px)">%s</div>' % (cols, cards), cue='all', title='Warm-up: sounds you know'),
         ('Quick review, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. '
          'Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.'),
-        fx='pop', check=[e for _, e in D['review']])
+        fx='pop', check=[e for _, e in D['review'] if e])
     rw = mixed_order(D['reviewWords'], seed + 'rw')
-    add(frame(L, day, 'S', '<div class="row mid">%s</div>' % ''.join(word_html(w, L) for w in rw), cue='all', title='Quick read'),
-        'Everyone reads each word on your tap, then read the row backwards. Words: %s. Error correction: touch each sound, blend, reread.' % ', '.join(rw),
-        fx='pop', check=rw)
+    if rw:
+        add(frame(L, day, 'S', '<div class="row mid">%s</div>' % ''.join(word_html(w, L) for w in rw), cue='all', title='Quick read'),
+            'Everyone reads each word on your tap, then read the row backwards. Words: %s. Error correction: touch each sound, blend, reread.' % ', '.join(rw),
+            fx='pop', check=rw)
     # ---- Power-Up
-    for b in blends:
+    if D.get('meaning'):
+        m = D['meaning']; pic = PICS.get(m['word'])
+        add(frame(L, day, 'P', '<div class="teach">%s<div class="kw" style="min-width:300px"><span class="w">%s</span></div><span class="plus">+</span><div class="blendcard"><div class="g">ed</div></div><span class="plus">=</span>'
+                  '<div class="kw">%s%s</div></div><div class="say">ed at the end: it already happened.</div>' % ('', esc(m['base']), ('<img src="%s">' % pic) if pic else '', word_html(m['word'], L)), cue='listen', title='A new ending'),
+            ('I do. Read "%s." Act it out once. Then add the ending: "%s." Say: "When I add e d, it already happened. I %s now. Last week I %s." Students echo both words. '
+             'Then quick oral check: say a word and students show thumbs up if it already happened (jumped, helped) and thumbs down if it is now (jump, help). '
+             'Error correction: if a student says the ending as a separate word ("jump ed"), model the smooth word once and have them repeat it. The line under the pictures is for you to read aloud.') % (m['base'], m['word'], m['base'], m['word']),
+            fx='rise', check=[m['base'], m['word']])
+    for b in (blends if L.get('kind') == 'grapheme' else []):
+        f = L['focus'][b]; kw = f['kw']; pic = f.get('kwpic') or PICS.get(kw)
+        mouths = '<span class="plus">+</span>'.join('<div class="mouth"><img src="%s"><span>/%s/</span></div>' % (MOUTH(c), f['say']) for c in f['mouths'])
+        add(frame(L, day, 'P', '<div class="teach"><div class="blendcard"><div class="g">%s</div></div><div class="mouths">%s</div>'
+                  '<div class="kw">%s%s</div></div><div class="say">%s</div>' % (
+                      esc(f['g']), mouths, ('<img src="%s">' % pic) if pic else '', word_html(kw, L, b),
+                      ('<em>%s</em> says <em>/%s/</em>, as in %s.' % (esc(f['g']), esc(f['say']), esc(kw))) if len(f['g']) == 1 else ('Two letters, one sound: <em>/%s/</em>' % esc(f['say']))), cue='listen'),
+            note_grapheme(b, f, L), fx='rise', check=[kw])
+        pw = mixed_order(f['bank'][:4], seed + b)
+        add(frame(L, day, 'P', '<div class="row big">%s</div>' % ''.join(word_html(w, L, b) for w in pw), cue='echo', title=('Read the short %s words' % f['g']) if f['g'] in 'aeiou' else ('Read the %s words' % f['g'])),
+            note_practice(b, pw).replace('(%s first)' % sounds(b), '(/%s/ first)' % f['say']), fx='pop', check=pw)
+    if D.get('build'):
+        bd = mixed_order(D['build'], seed + 'build')
+        add(frame(L, day, 'P', '<div class="pairs">%s</div>' % ''.join('<div class="pair"><span class="w">%s</span><i>+</i><span class="w">%s</span><i>=</i>%s</div>' % (esc(a), esc(r), word_html(a + r, L)) for a, r in bd), cue='all', title='Build it, read it'),
+            ('We do. Point to the first sound, then the chunk: "/%s/ ... %s ... %s." Students say the sound, the chunk, then the whole word. Then point at random. '
+             'Error correction: if a student says the sounds but not the word, slide your finger faster under the word and say "Say it fast." Then reread.') % (bd[0][0], bd[0][1], bd[0][0] + bd[0][1]),
+            fx='pop', check=[a + r for a, r in bd])
+    for b in (blends if suffix else []):
+        f = L['focus'][b]; kw = f['kw']; pic = f.get('kwpic') or PICS.get(kw)
+        mouths = '<span class="plus">+</span>'.join('<div class="mouth"><img src="%s"><span>/%s/</span></div>' % (MOUTH(c), c) for c in f['mouths'])
+        add(frame(L, day, 'P', '<div class="teach"><div class="blendcard"><div class="g">-ed</div><div class="snd">/%s/</div></div><div class="mouths">%s</div>'
+                  '<div class="kw">%s%s</div></div><div class="say">%s + ed = %s. Here ed says <em>/%s/</em>.</div>' % (
+                      esc(f['say']), mouths, ('<img src="%s">' % pic) if pic else '', word_html(kw, L), esc(f['base']), esc(kw), esc(f['say'])), cue='listen', cls='tight', title='ed says /%s/' % f['say']),
+            note_suffix(b, f), fx='rise', check=[kw, f['base']])
+        pw = mixed_order(f['bank'][:4], seed + b)
+        add(frame(L, day, 'P', '<div class="row big">%s</div>' % ''.join(word_html(w, L) for w in pw), cue='echo', title='Read the /%s/ words' % f['say']),
+            note_practice(b, pw).replace('(%s first)' % sounds(b), '(base word first, then the ending /%s/)' % f['say']), fx='pop', check=pw)
+    if D.get('beats'):
+        bw = mixed_order(D['beats'], seed + 'beats')
+        two = lambda w: w.endswith('ted') or w.endswith('ded')
+        row = lambda rev: '<div class="row mid">%s</div>' % ''.join('<span class="w beatw">%s%s</span>' % (word_html(w, L).replace('class="w"', 'class=""'), ('<i class="beats">%s</i>' % ('&#9679;' * (2 if two(w) else 1))) if rev else '') for w in bw)
+        add(frame(L, day, 'P', row(False) + '<div class="say">Read it. Clap it. One beat or two?</div>', cue='fingers', title='Clap the beats'),
+            ('We do. Point to a word, everyone reads it and claps the beats, then shows 1 or 2 fingers. Tap Next to show the beat dots. '
+             'Two beats only when the base word ends in t or d (landed, rested, melted). Error correction: if a student claps two beats on jumped, say "jump, jumped: still one beat," clap it with them, and recheck.'),
+            reveal=frame(L, day, 'P', row(True) + '<div class="say">Two beats after t or d.</div>', cue='fingers', title='Clap the beats'), fx='pop', check=bw)
+    if D.get('pairs'):
+        pr = D['pairs']
+        add(frame(L, day, 'P', '<div class="pairs">%s</div>' % ''.join('<div class="pair"><span class="w">%s</span><i>&#8594;</i>%s</div>' % (esc(a), word_html(b2, L)) for a, b2 in mixed_order(pr, seed + 'pairs')),
+                  cue='partner', title='Base word, then add ed'),
+            ('We do. Partner A reads the base word, Partner B reads it with the ending, then swap. Listen for the end sound: /t/, /d/ or the extra beat /ed/. '
+             'Error correction: cover the ending, read the base, uncover and add the ending; ask "Is there a t or d at the end of the base word? Then it gets the extra beat."'),
+            fx='pop', check=[w for pq in pr for w in pq])
+    for b in ([] if (suffix or L.get('kind') == 'grapheme') else blends):
         bank = L['banks'][b]
         kw = next((w for w in bank if w in PICS), None)
         mouths = '<div class="mouths"><div class="mouth"><img src="%s"><span>/%s/</span></div><span class="plus">+</span><div class="mouth"><img src="%s"><span>/%s/</span></div></div>' % (MOUTH(b[0]), snd(b[0]), MOUTH(b[1]), snd(b[1]))
@@ -362,21 +569,21 @@ def build_day(deck, di):
     # heart word
     hw = L['heart']
     if di == 0:
-        add(frame(L, day, 'P', '<div class="heart">%s</div><div class="sent" style="font-size:52px;padding:14px 40px">%s</div>' % (heart_word(hw), sentence_html(L['heartSentence'])), cue='all', title='Heart word'),
+        add(frame(L, day, 'P', '<div class="heart">%s</div><div class="sent" style="font-size:52px;padding:14px 40px">%s</div>' % (heart_word(hw, True), sentence_html(L['heartSentence'])), cue='all', title='Heart word'),
             ('Heart word "%s". Say it, then tap the sounds: the letters you can sound out are regular, the heart goes over the part to learn by heart (%s). '
              'Students say it, spell it aloud while writing it in the air, then say it again. Read the sentence together. '
-             'Error correction: if a student sounds it out, say "This is a heart word. We know it by heart," point to the heart, say it, and have them repeat.') % (hw, HEART_PART[hw]),
+             'Error correction: if a student sounds it out, say "This is a heart word. We know it by heart," point to the heart, say it, and have them repeat.') % (hw, HEART_PART.get(hw.lower()) or FORCE_PART.get(hw.lower(), hw)),
             fx='pop', check=[L['heartSentence']])
     else:
-        add(frame(L, day, 'P', '<div class="heart" style="font-size:150px">%s</div><div class="say">Read it. Spell it. Write it.</div>' % heart_word(hw), cue='boards', title='Heart word check'),
+        add(frame(L, day, 'P', '<div class="heart" style="font-size:150px">%s</div><div class="say">Read it. Spell it. Write it.</div>' % heart_word(hw, True), cue='boards', title='Heart word check'),
             'Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.', fx='pop')
     mx = D['mixed']
-    add(frame(L, day, 'P', '<div class="row mid" style="max-width:1100px">%s</div>' % ''.join(word_html(w, L) for w in mx), cue='boards', title='Mixed practice'),
+    add(frame(L, day, 'P', '<div class="row %s" style="max-width:1100px">%s</div>' % ('small' if L.get('kind') == 'suffix' else 'mid', ''.join(word_html(w, L) for w in mx)), cue='boards', title='Mixed practice'),
         note_mixed(mx), fx='pop', check=mx)
     # ---- Adventure
     tw = mixed_order(D['timer'], seed + 't')
-    game = ('<img class="bg" src="img/slides/u2/game_show.webp" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover">'
-            '<div class="board">%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % ''.join(word_html(w, L) for w in tw)
+    game = ('<img class="bg" src="%s/game_show.webp" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover">'
+            '<div class="board">%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ''.join(word_html(w, L) for w in tw))
     secs = [30, 25, 20][di]
     add(frame(L, day, 'A', game, cue='all', cls='art'),
         ('Beat the Timer. Tap the timer button (%d seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. '
@@ -384,9 +591,17 @@ def build_day(deck, di):
          'Error correction: pause the clock, model the missed word sound by sound, restart the round.') % secs, timer=secs, check=tw)
     if D.get('mystery'):
         m = D['mystery']; w = m['word']; n = 2
+        if L.get('kind') == 'grapheme':
+            keep = set()
+            for f_ in sorted(L['focus'].values(), key=lambda f_: -len(f_['g'])):
+                i_ = w.find(f_['g'])
+                if i_ >= 0 and not keep: keep = set(range(i_, i_ + len(f_['g'])))
+            inkeep = lambda i: i in keep
+        else:
+            inkeep = lambda i: (L['pos'] == 'start' and i < n) or (L['pos'] == 'end' and i >= len(w) - 2)
         lead = w[:n] if L['pos'] == 'start' else ''
-        tiles = ''.join('<div class="tile %s">%s</div>' % ('bl' if (L['pos'] == 'start' and i < n) or (L['pos'] == 'end' and i >= len(w) - 2) else 'cover', esc(c) if (L['pos'] == 'start' and i < n) or (L['pos'] == 'end' and i >= len(w) - 2) else '') for i, c in enumerate(w))
-        tiles_r = ''.join('<div class="tile %s">%s</div>' % ('bl' if (L['pos'] == 'start' and i < n) or (L['pos'] == 'end' and i >= len(w) - 2) else '', esc(c)) for i, c in enumerate(w))
+        tiles = ''.join('<div class="tile %s">%s</div>' % ('bl' if inkeep(i) else 'cover', esc(c) if inkeep(i) else '') for i, c in enumerate(w))
+        tiles_r = ''.join('<div class="tile %s">%s</div>' % ('bl' if inkeep(i) else '', esc(c)) for i, c in enumerate(w))
         pic = PICS.get(w)
         q = '<div class="qcard">?</div>'
         qr = '<div class="qcard"><img src="%s"></div>' % pic if pic else ''
@@ -395,7 +610,29 @@ def build_day(deck, di):
              'Everyone reads the word. Error correction: if the spelling is off, tap the tiles one sound at a time and let them fix the board.') % m['clue'],
             reveal=frame(L, day, 'A', '<div class="mystery"><div class="tiles">%s</div>%s</div><div class="say">Did you get it? Everyone read it.</div>' % (tiles_r, qr), cue='boards', title='Mystery word'),
             fx='pop', check=[w])
-    if D.get('fix'):
+    if D.get('sort'):
+        so = D['sort']; sw_ = mixed_order([x[0] if isinstance(x, list) else x for x in so['words']], seed + 'sort')
+        given = {x[0]: x[1] for x in so['words'] if isinstance(x, list)}
+        snd_of = lambda w: given[w] if w in given else 'ed' if (w.endswith('ted') or w.endswith('ded')) else ('t' if w[-3] in 'pkscfx' or w.endswith('shed') or w.endswith('ched') else 'd')
+        def bins(rev):
+            cols = ''.join('<div class="bin"><div class="binh">%s</div>%s</div>' % (esc(lbl), ''.join(word_html(w, L) for w in sw_ if snd_of(w) == bid) if rev else '') for bid, lbl in so['bins'])
+            top = '' if rev else '<div class="row mid">%s</div>' % ''.join(word_html(w, L) for w in sw_)
+            return top + '<div class="bins">%s</div>' % cols
+        add(frame(L, day, 'A', bins(False), cue='fingers', title=so.get('title', 'Sound sort' if suffix else 'Sort it')),
+            ('Sort game. Point to a word: everyone whispers it, then shows fingers for the bin (1 finger for the first bin, 2 for the second, and so on). Call one student to say which bin, then tap Next to see every word sorted. '
+             'Answers: %s. Error correction: say the base word, then the word with the ending, and ask "What sound do you hear at the very end?"') % ', '.join('%s (%s)' % (w, dict(so['bins'])[snd_of(w)]) for w in sw_),
+            reveal=frame(L, day, 'A', bins(True), cue='all', title=so.get('title', 'Sound sort' if suffix else 'Sort it')), fx='pop', check=sw_)
+    if D.get('fix') and not D['fix'].get('missing'):
+        f = D['fix']; w, wrong = f['word'], f['wrong']
+        k = next((i for i in range(min(len(w), len(wrong))) if w[i] != wrong[i]), min(len(w), len(wrong)))
+        pic = PICS.get(w)
+        body = '<div class="fix">%s<div class="fixw">%s<s>%s</s></div></div><div class="say">Is it spelled right? Fix it.</div>' % ('<img src="%s">' % pic if pic else '', esc(wrong[:k]), esc(wrong[k:]))
+        body_r = '<div class="fix">%s<div class="fixw ok">%s<ins>%s</ins></div></div><div class="say">Fixed! Now read it.</div>' % ('<img src="%s">' % pic if pic else '', esc(w[:k]), esc(w[k:]))
+        add(frame(L, day, 'A', body, cue='boards', title='Fix the word'),
+            ('Fix the word. Zip wrote "%s" for "%s." Students write the right spelling on whiteboards, then "Boards up." Tap Next to reveal. %s '
+             'Error correction: say the base word, write it, then add the ending as one chunk.') % (wrong, w, f.get('note', '')),
+            reveal=frame(L, day, 'A', body_r, cue='boards', title='Fix the word'), fx='pop', check=[w])
+    if D.get('fix') and D['fix'].get('missing'):
         f = D['fix']; w, wrong, miss = f['word'], f['wrong'], f['missing']
         i = w.index(miss) if L['pos'] == 'start' else w.rindex(miss)
         shown = esc(wrong[:i]) + '<span class="gap"></span>' + esc(wrong[i:])
@@ -421,7 +658,7 @@ def build_day(deck, di):
              'Error correction: say the old and new word slowly and ask "Which sound changed?"') % (ch[0], '; '.join(steps)),
             reveal=frame(L, day, 'A', '<div class="chain">%s</div>' % boxes(True), cue='all', title='Word chain: change one sound'), fx='pop', check=ch)
     for s in D['sentences']:
-        lesson_words = set(w for bank in L['banks'].values() for w in bank) | set(D.get('doubles', [])) | set(D.get('both', [])) | set(D['mixed']) | set(D['timer']) | {'sand', 'pond', 'jam', 'mud', 'cat'}
+        lesson_words = set(w for bank in L['banks'].values() for w in bank) | set(D.get('doubles', [])) | set(D.get('both', [])) | set(D['mixed']) | set(D['timer']) | {'sand', 'pond', 'jam', 'mud', 'cat', 'kite', 'crab', 'shells', 'stick', 'bell'}
         pic = next((PICS[w.lower()] for w in words_in(s) if w.lower() in PICS and w.lower() in lesson_words), None)
         body = ('<div class="sentrow"><img src="%s"><div class="sent withpic">%s</div></div>' % (pic, sentence_html(s))) if pic else '<div class="sent">%s</div>' % sentence_html(s)
         add(frame(L, day, 'A', body, cue='all', title='Read the sentence'),
@@ -442,10 +679,10 @@ def build_day(deck, di):
              'Ask one student to say why it is silly. Error correction: if picks split, reread both together slowly, word by word.'),
             reveal=frame(L, day, 'A', opts(True), cue='fingers', title='Which one is silly?'), fx='pop', check=[sl['a'], sl['b']])
     if D.get('joke'):
-        bub = ''.join('<div class="bubble%s" style="left:%dpx;top:%dpx"><small><i class="num">%d</i>%s</small>%s</div>' % (' up' if j.get('tail') == 'up' else '', j['x'], j['y'] + 70, k + 1, esc(j['who']), sentence_html(j['text'])) for k, j in enumerate(D['joke']))
-        add(art_slide(L, day, 'A', 'img/slides/u2/%s.webp' % L['jokeArt'], '', cue='partner', side='none').replace('<div class="card card-none"></div>', bub),
+        bub = ''.join('<div class="bubble%s%s" style="left:%dpx;top:%dpx"><small><i class="num">%d</i>%s</small>%s</div>' % (' up' if j.get('tail') == 'up' else '', ' tr' if j.get('tr') else '', j['x'], j['y'] + 70, k + 1, esc(j['who']), sentence_html(j['text'])) for k, j in enumerate(D['joke']))
+        add(art_slide(L, day, 'A', '%s/%s.webp' % (L['_U']['art'], L['jokeArt']), '', cue='partner', side='none').replace('<div class="card card-none"></div>', bub),
             'Joke time. Partners read the two speech bubbles, one each, then swap. Encourage a funny voice. Then the whole group reads it once. Quick talk: "What made it funny?" Error correction: same as sentences, tap and blend the missed word, then reread the bubble.',
-            fx='rise', check=[j['text'] for j in D['joke']] + [j['who'] for j in D['joke'] if j['who'] not in ('Slug', 'Crab', 'Frog')])
+            fx='rise', check=[j['text'] for j in D['joke']] + [j['who'] for j in D['joke'] if j['who'] not in ('Slug', 'Crab', 'Frog') or L['_U']['num'] != 2])
     if D.get('story'):
         st = data['story']; groups = []
         for p in st:
@@ -458,26 +695,306 @@ def build_day(deck, di):
                     gi + 1, len(groups), 'Everyone reads the page together.' if gi % 2 == 0 else 'Partners take turns, one line each, then the group rereads.'), fx='rise')
     song = L['song']
     add(frame(L, day, 'A', '<div class="split" style="width:100%%"><div class="pic"><img src="%s"></div><div class="txt"><h2>Song Stop!</h2><p class="tag">%s</p>'
-                          '<p>Stand up. Sing along and point to the blends you hear.</p><p class="tag">Tap Play the song.</p></div></div>' % (song['cover'], esc(song['title'])), cue='sing', cls='songslide'),
+                          '<p>Stand up. Sing along and point to the %s you hear.</p><p class="tag">Tap Play the song.</p></div></div>' % (song['cover'], esc(song['title']), 'endings' if L.get('kind') == 'suffix' else 'blends'), cue='sing', cls='songslide'),
         ('Song Stop, about 1 minute. Tap "Play the song" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. '
-         'Students stand, sing, and point when they hear a blend. Use it as a brain break before Reflect.'),
+         'Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.'),
         link={'label': 'Play the song', 'href': song['href']})
     # ---- Reflect
-    pg, title = L['workbook'][di]
     tb = blends or list(L['banks'].keys())
-    add(frame(L, day, 'R', '<div class="split" style="width:100%%"><div class="pic"><img src="img/slides/u2/reflect.webp"></div><div class="txt"><h2>Thumbs check</h2>'
-                          '<p>Which was tricky today?<br>%s</p><div class="pagebox"><b>Workbook page %d</b><span>%s. Your turn, on your own.</span></div></div></div>' % (''.join('<span class="mini">%s</span>' % esc(('-' + b) if L['pos'] == 'end' else b) for b in tb), pg, esc(title)), cue='thumbs'),
-        ('Reflect. Point to each blend: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. '
-         'Then hand out the Unit 2 independent workbook, page %d (%s). Students work alone. Quick model of the first item, then let them go.') % (pg, title), fx='rise')
+    chips_ = ''.join('<span class="mini">%s</span>' % esc(lab(L, b)) for b in tb)
+    if L.get('onyourown'):
+        what, how = L['onyourown'][di]
+        box = '<div class="pagebox"><b>On your own</b><span>%s</span></div>' % esc(what)
+        rnote = ('Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. '
+                 'On your own (Unit 6 has no student workbook): %s. %s. Students work alone; model the first item, then let them go.') % (what, how)
+    else:
+        pg, title = L['workbook'][di]
+        box = '<div class="pagebox"><b>Workbook page %d</b><span>%s. Your turn, on your own.</span></div>' % (pg, esc(title))
+        rnote = ('Reflect. Point to each blend: thumbs up (easy), sideways (getting there), down (tricky). Note who shows sideways or down for the teacher-led check. '
+                 'Then hand out the Unit %d independent workbook, page %d (%s). Students work alone. Quick model of the first item, then let them go.') % (L['_U']['num'], pg, title)
+    add(frame(L, day, 'R', '<div class="split" style="width:100%%"><div class="pic"><img src="%s/reflect.webp"></div><div class="txt"><h2>Thumbs check</h2>'
+                          '<p>Which was tricky today?<br>%s</p>%s</div></div>' % (SHARED_ART, chips_, box), cue='thumbs'), rnote, fx='rise')
     # ---- Kudos
     kw_ = mixed_order((D['mixed'][:3] + D['timer'][:3]), seed + 'k')
     seen = []
     for w in kw_:
         if w not in seen: seen.append(w)
     inner = '<div class="kick">Kudos, readers!</div><h1 style="font-size:54px">You can read</h1><div class="chips">%s</div>' % ''.join('<span>%s</span>' % word_html(w, L).replace('class="w"', 'class=""') for w in seen[:6])
-    add(art_slide(L, day, 'K', 'img/slides/u2/kudos.webp', inner, side='right'),
+    add(art_slide(L, day, 'K', SHARED_ART + '/kudos.webp', inner, side='right'),
         'Kudos. Read the six words together one last time, fast. Name one specific thing the group did well today (for example, "You kept the blends smooth"). Silent cheer or high fives.',
         fx='rise', check=seen[:6])
+
+# ---------------- Lesson 6.2 style suffix decks: spelling is the main focus (Dec 7, 2026) ----------------
+def ed_cat(w):
+    if w.endswith('ted') or w.endswith('ded'): return 'ed'
+    if w[-3] in 'pkscfx' or w.endswith('shed') or w.endswith('ched'): return 't'
+    return 'd'
+
+def sp_word(w, cls='w', size=None):
+    """Spelling colours: base word blue, the ending e d coral."""
+    st = (' style="font-size:%dpx"' % size) if size else ''
+    return '<span class="%s"%s><span class="sbase">%s</span><span class="sed">ed</span></span>' % (cls, st, esc(w[:-2]))
+
+def sp_sentence(text):
+    parts = re.split(r"([A-Za-z]+)", text)
+    out = []
+    for p in parts:
+        if re.fullmatch(r'[A-Za-z]+', p) and p.lower().endswith('ed') and len(p) > 4: out.append(sp_word(p, 'sw'))
+        elif re.fullmatch(r'[A-Za-z]+', p) and p.lower() in HEART_PART: out.append(heart_word(p))
+        else: out.append(esc(p))
+    return ''.join(out)
+
+SAY_ROUTINE = 'Say the base word. Write it. Add e d. Read it back.'
+ED_HOW = {'ed': 'Clap it: land-ed. Two beats.', 'd': 'Hand on your throat: buzz!', 't': 'Hand on your throat: quiet.'}
+ED_SOUND_NOTE = {
+  'ed': 'The base word ends in t or d, so e d is a whole extra beat: /ed/. Clap it: land (1) ed (2). Mouth: a quick /i/ then the tongue taps up behind the top teeth for /d/.',
+  'd': 'Voice on: hand on your throat, it buzzes (l, n, m, g, b and every vowel sound do this). The tongue taps up behind the top teeth, and the ending is one quick beat, no clap.',
+  't': 'Voice off: hand on your throat, quiet. The tongue taps up behind the top teeth with a small puff of air. Quiet end sounds: p, k, s, sh, ch, f, x. One quick beat, no clap.'}
+
+def spell_fix_script(word, wrong):
+    snd = ed_cat(word); base = word[:-2]
+    heard = {'t': '/t/', 'd': '/d/', 'ed': '/ed/'}[snd]
+    return ('Error correction for spelling with t or d (or i): say "You heard %s at the end, so your ear is working. But the ending is always e d." '
+            'Then run the routine: "Say the base word: %s. Write %s. Add e d. Read it back: %s." Have the student erase only the wrong ending and write e d. '
+            'Do not re-teach the whole word.') % (heard, base, base, word)
+
+def build_day_ed(deck, di):
+    L, D, data = deck.L, deck.L['days'][di], deck.data
+    day = di + 1; seed = L['key'] + str(day)
+    add = lambda *a, **k: deck.add(*a, day_index=di, **k)
+    U = L['_U']
+    all_words = set(w for f in L['focus'].values() for w in f['bank'])
+    for key in ('clap', 'mixed', 'timer', 'reviewWords'): all_words |= set(D.get(key, []))
+    all_words |= set(x[0] for x in D.get('fixes', []))
+    for g in D.get('dict', []):
+        all_words |= set(w + 'ed' if g['level'] == 'add' else w for w in g['words'])
+    if D.get('sort'): all_words |= set(D['sort']['words'])
+    for w in all_words:
+        if w.endswith('ed') and w.endswith(('ted', 'ded', 'ed')):
+            exp = spark_u6_content.CAT[w] if w in spark_u6_content.CAT else None
+            if exp is None: raise SystemExit('word not in CAT table: %s' % w)
+            if ed_cat(w) != exp: raise SystemExit('wrong sound category for %s: %s vs %s' % (w, ed_cat(w), exp))
+    chips = D.get('chips') or D['focus']
+    def pills(keys): return ''.join('<span>/%s/</span>' % L['focus'][k]['say'] for k in keys)
+    for tok in D['seq']:
+        name, _, arg = tok.partition(':'); arg_i = int(arg) if arg.isdigit() else None
+        if name == 'setup':
+            inner = ('<div class="kick">%s%s</div><h1>%s</h1><div class="today">%s</div><div class="mission"><b>Mission:</b> %s</div>') % (
+                esc(U['kicker']), (' &middot; ' + esc(D['label'])) if D.get('label') else '', esc(L['name']), pills(chips), esc(D['mission']))
+            add(art_slide(L, day, 'S', '%s/%s.webp' % (U['art'], L['setupArt']), inner, side=L['setupSide']),
+                'Set Up. Read the mission aloud (a hook, students do not need to decode it). Have whiteboards and markers ready, and the word list for the end. '
+                'Pace for about 20 minutes: 3 minutes Set Up, 9 Power-Up (reading and the spelling routine), 7 Adventure (dictation and fixing mistakes), 1 Reflect and Kudos. '
+                'If you run short, skip the Beat the Timer or the second sentence, never the dictation. '
+                'Teacher background: this lesson is about SPELLING as much as reading. Kids hear /ed/, /d/ or /t/ but must always write e d. Words that double a letter (hugged, hopped) or drop an e (hoped) are not in this lesson; '
+                'they come later (Unit 20), so none of them appear in the spelling work.', fx='rise')
+        elif name == 'warm':
+            cols = min(len(D['review']), 5 if len(D['review']) > 6 else len(D['review']))
+            cards = ''.join('<div class="card2"><div class="g">%s</div>%s</div>' % (esc(g), ('<div class="e">%s</div>' % esc(e)) if e else '') for g, e in D['review'])
+            add(frame(L, day, 'S', '<div class="cards" style="grid-template-columns:repeat(%d,190px)">%s</div>' % (cols, cards), cue='all', title='Warm-up: sounds you know'),
+                'Quick review of Unit 5 and the endings, about 60 seconds. Point to each card: students say the sound, then read the example word. Go fast, then point to 3 cards out of order. '
+                + ('On Day 1 this is the previous unit (silent e, ng, nk) and Lesson 6.1 (-s, -es). ' if di == 0 else 'Cards with a slash are the ending sounds from the last day: say the sound, then read the word. ')
+                + 'Error correction: if a sound is wrong, say it correctly, have them echo, then come back to that card at the end.', fx='pop', check=[e for _, e in D['review'] if e])
+        elif name == 'quick':
+            rw = mixed_order(D['reviewWords'], seed + 'rw')
+            add(frame(L, day, 'S', '<div class="row mid">%s</div>' % ''.join(word_html(w, L) for w in rw), cue='all', title='Quick read'),
+                'Everyone reads each word on your tap, then read the row backwards. Words: %s. Error correction: cover the ending, read the base word, uncover and add the ending.' % ', '.join(rw),
+                fx='pop', check=rw)
+        elif name == 'meaning':
+            m = D['meaning']; pic = PICS.get(m['word']) or L['focus']['ed'].get('kwpic')
+            add(frame(L, day, 'P', '<div class="teach"><div class="kw" style="min-width:300px"><span class="w">%s</span></div><span class="plus">+</span><div class="blendcard"><div class="g">ed</div></div><span class="plus">=</span>'
+                      '<div class="kw">%s%s</div></div><div class="say">ed at the end: it already happened.</div>' % (esc(m['base']), ('<img src="%s">' % pic) if pic else '', sp_word(m['word'], 'w')), cue='listen', title='A new ending'),
+                ('Read "%s." Act it out once. Then add the ending: "%s." Say: "When I add e d, it already happened. I %s now. Yesterday I %s." Students echo both words. '
+                 'Quick oral check: say a word and students show thumbs up if it already happened (landed, rested) and thumbs down if it is now (land, rest). '
+                 'Error correction: if a student says the ending as a separate word ("land ed"), model the smooth word once and have them repeat it.') % (m['base'], m['word'], m['base'], m['word']),
+                fx='rise', check=[m['base'], m['word']])
+        elif name == 'anchor':
+            ex = [('ed', 'landed'), ('d', 'filled'), ('t', 'jumped')]
+            def anc(rev):
+                cards = ''
+                for k, w in ex:
+                    wd = ('<span class="sbase">%s</span>%s' % (esc(w[:-2]), '<span class="sed">ed</span>' if rev else '<span class="blankend"></span>'))
+                    cards += '<div class="acard"><div class="pill">/%s/</div><div class="aw">%s</div><div class="hear">you hear</div></div>' % (L['focus'][k]['say'], wd)
+                line = 'You write <b>e d</b>. Every time.' if rev else 'What do you write at the end?'
+                return '<div class="acards">%s</div><div class="say big2">%s</div>' % (cards, line)
+            first = di == 0
+            add(frame(L, day, 'P', anc(False), cue='all', title='Hear it three ways. Write it one way.' if first else 'Remember: you always write e d'),
+                ('ANCHOR slide, shown every day. %s Say the three words and have students say just the ending: landed /ed/, filled /d/, jumped /t/. Ask: "What do we write at the end of all three?" Tap Next: e d, every time. '
+                 'Chant together: "Hear it three ways. Write it one way: e d." Students air-write e, d. '
+                 'Error correction when a student writes t or d for the ending (jumpt, filld): "You heard /t/ (or /d/), so your ears are working. But the ending is always e d. Say the base word, write it, add e d, read it back."'
+                 % ('First time: take a full minute; it is the big idea of the lesson. Today you teach %s.' % ' and '.join('/%s/' % L['focus'][k]['say'] for k in D['focus']) if first else 'Quick reminder, 20 seconds. Blue is the base word, coral is e d.')),
+                reveal=frame(L, day, 'P', anc(True), cue='all', title='Hear it three ways. Write it one way.' if first else 'Remember: you always write e d'), fx='pop', check=[w for _, w in ex])
+        elif name == 'teach':
+            f = L['focus'][arg]; kw = f['kw']; pic = f.get('kwpic') or PICS.get(kw)
+            mouths = '<span class="plus">+</span>'.join('<div class="mouth"><img src="%s"><span>/%s/</span></div>' % (MOUTH(c), c) for c in f['mouths'])
+            add(frame(L, day, 'P', '<div class="teach"><div class="blendcard"><div class="g">-ed</div><div class="snd">/%s/</div></div><div class="mouths">%s</div>'
+                      '<div class="kw">%s%s</div></div><div class="say">%s + ed = %s. Here ed says <em>/%s/</em>.</div><div class="say tip">%s</div><div class="say tip2">You hear /%s/. You write e d.</div>' % (
+                          esc(f['say']), mouths, ('<img src="%s">' % pic) if pic else '', sp_word(kw, 'w'), esc(f['base']), esc(kw), esc(f['say']), esc(ED_HOW[arg]), esc(f['say'])), cue='listen', cls='tight', title='ed says /%s/' % f['say']),
+                ('Read the base word "%s," then add the ending: "%s." Say just the end sound: "/%s/." %s Show the mouth picture as you say it. Students echo the end sound 3 times, then the word. '
+                 'Then say: "I hear /%s/, but I write e d." Students air-write e d. Error correction: if a student reads "%s" with the wrong ending sound, say "Listen: %s, %s," touch the last sound of the base word (%s) and ask "Clap or no clap? Buzz or quiet?" Then reread.') % (
+                    f['base'], kw, f['say'], ED_SOUND_NOTE[arg], f['say'], kw, f['base'], kw, f['base'][-1]), fx='rise', check=[kw, f['base']])
+        elif name == 'read':
+            f = L['focus'][arg]; pw = mixed_order(f['bank'][:4], seed + arg)
+            add(frame(L, day, 'P', '<div class="row big">%s</div>' % ''.join(word_html(w, L) for w in pw), cue='echo', title='Read the /%s/ words' % f['say']),
+                ('Tap under each word: you read it first, they echo, then the whole group reads it on your signal. Mixed order on purpose. Words: %s. Then point at random and have everyone read. '
+                 'Error correction: stop at the word, cover the ending, read the base word, uncover and add the ending /%s/, then reread the whole word. Go back to it once more before moving on. '
+                 'If a student says "%s-ed" as two words, model it smooth.') % (', '.join(pw), f['say'], pw[0][:-2]), fx='pop', check=pw)
+        elif name == 'clap':
+            bw = mixed_order(D['clap'], seed + 'clap'); two = lambda w: ed_cat(w) == 'ed'
+            row = lambda rev: '<div class="row mid">%s</div>' % ''.join('<span class="w beatw">%s%s</span>' % (word_html(w, L).replace('class="w"', 'class=""'), ('<i class="beats">%s</i>' % ('&#9679;' * (2 if two(w) else 1))) if rev else '') for w in bw)
+            add(frame(L, day, 'P', row(False) + '<div class="say">Read it. Does it add a clap? One beat or two?</div>', cue='fingers', title='Clap the beats'),
+                ('Point to a word, everyone reads it and claps the beats, then shows 1 or 2 fingers. Tap Next to show the beat dots. '
+                 'Two beats only when the base word ends in t or d (landed, rested, melted). Error correction: if a student claps two beats on filled, say "fill, filled: still one beat," clap it with them, and recheck.'),
+                reveal=frame(L, day, 'P', row(True) + '<div class="say">Two beats after t or d.</div>', cue='fingers', title='Clap the beats'), fx='pop', check=bw)
+        elif name == 'cover':
+            cw = mixed_order(D['cover'], seed + 'cover')
+            def cv(rev):
+                return '<div class="pairs">%s</div>' % ''.join('<div class="pair"><span class="w"><span class="sbase">%s</span>%s</span></div>' % (esc(b), '<span class="sed">ed</span>' if rev else '<span class="sed cov">ed</span>') for b in cw)
+            add(frame(L, day, 'P', cv(False) + '<div class="say">Cover the ending. Read the base word. Then add the ending.</div>', cue='echo', title='Cover it, read it'),
+                ('Base word first. Point to each base word: students read it. Then tap Next to uncover e d and everyone reads the whole word. Bases: %s. '
+                 'Ask for each one: "Clap or no clap? Buzz or quiet?" to decide the ending sound. Error correction: if a student guesses from the first letters, cover the ending again, read the base word, then add e d and blend.') % ', '.join(cw),
+                reveal=frame(L, day, 'P', cv(True) + '<div class="say">Base word (blue) + e d (coral).</div>', cue='all', title='Cover it, read it'), fx='pop', check=cw + [b + 'ed' for b in cw])
+        elif name == 'routine':
+            steps = [('1', 'Say the base word', 'pack'), ('2', 'Write the base word', '<span class="sbase">pack</span>'), ('3', 'Add e d', '<span class="sbase">pack</span><span class="sed">ed</span>'), ('4', 'Read it back', 'packed')]
+            body = '<div class="steps">%s</div><div class="say big2">You may hear /t/. You still write e d.</div>' % ''.join(
+                '<div class="step"><i class="num2">%s</i><b>%s</b><div class="ex">%s</div></div>' % (n, t, e) for n, t, e in steps)
+            add(frame(L, day, 'P', body, cue='all', title='How to spell an -ed word'),
+                ('Teach the 4-step spelling routine with "packed." (1) Say the base word: pack. (2) Write the base word. (3) Add e d. (4) Read it back: packed. Students tap a finger for each step as they say it, then do it on whiteboards with "landed." '
+                 'This routine is on every dictation slide. Error correction (spelling the ending with t or d): "You heard /t/ at the end of packed, so your ears are working. The ending is always e d. Say pack, write pack, add e d." '
+                 'If the ending is left off (jump for jumped): "Read it back. Does it say jumped? It already happened, so add e d." '
+                 'Doubling: do not teach it here. Only spell the words on these slides. If a student asks about hugged or hopped say: "Good eye. That has a special rule we learn later in Unit 20." Words that drop an e (hoped) are also later.'), fx='rise', check=['pack', 'packed'])
+        elif name == 'rule':
+            rows = [('ed', 'Base word ends in t or d?', 'Clap it: it adds a beat.', 'land &#8594; landed'),
+                    ('d', 'Buzz at the end of the base word?', 'Hand on your throat.', 'fill &#8594; filled'),
+                    ('t', 'Quiet at the end of the base word?', 'Hand on your throat.', 'jump &#8594; jumped')]
+            body = '<div class="rules">%s</div><div class="say big2">Then you write <b>e d</b>. Always.</div>' % ''.join(
+                '<div class="rrow"><div class="pill big">/%s/</div><div class="rq"><b>%s</b><span>%s</span></div><div class="rex">%s</div></div>' % (k, q, h, ex) for k, q, h, ex in rows)
+            add(frame(L, day, 'P', body, cue='all', title='Which sound does ed say?'),
+                ('The rule, in order. 1) Does the base word end in t or d? Then e d adds a beat, /ed/ (landed, rested). 2) If not, hand on your throat and say the last sound of the base word. Buzz: /d/ (filled, yelled, banged). '
+                 '3) Quiet: /t/ (jumped, helped, packed, missed, wished, fixed). Quiet sounds are p, k, s, sh, ch, f and x. Do a few oral examples with base words: rest (clap), hum, pack (quiet), fill (buzz). '
+                 'Then remind: all three are written e d. Error correction: if a student calls a /t/ word /d/ (jumped), ask "Hand on your throat for the p in jump. Buzz or quiet?" Then reread.'), fx='rise')
+        elif name == 'sort':
+            so = D['sort']; sw_ = mixed_order(so['words'], seed + 'sort')
+            def bins(rev):
+                cols = ''.join('<div class="bin"><div class="binh">%s</div>%s</div>' % (esc(lbl), ''.join(word_html(w, L) for w in sw_ if ed_cat(w) == bid) if rev else '') for bid, lbl in so['bins'])
+                top = '' if rev else '<div class="row mid">%s</div>' % ''.join(word_html(w, L) for w in sw_)
+                return top + '<div class="bins">%s</div>' % cols
+            add(frame(L, day, 'A', bins(False), cue='fingers', title='Sound sort'),
+                ('Point to a word: everyone whispers it, then shows fingers for the bin (1 finger /ed/, 2 fingers /d/, 3 fingers /t/). Ask one student how they know: clap, buzz or quiet. Tap Next to see every word sorted. '
+                 'Answers: %s. Remind: every one of these is written e d. Error correction: say the base word, then the word, and ask "What sound do you hear at the very end?"') % ', '.join('%s (%s)' % (w, dict(so['bins'])[ed_cat(w)]) for w in sw_),
+                reveal=frame(L, day, 'A', bins(True), cue='all', title='Sound sort'), fx='pop', check=sw_)
+        elif name == 'dict':
+            g = D['dict'][arg_i]; lvl = g['level']; ws = g['words']
+            order = mixed_order(ws, seed + 'dict%d' % arg_i)
+            finals = [w if lvl != 'add' else w + 'ed' for w in order]
+            def rows(rev):
+                out = ''
+                for n, (w, full) in enumerate(zip(order, finals), 1):
+                    if rev: cell = '%s<span class="pill sm">/%s/</span>' % (sp_word(full, 'dw'), ed_cat(full) if ed_cat(full) != 'ed' else 'ed')
+                    elif lvl == 'add': cell = '<span class="dw"><span class="sbase">%s</span><span class="wline"></span></span>' % esc(w)
+                    else: cell = '<span class="dw"><span class="wline long"></span></span>'
+                    out += '<div class="drow"><i class="num2">%d</i>%s</div>' % (n, cell)
+                return '<div class="dict%s">%s</div>' % (' tight' if len(ws) > 4 else '', out)
+            sayline = {'add': 'The base word is written. Add the ending.', 'say': SAY_ROUTINE, 'alone': SAY_ROUTINE}[lvl]
+            help_ = {'add': 'Most help: the base word is already written.', 'say': 'Some help: follow the 4 steps.', 'alone': 'On your own: use the 4 steps in your head.'}[lvl]
+            script = ' '.join('%d. %s.' % (n, w) for n, w in enumerate(finals, 1))
+            rel = {'add': 'Most help: the base word is already written, so students only add the ending. Say the steps out loud together for every word.',
+                   'say': 'Some help: students write the whole word. Say the 4 steps together for the first word, then let them whisper the steps alone.',
+                   'alone': 'On their own: no steps out loud, students use them in their heads. Walk the room and watch the endings.'}[lvl]
+            add(frame(L, day, 'A', rows(False) + '<div class="say">%s</div>' % sayline, cue='boards', title=g['title']),
+                ('GUIDED DICTATION. %s Students use whiteboards. Say each word, use it in a short sentence, then say it again. Words in order: %s '
+                 'Boards up, then tap Next. The reveal shows the base word in blue and e d in coral. Students check each letter, then touch-and-read the word. Mark just the ending, not the whole word. '
+                 'Error correction when the ending is spelled with t or d (jumpt, filld) or i (landid): "You heard /t/ (or /d/ or /ed/) at the end, so your ears are working. But the ending is always e d." '
+                 'Then run the routine with the word: "Say the base word: %s. Write %s. Add e d. Read it back: %s." The student erases only the wrong ending and writes e d. Do not re-teach the whole word.') % (rel, script, finals[0][:-2], finals[0][:-2], finals[0]),
+                reveal=frame(L, day, 'A', rows(True) + '<div class="say">Base word (blue) + e d (coral). Check every letter.</div>', cue='boards', title=g['title']), fx='pop', check=finals)
+        elif name == 'sdict':
+            ss = D['sdict'][arg_i]
+            def srows(rev):
+                out = ''
+                for n, s in enumerate(ss, 1):
+                    out += '<div class="srow"><i class="num2">%d</i>%s</div>' % (n, ('<div class="sent sm">%s</div>' % sp_sentence(s)) if rev else '<div class="sline"><span class="wline long"></span></div>')
+                return '<div class="sdict">%s</div>' % out
+            add(frame(L, day, 'A', srows(False) + '<div class="say">Listen. Say it. Write it. Start with a capital. End with a dot.</div>', cue='boards', title='Spell the sentence'),
+                ('SENTENCE DICTATION. Say each sentence twice, then once slowly in chunks. Students write it on whiteboards, say each -ed word as they write (base word first, then e d), and reread the sentence. Sentences: %s '
+                 'Tap Next: -ed words show the base in blue and e d in coral. Students check capital, spaces, end mark and every e d. Heart words keep their heart. %s') % (' '.join('%d. "%s"' % (n, s) for n, s in enumerate(ss, 1)), spell_fix_script('jumped', 'jumpt')),
+                reveal=frame(L, day, 'A', srows(True) + '<div class="say">Blue is the base word. Coral is e d.</div>', cue='boards', title='Spell the sentence'), fx='pop', check=ss)
+        elif name == 'fix':
+            w, wrong = D['fixes'][arg_i]
+            k = next((i for i in range(min(len(w), len(wrong))) if w[i] != wrong[i]), min(len(w), len(wrong)))
+            pic = PICS.get(w)
+            body = '<div class="fix">%s<div class="fixw">%s<s>%s</s></div></div><div class="say">Zip hears the sound but spelled the ending wrong. Fix it.</div>' % ('<img src="%s">' % pic if pic else '', esc(wrong[:k]), esc(wrong[k:]))
+            body_r = '<div class="fix">%s<div class="fixw ok"><span class="sbase">%s</span><ins>%s</ins></div></div><div class="say">The ending is always e d. Read it back.</div>' % ('<img src="%s">' % pic if pic else '', esc(w[:k]), esc(w[k:]))
+            add(frame(L, day, 'A', body, cue='boards', title='Fix the spelling'),
+                ('Fix the spelling. Zip wrote "%s" for "%s." Students write the right spelling on whiteboards (base word first, then e d), then "Boards up." Tap Next to reveal. %s Ask: "What did Zip hear? What do we always write?" ' % (wrong, w, spell_fix_script(w, wrong))),
+                reveal=frame(L, day, 'A', body_r, cue='boards', title='Fix the spelling'), fx='pop', check=[w])
+        elif name == 'heart':
+            hw = L['heart']
+            if di == 0:
+                add(frame(L, day, 'P', '<div class="heart">%s</div><div class="sent" style="font-size:52px;padding:14px 40px">%s</div>' % (heart_word(hw, True), sentence_html(L['heartSentence'])), cue='all', title='Heart word'),
+                    ('Heart word "%s". Say it, then tap the sounds: the letters you can sound out are regular, the heart goes over the part to learn by heart (%s). Students say it, spell it aloud while writing it in the air, then say it again. Read the sentence together. '
+                     'Error correction: if a student sounds it out, say "This is a heart word. We know it by heart," point to the heart, say it, and have them repeat.') % (hw, HEART_PART.get(hw.lower())), fx='pop', check=[L['heartSentence']])
+            else:
+                add(frame(L, day, 'P', '<div class="heart" style="font-size:150px">%s</div><div class="say">Read it. Spell it. Write it.</div>' % heart_word(hw, True), cue='boards', title='Heart word check'),
+                    'Heart word review. Students read it, spell it aloud, then write it on whiteboards from memory. Boards up. Error correction: show the word, trace the heart part, erase, write again.', fx='pop')
+        elif name == 'mixed':
+            mx = mixed_order(D['mixed'], seed + 'mx')
+            add(frame(L, day, 'P', '<div class="row small" style="max-width:1100px">%s</div>' % ''.join(word_html(w, L) for w in mx), cue='boards', title='Mixed practice'),
+                ('Whiteboards: say one word at a time, not in list order (try %s). Students say the base word, write the whole word (base word, then e d), then "Boards up." Then partners take turns reading the whole list, one word each. '
+                 'Error correction: if a board ends in t or d, say "Listen: you hear /%s/, and we write e d," and have the student fix just the ending. If the ending is missing, ask "Did it already happen?"') % (', '.join(mx[:4][::-1]), ed_cat(mx[0])),
+                fx='pop', check=mx)
+        elif name == 'timer':
+            tw = mixed_order(D['timer'], seed + 't'); secs = [30, 25, 20][di]
+            game = ('<img class="bg" src="%s/game_show.webp" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover">'
+                    '<div class="board sfx">%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ''.join(word_html(w, L) for w in tw))
+            add(frame(L, day, 'A', game, cue='all', cls='art'),
+                ('Beat the Timer. Tap the timer button (%d seconds). Round 1: the whole group reads all six words before time runs out. Round 2: partners, one reads and one checks. Keep it light: the class plays against the clock, not each other. '
+                 'Error correction: pause the clock, cover the ending, read the base word, add the ending, restart the round.') % secs, timer=secs, check=tw)
+        elif name == 'sent':
+            s = D['sentences'][arg_i]
+            cand = all_words | {'sand', 'kite', 'crab', 'shells', 'bed', 'box', 'stick', 'bell'}
+            pic = next((PICS[w.lower()] for w in words_in(s) if w.lower() in PICS and w.lower() in cand), None)
+            body = ('<div class="sentrow"><img src="%s"><div class="sent withpic">%s</div></div>' % (pic, sentence_html(s))) if pic else '<div class="sent">%s</div>' % sentence_html(s)
+            add(frame(L, day, 'A', body, cue='all', title='Read the sentence'),
+                'Decodable sentence. 1) Students read it in their heads. 2) Whisper read. 3) Everyone reads it together with expression. Heart words have a heart. Error correction: stop at the missed word, cover the ending, read the base word, add the ending, then reread the whole sentence from the start so it makes sense.',
+                fx='rise', check=[s])
+        elif name == 'joke':
+            bub = ''.join('<div class="bubble%s%s" style="left:%dpx;top:%dpx"><small><i class="num">%d</i>%s</small>%s</div>' % (' up' if j.get('tail') == 'up' else '', ' tr' if j.get('tr') else '', j['x'], j['y'] + 70, k + 1, esc(j['who']), sentence_html(j['text'])) for k, j in enumerate(D['joke']))
+            add(art_slide(L, day, 'A', '%s/%s.webp' % (U['art'], L['jokeArt']), '', cue='partner', side='none').replace('<div class="card card-none"></div>', bub),
+                'Joke time. Partners read the two speech bubbles, one each, then swap. Encourage a funny voice. Then the whole group reads it once. Quick talk: "What made it funny?" Note: pinched ends in /t/ (a quiet ch). Error correction: tap and blend the missed word, then reread the bubble.',
+                fx='rise', check=[j['text'] for j in D['joke']])
+        elif name == 'story':
+            st = data['story']; groups = []
+            for p in st:
+                if groups and groups[-1]['img'] == p.get('img'): groups[-1]['lines'].append(p['text'])
+                else: groups.append({'img': p.get('img'), 'lines': [p['text']]})
+            for gi, g in enumerate(groups):
+                add(frame(L, day, 'A', '<div class="storyrow"><img src="%s"><div class="storytxt">%s</div></div>' % (g['img'], ''.join('<p>%s</p>' % sentence_html(t) for t in g['lines'])),
+                          cue='partner' if gi % 2 else 'all', title=(data.get('storyTitle') if gi == 0 else None)),
+                    ('Story page %d of %d. %s Error correction: cover the ending, read the base word, add the ending, then reread the line. Ask one quick question after the page (who, what, or where). '
+                     'The story has a few words that double a letter (grabbed, tugged, popped, zipped, flipped, swapped): read them as whole words. We do not spell them in this lesson.') % (
+                        gi + 1, len(groups), 'Everyone reads the page together.' if gi % 2 == 0 else 'Partners take turns, one line each, then the group rereads.'), fx='rise')
+        elif name == 'song':
+            song = L['song']
+            add(frame(L, day, 'A', '<div class="split" style="width:100%%"><div class="pic"><img src="%s"></div><div class="txt"><h2>Song Stop!</h2><p class="tag">%s</p>'
+                      '<p>Stand up. Sing along and point to the endings you hear.</p><p class="tag">Tap Play the song.</p></div></div>' % (song['cover'], esc(song['title'])), cue='sing', cls='songslide'),
+                ('Song Stop, about 1 minute. Tap "Play the song" to open the lesson song (Song stop on the trail), then use the browser Back button or the Slides link to return here. '
+                 'Students stand, sing, and point when they hear the focus sound or ending. Use it as a brain break before Reflect.'), link={'label': 'Play the song', 'href': song['href']})
+        elif name == 'reflect':
+            what, how = L['onyourown'][di]
+            chips_ = ''.join('<span class="mini">%s</span>' % esc(lab(L, b)) for b in chips)
+            box = '<div class="pagebox"><b>On your own</b><span>%s</span></div>' % esc(what)
+            rnote = ('Reflect. Point to each ending sound: thumbs up (easy), sideways (getting there), down (tricky). Then ask: "What do we always write at the end?" (e d). Note who shows sideways or down for the teacher-led check. '
+                     'On your own (Unit 6 has no student workbook): %s. %s. Students work alone; model the first item, then let them go.') % (what, how)
+            add(frame(L, day, 'R', '<div class="split" style="width:100%%"><div class="pic"><img src="%s/reflect.webp"></div><div class="txt"><h2>Thumbs check</h2>'
+                      '<p>Which was tricky today?<br>%s</p>%s</div></div>' % (SHARED_ART, chips_, box), cue='thumbs'), rnote, fx='rise')
+        elif name == 'kudos':
+            kw_ = mixed_order((D['mixed'][:3] + D['timer'][:3]), seed + 'k'); seen = []
+            for w in kw_:
+                if w not in seen: seen.append(w)
+            inner = '<div class="kick">Kudos, readers and spellers!</div><h1 style="font-size:54px">You can read and spell</h1><div class="chips">%s</div>' % ''.join('<span><em style="font-style:normal;color:#3A6DB5">%s</em><em style="font-style:normal;color:#C2456B">ed</em></span>' % esc(w[:-2]) for w in seen[:6])
+            add(art_slide(L, day, 'K', SHARED_ART + '/kudos.webp', inner, side='right'),
+                'Kudos. Read these words together one last time, fast. Point out the coral e d on each: "You hear it three ways, you write it one way." Name one specific thing the group did well today. Silent cheer or high fives.',
+                fx='rise', check=seen[:6])
+        else: raise SystemExit('unknown slide token ' + tok)
 
 def render(decks):
     from playwright.sync_api import sync_playwright
@@ -508,14 +1025,16 @@ def render(decks):
 
 def main():
     want = sys.argv[1:] or [l['key'] for l in LESSONS]
-    data = load_u123()
+    datas = {}
     decks = {}
     for L in LESSONS:
         if L['key'] not in want: continue
-        d = Deck(L, data[L['key']])
+        U = L['_U']
+        if U['data'] not in datas: datas[U['data']] = load_data(U)
+        d = Deck(L, datas[U['data']][L['key']])
         starts = []
         for di in range(len(L['days'])):
-            starts.append(len(d.slides) + 1); build_day(d, di)
+            starts.append(len(d.slides) + 1); (build_day_ed if L.get('spell') else build_day)(d, di)
         d.starts = starts
         decks[L['key']] = d
     probs = [p for d in decks.values() for p in d.problems]
@@ -528,7 +1047,7 @@ def main():
     fntb = ImageFont.truetype('/usr/share/fonts/truetype/sand-box/google/Andika/Andika-Bold.ttf', 24)
     for key, d in decks.items():
         L = d.L
-        outdir = os.path.join(ROOT, 'materials/unit2/slides', key)
+        outdir = os.path.join(ROOT, L['_U']['out'], 'slides', key)
         for f in os.listdir(outdir):
             if f.startswith('slide-') and f.endswith('.jpg'): os.remove(os.path.join(outdir, f))
         files, extras = [], {}
@@ -561,7 +1080,7 @@ def main():
                     line += ' ' + w
                 dr.text((30, y), line.strip(), font=fnt, fill=(60, 50, 70))
                 pages_img.append(pg.resize((960, int((H + 230) * 0.75))))
-        pdf = os.path.join(ROOT, 'materials/unit2', 'Lesson%s_Slides.pdf' % L['n'])
+        pdf = os.path.join(ROOT, L['_U']['out'], 'Lesson%s_Slides.pdf' % L['n'])
         pages_img[0].save(pdf, save_all=True, append_images=pages_img[1:], quality=72, resolution=96)
         print(key, 'slides', len(files), 'reveals', sum(1 for s in d.slides if s['reveal']), 'days', [(x['start'], x['end']) for x in days], 'pdf', os.path.getsize(pdf) // 1024, 'KB')
     if over: print('check overflow pages:', [(pages[i][0], pages[i][1], pages[i][2]) for i in over])

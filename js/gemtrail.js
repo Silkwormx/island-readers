@@ -2767,7 +2767,8 @@
       if (t === 'bye') { goodbye(app, L); return; }
       if (t === 'song') {
         /* Slide decks link here (Song Stop slide): the teacher opens the lesson song even when the stop is still locked on this device. */
-        const si = stopsOf(L).findIndex((st) => st.id === 'song');
+        let si = stopsOf(L).findIndex((st) => st.id === 'song');
+        if (si < 0) si = stopsOf(L).findIndex((st) => (st.beats || []).indexOf('song') >= 0);
         if (si >= 0) { runStop(app, L, si); return; }
         map(app, L); return;
       }
