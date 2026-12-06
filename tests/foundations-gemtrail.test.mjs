@@ -44,7 +44,7 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
   const T = P.themes[0];
   files.push(T.bellImg, T.opening, T.wide, T.phone, T.cheer, T.cheerPhone);
   Object.values(P.songs.u01.pics).forEach((p) => files.push(p.src));
-  files.push(P.songs.u01.cover.src);
+  assert.ok(!P.songs.u01.cover, 'no cover thumbnail next to the letter row');
   P.landing({ lessons: [] }, { lessonOf: () => L, soundOff: () => true, gemsOf: () => [], total: 10 });
   for (const f of files) assert.ok(exists(f), 'missing ' + f);
   assert.equal(P.songs.u01.src, null, 'song stop is a placeholder until the MP3 is in');
@@ -89,7 +89,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261206zl4'/);
+  assert.match(sw, /const CACHE = 'ir-20261206song04'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

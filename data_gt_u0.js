@@ -423,7 +423,6 @@
     songs: {
       u01: {
         src: null, cutEnd: null, title: 'The a m s t Song',
-        cover: { src: FI + 'letters/team1_together.png', alt: 'Four friendly letter creatures: an apple a, a mangrove m, a sea snake s and a sea turtle t' },
         letters: ['a', 'm', 's', 't'],
         pics: {
           apple: { src: PICS.apple, alt: 'apple' }, mango: { src: PICS.mango, alt: 'mango' }, sun: { src: PICS.sun, alt: 'sun' },
@@ -439,7 +438,39 @@
         ],
         marks: () => null
       },
-      ...SONG2
+      ...SONG2,
+      u04: {
+        src: 'audio/songs/u04.mp3', cutEnd: null, title: 'Gee Says Guh',
+        letters: ['g', 'b', 'e', 'k'],
+        pics: {
+          goat: { src: 'img/f0pics/goat.webp', alt: 'goat' }, gift: { src: 'img/u2pics/gift.webp', alt: 'gift' },
+          bag: { src: 'foundation/img/objects/bag.jpg', alt: 'bag' }, bed: { src: 'foundation/img/objects/bed.jpg', alt: 'bed' },
+          egg: { src: 'img/f0pics/egg.webp', alt: 'egg' }, elephant: { src: 'foundation/img/story/allit-e-elephants.jpg', alt: 'elephant' },
+          kite: { src: 'img/u5_c_kite.webp', alt: 'kite' }, king: { src: 'img/u4pics/king.webp', alt: 'king' }
+        },
+        lyrics: [
+          { text: 'G says /g/! (/g/!)', at: 1.50, pics: [] },
+          { text: 'B says /b/! (/b/!)', at: 2.85, pics: [] },
+          { text: 'E says /e/! (/e/!)', at: 4.00, pics: [] },
+          { text: 'K says /k/! (/k/!)', at: 5.56, pics: [] },
+          { text: '/g/, /g/, goat! (/g/, /g/, goat!)', at: 6.70, pics: ['goat'] },
+          { text: '/g/, /g/, gift! (/g/, /g/, gift!)', at: 9.26, pics: ['gift'] },
+          { text: '/b/, /b/, bag! (/b/, /b/, bag!)', at: 11.74, pics: ['bag'] },
+          { text: '/b/, /b/, bed! (/b/, /b/, bed!)', at: 14.50, pics: ['bed'] },
+          { text: 'G says /g/! (/g/!)', at: 17.42, pics: [] },
+          { text: 'B says /b/! (/b/!)', at: 18.74, pics: [] },
+          { text: 'E says /e/! (/e/!)', at: 20.08, pics: [] },
+          { text: 'K says /k/! (/k/!)', at: 21.38, pics: [] },
+          { text: '/e/, /e/, egg! (/e/, /e/, egg!)', at: 22.60, pics: ['egg'] },
+          { text: '/e/, /e/, elephant! (/e/, /e/, elephant!)', at: 25.20, pics: ['elephant'] },
+          { text: '/k/, /k/, kite! (/k/, /k/, kite!)', at: 27.40, pics: ['kite'] },
+          { text: '/k/, /k/, king! (/k/, /k/, king!)', at: 30.00, pics: ['king'] },
+          { text: '/g/, /b/, /e/, /k/!', at: 33.08, pics: [] },
+          { text: 'Now you know them!', at: 35.42, pics: [] },
+          { text: 'Boom!', at: 37.10, pics: [] }
+        ],
+        marks: () => null
+      }
     },
     review: '#/u0/u01/practice',
     spoken: SPOKEN,
