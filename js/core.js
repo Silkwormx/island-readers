@@ -457,4 +457,23 @@
     const clip = (window.IR_GT_LINES && window.IR_GT_LINES['this one is still locked']) || 'audio/gt_this_one_is_still_locked.mp3';
     return Snd.play(clip, { manual: true });
   };
+  /* Dec 6 2026: the pill that used to say "Back to Trail" now names the unit
+     (or Foundations, or a review pack). The destination is unchanged. */
+  window.IR.backToLabel = function (place) {
+    if (place && typeof place === 'object') {
+      const pack = place.packName || place.reviewName;
+      if (pack) return 'Back to ' + pack;
+      if (place.kicker && Number(place.unit) === 0) return 'Back to ' + place.kicker;
+      if (place.unit != null) place = place.unit;
+    }
+    const s = String(place == null ? '' : place);
+    if (/foundation/i.test(s) || s === '0' || /^#\/u0(\/|$)/.test(s)) return 'Back to Foundations';
+    const m = /^#\/u(\d+)/.exec(s) || /^(?:unit\s*)?(\d+)$/i.exec(s);
+    if (m) return Number(m[1]) === 0 ? 'Back to Foundations' : 'Back to Unit ' + Number(m[1]);
+    if (/^#\/(island3|nk|review3)(\/|$)/.test(s) || s === '4') return 'Back to Unit 4';
+    if (/^#\/review5/.test(s)) return 'Back to Unit 5';
+    if (/review reef/i.test(s) || /^#\/(reef\d*|review-reef)/.test(s)) return 'Back to Review Reef';
+    if (s && s.charAt(0) !== '#') return 'Back to ' + s;
+    return 'Back to Unit';
+  };
 })();

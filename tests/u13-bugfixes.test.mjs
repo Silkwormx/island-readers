@@ -61,3 +61,30 @@ test('lesson cards show the whole picture; the odd last card stays card-sized on
   assert.match(css, /\.unitlanding \.ul-lessons\.ul-n7 \.ul-img\{height:auto;aspect-ratio:16\/9\}/);
   assert.doesNotMatch(css, /ul-card:last-child \.ul-img\{height:6\.4rem\}/);
 });
+
+test('the trail back pill names the unit, Foundations, or a review pack', () => {
+  assert.match(core, /IR\.backToLabel = function/);
+  const start = core.indexOf('window.IR.backToLabel = function');
+  const end = core.indexOf('};\n', start) + 2;
+  const IR = {};
+  eval(core.slice(start, end).replace('window.IR', 'IR'));
+  assert.equal(IR.backToLabel(13), 'Back to Unit 13');
+  assert.equal(IR.backToLabel('#/u13/u131/trail/2'), 'Back to Unit 13');
+  assert.equal(IR.backToLabel({ unit: 13 }), 'Back to Unit 13');
+  assert.equal(IR.backToLabel(0), 'Back to Foundations');
+  assert.equal(IR.backToLabel('#/foundation/letters/g1'), 'Back to Foundations');
+  assert.equal(IR.backToLabel({ unit: 0, kicker: 'Foundations' }), 'Back to Foundations');
+  assert.equal(IR.backToLabel('#/island3/foo'), 'Back to Unit 4');
+  assert.equal(IR.backToLabel('Review Reef'), 'Back to Review Reef');
+  assert.equal(IR.backToLabel({ packName: 'Silent e review' }), 'Back to Silent e review');
+  assert.match(gt, /isMap \? 'Back to Unit' : IR\.backToLabel\(T\)/);
+  assert.match(u11, /o\.view === 'map' \? 'Back to Unit' : IR\.backToLabel\(1\)/);
+  assert.match(read('js/screens.js'), /IR\.backToLabel\(up\)/);
+  assert.match(read('js/screens.js'), /IR\.backToLabel\(r\.n\)/);
+  assert.match(read('js/foundation/day1.js'), /IR\.backToLabel\(0\)/);
+  assert.doesNotMatch(gt, /'Back to Trail'/);
+  assert.doesNotMatch(u11, /'Back to Trail'/);
+  const css = read('u11trail.css');
+  assert.match(css, /\.u11t-unit\{white-space:nowrap\}/);
+  assert.match(css, /max-width:400px/);
+});

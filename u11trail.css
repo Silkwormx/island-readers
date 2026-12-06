@@ -764,3 +764,14 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11trail[data-view="buildword"] .u11t-build .u11t-pic,
   .gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:9rem!important;max-height:32vh}
 }
+
+/* Dec 6 2026: the stop's back pill says "Back to Unit 13" (or "Back to Foundations").
+   Keep the words on one line on a 360px phone, a little smaller so they do not wrap. */
+.u11t-unit{white-space:nowrap}
+@media (max-width:400px){
+  .u11t-unit{height:2.7rem;font-size:.95rem;padding:0 .55rem;gap:.22rem;max-width:calc(100vw - 1.25rem)}
+  .u11t-unit .ico{width:.8rem;height:.8rem}
+  .ll-day1 .pagenav .homebtn,.llstep .pagenav .homebtn,.screen .pagenav .homebtn.pageback{
+    white-space:nowrap;font-size:.95rem;padding:.15rem .55rem
+  }
+}

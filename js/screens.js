@@ -37,7 +37,7 @@
     if (typeof up !== 'string' || !up) return 'Back';
     /* Unit hubs are #/u1, #/u5, #/island3, and the like. Lesson trails are #/u1/u11. */
     if (/^#\/u\d+$/.test(up) || up === '#/island3' || up === '#/nk' || up === '#/foundation') return 'Back to Unit';
-    if (/^#\/u\d+\//.test(up) || /^#\/(island3|nk)\//.test(up) || /^#\/foundation\//.test(up)) return 'Back to Trail';
+    if (/^#\/u\d+\//.test(up) || /^#\/(island3|nk)\//.test(up) || /^#\/foundation\//.test(up)) return IR.backToLabel(up);
     return 'Back';
   }
   function backButton(up, label) {
@@ -3005,7 +3005,7 @@
     { n: 21, id: 'u21', href: '#/u21', test: (hs) => /^#\/u21(\/|$)/.test(hs) },
     { n: 22, id: 'u22', href: '#/u22', test: (hs) => /^#\/u22(\/|$)/.test(hs) }];
   /* IR-29: ONE return button, one place, one style. On every game and activity screen of Units 1 to 4 the way back to
-     the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Trail pill
+     the unit is the same pill: top left, white with a dark border, "Back to Unit" (same look as the Back to Unit N pill
      on the gem trail stops). The unit landing page keeps Home in that spot. Trail stops and lesson maps already use
      .u11t-unit (js/gemtrail.js), so they are skipped here. */
   IR.standardBack = function (hash) {
@@ -3015,7 +3015,7 @@
        return to the lesson trail, same as other trail games. */
     const lesson = /^#\/u(\d+)\/(u\d+)\/([a-z]+)$/.exec(hash);
     if (lesson && !/^(trail|practice|story|read)$/.test(lesson[3])) {
-      return { n: r.n, href: '#/u' + lesson[1] + '/' + lesson[2], label: 'Back to Trail' };
+      return { n: r.n, href: '#/u' + lesson[1] + '/' + lesson[2], label: IR.backToLabel(r.n) };
     }
     if (r.n <= 4) return { n: r.n, href: '#/u' + r.n, label: 'Back to Unit' };
     return null;

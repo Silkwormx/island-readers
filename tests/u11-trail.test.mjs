@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261206bug1'/);
+  assert.match(sw, /const CACHE = 'ir-20261206bug2'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -28,7 +28,7 @@ test('short a trail is wired and other units stay on the old route', () => {
 test('preview Next is one flag, and exits sit in the top corners', () => {
   assert.match(trail, /const PREVIEW_NEXT = true/);
   assert.match(trail, /Back to Unit/);
-  assert.match(trail, /Back to Trail/);
+  assert.match(trail, /IR\.backToLabel\(1\)/);
   assert.doesNotMatch(trail, /Leave this game\?/);
   assert.doesNotMatch(trail, /u11t-leave/);
   assert.match(css, /\.u11t-unit/);

@@ -438,17 +438,18 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const countEl = h('p', { class: 'qcount' }, o.count || '');
+    const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
-      'aria-label': o.unitLabel || (o.view === 'map' ? 'Back to Unit' : 'Back to Trail')
-    }, icon('back'), o.unitLabel || (o.view === 'map' ? 'Back to Unit' : 'Back to Trail'));
+      'aria-label': trailLab
+    }, icon('back'), trailLab);
     const home = h('button', { class: 'u11t-home', type: 'button', 'aria-label': 'Home' }, icon('home'), 'Home');
     const back = h('button', { class: 'ir-btn ir-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
     const repeat = h('button', { class: 'ir-btn ir-repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
     const forward = h('button', { class: 'ir-btn ir-forward', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
     let screen = null;
     function go(dest) {
-      /* Back to Unit / Trail leaves at once. Earned gems stay saved. */
+      /* Back to Unit / Back to Unit 1 leaves at once. Earned gems stay saved. */
       Snd.stop();
       clearTimeout(timer);
       location.hash = dest;
