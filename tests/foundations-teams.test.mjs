@@ -46,7 +46,7 @@ for (const L of teams) {
     L.story.forEach((p) => files.push(p.img));
     Object.values(L.pics).forEach((f) => files.push(f));
     files.push(L.theme.wide, L.theme.phone);
-    const liveSongs = { u02: 'Cowabunga', u04: 'Gee Says Guh', u05: 'Huff and Growl', u06: 'Jay Says Juh' };
+    const liveSongs = { u02: 'Cowabunga', u04: 'Gee Says Guh', u05: 'Huff and Growl', u06: 'Jay Says Juh', u07: 'Vee and Zee' };
     if (liveSongs[L.key]) {
       const sg = P.songs[L.key];
       assert.equal(sg.src, 'audio/songs/' + L.key + '.mp3');
