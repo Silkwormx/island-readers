@@ -50,7 +50,7 @@ test('Unit 10 pack: u101, u102 on the gem trail, every file present', () => {
 
 test('Unit 10 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u10\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261206zl4'/);
+  assert.match(sw, /const CACHE = 'ir-20261206song02'/);
   for (const f of ['data_gt_u10.js', 'img/u10-trail-wide.webp', 'img/u10-trail-phone.webp', 'img/u10-bell.webp', 'img/u10pics/chair.webp', 'img/u101-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
