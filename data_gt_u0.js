@@ -556,6 +556,40 @@
           { text: 'Take a bow!', at: 60.80, pics: [] }
         ],
         marks: () => null
+      },
+      u06: {
+        src: 'audio/songs/u06.mp3', cutEnd: null, title: 'Jay Says Juh',
+        letters: ['j', 'y', 'x', 'q'],
+        pics: {
+          box: { src: 'img/u6pics/boxes.webp', alt: 'box' },
+          fox: { src: 'foundation/img/objects/fox.jpg', alt: 'fox' },
+          jam: { src: 'foundation/img/objects/jam.jpg', alt: 'jam' },
+          jet: { src: 'foundation/img/objects/jet.jpg', alt: 'jet' },
+          queen: { src: 'img/f0pics/queen.webp', alt: 'queen' },
+          quilt: { src: 'img/f0pics/quilt.webp', alt: 'quilt' },
+          six: { src: 'foundation/img/objects/six.jpg', alt: 'six' },
+          yak: { src: 'foundation/img/objects/yak.jpg', alt: 'yak' },
+          yoyo: { src: 'img/f0pics/yo-yo.webp', alt: 'yo-yo' }
+        },
+        lyrics: [
+          { text: 'J says /j/! (/j/!)', at: 0.50, pics: [] },
+          { text: 'Y says /y/! (/y/!)', at: 3.92, pics: [] },
+          { text: 'X says /ks/! (/ks/!)', at: 7.70, pics: [] },
+          { text: 'Q says /kw/! (/kw/!)', at: 11.14, pics: [] },
+          { text: '/j/, /j/, jam! (/j/, /j/, jam!)', at: 15.50, pics: ['jam'] },
+          { text: '/j/, /j/, jet! (/j/, /j/, jet!)', at: 19.60, pics: ['jet'] },
+          { text: '/y/, /y/, yak! (/y/, /y/, yak!)', at: 22.00, pics: ['yak'] },
+          { text: '/y/, /y/, yo-yo! (/y/, /y/, yo-yo!)', at: 25.00, pics: ['yoyo'] },
+          { text: 'Fox! Hear the end? (/ks/!) fox, /ks/!', at: 27.80, pics: ['fox'] },
+          { text: 'Box! Hear the end? (/ks/!) box, /ks/!', at: 30.80, pics: ['box'] },
+          { text: 'Six! Hear the end? (/ks/!) six, /ks/!', at: 33.80, pics: ['six'] },
+          { text: '/kw/, /kw/, queen! (/kw/, /kw/, queen!)', at: 37.30, pics: ['queen'] },
+          { text: '/kw/, /kw/, quilt! (/kw/, /kw/, quilt!)', at: 41.80, pics: ['quilt'] },
+          { text: '/j/, /y/, /ks/, /kw/!', at: 44.70, pics: [] },
+          { text: 'Now you know them!', at: 46.58, pics: [] },
+          { text: 'Whoa-oh!', at: 48.50, pics: [] }
+        ],
+        marks: () => null
       }
     },
     review: '#/u0/u01/practice',
