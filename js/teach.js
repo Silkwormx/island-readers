@@ -94,6 +94,8 @@
       const ans = h('p', { class: 'teachans', hidden: true });
       const reveal = h('button', { class: 'btn big teachreveal', type: 'button' }, 'Reveal answer');
       const next = h('button', { class: 'btn big primary teachnext', type: 'button' }, 'Next', icon('next'));
+      /* Back sits opposite Next. Same step back as the lesson's own Back pill (ctx.goBack stops the sound first). */
+      const back = h('button', { class: 'btn big back teachback', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
       const clear = h('button', { class: 'teachclear', type: 'button' }, 'Clear scores');
       reveal.addEventListener('click', () => {
         const info = ctx._reveal;
@@ -107,13 +109,17 @@
         if (ctx._stepNext && ctx._stepNext()) return;
         ctx.finish();
       });
+      back.addEventListener('click', () => {
+        IR.Snd.stop();
+        if (ctx._stepBack) ctx._stepBack(); else if (ctx.goBack) ctx.goBack();
+      });
       clear.addEventListener('click', () => {
         saveTeams({ zip: 0, frill: 0 });
         screen.querySelectorAll('.teampip.zip').forEach((el) => { el.textContent = 'Zip 0'; });
         screen.querySelectorAll('.teampip.frill').forEach((el) => { el.textContent = 'Frill 0'; });
       });
       const bar = h('div', { class: 'teachbar', hidden: !on() },
-        reveal, next, ...(showScores() ? [teamButton('Zip', 'zip'), teamButton('Frill', 'frill'), clear] : []), ans);
+        ...((ctx.goBack || ctx._stepBack) ? [back] : []), reveal, next, ...(showScores() ? [teamButton('Zip', 'zip'), teamButton('Frill', 'frill'), clear] : []), ans);
       screen.append(bar);
       const prevSet = ctx.setNext.bind(ctx);
       ctx.setNext = function (fn) { ctx._stepNext = fn; prevSet(fn); };

@@ -57,10 +57,10 @@ test('home and Foundation sidebars use the dropdown and keep Continue', () => {
   assert.match(drop, /'aria-label': 'Close'/);
   assert.match(screens, /resetSideGroup\('home'\)/);
   assert.match(screens, /label: 'About Island Readers'/);
-  assert.match(screens, /'Trail Map and Placement Test'/);
+  assert.match(screens, /'Where to Start. Opens the trail map and the placement test.'/);
   assert.match(screens, /function openTrailMap/);
-  assert.match(screens, /label: 'Sight Word Practice'/);
-  assert.match(screens, /tab\('#\/find', 'Find It'/);
+  assert.match(screens, /label: 'Heart Words'/);
+  assert.match(screens, /tab\('#\/find', 'Search'/);
   assert.match(screens, /h\('b', null, 'Continue'\)/);
   const homeStart = screens.indexOf('function homeScreen()');
   const homeEnd = screens.indexOf('function gemScreen()');

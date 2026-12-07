@@ -51,12 +51,17 @@
 .screen.skyhome .homeside .hometabs .hometab[aria-expanded="true"]{outline:3px solid #2B2540;outline-offset:1px}
 .screen.skyhome .homeside .hometabs .hometab-ico,
 .screen.skyhome .homeside .hometabs .hometab-ico .ico{
-  display:flex;align-items:center;justify-content:center;flex:none;width:clamp(16px, 26%, 30px)!important;height:clamp(16px, 26%, 30px)!important;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  width:46%!important;height:46%!important;max-width:4.6rem;max-height:4.6rem;
+  color:unset;
 }
-.screen.skyhome .homeside .hometabs .hometab-ico svg{width:100%;height:100%}
-.screen.skyhome .homeside .hometabs .hometab-ico{color:#B8530F}
+.screen.skyhome .homeside .hometabs .hometab-ico svg,
+.screen.skyhome .homeside .hometabs .hometab-pic{
+  display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
+}
 .screen.skyhome .homeside .hometabs .hometab-name{
-  display:block;font-size:clamp(.7rem, 2.2vh, .84rem)!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  display:block;font-size:clamp(.62rem, 1.9vh, .8rem)!important;letter-spacing:0;line-height:1.15;
+  text-align:center;white-space:normal;max-width:100%;overflow-wrap:break-word;text-wrap:balance;
 }
 
 /* The About and Sight Words panels open over the whole sidebar, then close with the X. */
@@ -167,88 +172,151 @@
 }
 
 /* Sticky slim home header, Jump to unit, and Back to top.
-   Jump, the title, and the gear sit in one grid row so they never overlap the title or the About bar. */
+   The title is the main header. Jump and Teacher Materials are small matching
+   rounded rectangles in the top right, with the icon above two lines of text. */
 .screen.skyhome .mwrap > .hbanner,
 .screen.skyhome.ledges .mwrap > .hbanner{
   position:sticky!important;top:0;z-index:50;
   background:#FFF8E7!important;
   box-sizing:border-box;
   display:grid!important;
-  grid-template-columns:auto minmax(0, 1fr) auto;
+  grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr);
   align-items:center;
-  gap:.35rem .5rem;
-  padding:.5rem .55rem .4rem!important;
+  gap:.35rem .45rem;
+  padding:.45rem .55rem .4rem!important;
 }
-.screen.skyhome .homejump-btn{
-  box-sizing:border-box;
-  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
-  position:relative;left:auto;top:auto;transform:none;
-  justify-self:start;z-index:5;
-  min-height:2.75rem;padding:.28rem .7rem;
-  border:3px solid #7A5430;border-radius:999px;
-  background:#FFF8E7;color:#2B2540;box-shadow:0 3px 0 #7A5430;
-  font-family:Andika,sans-serif;font-weight:700;font-size:.92rem;line-height:1.1;
-  white-space:nowrap;cursor:pointer;
-}
-.screen.skyhome .homejump-btn .ico{width:1.15rem;height:1.15rem;flex:none}
-.screen.skyhome .homejump-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5430}
-.screen.skyhome .homejump-btn:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
-.screen.skyhome .homejump-short{display:none}
 .screen.skyhome .mwrap > .hbanner h1,
 .screen.skyhome.ledges .mwrap > .hbanner h1{
   flex:none!important;width:auto;max-width:100%;min-width:0;
   justify-self:center;grid-column:2;
-  font-size:clamp(1.45rem, 3.2vw, 2.2rem)!important;
+  font-size:clamp(2.2rem, 5vw, 3.2rem)!important;
+  line-height:1.05!important;
+  letter-spacing:.02em;
   white-space:nowrap;
 }
-.screen.skyhome .mwrap > .hbanner .grownwrap,
-.screen.skyhome.ledges .mwrap > .hbanner .grownwrap{
-  position:static!important;top:auto!important;right:auto!important;
+.screen.skyhome .home-corner{
+  grid-column:3;justify-self:end;z-index:5;
+  display:grid;grid-template-columns:4.55rem 4.55rem;align-items:stretch;
+  gap:.3rem;width:auto;min-width:0;
+}
+.screen.skyhome .home-corner > .homejump-btn,
+.screen.skyhome .home-corner > .grownwrap,
+.screen.skyhome.ledges .mwrap > .hbanner .home-corner > .grownwrap{
+  box-sizing:border-box;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;
+  position:static!important;left:auto;top:auto;right:auto;
   transform:none!important;margin:0!important;
-  justify-self:end;grid-column:3;
+  width:4.55rem!important;min-width:4.55rem!important;max-width:4.55rem!important;
+  height:3.9rem!important;min-height:3.9rem!important;max-height:3.9rem!important;
+  padding:.18rem .12rem .14rem!important;
+  border:3px solid #7A5430!important;border-radius:.8rem!important;
+  background:#FFF8E7!important;color:#2B2540!important;box-shadow:0 3px 0 #7A5430!important;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.7rem;line-height:1.05;
+  white-space:normal;text-align:center;overflow:hidden;cursor:pointer;
 }
-.screen.skyhome .homejump-btn{grid-column:1}
-@media (max-width:520px){
-  .screen.skyhome .homejump-full{display:none}
-  .screen.skyhome .homejump-short{display:inline}
-  .screen.skyhome .homejump-btn{min-width:2.75rem;padding:.28rem .55rem;font-size:.88rem}
+.screen.skyhome .home-corner .homejump-btn .ico,
+.screen.skyhome .home-corner .grownwrap .ico{
+  order:-1;width:1rem;height:1rem;flex:none;
 }
+.screen.skyhome .home-corner .homejump-lab,
+.screen.skyhome .home-corner .grownlab,
+.screen.skyhome.ledges .home-corner .grownlab{
+  display:block!important;flex:none;min-width:0;max-width:100%;
+  font-size:inherit!important;line-height:1.05;white-space:normal;
+  text-align:center;
+}
+.screen.skyhome .home-corner .homejump-lab span,
+.screen.skyhome .home-corner .grownlab br{display:block}
+.screen.skyhome .home-corner .grownlab-short{display:none}
+.screen.skyhome .home-corner > .homejump-btn:active,
+.screen.skyhome .home-corner > .grownwrap:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #7A5430!important}
+.screen.skyhome .home-corner > .homejump-btn:focus-visible,
+.screen.skyhome .home-corner > .grownwrap:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
 /* Once the map is scrolled, the header shrinks so more of the trail stays in view. */
 .screen.skyhome .mwrap > .hbanner.is-slim{
-  padding-top:.28rem!important;padding-bottom:.28rem!important;
+  padding-top:.22rem!important;padding-bottom:.2rem!important;
   box-shadow:0 2px 10px rgba(70,46,20,.14);
 }
 .screen.skyhome .mwrap > .hbanner.is-slim h1{
-  font-size:1.2rem!important;line-height:1.1!important;
+  font-size:clamp(1.7rem, 3.8vw, 2.35rem)!important;line-height:1.08!important;
 }
 .screen.skyhome .mwrap > .hbanner.is-slim h1::after{display:none}
-.screen.skyhome .mwrap > .hbanner.is-slim .homejump-btn{
-  min-height:2.4rem;padding:.18rem .62rem;font-size:.86rem;box-shadow:0 2px 0 #7A5430;
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .homejump-btn,
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .grownwrap,
+.screen.skyhome.ledges .mwrap > .hbanner.is-slim .home-corner > .grownwrap{
+  width:4.15rem!important;min-width:4.15rem!important;max-width:4.15rem!important;
+  height:3.35rem!important;min-height:3.35rem!important;max-height:3.35rem!important;
+  padding:.1rem .1rem .08rem!important;font-size:.64rem;box-shadow:0 2px 0 #7A5430!important;
 }
-.screen.skyhome .mwrap > .hbanner.is-slim .grownwrap{
-  min-height:0;padding:.18rem .42rem .18rem .36rem!important;
-  width:auto!important;height:auto!important;
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner{
+  grid-template-columns:4.15rem 4.15rem;gap:.26rem;
 }
-.screen.skyhome .mwrap > .hbanner.is-slim .grownlab{font-size:.72rem!important}
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner .homejump-btn .ico,
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner .grownwrap .ico{
+  width:.9rem;height:.9rem;
+}
+.screen.skyhome .mwrap > .hbanner.is-slim .home-corner .grownlab{font-size:inherit!important}
 @media (max-width:999px){
   .screen.skyhome.ledges .mwrap > .hbanner{
-    padding:.32rem .4rem .28rem!important;
+    padding:.3rem .4rem .26rem!important;
   }
   .screen.skyhome.ledges .mwrap > .hbanner.is-slim{
-    padding:.2rem .35rem!important;
+    padding:.16rem .32rem!important;
   }
-  .screen.skyhome.ledges .mwrap > .hbanner h1{font-size:1.22rem!important}
-  .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{font-size:1.08rem!important}
-  .screen.skyhome.ledges .mwrap > .hbanner .grownwrap{
-    width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;gap:0;
+  .screen.skyhome.ledges .mwrap > .hbanner h1{font-size:clamp(1.7rem, 5.6vw, 2.4rem)!important}
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{font-size:clamp(1.5rem, 4.8vw, 1.95rem)!important}
+}
+@media (max-width:700px){
+  .screen.skyhome .mwrap > .hbanner,
+  .screen.skyhome.ledges .mwrap > .hbanner{
+    grid-template-columns:minmax(0, 1fr) auto;
   }
-  .screen.skyhome.ledges .mwrap > .hbanner.is-slim .grownwrap{
-    width:38px;height:38px;min-width:38px;
+  .screen.skyhome .mwrap > .hbanner h1,
+  .screen.skyhome.ledges .mwrap > .hbanner h1{
+    grid-column:1;justify-self:start;text-align:left!important;
+    font-size:1.75rem!important;letter-spacing:.01em;padding-right:.2rem;
+  }
+  .screen.skyhome .mwrap > .hbanner h1::after{margin-left:0}
+  .screen.skyhome .home-corner{
+    grid-column:2;min-width:0;width:auto;gap:.22rem;
+    grid-template-columns:3.45rem 3.45rem;
+  }
+  .screen.skyhome .home-corner > .homejump-btn,
+  .screen.skyhome .home-corner > .grownwrap,
+  .screen.skyhome.ledges .mwrap > .hbanner .home-corner > .grownwrap{
+    width:3.45rem!important;min-width:3.45rem!important;max-width:3.45rem!important;
+    height:3.25rem!important;min-height:3.25rem!important;max-height:3.25rem!important;
+    padding:.1rem .08rem .08rem!important;font-size:.56rem;
+    border-width:2.5px!important;border-radius:.7rem!important;
+  }
+  .screen.skyhome .home-corner .homejump-btn .ico,
+  .screen.skyhome .home-corner .grownwrap .ico{
+    width:.85rem;height:.85rem;
+  }
+  .screen.skyhome .mwrap > .hbanner.is-slim h1,
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{
+    font-size:1.52rem!important;
+  }
+  .screen.skyhome .mwrap > .hbanner.is-slim .home-corner{
+    grid-template-columns:3.15rem 3.15rem;gap:.18rem;
+  }
+  .screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .homejump-btn,
+  .screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .grownwrap,
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim .home-corner > .grownwrap{
+    width:3.15rem!important;min-width:3.15rem!important;max-width:3.15rem!important;
+    height:2.95rem!important;min-height:2.95rem!important;max-height:2.95rem!important;
+    padding:.08rem .06rem!important;font-size:.52rem;
+    border-width:2.5px!important;
+  }
+  .screen.skyhome .mwrap > .hbanner.is-slim .home-corner .homejump-btn .ico,
+  .screen.skyhome .mwrap > .hbanner.is-slim .home-corner .grownwrap .ico{
+    width:.75rem;height:.75rem;
   }
 }
+
 .screen.skyhome .homejump-sheet{
   position:fixed;left:.6rem;right:.6rem;z-index:70;
-  top:3.8rem;max-height:calc(100vh - 4.6rem);max-height:calc(100dvh - 4.6rem);
+  top:4.2rem;max-height:calc(100vh - 5rem);max-height:calc(100dvh - 5rem);
   overflow:auto;box-sizing:border-box;
   background:#FFFDF8;border:3px solid #7A5430;border-radius:1.15rem;
   box-shadow:0 10px 28px rgba(70,46,20,.24);
@@ -257,7 +325,7 @@
   -webkit-overflow-scrolling:touch;
 }
 @media (min-width:1000px){
-  .screen.skyhome .homejump-sheet{top:4.4rem;max-height:calc(100vh - 5.2rem);max-height:calc(100dvh - 5.2rem)}
+  .screen.skyhome .homejump-sheet{top:5.15rem;max-height:calc(100vh - 6rem);max-height:calc(100dvh - 6rem)}
 }
 .screen.skyhome .homejump-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .45rem}
 .screen.skyhome .homejump-title{margin:0;font-size:1.15rem;font-weight:700;color:#2B2540;font-family:Andika,sans-serif}
