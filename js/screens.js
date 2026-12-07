@@ -837,8 +837,10 @@
       'aria-expanded': 'false',
       'aria-controls': 'homejump-sheet',
       'aria-label': 'Jump to unit'
-    }, icon('map'), h('span', { class: 'homejump-full' }, 'Jump to unit'), h('span', { class: 'homejump-short' }, 'Jump'));
-    const teacherBtn = IR.ui.gearButton({ label: 'Teacher Materials', short: 'Teacher' });
+    }, icon('map'), h('span', { class: 'homejump-lab' },
+      h('span', { class: 'homejump-l1' }, 'Jump to'),
+      h('span', { class: 'homejump-l2' }, 'unit')));
+    const teacherBtn = IR.ui.gearButton({ label: 'Teacher\nMaterials', ariaLabel: 'Teacher Materials' });
     const corner = h('div', { class: 'home-corner' }, jumpBtn, teacherBtn);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
