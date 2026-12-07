@@ -1021,13 +1021,8 @@
        ]
       },
       {
-       "text": "Frill gave a shout.",
-       "words": [
-        "Frill",
-        "gave",
-        "a",
-        "shout."
-       ]
+       "text": "Frill sits on a couch.",
+       "words": ["Frill", "sits", "on", "a", "couch."]
       }
      ],
      "heart": [],

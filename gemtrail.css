@@ -139,7 +139,8 @@
 .gt-chainfrom{display:flex;align-items:center;gap:.8rem;font:700 clamp(2.4rem,7vh,3.6rem)/1 Andika,sans-serif}
 .gt-arrow{color:var(--bell)}
 .gt-chainq{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;height:1.3em;border:4px dashed #C9B99A;border-radius:1rem;color:#C9B99A}
-.gt-sent{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.25rem}
+.gt-sent{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;column-gap:.33em;row-gap:.15em;gap:.15em .33em}
+.gt-blankwrap{display:inline-flex;align-items:flex-end;column-gap:0;flex:0 0 auto}
 .gt-blank{display:inline-block;min-width:4.2em;border-bottom:4px solid #2B2540;text-align:center}
 .gt-blank.is-in{color:#2E9E6B;border-color:#2E9E6B}
 .u11trail.gtrail[data-view="fill"] .u11t-card.u11t-picsent{width:min(100%,34rem)}
@@ -956,8 +957,8 @@
   flex-wrap:wrap;
   justify-content:center;
   align-items:flex-end;
-  column-gap:.28em;
-  row-gap:.12em;
+  column-gap:.33em;
+  row-gap:.15em;
   max-width:100%;
   white-space:normal
 }
@@ -1047,6 +1048,77 @@
 /* Dec 6: the bell ending names the lesson's sounds under "You rang every bell!" */
 .gt-endcard .gt-bellcheer .gt-canread{font-size:clamp(1.15rem,3.4vh,2rem);margin-top:.3rem}
 
+/* Dec 7 (IR-54): no scroll bar on any answer step, and nothing cut off in Build a word.
+   A tapped answer bounces, shakes or shows the "Yes." strip, which briefly made the card or the choice row taller than its box,
+   and overflow:auto drew a scroll bar for a moment. These steps are built to fit, so they clip instead of scrolling
+   (a small clip margin keeps the bounce and the glow from being shaved). */
+:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+  overflow:hidden;
+}
+@supports (overflow:clip){
+  :is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+    overflow:clip;overflow-clip-margin:.5rem;
+  }
+}
+:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) .u11t-stage > .u11t-card{
+  scrollbar-width:none;
+}
+/* Build a word on a short window: the picture gives up height first, then the tiles and slots get a little smaller, so every
+   tile (with its number badge under the letter) stays whole and the game stays centered. */
+.gtrail[data-view="buildword"] .u11t-stage > .u11t-card.u11t-build{justify-content:center}
+.gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:2.5rem!important;flex:1 1 0!important}
+.gtrail[data-view="buildword"] .u11t-choices{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media (max-height:700px){
+  .gtrail[data-view="buildword"] .u11t-choice{min-height:clamp(4.4rem,11vh,5.6rem)!important;padding-bottom:2.3rem!important;font-size:clamp(1.5rem,4.4vh,2.2rem)!important}
+  .gtrail[data-view="buildword"] .u11t-slot{min-width:clamp(2.2rem,6.5vh,3.4rem)!important;height:clamp(2.2rem,6.5vh,3.4rem)!important;font-size:clamp(1.2rem,4vh,2rem)!important}
+  .gtrail[data-view="buildword"] .u11t-ask{gap:.2rem}
+}
+/* The Read and choose picture and direction. */
+.gtrail[data-view="fill"] .gt-filldir{font-size:clamp(1rem,2.4vh,1.3rem)!important;margin:0!important}
+.gtrail[data-view="fill"] .gt-fillframe img{max-height:clamp(5rem,26vh,16rem);width:auto;max-width:100%;object-fit:contain}
+.gtrail .gt-askdir{font-size:clamp(.95rem,2.3vh,1.2rem)!important;margin:0 0 .15rem!important;color:#5c5648}
+/* Build a word: the answer tiles always sit side by side (they wrap if there are many), on phones too, so none is pushed below the fold. */
+:is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choices{flex-direction:row!important;flex-wrap:wrap;align-items:stretch;justify-content:center;width:100%;max-width:26rem;margin-inline:auto}
+:is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choice{flex:0 1 auto;max-width:48%}
+@media (max-width:700px){
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask .u11t-spk{width:3.2rem!important;height:3.2rem!important;min-width:3.2rem!important}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask .u11t-prompt{flex:1 1 auto!important;width:auto!important;text-align:left}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choice{min-width:4.2rem!important}
+}
+/* First letter sort and Sort on a short window: the letter tiles go side by side (and smaller) so none is cut off. */
+@media (max-height:700px) and (min-width:600px){
+  .gtrail .gt-bins{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))!important;width:min(100%,44rem)!important}
+  .gtrail .ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:auto!important;justify-self:stretch!important;width:auto!important}
+}
+@media (max-height:700px){
+  .gtrail .gt-bin{min-height:clamp(4.4rem,12vh,5.4rem)!important}
+  .gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem,17vh)}
+}
+@media (max-height:700px){
+  :is(.u11trail,.gtrail) .u11t-picsent .u11t-bigpic{max-height:22vh!important;width:auto!important}
+}
+/* Foundations letter tiles are single letters, so all of them fit in one row on a phone too. */
+.gtrail .ft-bins{grid-template-columns:repeat(auto-fit,minmax(4.2rem,1fr))!important;width:min(100%,30rem)!important}
+.gtrail .ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:auto!important;justify-self:stretch!important;width:auto!important}
+@media (max-width:700px){ .gtrail .ft-bins{gap:.4rem} .gtrail .ft-bins .gt-bin{font-size:clamp(1.8rem,9vw,2.4rem)} }
+@media (max-height:640px){ .gtrail[data-view="fsort"] .u11t-ask .u11t-spk{width:3.4rem!important;height:3.4rem!important;min-width:3.4rem!important} }
+
+/* Dec 7 (IR-54): Unit 1.1 Picture and sentence. The older card rule (.u11trail:not(...) .u11t-card, overflow:auto) was more specific than the
+   clip rule above, so the card still scrolled by 10 to 24px at 1280x560 and 1280x800. Clip it, and let the picture give up height first
+   so the sentence and all three choices always fit. */
+:is(.gtrail,.u11trail)[data-view][data-view]:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="chain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"]) .u11t-stage > .u11t-card{
+  overflow:hidden;
+}
+@supports (overflow:clip){
+  :is(.gtrail,.u11trail)[data-view][data-view]:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="chain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"]) .u11t-stage > .u11t-card{
+    overflow:clip;overflow-clip-margin:.5rem;
+  }
+}
+.u11trail[data-view="picsent"] .u11t-card.u11t-picsent .u11t-pic.u11t-bigpic,
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent .u11t-pic.u11t-bigpic{
+  flex:0 1 auto!important;min-height:4.5rem!important;width:auto;max-width:100%;object-fit:contain
+}
 /* Keep 3 choices in one row at every size, including phones. Shrink to fit. No side scroll bar. */
 .gtrail .u11t-choices,
 .u11trail .u11t-choices,

@@ -970,14 +970,8 @@
        ]
       },
       {
-       "text": "We row as a team.",
-       "words": [
-        "We",
-        "row",
-        "as",
-        "a",
-        "team."
-       ]
+       "text": "Frill has a pillow.",
+       "words": ["Frill", "has", "a", "pillow."]
       },
       {
        "text": "The rowboat glides past a crow.",
@@ -1481,17 +1475,8 @@
      ],
      "sentences": [
       {
-       "text": "She set it up high on a shelf.",
-       "words": [
-        "She",
-        "set",
-        "it",
-        "up",
-        "high",
-        "on",
-        "a",
-        "shelf."
-       ]
+       "text": "The pie is on a high shelf.",
+       "words": ["The", "pie", "is", "on", "a", "high", "shelf."]
       },
       {
        "text": "That night, Zip tried to sneak a bite.",
@@ -1507,14 +1492,8 @@
        ]
       },
       {
-       "text": "It tipped left, then right.",
-       "words": [
-        "It",
-        "tipped",
-        "left,",
-        "then",
-        "right."
-       ]
+       "text": "Frill has a tie.",
+       "words": ["Frill", "has", "a", "tie."]
       },
       {
        "text": "They split the pie.",

@@ -1338,7 +1338,7 @@
             hit(w === item.answer, b);
           });
           return h('div', { class: 'u11t-card u11t-picsent' }, frame,
-            h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'u11t-blank' }, '\u00a0'), wordNode(item.after)),
+            h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'gt-blankwrap' }, h('span', { class: 'u11t-blank' }, '\u00a0')), wordNode(item.after)),
             row, status);
         }
       });
@@ -1358,7 +1358,7 @@
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.answer, b));
           return h('div', { class: 'u11t-card u11t-picsent' }, picNode(item.pic, 'u11t-pic u11t-bigpic'),
-            h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'u11t-blank' }, '\u00a0'), wordNode(item.after)),
+            h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'gt-blankwrap' }, h('span', { class: 'u11t-blank' }, '\u00a0')), wordNode(item.after)),
             row, status);
         }
       });
@@ -1864,7 +1864,7 @@
         });
       });
       const prompt = item.blank
-        ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'u11t-blank' }, '\u00a0'))
+        ? h('p', { class: 'u11t-sent' }, wordNode(item.line), h('span', { class: 'gt-blankwrap' }, h('span', { class: 'u11t-blank' }, '\u00a0')))
         : h('p', { class: 'u11t-line' }, wordNode(item.line));
       view.stage.innerHTML = '';
       view.stage.append(h('div', { class: 'u11-build', 'data-step': String(step) },

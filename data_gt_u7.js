@@ -65,7 +65,7 @@
       sortPrompt: 'Read the word. How many parts?',
       sort: [{ word: 'sunset', bin: '2' }, { word: 'sun', bin: '1' }, { word: 'bathtub', bin: '2' }, { word: 'tub', bin: '1' }, { word: 'hotdog', bin: '2' }, { word: 'dog', bin: '1' }, { word: 'laptop', bin: '2' }, { word: 'top', bin: '1' }],
       fishLabel: 'is two small words', fishYes: ['sunset', 'bathtub', 'hotdog', 'sandbox', 'laptop', 'cobweb'], fishNo: ['sun', 'bath', 'dog', 'box', 'top', 'web'],
-      sentences: [sent('The catfish is in the bathtub.'), sent('I got one hotdog.'), sent('Zip runs uphill to the hilltop.'), sent('Frill has a red backpack.')],
+      sentences: [sent('The catfish is in the pond.'), sent('I got one hotdog.'), sent('Zip runs uphill to the hilltop.'), sent('Frill has a red backpack.')],
       heart: [{ w: 'one' }, { w: 'two' }],
       newWords: ['sandcrab', 'sandcrabs', 'eggshells'],
       pics: pickPics(['sunset', 'bathtub', 'hotdog', 'sandbox', 'backpack', 'laptop', 'cobweb', 'catfish', 'eggshell']),
