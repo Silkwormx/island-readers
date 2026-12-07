@@ -371,7 +371,7 @@
       const pic = h('img', { class: 'panel', alt: '' });
       const sent = h('p', { class: 'sentence' });
       const label = h('p', { class: 'small story-say' });
-      const pageAudio = () => 'audio/' + L.key + '_s_' + (p + 1) + '.mp3';
+      const pageAudio = () => (pages[p] && pages[p].audio) || ('audio/' + L.key + '_s_' + (p + 1) + '.mp3');
       function show() {
         const pg = pages[p];
         pic.src = pg.img; sent.innerHTML = '';

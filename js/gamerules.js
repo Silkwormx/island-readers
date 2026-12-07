@@ -138,6 +138,37 @@
   IR.readPage = function (src) {
     return IR.startPageAudio(() => IR.Snd.play(src));
   };
+  /* Story pages must show the whole picture, all the text and the controls on one screen, with no scrolling (Justine, Dec 7).
+     The picture shrinks first to the room the text leaves; the text only gets smaller if even a small picture cannot fit. */
+  IR.fitStoryPage = function (root) {
+    const book = root && root.querySelector('.u11t-book');
+    if (!book) return;
+    const img = book.querySelector('.u11t-scene');
+    const text = book.querySelector('.u11t-line');
+    if (!img || !text) return;
+    const MIN_IMG = 90, MIN_FONT = 22;
+    let busy = false;
+    const fit = () => {
+      if (busy || !book.isConnected || !book.clientHeight) return;
+      busy = true;
+      img.style.maxHeight = ''; text.style.fontSize = '';
+      const gap = 8;
+      let avail = book.clientHeight - text.offsetHeight - gap;
+      if (img.offsetHeight > avail) img.style.maxHeight = Math.max(MIN_IMG, avail) + 'px';
+      let size = parseFloat(getComputedStyle(text).fontSize), guard = 0;
+      while (book.scrollHeight > book.clientHeight + 1 && size > MIN_FONT && guard++ < 12) {
+        size = Math.max(MIN_FONT, size * 0.94); text.style.fontSize = size + 'px';
+        avail = book.clientHeight - text.offsetHeight - gap;
+        img.style.maxHeight = Math.max(MIN_IMG, avail) + 'px';
+      }
+      busy = false;
+    };
+    fit();
+    img.addEventListener('load', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(book);
+    else window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  };
   IR.pinStoryNav = function (onBack) {
     const nav = document.querySelector('.lesson-nav');
     if (!nav) return;

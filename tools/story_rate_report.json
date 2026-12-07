@@ -1,0 +1,592 @@
+{
+ "changed": [
+  {
+   "src": "audio/u01_s_4.mp3",
+   "text": "Sam sat. Tam sat. Mats, mats, mats!",
+   "was": 1.464
+  },
+  {
+   "src": "audio/u02_s_2.mp3",
+   "text": "Tim taps a tin pan. Tap, tap, tap!",
+   "was": 1.984
+  },
+  {
+   "src": "audio/u02_s_3.mp3",
+   "text": "Nan fans Pam. Fan, fan, fan!",
+   "was": 1.532
+  },
+  {
+   "src": "audio/u02_s_4.mp3",
+   "text": "Pam naps. Tim naps. Nan naps!",
+   "was": 1.629
+  },
+  {
+   "src": "audio/u03_s_2.mp3",
+   "text": "Mom pats the pup. Pat, pat!",
+   "was": 1.989
+  },
+  {
+   "src": "audio/u03_s_4.mp3",
+   "text": "Up, pup, up! It is fun!",
+   "was": 2.118
+  },
+  {
+   "src": "audio/u05_s_4.mp3",
+   "text": "The rat hops and runs. Run, rat, run!",
+   "was": 1.903
+  },
+  {
+   "src": "audio/u07_s_2.mp3",
+   "text": "Zip! Zap! The van zigzags up a hill.",
+   "was": 2.29
+  },
+  {
+   "src": "audio/u101n_s_3.mp3",
+   "text": "\"That hare is fast,\" said Zip. Frill had a plan. \"We can share.\"",
+   "was": 2.418
+  },
+  {
+   "src": "audio/u102n_s_6.mp3",
+   "text": "The bear got the prize. Zip clapped so hard, his moss beard fell off.",
+   "was": 2.319
+  },
+  {
+   "src": "audio/u111n_s_2.mp3",
+   "text": "\"Who brings the mail on this trail?\" says Zip. \"A snail,\" says Frill.",
+   "was": 2.378
+  },
+  {
+   "src": "audio/u112n_s_4.mp3",
+   "text": "\"We need that key,\" says Zip. Frill holds up a peach. \"Deal?\"",
+   "was": 2.364
+  },
+  {
+   "src": "audio/u122n_s_2.mp3",
+   "text": "Zip rows so fast that the boat spins.",
+   "was": 2.272
+  },
+  {
+   "src": "audio/u122n_s_3.mp3",
+   "text": "\"Slow it!\" says Frill. \"We row as a team.\"",
+   "was": 2.3
+  },
+  {
+   "src": "audio/u132_s_2a.mp3",
+   "text": "\"Three, two, one!\" Zoom!",
+   "was": 1.862
+  },
+  {
+   "src": "audio/u151_s_6.mp3",
+   "text": "\"The mud did not spoil it,\" said Frill. \"Good job, boat!\"",
+   "was": 2.319
+  },
+  {
+   "src": "audio/u162_s_6.mp3",
+   "text": "\"This new stew is the best!\" she said.",
+   "was": 2.402
+  },
+  {
+   "src": "audio/u171_s_2.mp3",
+   "text": "\"We can dance on this ice!\" said Frill.",
+   "was": 2.433
+  },
+  {
+   "src": "audio/u171_s_4.mp3",
+   "text": "Mice raced and slid twice.",
+   "was": 1.868
+  },
+  {
+   "src": "audio/u171_s_5.mp3",
+   "text": "Zip spent ten cents on a slice of rice.",
+   "was": 2.426
+  },
+  {
+   "src": "audio/u171_s_6.mp3",
+   "text": "\"This is a nice place!\" said Frill.",
+   "was": 2.307
+  },
+  {
+   "src": "audio/u172_s_2.mp3",
+   "text": "\"That gem is huge!\" said Zip.",
+   "was": 2.047
+  },
+  {
+   "src": "audio/u172_s_4.mp3",
+   "text": "The cage came open. The gem fell.",
+   "was": 2.418
+  },
+  {
+   "src": "audio/u172_s_6.mp3",
+   "text": "\"What a strange age!\" said Frill.",
+   "was": 2.05
+  },
+  {
+   "src": "audio/u181_s_3.mp3",
+   "text": "Zip knocked on the crate. Knock, knock!",
+   "was": 2.208
+  },
+  {
+   "src": "audio/u182_s_4.mp3",
+   "text": "\"Climb!\" said Frill, and she held up her thumb.",
+   "was": 2.396
+  },
+  {
+   "src": "audio/u192_s_5.mp3",
+   "text": "Zip thanked the gull kindly.",
+   "was": 2.411
+  },
+  {
+   "src": "audio/u201_s_2.mp3",
+   "text": "Zip hopped, skipped, and flipped.",
+   "was": 1.795
+  },
+  {
+   "src": "audio/u201_s_4.mp3",
+   "text": "\"Hop to the biggest stone!\" said Frill.",
+   "was": 2.408
+  },
+  {
+   "src": "audio/u223_s_2.mp3",
+   "text": "Zip got a drum. Frill got a horn.",
+   "was": 2.439
+  },
+  {
+   "src": "audio/u51g_s_1.mp3",
+   "text": "Zip made a red cape.",
+   "was": 2.36
+  },
+  {
+   "src": "audio/u51g_s_2.mp3",
+   "text": "\"I can glide!\" said Zip.",
+   "was": 2.128
+  },
+  {
+   "src": "audio/u51g_s_3.mp3",
+   "text": "Zip runs up the hill. Zip jumps!",
+   "was": 2.087
+  },
+  {
+   "src": "audio/u51g_s_4.mp3",
+   "text": "Zip did not glide. Splat! Zip lands on a cake.",
+   "was": 2.134
+  },
+  {
+   "src": "audio/u51g_s_5.mp3",
+   "text": "Frill made that cake. Frill gasps.",
+   "was": 1.916
+  },
+  {
+   "src": "audio/u51g_s_7.mp3",
+   "text": "Frill smiles. Frill takes a bite. \"Yum! This cake is fine,\" said Frill.",
+   "was": 2.294
+  },
+  {
+   "src": "audio/u51g_s_8.mp3",
+   "text": "Then Zip naps in his cape. The end.",
+   "was": 2.36
+  },
+  {
+   "src": "audio/u53g_s_1.mp3",
+   "text": "Frill has a pink glove.",
+   "was": 2.331
+  },
+  {
+   "src": "audio/u53g_s_2.mp3",
+   "text": "Flap, flap! A dove lands on the glove.",
+   "was": 2.367
+  },
+  {
+   "src": "audio/u53g_s_5.mp3",
+   "text": "\"Come back!\" said Frill. \"I love that glove!\"",
+   "was": 2.334
+  },
+  {
+   "src": "audio/u53g_s_6.mp3",
+   "text": "Zip has some cake. \"Come and have some!\" said Zip.",
+   "was": 2.323
+  },
+  {
+   "src": "audio/u61_s_3.mp3",
+   "text": "Six crabs pop up from the sand!",
+   "was": 2.229
+  },
+  {
+   "src": "audio/u61_s_6.mp3",
+   "text": "Zip and Frill dash past the shells and rocks.",
+   "was": 2.398
+  },
+  {
+   "src": "audio/u61_s_7.mp3",
+   "text": "Frill spots six red claws in a log.",
+   "was": 2.242
+  },
+  {
+   "src": "audio/u61_s_8.mp3",
+   "text": "Zip pokes the log. The crabs pinch Zip! Zip yelps.",
+   "was": 2.293
+  },
+  {
+   "src": "audio/u61_s_9.mp3",
+   "text": "Frill has a plan. Frill sets out snacks for the crabs.",
+   "was": 2.202
+  },
+  {
+   "src": "audio/u62_s_4.mp3",
+   "text": "The kite zipped and flipped past the green bell.",
+   "was": 2.411
+  },
+  {
+   "src": "audio/u62_s_5.mp3",
+   "text": "Snap! The string popped.",
+   "was": 1.934
+  },
+  {
+   "src": "audio/u63n_s_4.mp3",
+   "text": "Zzz, went the crab. Zzz.",
+   "was": 1.312
+  },
+  {
+   "src": "audio/u63n_s_6.mp3",
+   "text": "\"Zip, stop yelling,\" said Frill. \"The crab is resting.\"",
+   "was": 2.371
+  },
+  {
+   "src": "audio/u71_s_2.mp3",
+   "text": "Zip digs up one big egg. Frill digs up two!",
+   "was": 2.364
+  },
+  {
+   "src": "audio/u71_s_3.mp3",
+   "text": "Crack! The eggshells split. Up pop the sandcrabs.",
+   "was": 2.267
+  },
+  {
+   "src": "audio/u73_s_3.mp3",
+   "text": "Zip and Frill hop in. Go, Bo, go!",
+   "was": 2.172
+  },
+  {
+   "src": "audio/u81_s_1.mp3",
+   "text": "Zip has an itch on his back. Scratch!",
+   "was": 2.419
+  },
+  {
+   "src": "audio/u81_s_6.mp3",
+   "text": "Zip grins. Would you scratch Frill next? Zip asks.",
+   "was": 1.826
+  },
+  {
+   "src": "audio/u82_s_3.mp3",
+   "text": "The fudge melts. It slips off the edge of the ledge!",
+   "was": 2.428
+  },
+  {
+   "src": "audio/u82_s_4.mp3",
+   "text": "Plop! The fudge lands on a hedge by the bridge.",
+   "was": 2.416
+  },
+  {
+   "src": "audio/u94n_s_5.mp3",
+   "text": "The bird dipped in. Splash! It got wet, but no worm.",
+   "was": 2.154
+  },
+  {
+   "src": "audio/gt_pink_pigs_pop_purple_pies.mp3",
+   "text": "Pink pigs pop purple pies!",
+   "was": 2.192
+  },
+  {
+   "src": "audio/gt_pandas_pack_pink_presents.mp3",
+   "text": "Pandas pack pink presents!",
+   "was": 2.288
+  },
+  {
+   "src": "audio/gt_five_funny_fish_flip_fast_fins.mp3",
+   "text": "Five funny fish flip fast fins!",
+   "was": 2.272
+  },
+  {
+   "src": "audio/gt_frogs_flip_flapjacks_fast.mp3",
+   "text": "Frogs flip flapjacks fast!",
+   "was": 1.72
+  },
+  {
+   "src": "audio/gt_nine_neat_newts_nap_near_nests.mp3",
+   "text": "Nine neat newts nap near nests!",
+   "was": 1.954
+  },
+  {
+   "src": "audio/gt_dogs_dig_deep_damp_dirt.mp3",
+   "text": "Dogs dig deep damp dirt!",
+   "was": 2.021
+  },
+  {
+   "src": "audio/gt_crabs_clap_cute_colorful_claws.mp3",
+   "text": "Crabs clap cute colorful claws!",
+   "was": 2.229
+  },
+  {
+   "src": "audio/gt_cats_cook_carrot_cake.mp3",
+   "text": "Cats cook carrot cake!",
+   "was": 2.315
+  },
+  {
+   "src": "audio/gt_goats_gulp_green_grapes.mp3",
+   "text": "Goats gulp green grapes!",
+   "was": 2.191
+  },
+  {
+   "src": "audio/gt_bears_bounce_big_blue_balls.mp3",
+   "text": "Bears bounce big blue balls!",
+   "was": 1.915
+  },
+  {
+   "src": "audio/gt_koalas_kiss_kittens.mp3",
+   "text": "Koalas kiss kittens!",
+   "was": 2.383
+  },
+  {
+   "src": "audio/gt_robins_race_round_red_rocks.mp3",
+   "text": "Robins race round red rocks!",
+   "was": 2.135
+  },
+  {
+   "src": "audio/gt_lazy_lions_lounge_on_logs.mp3",
+   "text": "Lazy lions lounge on logs!",
+   "was": 2.01
+  },
+  {
+   "src": "audio/gt_worms_wear_wild_wigs.mp3",
+   "text": "Worms wear wild wigs!",
+   "was": 1.787
+  },
+  {
+   "src": "audio/gt_yaks_yank_yummy_yams.mp3",
+   "text": "Yaks yank yummy yams!",
+   "was": 1.992
+  },
+  {
+   "src": "audio/gt_yaks_yawn_in_yellow_yarn.mp3",
+   "text": "Yaks yawn in yellow yarn!",
+   "was": 2.411
+  },
+  {
+   "src": "audio/gt_a_fox_fixes_six_boxes.mp3",
+   "text": "A fox fixes six boxes!",
+   "was": 2.411
+  },
+  {
+   "src": "audio/gt_a_fox_and_an_ox_mix_six_snacks.mp3",
+   "text": "A fox and an ox mix six snacks!",
+   "was": 2.274
+  },
+  {
+   "src": "audio/gt_a_quail_quietly_quilts.mp3",
+   "text": "A quail quietly quilts!",
+   "was": 2.186
+  },
+  {
+   "src": "audio/gt_the_queen_quacks_quickly.mp3",
+   "text": "The queen quacks quickly!",
+   "was": 2.325
+  },
+  {
+   "src": "audio/gt_zip_zap_a_bee_zigzags.mp3",
+   "text": "Zip! Zap! A bee zigzags!",
+   "was": 1.921
+  },
+  {
+   "src": "audio/u11_s_6.mp3",
+   "text": "Pam taps Sam. Sam naps!",
+   "was": 2.341
+  },
+  {
+   "src": "audio/u22_s_2.mp3",
+   "text": "Tap, tap, tap! Frill can drum.",
+   "was": 2.315
+  },
+  {
+   "src": "audio/u132_s_2.mp3",
+   "text": "\"Three, two, one!\" Zoom! The ship shot up past the roof of the barn.",
+   "was": 2.309
+  },
+  {
+   "src": "audio/u141_s_3.mp3",
+   "text": "\"Stop, hawk!\" yelled Zip. Frill let out a big yawn. \"I can fix this,\" she said.",
+   "was": 2.337
+  },
+  {
+   "src": "audio/u142_s_5.mp3",
+   "text": "Frill got a long thread. She cut the bread with the thread. Snip, snip!",
+   "was": 2.422
+  },
+  {
+   "src": "audio/gt_who_fans_pam.mp3",
+   "text": "Who fans Pam?",
+   "was": 2.56
+  },
+  {
+   "src": "audio/gt_what_did_zip_make.mp3",
+   "text": "What did Zip make?",
+   "was": 3.117
+  },
+  {
+   "src": "audio/gt_what_did_zip_poke.mp3",
+   "text": "What did Zip poke?",
+   "was": 3.157
+  },
+  {
+   "src": "audio/gt_what_made_the_stink.mp3",
+   "text": "What made the stink?",
+   "was": 3.257
+  },
+  {
+   "src": "audio/gt_what_did_frill_have.mp3",
+   "text": "What did Frill have?",
+   "was": 3.264
+  },
+  {
+   "src": "audio/gt_what_flips_up.mp3",
+   "text": "What flips up?",
+   "was": 2.907
+  },
+  {
+   "src": "audio/gt_what_did_frill_light.mp3",
+   "text": "What did Frill light?",
+   "was": 3.258
+  }
+ ],
+ "slow_left_alone": [
+  {
+   "src": "audio/fs_run_rat_run_7c148.mp3",
+   "text": "run rat run",
+   "sps": 1.869
+  },
+  {
+   "src": "audio/fs_sam_pats_pam_0a08f.mp3",
+   "text": "sam pats pam",
+   "sps": 2.336
+  },
+  {
+   "src": "audio/u11n_mat_map_man.mp3",
+   "text": "Mat. Map. Man.",
+   "sps": 1.316
+  },
+  {
+   "src": "audio/u11n_sat_sap_sam.mp3",
+   "text": "Sat. Sap. Sam.",
+   "sps": 0.994
+  },
+  {
+   "src": "audio/u11n_tap_tap_pan.mp3",
+   "text": "Tap. Tap. Pan.",
+   "sps": 1.532
+  },
+  {
+   "src": "audio/u11n_pam_sat_sam_sat.mp3",
+   "text": "Pam sat. Sam sat.",
+   "sps": 1.553
+  },
+  {
+   "src": "audio/u11n_i_am_sam.mp3",
+   "text": "I am Sam.",
+   "sps": 2.102
+  },
+  {
+   "src": "audio/u11n_sam_sat_pam_sat.mp3",
+   "text": "Sam sat. Pam sat.",
+   "sps": 1.469
+  },
+  {
+   "src": "audio/u11n_i_am_pam.mp3",
+   "text": "I am Pam.",
+   "sps": 2.041
+  },
+  {
+   "src": "audio/u11n_i_tap_a_fan.mp3",
+   "text": "I tap a fan.",
+   "sps": 2.352
+  },
+  {
+   "src": "audio/u11n_a_man_sat.mp3",
+   "text": "A man sat.",
+   "sps": 2.217
+  },
+  {
+   "src": "audio/u11n_i_tap_a_pan.mp3",
+   "text": "I tap a pan.",
+   "sps": 2.281
+  },
+  {
+   "src": "audio/u11n_pat_sat_pam_sat.mp3",
+   "text": "Pat sat. Pam sat.",
+   "sps": 1.695
+  },
+  {
+   "src": "audio/u11n_what_does_sam_tap.mp3",
+   "text": "What does Sam tap?",
+   "sps": 3.127
+  },
+  {
+   "src": "audio/u11n_what_does_pam_tap.mp3",
+   "text": "What does Pam tap?",
+   "sps": 3.082
+  }
+ ],
+ "ask_lines_slow": [
+  "audio/gt_tim_taps_a_tin_pan.mp3",
+  "audio/gt_nan_fans_pam.mp3",
+  "audio/gt_mom_pats_the_pup.mp3",
+  "audio/gt_the_pup_sits_in_a_pot.mp3",
+  "audio/gt_ben_is_in_bed.mp3",
+  "audio/gt_a_big_bug_is_in_the_bed_on_ben.mp3",
+  "audio/gt_ben_and_the_bug_sit_in_the_sun_fun.mp3",
+  "audio/gt_a_hen_got_a_red_wig.mp3",
+  "audio/gt_the_wind_lifts_the_wig.mp3",
+  "audio/gt_the_wig_lands_on_a_big_rat.mp3",
+  "audio/gt_a_yak_got_a_big_box.mp3",
+  "audio/gt_is_it_jam_yes_it_is_six_jams.mp3",
+  "audio/gt_yum_the_fox_and_the_yak_get_jam_on_a_quilt.mp3",
+  "audio/gt_viv_the_vet_has_a_big_van.mp3",
+  "audio/gt_zip_zap_the_van_zigzags_up_a_hill.mp3",
+  "audio/gt_a_yak_a_fox_and_a_hen_get_in_the_van.mp3",
+  "audio/gt_sam_sat_at_a_mat.mp3",
+  "audio/gt_tam_sat_at_a_mat.mp3",
+  "audio/gt_mats_mats_mats.mp3",
+  "audio/gt_zip_made_a_red_cape.mp3",
+  "audio/gt_zip_did_not_glide_splat_zip_lands_on_a_cake.mp3",
+  "audio/gt_the_dove_grabs_the_glove_and_zips_up_to_a_branch.mp3",
+  "audio/gt_zip_has_some_cake.mp3",
+  "audio/gt_the_crabs_grab_the_boxes_and_run.mp3",
+  "audio/gt_zip_pokes_the_log_the_crabs_pinch_zip_zip_yelps.mp3",
+  "audio/gt_the_kite_drifted_and_landed_on_the_sand.mp3",
+  "audio/gt_zip_is_bumping_the_bell_clunk_the_crab_is_still_resting.mp3",
+  "audio/gt_zip_and_frill_dig_in_the_sandbox_at_sunset.mp3",
+  "audio/gt_at_the_hilltop_the_sandcrabs_hop_into_a_backpack.mp3",
+  "audio/gt_in_a_flash_the_rabbit_grabs_the_muffin_and_dashes_to_the_cac.mp3",
+  "audio/gt_bo_is_a_pilot_bo_has_a_big_tin_jet.mp3",
+  "audio/gt_bo_hands_them_many_tulips.mp3",
+  "audio/gt_the_big_orange_bell_hung_on_a_long_branch.mp3",
+  "audio/gt_frill_swings_up_on_a_long_string.mp3",
+  "audio/gt_frill_digs_out_a_duck_honk_honk.mp3",
+  "audio/gt_out_hops_a_skunk_zip_and_frill_jump_back.mp3",
+  "audio/gt_flap_flap_the_flag_is_up_on_the_cliff.mp3",
+  "audio/gt_zip_slips_on_a_slug_plop.mp3",
+  "audio/gt_grab_the_crab_has_the_drum.mp3",
+  "audio/gt_frill_did_not_get_mad_frill_had_a_grin.mp3",
+  "audio/gt_stop_zip_a_big_slug_is_on_the_step.mp3",
+  "audio/gt_the_slug_is_snug_on_a_stem.mp3",
+  "audio/gt_dad_sat_on_the_cot.mp3",
+  "audio/gt_the_cat_can_tip_the_pot.mp3",
+  "audio/gt_the_hen_ran_to_the_pen.mp3",
+  "audio/gt_hop_the_bug_hid_in_a_red_cup.mp3",
+  "audio/gt_the_bell_sat_on_the_hill.mp3",
+  "audio/gt_the_pup_got_the_doll.mp3",
+  "audio/gt_zip_and_frill_get_on_a_ship.mp3",
+  "audio/gt_then_a_big_fish_flips_up_smash.mp3",
+  "audio/gt_quack_a_duck_pecks_at_the_sack.mp3",
+  "audio/gt_the_duck_grabs_the_sock_and_runs_back_to_the_pond.mp3",
+  "audio/gt_the_raft_went_on_the_pond_drip_drip_drip.mp3",
+  "audio/gt_frill_lit_the_lamp_they_sat_on_a_log_and_had_a_plum.mp3"
+ ]
+}

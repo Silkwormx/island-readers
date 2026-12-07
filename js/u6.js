@@ -341,7 +341,7 @@
       const pic = h('img', { class: 'panel', alt: '' });
       const sent = h('p', { class: 'sentence' });
       const label = h('p', { class: 'small' });
-      const pageAudio = () => 'audio/' + L.key + '_s_' + (p + 1) + '.mp3';
+      const pageAudio = () => (pages[p] && pages[p].audio) || ('audio/' + L.key + '_s_' + (p + 1) + '.mp3');
       const replay = speakerBtn(() => Snd.play(pageAudio()), 'Hear this page'); replay.classList.add('huge');
       function show() {
         pic.src = pages[p].img; sent.textContent = pages[p].text;

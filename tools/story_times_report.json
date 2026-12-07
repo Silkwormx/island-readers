@@ -1,0 +1,86 @@
+{
+ "audio/fs_at_a_mat_7a4d7.mp3": {
+  "estimated": true,
+  "extra": 3,
+  "heard": "i'm sorry i'm sorry i'm sorry",
+  "match": 0.0,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "at a mat",
+  "text": "at a mat"
+ },
+ "audio/fs_meg_and_ken_dig_fb4f5.mp3": {
+  "estimated": true,
+  "extra": 7,
+  "heard": "megan ken dig thank you for watching thanks for watching",
+  "match": 0.5,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "meg and ken dig",
+  "text": "meg and ken dig"
+ },
+ "audio/u01_s_4.mp3": {
+  "estimated": true,
+  "extra": 0,
+  "heard": "matt's mats nats",
+  "match": 0.14,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "u01 p4",
+  "text": "Sam sat. Tam sat. Mats, mats, mats!"
+ },
+ "audio/u102n_s_1.mp3": {
+  "dropped_timings": true,
+  "extra": 2,
+  "heard": "it was the best the best beard of the year contest it was the best the",
+  "match": 0.6,
+  "ref": "u102 p1",
+  "text": "It was the Best Beard of the Year contest. Zip did not have a beard."
+ },
+ "audio/u11n_sat_sap_sam.mp3": {
+  "estimated": true,
+  "extra": 0,
+  "heard": "saturday sap sam",
+  "match": 0.67,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "Sat. Sap. Sam.",
+  "text": "Sat. Sap. Sam."
+ },
+ "audio/u122_s_5.mp3": {
+  "dropped_timings": true,
+  "extra": 5,
+  "heard": "they own a slow plan frill can sew a patch they tip the boat",
+  "match": 0.78,
+  "ref": "u122 p5",
+  "text": "They own a slow plan. They patch the hole."
+ },
+ "audio/u123_s_6.mp3": {
+  "dropped_timings": true,
+  "extra": 3,
+  "heard": "zip and frill eat the pie the tin was up at a great height",
+  "match": 0.82,
+  "ref": "u123 p6",
+  "text": "Zip and Frill eat the pie. The tin is up high."
+ },
+ "audio/u201_s_5.mp3": {
+  "dropped_timings": true,
+  "extra": 0,
+  "heard": "zip jumped but he slipped and got ",
+  "match": 0.7,
+  "ref": "u201 p5",
+  "text": "Zip jumped, but he slipped and got wetter and wetter."
+ },
+ "audio/u22_s_5.mp3": {
+  "dropped_timings": true,
+  "extra": 0,
+  "heard": "frill had a grin",
+  "match": 0.44,
+  "ref": "u22 p5",
+  "text": "Frill did not get mad. Frill had a grin."
+ },
+ "audio/u63_s_12.mp3": {
+  "dropped_timings": true,
+  "extra": 1,
+  "heard": "ringing the bell ding it rings you",
+  "match": 0.75,
+  "ref": "u63 p12",
+  "text": "Zip is ringing the bell. Ding! It rings."
+ }
+}

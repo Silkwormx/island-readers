@@ -4375,3 +4375,8 @@ html:not(.teacher-controls) .teacher-controls{display:none!important}
 @keyframes irSlideRise{0%{transform:translateY(12px);opacity:.4}100%{transform:none;opacity:1}}
 @keyframes irTimeBounce{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.slide-img.fx-pop,.slide-img.fx-rise,.slide-reveal.on,.slide-tool.slide-timer.done{animation:none}}
+
+/* Read-along word highlight (js/wordhl.js). Background only, so the text never moves or reflows. */
+.irw-on{background-color:#ffe38a;box-shadow:0 0 0 .08em #ffe38a;border-radius:.18em;transition:background-color .06s linear}
+::highlight(irword){background-color:#ffe38a;color:inherit}
+@media (prefers-reduced-motion:reduce){.irw-on{transition:none}}

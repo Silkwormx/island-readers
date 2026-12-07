@@ -184,6 +184,11 @@
   function lineKey(text) {
     return String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  /* The sentence read after a story question is answered: its own clip at the direction pace (data_ask_lines.js), else the line clip. */
+  function sayAnswer(text) {
+    const c = window.IR_ASK_LINES && IR_ASK_LINES[lineKey(text)];
+    return c ? Snd.play(c) : sayText(text);
+  }
   /* Last resort for a line with no recording: say the words one by one. A word with no clip is skipped (Snd.seq used to stop there and leave the rest silent). */
   function seqSoft(files) {
     Snd.stop(); const id = Snd.id;
@@ -1875,6 +1880,7 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         scene,
         h('p', { class: 'u11t-line' }, wordNode(page.line))));
+      if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
       view.setReplay(() => { Snd.stop(); return sayText(page.line); });
       /* Play once on the next frames so the tap that opened this page cannot
          unlock a second copy of the same clip (that sounded like an echo). */
@@ -1920,14 +1926,14 @@
               const at = (i - pages.length) + 3;
               ask.splice(Math.min(ask.length, at), 0, Object.assign({}, q));
             }
-            whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
+            whenDone(sayAnswer(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
             return;
           }
           locked = true;
           b.classList.add('right');
           status.textContent = q.line;
           if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
-          goAfterRight(view, () => { i++; show(); }, sayText(q.line));
+          goAfterRight(view, () => { i++; show(); }, sayAnswer(q.line));
         }
         const spk = h('button', { class: 'u11t-spk', type: 'button', 'aria-label': 'Hear the question' }, icon('speaker'));
         spk.addEventListener('click', () => sayText(q.q));
