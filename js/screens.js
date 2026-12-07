@@ -88,7 +88,9 @@
     const headerH = header ? header.getBoundingClientRect().height : 0;
     const portBox = port.getBoundingClientRect();
     const stopBox = stop.getBoundingClientRect();
-    const offset = Math.max(28, Math.round(headerH + 28));
+    const headerBox = header && header.getBoundingClientRect();
+    const headerCovers = !!(headerBox && headerBox.bottom > portBox.top + 1);
+    const offset = Math.max(28, Math.round((headerCovers ? headerH : 0) + 28));
     const next = port.scrollTop + (stopBox.top - portBox.top) - offset;
     const max = Math.max(0, port.scrollHeight - port.clientHeight);
     const top = Math.max(0, Math.min(max, Math.round(next)));
@@ -153,45 +155,48 @@
     requestAnimationFrame(restore);
     setTimeout(restore, 300);
 
-    let slimTick = 0;
+    let scrollTick = 0;
     function syncChrome() {
+      if (banner.isConnected) scr.style.setProperty('--home-head', banner.offsetHeight + 'px');
       const port = homeScrollPort(trail);
-      if (!port || !banner.isConnected) return;
-      const y = port.scrollTop || 0;
-      const wasSlim = banner.classList.contains('is-slim');
-      banner.classList.toggle('is-slim', y > 16);
+      const slot = trail.closest('.bellslot');
+      const y = Math.max(port && port.scrollTop || 0, slot && slot.scrollTop || 0, scr.scrollTop || 0);
       if (y > 160) toTop.removeAttribute('hidden');
       else toTop.setAttribute('hidden', '');
       const side = scr.querySelector('.homeside');
       if (side && window.matchMedia('(min-width:1000px)').matches) {
         side.style.setProperty('--side-top', banner.offsetHeight + 'px');
       }
-      /* After the bar slims, scroll again so the island stays just under the shorter header. */
-      if (!userMoved && target !== null && banner.classList.contains('is-slim') !== wasSlim) {
-        restore();
-      }
     }
-    function bindPort() {
-      const port = homeScrollPort(trail);
-      if (!port || port._irHomeJump) return port;
+    function bindOne(port) {
+      if (!port || port._irHomeJump) return;
       port._irHomeJump = true;
       port.addEventListener('scroll', () => {
         if (Date.now() < quietUntil) { syncChrome(); return; }
         userMoved = true;
-        if (slimTick) return;
-        slimTick = requestAnimationFrame(() => { slimTick = 0; syncChrome(); });
+        if (scrollTick) return;
+        scrollTick = requestAnimationFrame(() => { scrollTick = 0; syncChrome(); });
       }, { passive: true });
-      return port;
+    }
+    function bindPort() {
+      bindOne(trail.closest('.bellslot'));
+      bindOne(homeScrollPort(trail));
+      bindOne(scr);
     }
     bindPort();
     trail.addEventListener('ir-trail-laid', bindPort);
     window.addEventListener('resize', () => { bindPort(); syncChrome(); });
     toTop.addEventListener('click', () => {
-      const port = homeScrollPort(trail);
-      if (!port) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce && typeof port.scrollTo === 'function') port.scrollTo({ top: 0, behavior: 'smooth' });
-      else port.scrollTop = 0;
+      const zero = (el) => {
+        if (!el) return;
+        if (!reduce && typeof el.scrollTo === 'function') el.scrollTo({ top: 0, behavior: 'smooth' });
+        else el.scrollTop = 0;
+      };
+      zero(trail.closest('.bellslot'));
+      zero(homeScrollPort(trail));
+      zero(scr);
+      zero(document.scrollingElement);
     });
     syncChrome();
     window.addEventListener('hashchange', () => { document.removeEventListener('keydown', onKey); }, { once: true });
