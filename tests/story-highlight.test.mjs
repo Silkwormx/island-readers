@@ -16,7 +16,7 @@ test('read-along highlight is wired into the app, the service worker and the aud
   assert.ok(html.indexOf('js/wordhl.js') > html.indexOf('js/core.js'), 'wordhl.js loads after core.js');
   assert.ok(html.indexOf('data_story_splits.js') > html.indexOf('data_gt_u22.js'), 'splits load after the story data');
   ['./js/wordhl.js', './data_story_splits.js', './audio/story-times.json'].forEach((f) => assert.ok(sw.includes('"' + f + '"'), f + ' is in the service worker list'));
-  assert.match(sw, /const CACHE = 'ir-20261207hl7'/);
+  assert.match(sw, /const CACHE = 'ir-20261207hf1'/);
   assert.match(core, /IR\.Hl\.start\(src, a,/);
   assert.match(core, /IR\.Hl\.stop\(\)/);
   assert.match(read('styles.css'), /\.irw-on\{background-color:#ffe38a/);
