@@ -2394,13 +2394,16 @@
     if (!stop) { map(app, L); return; }
     const beats = stop.beats || [stop.id];
     let b = 0;
+    /* Teacher Back from the gem screen replays the stop's last step. The gem is already saved, so finishing it again
+       only shows "Gem safe" (celebrate() adds a gem only when it is not in the pouch yet). */
+    const replayLast = () => { b = Math.max(0, beats.length - 1); if (PLAY[beats[b]]) PLAY[beats[b]](ctx); else map(app, L); };
     const ctx = {
       app: app, L: L, si: si,
       next() {
         b++;
-        if (b >= beats.length) celebrate(app, L, si);
+        if (b >= beats.length) celebrate(app, L, si, undefined, replayLast);
         else if (PLAY[beats[b]]) PLAY[beats[b]](ctx);
-        else celebrate(app, L, si);
+        else celebrate(app, L, si, undefined, replayLast);
       },
       prev() {
         if (b > 0) { b--; if (PLAY[beats[b]]) PLAY[beats[b]](ctx); }
@@ -2461,7 +2464,7 @@
   }
   function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
-  function celebrate(app, L, si, xo) {
+  function celebrate(app, L, si, xo, goBack) {
     const T = themeOf(L);
     const gems = gemsOf(L);
     const fresh = xo ? !!xo.fresh : gems.indexOf(si) < 0;
@@ -2475,7 +2478,7 @@
       if (fresh && sitting() >= SITTING && !PREVIEW_NEXT) { location.hash = base(L) + '/trail/bye'; return; }
       location.hash = base(L);
     };
-    const view = shell(app, L, { title: fresh ? 'You got a gem!' : 'Gem safe', view: 'gem', confirm: false, count: gemLabel(gems), onNext: after, onBack: after });
+    const view = shell(app, L, { title: fresh ? 'You got a gem!' : 'Gem safe', view: 'gem', confirm: false, count: gemLabel(gems), onNext: after, onBack: goBack || after });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch is-big' });
     GEMS.forEach((g, i) => {
       const got = gems.indexOf(i) >= 0 && (i !== si || !fresh || reduced());

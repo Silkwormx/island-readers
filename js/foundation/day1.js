@@ -131,6 +131,7 @@
       ? h('header', { class: 'uA-top llbar' }, topNav, h('h1', { class: 'uA-title' }, title), roundEl)
       : h('header', { class: 'lesson-top ll1top' }, topNav, bar);
     let nextH = null;
+    let backH = null;
     const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next' }, 'Next', icon('next'));
     const repeatBtn = h('button', { class: 'btn big ll1repeat', type: 'button', 'aria-label': 'Repeat' }, icon('replay'), 'Repeat');
     const nav = h('div', { class: 'lesson-nav' }, repeatBtn, nextBtn);
@@ -138,7 +139,7 @@
       header,
       isGame ? null : roundEl,
       instr, stage,
-      isGame ? nav : h('div', { class: 'll1foot' }, bar));
+      isGame ? nav : h('div', { class: 'll1foot' }, bar, IR.stepBackBtn ? IR.stepBackBtn(() => ctx.goBack()) : null));
     const ctx = {
       scr: scr,
       stage: stage,
@@ -167,6 +168,9 @@
         say(text);
       },
       setNext(fn) { nextH = fn; },
+      setBack(fn) { backH = fn; },
+      /* Teacher Back: the previous round (the game registers it), or the page this game was opened from. */
+      goBack() { clearWait(); Snd.stop(); if (backH && backH()) return; location.hash = back; },
       goNext() { clearWait(); Snd.stop(); if (nextH && nextH()) return; },
       badge(label, again) {
         ctx.progress(1);
@@ -217,7 +221,7 @@
     });
     if (isGame) {
       nextBtn.addEventListener('click', () => ctx.goNext());
-      const navApi = IR.simpleNav(nav, nextBtn, () => { clearWait(); Snd.stop(); location.hash = back; });
+      const navApi = IR.simpleNav(nav, nextBtn, () => { clearWait(); Snd.stop(); location.hash = back; }, undefined, ctx);
       const keep = navApi.label;
       navApi.label = function (t) {
         keep(t && String(t).trim() ? t : 'Next');
@@ -253,7 +257,7 @@
     const named = { a: false, m: false };
     function bump() {
       ctx.progress((need.a + need.m + (named.a ? 1 : 0) + (named.m ? 1 : 0)) / 8);
-      if (named.a && named.m && need.a >= 3 && need.m >= 3) setTimeout(() => go('meet'), 400);
+      if (named.a && named.m && need.a >= 3 && need.m >= 3) later(() => go('meet'), 400);
     }
     const one = (id, sound) => {
       named[id] = true;
@@ -282,7 +286,9 @@
       { id: 'm', sound: '/m/', name: 'em' }
     ];
     let i = which === 'm' ? 1 : 0;
+    let mtok = 0;
     function show() {
+      const my = ++mtok;
       if (i >= letters.length) { go('link'); return; }
       const L = letters[i];
       let taps = 0;
@@ -299,7 +305,7 @@
           if (taps < 3) return;
           yes();
           i += 1;
-          setTimeout(show, 350);
+          later(() => { if (my === mtok) show(); }, 350);
         }
       }, L.id));
       ctx.stage.innerHTML = '';
@@ -310,10 +316,12 @@
           h('p', null, 'My sound is ' + L.sound),
           h('div', { class: 'll1taps' }, ...circles))));
     }
+    ctx.setBack(() => { mtok += 1; if (i > 0) { i = Math.min(i, letters.length - 1) - 1; show(); return true; } return false; });
     show();
   }
 
   function link(ctx) {
+    ctx.setBack(() => { go('meet'); return true; });
     ctx.progress(0.7);
     ctx.setInstr('Tap a, then m. They link arms.');
     let at = 0;
@@ -334,6 +342,7 @@
   }
 
   function lessonBadge(ctx) {
+    ctx.setBack(() => { go('link'); return true; });
     ctx.progress(1);
     ctx.setInstr('');
     ctx.stage.append(h('div', { class: 'll1celebrate' },
@@ -798,6 +807,7 @@
       ctx.badge('Count the Sounds', 'count');
       return true;
     });
+    ctx.setBack(() => { token += 1; if (i > 0) { i -= 1; show(); return true; } return false; });
     show();
   }
 

@@ -4375,3 +4375,36 @@ html:not(.teacher-controls) .teacher-controls{display:none!important}
 @keyframes irSlideRise{0%{transform:translateY(12px);opacity:.4}100%{transform:none;opacity:1}}
 @keyframes irTimeBounce{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.slide-img.fx-pop,.slide-img.fx-rise,.slide-reveal.on,.slide-tool.slide-timer.done{animation:none}}
+
+/* Dec 7 2026: Back in Teacher mode and the demo (IR.canStepBack, js/core.js). One Back pill sits opposite Next on every lesson step,
+   game, story page and trail stop, and Left arrow clicks it. Student mode (future) drops html.ir-can-back, so Back disappears there. */
+html:not(.ir-can-back) .stepback,
+html:not(.ir-can-back) .storyback,
+html:not(.ir-can-back) .teachback{display:none!important}
+.lesson-nav:has(.storyback) .stepback{display:none!important}
+.lesson-nav .stepback{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:0 0 auto;margin:0;min-width:6.5rem;min-height:2.5rem;padding:.25rem .8rem;
+  background:#fff;color:var(--ink,#2b2540);border:3px solid var(--ink,#2b2540);border-radius:999px;box-shadow:0 3px 0 var(--ink,#2b2540);font-family:Andika,sans-serif;font-weight:700;font-size:1rem;line-height:1;cursor:pointer}
+.lesson-nav .stepback .ico{width:1.1rem;height:1.1rem}
+.lesson-nav .stepback:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink,#2b2540)}
+.lesson-nav.simple .stepback{margin-left:.2rem}
+.ll-day1 .lesson-nav .stepback,.llstep .lesson-nav .stepback{min-height:44px;min-width:44px}
+@media (max-width:480px){.lesson-nav.simple .stepback{min-width:0;padding:.25rem .6rem}}
+html.teach .u5step .lesson-nav .stepback,
+html.teach .u5step.lessonscreen:has(.hearts) .lesson-nav .stepback,
+html.teach .u5step.lessonscreen:has(.listenmode) .lesson-nav .stepback{display:none!important}
+.teachbar .teachback{min-height:64px;font-size:28px;padding:8px 18px}
+/* Gem trails already carry a Back pill beside Repeat and Next. It was hidden (one return button rule); now it shows whenever Back is allowed. */
+html.ir-can-back .u11trail .u11t-nav .ir-back,
+html.ir-can-back .screen.has-stdback:not(:has(.activity.story)) .lesson-nav.u11t-nav .ir-back{display:inline-flex!important}
+/* The paged Foundations screens (introduction, kid lessons, lesson steps, team check, letter story). */
+.llnav .stepback,.llkidnav .stepback{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:56px;min-width:9rem;margin-right:.8rem;padding:.4rem 1.2rem;
+  background:#fff;color:var(--ink,#2b2540);border:4px solid var(--ink,#2b2540);border-radius:999px;box-shadow:0 5px 0 var(--ink,#2b2540);font-family:Andika,sans-serif;font-weight:700;font-size:1.25rem;cursor:pointer}
+.fs-lesson .llnav .btn.stepback{background:#fff;color:var(--ink,#2b2540);border-color:var(--ink,#2b2540);box-shadow:0 5px 0 var(--ink,#2b2540)}
+.llnav .stepback .ico,.llkidnav .stepback .ico{width:1.3rem;height:1.3rem}
+/* Teacher Back on a trail stop: a clear dark-outlined pill (Repeat and Next stay quiet), 44px tall for the board. */
+html.ir-can-back .gtrail .u11t-nav .ir-back,
+html.ir-can-back .u11trail .u11t-nav .ir-back{height:44px;min-height:44px;min-width:5.2rem;padding:.05rem .9rem;border:2px solid #2b2540;background:#fff;color:#2b2540;font-size:.95rem;box-shadow:none}
+html.ir-can-back .gtrail .u11t-nav .ir-back .ico,
+html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
+/* The ng intro keeps its own Back and Next pair in the stage, so the footer Back would only repeat it. */
+.lessonscreen:has(.intro-actions .btn.back) .lesson-nav .stepback{display:none!important}
