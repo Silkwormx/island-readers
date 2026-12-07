@@ -161,6 +161,7 @@
       const port = homeScrollPort(trail);
       const slot = trail.closest('.bellslot');
       const y = Math.max(port && port.scrollTop || 0, slot && slot.scrollTop || 0, scr.scrollTop || 0);
+      if (slot) slot.classList.toggle('is-scrolled', (slot.scrollTop || 0) > 0);
       if (y > 160) toTop.removeAttribute('hidden');
       else toTop.setAttribute('hidden', '');
       const side = scr.querySelector('.homeside');
