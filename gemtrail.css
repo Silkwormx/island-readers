@@ -132,8 +132,8 @@
 .gt-slot2{min-width:7rem!important;padding:0 .5rem}
 .u11t-slot.is-in{border-style:solid;border-color:#2B2540;background:#fff}
 .u11t-slots.done .u11t-slot{border-color:#2E9E6B;background:#E5F6EC}
-.gt-bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;width:min(100%,26rem)}
-.gt-bin{min-height:5rem;font-size:2.4rem}
+.gt-bins{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:.4rem;width:100%;max-width:100%;overflow:hidden}
+.gt-bin{min-height:4.4rem;font-size:clamp(1.15rem,4.6vw,2.2rem);flex:1 1 0;min-width:0;max-width:none}
 .gt-sortword{margin:0;font:700 clamp(3rem,10vh,5rem)/1 Andika,sans-serif;color:#2B2540}
 .gt-sortcard{width:min(100%,30rem)}
 .gt-chainfrom{display:flex;align-items:center;gap:.8rem;font:700 clamp(2.4rem,7vh,3.6rem)/1 Andika,sans-serif}
@@ -1007,3 +1007,167 @@
 .gtrail .gt-picchoice.gt-saying{box-shadow:0 0 0 4px var(--bell),0 4px 0 var(--bellDark);transform:translateY(-2px)}
 /* Dec 6: the bell ending names the lesson's sounds under "You rang every bell!" */
 .gt-endcard .gt-bellcheer .gt-canread{font-size:clamp(1.15rem,3.4vh,2rem);margin-top:.3rem}
+
+/* Keep 3 choices in one row at every size, including phones. Shrink to fit. No side scroll bar. */
+.gtrail .u11t-choices,
+.u11trail .u11t-choices,
+.gtrail .gt-bins,
+.u11trail .gt-bins{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:center;
+  align-items:stretch;
+  width:100%;
+  max-width:100%;
+  gap:.35rem;
+  overflow:hidden;
+}
+.gtrail .u11t-choice,
+.u11trail .u11t-choice,
+.gtrail .gt-bin,
+.u11trail .gt-bin{
+  flex:1 1 0!important;
+  min-width:0!important;
+  max-width:none;
+  overflow:visible;
+}
+.gtrail .gt-saywords{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:.45rem .8rem;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:.35rem .2rem;
+  background:#FBF6E8;
+  border-radius:.8rem;
+  overflow:hidden;
+}
+.gtrail .gt-sayword,
+.gtrail .gt-chip.gt-sayword{
+  font:700 clamp(1.7rem,7vw,3.2rem)/1.15 Andika,sans-serif;
+  color:#2B2540;
+  background:transparent;
+  border:3px solid transparent;
+  border-radius:.7rem;
+  padding:.15rem .45rem;
+  min-height:0;
+}
+.gtrail .gt-sayword.is-on{
+  border-color:#C95A10;
+  background:#FFF4E5;
+  box-shadow:0 0 0 3px rgba(201,90,16,.2);
+}
+.gtrail .gt-sortwordbtn{
+  display:block;
+  width:auto;
+  margin:0 auto;
+  padding:.15rem .4rem;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  font:inherit;
+  color:inherit;
+}
+.gtrail .gt-sortwordbtn:focus-visible{outline:3px solid #C95A10;border-radius:.5rem}
+.gtrail .gt-changebox{
+  display:inline-block;
+  padding:0 .12em;
+  margin:0 .02em;
+  border:3px solid #C95A10;
+  border-radius:.35rem;
+  background:#FFF4E5;
+  line-height:1.05;
+}
+.gtrail .gt-changeend{
+  display:inline-block;
+  width:1.15em;
+  height:.28em;
+  min-width:1.15em;
+  padding:0;
+  margin:0 0 0 .12em;
+  border:0;
+  border-bottom:6px solid #C95A10;
+  border-radius:2px;
+  background:#FFD7A8;
+  vertical-align:baseline;
+}
+.gtrail .gt-changefrom.is-flash .gt-changebox,
+.gtrail .gt-changefrom.is-flash .gt-changeend,
+.gtrail .gt-changebox.is-demo{
+  animation:gtChangeFlash 1s ease 2;
+}
+@keyframes gtChangeFlash{
+  0%,100%{background:#FFF4E5;box-shadow:none}
+  50%{background:#FFD7A8;box-shadow:0 0 0 4px rgba(201,90,16,.25)}
+}
+.gtrail[data-view="concept"] .u11t-card,
+.gtrail[data-view="sort"] .u11t-card,
+.gtrail[data-view="chain"] .u11t-card{overflow:hidden}
+.gtrail[data-view="sort"] .u11t-choices,
+.gtrail[data-view="chain"] .u11t-choices,
+.gtrail[data-view="hear"] .u11t-choices,
+.gtrail[data-view="fill"] .u11t-choices,
+.gtrail[data-view="pa-beats"] .u11t-yn,
+.gtrail .gt-beatrow{flex-wrap:nowrap!important;overflow:hidden}
+@media (max-width: 520px){
+  .gtrail .gt-bin,
+  .gtrail .u11t-choice,
+  .u11trail .gt-bin,
+  .u11trail .u11t-choice{font-size:clamp(1.05rem,4.8vw,1.55rem)!important;padding-left:.15rem!important;padding-right:.15rem!important}
+  .gtrail .u11t-choice .irnum,
+  .gtrail .gt-bin .irnum{transform:none!important}
+}
+
+.u6step .gt-saywords,.u6-saywords{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;font:700 2.2rem/1.15 Andika,sans-serif;background:#FBF6E8;border-radius:.8rem;padding:.35rem .6rem}
+.u6step .gt-sayword{border:3px solid transparent;border-radius:.6rem;padding:.1rem .4rem}
+.u6step .gt-sayword.is-on{border-color:#C95A10;background:#FFF4E5}
+
+/* Sort: keep the prompt fully visible, and keep number badges under the labels. */
+.gtrail[data-view="sort"] .u11t-card,
+.gtrail[data-view="sort"] .gt-sortcard{
+  gap:.35rem;
+  overflow:hidden;
+  justify-content:flex-start;
+}
+.gtrail[data-view="sort"] .u11t-prompt{
+  position:relative;
+  z-index:2;
+  flex:none;
+  max-width:100%;
+  margin:0;
+  padding:.15rem .4rem;
+  background:#FBF6E8;
+}
+.gtrail[data-view="sort"] .gt-sortwordbtn{
+  position:relative;
+  z-index:1;
+  margin:.1rem auto;
+  padding:.15rem .8rem .25rem;
+  background:#fff;
+  border:3px solid #2B2540;
+  border-radius:1rem;
+}
+.gtrail[data-view="sort"] .gt-sortword,
+.gtrail[data-view="sort"] .u11t-sortword{
+  font-size:clamp(2rem,6.5vh,3.4rem)!important;
+  line-height:1.1;
+}
+.gtrail[data-view="sort"] .gt-bin,
+.gtrail[data-view="chain"] .u11t-choice,
+.gtrail[data-view="hear"] .u11t-choice{
+  min-height:6.8rem!important;
+  overflow:visible!important;
+  justify-content:center;
+}
+.gtrail .gt-bin > span:not(.irnum){
+  line-height:1.15;
+  padding-bottom:.06em;
+}
+
+/* Keep the sort word card clear of the three choice bins. */
+.gtrail[data-view="sort"] .gt-sortwordbtn{margin-bottom:1.1rem!important;z-index:1}
+.gtrail[data-view="sort"] .gt-bins{margin-top:.15rem;position:relative;z-index:2}

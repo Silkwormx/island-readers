@@ -208,7 +208,13 @@
         h('p', { class: 'bigprompt' }, 'This is ' + ex.base + '. Listen: ' + ex.word + '.'),
         h('p', { class: 'bigword' }, colorEnd(ex.base), ' + ?'),
         h('button', { class: 'btn big primary', type: 'button', onclick: () => round() }, 'Your turn', icon('next'))));
-      Snd.seq([W(ex.base), W(ex.word)], 280);
+      const shown = h('p', { class: 'gt-saywords u6-saywords' },
+        h('span', { class: 'gt-sayword is-on', id: 'u6ex-a' }, colorEnd(ex.base)),
+        h('span', { class: 'gt-sayword', id: 'u6ex-b' }, colorEnd(ex.word)));
+      st.querySelector('.activity').append(shown);
+      Snd.seq([W(ex.base), W(ex.word)], 700).then(() => {
+        const b = document.getElementById('u6ex-b'); if (b) b.classList.add('is-on');
+      });
     }
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); st.innerHTML = '';
@@ -216,7 +222,10 @@
       ctx.setInstr('Pick the ending that makes this word.', 'finish');
       const status = h('p', { class: 'status' }, '\u00a0');
       const grid = h('div', { class: 'choices ' + (L.endings.length >= 3 ? 'three' : 'two') });
-      L.endings.forEach((e) => {
+      if (!runBuild._pos) runBuild._pos = [];
+      const mixed = (IR.shuffleAnswer || shuffle)(L.endings.slice(), R.end, runBuild._pos, 2);
+      runBuild._pos.push(mixed.indexOf(R.end));
+      mixed.forEach((e) => {
         const b = h('button', { class: 'choice', type: 'button', 'data-w': e }, LAB[e]);
         b.addEventListener('click', async () => {
           if (locked || b.classList.contains('tried')) return;
