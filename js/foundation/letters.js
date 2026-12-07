@@ -1175,7 +1175,8 @@
           h('img', { class: 'fs-allitpic', src: step.allit.src, alt: '' }),
           h('p', { class: 'fs-allitline' }, step.allit.line),
           h('p', { class: 'fs-allitcue' }, 'Say it fast 3 times.'));
-        speak(step.allit.line);
+        (IR.startPageAudio ? IR.startPageAudio(() => speak(step.allit.line))
+          : (IR.afterOpenTap || ((fn) => fn()))(() => speak(step.allit.line)));
       } else {
         const src = artUrl(L.id);
         body = h('div', { class: 'fs-kidintro' },
@@ -1572,7 +1573,8 @@
       if (page.pic) bits.unshift(h('img', { class: 'llstoryart', src: page.pic, alt: '' }));
       ctx.stage.append(h('div', { class: 'activity llgame llread llstoryact' }, ...bits));
       ctx.setNextLabel(i < pages.length - 1 ? 'Next' : 'Look what I can read!');
-      play();
+      if (IR.startPageAudio) IR.startPageAudio(play);
+      else (IR.afterOpenTap || ((fn) => fn()))(play);
     }
     ctx.setNext(() => {
       if (i < pages.length - 1) { i++; show(); return true; }
@@ -2757,7 +2759,8 @@
         again)),
       h('div', { class: 'lesson-nav simple' }, IR.stepBackBtn(() => { location.hash = back; }), next)));
     if (IR.teach) IR.teach.sync();
-    setTimeout(play, 900);
+    if (IR.startPageAudio) IR.startPageAudio(play);
+    else setTimeout(play, 900);
   }
   function groupPage(app, group) {
     const base = '#/foundation/letters/' + group.id;

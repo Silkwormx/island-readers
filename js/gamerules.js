@@ -119,16 +119,24 @@
       });
     });
   };
-  /* Story pages read themselves once when the page opens, at a normal pace, then wait for Next.
-     Pages never turn on their own. Stops any leftover clip, then plays this page once after the opening tap. */
-  IR.readPage = function (src) {
+  /* One voice at a time when a page opens: stop leftover audio, wait out the opening tap
+     (so that tap cannot also hit Repeat and start a second copy), then play once. */
+  IR.startPageAudio = function (play) {
     const Snd = IR.Snd;
     const tok = (IR._pageTok = (IR._pageTok || 0) + 1);
     Snd.stop();
     return IR.afterOpenTap(() => {
       if (tok !== IR._pageTok) return false;
-      return Snd.play(src).then((ok) => (tok === IR._pageTok ? ok : false), () => false);
+      return Promise.resolve(typeof play === 'function' ? play() : play).then(
+        (ok) => (tok === IR._pageTok ? ok : false),
+        () => false
+      );
     });
+  };
+  /* Story pages read themselves once when the page opens, at a normal pace, then wait for Next.
+     Pages never turn on their own. Stops any leftover clip, then plays this page once after the opening tap. */
+  IR.readPage = function (src) {
+    return IR.startPageAudio(() => IR.Snd.play(src));
   };
   IR.pinStoryNav = function (onBack) {
     const nav = document.querySelector('.lesson-nav');

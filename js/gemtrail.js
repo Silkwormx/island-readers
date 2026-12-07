@@ -256,6 +256,19 @@
   /* ---------- sound ---------- */
   function W(w) { return 'audio/w_' + String(w).toLowerCase().replace(/[^a-z]/g, '') + '.mp3'; }
   function lineKey(text) { return String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* Last resort for a line with no recording: say the words one by one. A word with no clip is skipped (Snd.seq used to stop there and leave the rest silent). */
+  function seqSoft(files) {
+    Snd.stop(); const id = Snd.id;
+    return (async () => {
+      for (const f of files) {
+        if (Snd.id !== id) return false;
+        await Snd.play(f, { keep: true });
+        if (Snd.id !== id) return false;
+        await IR.sleep(70);
+      }
+      return true;
+    })();
+  }
   function sayText(text) {
     const k = lineKey(text);
     const clip = (window.IR_GT_LINES && IR_GT_LINES[k]) || (window.IR_U11_LINES && IR_U11_LINES[k]);
@@ -263,7 +276,7 @@
     if (k.split(' ').length === 1) return Snd.play(W(k));
     if (window.console && console.warn) console.warn('gem trail line has no clip:', k);
     const files = k.replace(/\bblank\b/g, '').split(/\s+/).filter(Boolean).map(W);
-    return files.length ? Snd.seq(files, 90) : Promise.resolve(false);
+    return files.length ? seqSoft(files) : Promise.resolve(false);
   }
   /* A hint says the word once. Saying it twice in a row, 350 ms apart, sounded like an echo (Dec 6). */
   function cueWord(w) { return sayText(w); }
@@ -2331,12 +2344,14 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
-      /* Unit 4 pages keep their first recordings (p.audio). */
+      /* Unit 4 pages keep their first recordings (p.audio). If a page file is missing,
+         fall back to the gem-trail line clip (or word-by-word as a last resort). */
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
-      const play = () => Snd.play(src);
+      const play = () => Snd.play(src).then((ok) => ok || sayText(p.text));
       view.setReplay(() => { Snd.stop(); return play(); });
       /* Play once after the opening tap, so that tap cannot start a second copy of the same clip. */
-      const start = IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play()));
+      const start = IR.startPageAudio ? IR.startPageAudio(play)
+        : (IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play())));
       Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
     function question() {
@@ -2623,6 +2638,8 @@
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => { if (g && g.line) out.add(g.line); });
       if (L.sortPrompt) out.add(L.sortPrompt);
+      /* Foundations Teams 2-7 had no audio/<key>_s_<n>.mp3 page files. Their story lines need a clip so the fallback can play a full line. */
+      if (L.unit === 0) (L.story || []).forEach((pg) => { if (pg && pg.text) out.add(pg.text); });
     });
     /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
     PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));

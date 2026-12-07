@@ -1,25 +1,34 @@
 /* Foundations trail pages (IR-35): meet the letters, first letter sort, swap a letter. Andika on cream like every unit. */
-.gtrail .ft-card{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
-.gtrail .ft-big{margin:0;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;font-weight:700;letter-spacing:.04em}
-.gtrail .ft-row{display:flex;gap:.8rem;justify-content:center;align-items:stretch;width:100%}
-.gtrail .ft-fig{margin:0;flex:1 1 0;max-width:15rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}
-.gtrail .ft-fig img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1.2rem;border:3px solid #d8c9a8;background:#f6ead4;box-shadow:0 4px 0 rgba(43,37,64,.12)}
+/* The letter and alliteration cards shrink to the stage. A right-side scroll bar used to appear on short
+   windows (Safari on a Mac, a laptop with the bookmarks bar) because the pictures kept a fixed square size. */
+.gtrail .ft-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;text-align:center;overflow:hidden;min-height:0;width:min(100%,40rem)}
+.gtrail .ft-big{margin:0;font-size:clamp(2.2rem,8vh,4.4rem);line-height:1.15;font-weight:700;letter-spacing:.04em;flex:none}
+.gtrail .ft-row{display:flex;gap:.8rem;justify-content:center;align-items:center;width:100%;flex:0 1 auto;min-height:0}
+.gtrail .ft-fig{margin:0;flex:0 1 auto;max-width:15rem;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:.25rem;max-height:100%}
+.gtrail .ft-fig img{flex:none;width:min(15rem,42vw,34vh);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:1.2rem;border:3px solid #d8c9a8;background:#f6ead4;box-shadow:0 4px 0 rgba(43,37,64,.12)}
 .gtrail .ft-fig .ft-mouth{object-position:center 45%}
-.gtrail .ft-fig figcaption{font-weight:700;font-size:clamp(.95rem,2.6vw,1.2rem);line-height:1.2;color:var(--ink,#2B2540)}
-.gtrail .ft-sound{display:inline-flex;align-items:center;gap:.5rem;border:3px solid var(--bellDark,#4f7d1c);background:var(--bellSoft,#eaf5d6);color:var(--ink,#2B2540);border-radius:2rem;padding:.3rem 1rem;font:inherit;font-weight:700;font-size:1.3rem;cursor:pointer;min-height:2.6rem}
+.gtrail .ft-fig figcaption{flex:none;min-height:2.5em;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(.9rem,2.4vw,1.2rem);line-height:1.25;color:var(--ink,#2B2540)}
+.gtrail .ft-sound{flex:none;display:inline-flex;align-items:center;gap:.5rem;border:3px solid var(--bellDark,#4f7d1c);background:var(--bellSoft,#eaf5d6);color:var(--ink,#2B2540);border-radius:2rem;padding:.25rem 1rem;font:inherit;font-weight:700;font-size:1.3rem;cursor:pointer;min-height:2.4rem}
 .gtrail .ft-soon{font-size:.78rem;font-weight:700;color:#5c5648}
-.gtrail .ft-allit{gap:.7rem}
-.gtrail .ft-allit-pic{position:relative;width:100%;max-width:34rem}
-.gtrail .ft-allit-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1.2rem;border:3px solid #d8c9a8;background:#f6ead4;box-shadow:0 4px 0 rgba(43,37,64,.12)}
+.gtrail .ft-allit{gap:.45rem}
+.gtrail .ft-allit-pic{position:relative;width:auto;max-width:min(34rem,100%);max-height:100%;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.gtrail .ft-allit-img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1.2rem;border:3px solid #d8c9a8;background:#f6ead4;box-shadow:0 4px 0 rgba(43,37,64,.12)}
 .gtrail .ft-chip{position:absolute;left:.6rem;top:.6rem;background:#fff;border:3px solid var(--bellDark,#4f7d1c);color:var(--bellDark,#4f7d1c);border-radius:1rem;padding:.05rem .6rem;font-weight:700;font-size:1.5rem;line-height:1.3}
-.gtrail .ft-sentence{margin:0;font-weight:700;font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:1.25;color:var(--ink,#2B2540)}
+.gtrail .ft-sentence{margin:0;flex:none;font-weight:700;font-size:clamp(1.15rem,4.2vh,2.1rem);line-height:1.25;color:var(--ink,#2B2540)}
+/* gemtrail.css later sets overflow:auto on almost every trail card. That is what drew the
+   scroll bar on the right of Meet the letters. These cards already shrink to the stage. */
+.gtrail[data-view="fmeet"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card.ft-card{
+  overflow:hidden;
+  justify-content:center;
+}
 .gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem);aspect-ratio:1/1;object-fit:cover;border-radius:1.1rem}
 .gtrail .ft-chaincard{display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .gtrail .ft-chainfrom{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:nowrap}
 @media (max-width:800px){
   .gtrail .ft-row{gap:.5rem}
   .gtrail .ft-fig{max-width:11rem}
-  .gtrail .ft-big{font-size:2.6rem}
+  .gtrail .ft-fig img{width:min(11rem,42vw,28vh)}
+  .gtrail .ft-big{font-size:clamp(2rem,8vh,2.6rem)}
 }
 
 /* IR-35 r2: on phones the Foundations trail title is one short line, so the Teacher Slides pill rode up beside (and under) the
