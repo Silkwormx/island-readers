@@ -20,15 +20,15 @@
       lines: [
         { text: 'Ants add apples.', img: FI + 'story/allit-a-ants.jpg', say: 'audio/t1/frill_allit_a1.mp3' },
         { text: 'Alligators act angry.', img: FI + 'story/allit-a-alligators.jpg', say: 'audio/t1/frill_allit_a2.mp3' }] },
-    { id: 'm', big: 'Mm', name: 'Manny the mangrove', art: FI + 'letters/m_manny_mangrove.jpg', mouth: FI + 'mouths/mouth_m.jpg', say: 'This is the letter m.', tip: 'Lips together. Hum.', tipLine: 'Lips together. Hum.',
+    { id: 'm', big: 'Mm', name: 'Mangrove', art: FI + 'letters/m_manny_mangrove.jpg', mouth: FI + 'mouths/mouth_m.jpg', say: 'This is the letter m.', tip: 'Lips together. Hum.', tipLine: 'Lips together. Hum.',
       lines: [
         { text: 'Moles make mighty mud mountains.', img: FI + 'story/allit-m-moles.jpg', say: 'audio/t1/frill_allit_m1.mp3' },
         { text: 'Messy monkeys munch muffins.', img: FI + 'story/allit-m-monkeys.jpg', say: 'audio/t1/frill_allit_m2.mp3' }] },
-    { id: 's', big: 'Ss', name: 'Sami the sea snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: 'This is the letter s.', tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss like a snake.',
+    { id: 's', big: 'Ss', name: 'Snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: 'This is the letter s.', tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss like a snake.',
       lines: [
         { text: 'Snakes sell sandy socks.', img: FI + 'story/allit-s-snakes.jpg', say: 'audio/t1/frill_allit_s1.mp3' },
         { text: 'Silly seals sip soup.', img: FI + 'story/allit-s-seals.jpg', say: 'audio/t1/frill_allit_s2.mp3' }] },
-    { id: 't', big: 'Tt', name: 'Tama the sea turtle', art: FI + 'letters/t_tama_sea_turtle.jpg', mouth: FI + 'mouths/mouth_t.jpg', say: 'This is the letter t.', tip: 'Tap your tongue. Short and quick.', tipLine: 'Tap your tongue. Short and quick.',
+    { id: 't', big: 'Tt', name: 'Turtle', art: FI + 'letters/t_tama_sea_turtle.jpg', mouth: FI + 'mouths/mouth_t.jpg', say: 'This is the letter t.', tip: 'Tap your tongue. Short and quick.', tipLine: 'Tap your tongue. Short and quick.',
       lines: [
         { text: 'Tigers tap ten toes.', img: FI + 'story/allit-t-tigers.jpg', say: 'audio/t1/frill_allit_t1.mp3' },
         { text: 'Tiny turtles tumble.', img: FI + 'story/allit-t-turtles.jpg', say: 'audio/t1/frill_allit_t2.mp3' }] }
@@ -98,10 +98,8 @@
     chains: [],
     /* Swap a letter: every question and every answer has a picture. */
     swaps: [
-      { from: 'mat', to: 'sat', line: 'Change m to s.' }, { from: 'sat', to: 'mat', line: 'Change s to m.' },
-      { from: 'Sam', to: 'Tam', line: 'Change S to T.' }, { from: 'Tam', to: 'Sam', line: 'Change T to S.' },
-      { from: 'am', to: 'at', line: 'Change m to t.' }, { from: 'at', to: 'am', line: 'Change t to m.' },
-      { from: 'mat', to: 'mats', line: 'Add s.' }
+      { from: 'mat', to: 'sat', line: 'Change m to s.' }, { from: 'Sam', to: 'Tam', line: 'Change S to T.' },
+      { from: 'sat', to: 'mat', line: 'Change s to m.' }, { from: 'Tam', to: 'Sam', line: 'Change T to S.' }
     ],
     fsort: [
       { word: 'sun', bin: 's' }, { word: 'mango', bin: 'm' }, { word: 'tiger', bin: 't' }, { word: 'apple', bin: 'a' },
@@ -112,11 +110,11 @@
     sort: [],
     fishLabel: '', fishYes: [], fishNo: [],
     sentences: [
-      { text: 'Sam sat at a mat.', words: ['Sam', 'sat', 'at', 'a', 'mat.'] },
-      { text: 'A mat at Tam.', words: ['A', 'mat', 'at', 'Tam.'] },
-      { text: 'Mats, mats, mats!', words: ['Mats,', 'mats,', 'mats!'] },
-      { text: 'Tam sat at mats.', words: ['Tam', 'sat', 'at', 'mats.'] },
-      { text: 'Sat, Sam, sat!', words: ['Sat,', 'Sam,', 'sat!'] }
+      { text: 'Sam sat at a mat.', words: ['Sam', 'sat', 'at', 'a', 'mat.'], blank: 'mat', img: 'img/f01_p02.webp' },
+      { text: 'Tam sat at a mat.', words: ['Tam', 'sat', 'at', 'a', 'mat.'], blank: 'mat', img: 'img/f01_p03.webp' },
+      { text: 'Sam sat.', words: ['Sam', 'sat.'], blank: 'sat', img: 'img/f01_p01.webp' },
+      { text: 'Tam sat.', words: ['Tam', 'sat.'], blank: 'sat', img: 'img/f01_p03.webp' },
+      { text: 'Mats, mats, mats!', words: ['Mats,', 'mats,', 'mats!'], blank: 'mats', img: 'img/f01_p04.webp' }
     ],
     heart: [], newWords: ['sam', 'tam'], pics: PICS,
     practice: SOUNDS.map((id) => ({ id: 'f' + id, title: OLD_TITLE[id], href: '#/foundation/letters/g1/play/' + id })),
@@ -146,7 +144,7 @@
     fan: 'img/u11-fan.jpg', map: 'img/u1pics/map.webp', man: 'img/u1pics/man.webp', mop: 'img/u1pics/mop.webp', cat: 'img/u1pics/cat.webp',
     cap: 'img/u1pics/cap.webp', pig: 'img/u1pics/pig.webp', hill: 'img/u1pics/hill.webp', nest: 'img/u2pics/nest.webp', drum: 'img/u2pics/drum.webp',
     desk: 'img/u2pics/desk.webp', crab: 'img/u2pics/crab.webp', gift: 'img/u2pics/gift.webp', fish: 'img/u3pics/fish.webp', duck: 'img/u3pics/duck.webp',
-    ink: 'img/u4pics/ink.webp', lemon: 'img/u7pics/lemon.webp', robot: 'img/u7pics/robot.webp', zero: 'img/u7pics/zero.webp', worm: 'img/u9pics/worm.webp',
+    igloo: 'img/u12-igloo.jpg', lemon: 'img/u7pics/lemon.webp', robot: 'img/u7pics/robot.webp', zero: 'img/u7pics/zero.webp', worm: 'img/u9pics/worm.webp',
     yarn: 'img/u9pics/yarn.webp', zipper: 'img/u9pics/zipper.webp', jar: 'img/u9pics/jar.webp', rain: 'img/u11pics/rain.webp', newt: 'img/u13pics/newt.webp',
     kite: 'img/u5_c_kite.webp', mat: FI + 'scenes/mat.jpg', box: FI + 'letters/x_box.jpg',
     king: 'img/u4pics/king.webp', kitten: 'img/u7pics/kitten.webp', girl: 'img/u9pics/girl.webp', goose: 'img/u13pics/goose.webp', zip: 'img/u9pics/zipper.webp',
@@ -173,28 +171,29 @@
     });
   }
   const SW = (from, to, line) => ({ from: from, to: to, line: line });
-  const SENT = (t) => ({ text: t, words: Wd(t) });
+  /* A sentence is plain text or [text, blankWord, storyPage]. Sentences from the story show that page's picture, so they never contradict it. */
+  const SENT = (t) => (Array.isArray(t) ? { text: t[0], words: Wd(t[0]), blank: t[1], page: t[2] } : { text: t, words: Wd(t) });
 
   const TEAM_SPECS = [
     { n: 2, g: 'g2', label: 'p f i n', storyTitle: 'Pam in a Pit', keyword: 'pufferfish, fish, insect, noodle',
       blurb: 'Four new letters, p f i n, and Pam, Tim and Nan.',
       trail: 'wave', path: { edge: '#7a3b22', fill: '#ffe9cf', dash: '#f06292' },
       meet: [
-        LETTER('p', 'Puku the pufferfish', 'p_puku_pufferfish.jpg', 'Lips together. Pop!', 'Lips together, then pop the air out.', 'Pink pigs pop purple pies!', ST + 'allit-p-pigs.jpg', 'Pandas pack pink presents!'),
-        LETTER('f', 'Fumi the fish', 'f_fumi_fish.jpg', 'Top teeth on your lip. Blow.', 'Top teeth on your bottom lip. Blow.', 'Five funny fish flip fast fins!', ST + 'allit-f-fish.jpg', 'Frogs flip flapjacks fast!'),
-        LETTER('i', 'Iggy the insect', 'i_iggy_insect.jpg', 'Small smile. Short and quick.', 'Make a small smile. Short and quick.', 'Itchy insects itch in igloos!', ST + 'allit-i-insects.jpg', 'Iguanas inch up!'),
-        LETTER('n', 'Nobu the noodle', 'n_nobu_noodle.jpg', 'Tongue up. Hum through your nose.', 'Tongue up behind your teeth. Hum through your nose.', 'Nine neat newts nap near nests!', ST + 'allit-n-newts.jpg', 'Noisy narwhals nibble noodles!')
+        LETTER('p', 'Pufferfish', 'p_puku_pufferfish.jpg', 'Lips together. Pop!', 'Lips together, then pop the air out.', 'Pink pigs pop purple pies!', ST + 'allit-p-pigs.jpg', 'Pandas pack pink presents!'),
+        LETTER('f', 'Fish', 'f_fumi_fish.jpg', 'Top teeth on your lip. Blow.', 'Top teeth on your bottom lip. Blow.', 'Five funny fish flip fast fins!', ST + 'allit-f-fish.jpg', 'Frogs flip flapjacks fast!'),
+        LETTER('i', 'Insect', 'i_iggy_insect.jpg', 'Small smile. Short and quick.', 'Make a small smile. Short and quick.', 'Itchy insects itch in igloos!', ST + 'allit-i-insects.jpg', 'Iguanas inch up!'),
+        LETTER('n', 'Noodle', 'n_nobu_noodle.jpg', 'Tongue up. Hum through your nose.', 'Tongue up behind your teeth. Hum through your nose.', 'Nine neat newts nap near nests!', ST + 'allit-n-newts.jpg', 'Noisy narwhals nibble noodles!')
       ],
-      yesno: ['p', [['pig', 1], ['fish', 0], ['pen', 1], ['nest', 0], ['pup', 1], ['fan', 0], ['pin', 1], ['ink', 0]]],
-      pick: [R('p', ['pig', 'fish', 'newt']), R('f', ['fan', 'pin', 'ink']), R('i', ['ink', 'pen', 'nest']), R('n', ['nest', 'pup', 'fish']),
+      yesno: ['p', [['pig', 1], ['fish', 0], ['pen', 1], ['nest', 0], ['pup', 1], ['fan', 0], ['pin', 1], ['sun', 0]]],
+      pick: [R('p', ['pig', 'fish', 'newt']), R('f', ['fan', 'pin', 'nest']), R('i', ['igloo', 'pen', 'nest']), R('n', ['nest', 'pup', 'fish']),
         R('p', ['pan', 'fin', 'net']), R('f', ['fox', 'nest', 'pig']), R('i', ['insect', 'pan', 'fan']), R('n', ['newt', 'pen', 'fox'])],
       bellWords: ['pin', 'fin', 'pan', 'fan', 'map', 'nap', 'tin', 'sip', 'Pam', 'Tim', 'Nan'],
       build: ['pin', 'fin', 'pan', 'fan', 'map', 'nap', 'tin', 'sip'], onsets: ['p', 'f', 'n', 't', 's', 'm'], rests: ['in', 'an', 'ap', 'ip', 'at', 'it'],
       picsList: ['pin', 'fin', 'pan', 'fan', 'map', 'man', 'nap', 'tin'],
-      swaps: [SW('pan', 'fan', 'Change p to f.'), SW('fan', 'man', 'Change f to m.'), SW('man', 'map', 'Change n to p.'), SW('map', 'nap', 'Change m to n.'),
+      swaps: [SW('pan', 'fan', 'Change p to f.'), SW('fan', 'man', 'Change f to m.'), SW('man', 'pan', 'Change m to p.'), SW('map', 'nap', 'Change m to n.'),
         SW('pin', 'fin', 'Change p to f.'), SW('fin', 'tin', 'Change f to t.'), SW('tin', 'pin', 'Change t to p.')],
-      fsort: [['pig', 'p'], ['fish', 'f'], ['ink', 'i'], ['newt', 'n'], ['pen', 'p'], ['fan', 'f'], ['insect', 'i'], ['nest', 'n']],
-      sentences: ['Pam is in a pan.', 'The pin is in the map.', 'A fan is in a tin.', 'Nap, Pam, nap!', 'Sip it, Tim!', 'The fin is tan.'],
+      fsort: [['pig', 'p'], ['fish', 'f'], ['igloo', 'i'], ['newt', 'n'], ['pen', 'p'], ['fan', 'f'], ['insect', 'i'], ['nest', 'n']],
+      sentences: [['Pam is in a pit.', 'pit', 1], ['Tim taps a tin pan.', 'pan', 2], ['Nan fans Pam.', 'fans', 3], ['Pam naps.', 'naps', 4], 'Nap, Pam, nap!', 'Sip it, Tim!'],
       heart: ['the', 'is'], newWords: ['pam', 'tim', 'nan'], extraPics: ['pam', 'tim', 'nan', 'net', 'insect'],
       story: ['Pam is in a pit.', 'Tim taps a tin pan. Tap, tap, tap!', 'Nan fans Pam. Fan, fan, fan!', 'Pam naps. Tim naps. Nan naps!'],
       ask: [{ q: 'Who is in a pit?', line: 'Pam is in a pit.', choices: ['Pam', 'Tim', 'Nan'] },
@@ -207,9 +206,9 @@
       blurb: 'Four new letters, o d c u, and a muddy pup.',
       trail: 'spiral', path: { edge: '#3f3a63', fill: '#fff1d8', dash: '#ff8a3d' },
       meet: [
-        LETTER('o', 'Ollie the octopus', 'o_ollie_octopus.jpg', 'Round mouth. Open wide.', 'Make a round mouth and open wide.', 'Octopuses open orange oysters!', AL + 'o1.webp', 'Otters often hop on rocks!'),
-        LETTER('d', 'Dai the dog', 'd_dai_dog.jpg', 'Tongue taps. Voice on.', 'Tap your tongue behind your teeth. Voice on.', 'Dogs dig deep damp dirt!', AL + 'd1.webp', 'Ducks do disco dances!'),
-        LETTER('c', 'Coco the crab', 'c_coco_crab.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Crabs clap cute colorful claws!', AL + 'c1.webp', 'Cats cook carrot cake!'),
+        LETTER('o', 'Octopus', 'o_ollie_octopus.jpg', 'Round mouth. Open wide.', 'Make a round mouth and open wide.', 'Octopuses open orange oysters!', AL + 'o1.webp', 'Otters often hop on rocks!'),
+        LETTER('d', 'Dog', 'd_dai_dog.jpg', 'Tongue taps. Voice on.', 'Tap your tongue behind your teeth. Voice on.', 'Dogs dig deep damp dirt!', AL + 'd1.webp', 'Ducks do disco dances!'),
+        LETTER('c', 'Crab', 'c_coco_crab.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Crabs clap cute colorful claws!', AL + 'c1.webp', 'Cats cook carrot cake!'),
         LETTER('u', 'Umbrella', 'u_umbrella.jpg', 'Open a little. Short and quick.', 'Open your mouth a little. Short and quick.', 'Umbrellas pop up, up, up!', AL + 'u1.webp', 'Uncles unpack under umbrellas!')
       ],
       yesno: ['d', [['duck', 1], ['cat', 0], ['dot', 1], ['sun', 0], ['drum', 1], ['pup', 0], ['desk', 1], ['cup', 0]]],
@@ -218,10 +217,10 @@
       bellWords: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'mud', 'pup', 'dot', 'cot', 'mom'],
       build: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'mud', 'pup', 'dot'], onsets: ['p', 't', 'm', 'c', 's', 'd'], rests: ['ot', 'op', 'at', 'ap', 'up', 'un', 'ud'],
       picsList: ['pot', 'top', 'mop', 'cat', 'cap', 'cup', 'sun', 'pup'],
-      swaps: [SW('cat', 'cap', 'Change t to p.'), SW('cap', 'cup', 'Change a to u.'), SW('cup', 'pup', 'Change c to p.'), SW('pot', 'dot', 'Change p to d.'),
-        SW('dot', 'cot', 'Change d to c.'), SW('mop', 'map', 'Change o to a.'), SW('map', 'mat', 'Change p to t.')],
+      swaps: [SW('cup', 'pup', 'Change c to p.'), SW('pot', 'dot', 'Change p to d.'), SW('dot', 'cot', 'Change d to c.'), SW('cat', 'mat', 'Change c to m.'),
+        SW('mop', 'top', 'Change m to t.'), SW('cot', 'pot', 'Change c to p.'), SW('pup', 'cup', 'Change p to c.')],
       fsort: [['otter', 'o'], ['duck', 'd'], ['cat', 'c'], ['umbrella', 'u'], ['ox', 'o'], ['drum', 'd'], ['crab', 'c'], ['up', 'u']],
-      sentences: ['A pup is in the mud.', 'The pot is on top.', 'The cat is in the sun.', 'A mop is on the cot.', 'I am on the cot.', 'Mom is in the sun.'],
+      sentences: [['A pup is in the mud.', 'pup', 1], ['Mom pats the pup.', 'pats', 2], ['The pup sits in a pot.', 'pot', 3], ['Up, pup, up!', 'pup', 4], 'The cat is in the sun.', 'Mom is in the sun.'],
       heart: ['the', 'is', 'I'], newWords: [], extraPics: ['mom', 'otter', 'ox', 'umbrella', 'up'],
       story: ['A pup is in the mud. Mud, mud, mud!', 'Mom pats the pup. Pat, pat!', 'The pup sits in a pot.', 'Up, pup, up! It is fun!'],
       ask: [{ q: 'What is the pup in?', line: 'A pup is in the mud.', choices: ['mud', 'pot', 'sun'] },
@@ -234,22 +233,22 @@
       blurb: 'Four new letters, g b e k, and Ben and a big bug.',
       trail: 'hill', path: { edge: '#2f5d1e', fill: '#fdf3d0', dash: '#e5533d' },
       meet: [
-        LETTER('g', 'Gogo the goat', 'g_gogo_goat.jpg', 'Back of your tongue. Voice on.', 'Lift the back of your tongue. Voice on.', 'Goats gulp green grapes!', AL + 'g1.webp', 'Gorillas gobble gumdrops!'),
-        LETTER('b', 'Bani the ball', 'b_bani_ball.jpg', 'Lips together. Pop, voice on.', 'Lips together, then pop. Voice on.', 'Bears bounce big blue balls!', AL + 'b1.webp', 'Bunnies bake banana bread!'),
-        LETTER('e', 'Ellie the elephant', 'e_ellie_elephant.jpg', 'Smile a little. Jaw drops.', 'Smile a little and drop your jaw.', 'Elephants enter the elevator!', ST + 'allit-e-elephants.jpg', 'Elves exercise with eggs!'),
-        LETTER('k', 'Kiko the kite', 'k_kiko_kite.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Kangaroos kick kites!', AL + 'k1.webp', 'Koalas kiss kittens!')
+        LETTER('g', 'Goat', 'g_gogo_goat.jpg', 'Back of your tongue. Voice on.', 'Lift the back of your tongue. Voice on.', 'Goats gulp green grapes!', AL + 'g1.webp', 'Gorillas gobble gumdrops!'),
+        LETTER('b', 'Ball', 'b_bani_ball.jpg', 'Lips together. Pop, voice on.', 'Lips together, then pop. Voice on.', 'Bears bounce big blue balls!', AL + 'b1.webp', 'Bunnies bake banana bread!'),
+        LETTER('e', 'Elephant', 'e_ellie_elephant.jpg', 'Smile a little. Jaw drops.', 'Smile a little and drop your jaw.', 'Elephants enter the elevator!', ST + 'allit-e-elephants.jpg', 'Elves exercise with eggs!'),
+        LETTER('k', 'Kite', 'k_kiko_kite.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Kangaroos kick kites!', AL + 'k1.webp', 'Koalas kiss kittens!')
       ],
       yesno: ['b', [['bag', 1], ['dog', 0], ['bed', 1], ['kite', 0], ['bug', 1], ['egg', 0], ['bat', 1], ['goat', 0]]],
-      pick: [R('g', ['goat', 'bed', 'kite']), R('b', ['bug', 'egg', 'dog']), R('e', ['egg', 'king', 'bag']), R('k', ['kite', 'gift', 'bed']),
+      pick: [R('g', ['goat', 'bed', 'kite']), R('b', ['bug', 'egg', 'dog']), R('e', ['egg', 'key', 'bag']), R('k', ['kite', 'gift', 'bed']),
         R('g', ['gift', 'bat', 'elephant']), R('b', ['bat', 'kitten', 'goat']), R('e', ['elephant', 'bug', 'dog']), R('k', ['kitten', 'egg', 'bag'])],
       bellWords: ['bag', 'bug', 'bed', 'pig', 'dog', 'pen', 'ten', 'bat', 'mug', 'egg', 'sun', 'Ben'],
       build: ['bag', 'bug', 'bed', 'pig', 'dog', 'pen', 'ten', 'bat', 'mug'], onsets: ['b', 'p', 'd', 't', 'm', 'g'], rests: ['ag', 'ug', 'ed', 'ig', 'og', 'en', 'at'],
       picsList: ['bag', 'bug', 'bed', 'pig', 'dog', 'ten', 'bat', 'mug'],
-      swaps: [SW('bag', 'bug', 'Change a to u.'), SW('bug', 'mug', 'Change b to m.'), SW('mug', 'mud', 'Change g to d.'), SW('pen', 'ten', 'Change p to t.'),
-        SW('ten', 'tin', 'Change e to i.'), SW('bat', 'cat', 'Change b to c.'), SW('cat', 'cap', 'Change t to p.')],
-      fsort: [['goat', 'g'], ['bag', 'b'], ['egg', 'e'], ['kite', 'k'], ['gift', 'g'], ['bed', 'b'], ['elephant', 'e'], ['king', 'k']],
-      sentences: ['Ben is in bed.', 'A big bug is on a bed.', 'The dog digs in the mud.', 'Get the bag, Ben!', 'Ten pigs sit in a pen.', 'A bat is on the mug.'],
-      heart: ['the', 'is'], newWords: ['ben'], extraPics: ['ben', 'goat', 'kitten', 'king', 'gift', 'elephant'],
+      swaps: [SW('bug', 'mug', 'Change b to m.'), SW('mug', 'bug', 'Change m to b.'), SW('pen', 'ten', 'Change p to t.'), SW('ten', 'pen', 'Change t to p.'),
+        SW('bat', 'cat', 'Change b to c.'), SW('cat', 'bat', 'Change c to b.'), SW('dot', 'cot', 'Change d to c.')],
+      fsort: [['goat', 'g'], ['bag', 'b'], ['egg', 'e'], ['kite', 'k'], ['gift', 'g'], ['bed', 'b'], ['elephant', 'e'], ['key', 'k']],
+      sentences: [['Ben is in bed.', 'bed', 1], ['A big bug is in the bed.', 'bug', 2], ['Ben gets up.', 'gets', 3], ['Ben and the bug sit in the sun.', 'sun', 4], 'Get the bag, Ben!', 'Ten pigs sit in a pen.'],
+      heart: ['the', 'is'], newWords: ['ben'], extraPics: ['ben', 'goat', 'kitten', 'key', 'gift', 'elephant'],
       story: ['Ben is in bed.', 'A big bug is in the bed, on Ben!', 'Ben gets up. The bug gets up!', 'Ben and the bug sit in the sun. Fun!'],
       ask: [{ q: 'Who is in bed?', line: 'Ben is in bed.', choices: ['Ben', 'bug', 'dog'] },
         { q: 'What is in the bed?', line: 'A big bug is in the bed, on Ben!', choices: ['bug', 'pig', 'egg'] },
@@ -261,10 +260,10 @@
       blurb: 'Four new letters, h r l w, and a hen with a red wig.',
       trail: 'pond', path: { edge: '#6b3f1d', fill: '#fff6e0', dash: '#3fa7c9' },
       meet: [
-        LETTER('h', 'Hana the hat', 'h_hana_hat.jpg', 'Open wide. Puff of air.', 'Open your mouth and push out a little puff of air.', 'Hippos hop on hot hills!', AL + 'h1.webp', 'Hens hum and do the hula!'),
-        LETTER('r', 'Ruri the robin', 'r_ruri_robin.jpg', 'Round lips. Growl a little.', 'Round your lips and growl like a little motor.', 'Robins race round red rocks!', AL + 'r1.webp', 'Rabbits ride rafts in the rain!'),
-        LETTER('l', 'Lili the lily', 'l_lili_lily.jpg', 'Tongue up. Sing it.', 'Put your tongue up behind your teeth and sing it.', 'Lizards lick lime lollipops!', AL + 'l1.webp', 'Lazy lions lounge on logs!'),
-        LETTER('w', 'Wawa the wave', 'w_wawa_wave.jpg', 'Round lips. Little kiss.', 'Make round lips, like a little kiss.', 'Walruses wiggle and wave!', AL + 'w1.webp', 'Worms wear wild wigs!')
+        LETTER('h', 'Hat', 'h_hana_hat.jpg', 'Open wide. Puff of air.', 'Open your mouth and push out a little puff of air.', 'Hippos hop on hot hills!', AL + 'h1.webp', 'Hens hum and do the hula!'),
+        LETTER('r', 'Robin', 'r_ruri_robin.jpg', 'Round lips. Growl a little.', 'Round your lips and growl like a little motor.', 'Robins race round red rocks!', AL + 'r1.webp', 'Rabbits ride rafts in the rain!'),
+        LETTER('l', 'Lily', 'l_lili_lily.jpg', 'Tongue up. Sing it.', 'Put your tongue up behind your teeth and sing it.', 'Lizards lick lime lollipops!', AL + 'l1.webp', 'Lazy lions lounge on logs!'),
+        LETTER('w', 'Wave', 'w_wawa_wave.jpg', 'Round lips. Little kiss.', 'Make round lips, like a little kiss.', 'Walruses wiggle and wave!', AL + 'w1.webp', 'Worms wear wild wigs!')
       ],
       yesno: ['h', [['hat', 1], ['rat', 0], ['hen', 1], ['log', 0], ['hut', 1], ['wig', 0], ['hill', 1], ['web', 0]]],
       pick: [R('h', ['hat', 'rug', 'log']), R('r', ['rat', 'wig', 'leg']), R('l', ['log', 'hen', 'web']), R('w', ['wig', 'lid', 'hut']),
@@ -272,10 +271,10 @@
       bellWords: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig', 'web', 'hut', 'hug', 'wind'],
       build: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig', 'web', 'hut'], onsets: ['h', 'r', 'l', 'w', 'b', 'm'], rests: ['at', 'en', 'ug', 'og', 'eg', 'id', 'ig', 'eb', 'ut'],
       picsList: ['hat', 'hen', 'rat', 'rug', 'log', 'leg', 'lid', 'wig'],
-      swaps: [SW('hat', 'rat', 'Change h to r.'), SW('rat', 'mat', 'Change r to m.'), SW('log', 'leg', 'Change o to e.'), SW('wig', 'pig', 'Change w to p.'),
-        SW('hen', 'pen', 'Change h to p.'), SW('rug', 'hug', 'Change r to h.'), SW('hut', 'hat', 'Change u to a.')],
+      swaps: [SW('hat', 'rat', 'Change h to r.'), SW('rat', 'mat', 'Change r to m.'), SW('wig', 'pig', 'Change w to p.'),
+        SW('hen', 'pen', 'Change h to p.'), SW('rug', 'hug', 'Change r to h.'), SW('log', 'dog', 'Change l to d.'), SW('hug', 'mug', 'Change h to m.')],
       fsort: [['hat', 'h'], ['rat', 'r'], ['log', 'l'], ['wig', 'w'], ['hen', 'h'], ['rug', 'r'], ['leg', 'l'], ['web', 'w']],
-      sentences: ['A hen is in a hut.', 'The rat is on the rug.', 'A wig is on a log.', 'Hug the hen!', 'The lid is red.', 'A web is on the hill.'],
+      sentences: [['A hen got a red wig.', 'wig', 1], ['The wind lifts the wig!', 'wind', 2], ['The wig lands on a big rat.', 'rat', 3], ['The rat hops and runs.', 'hops', 4], 'Hug the hen!', 'A hen is in a hut.'],
       heart: ['the', 'is'], newWords: [], extraPics: ['robin', 'lemon', 'worm', 'rain', 'hill'],
       story: ['A hen got a red wig.', 'The wind lifts the wig!', 'The wig lands on a big rat.', 'The rat hops and runs. Run, rat, run!'],
       ask: [{ q: 'Who got a red wig?', line: 'A hen got a red wig.', choices: ['hen', 'rat', 'dog'] },
@@ -288,10 +287,10 @@
       blurb: 'Four new letters, j y x q, and a yak, a fox and lots of jam.',
       trail: 'arch', path: { edge: '#4b2a6b', fill: '#fbefff', dash: '#ff7eb6' },
       meet: [
-        LETTER('j', 'Jojo the jellyfish', 'j_jojo_jellyfish.jpg', 'Lips out. Voice on.', 'Push your lips out a little. Voice on.', 'Jellyfish jiggle by the jam jar!', ST + 'allit-j-jam.jpg', 'Jaguars jump and juggle jellybeans!'),
-        LETTER('y', 'Yumi the purple yam', 'y_yumi_purple_yam.jpg', 'Smile. Tongue up high.', 'Smile and lift your tongue up high.', 'Yaks yank yummy yams!', ST + 'allit-y-yams.jpg', 'Yaks yawn in yellow yarn!'),
-        LETTER('x', 'The x box', 'x_box.jpg', 'Click, then hiss.', 'Click the back of your tongue, then hiss. It sounds like the end of box.', 'A fox fixes six boxes!', ST + 'allit-x-fox.jpg', 'A fox and an ox mix six snacks!'),
-        LETTER('q', 'Quinn the quail', 'q_quinn_quail.jpg', 'Click, then round lips.', 'Click the back of your tongue, then round your lips. q and u go together.', 'A quail quietly quilts!', ST + 'allit-q-quail.jpg', 'The queen quacks quickly!')
+        LETTER('j', 'Jellyfish', 'j_jojo_jellyfish.jpg', 'Lips out. Voice on.', 'Push your lips out a little. Voice on.', 'Jellyfish jiggle by the jam jar!', ST + 'allit-j-jam.jpg', 'Jaguars jump and juggle jellybeans!'),
+        LETTER('y', 'Yam', 'y_yumi_purple_yam.jpg', 'Smile. Tongue up high.', 'Smile and lift your tongue up high.', 'Yaks yank yummy yams!', ST + 'allit-y-yams.jpg', 'Yaks yawn in yellow yarn!'),
+        LETTER('x', 'Box', 'x_box.jpg', 'Click, then hiss.', 'Click the back of your tongue, then hiss. It sounds like the end of box.', 'A fox fixes six boxes!', ST + 'allit-x-fox.jpg', 'A fox and an ox mix six snacks!'),
+        LETTER('q', 'Quail', 'q_quinn_quail.jpg', 'Click, then round lips.', 'Click the back of your tongue, then round your lips. q and u go together.', 'A quail quietly quilts!', ST + 'allit-q-quail.jpg', 'The queen quacks quickly!')
       ],
       yesno: ['j', [['jam', 1], ['yak', 0], ['jet', 1], ['fox', 0], ['jug', 1], ['quilt', 0], ['jog', 1], ['yam', 0]]],
       pick: [R('j', ['jam', 'yak', 'queen']), R('y', ['yak', 'jet', 'fox']), R('q', ['quilt', 'jug', 'yam']), R('j', ['jet', 'yo-yo', 'box']),
@@ -299,10 +298,10 @@
       bellWords: ['jam', 'jet', 'jug', 'jog', 'yam', 'yak', 'fox', 'box', 'six', 'ox', 'quilt', 'mug'],
       build: ['jam', 'jet', 'jug', 'jog', 'yam', 'yak', 'fox', 'box', 'six', 'quilt'], onsets: ['j', 'y', 'f', 'b', 's', 'm'], rests: ['am', 'et', 'ug', 'og', 'ak', 'ox', 'ix', 'ilt'],
       picsList: ['jam', 'jet', 'jug', 'yam', 'yak', 'fox', 'box', 'six'],
-      swaps: [SW('jam', 'yam', 'Change j to y.'), SW('yak', 'yam', 'Change k to m.'), SW('box', 'fox', 'Change b to f.'), SW('box', 'ox', 'Take off b.'),
+      swaps: [SW('jam', 'yam', 'Change j to y.'), SW('yam', 'jam', 'Change y to j.'), SW('box', 'fox', 'Change b to f.'), SW('box', 'ox', 'Take off b.'),
         SW('jet', 'net', 'Change j to n.'), SW('jug', 'mug', 'Change j to m.'), SW('jog', 'log', 'Change j to l.')],
       fsort: [['jam', 'j'], ['yak', 'y'], ['quilt', 'q'], ['jet', 'j'], ['yo-yo', 'y'], ['queen', 'q'], ['jug', 'j'], ['yam', 'y']], bins: ['j', 'y', 'q'],
-      sentences: ['A yak is in a box.', 'The fox can jog.', 'Mix the jam in a jug.', 'A quilt is on the bed.', 'Yes, the yak is wet.', 'Yum, yum, jam!'],
+      sentences: [['A yak got a big box.', 'box', 1], ['A box has six jams!', 'six', 2], ['A fox and a yak mix the jam.', 'fox', 3], ['The fox and the yak get jam on a quilt.', 'quilt', 4], 'The fox can jog.', 'Mix the jam in a jug.'],
       heart: ['the', 'is'], newWords: [], extraPics: ['yo-yo', 'queen', 'net', 'log'],
       story: ['A yak got a big box.', 'Is it jam? Yes! It is six jams!', 'A fox and a yak mix the jam.', 'Yum! The fox and the yak get jam on a quilt!'],
       ask: [{ q: 'Who got a big box?', line: 'A yak got a big box.', choices: ['yak', 'fox', 'jet'] },
@@ -315,8 +314,8 @@
       blurb: 'The last two letters, v and z, and a zigzag ride with Viv the vet.',
       trail: 'zed', path: { edge: '#2e5a2a', fill: '#fffbe6', dash: '#8e5cd9' },
       meet: [
-        LETTER('v', 'Vida the vine', 'v_vida_vine.jpg', 'Top teeth on your lip. Voice on.', 'Top teeth on your bottom lip. Voice on.', 'Vines cover the vet van!', ST + 'allit-v-van.jpg', 'Vultures in vests vacuum!'),
-        LETTER('z', 'Zuzu the zigzag cloud', 'z_zuzu_zigzag_cloud.jpg', 'Teeth together. Buzz.', 'Teeth together. Buzz like a bee.', 'Zip! Zap! A bee zigzags!', ST + 'allit-z-zigzag.jpg', 'Zebras zoom on a zipline!')
+        LETTER('v', 'Vine', 'v_vida_vine.jpg', 'Top teeth on your lip. Voice on.', 'Top teeth on your bottom lip. Voice on.', 'Vines cover the vet van!', ST + 'allit-v-van.jpg', 'Vultures in vests vacuum!'),
+        LETTER('z', 'Zigzag cloud', 'z_zuzu_zigzag_cloud.jpg', 'Teeth together. Buzz.', 'Teeth together. Buzz like a bee.', 'Zip! Zap! A bee zigzags!', ST + 'allit-z-zigzag.jpg', 'Zebras zoom on a zipline!')
       ],
       yesno: ['z', [['zip', 1], ['van', 0], ['zebra', 1], ['vet', 0], ['zero', 1], ['fox', 0], ['zigzag', 1], ['web', 0]]],
       pick: [R('v', ['van', 'zip', 'box']), R('z', ['zebra', 'vest', 'hen']), R('v', ['vet', 'zero', 'jam']), R('z', ['zip', 'volcano', 'yak']),
@@ -325,9 +324,9 @@
       build: ['van', 'vet', 'vest', 'zip', 'zap', 'fox', 'jam', 'web'], onsets: ['v', 'z', 'f', 'j', 'w', 'b', 'm'], rests: ['an', 'et', 'est', 'ip', 'ap', 'ox', 'am', 'eb'],
       picsList: ['van', 'vet', 'vest', 'zip', 'zap', 'fox', 'jam', 'web'],
       swaps: [SW('vet', 'net', 'Change v to n.'), SW('van', 'fan', 'Change v to f.'), SW('vest', 'nest', 'Change v to n.'), SW('zip', 'sip', 'Change z to s.'),
-        SW('zap', 'map', 'Change z to m.'), SW('vet', 'jet', 'Change v to j.'), SW('zip', 'zap', 'Change i to a.')],
+        SW('zap', 'map', 'Change z to m.'), SW('vet', 'jet', 'Change v to j.'), SW('zap', 'nap', 'Change z to n.')],
       fsort: [['van', 'v'], ['zip', 'z'], ['vet', 'v'], ['zebra', 'z'], ['vest', 'v'], ['zero', 'z'], ['volcano', 'v'], ['zigzag', 'z']],
-      sentences: ['Viv the vet has a van.', 'Zip up the vest!', 'The van zigzags.', 'A vet can fix a pup.', 'Zap! The fox is in the van.', 'Six vests on a bed.'],
+      sentences: [['Viv the vet has a big van.', 'van', 1], ['The van zigzags up a hill.', 'hill', 2], ['A yak, a fox and a hen get in the van.', 'fox', 3], ['Viv and the pets nap in the sun.', 'sun', 4], 'Zip up the vest!', 'A vet can fix a pup.'],
       heart: ['the', 'is'], newWords: ['viv'], extraPics: ['viv', 'volcano', 'violin', 'zebra', 'zero', 'yak', 'hen'],
       story: ['Viv the vet has a big van.', 'Zip! Zap! The van zigzags up a hill.', 'A yak, a fox and a hen get in the van.', 'The van stops. Viv and the pets nap in the sun!'],
       ask: [{ q: 'Who has a big van?', line: 'Viv the vet has a big van.', choices: ['Viv', 'fox', 'yak'] },
@@ -359,7 +358,7 @@
       bellWords: S.bellWords, build: builds(S.build, S.onsets, S.rests), picsList: S.picsList, chains: [], swaps: S.swaps,
       fsort: S.fsort.map((x) => ({ word: x[0], bin: x[1] })), bins: (S.bins || lettersNow).map((id) => ({ id: id, label: id })),
       sortPrompt: 'Tap the letter it starts with.', sort: [], fishLabel: '', fishYes: [], fishNo: [],
-      sentences: S.sentences.map(SENT), heart: S.heart.map((w) => ({ w: w })), newWords: S.newWords, pics: pics,
+      sentences: S.sentences.map((x) => { const o = SENT(x); if (o.page) o.img = 'img/f0' + S.n + '_p0' + o.page + '.webp'; return o; }), heart: S.heart.map((w) => ({ w: w })), newWords: S.newWords, pics: pics,
       practice: SOUNDS.map((id) => ({ id: 'f' + id, title: OLD_TITLE[id], href: '#/foundation/letters/' + S.g + '/play/' + id })),
       story: S.story.map((t, i) => PG(S.n, i + 1, t)),
       theme: {

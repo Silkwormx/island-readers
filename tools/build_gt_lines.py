@@ -10,11 +10,24 @@ VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
 # Lines the voice says differently from the text (bell endings name letter teams as letters).
 SAYAS = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js'), '--sayas'], cwd=ROOT))
-DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|this is the letter|foundations|open|lips|teeth|make|lift|push|top teeth|meet)\b|\?|change one sound|tap start', re.I)
+DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|this is the letter|foundations|open|lips|teeth|make|lift|push|top teeth|meet|tongue up|smile and|smile a|put your tongue|click the back|round your lips|back of your tongue|top teeth|think about)\b|\?|change one sound|tap start', re.I)
 
 def key(t):
     t = re.sub(r'[^a-z\s]', ' ', t.lower())
     return re.sub(r'\s+', ' ', t).strip()
+
+# Words the voice stresses wrongly. The text on screen stays the same; only the voice gets a respelling.
+# presents (gifts) is the noun PREZ-ents, not the verb pre-ZENTS (Foundations p, "Pandas pack pink presents!").
+RESPELL = {r'\bpresents\b': 'prezzents', r'\bPresents\b': 'Prezzents'}
+
+def respell(s):
+    for pat, rep in RESPELL.items():
+        s = re.sub(pat, rep, s)
+    return s
+
+# "Change m to p." is said "Change m, to p." so the letter and "to" never run together into "top" (Swap a letter).
+def pause_to(s):
+    return re.sub(r'^(Change \w+) to (\w+)\.$', r'\1, to \2.', s)
 
 def replace_read_present(s):
     return re.sub(r'\b[Rr]ead\b', 'reed', s)
@@ -54,7 +67,7 @@ async def one(t, sem):
                 story = not DIRECTION.search(t) and 'blank' not in k.split()
                 # Dec 6: no rubberband stretch (it sounded like an echo). The slow read-aloud pace comes from the voice rate.
                 rate, tempo = (('-15%' if len(k.split()) == 1 else '-36%'), None) if story else ('-12%', None)
-                await edge_tts.Communicate(replace_read_present(SAYAS.get(k) or spoken(t)), VOICE, rate=rate).save(tmp)
+                await edge_tts.Communicate(replace_read_present(respell(pause_to(SAYAS.get(k) or spoken(t)))), VOICE, rate=rate).save(tmp)
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
                                 ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',
                                 '-ac', '1', '-b:a', '64k', out], check=True)

@@ -1108,6 +1108,8 @@
   function chainLine(a, b) { return changeLine(a, b); }
   function gemLine(name) { return 'You got the ' + name + ' gem!'; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  const FILL_DIR = 'Read the sentence. Tap the missing word.';
+  const ASK_DIR = 'Think about the story.';
   function blankOf(L, s) {
     const words = s.text.split(' ');
     let at = -1;
@@ -1115,7 +1117,9 @@
     const hearts = heartsFor(L);
     const names = ['zip', 'frill', 'fran', 'sam', 'pam', 'the', 'was', 'said', 'what', 'they', 'there', 'where', 'she', 'he', 'we', 'me', 'be']
       .concat((L.newWords || []).map((x) => String(x).toLowerCase())).concat(Object.keys(hearts));
-    for (let k = 0; k < words.length; k++) {
+    /* A sentence can name its own blank (Foundations), so the missing word is always the one the picture shows. */
+    if (s.blank) at = words.findIndex((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase() === s.blank);
+    for (let k = 0; at < 0 && k < words.length; k++) {
       const bare = words[k].replace(/[^A-Za-z]/g, '');
       if (bare.length > 2 && focusSpan(bare, L) && names.indexOf(bare.toLowerCase()) < 0) { at = k; break; }
     }
@@ -1125,7 +1129,7 @@
     const before = words.slice(0, at).join(' ');
     const after = words.slice(at + 1).join(' ');
     const punct = words[at].replace(/[A-Za-z]/g, '');
-    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim() };
+    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim(), img: s.img || '' };
   }
   /* ---------- Song stop template ----------
      Any lesson can get a song stop right after its direct instruction. Register a song config here (or from
@@ -2161,15 +2165,17 @@
       const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(others(L, x.answer, 2))) }));
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', items: items,
-        speak(item) { return sayText(item.say); },
+        speak(item, first) { return first ? sayText(FILL_DIR).then(() => sayText(item.say)) : sayText(item.say); },
         after(item) { return sayText(item.text); },
         yesText(item) { return item.text; },
         render(item, status, hit) {
+          const dir = h('p', { class: 'u11t-prompt gt-filldir' }, FILL_DIR);
           const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), ' ', h('span', { class: 'gt-blank' }, '\u00a0'), item.punct, ' ', wordNode(item.after, L, { sentence: true }));
           /* The answer's picture stays hidden (a ? card) until the right word is tapped, so it cannot give the answer away. */
-          const ap = pic(item.answer, 'u11t-pic u11t-bigpic');
-          const frame = ap ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, ap) : null;
-          return h('div', { class: 'u11t-card u11t-picsent' }, frame, line,
+          /* Foundations sentences come with their own picture (the story page), shown from the start so no child is guessing. */
+          const ap = item.img ? h('img', { class: 'u11t-pic u11t-bigpic', src: item.img, alt: '' }) : pic(item.answer, 'u11t-pic u11t-bigpic');
+          const frame = ap ? h('div', { class: 'gt-fillframe' + (item.img ? '' : ' is-hidden'), 'aria-hidden': item.img ? null : 'true' }, ap) : null;
+          return h('div', { class: 'u11t-card u11t-picsent' }, dir, frame, line,
             choiceRow(L, item.choices, (w, b) => {
               if (w === item.answer) {
                 const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = item.shown; bl.classList.add('is-in'); }
@@ -2378,12 +2384,15 @@
           whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
         }
       }, true);
+      /* The direction names the story, so a child knows the answer comes from what happened in it. It is said once, before the first question. */
+      const first = i === pages.length;
       view.stage.append(h('div', { class: 'u11t-card u11t-askcard' },
+        h('p', { class: 'u11t-prompt gt-askdir' }, ASK_DIR),
         h('div', { class: 'u11t-ask' }, h('img', { class: 'u11t-who gt-whov', src: ART.frillTalk, alt: '' }), speakerBtn(() => sayText(q.q), 'Hear the question'), h('p', { class: 'u11t-prompt' }, q.q)),
         row), status);
       view.setReplay(() => { Snd.stop(); return sayText(q.q); });
       Snd.stop();
-      (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => { if (view.scr.ok()) sayText(q.q); });
+      (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => { if (view.scr.ok()) (first ? sayText(ASK_DIR).then(() => (view.scr.ok() ? sayText(q.q) : null)) : sayText(q.q)); });
     }
     show();
   }
@@ -2632,6 +2641,7 @@
       out.add(endLineFor(L));
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
+      out.add(FILL_DIR); out.add(ASK_DIR);
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => { if (g && g.line) out.add(g.line); });
       if (L.sortPrompt) out.add(L.sortPrompt);

@@ -1007,3 +1007,42 @@
 .gtrail .gt-picchoice.gt-saying{box-shadow:0 0 0 4px var(--bell),0 4px 0 var(--bellDark);transform:translateY(-2px)}
 /* Dec 6: the bell ending names the lesson's sounds under "You rang every bell!" */
 .gt-endcard .gt-bellcheer .gt-canread{font-size:clamp(1.15rem,3.4vh,2rem);margin-top:.3rem}
+
+/* Dec 7 (IR-54): no scroll bar on any answer step, and nothing cut off in Build a word.
+   A tapped answer bounces, shakes or shows the "Yes." strip, which briefly made the card or the choice row taller than its box,
+   and overflow:auto drew a scroll bar for a moment. These steps are built to fit, so they clip instead of scrolling
+   (a small clip margin keeps the bounce and the glow from being shaved). */
+.gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+  overflow:hidden;
+}
+@supports (overflow:clip){
+  .gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+    overflow:clip;overflow-clip-margin:.5rem;
+  }
+}
+.gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) .u11t-stage > .u11t-card{
+  scrollbar-width:none;
+}
+/* Build a word on a short window: the picture gives up height first, then the tiles and slots get a little smaller, so every
+   tile (with its number badge under the letter) stays whole and the game stays centered. */
+.gtrail[data-view="buildword"] .u11t-stage > .u11t-card.u11t-build{justify-content:center}
+.gtrail[data-view="buildword"] .u11t-build .u11t-pic{min-height:2.5rem!important;flex:1 1 0!important}
+.gtrail[data-view="buildword"] .u11t-choices{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media (max-height:700px){
+  .gtrail[data-view="buildword"] .u11t-choice{min-height:clamp(4.4rem,11vh,5.6rem)!important;padding-bottom:2.3rem!important;font-size:clamp(1.5rem,4.4vh,2.2rem)!important}
+  .gtrail[data-view="buildword"] .u11t-slot{min-width:clamp(2.2rem,6.5vh,3.4rem)!important;height:clamp(2.2rem,6.5vh,3.4rem)!important;font-size:clamp(1.2rem,4vh,2rem)!important}
+  .gtrail[data-view="buildword"] .u11t-ask{gap:.2rem}
+}
+/* The Read and choose picture and direction. */
+.gtrail[data-view="fill"] .gt-filldir{font-size:clamp(1rem,2.4vh,1.3rem)!important;margin:0!important}
+.gtrail[data-view="fill"] .gt-fillframe img{max-height:clamp(5rem,26vh,16rem);width:auto;max-width:100%;object-fit:contain}
+.gtrail .gt-askdir{font-size:clamp(.95rem,2.3vh,1.2rem)!important;margin:0 0 .15rem!important;color:#5c5648}
+/* Build a word: the answer tiles always sit side by side (they wrap if there are many), on phones too, so none is pushed below the fold. */
+:is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choices{flex-direction:row!important;flex-wrap:wrap;align-items:stretch;justify-content:center;width:100%;max-width:26rem;margin-inline:auto}
+:is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choice{flex:0 1 auto;max-width:48%}
+@media (max-width:700px){
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask .u11t-spk{width:3.2rem!important;height:3.2rem!important;min-width:3.2rem!important}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask .u11t-prompt{flex:1 1 auto!important;width:auto!important;text-align:left}
+  :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choice{min-width:4.2rem!important}
+}
