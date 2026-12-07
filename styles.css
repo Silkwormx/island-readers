@@ -4423,3 +4423,76 @@ html.ir-can-back .gtrail .u11t-nav .ir-back .ico,
 html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 /* The ng intro keeps its own Back and Next pair in the stage, so the footer Back would only repeat it. */
 .lessonscreen:has(.intro-actions .btn.back) .lesson-nav .stepback{display:none!important}
+
+/* Legacy listen pages (u51, u53, nk, and the same shell on other units):
+   one Back, the full instruction, the full "Back to Unit N" pill, and Next,
+   all on one phone screen. The five-button row was wider than the phone
+   and pulled the header and instruction off the left edge. */
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .menulink,
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .stepback{
+  display:none!important;
+}
+.lessonscreen:has(.listenmode) .lesson-nav.storynav{
+  display:flex!important;
+  flex-wrap:nowrap;
+  justify-content:center;
+  align-items:center;
+  gap:.35rem;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+  padding-left:.45rem;
+  padding-right:.45rem;
+}
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .storyback,
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .ir-repeat,
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .btn.next{
+  display:inline-flex!important;
+  flex:1 1 0;
+  min-width:0;
+  max-width:9rem;
+  box-sizing:border-box;
+}
+.lessonscreen:has(.listenmode) .instr,
+.lessonscreen:has(.listenmode) .lesson-top{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  margin-left:0;
+  margin-right:0;
+  overflow:visible;
+}
+@media (max-width:600px){
+  .lessonscreen:has(.listenmode) .lesson-top{
+    flex-wrap:wrap;
+    gap:.3rem .45rem;
+    padding:.35rem .55rem;
+    padding-right:3.4rem;
+  }
+  .lessonscreen:has(.listenmode) .lesson-top .pagenav,
+  .lessonscreen:has(.listenmode) .lesson-top .homebtn.pageback{
+    flex:1 1 auto;
+    min-width:0;
+    max-width:100%;
+  }
+  .lessonscreen:has(.listenmode) .lesson-top .homebtn.pageback{
+    justify-content:flex-start;
+    overflow:visible;
+    white-space:nowrap;
+  }
+  .lessonscreen:has(.listenmode) .instr{
+    padding:.15rem .7rem;
+    gap:.4rem;
+  }
+  .lessonscreen:has(.listenmode) .itext{
+    min-width:0;
+    flex:1 1 auto;
+  }
+  .lessonscreen:has(.listenmode) .lesson-nav.storynav .ir-btn,
+  .lessonscreen:has(.listenmode) .lesson-nav.storynav .btn{
+    min-width:0;
+    padding:.15rem .4rem;
+    font-size:.95rem;
+  }
+}
