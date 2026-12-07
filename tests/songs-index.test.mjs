@@ -58,9 +58,26 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261207about3'"));
+  assert.ok(sw.includes("const CACHE = 'ir-20261207jump2'"));
   assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');
   }
+});
+
+test('home remembers the last unit, and the header has Jump to unit', () => {
+  const home = screens.slice(screens.indexOf('function homeScreen()'), screens.indexOf('function gemScreen()'));
+  const head = screens.slice(0, screens.indexOf('function homeScreen()'));
+  assert.match(head, /ir_home_last_unit/);
+  assert.match(head, /function rememberHomeUnit/);
+  assert.match(head, /function lastHomeUnit/);
+  assert.match(head, /function setupHomeScroll/);
+  assert.match(home, /Jump to unit/);
+  assert.match(home, /homejump-btn/);
+  assert.match(home, /setupHomeScroll\(scr, grid, banner, jumpBtn\)/);
+  assert.match(screens, /rememberHomeUnit\(remembered\)/);
+  assert.match(tiles, /homejump-btn/);
+  assert.match(tiles, /is-slim/);
+  assert.match(tiles, /position:sticky/);
+  assert.equal(/[\u2014\u2013]/.test(head + tiles), false);
 });
