@@ -37,8 +37,9 @@ window.IR_DATA_U13 = {
       "cook",
       "hook"
      ],
+       "sayWords": ["book", "look", "cook", "hook"],
      "cap": "oo as in book.",
-     "text": "Book. Look. Cook. Hook. The team o o says the sound in book."
+     "text": "The team o o says the sound in book."
     },
     {
      "who": "frill",
@@ -50,8 +51,9 @@ window.IR_DATA_U13 = {
       "wood",
       "stood"
      ],
+       "sayWords": ["foot", "good", "wood", "stood"],
      "cap": "Round your lips a little.",
-     "text": "Foot. Good. Wood. Stood. Round your lips a little and say the sound in book."
+     "text": "Round your lips a little and say the sound in book."
     },
     {
      "who": "zip",
@@ -63,8 +65,9 @@ window.IR_DATA_U13 = {
       "pull",
       "full"
      ],
+       "sayWords": ["put", "push", "pull", "full"],
      "cap": "u can say it too.",
-     "text": "Put. Push. Pull. Full. Sometimes the letter u says the same sound."
+     "text": "Sometimes the letter u says the same sound."
     }
    ],
    "chant": [
@@ -774,8 +777,9 @@ window.IR_DATA_U13 = {
       "soon",
       "noon"
      ],
+       "sayWords": ["moon", "spoon", "soon", "noon"],
      "cap": "oo as in moon.",
-     "text": "Moon. Spoon. Soon. Noon. Here the team o o says the sound in moon."
+     "text": "Here the team o o says the sound in moon."
     },
     {
      "who": "frill",
@@ -787,8 +791,9 @@ window.IR_DATA_U13 = {
       "food",
       "boot"
      ],
+       "sayWords": ["pool", "cool", "food", "boot"],
      "cap": "Lips small and round.",
-     "text": "Pool. Cool. Food. Boot. Make your lips small and round, like you will blow."
+     "text": "Make your lips small and round, like you will blow."
     },
     {
      "who": "zip",
@@ -800,8 +805,9 @@ window.IR_DATA_U13 = {
       "look",
       "loop"
      ],
+       "sayWords": ["book", "boot", "look", "loop"],
      "cap": "oo has two sounds.",
-     "text": "Book, boot. Look, loop. The team o o has two sounds. Try one, then try the other."
+     "text": "The team o o has two sounds. Try one, then try the other."
     }
    ],
    "chant": [
@@ -1508,8 +1514,9 @@ window.IR_DATA_U13 = {
       "chew",
       "stew"
      ],
+       "sayWords": ["new", "few", "chew", "stew"],
      "cap": "ew as in new.",
-     "text": "New. Few. Chew. Stew. The team e w says the sound in moon."
+     "text": "The team e w says the sound in moon."
     },
     {
      "who": "frill",
@@ -1521,8 +1528,9 @@ window.IR_DATA_U13 = {
       "glue",
       "blue"
      ],
+       "sayWords": ["fruit", "suit", "glue", "blue"],
      "cap": "ui and ue say it too.",
-     "text": "Fruit. Suit. Glue. Blue. The teams u i and u e say the same sound."
+     "text": "The teams u i and u e say the same sound."
     },
     {
      "who": "zip",
@@ -1534,8 +1542,9 @@ window.IR_DATA_U13 = {
       "clue",
       "true"
      ],
+       "sayWords": ["crew", "fruit", "clue", "true"],
      "cap": "Three teams, one sound.",
-     "text": "Crew. Fruit. Clue. True. Three teams, one sound."
+     "text": "Three teams, one sound."
     }
    ],
    "chant": [

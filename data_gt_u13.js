@@ -48,8 +48,9 @@
         "back",
         "book"
        ],
+       "sayWords": ["back", "book"],
        "cap": "Back, book. The team o o says the sound in book.",
-       "text": "Back. Book. In book, the letters o o are a team. They say the sound in the middle of book. Back, book."
+       "text": "In book, the letters o o are a team. They say the sound in the middle of book."
       },
       {
        "who": "frill",
@@ -62,8 +63,9 @@
         "foot",
         "good"
        ],
+       "sayWords": ["look", "cook", "foot", "good"],
        "cap": "Round your lips a little. Keep them loose.",
-       "text": "Round your lips a little, and keep them loose. Say the words with me. Look, cook, foot, good."
+       "text": "Round your lips a little, and keep them loose. Say the words with me."
       },
       {
        "who": "zip",
@@ -75,8 +77,9 @@
         "pull",
         "full"
        ],
+       "sayWords": ["put", "push", "pull", "full"],
        "cap": "Sometimes u says the same sound, as in put.",
-       "text": "Sometimes the letter u says the same sound, like in put. Put. Push. Pull. Full."
+       "text": "Sometimes the letter u says the same sound, like in put."
       }
      ],
      "pa": [
@@ -685,8 +688,9 @@
         "man",
         "moon"
        ],
+       "sayWords": ["man", "moon"],
        "cap": "Man, moon. Here o o says the sound in moon.",
-       "text": "Man. Moon. In moon, the team o o says a long sound, the sound in moon. Man, moon."
+       "text": "In moon, the team o o says a long sound, the sound in moon."
       },
       {
        "who": "frill",
@@ -699,8 +703,9 @@
         "food",
         "pool"
        ],
+       "sayWords": ["moon", "spoon", "food", "pool"],
        "cap": "Make your lips small and round.",
-       "text": "Make your lips small and round, like you will blow. Say the words with me. Moon, spoon, food, pool."
+       "text": "Make your lips small and round, like you will blow. Say the words with me."
       },
       {
        "who": "zip",
@@ -712,8 +717,9 @@
         "look",
         "loop"
        ],
+       "sayWords": ["book", "boot", "look", "loop"],
        "cap": "o o has two sounds. Try both.",
-       "text": "The team o o has two sounds. Book has the sound in book. Boot has the sound in moon. Book, boot. Look, loop."
+       "text": "The team o o has two sounds. Book has the sound in book. Boot has the sound in moon."
       }
      ],
      "pa": [
@@ -1318,8 +1324,9 @@
         "net",
         "new"
        ],
+       "sayWords": ["net", "new"],
        "cap": "Net, new. e w says the sound in moon.",
-       "text": "Net. New. In new, the letters e w are a team. They say the same sound as in moon. Net, new."
+       "text": "In new, the letters e w are a team. They say the same sound as in moon."
       },
       {
        "who": "frill",
@@ -1332,8 +1339,9 @@
         "fruit",
         "suit"
        ],
+       "sayWords": ["chew", "stew", "fruit", "suit"],
        "cap": "Lips small and round.",
-       "text": "Make your lips small and round. Say the words with me. Chew, stew, fruit, suit."
+       "text": "Make your lips small and round. Say the words with me."
       },
       {
        "who": "zip",
@@ -1345,8 +1353,9 @@
         "clue",
         "true"
        ],
+       "sayWords": ["glue", "blue", "clue", "true"],
        "cap": "u e at the end says the same sound.",
-       "text": "U e at the end of a word says the same sound. Glue. Blue. Clue. True."
+       "text": "U e at the end of a word says the same sound."
       }
      ],
      "pa": [

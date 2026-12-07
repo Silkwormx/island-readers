@@ -38,6 +38,7 @@ window.IR_DATA_U123 = {
      "chips": [
       "apple"
      ],
+       "sayWords": ["apple"],
      "cap": "Short a, as in apple. Open wide.",
      "text": "This is short a. Open your mouth wide, like you will bite an apple. Listen.",
      "snd": "a"
@@ -51,8 +52,9 @@ window.IR_DATA_U123 = {
       "map",
       "man"
      ],
+       "sayWords": ["mat", "map", "man"],
      "cap": "Short a is in the middle.",
-     "text": "Short a is in the middle of these words. Mat. Map. Man."
+     "text": "Short a is in the middle of these words."
     },
     {
      "who": "zip",
@@ -63,8 +65,9 @@ window.IR_DATA_U123 = {
       "fan",
       "nap"
      ],
+       "sayWords": ["sat", "fan", "nap"],
      "cap": "Say each sound. Then say it fast.",
-     "text": "Touch each sound, then say the word fast. Sat. Fan. Nap."
+     "text": "Touch each sound, then say the word fast."
     }
    ],
    "hear": [
@@ -621,6 +624,7 @@ window.IR_DATA_U123 = {
      "chips": [
       "insect"
      ],
+       "sayWords": ["insect"],
      "cap": "Short i, as in insect. A small smile.",
      "text": "This is short i. Make a small smile. Listen.",
      "snd": "i"
@@ -634,8 +638,9 @@ window.IR_DATA_U123 = {
       "mop",
       "pot"
      ],
+       "sayWords": ["octopus", "mop", "pot"],
      "cap": "Short o, as in octopus. Open round.",
-     "text": "This is short o, as in octopus. Open your mouth round. Mop. Pot."
+     "text": "This is short o, as in octopus. Open your mouth round."
     },
     {
      "who": "zip",
@@ -647,8 +652,9 @@ window.IR_DATA_U123 = {
       "mop",
       "map"
      ],
+       "sayWords": ["sit", "sat", "mop", "map"],
      "cap": "Change the vowel, change the word.",
-     "text": "Listen to the middle. Sit. Sat. Mop. Map. The vowel changes the word."
+     "text": "Listen to the middle. The vowel changes the word."
     }
    ],
    "hear": [
@@ -1233,6 +1239,7 @@ window.IR_DATA_U123 = {
      "chips": [
       "umbrella"
      ],
+       "sayWords": ["umbrella"],
      "cap": "Short u, as in umbrella.",
      "text": "This is short u, as in umbrella. Relax your mouth. Listen.",
      "snd": "u"
@@ -1244,6 +1251,7 @@ window.IR_DATA_U123 = {
      "chips": [
       "egg"
      ],
+       "sayWords": ["egg"],
      "cap": "Short e, as in egg. A little smile.",
      "text": "This is short e, as in egg. Smile a little. Listen.",
      "snd": "e"
@@ -1259,8 +1267,9 @@ window.IR_DATA_U123 = {
       "pen",
       "sun"
      ],
+       "sayWords": ["cup", "bug", "bed", "pen", "sun"],
      "cap": "Now we know all five short vowels.",
-     "text": "Cup. Bug. Bed. Pen. Sun. Now we know all five short vowels!"
+     "text": "Now we know all five short vowels!"
     }
    ],
    "hear": [
@@ -1901,8 +1910,9 @@ window.IR_DATA_U123 = {
       "puff",
       "buzz"
      ],
+       "sayWords": ["hill", "miss", "puff", "buzz"],
      "cap": "One short vowel, then f, l, s, or z doubles.",
-     "text": "Hill. Miss. Puff. Buzz. A short word with one short vowel doubles the last letter."
+     "text": "A short word with one short vowel doubles the last letter."
     },
     {
      "who": "frill",
@@ -1914,8 +1924,9 @@ window.IR_DATA_U123 = {
       "fell",
       "will"
      ],
+       "sayWords": ["bell", "doll", "fell", "will"],
      "cap": "Two letters, one sound.",
-     "text": "Bell. Doll. Fell. Will. Two letters at the end, but we hear one sound."
+     "text": "Two letters at the end, but we hear one sound."
     },
     {
      "who": "zip",
@@ -1926,8 +1937,9 @@ window.IR_DATA_U123 = {
       "kiss",
       "fuzz"
      ],
+       "sayWords": ["off", "kiss", "fuzz"],
      "cap": "Floss words: ff, ll, ss, zz.",
-     "text": "Off. Kiss. Fuzz. We call these floss words. Floss has two s letters too!"
+     "text": "We call these floss words. Floss has two s letters too!"
     }
    ],
    "hear": [
@@ -2532,8 +2544,9 @@ window.IR_DATA_U123 = {
       "flap",
       "flip"
      ],
+       "sayWords": ["flag", "flap", "flip"],
      "cap": "Two sounds blend at the start.",
-     "text": "Flag. Two sounds at the start blend together. The second sound is l."
+     "text": "Two sounds at the start blend together. The second sound is l."
     },
     {
      "who": "frill",
@@ -2545,8 +2558,9 @@ window.IR_DATA_U123 = {
       "slip",
       "slap"
      ],
+       "sayWords": ["clap", "clip", "slip", "slap"],
      "cap": "Slide from the first sound right into l.",
-     "text": "Clap. Clip. Slip. Slap. Slide right into the l sound. Do not stop between."
+     "text": "Slide right into the l sound. Do not stop between."
     },
     {
      "who": "zip",
@@ -2558,8 +2572,9 @@ window.IR_DATA_U123 = {
       "glad",
       "blot"
      ],
+       "sayWords": ["plum", "plug", "glad", "blot"],
      "cap": "bl, cl, fl, gl, pl, sl.",
-     "text": "Plum. Plug. Glad. Blot. These are l-blends."
+     "text": "These are l-blends."
     }
    ],
    "hear": [
@@ -3275,8 +3290,9 @@ window.IR_DATA_U123 = {
       "grab",
       "trap"
      ],
+       "sayWords": ["crab", "grab", "trap"],
      "cap": "The second sound is r.",
-     "text": "Crab. Grab. Trap. The second sound is r."
+     "text": "The second sound is r."
     },
     {
      "who": "frill",
@@ -3287,8 +3303,9 @@ window.IR_DATA_U123 = {
       "drip",
       "trip"
      ],
+       "sayWords": ["drum", "drip", "trip"],
      "cap": "Keep the first sound short. Slide into r.",
-     "text": "Drum. Drip. Trip. Keep the first sound short and slide right into the r."
+     "text": "Keep the first sound short and slide right into the r."
     },
     {
      "who": "zip",
@@ -3300,8 +3317,9 @@ window.IR_DATA_U123 = {
       "press",
       "Frill"
      ],
+       "sayWords": ["frog", "brim", "press", "Frill"],
      "cap": "br, cr, dr, fr, gr, pr, tr.",
-     "text": "Frog. Brim. Press. Frill! These are r-blends."
+     "text": "These are r-blends."
     }
    ],
    "hear": [
@@ -4020,8 +4038,9 @@ window.IR_DATA_U123 = {
       "spot",
       "step"
      ],
+       "sayWords": ["stop", "spot", "step"],
      "cap": "Start with a long hiss.",
-     "text": "Stop. Spot. Step. These start with a long hiss. Listen to the hiss.",
+     "text": "These start with a long hiss. Listen to the hiss.",
      "snd": "s"
     },
     {
@@ -4034,8 +4053,9 @@ window.IR_DATA_U123 = {
       "snip",
       "sniff"
      ],
+       "sayWords": ["spin", "snap", "snip", "sniff"],
      "cap": "Hiss, then slide to the next sound.",
-     "text": "Spin. Snap. Snip. Sniff. Hiss, then slide right to the next sound."
+     "text": "Hiss, then slide right to the next sound."
     },
     {
      "who": "zip",
@@ -4047,8 +4067,9 @@ window.IR_DATA_U123 = {
       "smell",
       "scab"
      ],
+       "sayWords": ["swim", "skip", "smell", "scab"],
      "cap": "sc, sk, sm, sn, sp, st, sw.",
-     "text": "Swim. Skip. Smell. Scab. These are s-blends."
+     "text": "These are s-blends."
     }
    ],
    "hear": [
@@ -4753,8 +4774,9 @@ window.IR_DATA_U123 = {
       "sand",
       "land"
      ],
+       "sayWords": ["hand", "sand", "land"],
      "cap": "Two sounds at the end.",
-     "text": "Hand. Sand. Land. Now the blend is at the end. Say both sounds."
+     "text": "Now the blend is at the end. Say both sounds."
     },
     {
      "who": "frill",
@@ -4766,8 +4788,9 @@ window.IR_DATA_U123 = {
       "lamp",
       "jump"
      ],
+       "sayWords": ["tent", "went", "lamp", "jump"],
      "cap": "Do not drop the last sound.",
-     "text": "Tent. Went. Lamp. Jump. Do not drop the last sound!"
+     "text": "Do not drop the last sound!"
     },
     {
      "who": "zip",
@@ -4780,8 +4803,9 @@ window.IR_DATA_U123 = {
       "nest",
       "desk"
      ],
+       "sayWords": ["raft", "gift", "belt", "nest", "desk"],
      "cap": "-nd, -nt, -mp, -st, -sk, -lt, -ft.",
-     "text": "Raft. Gift. Belt. Nest. Desk. These end with a blend."
+     "text": "These end with a blend."
     }
    ],
    "hear": [
@@ -5582,8 +5606,9 @@ window.IR_DATA_U123 = {
       "fish",
       "dish"
      ],
+       "sayWords": ["ship", "shop", "fish", "dish"],
      "cap": "s and h make one new sound.",
-     "text": "Ship. Shop. Fish. Dish. Two letters, s and h, make one new sound. Finger on your lips: quiet!"
+     "text": "Two letters, s and h, make one new sound. Finger on your lips: quiet!"
     },
     {
      "who": "frill",
@@ -5595,8 +5620,9 @@ window.IR_DATA_U123 = {
       "chin",
       "much"
      ],
+       "sayWords": ["chip", "chop", "chin", "much"],
      "cap": "c and h make one new sound.",
-     "text": "Chip. Chop. Chin. Much. c and h make one quick sound, like a sneeze."
+     "text": "c and h make one quick sound, like a sneeze."
     },
     {
      "who": "zip",
@@ -5608,8 +5634,9 @@ window.IR_DATA_U123 = {
       "this",
       "that"
      ],
+       "sayWords": ["thin", "math", "this", "that"],
      "cap": "Tongue out a little for th.",
-     "text": "Thin. Math. This. That. Put your tongue out a little. Th can be quiet or buzzy."
+     "text": "Put your tongue out a little. Th can be quiet or buzzy."
     }
    ],
    "hear": [
@@ -6336,8 +6363,9 @@ window.IR_DATA_U123 = {
       "back",
       "kick"
      ],
+       "sayWords": ["duck", "sock", "back", "kick"],
      "cap": "c and k together say one sound.",
-     "text": "Duck. Sock. Back. Kick. c and k together make one sound, right after a short vowel. Listen.",
+     "text": "c and k together make one sound, right after a short vowel. Listen.",
      "snd": "k"
     },
     {
@@ -6350,8 +6378,9 @@ window.IR_DATA_U123 = {
       "which",
       "whiz"
      ],
+       "sayWords": ["whip", "when", "which", "whiz"],
      "cap": "wh at the start says the w sound.",
-     "text": "Whip. When. Which. Whiz. w and h at the start make the w sound, with a puff of air."
+     "text": "w and h at the start make the w sound, with a puff of air."
     },
     {
      "who": "zip",
@@ -6363,8 +6392,9 @@ window.IR_DATA_U123 = {
       "stuck",
       "quack"
      ],
+       "sayWords": ["black", "clock", "stuck", "quack"],
      "cap": "Mix it all.",
-     "text": "Black. Clock. Stuck. Quack! Now we can read blends and digraphs together."
+     "text": "Now we can read blends and digraphs together."
     }
    ],
    "hear": [

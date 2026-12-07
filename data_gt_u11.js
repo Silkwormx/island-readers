@@ -49,8 +49,9 @@
         "ran",
         "rain"
        ],
+       "sayWords": ["ran", "rain"],
        "cap": "Ran, rain. The team a i says its name: a.",
-       "text": "Ran. Rain. In rain, the letters a i are a team. They say the name of the letter a. Ran, rain."
+       "text": "In rain, the letters a i are a team. They say the name of the letter a."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "day",
         "play"
        ],
+       "sayWords": ["rain", "wait", "day", "play"],
        "cap": "ai in the middle, ay at the end.",
-       "text": "A i is in the middle of a word. A y is at the end. They say the same sound. Say the words with me. Rain, wait, day, play."
+       "text": "A i is in the middle of a word. A y is at the end. They say the same sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "stay",
         "way"
        ],
+       "sayWords": ["trail", "paint", "stay", "way"],
        "cap": "Read each word with me.",
-       "text": "Read the words with me. Trail. Paint. Stay. Way."
+       "text": "Read the words with me."
       }
      ],
      "pa": [
@@ -607,8 +610,9 @@
         "bed",
         "bee"
        ],
+       "sayWords": ["bed", "bee"],
        "cap": "Bed, bee. The team e e says its name: e.",
-       "text": "Bed. Bee. In bee, the letters e e are a team. They say the name of the letter e. Bed, bee."
+       "text": "In bee, the letters e e are a team. They say the name of the letter e."
       },
       {
        "who": "frill",
@@ -621,8 +625,9 @@
         "beach",
         "leaf"
        ],
+       "sayWords": ["bee", "tree", "beach", "leaf"],
        "cap": "Smile wide, like for a photo.",
-       "text": "Smile wide, like for a photo. E e and e a often say the same sound. Say the words with me. Bee, tree, beach, leaf."
+       "text": "Smile wide, like for a photo. E e and e a often say the same sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -634,8 +639,9 @@
         "honey",
         "money"
        ],
+       "sayWords": ["key", "donkey", "honey", "money"],
        "cap": "ey at the end can say e too.",
-       "text": "At the end of some words, e y says the same sound. Key. Donkey. Honey. Money."
+       "text": "At the end of some words, e y says the same sound."
       }
      ],
      "pa": [

@@ -50,8 +50,9 @@
         "ike",
         "ice"
        ],
+       "sayWords": ["ike", "ice"],
        "cap": "Ike, ice. The letter c is soft in ice. It says /s/.",
-       "text": "Ike. Ice. In ice, the letter c is soft. It says the /s/ sound, as in ice. Ike, ice."
+       "text": "In ice, the letter c is soft. It says the /s/ sound, as in ice."
       },
       {
        "who": "frill",
@@ -64,8 +65,9 @@
         "cents",
         "mice"
        ],
+       "sayWords": ["ice", "face", "cents", "mice"],
        "cap": "c is soft before e, i, or y.",
-       "text": "When the letter c is followed by e, i, or y, it is soft. It says the /s/ sound. Say the words with me. Ice, face, cents, mice."
+       "text": "When the letter c is followed by e, i, or y, it is soft. It says the /s/ sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -77,8 +79,9 @@
         "prince",
         "dance"
        ],
+       "sayWords": ["ice", "cents", "prince", "dance"],
        "cap": "soft c says /s/, not /k/.",
-       "text": "The letter c is soft in ice and in cents. It says the /s/ sound, not the /k/ sound. Ice, cents, prince, dance."
+       "text": "The letter c is soft in ice and in cents. It says the /s/ sound, not the /k/ sound."
       }
      ],
      "pa": [
@@ -618,8 +621,9 @@
         "gum",
         "gem"
        ],
+       "sayWords": ["gum", "gem"],
        "cap": "Gum, gem. The letter g is soft in gem. It says /j/.",
-       "text": "Gum. Gem. In gem, the letter g is soft. It says the /j/ sound, as in gem. Gum, gem."
+       "text": "In gem, the letter g is soft. It says the /j/ sound, as in gem."
       },
       {
        "who": "frill",
@@ -632,8 +636,9 @@
         "giant",
         "page"
        ],
+       "sayWords": ["gem", "cage", "giant", "page"],
        "cap": "g is soft before e, i, or y.",
-       "text": "When the letter g is followed by e, i, or y, it is soft. It says the /j/ sound. Say the words with me. Gem, cage, giant, page."
+       "text": "When the letter g is followed by e, i, or y, it is soft. It says the /j/ sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -645,8 +650,9 @@
         "cage",
         "huge"
        ],
+       "sayWords": ["gem", "giant", "cage", "huge"],
        "cap": "soft g says /j/, not the hard /g/.",
-       "text": "The letter g is soft in gem and in giant. It says the /j/ sound, not the hard /g/ sound. Gem, giant, cage, huge."
+       "text": "The letter g is soft in gem and in giant. It says the /j/ sound, not the hard /g/ sound."
       }
      ],
      "pa": [

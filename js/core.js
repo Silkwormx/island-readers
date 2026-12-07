@@ -53,6 +53,24 @@
     }
     return out;
   }
+  /* Teaching clip first, then each model word with a pause, lighting it on screen. */
+  function playMeetTeach(audioSrc, words, sayFn, lightFn) {
+    const pause = 700;
+    Snd.stop();
+    const id = Snd.id;
+    return (async () => {
+      await Snd.play(audioSrc, { keep: true });
+      if (Snd.id !== id) return false;
+      for (const w of (words || [])) {
+        if (Snd.id !== id) return false;
+        if (lightFn) lightFn(w);
+        await sayFn(w);
+        if (Snd.id !== id) return false;
+        await sleep(pause);
+      }
+      return true;
+    })();
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function colorWord(w) {
     const m = /(ang|ing|ong|ung)$/.exec(w);
@@ -444,7 +462,7 @@
     return b;
   }
 
-  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, shuffleAnswer, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
+  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, shuffleAnswer, playMeetTeach, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,

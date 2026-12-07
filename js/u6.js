@@ -105,7 +105,10 @@
         : (i === beats.length - 1 ? { kind: 'blend', hint: 'Blend it fast!' } : { kind: 'say', hint: 'Your turn!' });
       const choice = IR.zipShow ? IR.zipShow.next(pose) : null;
       const face = choice ? choice.src : (b.who === 'frill' ? 'img/frill.webp' : 'img/zipA.webp');
-      const replay = speakerBtn(() => Snd.play(P(b.audio)), 'Hear this again');
+      const words = b.sayWords || b.chips || [];
+      const light = (w) => { st.querySelectorAll('.chip').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === w)); };
+      const play = () => IR.playMeetTeach(P(b.audio), words, say, light);
+      const replay = speakerBtn(() => play(), 'Hear this again');
       const body = h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, b.text), replay);
       let visual;
       if (groups) {
@@ -124,13 +127,13 @@
             h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null),
             h('p', { class: 'bigword' }, colorEnd(b.word))),
           b.cap ? h('p', { class: 'cap' }, b.cap) : null,
-          h('div', { class: 'chips' }, ...(b.chips || []).map((w) => h('button', { class: 'chip', type: 'button', onclick: () => say(w) }, colorEnd(w)))));
+          h('div', { class: 'chips' }, ...words.map((w) => h('button', { class: 'chip', type: 'button', 'data-w': w, onclick: () => { Snd.stop(); say(w); } }, colorEnd(w)))));
       }
       st.append(h('div', { class: 'activity nkmeet' }, body,
         groups ? h('div', { class: 'meetrow' }, h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : '' }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null)) : null,
         visual));
       ctx.setNextLabel(i === beats.length - 1 ? 'Activities' : 'Next');
-      Snd.play(P(b.audio));
+      play();
     };
     ctx.setNext(() => { if (i < beats.length - 1) { i++; show(); return true; } return false; });
     ctx.setBack(() => { if (i > 0) { i--; show(); return true; } return false; });

@@ -49,8 +49,9 @@
         "not",
         "knot"
        ],
+       "sayWords": ["not", "knot"],
        "cap": "Not, knot. The k is silent in knot. kn says /n/.",
-       "text": "Not. Knot. In knot, the k is silent. kn says the /n/ sound, as in knot. Not, knot."
+       "text": "In knot, the k is silent. kn says the /n/ sound, as in knot."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "knee",
         "knife"
        ],
+       "sayWords": ["knot", "knock", "knee", "knife"],
        "cap": "k is silent in kn. kn says /n/.",
-       "text": "When a word starts with kn, the k is silent. kn says the /n/ sound. Say the words with me. Knot, knock, knee, knife."
+       "text": "When a word starts with kn, the k is silent. kn says the /n/ sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "wrong",
         "wreck"
        ],
+       "sayWords": ["wrap", "write", "wrong", "wreck"],
        "cap": "w is silent in wr. wr says /r/.",
-       "text": "Wrap. The w is silent. wr says the /r/ sound, as in wrap, write, and wrong. Wrap, write, wrong, wreck."
+       "text": "The w is silent. wr says the /r/ sound, as in these words."
       }
      ],
      "pa": [
@@ -627,8 +630,9 @@
         "lamp",
         "lamb"
        ],
+       "sayWords": ["lamp", "lamb"],
        "cap": "Lamp, lamb. The b is silent in lamb. mb says /m/.",
-       "text": "Lamp. Lamb. In lamb, the b is silent. mb says the /m/ sound, as in lamb. Lamp, lamb."
+       "text": "In lamb, the b is silent. mb says the /m/ sound, as in lamb."
       },
       {
        "who": "frill",
@@ -641,8 +645,9 @@
         "thumb",
         "climb"
        ],
+       "sayWords": ["lamb", "comb", "thumb", "climb"],
        "cap": "b is silent in mb. mb says /m/.",
-       "text": "When a word ends with mb, the b is silent. mb says the /m/ sound. Say the words with me. Lamb, comb, thumb, climb."
+       "text": "When a word ends with mb, the b is silent. mb says the /m/ sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -654,8 +659,9 @@
         "ghost",
         "climb"
        ],
+       "sayWords": ["sign", "gnome", "ghost", "climb"],
        "cap": "gn says /n/. gh can say /g/, as in ghost.",
-       "text": "Sign. The g is silent, and gn says /n/. Ghost. The h is silent, and gh says /g/. Sign, gnome, ghost, climb."
+       "text": "The g is silent, and gn says /n/. The h is silent, and gh says /g/."
       }
      ],
      "pa": [
