@@ -980,13 +980,8 @@ window.IR_DATA_U15 = {
      ]
     },
     {
-     "text": "Frill gave a shout.",
-     "words": [
-      "Frill",
-      "gave",
-      "a",
-      "shout."
-     ]
+     "text": "Frill sits on a couch.",
+     "words": ["Frill", "sits", "on", "a", "couch."]
     },
     {
      "text": "Drops hit the ground.",

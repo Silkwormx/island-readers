@@ -410,15 +410,8 @@
        ]
       },
       {
-       "text": "A snail comes up the trail.",
-       "words": [
-        "A",
-        "snail",
-        "comes",
-        "up",
-        "the",
-        "trail."
-       ]
+       "text": "A train is in the rain.",
+       "words": ["A", "train", "is", "in", "the", "rain."]
       },
       {
        "text": "The mail is wet from the rain.",
@@ -983,14 +976,8 @@
        ]
       },
       {
-       "text": "Frill holds up a peach.",
-       "words": [
-        "Frill",
-        "holds",
-        "up",
-        "a",
-        "peach."
-       ]
+       "text": "Frill has a cup of tea.",
+       "words": ["Frill", "has", "a", "cup", "of", "tea."]
       }
      ],
      "heart": [

@@ -403,14 +403,8 @@
        ]
       },
       {
-       "text": "His feet went into action!",
-       "words": [
-        "His",
-        "feet",
-        "went",
-        "into",
-        "action!"
-       ]
+       "text": "Frill has a lotion.",
+       "words": ["Frill", "has", "a", "lotion."]
       },
       {
        "text": "He spun in every direction.",

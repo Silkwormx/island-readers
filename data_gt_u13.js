@@ -1024,18 +1024,8 @@
      ],
      "sentences": [
       {
-       "text": "Zip and Frill made a ship from a broom.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "made",
-        "a",
-        "ship",
-        "from",
-        "a",
-        "broom."
-       ]
+       "text": "Frill sweeps the room with a broom.",
+       "words": ["Frill", "sweeps", "the", "room", "with", "a", "broom."]
       },
       {
        "text": "The goose sat by the pool.",

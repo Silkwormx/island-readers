@@ -53,7 +53,7 @@ test('Lesson 6.2 is routed, the teacher PDF points at the new deck, and day fall
   assert.match(s, /\{ label: 'Day 3', start: 45, end: 69 \}/);
   assert.ok(s.includes('man.extras') && s.includes('slide-reveal'));
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207home8'/);
+  assert.match(sw, /const CACHE = 'ir-20261207names5'/);
   assert.ok(sw.includes('./materials/unit6/slides/u62/manifest.json'));
   assert.ok(sw.includes('./materials/unit6/Lesson6.2_Slides.pdf'));
   assert.ok(!sw.includes('./materials/unit6/slides/u62/slide-070'));

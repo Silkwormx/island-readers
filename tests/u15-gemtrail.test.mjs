@@ -81,7 +81,7 @@ test('Unit 15 intro, lyrics and 15.2 stay ou-only (no ow-as-cow words)', () => {
 test('Unit 15 is wired in: scripts, yellow theme, the new swoop trail, cache bumped', () => {
   assert.match(html, /<script src="data_u15\.js"><\/script>/);
   assert.match(html, /<script src="data_gt_u15\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261207home8'/);
+  assert.match(sw, /const CACHE = 'ir-20261207names5'/);
   for (const f of ['data_u15.js', 'data_gt_u15.js', 'img/u15-trail-wide.webp', 'img/u15-trail-phone.webp', 'img/u15-bell.webp', 'img/u15-hero.webp', 'img/u15pics/coin.webp', 'img/u151-song-cover.jpg', 'img/sky/stops/u15.webp', 'audio/ul_u15.mp3']) {
     assert.ok(exists(f), f);
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);

@@ -175,8 +175,8 @@ test('one clip at a time: playRounds speaks once, and Snd stops then logs each p
   assert.match(core, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
   assert.match(gt, /view\.setReplay\(replay\);\s*waitAfterSong\(\(\) => \{ if \(view\.scr\.ok\(\)\) speak\(\); \}\);/);
   const fill = gt.slice(gt.indexOf('fill(ctx) {'), gt.indexOf('story(ctx)'));
-  assert.match(fill, /speak\(item\) \{ return sayText\(item\.say\); \}/);
-  assert.doesNotMatch(fill, /speak\(item\)[\s\S]*sayText\(item\.say\)[\s\S]*sayText\(item\.say\)/);
+  assert.match(fill, /speak\(item, first\) \{ return first \? sayText\(FILL_DIR\)\.then\(\(\) => sayText\(item\.say\)\) : sayText\(item\.say\); \}/);
+  assert.doesNotMatch(fill, /speak\(item, first\)[\s\S]*?\n\s*after\(item\)[\s\S]*?sayText\(item\.say\)[\s\S]*?sayText\(item\.say\)/);
 });
 
 test('the bell awards the 10th gold gem and landings count out of 10', () => {

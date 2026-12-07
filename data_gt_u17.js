@@ -373,16 +373,8 @@
      ],
      "sentences": [
       {
-       "text": "Zip and Frill went to the ice.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "went",
-        "to",
-        "the",
-        "ice."
-       ]
+       "text": "Zip and Frill slid on the ice.",
+       "words": ["Zip", "and", "Frill", "slid", "on", "the", "ice."]
       },
       {
        "text": "We can dance on this ice!",
@@ -976,13 +968,8 @@
        ]
       },
       {
-       "text": "What a strange age!",
-       "words": [
-        "What",
-        "a",
-        "strange",
-        "age!"
-       ]
+       "text": "A giant is on a stage.",
+       "words": ["A", "giant", "is", "on", "a", "stage."]
       }
      ],
      "heart": [],

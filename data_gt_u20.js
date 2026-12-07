@@ -1616,14 +1616,8 @@
        ]
       },
       {
-       "text": "Zip tried to wash them.",
-       "words": [
-        "Zip",
-        "tried",
-        "to",
-        "wash",
-        "them."
-       ]
+       "text": "Frill carried the berries.",
+       "words": ["Frill", "carried", "the", "berries."]
       },
       {
        "text": "They are the happiest puppies.",

@@ -2125,14 +2125,8 @@
        ]
       },
       {
-       "text": "It got up and surfed!",
-       "words": [
-        "It",
-        "got",
-        "up",
-        "and",
-        "surfed!"
-       ]
+       "text": "A girl surfed on a wave.",
+       "words": ["A", "girl", "surfed", "on", "a", "wave."]
       },
       {
        "text": "Zip wants to learn from the worm.",
