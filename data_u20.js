@@ -697,25 +697,24 @@ window.IR_DATA_U20 = {
      "img": "img/u201_p05.webp"
     },
     {
-     "text": "Now he is sitting in the sun, and he is the hottest gecko on the beach.",
+     "text": "Now he is sitting in the sun. He is the hottest gecko on the beach.",
      "words": [
-      "Now",
-      "he",
-      "is",
-      "sitting",
-      "in",
-      "the",
-      "sun,",
-      "and",
-      "he",
-      "is",
-      "the",
-      "hottest",
-      "gecko",
-      "on",
-      "the",
-      "beach."
-     ],
+  "Now",
+  "he",
+  "is",
+  "sitting",
+  "in",
+  "the",
+  "sun.",
+  "He",
+  "is",
+  "the",
+  "hottest",
+  "gecko",
+  "on",
+  "the",
+  "beach."
+],
      "img": "img/u201_p06.webp"
     }
    ]

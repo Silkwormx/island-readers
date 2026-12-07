@@ -1143,26 +1143,29 @@
      ],
      "story": [
       {
-       "text": "At noon, Zip and Frill made a moon ship from a broom and a big tin can.",
+       "text": "At noon, Zip and Frill made a moon ship. They made it from a broom and a big tin can.",
        "words": [
-        "At",
-        "noon,",
-        "Zip",
-        "and",
-        "Frill",
-        "made",
-        "a",
-        "moon",
-        "ship",
-        "from",
-        "a",
-        "broom",
-        "and",
-        "a",
-        "big",
-        "tin",
-        "can."
-       ],
+  "At",
+  "noon,",
+  "Zip",
+  "and",
+  "Frill",
+  "made",
+  "a",
+  "moon",
+  "ship.",
+  "They",
+  "made",
+  "it",
+  "from",
+  "a",
+  "broom",
+  "and",
+  "a",
+  "big",
+  "tin",
+  "can."
+],
        "img": "img/u132_p01.webp",
        "audio": "audio/u132_s_1.mp3"
       },
@@ -2354,7 +2357,7 @@
     "u132": [
      {
       "q": "What did they make the moon ship from?",
-      "line": "At noon, Zip and Frill made a moon ship from a broom and a big tin can.",
+      "line": "They made it from a broom and a big tin can.",
       "choices": [
        "broom",
        "spoon",

@@ -1,4 +1,52 @@
 {
+ "audio/nk_s_1.mp3": {
+  "audio": [
+   "audio/nk_s_1a.mp3",
+   "audio/nk_s_1b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill must ring the orange bell, but it will not ring!",
+   "Then Zip spots a big trunk on the bank."
+  ],
+  "ref": "nk p1",
+  "text": "Zip and Frill must ring the orange bell, but it will not ring! Then Zip spots a big trunk on the bank."
+ },
+ "audio/nk_s_10.mp3": {
+  "audio": [
+   "audio/nk_s_10a.mp3",
+   "audio/nk_s_10b.mp3"
+  ],
+  "parts": [
+   "\"The orange bell will not ring,\" Frill says.",
+   "The skunk winks. \"I can fix that!\""
+  ],
+  "ref": "nk p10",
+  "text": "\"The orange bell will not ring,\" Frill says. The skunk winks. \"I can fix that!\""
+ },
+ "audio/nk_s_11.mp3": {
+  "audio": [
+   "audio/nk_s_11a.mp3",
+   "audio/nk_s_11b.mp3"
+  ],
+  "parts": [
+   "The skunk hops up and bonks the bell with a thunk.",
+   "Bong! Clang!"
+  ],
+  "ref": "nk p11",
+  "text": "The skunk hops up and bonks the bell with a thunk. Bong! Clang!"
+ },
+ "audio/nk_s_9.mp3": {
+  "audio": [
+   "audio/nk_s_9a.mp3",
+   "audio/nk_s_9b.mp3"
+  ],
+  "parts": [
+   "\"Thank you!\" says the skunk.",
+   "\"I was stuck in that junk. Can I help you?\""
+  ],
+  "ref": "nk p9",
+  "text": "\"Thank you!\" says the skunk. \"I was stuck in that junk. Can I help you?\""
+ },
  "audio/u101_s_6.mp3": {
   "audio": [
    "audio/u101_s_6a.mp3",
@@ -214,6 +262,18 @@
   ],
   "ref": "u131 p6",
   "text": "Zip and Frill gave the bull a big plate. \"Good cook!\" said the bull. Zip had a grin from ear to ear."
+ },
+ "audio/u132_s_1.mp3": {
+  "audio": [
+   "audio/u132_s_1a.mp3",
+   "audio/u132_s_1b.mp3"
+  ],
+  "parts": [
+   "At noon, Zip and Frill made a moon ship.",
+   "They made it from a broom and a big tin can."
+  ],
+  "ref": "u132 p1",
+  "text": "At noon, Zip and Frill made a moon ship. They made it from a broom and a big tin can."
  },
  "audio/u132_s_2.mp3": {
   "audio": [
@@ -442,6 +502,18 @@
   ],
   "ref": "u161 p6",
   "text": "\"I can see a vein on the map,\" said Zip. \"The sleigh can go that way!\""
+ },
+ "audio/u201_s_6.mp3": {
+  "audio": [
+   "audio/u201_s_6a.mp3",
+   "audio/u201_s_6b.mp3"
+  ],
+  "parts": [
+   "Now he is sitting in the sun.",
+   "He is the hottest gecko on the beach."
+  ],
+  "ref": "u201 p6",
+  "text": "Now he is sitting in the sun. He is the hottest gecko on the beach."
  },
  "audio/u53g_s_8.mp3": {
   "audio": [
