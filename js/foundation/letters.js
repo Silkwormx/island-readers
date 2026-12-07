@@ -1198,12 +1198,18 @@
       i += 1;
       show();
     });
+    /* Teacher Back: the previous letter (or the team page from the first one). */
+    const stepBack = IR.stepBackBtn(() => {
+      try { speechSynthesis.cancel(); } catch (e) { /* quiet */ }
+      if (i > 0) { i -= 1; show(); return; }
+      location.hash = '#/foundation/letters/' + group.id;
+    });
     app.append(h('div', { class: 'screen trailscreen unitpage llpage fs-lesson' },
       h('header', { class: 'uA-top' },
         IR.ui.pageNav('#/foundation/letters/' + group.id),
         h('h1', { class: 'uA-title' }, 'Introduction')),
       h('main', { class: 'llmain fs-stagewrap' }, stage),
-      h('div', { class: 'llnav' }, next)));
+      h('div', { class: 'llnav' }, stepBack, next)));
     show();
   }
   function letterChip(id) {
@@ -1340,7 +1346,7 @@
     };
     const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav' }, nextBtn);
-    const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, 'Back to lesson menu');
+    const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, 'Back to lesson menu', ctx);
     const keepLabel = navApi.label;
     navApi.label = function (t) {
       keepLabel(t && String(t).trim() ? t : 'Next');
@@ -2131,7 +2137,7 @@
     return 'plain';
   }
   function groupOpen(group) {
-    if (IR.DEMO_UNLOCK_ALL) return true;
+    if (IR.DEMO_UNLOCK_ALL || !(IR.studentLocks && IR.studentLocks())) return true;   /* Teacher mode and the demo open every team (student mode locks in order) */
     const list = (program && program.groups) || [];
     const i = list.findIndex((g) => String(g.id).toLowerCase() === group.id);
     if (i <= 0) return true;
@@ -2568,7 +2574,7 @@
     svg.addEventListener('click', () => { prep(); if (inks[stroke]) finishStroke(); });
     stage.append(h('div', { class: 'llkidtracewrap' }, svg));
   }
-  function paintRead(stage, group, id, ready) {
+  function paintKidRead(stage, group, id, ready) {
     const bits = lessonPhrase(group, id).split(/\s+/).filter(Boolean);
     let left = bits.length;
     stage.append(h('div', { class: 'llkidread' }, ...bits.map((word) => h('button', {
@@ -2644,12 +2650,18 @@
       location.hash = base + (flow ? '/flow/' : '/lesson/') + id + '/' + KID_STEPS[index + 1].id;
     }
     next.addEventListener('click', go);
+    /* Teacher Back: the step before this one (the letter menu from the first step). */
+    const stepBack = IR.stepBackBtn(() => {
+      try { speechSynthesis.cancel(); } catch (e) { /* quiet */ }
+      if (index > 0) { location.hash = base + (flow ? '/flow/' : '/lesson/') + id + '/' + KID_STEPS[index - 1].id; return; }
+      location.hash = flow && letterAt > 0 ? base + '/flow/' + letters[letterAt - 1] + '/' + KID_STEPS[KID_STEPS.length - 1].id : base;
+    });
     if (step.id === 'hear') paintHear(stage, L, ready);
     else if (step.id === 'find') paintFind(stage, group, id, ready);
     else if (step.id === 'play') paintPlay(stage, group, id, ready);
     else if (step.id === 'blend') paintBlend(stage, group, id, ready);
     else if (step.id === 'trace') paintTrace(stage, L, ready);
-    else if (step.id === 'read') paintRead(stage, group, id, ready);
+    else if (step.id === 'read') paintKidRead(stage, group, id, ready);
     else if (step.id === 'check') paintCheck(stage, group, id, ready);
     else paintCelebrate(stage, group, id);
     app.append(h('div', { class: 'screen llkid' },
@@ -2666,7 +2678,7 @@
         key: id
       }),
       stage,
-      h('div', { class: 'llkidnav' }, next)));
+      h('div', { class: 'llkidnav' }, stepBack, next)));
     if (step.id === 'done') ready();
   }
   function prettyName(name) {
@@ -2745,7 +2757,7 @@
         src ? h('img', { class: 'llstoryart', src: src, alt: '' }) : null,
         host,
         again)),
-      h('div', { class: 'lesson-nav simple' }, next)));
+      h('div', { class: 'lesson-nav simple' }, IR.stepBackBtn(() => { location.hash = back; }), next)));
     if (IR.teach) IR.teach.sync();
     if (IR.startPageAudio) IR.startPageAudio(play);
     else setTimeout(play, 900);
@@ -3075,7 +3087,9 @@
         h('h1', { class: 'uA-title' }, lesson.label || ('Lesson ' + lesson.lesson_number))),
       strip,
       h('main', { class: 'llmain fs-stagewrap' }, stage),
-      h('div', { class: 'llnav' }, h('button', {
+      h('div', { class: 'llnav' }, IR.stepBackBtn(() => {
+        location.hash = index > 0 ? lessonHash(group, lesson, steps[index - 1].id) : '#/foundation/letters/' + group.id;
+      }), h('button', {
         class: 'btn big primary',
         type: 'button',
         onclick: () => {
@@ -3100,6 +3114,8 @@
       return close.letters.indexOf(item.item) >= 0;
     });
     let i = 0;
+    const got = {};   /* item number -> 1 when answered right; going back and answering again can never count twice */
+    const rightCount = () => Object.keys(got).filter((k) => got[k]).length;
     let right = 0;
     let picked = false;
     IR.newScreen();
@@ -3107,6 +3123,7 @@
     function show() {
       stage.innerHTML = '';
       picked = false;
+      right = rightCount();
       if (!items.length || i >= items.length) {
         const pass = !items.length || right * 10 >= items.length * 7;
         if (pass) markCheck(group);
@@ -3130,7 +3147,7 @@
             if (picked) return;
             picked = true;
             const yes = value === item.item;
-            if (yes) right += 1;
+            if (yes) got[i] = 1;
             e.currentTarget.classList.add(yes ? 'lit' : 'off');
           }
         }, value))));
@@ -3146,7 +3163,11 @@
         IR.ui.pageNav('#/foundation/letters/' + group.id),
         h('h1', { class: 'uA-title' }, 'Team check')),
       h('main', { class: 'llmain fs-stagewrap' }, stage),
-      h('div', { class: 'llnav' }, h('button', {
+      h('div', { class: 'llnav' }, IR.stepBackBtn(() => {
+        try { speechSynthesis.cancel(); } catch (e) { /* quiet */ }
+        if (i > 0) { i = Math.min(i, items.length) - 1; show(); return; }
+        location.hash = '#/foundation/letters/' + group.id;
+      }), h('button', {
         class: 'btn big primary',
         type: 'button',
         onclick: () => {

@@ -576,7 +576,7 @@
     };
     const nextBtn = h('button', { class: 'btn big next', type: 'button', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
-    const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, L.key === 'review' ? 'Back' : undefined);
+    const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = base; }, L.key === 'review' ? 'Back' : undefined, ctx);
     const screen = h('div', { class: 'screen lessonscreen u6step' + (S0.group === 'lesson' ? ' is-lesson' : ''), style: '--c:' + S0.color }, h('header', { class: 'lesson-top' }, IR.ui.pageNav(base), bar), instrBox, stage, nav);
     app.append(screen);
     if (S0.group === 'activities') IR.attachGameRules(ctx, screen, S0.title);

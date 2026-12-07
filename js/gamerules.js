@@ -156,7 +156,7 @@
     } else if (back) back.remove();
   };
 
-  IR.simpleNav = function (nav, nextBtn, goMenu, menuLabel) {
+  IR.simpleNav = function (nav, nextBtn, goMenu, menuLabel, ctx) {
     const back = nav.querySelector(':scope > .btn.back');
     if (back) back.remove();
     nextBtn.hidden = true;
@@ -167,6 +167,8 @@
       onclick: function () { if (typeof goMenu === 'function') goMenu(); }
     }, menuLabel || 'Back to lesson menu');
     nav.insertBefore(link, nav.firstChild);
+    /* Teacher mode and demo: a real Back pill (previous step or item), opposite Next. Hidden in student mode by CSS. */
+    if (ctx && typeof ctx.goBack === 'function' && IR.stepBackBtn) link.after(IR.stepBackBtn(() => ctx.goBack()));
     nav.classList.add('simple');
     return {
       label: function (t) {

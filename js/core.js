@@ -447,6 +447,40 @@
   if (window.IR.teacherControls) document.documentElement.classList.add('teacher-controls');
   /* Locks only apply in student mode (not built yet). Teacher mode and the demo unlock everything. */
   window.IR.studentLocks = function () { return window.IR.MODE === 'student' && !window.IR.DEMO_UNLOCK_ALL; };
+  /* Dec 7 2026: Back in Teacher mode and the demo. Every lesson step, game item, story page and trail stop can step back
+     and replay the previous one. Student mode (future, locked) stays forward-only: IR.canStepBack() is false there and
+     html.ir-can-back is off, so every .stepback / .ir-back / .storyback pill is hidden. Going back always stops the audio first. */
+  window.IR.canStepBack = function () { return !window.IR.studentLocks(); };
+  window.IR.syncStepBack = function () { document.documentElement.classList.toggle('ir-can-back', window.IR.canStepBack()); };
+  window.IR.syncStepBack();
+  /* One Back pill, the same look as the Back pill on story pages. fn() steps back; the sound is stopped first. */
+  window.IR.stepBackBtn = function (fn, label) {
+    return h('button', { class: 'btn big back stepback', type: 'button', 'aria-label': label || 'Back',
+      onclick: function () { Snd.stop(); if (typeof fn === 'function') fn(); } }, icon('back'), 'Back');
+  };
+  /* Left arrow = Back, in Teacher mode only. Slide players and anything else that already uses the arrows wins:
+     they call preventDefault on this same keydown, so this checks after they have run. */
+  window.IR.visibleStepBack = function () {
+    const list = document.querySelectorAll('.stepback, .storyback, .u11t-nav .ir-back, .teachbar .teachback');
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i];
+      if (b.disabled || b.hidden || !b.getClientRects().length) continue;
+      if (getComputedStyle(b).visibility === 'hidden') continue;
+      return b;
+    }
+    return null;
+  };
+  if (document.addEventListener) document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (!window.IR.canStepBack()) return;
+    const t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    setTimeout(function () {
+      if (e.defaultPrevented) return;
+      const b = window.IR.visibleStepBack();
+      if (b) { e.preventDefault(); b.click(); }
+    }, 0);
+  });
   /* A locked button is never silent: a short, gentle message on screen and spoken. */
   window.IR.STILL_LOCKED = 'This one is still locked.';
   window.IR.stillLocked = function (btn) {
