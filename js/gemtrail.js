@@ -290,6 +290,11 @@
   /* ---------- sound ---------- */
   function W(w) { return 'audio/w_' + String(w).toLowerCase().replace(/[^a-z]/g, '') + '.mp3'; }
   function lineKey(text) { return String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* The sentence read after a story question is answered: its own clip at the direction pace (data_ask_lines.js), else the line clip. */
+  function sayAnswer(text) {
+    const c = window.IR_ASK_LINES && IR_ASK_LINES[lineKey(text)];
+    return c ? Snd.play(c) : sayText(text);
+  }
   /* Last resort for a line with no recording: say the words one by one. A word with no clip is skipped (Snd.seq used to stop there and leave the rest silent). */
   function seqSoft(files) {
     Snd.stop(); const id = Snd.id;
@@ -2679,6 +2684,7 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
+      if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
       /* Unit 4 pages keep their first recordings (p.audio). If a page file is missing,
          fall back to the gem-trail line clip (or word-by-word as a last resort). */
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
@@ -2706,11 +2712,11 @@
         status.textContent = q.line;
         if (ok) {
           Snd.play(SFX.ding); cheerBuddy(view.screen); if (!reduced()) sparkle(b, 6);
-          goAfterRight(view, () => { i++; show(); }, sayText(q.line));
+          goAfterRight(view, () => { i++; show(); }, sayAnswer(q.line));
         } else {
           b.classList.add('nudge');
           if (!q.again) { q.again = 1; ask.splice(Math.min(ask.length, i - pages.length + 2), 0, Object.assign({}, q)); }
-          whenDone(sayText(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
+          whenDone(sayAnswer(q.line), 1600).then(() => { if (view.scr.ok()) locked = false; });
         }
       }, true);
       /* The direction names the story, so a child knows the answer comes from what happened in it. It is said once, before the first question. */

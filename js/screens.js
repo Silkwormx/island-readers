@@ -208,9 +208,10 @@
   }
   function backLabel(up) {
     if (typeof up !== 'string' || !up) return 'Back';
-    /* Unit hubs are #/u1, #/u5, #/island3, and the like. Lesson trails are #/u1/u11. */
-    if (/^#\/u\d+$/.test(up) || up === '#/island3' || up === '#/nk' || up === '#/foundation') return 'Back to Unit';
-    if (/^#\/u\d+\//.test(up) || /^#\/(island3|nk)\//.test(up) || /^#\/foundation\//.test(up)) return IR.backToLabel(up);
+    /* Name the unit (Back to Unit 5, Back to Unit 4, Back to Foundations). */
+    const route = (IR.UNIT_ROUTES || []).filter((x) => x.test(up))[0];
+    if (route) return IR.backToLabel(route.n);
+    if (/^#\/u\d+(\/|$)/.test(up) || /^#\/(island3|nk|foundation)(\/|$)/.test(up)) return IR.backToLabel(up);
     return 'Back';
   }
   function backButton(up, label) {
@@ -3320,7 +3321,7 @@
     if (lesson && !/^(trail|practice|story|read)$/.test(lesson[3])) {
       return { n: r.n, href: '#/u' + lesson[1] + '/' + lesson[2], label: IR.backToLabel(r.n) };
     }
-    if (r.n <= 4) return { n: r.n, href: '#/u' + r.n, label: 'Back to Unit' };
+    if (r.n <= 4) return { n: r.n, href: '#/u' + r.n, label: IR.backToLabel(r.n) };
     return null;
   };
   function addUnitBack() {

@@ -295,6 +295,7 @@
     },
     stop() {
       this.id++; this.playing = false;
+      try { if (window.IR && IR.Hl) IR.Hl.stop(); } catch (e) { /* */ }
       if (this.el) { try { this.el.pause(); } catch (e) { /* */ } }
       $$('.playing').forEach((e) => e.classList.remove('playing')); $$('.vtile.lit').forEach((e) => e.classList.remove('lit'));
     },
@@ -328,6 +329,8 @@
         a.addEventListener('ended', hs[0]); a.addEventListener('error', hs[1]); a.addEventListener('playing', hs[2]);
         this.playing = true;
         try { a.src = src; a.currentTime = 0; } catch (e) { /* */ }
+        /* Read-along: light up each word as it is spoken (js/wordhl.js). Does nothing without timings. */
+        try { if (window.IR && IR.Hl && !opts.noHl) IR.Hl.start(src, a, () => this.id === id && !done); } catch (e) { /* */ }
         if (opts.onTime) { const tick = () => { if (done || this.id !== id) return; opts.onTime(a.currentTime); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
         /* watchdog: 'ended' is not reliable on every device; also detect a stalled or never-started element */
         timer = setInterval(() => {

@@ -26,7 +26,7 @@ test('Read and choose waits for the spoken sentence before the next slide', () =
   const helper = gt.slice(gt.indexOf('function goAfterRight'), gt.indexOf('function playRounds'));
   assert.match(helper, /whenDone\(said, 20000\)/);
   assert.match(gt, /const said = o\.after \? o\.after\(item\) : sayText\(ans\);\s*goAfterRight\(view, goOn, said\);/);
-  assert.match(gt, /goAfterRight\(view, \(\) => \{ i\+\+; show\(\); \}, sayText\(q\.line\)\)/);
+  assert.match(gt, /goAfterRight\(view, \(\) => \{ i\+\+; show\(\); \}, sayAnswer\(q.line\)\)/);
   assert.match(u11, /goAfterRight\(view, goOn, sayText\(item\.full \|\| item\.line/);
 });
 

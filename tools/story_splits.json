@@ -1,0 +1,654 @@
+{
+ "audio/u101_s_6.mp3": {
+  "audio": [
+   "audio/u101_s_6a.mp3",
+   "audio/u101_s_6b.mp3"
+  ],
+  "parts": [
+   "The bird lifts off. Zip and Frill share a snack.",
+   "Zip will not wear a hat."
+  ],
+  "ref": "u101 p6",
+  "text": "The bird lifts off. Zip and Frill share a snack. Zip will not wear a hat."
+ },
+ "audio/u101n_s_1.mp3": {
+  "audio": [
+   "audio/u101n_s_1a.mp3",
+   "audio/u101n_s_1b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill went to the fair.",
+   "The chair game champ was a hare in a red cap."
+  ],
+  "ref": "u101 p1",
+  "text": "Zip and Frill went to the fair. The chair game champ was a hare in a red cap."
+ },
+ "audio/u101n_s_2.mp3": {
+  "audio": [
+   "audio/u101n_s_2a.mp3",
+   "audio/u101n_s_2b.mp3"
+  ],
+  "parts": [
+   "When the bell rang, the hare got a chair.",
+   "Zip got just air. Bump!"
+  ],
+  "ref": "u101 p2",
+  "text": "When the bell rang, the hare got a chair. Zip got just air. Bump!"
+ },
+ "audio/u101n_s_6.mp3": {
+  "audio": [
+   "audio/u101n_s_6a.mp3",
+   "audio/u101n_s_6b.mp3"
+  ],
+  "parts": [
+   "\"It is fair if you share,\" said Frill.",
+   "The hare gave Frill his red cap to wear."
+  ],
+  "ref": "u101 p6",
+  "text": "\"It is fair if you share,\" said Frill. The hare gave Frill his red cap to wear."
+ },
+ "audio/u102_s_6.mp3": {
+  "audio": [
+   "audio/u102_s_6a.mp3",
+   "audio/u102_s_6b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill hear the bell.",
+   "A pear sits by the dock. A bear is not near."
+  ],
+  "ref": "u102 p6",
+  "text": "Zip and Frill hear the bell. A pear sits by the dock. A bear is not near."
+ },
+ "audio/u102n_s_5.mp3": {
+  "audio": [
+   "audio/u102n_s_5a.mp3",
+   "audio/u102n_s_5b.mp3"
+  ],
+  "parts": [
+   "A pear fell in the beard.",
+   "The bear did not mind. He ate it."
+  ],
+  "ref": "u102 p5",
+  "text": "A pear fell in the beard. The bear did not mind. He ate it."
+ },
+ "audio/u111n_s_6.mp3": {
+  "audio": [
+   "audio/u111n_s_6a.mp3",
+   "audio/u111n_s_6b.mp3"
+  ],
+  "parts": [
+   "Frill opens the mail. It is from Zip!",
+   "It says, \"Can we play today?\" Zip sent it ten days back."
+  ],
+  "ref": "u111 p6",
+  "text": "Frill opens the mail. It is from Zip! It says, \"Can we play today?\" Zip sent it ten days back."
+ },
+ "audio/u112n_s_6.mp3": {
+  "audio": [
+   "audio/u112n_s_6a.mp3",
+   "audio/u112n_s_6b.mp3"
+  ],
+  "parts": [
+   "Zip opens the chest. The monkey peeks in.",
+   "\"Take a break,\" says Frill. \"Eat with us!\""
+  ],
+  "ref": "u112 p6",
+  "text": "Zip opens the chest. The monkey peeks in. \"Take a break,\" says Frill. \"Eat with us!\""
+ },
+ "audio/u121_s_6.mp3": {
+  "audio": [
+   "audio/u121_s_6a.mp3",
+   "audio/u121_s_6b.mp3"
+  ],
+  "parts": [
+   "The toad hops to shore.",
+   "Zip has a wet shoe. They eat the toast."
+  ],
+  "ref": "u121 p6",
+  "text": "The toad hops to shore. Zip has a wet shoe. They eat the toast."
+ },
+ "audio/u121n_s_6.mp3": {
+  "audio": [
+   "audio/u121n_s_6a.mp3",
+   "audio/u121n_s_6b.mp3"
+  ],
+  "parts": [
+   "At the shore, Zip gets his coat back.",
+   "The goat gets the toast. Frill gets a wet shoe."
+  ],
+  "ref": "u121 p6",
+  "text": "At the shore, Zip gets his coat back. The goat gets the toast. Frill gets a wet shoe."
+ },
+ "audio/u122n_s_1.mp3": {
+  "audio": [
+   "audio/u122n_s_1a.mp3",
+   "audio/u122n_s_1b.mp3"
+  ],
+  "parts": [
+   "It is the big rowboat dash on the bay.",
+   "Zip and Frill have a yellow rowboat."
+  ],
+  "ref": "u122 p1",
+  "text": "It is the big rowboat dash on the bay. Zip and Frill have a yellow rowboat."
+ },
+ "audio/u122n_s_6.mp3": {
+  "audio": [
+   "audio/u122n_s_6a.mp3",
+   "audio/u122n_s_6b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill win! The prize is a yellow bowl.",
+   "The crow sits in it."
+  ],
+  "ref": "u122 p6",
+  "text": "Zip and Frill win! The prize is a yellow bowl. The crow sits in it."
+ },
+ "audio/u123n_s_4.mp3": {
+  "audio": [
+   "audio/u123n_s_4a.mp3",
+   "audio/u123n_s_4b.mp3"
+  ],
+  "parts": [
+   "Zip went up. The stack did not stay tight.",
+   "It tipped left, then right."
+  ],
+  "ref": "u123 p4",
+  "text": "Zip went up. The stack did not stay tight. It tipped left, then right."
+ },
+ "audio/u123n_s_5.mp3": {
+  "audio": [
+   "audio/u123n_s_5a.mp3",
+   "audio/u123n_s_5b.mp3"
+  ],
+  "parts": [
+   "Crash! On went the lights.",
+   "Frill was there with the pie and a big grin."
+  ],
+  "ref": "u123 p5",
+  "text": "Crash! On went the lights. Frill was there with the pie and a big grin."
+ },
+ "audio/u131_s_1.mp3": {
+  "audio": [
+   "audio/u131_s_1a.mp3",
+   "audio/u131_s_1b.mp3"
+  ],
+  "parts": [
+   "Zip took a cook book from the shelf.",
+   "\"I will cook a good lunch,\" he said."
+  ],
+  "ref": "u131 p1",
+  "text": "Zip took a cook book from the shelf. \"I will cook a good lunch,\" he said."
+ },
+ "audio/u131_s_3.mp3": {
+  "audio": [
+   "audio/u131_s_3a.mp3",
+   "audio/u131_s_3b.mp3"
+  ],
+  "parts": [
+   "The pot shook. Frill took a look.",
+   "\"That is a lot of egg,\" she said."
+  ],
+  "ref": "u131 p3",
+  "text": "The pot shook. Frill took a look. \"That is a lot of egg,\" she said."
+ },
+ "audio/u131_s_5.mp3": {
+  "audio": [
+   "audio/u131_s_5a.mp3",
+   "audio/u131_s_5b.mp3"
+  ],
+  "parts": [
+   "Then a bull in a wool hood stood by the gate.",
+   "\"I smell lunch,\" he said."
+  ],
+  "ref": "u131 p5",
+  "text": "Then a bull in a wool hood stood by the gate. \"I smell lunch,\" he said."
+ },
+ "audio/u131_s_6.mp3": {
+  "audio": [
+   "audio/u131_s_6a.mp3",
+   "audio/u131_s_6b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill gave the bull a big plate.",
+   "\"Good cook!\" said the bull. Zip had a grin from ear to ear."
+  ],
+  "ref": "u131 p6",
+  "text": "Zip and Frill gave the bull a big plate. \"Good cook!\" said the bull. Zip had a grin from ear to ear."
+ },
+ "audio/u132_s_2.mp3": {
+  "audio": [
+   "audio/u132_s_2a.mp3",
+   "audio/u132_s_2b.mp3"
+  ],
+  "parts": [
+   "\"Three, two, one!\" Zoom!",
+   "The ship shot up past the roof of the barn."
+  ],
+  "ref": "u132 p2",
+  "text": "\"Three, two, one!\" Zoom! The ship shot up past the roof of the barn."
+ },
+ "audio/u132_s_3.mp3": {
+  "audio": [
+   "audio/u132_s_3a.mp3",
+   "audio/u132_s_3b.mp3"
+  ],
+  "parts": [
+   "Soon they were on the moon.",
+   "It was cool and still, and the dust was gray."
+  ],
+  "ref": "u132 p3",
+  "text": "Soon they were on the moon. It was cool and still, and the dust was gray."
+ },
+ "audio/u132_s_4.mp3": {
+  "audio": [
+   "audio/u132_s_4a.mp3",
+   "audio/u132_s_4b.mp3"
+  ],
+  "parts": [
+   "A goose in big boots stood by a pool.",
+   "She had a spoon in her hand."
+  ],
+  "ref": "u132 p4",
+  "text": "A goose in big boots stood by a pool. She had a spoon in her hand."
+ },
+ "audio/u132_s_5.mp3": {
+  "audio": [
+   "audio/u132_s_5a.mp3",
+   "audio/u132_s_5b.mp3"
+  ],
+  "parts": [
+   "\"Who are you?\" said the goose.",
+   "\"We need a snack,\" said Zip. The goose gave them moon jam."
+  ],
+  "ref": "u132 p5",
+  "text": "\"Who are you?\" said the goose. \"We need a snack,\" said Zip. The goose gave them moon jam."
+ },
+ "audio/u133_s_2.mp3": {
+  "audio": [
+   "audio/u133_s_2a.mp3",
+   "audio/u133_s_2b.mp3"
+  ],
+  "parts": [
+   "Zip put on his blue suit.",
+   "\"I am on the case,\" he said. \"I need a clue.\""
+  ],
+  "ref": "u133 p2",
+  "text": "Zip put on his blue suit. \"I am on the case,\" he said. \"I need a clue.\""
+ },
+ "audio/u133_s_5.mp3": {
+  "audio": [
+   "audio/u133_s_5a.mp3",
+   "audio/u133_s_5b.mp3"
+  ],
+  "parts": [
+   "In the tree sat a newt in a red cap.",
+   "It had fruit on its chin."
+  ],
+  "ref": "u133 p5",
+  "text": "In the tree sat a newt in a red cap. It had fruit on its chin."
+ },
+ "audio/u133_s_6.mp3": {
+  "audio": [
+   "audio/u133_s_6a.mp3",
+   "audio/u133_s_6b.mp3"
+  ],
+  "parts": [
+   "\"It is true. I ate the fruit,\" said the newt.",
+   "Frill gave him stew, and he is the new pal on the crew."
+  ],
+  "ref": "u133 p6",
+  "text": "\"It is true. I ate the fruit,\" said the newt. Frill gave him stew, and he is the new pal on the crew."
+ },
+ "audio/u141_s_1.mp3": {
+  "audio": [
+   "audio/u141_s_1a.mp3",
+   "audio/u141_s_1b.mp3"
+  ],
+  "parts": [
+   "At dawn, Zip sat on the lawn to draw.",
+   "He had on a big straw hat."
+  ],
+  "ref": "u141 p1",
+  "text": "At dawn, Zip sat on the lawn to draw. He had on a big straw hat."
+ },
+ "audio/u141_s_3.mp3": {
+  "audio": [
+   "audio/u141_s_3a.mp3",
+   "audio/u141_s_3b.mp3"
+  ],
+  "parts": [
+   "\"Stop, hawk!\" yelled Zip. Frill let out a big yawn.",
+   "\"I can fix this,\" she said."
+  ],
+  "ref": "u141 p3",
+  "text": "\"Stop, hawk!\" yelled Zip. Frill let out a big yawn. \"I can fix this,\" she said."
+ },
+ "audio/u141_s_4.mp3": {
+  "audio": [
+   "audio/u141_s_4a.mp3",
+   "audio/u141_s_4b.mp3"
+  ],
+  "parts": [
+   "Frill made a fake hawk from straw and an old shawl.",
+   "Then she had to haul it to the lawn."
+  ],
+  "ref": "u141 p4",
+  "text": "Frill made a fake hawk from straw and an old shawl. Then she had to haul it to the lawn."
+ },
+ "audio/u141_s_5.mp3": {
+  "audio": [
+   "audio/u141_s_5a.mp3",
+   "audio/u141_s_5b.mp3"
+  ],
+  "parts": [
+   "The real hawk saw it and froze.",
+   "It let go of the hat, and Zip caught it."
+  ],
+  "ref": "u141 p5",
+  "text": "The real hawk saw it and froze. It let go of the hat, and Zip caught it."
+ },
+ "audio/u141_s_6.mp3": {
+  "audio": [
+   "audio/u141_s_6a.mp3",
+   "audio/u141_s_6b.mp3"
+  ],
+  "parts": [
+   "Then the hawk sat on the fake hawk and gave it a hug.",
+   "\"Best pal ever,\" it said."
+  ],
+  "ref": "u141 p6",
+  "text": "Then the hawk sat on the fake hawk and gave it a hug. \"Best pal ever,\" it said."
+ },
+ "audio/u142_s_1.mp3": {
+  "audio": [
+   "audio/u142_s_1a.mp3",
+   "audio/u142_s_1b.mp3"
+  ],
+  "parts": [
+   "Zip got up at dawn to bake bread for breakfast.",
+   "Frill had on her red sweater."
+  ],
+  "ref": "u142 p1",
+  "text": "Zip got up at dawn to bake bread for breakfast. Frill had on her red sweater."
+ },
+ "audio/u142_s_2.mp3": {
+  "audio": [
+   "audio/u142_s_2a.mp3",
+   "audio/u142_s_2b.mp3"
+  ],
+  "parts": [
+   "Zip read the steps. \"Add a pinch of yeast.\"",
+   "Zip put in the full bag instead."
+  ],
+  "ref": "u142 p2",
+  "text": "Zip read the steps. \"Add a pinch of yeast.\" Zip put in the full bag instead."
+ },
+ "audio/u142_s_3.mp3": {
+  "audio": [
+   "audio/u142_s_3a.mp3",
+   "audio/u142_s_3b.mp3"
+  ],
+  "parts": [
+   "The bread got big. Then it got bigger.",
+   "Then it was as big as a tent!"
+  ],
+  "ref": "u142 p3",
+  "text": "The bread got big. Then it got bigger. Then it was as big as a tent!"
+ },
+ "audio/u142_s_5.mp3": {
+  "audio": [
+   "audio/u142_s_5a.mp3",
+   "audio/u142_s_5b.mp3"
+  ],
+  "parts": [
+   "Frill got a long thread.",
+   "She cut the bread with the thread. Snip, snip!"
+  ],
+  "ref": "u142 p5",
+  "text": "Frill got a long thread. She cut the bread with the thread. Snip, snip!"
+ },
+ "audio/u142_s_6.mp3": {
+  "audio": [
+   "audio/u142_s_6a.mp3",
+   "audio/u142_s_6b.mp3"
+  ],
+  "parts": [
+   "They ate bread for breakfast, lunch, and dinner.",
+   "\"Next time,\" said Frill, \"I will read the steps.\""
+  ],
+  "ref": "u142 p6",
+  "text": "They ate bread for breakfast, lunch, and dinner. \"Next time,\" said Frill, \"I will read the steps.\""
+ },
+ "audio/u153_s_2.mp3": {
+  "audio": [
+   "audio/u153_s_2a.mp3",
+   "audio/u153_s_2b.mp3"
+  ],
+  "parts": [
+   "\"Did you hear that howl?\" said Zip.",
+   "The owl did not howl. The cow did!"
+  ],
+  "ref": "u153 p2",
+  "text": "\"Did you hear that howl?\" said Zip. The owl did not howl. The cow did!"
+ },
+ "audio/u161_s_6.mp3": {
+  "audio": [
+   "audio/u161_s_6a.mp3",
+   "audio/u161_s_6b.mp3"
+  ],
+  "parts": [
+   "\"I can see a vein on the map,\" said Zip.",
+   "\"The sleigh can go that way!\""
+  ],
+  "ref": "u161 p6",
+  "text": "\"I can see a vein on the map,\" said Zip. \"The sleigh can go that way!\""
+ },
+ "audio/u53g_s_8.mp3": {
+  "audio": [
+   "audio/u53g_s_8a.mp3",
+   "audio/u53g_s_8b.mp3"
+  ],
+  "parts": [
+   "Zip has the glove on. The dove lands on it.",
+   "\"I love this dove!\" said Frill."
+  ],
+  "ref": "u53 p8",
+  "text": "Zip has the glove on. The dove lands on it. \"I love this dove!\" said Frill."
+ },
+ "audio/u62_s_10.mp3": {
+  "audio": [
+   "audio/u62_s_10a.mp3",
+   "audio/u62_s_10b.mp3"
+  ],
+  "img": [
+   "img/u62_p10a.webp",
+   "img/u62_p10b.webp"
+  ],
+  "parts": [
+   "Frill swapped the crab a snack for the kite.",
+   "Zip fixed the string, and the pals yelled as it lifted up!"
+  ],
+  "ref": "u62 p10",
+  "text": "Frill swapped the crab a snack for the kite. Zip fixed the string, and the pals yelled as it lifted up!"
+ },
+ "audio/u72_s_3.mp3": {
+  "audio": [
+   "audio/u72_s_3a.mp3",
+   "audio/u72_s_3b.mp3"
+  ],
+  "parts": [
+   "The rabbit tosses a nut at a log.",
+   "Thunk! Frill spins to the log."
+  ],
+  "ref": "u72 p3",
+  "text": "The rabbit tosses a nut at a log. Thunk! Frill spins to the log."
+ },
+ "audio/u72_s_6.mp3": {
+  "audio": [
+   "audio/u72_s_6a.mp3",
+   "audio/u72_s_6b.mp3"
+  ],
+  "parts": [
+   "At the cactus, the rabbit has jam on its chin.",
+   "\u201cCome and get some,\u201d it grins, and it hands Frill a big bit."
+  ],
+  "ref": "u72 p6",
+  "text": "At the cactus, the rabbit has jam on its chin. \u201cCome and get some,\u201d it grins, and it hands Frill a big bit."
+ },
+ "audio/u82_s_6.mp3": {
+  "audio": [
+   "audio/u82_s_6a.mp3",
+   "audio/u82_s_6b.mp3"
+  ],
+  "parts": [
+   "The fudge bits were stuck on the hedge.",
+   "Zip and Frill fill a cup with them and split it on the bridge."
+  ],
+  "ref": "u82 p6",
+  "text": "The fudge bits were stuck on the hedge. Zip and Frill fill a cup with them and split it on the bridge."
+ },
+ "audio/u83_s_3.mp3": {
+  "audio": [
+   "audio/u83_s_3a.mp3",
+   "audio/u83_s_3b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill find it.",
+   "Frill digs out the mud, and Zip helps the colt up."
+  ],
+  "ref": "u83 p3",
+  "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up."
+ },
+ "audio/u83_s_5.mp3": {
+  "audio": [
+   "audio/u83_s_5a.mp3",
+   "audio/u83_s_5b.mp3"
+  ],
+  "parts": [
+   "They fold the blanket on its back.",
+   "The colt is not wild. It is kind."
+  ],
+  "ref": "u83 p5",
+  "text": "They fold the blanket on its back. The colt is not wild. It is kind."
+ },
+ "audio/u91_s_3.mp3": {
+  "audio": [
+   "audio/u91_s_3a.mp3",
+   "audio/u91_s_3b.mp3"
+  ],
+  "parts": [
+   "Zip hops up on a cart.",
+   "He cannot get a star. The stars are far."
+  ],
+  "ref": "u91 p3",
+  "text": "Zip hops up on a cart. He cannot get a star. The stars are far."
+ },
+ "audio/u91_s_6.mp3": {
+  "audio": [
+   "audio/u91_s_6a.mp3",
+   "audio/u91_s_6b.mp3"
+  ],
+  "parts": [
+   "Frill lets the bugs go. They zip up into the dark.",
+   "That is your jar of stars!"
+  ],
+  "ref": "u91 p6",
+  "text": "Frill lets the bugs go. They zip up into the dark. That is your jar of stars!"
+ },
+ "audio/u92_s_6.mp3": {
+  "audio": [
+   "audio/u92_s_6a.mp3",
+   "audio/u92_s_6b.mp3"
+  ],
+  "parts": [
+   "Does the storm stop? Yes! The storm is done.",
+   "Zip and Frill run back to the shore for more fun."
+  ],
+  "ref": "u92 p6",
+  "text": "Does the storm stop? Yes! The storm is done. Zip and Frill run back to the shore for more fun."
+ },
+ "audio/u92n_s_1.mp3": {
+  "audio": [
+   "audio/u92n_s_1a.mp3",
+   "audio/u92n_s_1b.mp3"
+  ],
+  "parts": [
+   "Zip and Frill made a fort on the shore.",
+   "Frill put a torch on the porch."
+  ],
+  "ref": "u92 p1",
+  "text": "Zip and Frill made a fort on the shore. Frill put a torch on the porch."
+ },
+ "audio/u92n_s_2.mp3": {
+  "audio": [
+   "audio/u92n_s_2a.mp3",
+   "audio/u92n_s_2b.mp3"
+  ],
+  "parts": [
+   "At sunset, a storm hit the shore.",
+   "Zip and Frill ran for the fort with a sack of corn."
+  ],
+  "ref": "u92 p2",
+  "text": "At sunset, a storm hit the shore. Zip and Frill ran for the fort with a sack of corn."
+ },
+ "audio/u92n_s_6.mp3": {
+  "audio": [
+   "audio/u92n_s_6a.mp3",
+   "audio/u92n_s_6b.mp3"
+  ],
+  "parts": [
+   "The storm is done. Does Mort want to go?",
+   "Nope. Mort is the boss of the fort."
+  ],
+  "ref": "u92 p6",
+  "text": "The storm is done. Does Mort want to go? Nope. Mort is the boss of the fort."
+ },
+ "audio/u93_s_6.mp3": {
+  "audio": [
+   "audio/u93_s_6a.mp3",
+   "audio/u93_s_6b.mp3"
+  ],
+  "parts": [
+   "After dinner, Fern gave them one other gift: a silver letter.",
+   "It said, Come back in summer!"
+  ],
+  "ref": "u93 p6",
+  "text": "After dinner, Fern gave them one other gift: a silver letter. It said, Come back in summer!"
+ },
+ "audio/u94_s_6.mp3": {
+  "audio": [
+   "audio/u94_s_6a.mp3",
+   "audio/u94_s_6b.mp3"
+  ],
+  "parts": [
+   "The worm is safe in the dirt.",
+   "Zip and Frill twirl in the sun. What a fun morning!"
+  ],
+  "ref": "u94 p6",
+  "text": "The worm is safe in the dirt. Zip and Frill twirl in the sun. What a fun morning!"
+ },
+ "audio/u94n_s_2.mp3": {
+  "audio": [
+   "audio/u94n_s_2a.mp3",
+   "audio/u94n_s_2b.mp3"
+  ],
+  "parts": [
+   "The worm heard the bird.",
+   "It did not curl up. It had a plan."
+  ],
+  "ref": "u94 p2",
+  "text": "The worm heard the bird. It did not curl up. It had a plan."
+ },
+ "audio/u94n_s_6.mp3": {
+  "audio": [
+   "audio/u94n_s_6a.mp3",
+   "audio/u94n_s_6b.mp3"
+  ],
+  "parts": [
+   "\"I heard of surf dogs, but not surf worms!\" said Frill.",
+   "Zip wants to learn from the worm."
+  ],
+  "ref": "u94 p6",
+  "text": "\"I heard of surf dogs, but not surf worms!\" said Frill. Zip wants to learn from the worm."
+ }
+}

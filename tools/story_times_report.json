@@ -1,0 +1,38 @@
+{
+ "audio/fs_at_a_mat_7a4d7.mp3": {
+  "estimated": true,
+  "extra": 3,
+  "heard": "i'm sorry i'm sorry i'm sorry",
+  "match": 0.0,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "at a mat",
+  "text": "at a mat"
+ },
+ "audio/fs_meg_and_ken_dig_fb4f5.mp3": {
+  "estimated": true,
+  "extra": 7,
+  "heard": "megan ken dig thank you for watching thanks for watching",
+  "match": 0.5,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "meg and ken dig",
+  "text": "meg and ken dig"
+ },
+ "audio/u01_s_4.mp3": {
+  "estimated": true,
+  "extra": 0,
+  "heard": "matt's mats nats",
+  "match": 0.14,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "u01 p4",
+  "text": "Sam sat. Tam sat. Mats, mats, mats!"
+ },
+ "audio/u11n_sat_sap_sam.mp3": {
+  "estimated": true,
+  "extra": 0,
+  "heard": "saturday sap sam",
+  "match": 0.67,
+  "note": "speech-to-text could not read this very short clip; word times are spread over the speech by word length",
+  "ref": "Sat. Sap. Sam.",
+  "text": "Sat. Sap. Sam."
+ }
+}
