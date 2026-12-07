@@ -50,8 +50,7 @@ test('Unit 7 pack: 7.1 compound, 7.2 closed and 7.3 open and closed on the gem t
 
 test('Unit 7 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u7\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261207stop2'/);
-  for (const f of ['data_gt_u7.js', 'img/u7-trail-wide.webp', 'img/u7-trail-phone.webp', 'img/u7-bell.webp', 'img/u7pics/sunset.webp', 'img/u71-song-cover.jpg']) {
+  assert.match(sw, /const CACHE = 'ir-20261207pfin3'/);  for (const f of ['data_gt_u7.js', 'img/u7-trail-wide.webp', 'img/u7-trail-phone.webp', 'img/u7-bell.webp', 'img/u7pics/sunset.webp', 'img/u71-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
   const T = pack().themes[7];

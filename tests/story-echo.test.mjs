@@ -9,8 +9,7 @@ const u11 = read('js/u11trail.js');
 const sw = read('sw.js');
 
 test('service worker cache is bumped for the story echo fix', () => {
-  assert.match(sw, /const CACHE = 'ir-20261207stop2'/);
-});
+  assert.match(sw, /const CACHE = 'ir-20261207pfin3'/);});
 
 test('IR.startPageAudio stops leftover audio, waits two frames, and plays once', () => {
   assert.match(rules, /IR\.afterOpenTap = function/);
