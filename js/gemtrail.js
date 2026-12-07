@@ -29,6 +29,26 @@
   const SITTING = 5;
   let timer = 0;
 
+  /* After a song ends, wait this long before the next step's audio starts, so the next page does not talk at once. */
+  const AFTER_SONG_MS = 1800;
+  function markSongEnded() { IR._songEndedAt = Date.now(); }
+  function holdAfterSong() {
+    const from = IR._songEndedAt || Date.now();
+    IR._holdAudioUntil = from + AFTER_SONG_MS;
+    IR._songEndedAt = 0;
+  }
+  function waitAfterSong(fn) {
+    const wait = (IR._holdAudioUntil || 0) - Date.now();
+    IR._holdAudioUntil = 0;
+    if (wait > 50) return (IR.sleep ? IR.sleep(wait) : new Promise((r) => setTimeout(r, wait))).then(fn);
+    return fn();
+  }
+  IR.AFTER_SONG_MS = AFTER_SONG_MS;
+  IR.markSongEnded = markSongEnded;
+  IR.holdAfterSong = holdAfterSong;
+  IR.waitAfterSong = waitAfterSong;
+
+
   const GEMS = [
     ['ruby', 'img/gem_01_ruby.webp'], ['fire opal', 'img/gem_02_fireopal.webp'], ['amber', 'img/gem_03_amber.webp'],
     ['topaz', 'img/gem_04_topaz.webp'], ['emerald', 'img/gem_05_emerald.webp'], ['aquamarine', 'img/gem_06_aquamarine.webp'],
@@ -1069,7 +1089,7 @@
         return o.speak ? o.speak(item, true) : sayText(item.answer);
       };
       view.setReplay(replay);
-      speak();
+      waitAfterSong(() => { if (view.scr.ok()) speak(); });
     }
     round();
   }
@@ -1712,6 +1732,7 @@
         playing = false;
         showAllLyrics();
         syncPlayBtn();
+        markSongEnded();
         if (view.scr.ok()) view.glowNext();
       });
       audio.addEventListener('error', () => {
@@ -1754,7 +1775,7 @@
         paint(0);
         return startSong();
       });
-      view.setNext(() => { unhook(); ctx.next(); });
+      view.setNext(() => { holdAfterSong(); unhook(); ctx.next(); });
       view.setBack(() => { unhook(); ctx.prev(); });
       const headKids = [];
       (cfg.mouths || []).forEach((m) => {
@@ -1914,7 +1935,10 @@
         }
         const playWord = () => sayText(item.word);
         view.setReplay(playWord);
-        if (first) whenDone(sayText(promptSay(item.sound)), 3500).then(() => { if (view.scr.ok()) playWord(); });
+        if (first) waitAfterSong(() => {
+          if (!view.scr.ok()) return;
+          whenDone(sayText(promptSay(item.sound)), 3500).then(() => { if (view.scr.ok()) playWord(); });
+        });
         else playWord();
       }
       round();
@@ -2515,7 +2539,7 @@
     const name = cap(GEMS[si][0]) + '!';
     const card = h('div', { class: 'u11t-celebrate gt-celebrate gt-cheerscene', style: bgVars(T, true) }, pouch, h('div', { class: 'gt-gemspot' }, gem), h('p', { class: 'u11t-line' }, fresh ? name : 'Gem safe.'));
     view.stage.append(card);
-    Snd.seq([SFX.ding, SFX.done], 120).then(() => { if (view.scr.ok() && fresh) sayText(gemLine(GEMS[si][0])); });
+    waitAfterSong(() => { Snd.seq([SFX.ding, SFX.done], 120).then(() => { if (view.scr.ok() && fresh) sayText(gemLine(GEMS[si][0])); }); });
     view.setReplay(() => Snd.seq([SFX.ding, SFX.done], 120));
     if (fresh && !reduced()) {
       sparkle(card.querySelector('.gt-gemspot'), 10);

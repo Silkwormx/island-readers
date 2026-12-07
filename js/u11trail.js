@@ -1080,6 +1080,7 @@
         playing = false;
         showAllLyrics();
         syncPlayBtn();
+        if (IR.markSongEnded) IR.markSongEnded();
         if (view.scr.ok()) view.glowNext();
       });
       audio.addEventListener('error', () => {
@@ -1121,7 +1122,7 @@
         paint(0);
         return startSong();
       });
-      view.setNext(() => { unhook(); ctx.next(); });
+      view.setNext(() => { if (IR.holdAfterSong) IR.holdAfterSong(); unhook(); ctx.next(); });
       view.setBack(() => { unhook(); ctx.prev(); });
       view.stage.append(h('div', { class: 'u11t-card u11t-song' },
         h('div', { class: 'u11t-songhead' },
@@ -1223,7 +1224,10 @@
         }
         const playWord = () => sayText(item.word);
         view.setReplay(playWord);
-        if (first) whenDone(sayText(DEMO), 3500).then(() => { if (view.scr.ok()) playWord(); });
+        if (first) (IR.waitAfterSong || ((fn) => fn()))(() => {
+          if (!view.scr.ok()) return;
+          whenDone(sayText(DEMO), 3500).then(() => { if (view.scr.ok()) playWord(); });
+        });
         else playWord();
       }
       round();
