@@ -48,7 +48,7 @@ function loadInfo() {
 }
 
 test('cache bumped for the trail stop label', () => {
-  assert.match(sw, /const CACHE = 'ir-20261207home5'/);
+  assert.match(sw, /const CACHE = 'ir-20261207home6'/);
 });
 
 test('shared parser: trail hashes only, bell is stop 10 of 10', () => {

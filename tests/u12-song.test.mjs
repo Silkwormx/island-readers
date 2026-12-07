@@ -28,7 +28,7 @@ test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-gam
   assert.match(gt, /word: 'frog'/);
   assert.match(gt, /Where is the ih sound\?/);
   assert.match(gt, /Where is the ah sound\?/);
-  assert.match(sw, /const CACHE = 'ir-20261207home5'/);
+  assert.match(sw, /const CACHE = 'ir-20261207home6'/);
   assert.match(sw, /u12_short_io\.mp3/);
   assert.ok(fs.existsSync(new URL('../audio/songs/u12_short_io.mp3', import.meta.url)));
   assert.ok(fs.existsSync(new URL('../img/u12-igloo.jpg', import.meta.url)));
