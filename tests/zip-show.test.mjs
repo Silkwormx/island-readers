@@ -110,7 +110,8 @@ test('Frill actions keep the upright v4 B poses and do not repeat in a row', () 
 test('action art is on disk and the new files are precached', () => {
   const zs = load();
   const sw = read('sw.js');
-  assert.match(sw, /ir-20261207pfin3/);  assert.match(sw, /js\/zip-show\.js/);
+  assert.match(sw, /ir-20261207home6/);
+  assert.match(sw, /js\/zip-show\.js/);
   assert.match(sw, /zip-show\.css/);
   zs.SCENES.forEach((scene) => {
     assert.equal(fs.existsSync(new URL('../' + scene.src, import.meta.url)), true, scene.src);

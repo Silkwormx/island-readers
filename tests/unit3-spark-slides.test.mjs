@@ -52,7 +52,7 @@ test('Unit 3 is routed and day fallbacks match the new decks', () => {
     assert.ok(s.includes("{ label: 'Day 3', start: " + D.days[2][0] + ', end: ' + D.days[2][1] + ' }'));
   }
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207pfin3'/);
+  assert.match(sw, /const CACHE = 'ir-20261207home6'/);
   assert.ok(sw.includes('./materials/unit3/slides/u31/manifest.json'));
   assert.ok(!sw.includes('./materials/unit3/slides/u31/slide-067'));
   assert.ok(sw.includes('./img/slides/mouths/mouth_sh.jpg'));
