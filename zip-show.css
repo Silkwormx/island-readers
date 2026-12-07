@@ -119,3 +119,27 @@ html.teach .llnarr img.zs-art{width:min(32rem,34vw);max-width:34vw;max-height:48
 }
 body.calm .zs-art,body.calm .zs-spark,body.calm .zs-peekimg,body.calm .zs-shell,body.calm .zs-bits,body.calm .zs-bits i{animation:none !important}
 body.calm .zs-peekimg,body.calm .zs-shell,body.calm .zs-bits{display:none}
+
+/* Foundations letter-lesson steps: keep Zip/Frill compact so the letter and the sound
+   button fit above Back/Next. These beat the general .llnarr img.zs-art and html.teach rules. */
+.llkid .llnarr img,
+.llkid .llnarr img.zs-art,
+html.teach .llkid .llnarr img,
+html.teach .llkid .llnarr img.zs-art{
+  width:auto !important;
+  max-width:min(22vw, 7.5rem);
+  height:auto !important;
+  max-height:clamp(3.2rem, 14vh, 7.2rem);
+  object-fit:contain;
+  object-position:center bottom;
+  flex:none
+}
+@media (max-width:700px){
+  .llkid .llnarr,
+  .llkid > .llnarr{flex-direction:row;text-align:left}
+  .llkid .llnarr img.zs-art,
+  html.teach .llkid .llnarr img.zs-art{
+    max-width:min(28vw, 6.2rem);
+    max-height:clamp(3rem, 12vh, 5.8rem)
+  }
+}

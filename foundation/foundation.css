@@ -692,3 +692,116 @@ body.fs-sound-off img.llstoryart {
 .ll-day1 .ll1foot .pbar{flex:1 0 100%;margin:0}
 .ll-day1 .ll1foot .stepback{order:-1;margin-right:auto;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;min-width:7rem;padding:.3rem 1rem;
   background:#fff;color:var(--ink,#2b2540);border:3px solid var(--ink,#2b2540);border-radius:999px;box-shadow:0 3px 0 var(--ink,#2b2540);font-family:Andika,sans-serif;font-weight:700;font-size:1.1rem}
+
+/* Dec 7 2026: letter-lesson steps (Hear, Find, Play, Blend, Trace, Read, Check, Celebrate)
+   must fit in the visible screen. Zip-show had been sizing .llnarr art in vh (up to 48vh
+   in teacher mode) and the letter art was another 34vh, so the sound button sat on the
+   Back/Next row. Pictures now shrink with the leftover height; the sound button stays
+   a large tap target. Student mode (no Back) uses the same layout. */
+.llkid{box-sizing:border-box}
+.llkid > .uA-top,
+.llkid > .llkidbar,
+.llkid > .llkidnav{flex:none;width:100%}
+.llkid > .llnarr{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  max-width:calc(100% - 1.2rem);
+  max-height:none;
+  margin:.12rem auto .05rem;
+  padding:.05rem .3rem
+}
+.llkid > .llnarr span{font-size:clamp(1.05rem, 2.5vh, 1.35rem);line-height:1.2}
+.llkidstage{
+  flex:1 1 0;
+  min-height:0;
+  overflow:hidden;
+  width:min(100%,40rem);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.2rem, 1.2vh, .65rem);
+  padding:.2rem .8rem;
+  box-sizing:border-box
+}
+.llkidstage .llkidart,
+.llkidstage .llkidart.sm{
+  flex:1 1 auto;
+  min-height:0;
+  width:auto;
+  max-width:min(80%,16rem);
+  height:auto;
+  max-height:100%;
+  object-fit:contain
+}
+.llkidstage:has(.llkidsound) .llkidart{
+  flex:1 1 auto;
+  max-height:calc(100% - 6.2rem)
+}
+.llkidstage .llkidsound{
+  flex:none;
+  width:clamp(3.6rem, 8vh, 5.2rem);
+  height:clamp(3.6rem, 8vh, 5.2rem);
+  box-shadow:0 4px 0 #C45C00
+}
+.llkidstage .llkidsound .ico{width:46%;height:46%}
+.llkidstage .llkidgames{flex:1 1 auto;min-height:0;overflow:auto;width:min(100%,22rem)}
+.llkidnav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.6rem;
+  padding:.3rem .6rem calc(.4rem + env(safe-area-inset-bottom,0px));
+  background:var(--cream,#FFF8E7);
+  z-index:3
+}
+.llkidbar{margin-top:.25rem}
+@media (max-height:700px){
+  .llkid .llkidchoice,.llkid .llkidtile,.llkid .llkidword,.llkid .llkidslot{
+    min-width:3.4rem;min-height:3.4rem;font-size:2rem;padding:.2rem .65rem;box-shadow:0 3px 0 #F28C00
+  }
+  .llkid .llkidgame{min-height:4rem;font-size:1.15rem;padding:.45rem}
+  .llkidbar{margin-top:.15rem;height:.55rem}
+  .llkid > .llnarr{margin:.06rem auto 0}
+}
+@media (max-height:600px){
+  .llkid .uA-top.llbar{padding-top:.25rem;padding-bottom:.15rem}
+  .llkidprog{font-size:.9rem}
+}
+/* Phone headers were eating 4.4rem on the right (a leftover gear gutter) so "Hear" sat on "Step 1 of 8". */
+.llkid > .uA-top.llbar{padding:.45rem .8rem;padding-right:.8rem;gap:.4rem}
+@media (max-width:430px){
+  .llkid > .uA-top.llbar{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    gap:.1rem .4rem;
+    padding:.3rem .5rem
+  }
+  .llkid .llbar .pagenav{grid-column:1;grid-row:1}
+  .llkid .llbar .uA-title{grid-column:2;grid-row:1;text-align:left;font-size:1.2rem}
+  .llkid .llkidprog{grid-column:1 / -1;grid-row:2;margin:0;text-align:center;font-size:.9rem}
+}
+/* Trace: the letter outline is an SVG. height:auto plus max-height:100% collapsed it to a dot. */
+.llkidstage .llkidtracewrap{
+  flex:1 1 auto;
+  min-height:8rem;
+  width:min(70vw,16rem);
+  max-width:100%;
+  max-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.llkidstage .llkidtrace{
+  flex:none;
+  width:auto;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  aspect-ratio:120 / 150
+}

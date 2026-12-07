@@ -2574,7 +2574,7 @@
     svg.addEventListener('click', () => { prep(); if (inks[stroke]) finishStroke(); });
     stage.append(h('div', { class: 'llkidtracewrap' }, svg));
   }
-  function paintRead(stage, group, id, ready) {
+  function paintKidRead(stage, group, id, ready) {
     const bits = lessonPhrase(group, id).split(/\s+/).filter(Boolean);
     let left = bits.length;
     stage.append(h('div', { class: 'llkidread' }, ...bits.map((word) => h('button', {
@@ -2661,7 +2661,7 @@
     else if (step.id === 'play') paintPlay(stage, group, id, ready);
     else if (step.id === 'blend') paintBlend(stage, group, id, ready);
     else if (step.id === 'trace') paintTrace(stage, L, ready);
-    else if (step.id === 'read') paintRead(stage, group, id, ready);
+    else if (step.id === 'read') paintKidRead(stage, group, id, ready);
     else if (step.id === 'check') paintCheck(stage, group, id, ready);
     else paintCelebrate(stage, group, id);
     app.append(h('div', { class: 'screen llkid' },
