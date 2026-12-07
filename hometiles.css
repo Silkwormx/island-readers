@@ -214,8 +214,10 @@
 .screen.skyhome .home-corner .grownwrap .ico{
   width:1.15rem;height:1.15rem;flex:none;
 }
-.screen.skyhome .home-corner .grownlab{
-  display:inline;min-width:0;font-size:inherit!important;line-height:1.1;white-space:nowrap;
+.screen.skyhome .home-corner .grownlab,
+.screen.skyhome.ledges .home-corner .grownlab{
+  display:inline!important;flex:none;min-width:auto;
+  font-size:inherit!important;line-height:1.1;white-space:nowrap;
   text-align:center;
 }
 .screen.skyhome .home-corner .grownlab-short{display:none}
@@ -235,11 +237,11 @@
     font-size:1.15rem!important;padding-right:.25rem;
   }
   .screen.skyhome .mwrap > .hbanner h1::after{margin-left:0}
-  .screen.skyhome .home-corner{grid-column:2;min-width:0;width:auto;gap:.28rem;grid-template-columns:6.15rem 6.15rem}
+  .screen.skyhome .home-corner{grid-column:2;min-width:0;width:auto;gap:.28rem;grid-template-columns:6.7rem 6.7rem}
   .screen.skyhome .homejump-full,
   .screen.skyhome .home-corner .grownlab-full{display:none}
   .screen.skyhome .homejump-short{display:inline}
-  .screen.skyhome .home-corner .grownlab-short{display:inline}
+  .screen.skyhome .home-corner .grownlab-short{display:inline!important}
   .screen.skyhome .home-corner > .homejump-btn,
   .screen.skyhome .home-corner > .grownwrap,
   .screen.skyhome.ledges .mwrap > .hbanner .home-corner > .grownwrap{
@@ -274,11 +276,19 @@
   .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{font-size:1.08rem!important}
 }
 @media (max-width:700px){
+  .screen.skyhome .mwrap > .hbanner h1,
+  .screen.skyhome.ledges .mwrap > .hbanner h1{
+    font-size:1.02rem!important;letter-spacing:.01em;padding-right:.2rem;
+  }
+  .screen.skyhome .mwrap > .hbanner.is-slim h1,
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{
+    font-size:.98rem!important;
+  }
   .screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .homejump-btn,
   .screen.skyhome .mwrap > .hbanner.is-slim .home-corner > .grownwrap,
   .screen.skyhome.ledges .mwrap > .hbanner.is-slim .home-corner > .grownwrap{
     height:2.4rem!important;min-height:2.4rem!important;max-height:2.4rem!important;
-    padding:.1rem .35rem!important;font-size:.8rem;
+    padding:.1rem .28rem!important;font-size:.8rem;
   }
 }
 
