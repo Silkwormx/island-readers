@@ -103,4 +103,4 @@ test('Unit 17 Frill box covers her hem, and the walker hides when a stone sits a
 
 test('Unit 17 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207pfin1';/);});
+  assert.match(sw, /const CACHE = 'ir-20261207pfin2';/);});

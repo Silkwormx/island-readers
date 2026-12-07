@@ -2016,7 +2016,7 @@
     let backHandler = null; let nextHandler = null;
     const nextBtn0 = h('button', { class: 'btn big next', type: 'button', 'aria-label': idx === LESSONS.length - 1 ? 'Next: Zip\u2019s Check' : 'Next lesson', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav' }, nextBtn0);
-    const navApi = IR.simpleNav(nav, nextBtn0, () => { Snd.stop(); location.hash = '#/island3'; });
+    const navApi = IR.simpleNav(nav, nextBtn0, () => { Snd.stop(); location.hash = '#/island3'; }, undefined, ctx);
     function complete() {
       const stars = (L.id === 'listen' || L.id === 'intro') ? 3 : mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1;
       const prev = S.lessons[L.id] || {};
@@ -2052,7 +2052,7 @@
     ctx.goNext = () => { Snd.stop(); if (nextHandler && nextHandler()) return; location.hash = '#/island3'; };
     const checkNext = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next question', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav' }, checkNext);
-    IR.simpleNav(nav, checkNext, () => { Snd.stop(); location.hash = '#/island3'; });
+    IR.simpleNav(nav, checkNext, () => { Snd.stop(); location.hash = '#/island3'; }, undefined, ctx);
     const screen = h('div', { class: 'screen lessonscreen checkscreen', style: '--c:#2b2540' }, h('header', { class: 'lesson-top' }, pageNav('#/island3'), bar), instrBox, stage, nav);
     app.append(screen);
     IR.attachGameRules(ctx, screen, 'Zip\u2019s Check');
