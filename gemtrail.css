@@ -1012,15 +1012,15 @@
    A tapped answer bounces, shakes or shows the "Yes." strip, which briefly made the card or the choice row taller than its box,
    and overflow:auto drew a scroll bar for a moment. These steps are built to fit, so they clip instead of scrolling
    (a small clip margin keeps the bounce and the glow from being shaved). */
-.gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
   overflow:hidden;
 }
 @supports (overflow:clip){
-  .gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+  :is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
     overflow:clip;overflow-clip-margin:.5rem;
   }
 }
-.gtrail:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) .u11t-stage > .u11t-card{
+:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) .u11t-stage > .u11t-card{
   scrollbar-width:none;
 }
 /* Build a word on a short window: the picture gives up height first, then the tiles and slots get a little smaller, so every
@@ -1046,3 +1046,20 @@
   :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-ask .u11t-prompt{flex:1 1 auto!important;width:auto!important;text-align:left}
   :is(.u11trail,.gtrail)[data-view="buildword"] .u11t-choice{min-width:4.2rem!important}
 }
+/* First letter sort and Sort on a short window: the letter tiles go side by side (and smaller) so none is cut off. */
+@media (max-height:700px) and (min-width:600px){
+  .gtrail .gt-bins{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))!important;width:min(100%,44rem)!important}
+  .gtrail .ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:auto!important;justify-self:stretch!important;width:auto!important}
+}
+@media (max-height:700px){
+  .gtrail .gt-bin{min-height:clamp(4.4rem,12vh,5.4rem)!important}
+  .gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem,17vh)}
+}
+@media (max-height:700px){
+  :is(.u11trail,.gtrail) .u11t-picsent .u11t-bigpic{max-height:22vh!important;width:auto!important}
+}
+/* Foundations letter tiles are single letters, so all of them fit in one row on a phone too. */
+.gtrail .ft-bins{grid-template-columns:repeat(auto-fit,minmax(4.2rem,1fr))!important;width:min(100%,30rem)!important}
+.gtrail .ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:auto!important;justify-self:stretch!important;width:auto!important}
+@media (max-width:700px){ .gtrail .ft-bins{gap:.4rem} .gtrail .ft-bins .gt-bin{font-size:clamp(1.8rem,9vw,2.4rem)} }
+@media (max-height:640px){ .gtrail[data-view="fsort"] .u11t-ask .u11t-spk{width:3.4rem!important;height:3.4rem!important;min-width:3.4rem!important} }

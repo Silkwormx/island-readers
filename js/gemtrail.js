@@ -2162,7 +2162,7 @@
     },
     fill(ctx) {
       const L = ctx.L;
-      const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(others(L, x.answer, 2))) }));
+      const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(L.unit === 0 ? others(L, x.answer, 8).filter((w) => (L.newWords || []).indexOf(w) < 0).slice(0, 2) : others(L, x.answer, 2))) }));
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', items: items,
         speak(item, first) { return first ? sayText(FILL_DIR).then(() => sayText(item.say)) : sayText(item.say); },
