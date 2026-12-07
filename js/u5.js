@@ -559,6 +559,7 @@
     function hl(pg, ws) {
       const lead = 0.07;
       return (t) => {
+        if (!pg.t) return;
         const now = t + lead;
         pg.t.forEach((tt, k) => {
           const e = ws[k];
