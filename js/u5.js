@@ -395,7 +395,7 @@
       };
       const nextBtn = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next', onclick: () => ctx.goNext() }, 'Next', icon('next'));
       const nav = h('div', { class: 'lesson-nav teacher-controls' }, nextBtn);
-      const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = BASE; });
+      const navApi = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = BASE; }, undefined, ctx);
       const keepNext = navApi.label;
       navApi.label = function (t) {
         keepNext(t && String(t).trim() ? t : 'Next');
