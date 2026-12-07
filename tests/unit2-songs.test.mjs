@@ -15,7 +15,7 @@ const KEYS = [
 ];
 
 test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache', () => {
-  assert.match(sw, /const CACHE = 'ir-20261207home6'/);
+  assert.match(sw, /const CACHE = 'ir-20261207home7'/);
   for (const [key, title] of KEYS) {
     const src = 'audio/songs/' + key + '.mp3';
     assert.match(gt, new RegExp("src: 'audio/songs/" + key + "\\.mp3'"));
