@@ -115,8 +115,7 @@ test('Unit 21 rainbow bells are six solid colors, never a striped bell', () => {
 
 test('Unit 21 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207songfocus';/);
-  assert.ok(sw.includes('"./data_gt_u21.js"') && sw.includes('"./data_u21.js"'));
+  assert.match(sw, /const CACHE = 'ir-20261207ftsb2';/);  assert.ok(sw.includes('"./data_gt_u21.js"') && sw.includes('"./data_u21.js"'));
 });
 
 test('Unit 21 songs have no audio yet and use the draft titles', () => {

@@ -65,7 +65,7 @@ test('home and Foundation sidebars use the dropdown and keep Continue', () => {
   const homeStart = screens.indexOf('function homeScreen()');
   const homeEnd = screens.indexOf('function gemScreen()');
   const home = screens.slice(homeStart, homeEnd);
-  assert.match(home, /h\('div', \{ class: 'homepanel' \}, hero, tabs\)/);
+  assert.match(home, /h\('div', \{ class: 'homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.match(home, /h\('div', \{ class: 'bellslot' \}, grid\)/);
   assert.match(letters, /resetSideGroup\('foundation'\)/);
   assert.match(letters, /label: 'Why this order\?'/);

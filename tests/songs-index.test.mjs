@@ -12,7 +12,7 @@ const songsCss = read('songs.css');
 const html = read('index.html');
 const sw = read('sw.js');
 
-test('home sidebar has square tiles: About, Trail Map, Library, Songs, Sight Words, Practice, Find It', () => {
+test('home has an About bar above the picture and square tiles under it', () => {
   const home = screens.slice(screens.indexOf('function homeScreen()'), screens.indexOf('function gemScreen()'));
   assert.match(home, /tab\('#\/library', 'Library', 'book'\)/);
   assert.match(home, /tab\('#\/songs', 'Songs', 'music'\)/);
@@ -22,8 +22,12 @@ test('home sidebar has square tiles: About, Trail Map, Library, Songs, Sight Wor
   assert.match(home, /short: 'Sight Words'/);
   assert.match(home, /'Trail Map'\)/);
   assert.match(home, /'aria-label': 'Trail Map and Placement Test'/);
+  assert.match(home, /homepanel' \}, aboutDrop, hero, tabs\)/);
+  assert.equal(home.includes('aboutDrop, trailBtn'), false);
   assert.match(tiles, /aspect-ratio:1 \/ 1/);
   assert.match(tiles, /flex-direction:row/);
+  assert.match(tiles, /grid-template-columns:repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(tiles, /background:#0E7C7C/);
   /* The Library button moved from the map corner into the sidebar. */
   assert.equal(home.includes("class: 'skybook'"), false);
 });
@@ -54,9 +58,25 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261207songfocus'"));
-  assert.match(songsCss, /Andika/);
+  assert.ok(sw.includes("const CACHE = 'ir-20261207home1'"));  assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');
   }
+});
+
+test('home remembers the last unit, and the header has Jump to unit', () => {
+  const home = screens.slice(screens.indexOf('function homeScreen()'), screens.indexOf('function gemScreen()'));
+  const head = screens.slice(0, screens.indexOf('function homeScreen()'));
+  assert.match(head, /ir_home_last_unit/);
+  assert.match(head, /function rememberHomeUnit/);
+  assert.match(head, /function lastHomeUnit/);
+  assert.match(head, /function setupHomeScroll/);
+  assert.match(home, /Jump to unit/);
+  assert.match(home, /homejump-btn/);
+  assert.match(home, /setupHomeScroll\(scr, grid, banner, jumpBtn\)/);
+  assert.match(screens, /rememberHomeUnit\(remembered\)/);
+  assert.match(tiles, /homejump-btn/);
+  assert.match(tiles, /is-slim/);
+  assert.match(tiles, /position:sticky/);
+  assert.equal(/[\u2014\u2013]/.test(head + tiles), false);
 });

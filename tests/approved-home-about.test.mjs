@@ -73,7 +73,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(home.includes('Ring every bell by learning its sounds.'));
   assert.equal(home.includes('Learn each sound to fix the bells.'), false);
   assert.ok(home.includes('Learn to read with Zip and Frill. Ring every bell by learning its sounds. Start here to find your first bell.'));
-  assert.ok(home.includes("h('div', { class: 'homepanel' }, hero, tabs)"));
+  assert.ok(home.includes("h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)"));
   assert.ok(home.includes("h('div', { class: 'bellslot' }, grid)"));
   assert.ok(screens.includes("'Continue'"));
   assert.ok(screens.includes("sub: 'Pick up where you left off'"));
@@ -91,8 +91,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.equal(home.includes('banner, hero,'), false);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.equal(sw.includes('home_banyan_c.jpg'), false);
-  assert.ok(sw.includes('ir-20261207songfocus'));
-  assert.ok(sw.includes('home_zip_frill.webp'));
+  assert.ok(sw.includes('ir-20261207home1'));  assert.ok(sw.includes('home_zip_frill.webp'));
 });
 
 test('Unit 5 teacher-led checks are linked from Teacher materials', () => {
