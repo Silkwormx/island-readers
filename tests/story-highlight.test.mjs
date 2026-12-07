@@ -92,8 +92,14 @@ test('sentence gaps inside story clips are capped, so a page does not sound fini
     let out = '';
     try { execFileSync('ffmpeg', ['-hide_banner', '-nostats', '-i', root + f, '-af', 'silencedetect=n=-40dB:d=0.9', '-f', 'null', '-'], { stdio: ['ignore', 'ignore', 'pipe'] }); } catch (e) { out = String(e.stderr || ''); }
     if (!out) out = execFileSync('sh', ['-c', 'ffmpeg -hide_banner -nostats -i ' + root + f + ' -af silencedetect=n=-40dB:d=0.9 -f null - 2>&1 || true']).toString();
-    const m = [...out.matchAll(/silence_start: ([\d.]+)/g)].map((x) => +x[1]);
-    const dur = +(out.match(/Duration: \d+:\d+:([\d.]+)/) || [0, 0])[1];
-    m.forEach((s) => assert.ok(s < 0.1 || s > dur - 0.1, f + ' has a long pause inside at ' + s));
+    const starts = [...out.matchAll(/silence_start: ([\d.]+)/g)].map((x) => +x[1]);
+    const ends = [...out.matchAll(/silence_end: ([\d.]+)/g)].map((x) => +x[1]);
+    const dur = (() => { const d = out.match(/Duration: (\d+):(\d+):([\d.]+)/); return d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0; })();
+    starts.forEach((st, i) => {
+      const en = ends[i] === undefined ? dur : ends[i];
+      /* Silence at the very start or end of a clip is not a sentence gap. */
+      if (st < 0.1 || en >= dur - 0.15) return;
+      assert.fail(f + ' has a long pause inside at ' + st);
+    });
   }
 });

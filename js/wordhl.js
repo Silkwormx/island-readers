@@ -53,8 +53,9 @@
     for (let i = 0; i < cs.length; i++) {
       const c = cs[i];
       if (!c.offsetParent && c.getClientRects().length === 0) continue;
-      if (norm(c.textContent.replace(/\u2665/g, ' ')) !== want) continue;
-      const ws = wordsOf(c).filter((w) => normTok(w.text));
+      const all = wordsOf(c);
+      if (norm(all.map((w) => w.text).join(' ')) !== want) continue;
+      const ws = all.filter((w) => normTok(w.text));
       if (ws.length === entry.w.length) return ws;
       if (window.console && console.warn) console.warn('word highlight: word count differs', entry.t, ws.length, entry.w.length);
     }
@@ -81,7 +82,7 @@
       }
     } catch (e) { /* */ }
   }
-  /* Called by Snd.play for every clip. alive() turns false when another sound takes over. */
+  /* Called by the audio player (core.js) for every clip. alive() turns false when another sound takes over. */
   function start(src, a, alive) {
     clear();
     if (!src || /^data:/.test(src)) return;
