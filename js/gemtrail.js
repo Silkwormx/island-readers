@@ -1135,6 +1135,32 @@
     const p = (pool || realWords(L)).filter((x) => x !== w);
     return shuffle(p).slice(0, n);
   }
+  /* Names a Read and choose blank must never offer as a wrong answer: a name is not a word that could fit "Pam is in a ___." */
+  const BASE_NAMES = ['zip', 'frill', 'fran', 'sam', 'pam', 'tim', 'tam', 'nan', 'ben', 'viv', 'max', 'pip', 'dot', 'dad', 'mom', 'mum', 'nat', 'kim', 'jen', 'jim'];
+  function nameSet(L) {
+    if (L._names) return L._names;
+    const set = {};
+    BASE_NAMES.forEach((n) => { set[n] = 1; });
+    /* A word in the lesson's word list that starts with a capital letter is a character name. */
+    (L.bellWords || []).forEach((w) => { if (/^[A-Z]/.test(w)) set[w.toLowerCase()] = 1; });
+    /* So is a capitalized word in the middle of a sentence or story line. */
+    const lines = [].concat((L.sentences || []).map((x) => (typeof x === 'string' ? x : x && x.text ? x.text : x && x[0] ? x[0] : '')), (L.story || []).map((x) => (typeof x === 'string' ? x : x && x.text ? x.text : '')));
+    lines.forEach((t) => String(t).split(/(?<=[.!?])\s+/).forEach((sen) => sen.split(/\s+/).slice(1).forEach((tok) => { const m = /^[A-Z][a-z]+/.exec(tok); if (m) set[m[0].toLowerCase()] = 1; })));
+    L._names = set;
+    return set;
+  }
+  function isNameWord(L, w) { return !!nameSet(L)[String(w).toLowerCase()]; }
+  /* Fill-in-the-blank choices: the answer plus two real, plain words (no character names, no new heart words). */
+  function fillItems(L) {
+    return L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => {
+      const ok = (w) => w !== x.answer && !isNameWord(L, w) && (L.unit !== 0 || (L.newWords || []).indexOf(w) < 0);
+      let pool = realWords(L).filter(ok).filter((w, i, a) => a.indexOf(w) === i);
+      /* Other words with art of their own fit a pictured blank best (nouns for a noun). */
+      const pictured = pool.filter((w) => picSrc(w) && PIC_SKIP.indexOf(w) < 0);
+      if (pictured.length >= 2 && picSrc(x.answer)) pool = pictured;
+      return Object.assign(x, { choices: shuffle([x.answer].concat(shuffle(pool).slice(0, 2))) });
+    });
+  }
   function fishQ(L) {
     const raw = String(L.fishLabel || '');
     if (/^is /.test(raw)) return 'Read it. Is it ' + raw.slice(3) + '?';
@@ -1169,6 +1195,11 @@
       .concat((L.newWords || []).map((x) => String(x).toLowerCase())).concat(Object.keys(hearts));
     /* A sentence can name its own blank (Foundations), so the missing word is always the one the picture shows. */
     if (s.blank) at = words.findIndex((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase() === s.blank);
+    /* Outside Foundations the blank is the first focus word that has art, so the picture on screen is the missing word's own. */
+    for (let k = 0; at < 0 && L.unit !== 0 && k < words.length; k++) {
+      const bare = words[k].replace(/[^A-Za-z]/g, '');
+      if (bare.length > 2 && focusSpan(bare, L) && names.indexOf(bare.toLowerCase()) < 0 && PIC_SKIP.indexOf(bare.toLowerCase()) < 0 && picSrc(bare)) { at = k; break; }
+    }
     for (let k = 0; at < 0 && k < words.length; k++) {
       const bare = words[k].replace(/[^A-Za-z]/g, '');
       if (bare.length > 2 && focusSpan(bare, L) && names.indexOf(bare.toLowerCase()) < 0) { at = k; break; }
@@ -1179,7 +1210,33 @@
     const before = words.slice(0, at).join(' ');
     const after = words.slice(at + 1).join(' ');
     const punct = words[at].replace(/[A-Za-z]/g, '');
-    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim(), img: s.img || '' };
+    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim(), img: s.img || sentPic(L, s.text, answer) };
+  }
+  /* A picture for any practice sentence that is not a story page: the blank word's own art if it has some,
+     else the art of the first plain noun in the sentence, else a character (Zip, Frill, Sam). Words such as "can" or "not"
+     have art for another lesson, so they never stand in for a sentence. */
+  const PIC_SKIP = ['the', 'and', 'can', 'not', 'got', 'had', 'has', 'his', 'her', 'was', 'will', 'are', 'you', 'your', 'for', 'but', 'who', 'how', 'that', 'this', 'then', 'them', 'they', 'with', 'from', 'into', 'one', 'out', 'off', 'get', 'gets', 'let', 'did', 'say', 'said', 'ran', 'run', 'went', 'put', 'set', 'wet', 'new', 'old', 'big', 'red', 'hot', 'top', 'just', 'all', 'way', 'mom', 'dad'];
+  function picSrc(w) {
+    w = String(w).toLowerCase();
+    const alt = [w, w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/(ed|ing)$/, ''), w.replace(/ing$/, 'e'), w.replace(/ied$/, 'y'), w.replace(/(.)\1(ed|ing)$/, '$1')];
+    for (let i = 0; i < alt.length; i++) if (ALLPICS[alt[i]]) return ALLPICS[alt[i]];
+    return '';
+  }
+  function sentPic(L, text, answer) {
+    if (L.sentencePics && L.sentencePics[text]) return L.sentencePics[text];
+    const direct = picSrc(answer);
+    if (direct && PIC_SKIP.indexOf(answer) < 0) return direct;
+    const toks = String(text).replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && PIC_SKIP.indexOf(w.toLowerCase()) < 0);
+    const names = toks.filter((w) => /^[A-Z]/.test(w) && isNameWord(L, w));
+    for (let i = 0; i < toks.length; i++) { if (names.indexOf(toks[i]) >= 0) continue; const p = picSrc(toks[i]); if (p) return p; }
+    /* Zip and Frill have their own portraits (the word "zip" is a zipper in the art list). */
+    for (let i = 0; i < names.length; i++) {
+      const nm = names[i].toLowerCase();
+      if (nm === 'zip') return 'img/zipA.webp';
+      if (nm === 'frill') return 'img/frill.webp';
+      const p = picSrc(names[i]); if (p) return p;
+    }
+    return '';
   }
   /* ---------- Song stop template ----------
      Any lesson can get a song stop right after its direct instruction. Register a song config here (or from
@@ -2246,7 +2303,7 @@
     },
     fill(ctx) {
       const L = ctx.L;
-      const items = L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => Object.assign(x, { choices: shuffle([x.answer].concat(L.unit === 0 ? others(L, x.answer, 8).filter((w) => (L.newWords || []).indexOf(w) < 0).slice(0, 2) : others(L, x.answer, 2))) }));
+      const items = fillItems(L);
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', items: items,
         speak(item, first) { return first ? sayText(FILL_DIR).then(() => sayText(item.say)) : sayText(item.say); },
@@ -2903,6 +2960,10 @@
     sidebar(unit, key, here) { const L = key ? lessonOf(key) : null; return THEMES[unit] ? sidebar(THEMES[unit], L, here) : null; },
     books: books,
     spoken: spoken,
+    sentPic: sentPic,
+    picSrc: picSrc,
+    fillItems: fillItems,
+    isNameWord: isNameWord,
     /* Unit 0 (Foundations) is not a numbered unit: the Library and Practice pickers do not list it. */
     themes: Object.keys(THEMES).filter((k) => k !== '0').reduce((o, k) => { o[k] = THEMES[k]; return o; }, {}),
     stops: STOPS,

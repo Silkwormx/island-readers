@@ -138,7 +138,7 @@
       sortPrompt: 'Read the word. Does the vowel say its name?',
       sort: [{ word: 'kite', bin: 'name' }, { word: 'love', bin: 'tricky' }, { word: 'bone', bin: 'name' }, { word: 'come', bin: 'tricky' }, { word: 'cake', bin: 'name' }, { word: 'give', bin: 'tricky' }],
       fishLabel: 'have tricky e', fishYes: ['love', 'come', 'give'], fishNo: ['kite', 'cake', 'bone'],
-      sentences: [sent('Frill has a glove on.'), sent('The dove grabs the glove.'), sent('Zip has some cake.'), sent('I love this dove!')],
+      sentences: [sent('Frill has a glove on.'), sent('The dove grabs the glove.'), sent('Zip has a dove.'), sent('I love this dove!')],
       heart: [],
       newWords: ['branch', 'peck', 'flap'],
       pics: P,

@@ -16,7 +16,7 @@
   /* A letter sound plays only once her recording is in the app (IR.voice.phonemeSrc is empty until then). */
   function snd(k) { return 'audio/phonemes/' + k + '.mp3'; }
   const MEET = [
-    { id: 'a', big: 'Aa', name: 'Apple', art: FI + 'letters/a_apple.jpg', mouth: FI + 'mouths/mouth_a.jpg', say: 'This is the letter a.', tip: 'Open wide. Voice on.', tipLine: 'Open your mouth wide.',
+    { id: 'a', big: 'Aa', name: 'Apple', art: FI + 'letters/a_apple.jpg', mouth: FI + 'mouths/mouth_a.jpg', say: 'This is the letter a.', tip: 'Open wide. Voice on.', tipLine: 'Open wide. Voice on.',
       lines: [
         { text: 'Ants add apples.', img: FI + 'story/allit-a-ants.jpg', say: 'audio/t1/frill_allit_a1.mp3' },
         { text: 'Alligators act angry.', img: FI + 'story/allit-a-alligators.jpg', say: 'audio/t1/frill_allit_a2.mp3' }] },
@@ -24,7 +24,7 @@
       lines: [
         { text: 'Moles make mighty mud mountains.', img: FI + 'story/allit-m-moles.jpg', say: 'audio/t1/frill_allit_m1.mp3' },
         { text: 'Messy monkeys munch muffins.', img: FI + 'story/allit-m-monkeys.jpg', say: 'audio/t1/frill_allit_m2.mp3' }] },
-    { id: 's', big: 'Ss', name: 'Snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: 'This is the letter s.', tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss like a snake.',
+    { id: 's', big: 'Ss', name: 'Snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: 'This is the letter s.', tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss.',
       lines: [
         { text: 'Snakes sell sandy socks.', img: FI + 'story/allit-s-snakes.jpg', say: 'audio/t1/frill_allit_s1.mp3' },
         { text: 'Silly seals sip soup.', img: FI + 'story/allit-s-seals.jpg', say: 'audio/t1/frill_allit_s2.mp3' }] },
@@ -153,7 +153,7 @@
   const picOf = (w) => HAVE[w] || (P0 + w + '.webp');
   const LETTER = (id, name, art, tip, tipLine, l1, i1, l2) => ({
     id: id, big: id.toUpperCase() + id, name: name, art: FI + 'letters/' + art, mouth: FI + 'mouths/mouth_' + id + '.jpg',
-    say: 'This is the letter ' + id + '.', tip: tip, tipLine: tipLine,
+    say: 'This is the letter ' + id + '.', tip: tip, tipLine: tip,
     lines: [{ text: l1, img: i1 }, { text: l2, img: AL + id + '2.webp' }]
   });
   const Wd = (t) => t.split(' ');
@@ -247,7 +247,7 @@
       swaps: [SW('bug', 'mug', 'Change b to m.'), SW('mug', 'bug', 'Change m to b.'), SW('pen', 'ten', 'Change p to t.'), SW('ten', 'pen', 'Change t to p.'),
         SW('bat', 'cat', 'Change b to c.'), SW('cat', 'bat', 'Change c to b.'), SW('dot', 'cot', 'Change d to c.')],
       fsort: [['goat', 'g'], ['bag', 'b'], ['egg', 'e'], ['kite', 'k'], ['gift', 'g'], ['bed', 'b'], ['elephant', 'e'], ['key', 'k']],
-      sentences: [['Ben is in bed.', 'bed', 1], ['A big bug is in the bed.', 'bug', 2], ['Ben gets up.', 'gets', 3], ['Ben and the bug sit in the sun.', 'sun', 4], 'Get the bag, Ben!', 'Ten pigs sit in a pen.'],
+      sentences: [['Ben is in bed.', 'bed', 1], ['A big bug is in the bed.', 'bug', 2], ['Ben gets up.', 'gets', 3], ['Ben and the bug sit in the sun.', 'sun', 4], ['Get the bag, Ben!', 'bag'], 'Ten pigs sit in a pen.'],
       heart: ['the', 'is'], newWords: ['ben'], extraPics: ['ben', 'goat', 'kitten', 'key', 'gift', 'elephant'],
       story: ['Ben is in bed.', 'A big bug is in the bed, on Ben!', 'Ben gets up. The bug gets up!', 'Ben and the bug sit in the sun. Fun!'],
       ask: [{ q: 'Who is in bed?', line: 'Ben is in bed.', choices: ['Ben', 'bug', 'dog'] },
@@ -274,7 +274,7 @@
       swaps: [SW('hat', 'rat', 'Change h to r.'), SW('rat', 'mat', 'Change r to m.'), SW('wig', 'pig', 'Change w to p.'),
         SW('hen', 'pen', 'Change h to p.'), SW('rug', 'hug', 'Change r to h.'), SW('log', 'dog', 'Change l to d.'), SW('hug', 'mug', 'Change h to m.')],
       fsort: [['hat', 'h'], ['rat', 'r'], ['log', 'l'], ['wig', 'w'], ['hen', 'h'], ['rug', 'r'], ['leg', 'l'], ['web', 'w']],
-      sentences: [['A hen got a red wig.', 'wig', 1], ['The wind lifts the wig!', 'wind', 2], ['The wig lands on a big rat.', 'rat', 3], ['The rat hops and runs.', 'hops', 4], 'Hug the hen!', 'A hen is in a hut.'],
+      sentences: [['A hen got a red wig.', 'wig', 1], ['The wind lifts the wig!', 'wind', 2], ['The wig lands on a big rat.', 'rat', 3], ['The rat hops and runs.', 'hops', 4], ['Hug the hen!', 'hen'], 'A hen is in a hut.'],
       heart: ['the', 'is'], newWords: [], extraPics: ['robin', 'lemon', 'worm', 'rain', 'hill'],
       story: ['A hen got a red wig.', 'The wind lifts the wig!', 'The wig lands on a big rat.', 'The rat hops and runs. Run, rat, run!'],
       ask: [{ q: 'Who got a red wig?', line: 'A hen got a red wig.', choices: ['hen', 'rat', 'dog'] },

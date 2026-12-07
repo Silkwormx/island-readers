@@ -248,12 +248,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "I tap Mat.",
-     "words": [
-      "I",
-      "tap",
-      "Mat."
-     ]
+     "text": "I tap a pan.",
+     "words": ["I", "tap", "a", "pan."]
     },
     {
      "text": "Pam sat at a mat.",
@@ -852,14 +848,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "The pot is on Dad.",
-     "words": [
-      "The",
-      "pot",
-      "is",
-      "on",
-      "Dad."
-     ]
+     "text": "The pot is on a mat.",
+     "words": ["The", "pot", "is", "on", "a", "mat."]
     }
    ],
    "rhyme": [
@@ -2101,15 +2091,8 @@ window.IR_DATA_U123 = {
    ],
    "sentences": [
     {
-     "text": "The bell sat on the hill.",
-     "words": [
-      "The",
-      "bell",
-      "sat",
-      "on",
-      "the",
-      "hill."
-     ]
+     "text": "The bell is on the hill.",
+     "words": ["The", "bell", "is", "on", "the", "hill."]
     },
     {
      "text": "The doll fell.",
@@ -2120,24 +2103,12 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "I miss the cat.",
-     "words": [
-      "I",
-      "miss",
-      "the",
-      "cat."
-     ]
+     "text": "A cat is on the hill.",
+     "words": ["A", "cat", "is", "on", "the", "hill."]
     },
     {
-     "text": "The pup will huff and puff.",
-     "words": [
-      "The",
-      "pup",
-      "will",
-      "huff",
-      "and",
-      "puff."
-     ]
+     "text": "A pup has a doll.",
+     "words": ["A", "pup", "has", "a", "doll."]
     }
    ],
    "rhyme": [
@@ -2740,12 +2711,8 @@ window.IR_DATA_U123 = {
    ],
    "sentences": [
     {
-     "text": "Clap, clap, clap!",
-     "words": [
-      "Clap,",
-      "clap,",
-      "clap!"
-     ]
+     "text": "A flag is on the sled.",
+     "words": ["A", "flag", "is", "on", "the", "sled."]
     },
     {
      "text": "I slip on the mat.",
@@ -2769,13 +2736,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "We plot a plan.",
-     "words": [
-      "We",
-      "plot",
-      "a",
-      "plan."
-     ]
+     "text": "I plug in a lamp.",
+     "words": ["I", "plug", "in", "a", "lamp."]
     },
     {
      "text": "Plop! The plum is in the glass.",
@@ -2790,15 +2752,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "We sled up on the cliff.",
-     "words": [
-      "We",
-      "sled",
-      "up",
-      "on",
-      "the",
-      "cliff."
-     ]
+     "text": "We sled on a hill.",
+     "words": ["We", "sled", "on", "a", "hill."]
     }
    ],
    "rhyme": [
@@ -3512,15 +3467,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "A frog is on the grill!",
-     "words": [
-      "A",
-      "frog",
-      "is",
-      "on",
-      "the",
-      "grill!"
-     ]
+     "text": "A frog is on a log.",
+     "words": ["A", "frog", "is", "on", "a", "log."]
     },
     {
      "text": "Fran can grin at the frog.",
@@ -3534,17 +3482,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "Fran can drop the crab in the bin.",
-     "words": [
-      "Fran",
-      "can",
-      "drop",
-      "the",
-      "crab",
-      "in",
-      "the",
-      "bin."
-     ]
+     "text": "Fran can grab the drum.",
+     "words": ["Fran", "can", "grab", "the", "drum."]
     }
    ],
    "rhyme": [
@@ -4256,14 +4195,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "Do you smell a plum?",
-     "words": [
-      "Do",
-      "you",
-      "smell",
-      "a",
-      "plum?"
-     ]
+     "text": "I sniff the plum.",
+     "words": ["I", "sniff", "the", "plum."]
     },
     {
      "text": "Do not spill the jam.",
@@ -4967,14 +4900,8 @@ window.IR_DATA_U123 = {
    ],
    "sentences": [
     {
-     "text": "They went to the pond.",
-     "words": [
-      "They",
-      "went",
-      "to",
-      "the",
-      "pond."
-     ]
+     "text": "A lamp is in the tent.",
+     "words": ["A", "lamp", "is", "in", "the", "tent."]
     },
     {
      "text": "The tent is on the sand.",
@@ -5018,13 +4945,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "I felt the gift.",
-     "words": [
-      "I",
-      "felt",
-      "the",
-      "gift."
-     ]
+     "text": "I lift the gift.",
+     "words": ["I", "lift", "the", "gift."]
     }
    ],
    "rhyme": [
@@ -5795,15 +5717,8 @@ window.IR_DATA_U123 = {
    ],
    "sentences": [
     {
-     "text": "The ship is in the shed.",
-     "words": [
-      "The",
-      "ship",
-      "is",
-      "in",
-      "the",
-      "shed."
-     ]
+     "text": "The ship is on the sand.",
+     "words": ["The", "ship", "is", "on", "the", "sand."]
     },
     {
      "text": "I put chips in a dish.",
@@ -5828,14 +5743,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "Then we chat and munch.",
-     "words": [
-      "Then",
-      "we",
-      "chat",
-      "and",
-      "munch."
-     ]
+     "text": "A shell is on the path.",
+     "words": ["A", "shell", "is", "on", "the", "path."]
     },
     {
      "text": "I wish I had a fish.",
@@ -6567,15 +6476,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "When can we get a snack?",
-     "words": [
-      "When",
-      "can",
-      "we",
-      "get",
-      "a",
-      "snack?"
-     ]
+     "text": "Where is the clock?",
+     "words": ["Where", "is", "the", "clock?"]
     },
     {
      "text": "Which sack is black?",
@@ -6587,13 +6489,8 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "Where is the clock?",
-     "words": [
-      "Where",
-      "is",
-      "the",
-      "clock?"
-     ]
+     "text": "When can we get a snack?",
+     "words": ["When", "can", "we", "get", "a", "snack?"]
     },
     {
      "text": "Who is stuck in the mud?",

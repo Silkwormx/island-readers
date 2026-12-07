@@ -791,35 +791,16 @@ window.IR_DATA_U4 = {
      ]
     },
     {
-     "text": "The ink is in the sink.",
-     "words": [
-      "The",
-      "ink",
-      "is",
-      "in",
-      "the",
-      "sink."
-     ]
+     "text": "I fill a pen with pink ink.",
+     "words": ["I", "fill", "a", "pen", "with", "pink", "ink."]
     },
     {
-     "text": "I think the sock is pink.",
-     "words": [
-      "I",
-      "think",
-      "the",
-      "sock",
-      "is",
-      "pink."
-     ]
+     "text": "The sock is in the sink.",
+     "words": ["The", "sock", "is", "in", "the", "sink."]
     },
     {
-     "text": "Frill winks at Zip.",
-     "words": [
-      "Frill",
-      "winks",
-      "at",
-      "Zip."
-     ]
+     "text": "Frill winks at the skunk.",
+     "words": ["Frill", "winks", "at", "the", "skunk."]
     }
    ],
    "rhyme": [],

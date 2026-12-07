@@ -1102,3 +1102,19 @@
 .gtrail .ft-bins > .gt-bin:last-child:nth-child(odd){grid-column:auto!important;justify-self:stretch!important;width:auto!important}
 @media (max-width:700px){ .gtrail .ft-bins{gap:.4rem} .gtrail .ft-bins .gt-bin{font-size:clamp(1.8rem,9vw,2.4rem)} }
 @media (max-height:640px){ .gtrail[data-view="fsort"] .u11t-ask .u11t-spk{width:3.4rem!important;height:3.4rem!important;min-width:3.4rem!important} }
+
+/* Dec 7 (IR-54): Unit 1.1 Picture and sentence. The older card rule (.u11trail:not(...) .u11t-card, overflow:auto) was more specific than the
+   clip rule above, so the card still scrolled by 10 to 24px at 1280x560 and 1280x800. Clip it, and let the picture give up height first
+   so the sentence and all three choices always fit. */
+:is(.gtrail,.u11trail)[data-view][data-view]:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="chain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"]) .u11t-stage > .u11t-card{
+  overflow:hidden;
+}
+@supports (overflow:clip){
+  :is(.gtrail,.u11trail)[data-view][data-view]:is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="chain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"]) .u11t-stage > .u11t-card{
+    overflow:clip;overflow-clip-margin:.5rem;
+  }
+}
+.u11trail[data-view="picsent"] .u11t-card.u11t-picsent .u11t-pic.u11t-bigpic,
+.u11trail[data-view="fill"] .u11t-card.u11t-picsent .u11t-pic.u11t-bigpic{
+  flex:0 1 auto!important;min-height:4.5rem!important;width:auto;max-width:100%;object-fit:contain
+}

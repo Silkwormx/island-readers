@@ -390,14 +390,8 @@
      ],
      "sentences": [
       {
-       "text": "Could you catch the ball?",
-       "words": [
-        "Could",
-        "you",
-        "catch",
-        "the",
-        "ball?"
-       ]
+       "text": "The witch is in the kitchen.",
+       "words": ["The", "witch", "is", "in", "the", "kitchen."]
       },
       {
        "text": "Zip has an itch on his leg.",
@@ -947,15 +941,8 @@
        ]
       },
       {
-       "text": "The badge is in the fridge.",
-       "words": [
-        "The",
-        "badge",
-        "is",
-        "in",
-        "the",
-        "fridge."
-       ]
+       "text": "Zip has a badge on his hat.",
+       "words": ["Zip", "has", "a", "badge", "on", "his", "hat."]
       },
       {
        "text": "Do not budge the wedge.",
@@ -1514,14 +1501,8 @@
        ]
       },
       {
-       "text": "Frill holds up a blanket.",
-       "words": [
-        "Frill",
-        "holds",
-        "up",
-        "a",
-        "blanket."
-       ]
+       "text": "Frill holds a bolt.",
+       "words": ["Frill", "holds", "a", "bolt."]
       }
      ],
      "heart": [

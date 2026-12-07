@@ -691,15 +691,8 @@ window.IR_DATA_U789 = {
    ],
    "sentences": [
     {
-     "text": "The catfish is in the bathtub.",
-     "words": [
-      "The",
-      "catfish",
-      "is",
-      "in",
-      "the",
-      "bathtub."
-     ]
+     "text": "The catfish is in the pond.",
+     "words": ["The", "catfish", "is", "in", "the", "pond."]
     },
     {
      "text": "I got one hotdog.",
@@ -3103,14 +3096,8 @@ window.IR_DATA_U789 = {
    ],
    "sentences": [
     {
-     "text": "Could you catch the ball?",
-     "words": [
-      "Could",
-      "you",
-      "catch",
-      "the",
-      "ball?"
-     ]
+     "text": "The witch is in the kitchen.",
+     "words": ["The", "witch", "is", "in", "the", "kitchen."]
     },
     {
      "text": "Zip has an itch on his leg.",
@@ -3901,15 +3888,8 @@ window.IR_DATA_U789 = {
      ]
     },
     {
-     "text": "The badge is in the fridge.",
-     "words": [
-      "The",
-      "badge",
-      "is",
-      "in",
-      "the",
-      "fridge."
-     ]
+     "text": "Zip has a badge on his hat.",
+     "words": ["Zip", "has", "a", "badge", "on", "his", "hat."]
     },
     {
      "text": "Do not budge the wedge.",

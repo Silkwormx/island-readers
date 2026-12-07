@@ -276,13 +276,8 @@ window.IR_DATA_U18 = {
      ]
     },
     {
-     "text": "Frill wrote a note.",
-     "words": [
-      "Frill",
-      "wrote",
-      "a",
-      "note."
-     ]
+     "text": "Frill has a watch on her wrist.",
+     "words": ["Frill", "has", "a", "watch", "on", "her", "wrist."]
     },
     {
      "text": "A wren wrecked the wrap.",

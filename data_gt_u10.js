@@ -382,46 +382,20 @@
      ],
      "sentences": [
       {
-       "text": "The hare was the chair game champ.",
-       "words": [
-        "The",
-        "hare",
-        "was",
-        "the",
-        "chair",
-        "game",
-        "champ."
-       ]
+       "text": "The hare is on a chair.",
+       "words": ["The", "hare", "is", "on", "a", "chair."]
       },
       {
-       "text": "Zip got just air.",
-       "words": [
-        "Zip",
-        "got",
-        "just",
-        "air."
-       ]
+       "text": "Zip sat on a stair.",
+       "words": ["Zip", "sat", "on", "a", "stair."]
       },
       {
-       "text": "Zip and Frill sat as a pair.",
-       "words": [
-        "Zip",
-        "and",
-        "Frill",
-        "sat",
-        "as",
-        "a",
-        "pair."
-       ]
+       "text": "Zip has a pair of socks.",
+       "words": ["Zip", "has", "a", "pair", "of", "socks."]
       },
       {
-       "text": "That is not fair!",
-       "words": [
-        "That",
-        "is",
-        "not",
-        "fair!"
-       ]
+       "text": "A bear has hair.",
+       "words": ["A", "bear", "has", "hair."]
       }
      ],
      "heart": [
@@ -935,34 +909,16 @@
        ]
       },
       {
-       "text": "Then a bear came near.",
-       "words": [
-        "Then",
-        "a",
-        "bear",
-        "came",
-        "near."
-       ]
+       "text": "A bear has a big ear.",
+       "words": ["A", "bear", "has", "a", "big", "ear."]
       },
       {
-       "text": "Zip had a fear.",
-       "words": [
-        "Zip",
-        "had",
-        "a",
-        "fear."
-       ]
+       "text": "Zip has a gear.",
+       "words": ["Zip", "has", "a", "gear."]
       },
       {
-       "text": "A pear fell in the beard.",
-       "words": [
-        "A",
-        "pear",
-        "fell",
-        "in",
-        "the",
-        "beard."
-       ]
+       "text": "It is a new year.",
+       "words": ["It", "is", "a", "new", "year."]
       }
      ],
      "heart": [

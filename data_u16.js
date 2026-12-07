@@ -1591,15 +1591,8 @@ window.IR_DATA_U16 = {
      ]
     },
     {
-     "text": "A bough hung over the pot.",
-     "words": [
-      "A",
-      "bough",
-      "hung",
-      "over",
-      "the",
-      "pot."
-     ]
+     "text": "A bough hung over the path.",
+     "words": ["A", "bough", "hung", "over", "the", "path."]
     },
     {
      "text": "Frill bought more dough.",
