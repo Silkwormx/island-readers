@@ -244,6 +244,17 @@
   ],
   "img": null
  },
+ "audio/u132_s_1.mp3": {
+  "parts": [
+   "At noon, Zip and Frill made a moon ship.",
+   "They made it from a broom and a big tin can."
+  ],
+  "audio": [
+   "audio/u132_s_1a.mp3",
+   "audio/u132_s_1b.mp3"
+  ],
+  "img": null
+ },
  "audio/u132_s_2.mp3": {
   "parts": [
    "\"Three, two, one!\" Zoom!",
@@ -450,6 +461,17 @@
   "audio": [
    "audio/u161_s_6a.mp3",
    "audio/u161_s_6b.mp3"
+  ],
+  "img": null
+ },
+ "audio/u201_s_6.mp3": {
+  "parts": [
+   "Now he is sitting in the sun.",
+   "He is the hottest gecko on the beach."
+  ],
+  "audio": [
+   "audio/u201_s_6a.mp3",
+   "audio/u201_s_6b.mp3"
   ],
   "img": null
  },

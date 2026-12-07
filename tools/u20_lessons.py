@@ -120,7 +120,7 @@ add({
         S('Frill was clapping and grinning.'),
         S('"Hop to the biggest stone!" said Frill.'),
         S('Zip jumped, but he slipped and got wetter and wetter.'),
-        S('Now he is sitting in the sun, and he is the hottest gecko on the beach.'),
+        S('Now he is sitting in the sun. He is the hottest gecko on the beach.'),
     ],
     'dayPlan': [
         day('Day 1', 'Double before -ing and -ed', 'One short vowel and one last consonant? Double that letter before -ing or -ed: hop, hopping, hopped.',
