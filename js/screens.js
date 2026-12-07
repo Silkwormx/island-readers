@@ -29,6 +29,174 @@
   }
   /* The star count and streak chips were removed from every top bar. */
   function chips() { return null; }
+
+  const HOME_LAST_UNIT_KEY = 'ir_home_last_unit';
+  const HOME_UNIT_NAMES = [null, 'Short Vowels & Floss', 'Blends', 'Digraphs', 'Glued Sounds', 'Silent e', 'Endings', 'Syllables', 'Tricky Sounds', 'Bossy R', 'More Bossy R', 'Long A & E Teams', 'Long O & I Teams', 'The oo Sounds', 'The au Sounds', 'Sliding Vowels', 'Tricky Teams', 'Soft c and g', 'Silent Letters', 'Suffixes', 'Suffix Spelling Rules', 'Prefixes', 'Big Endings'];
+  function rememberHomeUnit(n) {
+    if (n !== 0 && (n < 1 || n > 22)) return;
+    try { localStorage.setItem(HOME_LAST_UNIT_KEY, String(n)); } catch (e) { /* storage blocked */ }
+  }
+  function lastHomeUnit() {
+    try {
+      const v = localStorage.getItem(HOME_LAST_UNIT_KEY);
+      if (v === null || v === '') return null;
+      const n = Number(v);
+      if (n === 0 || (n >= 1 && n <= 22 && n === Math.floor(n))) return n;
+    } catch (e) { /* storage blocked */ }
+    return null;
+  }
+  function unitFromHash(hash) {
+    const hs = hash || '';
+    if (/^#\/foundation(\/|$)/.test(hs)) return 0;
+    const routes = IR.UNIT_ROUTES || [];
+    for (let i = 0; i < routes.length; i++) if (routes[i].test(hs)) return routes[i].n;
+    const m = /^#\/u(\d+)(\/|$)/.exec(hs);
+    if (m) {
+      const n = Number(m[1]);
+      if (n >= 1 && n <= 22) return n;
+    }
+    return null;
+  }
+  function homeScrollPort(trail) {
+    const screen = trail && trail.closest('.screen');
+    const slot = trail && trail.closest('.bellslot');
+    const can = (el) => el && el.scrollHeight > el.clientHeight + 1;
+    if (can(slot)) return slot;
+    if (can(screen)) return screen;
+    const doc = document.scrollingElement;
+    if (can(doc)) return doc;
+    return screen || doc || null;
+  }
+  function stopForUnit(trail, n) {
+    if (!trail) return null;
+    if (n === 0) return trail.querySelector('.skystop[data-id="foundations"]');
+    return trail.querySelector('.skystop[data-id="u' + n + '"]');
+  }
+  function highlightHomeStop(stop) {
+    if (!stop) return;
+    stop.classList.add('is-jump');
+    setTimeout(() => { if (stop.isConnected) stop.classList.remove('is-jump'); }, 1600);
+  }
+  function scrollHomeToStop(trail, stop, opts) {
+    if (!trail || !stop) return;
+    const port = homeScrollPort(trail);
+    if (!port) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const smooth = !!(opts && opts.smooth) && !reduce;
+    const home = trail.closest('.skyhome');
+    const header = home && home.querySelector('.hbanner');
+    const headerH = header ? header.getBoundingClientRect().height : 0;
+    const portBox = port.getBoundingClientRect();
+    const stopBox = stop.getBoundingClientRect();
+    const offset = Math.max(28, Math.round(headerH + 28));
+    const next = port.scrollTop + (stopBox.top - portBox.top) - offset;
+    const max = Math.max(0, port.scrollHeight - port.clientHeight);
+    const top = Math.max(0, Math.min(max, Math.round(next)));
+    if (Math.abs(port.scrollTop - top) >= 2) {
+      if (smooth && typeof port.scrollTo === 'function') port.scrollTo({ top: top, behavior: 'smooth' });
+      else port.scrollTop = top;
+    }
+    if (opts && opts.highlight) highlightHomeStop(stop);
+  }
+  function setupHomeScroll(scr, trail, banner, jumpBtn) {
+    const names = HOME_UNIT_NAMES;
+    const sheet = h('div', { class: 'homejump-sheet', id: 'homejump-sheet', hidden: '', role: 'dialog', 'aria-label': 'Jump to unit' });
+    const closeX = h('button', { class: 'homejump-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
+    const grid = h('div', { class: 'homejump-grid' });
+    const addJump = (n, label) => {
+      const b = h('button', { class: 'homejump-item', type: 'button' }, label);
+      b.addEventListener('click', () => {
+        hideSheet();
+        const stop = stopForUnit(trail, n);
+        if (stop) {
+          rememberHomeUnit(n);
+          scrollHomeToStop(trail, stop, { smooth: true, highlight: true });
+        }
+      });
+      grid.append(b);
+    };
+    addJump(0, 'Foundations');
+    for (let n = 1; n <= 22; n++) addJump(n, 'Unit ' + n + ' \u00b7 ' + (names[n] || ''));
+    sheet.append(h('div', { class: 'homejump-bar' }, h('h2', { class: 'homejump-title' }, 'Jump to unit'), closeX), grid);
+    const toTop = h('button', { class: 'home-totop', type: 'button', hidden: '', 'aria-label': 'Back to top' }, 'Back to top');
+    scr.append(sheet, toTop);
+
+    let open = false;
+    function hideSheet() {
+      open = false;
+      sheet.hidden = true;
+      jumpBtn.setAttribute('aria-expanded', 'false');
+    }
+    function showSheet() {
+      open = true;
+      sheet.hidden = false;
+      jumpBtn.setAttribute('aria-expanded', 'true');
+      closeX.focus();
+    }
+    jumpBtn.addEventListener('click', () => { if (open) hideSheet(); else showSheet(); });
+    closeX.addEventListener('click', hideSheet);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) hideSheet(); });
+    const onKey = (e) => { if (e.key === 'Escape' && open) { hideSheet(); jumpBtn.focus(); } };
+    document.addEventListener('keydown', onKey);
+
+    let userMoved = false;
+    let quietUntil = 0;
+    const target = lastHomeUnit();
+    function restore() {
+      if (target === null || userMoved || !trail.isConnected) return;
+      const stop = stopForUnit(trail, target);
+      if (!stop) return;
+      quietUntil = Date.now() + 250;
+      scrollHomeToStop(trail, stop, { smooth: false });
+    }
+    trail.addEventListener('ir-trail-laid', restore);
+    requestAnimationFrame(restore);
+    setTimeout(restore, 300);
+
+    let slimTick = 0;
+    function syncChrome() {
+      const port = homeScrollPort(trail);
+      if (!port || !banner.isConnected) return;
+      const y = port.scrollTop || 0;
+      const wasSlim = banner.classList.contains('is-slim');
+      banner.classList.toggle('is-slim', y > 16);
+      if (y > 160) toTop.removeAttribute('hidden');
+      else toTop.setAttribute('hidden', '');
+      const side = scr.querySelector('.homeside');
+      if (side && window.matchMedia('(min-width:1000px)').matches) {
+        side.style.setProperty('--side-top', banner.offsetHeight + 'px');
+      }
+      /* After the bar slims, scroll again so the island stays just under the shorter header. */
+      if (!userMoved && target !== null && banner.classList.contains('is-slim') !== wasSlim) {
+        restore();
+      }
+    }
+    function bindPort() {
+      const port = homeScrollPort(trail);
+      if (!port || port._irHomeJump) return port;
+      port._irHomeJump = true;
+      port.addEventListener('scroll', () => {
+        if (Date.now() < quietUntil) { syncChrome(); return; }
+        userMoved = true;
+        if (slimTick) return;
+        slimTick = requestAnimationFrame(() => { slimTick = 0; syncChrome(); });
+      }, { passive: true });
+      return port;
+    }
+    bindPort();
+    trail.addEventListener('ir-trail-laid', bindPort);
+    window.addEventListener('resize', () => { bindPort(); syncChrome(); });
+    toTop.addEventListener('click', () => {
+      const port = homeScrollPort(trail);
+      if (!port) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && typeof port.scrollTo === 'function') port.scrollTo({ top: 0, behavior: 'smooth' });
+      else port.scrollTop = 0;
+    });
+    syncChrome();
+    window.addEventListener('hashchange', () => { document.removeEventListener('keydown', onKey); }, { once: true });
+  }
+
   /* Standard Home button (house icon + "Home") on the top bar of every unit, lesson, activity and game screen: back to the world map. */
   function homeButton() {
     return h('button', { class: 'back homebtn', type: 'button', 'aria-label': 'Home: the world map', onclick: () => { Snd.stop(); location.hash = '#/home'; } }, icon('home'), h('span', null, 'Home'));
@@ -642,10 +810,18 @@
       }
     });
     const tabs = h('nav', { class: 'hometabs', 'aria-label': 'Places' },
-      aboutDrop, trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
+      trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
       sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
-    /* Nov 6 2026: full-width home feature (approved banyan scene), then About + the hero beside the unit grid */
-    const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(),
+    /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
+    const jumpBtn = h('button', {
+      class: 'homejump-btn',
+      type: 'button',
+      'aria-haspopup': 'dialog',
+      'aria-expanded': 'false',
+      'aria-controls': 'homejump-sheet',
+      'aria-label': 'Jump to unit'
+    }, icon('map'), h('span', { class: 'homejump-full' }, 'Jump to unit'), h('span', { class: 'homejump-short' }, 'Jump'));
+    const banner = h('header', { class: 'hbanner' }, jumpBtn, h('h1', null, 'Island Readers'), kidChip(),
       IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
     function readAloudBtn() {
@@ -674,10 +850,11 @@
         h('div', { class: 'zfhead' }, h('h2', { class: 'zfline' }, 'Learn to read with Zip and Frill'), readAloudBtn()),
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
-    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
+    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
     if (ledgesHome) standOnTrail(grid, hereUnit, null, null, null, null, null);
     else standOnTrail(grid, hereUnit, zipFig, frillFig, zipImg, frillImg, paintIntoScene);
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
+    setupHomeScroll(scr, grid, banner, jumpBtn);
     let layoutHome = function () {};
     const pin = () => {
       if (!side || !scr || !side.isConnected) { window.removeEventListener('resize', layoutHome); return; }
@@ -1065,6 +1242,7 @@
       }
       } catch (err) { /* a late image can retrigger layout; keep the last good pass */ }
       layingLedges = false;
+      try { trail.dispatchEvent(new Event('ir-trail-laid')); } catch (e2) { /* ignore */ }
       if (ledgesAgain) { ledgesAgain = false; placeLedges(); }
     }
     function paintRootBridges(svg, pts, NS) {
@@ -3019,6 +3197,8 @@
     }
     /* Unit 4 now lives at #/u4 (landing) and #/u4/u41, #/u4/u42. The old ng and nk lesson pickers point there. */
     if (window.IR_DATA_U4 && /^#\/(island3|nk)\/?$/.test(hash)) { location.replace('#/u4'); return; }
+    const remembered = unitFromHash(hash);
+    if (remembered !== null) rememberHomeUnit(remembered);
     if (hash === lastRouted && app.childElementCount) return;
     lastRouted = hash;
     modalRoot.innerHTML = '';

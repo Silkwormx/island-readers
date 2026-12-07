@@ -1,14 +1,45 @@
-/* Home sidebar: square tiles (icon on top, short label under it) so every entry fits without scrolling.
+/* Home sidebar: About is a full-width teal bar above the picture.
+   The other entries stay square (icon on top, short label under it) in a tidy grid under the picture.
+   The left column (About, picture, caption and squares) is sized to fit the visible screen.
    Loaded last so it wins over the older stacked-pill rules in styles.css. Home screen only (.skyhome). */
+
+/* About bar, above the home picture. Site teal with cream text. */
+.screen.skyhome .homeside .about-drop{
+  display:block;width:100%;flex:none;margin:0 auto;box-sizing:border-box;position:static;
+}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about{
+  box-sizing:border-box;display:flex!important;flex-direction:row;align-items:center;justify-content:center;
+  width:100%!important;max-width:none!important;flex:none;align-self:stretch;
+  aspect-ratio:auto;height:auto!important;min-height:2.75rem!important;max-height:none!important;
+  margin:0!important;padding:.45rem .85rem!important;gap:.45rem;
+  border:3px solid #085E5C!important;border-radius:1rem;
+  background:#0E7C7C!important;color:#FFF8E7!important;
+  box-shadow:0 3px 0 #085E5C!important;
+  font-family:Andika,sans-serif;font-weight:700;letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;
+}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about:active{transform:translateY(2px);box-shadow:0 1px 0 #085E5C!important}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about:focus-visible{outline:3px solid #2B2540;outline-offset:2px}
+.screen.skyhome .homeside .about-drop.is-open > .hometab.hometile-about,
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about[aria-expanded="true"]{outline:3px solid #2B2540;outline-offset:1px}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-ico,
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-ico .ico{
+  display:flex;align-items:center;justify-content:center;flex:none;width:1.25rem!important;height:1.25rem!important;color:#FFF8E7!important;
+}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-ico svg{width:100%;height:100%}
+.screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-name{
+  display:block;font-size:1.05rem!important;letter-spacing:0;line-height:1.1;color:#FFF8E7;text-align:center;white-space:nowrap;
+}
+
+/* Square tiles under the picture: three equal columns, two rows. No leftover tile. */
 .screen.skyhome .homeside .hometabs{
-  display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;
-  gap:8px;width:100%;margin:0!important;box-sizing:border-box;
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));justify-items:stretch;align-items:stretch;justify-content:center;
+  gap:8px;width:100%;margin:0 auto!important;box-sizing:border-box;
 }
 .screen.skyhome .homeside .hometabs > .sidedrop{display:contents}
 .screen.skyhome .homeside .hometabs .hometab{
   box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
-  flex:0 0 calc((100% - 24px) / 4);width:calc((100% - 24px) / 4)!important;
-  align-self:flex-start;aspect-ratio:1 / 1;height:auto!important;min-height:0!important;max-height:none!important;
+  width:auto!important;max-width:none;min-width:0;justify-self:stretch;
+  aspect-ratio:1 / 1;height:auto!important;min-height:0!important;max-height:none!important;
   margin:0!important;padding:4px 3px!important;gap:5px;
   border:3px solid #C9841A!important;border-radius:1rem;
   background:linear-gradient(180deg,#FFE7B8,#F6C56A)!important;color:#3A2400!important;
@@ -17,20 +48,15 @@
 }
 .screen.skyhome .homeside .hometabs .hometab:active{transform:translateY(2px);box-shadow:0 1px 0 #C9841A!important}
 .screen.skyhome .homeside .hometabs .hometab:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
-.screen.skyhome .homeside .hometabs .hometab.hometile-about{
-  border-color:#7EB8B8!important;background:#E4F6F6!important;color:#085E5C!important;box-shadow:0 3px 0 #7EB8B8!important;
-}
-.screen.skyhome .homeside .hometabs .hometab.hometile-about.is-open,
 .screen.skyhome .homeside .hometabs .hometab[aria-expanded="true"]{outline:3px solid #2B2540;outline-offset:1px}
 .screen.skyhome .homeside .hometabs .hometab-ico,
 .screen.skyhome .homeside .hometabs .hometab-ico .ico{
-  display:flex;align-items:center;justify-content:center;flex:none;width:30px!important;height:30px!important;
+  display:flex;align-items:center;justify-content:center;flex:none;width:clamp(16px, 26%, 30px)!important;height:clamp(16px, 26%, 30px)!important;
 }
 .screen.skyhome .homeside .hometabs .hometab-ico svg{width:100%;height:100%}
-.screen.skyhome .homeside .hometabs .hometab:not(.hometile-about) .hometab-ico{color:#B8530F}
-.screen.skyhome .homeside .hometabs .hometab.hometile-about .hometab-ico{color:#0E7C7C}
+.screen.skyhome .homeside .hometabs .hometab-ico{color:#B8530F}
 .screen.skyhome .homeside .hometabs .hometab-name{
-  display:block;font-size:.84rem!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  display:block;font-size:clamp(.7rem, 2.2vh, .84rem)!important;letter-spacing:0;line-height:1.1;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere;
 }
 
 /* The About and Sight Words panels open over the whole sidebar, then close with the X. */
@@ -42,22 +68,239 @@
 .screen.skyhome .homeside .sidedrop-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:0 12px 12px;font-size:1rem;line-height:1.45}
 .screen.skyhome .homeside .sidedrop-x{width:2.75rem;height:2.75rem}
 
+/* Laptop: fit About, picture, caption and two rows of squares in the visible height.
+   When the window is short, the picture and the squares shrink together and stay the same width.
+   3.85 is 2 square rows plus a 16:9 picture of the same width as those three squares. */
 @media (min-width:1000px){
-  .screen.skyhome .homeside{position:sticky;overflow:hidden!important}
+  .screen.skyhome .homeside{
+    position:sticky;overflow:hidden!important;
+    --home-gap:8px;
+    /* Size the stack for a tall header so tiles do not grow and clip when the bar slims. */
+    --home-room:calc(100vh - 7.6rem - 12px);
+    --home-room:calc(100dvh - 7.6rem - 12px);
+    --home-stack:calc(var(--home-room) - 5.8rem);
+    --home-tile-max:calc((var(--home-stack) - 10px) / 3.85);
+  }
+  .screen.skyhome .homeside .about-drop,
+  .screen.skyhome .homeside .homefeature,
+  .screen.skyhome .homeside .hometabs{
+    width:min(100%, calc(3 * var(--home-tile-max) + 2 * var(--home-gap)))!important;
+    max-width:100%;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%;max-width:100%;flex:none}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    display:block;width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:none!important;object-fit:contain!important;object-position:center top!important;
+  }
+  .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--home-gap)}
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
   .screen.skyhome .homeside .sidedrop-panel{position:absolute;inset:0}
   .screen.skyhome .homeside:has(.sidedrop.is-open){overflow:hidden!important}
 }
+
+/* Tablet: six equal squares in one row under the picture. Shrink the picture first if the window is short. */
+@media (min-width:600px) and (max-width:999px){
+  .screen.skyhome .homeside,
+  .screen.skyhome .homepanel{
+    --home-gap:8px;
+    --home-room:calc(100vh - 5.4rem);
+    --home-room:calc(100dvh - 5.4rem);
+    --home-stack:calc(var(--home-room) - 5.2rem);
+    --home-tile-max:min(7.5rem, calc((var(--home-stack) - 16px) * 0.22));
+  }
+  .screen.skyhome .homeside .hometabs{
+    grid-template-columns:repeat(6, minmax(0, 1fr));gap:var(--home-gap);
+    width:100%;
+  }
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:calc(var(--home-stack) - var(--home-tile-max) - var(--home-gap))!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
+
 @media (max-width:999px){
   .screen.skyhome .homeside .hometabs{gap:6px}
-  .screen.skyhome .homeside .hometabs .hometab{
-    flex:0 0 calc((100% - 18px) / 4);width:calc((100% - 18px) / 4)!important;gap:3px;border-width:3px!important;border-radius:.9rem;
-  }
-  .screen.skyhome .homeside .hometabs .hometab-ico,
-  .screen.skyhome .homeside .hometabs .hometab-ico .ico{width:26px!important;height:26px!important}
-  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.8rem!important}
+  .screen.skyhome .homeside .hometabs .hometab{gap:3px;border-width:3px!important;border-radius:.9rem}
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:clamp(.68rem, 2.4vh, .8rem)!important}
+  .screen.skyhome .homeside .about-drop > .hometab.hometile-about{min-height:2.6rem!important;padding:.4rem .75rem!important;border-radius:.9rem}
+  .screen.skyhome .homeside .about-drop > .hometab.hometile-about .hometab-name{font-size:1rem!important}
   /* Phone: the panels open as a sheet at the bottom of the screen. */
   .screen.skyhome .homeside .sidedrop-panel{position:fixed;left:.6rem;right:.6rem;bottom:.6rem;top:auto;max-height:82vh;max-height:82dvh;z-index:60}
 }
+
+/* Phone: fit the title plus the About, picture and squares card on the first screen. */
+@media (max-width:599px){
+  .screen.skyhome .homeside,
+  .screen.skyhome .homepanel{
+    --home-gap:6px;
+    --home-room:calc(100vh - 5.3rem);
+    --home-room:calc(100dvh - 5.3rem);
+    --home-stack:calc(var(--home-room) - 5.4rem);
+    --home-tile-max:calc((var(--home-stack) - 10px) / 3.85);
+  }
+  .screen.skyhome .homeside .about-drop,
+  .screen.skyhome .homeside .homefeature,
+  .screen.skyhome .homeside .hometabs{
+    width:min(100%, calc(3 * var(--home-tile-max) + 2 * var(--home-gap)))!important;
+    max-width:100%;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .screen.skyhome .homeside .hometabs{grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--home-gap)}
+  .screen.skyhome .homeside .hometabs .hometab{max-height:var(--home-tile-max)!important}
+  .screen.skyhome .homeside .homefeature .zfpics{width:100%;max-width:100%}
+  .screen.skyhome .homeside .homefeature .homeart,
+  .screen.skyhome .homeside .homefeature .zfpics img.homeart{
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
 @media (max-width:340px){
-  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.74rem!important}
+  .screen.skyhome .homeside .hometabs .hometab-name{font-size:.7rem!important}
+}
+
+/* Sticky slim home header, Jump to unit, and Back to top.
+   Jump, the title, and the gear sit in one grid row so they never overlap the title or the About bar. */
+.screen.skyhome .mwrap > .hbanner,
+.screen.skyhome.ledges .mwrap > .hbanner{
+  position:sticky!important;top:0;z-index:50;
+  background:#FFF8E7!important;
+  box-sizing:border-box;
+  display:grid!important;
+  grid-template-columns:auto minmax(0, 1fr) auto;
+  align-items:center;
+  gap:.35rem .5rem;
+  padding:.5rem .55rem .4rem!important;
+}
+.screen.skyhome .homejump-btn{
+  box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+  position:relative;left:auto;top:auto;transform:none;
+  justify-self:start;z-index:5;
+  min-height:2.75rem;padding:.28rem .7rem;
+  border:3px solid #7A5430;border-radius:999px;
+  background:#FFF8E7;color:#2B2540;box-shadow:0 3px 0 #7A5430;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.92rem;line-height:1.1;
+  white-space:nowrap;cursor:pointer;
+}
+.screen.skyhome .homejump-btn .ico{width:1.15rem;height:1.15rem;flex:none}
+.screen.skyhome .homejump-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5430}
+.screen.skyhome .homejump-btn:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .homejump-short{display:none}
+.screen.skyhome .mwrap > .hbanner h1,
+.screen.skyhome.ledges .mwrap > .hbanner h1{
+  flex:none!important;width:auto;max-width:100%;min-width:0;
+  justify-self:center;grid-column:2;
+  font-size:clamp(1.45rem, 3.2vw, 2.2rem)!important;
+  white-space:nowrap;
+}
+.screen.skyhome .mwrap > .hbanner .grownwrap,
+.screen.skyhome.ledges .mwrap > .hbanner .grownwrap{
+  position:static!important;top:auto!important;right:auto!important;
+  transform:none!important;margin:0!important;
+  justify-self:end;grid-column:3;
+}
+.screen.skyhome .homejump-btn{grid-column:1}
+@media (max-width:520px){
+  .screen.skyhome .homejump-full{display:none}
+  .screen.skyhome .homejump-short{display:inline}
+  .screen.skyhome .homejump-btn{min-width:2.75rem;padding:.28rem .55rem;font-size:.88rem}
+}
+/* Once the map is scrolled, the header shrinks so more of the trail stays in view. */
+.screen.skyhome .mwrap > .hbanner.is-slim{
+  padding-top:.28rem!important;padding-bottom:.28rem!important;
+  box-shadow:0 2px 10px rgba(70,46,20,.14);
+}
+.screen.skyhome .mwrap > .hbanner.is-slim h1{
+  font-size:1.2rem!important;line-height:1.1!important;
+}
+.screen.skyhome .mwrap > .hbanner.is-slim h1::after{display:none}
+.screen.skyhome .mwrap > .hbanner.is-slim .homejump-btn{
+  min-height:2.4rem;padding:.18rem .62rem;font-size:.86rem;box-shadow:0 2px 0 #7A5430;
+}
+.screen.skyhome .mwrap > .hbanner.is-slim .grownwrap{
+  min-height:0;padding:.18rem .42rem .18rem .36rem!important;
+  width:auto!important;height:auto!important;
+}
+.screen.skyhome .mwrap > .hbanner.is-slim .grownlab{font-size:.72rem!important}
+@media (max-width:999px){
+  .screen.skyhome.ledges .mwrap > .hbanner{
+    padding:.32rem .4rem .28rem!important;
+  }
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim{
+    padding:.2rem .35rem!important;
+  }
+  .screen.skyhome.ledges .mwrap > .hbanner h1{font-size:1.22rem!important}
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim h1{font-size:1.08rem!important}
+  .screen.skyhome.ledges .mwrap > .hbanner .grownwrap{
+    width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;gap:0;
+  }
+  .screen.skyhome.ledges .mwrap > .hbanner.is-slim .grownwrap{
+    width:38px;height:38px;min-width:38px;
+  }
+}
+.screen.skyhome .homejump-sheet{
+  position:fixed;left:.6rem;right:.6rem;z-index:70;
+  top:3.8rem;max-height:calc(100vh - 4.6rem);max-height:calc(100dvh - 4.6rem);
+  overflow:auto;box-sizing:border-box;
+  background:#FFFDF8;border:3px solid #7A5430;border-radius:1.15rem;
+  box-shadow:0 10px 28px rgba(70,46,20,.24);
+  padding:.4rem .7rem .85rem;
+  font-family:Andika,sans-serif;
+  -webkit-overflow-scrolling:touch;
+}
+@media (min-width:1000px){
+  .screen.skyhome .homejump-sheet{top:4.4rem;max-height:calc(100vh - 5.2rem);max-height:calc(100dvh - 5.2rem)}
+}
+.screen.skyhome .homejump-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .45rem}
+.screen.skyhome .homejump-title{margin:0;font-size:1.15rem;font-weight:700;color:#2B2540;font-family:Andika,sans-serif}
+.screen.skyhome .homejump-x{
+  flex:none;width:2.75rem;height:2.75rem;border:3px solid #7A5430;border-radius:50%;
+  background:#FFF8E7;color:#2B2540;box-shadow:0 2px 0 #7A5430;cursor:pointer;
+}
+.screen.skyhome .homejump-x:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .homejump-grid{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.4rem;
+}
+@media (min-width:700px){
+  .screen.skyhome .homejump-grid{grid-template-columns:repeat(3, minmax(0, 1fr));gap:.45rem}
+  .screen.skyhome .homejump-sheet{left:auto;right:.8rem;width:min(42rem, calc(100vw - 1.6rem))}
+}
+.screen.skyhome .homejump-item{
+  box-sizing:border-box;min-height:3.2rem;padding:.4rem .55rem;
+  border:3px solid #C9841A;border-radius:.9rem;
+  background:linear-gradient(180deg,#FFFDF8,#FFF3D6);color:#2B2540;
+  box-shadow:0 2px 0 #C9841A;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.95rem;line-height:1.15;
+  text-align:left;cursor:pointer;
+}
+.screen.skyhome .homejump-item:active{transform:translateY(2px);box-shadow:0 0 0 #C9841A}
+.screen.skyhome .homejump-item:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .home-totop{
+  position:fixed;right:.7rem;bottom:calc(.8rem + env(safe-area-inset-bottom, 0px));z-index:45;
+  min-height:2.75rem;padding:.35rem .8rem;
+  border:3px solid #7A5430;border-radius:999px;
+  background:#FFF8E7;color:#2B2540;box-shadow:0 3px 0 #7A5430;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.92rem;line-height:1.1;
+  cursor:pointer;
+}
+.screen.skyhome .home-totop[hidden]{display:none!important}
+.screen.skyhome .home-totop:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5430}
+.screen.skyhome .home-totop:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .skystop.is-jump,
+.screen.skyhome .skystop.is-jump .skylbl{
+  outline:4px solid #F28C00;outline-offset:3px;
+}
+.screen.skyhome .skystop{scroll-margin-top:6.25rem}
+@media (prefers-reduced-motion:reduce){
+  .screen.skyhome .homejump-item,
+  .screen.skyhome .homejump-btn,
+  .screen.skyhome .home-totop{transition:none}
 }
