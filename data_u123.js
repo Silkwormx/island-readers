@@ -262,7 +262,9 @@ window.IR_DATA_U123 = {
       "at",
       "a",
       "mat."
-     ]
+     ],
+     "blank": "mat",
+     "distractors": ["map", "fan"]
     }
    ],
    "rhyme": [

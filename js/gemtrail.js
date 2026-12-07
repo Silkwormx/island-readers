@@ -1184,15 +1184,193 @@
     return set;
   }
   function isNameWord(L, w) { return !!nameSet(L)[String(w).toLowerCase()]; }
-  /* Fill-in-the-blank choices: the answer plus two real, plain words (no character names, no new heart words). */
+  /* Function words are never fill distractors. */
+  const FILL_SKIP = ['the','a','an','and','or','to','of','is','was','are','am','i','me','my','we','he','she','it','in','on','at','for','with','from','into','that','this','then','them','they','you','your','but','not','as','if','so','do','did','does','be','been','have','has','had','will','can','could','would','should','up','out','off','all','just','how','who','what','when','where','why','yes','no','ok'];
+  const FILL_VERBS = { tap:1, taps:1, tapped:1, tapping:1, sit:1, sits:1, sat:1, sitting:1, pat:1, pats:1, mop:1, mops:1, hug:1, hugs:1, fan:1, fans:1, sip:1, sips:1, run:1, runs:1, ran:1, hop:1, hops:1, jump:1, jumps:1, swim:1, swims:1, swam:1, nap:1, naps:1, napping:1, get:1, gets:1, got:1, put:1, puts:1, set:1, sets:1, let:1, mix:1, mixes:1, jog:1, jogs:1, zip:1, zips:1, zap:1, zigzag:1, zigzags:1, lift:1, lifts:1, land:1, lands:1, hug:1, rub:1, rubs:1, tug:1, tugs:1, dig:1, digs:1, digging:1, clap:1, claps:1, clapping:1, slip:1, slips:1, flip:1, grip:1, grab:1, drip:1, drop:1, drops:1, stop:1, spin:1, snap:1, snip:1, skip:1, sniff:1, plug:1, swim:1, wish:1, chop:1, chat:1, shut:1, pick:1, kick:1, pack:1, went:1, camp:1, jump:1, melt:1, felt:1, shop:1, mash:1, chip:1, whip:1, grab:1, grin:1, trim:1, trip:1, crop:1, prop:1, weigh:1, neigh:1, blew:1, drew:1, flew:1, chew:1, threw:1, thought:1, bought:1, cough:1, wrap:1, write:1, knock:1, know:1, knew:1, climb:1, gnaw:1, built:1, hop:1, hopping:1, running:1, clapped:1, stopped:1, bake:1, baking:1, smile:1, smiling:1, ride:1, riding:1, wave:1, waving:1, skate:1, skating:1, dive:1, diving:1, slide:1, sliding:1, hike:1, hiking:1, hope:1, hoping:1, cried:1, carried:1, unzip:1, unzipped:1, unlock:1, unwrap:1, unwrapped:1, disappear:1, disappeared:1, rebuild:1, refill:1, refilled:1, repaint:1, repainted:1, rewrite:1, retie:1, reheat:1, preheat:1, preview:1, found:1, hung:1, came:1, gave:1, kept:1, held:1, left:1, saw:1, tied:1, wrecked:1, hid:1, hid:1, spun:1, danced:1, dance:1, point:1, shout:1, howl:1, join:1, spoil:1, boil:1 };
+  const FILL_INTRANS = { sit:1, sits:1, sat:1, nap:1, naps:1, run:1, runs:1, ran:1, hop:1, hops:1, jump:1, jumps:1, swim:1, swims:1, swam:1, jog:1, jogs:1, grin:1, smiled:1, smiling:1, smile:1, wave:1, waving:1, flew:1, fly:1, came:1, went:1, sitting:1, hopping:1, running:1, napping:1, sliding:1, skating:1, hiking:1, diving:1, riding:1 };
+  const FILL_NOUNS = { mat:1, mats:1, map:1, man:1, pan:1, fan:1, nap:1, pin:1, pit:1, tin:1, fin:1, pot:1, mop:1, cat:1, cap:1, cup:1, sun:1, mud:1, cot:1, pup:1, top:1, bed:1, bag:1, bug:1, pig:1, dog:1, pen:1, bat:1, mug:1, egg:1, hat:1, hen:1, rat:1, rug:1, log:1, leg:1, lid:1, web:1, hut:1, wig:1, wind:1, jam:1, jams:1, jet:1, jug:1, yam:1, yak:1, fox:1, ox:1, box:1, quilt:1, van:1, vet:1, vest:1, hill:1, sip:1, sap:1, pat:1, tan:1, cop:1, tip:1, sit:1, bus:1, gum:1, bud:1, tub:1, pet:1, men:1, net:1, nut:1, bell:1, doll:1, mill:1, moss:1, pill:1, flag:1, clip:1, plug:1, slug:1, plum:1, sled:1, lamp:1, plan:1, lap:1, lip:1, lot:1, lug:1, crab:1, drum:1, frog:1, dress:1, brim:1, crib:1, cab:1, rib:1, rim:1, step:1, stem:1, skin:1, scab:1, tent:1, pond:1, camp:1, nest:1, mask:1, desk:1, belt:1, gift:1, raft:1, bun:1, ship:1, shop:1, shed:1, fish:1, dish:1, cash:1, chip:1, chips:1, chin:1, moth:1, path:1, bath:1, math:1, shell:1, duck:1, sock:1, rock:1, neck:1, sack:1, pack:1, deck:1, tick:1, clock:1, kit:1, hip:1, den:1, lamp:1, sand:1, hand:1, land:1, band:1, coin:1, soil:1, boy:1, toy:1, oil:1, boat:1, cloud:1, house:1, mouse:1, mouth:1, couch:1, pot:1, cow:1, owl:1, clown:1, crown:1, flower:1, gown:1, town:1, oak:1, street:1, sleigh:1, freight:1, vein:1, veil:1, crate:1, stew:1, dew:1, plants:1, bird:1, dough:1, cough:1, bough:1, path:1, ice:1, face:1, place:1, mice:1, prince:1, rice:1, gem:1, cage:1, page:1, stage:1, giant:1, knot:1, knee:1, knife:1, wrist:1, wren:1, wrap:1, lamb:1, comb:1, thumb:1, sign:1, gnat:1, gnome:1, ghost:1, crumb:1, limb:1, gate:1, tower:1, crab:1, laugh:1, gull:1, dock:1, hat:1, cake:1, stone:1, flags:1, buckets:1, satchel:1, snack:1, lock:1, box:1, potion:1, station:1, lotion:1, fraction:1, vacation:1, direction:1, collection:1, invention:1, reflection:1, construction:1, action:1, motion:1, picture:1, creature:1, capture:1, mixture:1, vulture:1, furniture:1, sculpture:1, pasture:1, puncture:1, adventure:1, fixture:1, nature:1, equipment:1, payment:1, shipment:1, movement:1, pavement:1, basement:1, treatment:1, excitement:1, agreement:1, amazement:1, thread:1, bread:1, head:1, feather:1, sweater:1, breakfast:1, point:1, noise:1, shout:1, couch:1, house:1 };
+  /* Things a child can be in. Vessels are close to each other (pit/pan/pot) and must not be paired as "also possible" answers. */
+  const FILL_VESSELS = { pit:1, pot:1, pan:1, tin:1, can:1, cup:1, box:1, bag:1, tub:1, mug:1, jug:1, cot:1, nest:1, net:1, pen:1, sack:1 };
+  const FILL_IN_PLACES = { pit:1, pot:1, pan:1, tin:1, can:1, cup:1, box:1, bag:1, bed:1, van:1, hut:1, tent:1, den:1, tub:1, cot:1, mug:1, jug:1, nest:1, net:1, pen:1, mud:1, house:1, cage:1, shop:1, shed:1, bus:1, boat:1, sack:1, basement:1, station:1 };
+  const FILL_ON_PLACES = { mat:1, rug:1, log:1, lid:1, cot:1, bed:1, rock:1, sand:1, desk:1, hill:1, path:1, dock:1, pot:1, pan:1, mop:1, plum:1, sled:1, drum:1, step:1, mask:1, quilt:1, couch:1, ice:1, stage:1, pavement:1, mat:1, log:1 };
+  const FILL_AT_PLACES = { mat:1, map:1, desk:1, dock:1, shop:1, shed:1, tent:1, hill:1, rock:1, sand:1, bed:1, path:1, station:1 };
+  function fillPos(w) {
+    w = String(w).toLowerCase();
+    const v = !!FILL_VERBS[w], n = !!FILL_NOUNS[w];
+    if (v && n) return 'both';
+    if (v) return 'verb';
+    if (FILL_ADJS && FILL_ADJS[w]) return 'adj';
+    if (n) return 'noun';
+    if (/(ing|ed)$/.test(w)) return 'verb';
+    if (/(ly|est|er)$/.test(w)) return 'adj';
+    if (/(tion|ture|ment|ness)$/.test(w)) return 'noun';
+    return 'unknown';
+  }
+  const FILL_ADJS = { big:1, red:1, hot:1, sad:1, mad:1, fat:1, glad:1, glum:1, grim:1, snug:1, best:1, wet:1, new:1, old:1, huge:1, nice:1, tall:1, taller:1, tallest:1, fast:1, faster:1, fastest:1, long:1, longer:1, longest:1, small:1, smaller:1, smallest:1, loud:1, louder:1, loudest:1, cold:1, colder:1, coldest:1, dark:1, darker:1, soft:1, softer:1, softest:1, quick:1, quickly:1, slow:1, slowly:1, softly:1, loudly:1, helpful:1, careful:1, playful:1, thankful:1, sad:1, sadly:1, cheerful:1, cute:1, cutest:1, happy:1, happiest:1, funny:1, funniest:1, tiny:1, tiniest:1, muddy:1, muddier:1, brown:1, black:1, tin:1 };
+  function fillFrame(item) {
+    const b = String(item.before || '').trim().toLowerCase();
+    const a = String(item.after || '').replace(/[^a-z ]/g, ' ').trim();
+    if (/\bin\s+the$/.test(b)) return 'in-the';
+    if (/\b(in|into)\s+(a|an)$/.test(b)) return 'in-a';
+    if (/\bon\s+(a|an|the)$/.test(b)) return 'on-place';
+    if (/\bat\s+(a|an|the)$/.test(b)) return 'at-place';
+    if (/\b(a|an|the)$/.test(b)) return 'noun';
+    const bw = b ? b.split(/\s+/) : [];
+    if (bw.length <= 1 && !a) return 'verb-intrans';
+    if (bw.length <= 2 && a) return fillPos(item.answer) === 'noun' ? 'noun' : 'verb-trans';
+    const p = fillPos(item.answer);
+    if (p === 'verb') return a ? 'verb-trans' : 'verb-intrans';
+    if (p === 'adj') return 'adj';
+    return 'noun';
+  }
+  function sentenceHas(item, w) {
+    const all = (String(item.before || '') + ' ' + String(item.after || '')).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/);
+    return all.indexOf(String(w).toLowerCase()) >= 0;
+  }
+  /* Earlier lessons in the same course (Foundations stays in Foundations; Units 1-22 stack). Those words are already taught, so they are legal distractors. */
+  function reviewLessons(L) {
+    const out = [];
+    if (L.unit === 0) {
+      const ls = lessonsIn(0);
+      for (let i = 0; i < ls.length; i++) { out.push(ls[i]); if (ls[i].key === L.key) break; }
+      return out;
+    }
+    for (let u = 1; u <= L.unit; u++) {
+      const ls = lessonsIn(u);
+      for (let i = 0; i < ls.length; i++) {
+        out.push(ls[i]);
+        if (ls[i].key === L.key) return out;
+      }
+    }
+    return out;
+  }
+  function reviewWords(L) {
+    const set = {};
+    reviewLessons(L).forEach((x) => {
+      (x.bellWords || []).forEach((w) => {
+        const s = String(w).toLowerCase();
+        if (!s || FILL_SKIP.indexOf(s) >= 0) return;
+        if (isNameWord(L, s) || isNameWord(x, s)) return;
+        set[s] = 1;
+      });
+    });
+    (L.newWords || []).forEach((w) => { delete set[String(w).toLowerCase()]; });
+    delete set[String(L && L.key ? '' : '')];
+    return Object.keys(set);
+  }
+  function sameNumber(answer, w, before) {
+    const b = String(before || '').trim().toLowerCase();
+    const a = String(answer || '');
+    const x = String(w || '');
+    const ansPl = /s$/.test(a) && !/ss$/.test(a) && !/us$/.test(a);
+    const wPl = /s$/.test(x) && !/ss$/.test(x) && !/us$/.test(x);
+    if (/\b(a|an)$/.test(b) && wPl) return false;
+    if (ansPl !== wPl) return false;
+    return true;
+  }
+  function sameVerbShape(answer, w) {
+    const a = String(answer || ''), x = String(w || '');
+    const end = (s) => /ing$/.test(s) ? 'ing' : /ed$/.test(s) ? 'ed' : /s$/.test(s) ? 's' : 'plain';
+    return end(a) === end(x);
+  }
+  const FILL_SIP = { sip:1, sips:1, chew:1, chews:1, drank:1, drink:1 };
+  function fillScore(item, w, L) {
+    w = String(w).toLowerCase();
+    if (!w || w === item.answer) return -1000;
+    if (FILL_SKIP.indexOf(w) >= 0) return -1000;
+    if (sentenceHas(item, w)) return -800;
+    const frame = fillFrame(item);
+    const pos = fillPos(w);
+    let s = 0;
+    if (frame === 'in-a' || frame === 'in-the') {
+      if (FILL_IN_PLACES[w] || FILL_VESSELS[w]) s += 60;
+      else if (pos === 'noun' || pos === 'both') s += 5;
+      else s -= 80;
+      if (frame === 'in-a' && (w === 'sun' || w === 'mud' || w === 'sand')) s -= 50;
+      if (FILL_VESSELS[item.answer] && FILL_VESSELS[w] && w !== item.answer) s -= 70;
+    } else if (frame === 'on-place') {
+      if (FILL_ON_PLACES[w]) s += 60;
+      else if (pos === 'noun' || pos === 'both') s += 15;
+      else s -= 80;
+    } else if (frame === 'at-place') {
+      if (FILL_AT_PLACES[w]) s += 70;
+      else if (pos === 'noun' || pos === 'both') s += 0;
+      else s -= 80;
+    } else if (frame === 'noun') {
+      if (pos === 'noun' || pos === 'both') s += 50;
+      else if (pos === 'unknown') s += 10;
+      else s -= 80;
+      if (FILL_VESSELS[item.answer] && FILL_VESSELS[w]) s -= 40;
+    } else if (frame === 'verb-trans') {
+      if ((pos === 'verb' || pos === 'both') && !FILL_INTRANS[w]) s += 60;
+      else if (pos === 'verb' || pos === 'both') s -= 40;
+      else s -= 80;
+    } else if (frame === 'verb-intrans') {
+      if (pos === 'verb' || pos === 'both' || FILL_INTRANS[w]) s += 60;
+      else s -= 80;
+    } else if (frame === 'adj') {
+      if (pos === 'adj') s += 60;
+      else s -= 40;
+    } else {
+      if (pos === fillPos(item.answer) || pos === 'both' || fillPos(item.answer) === 'both') s += 30;
+    }
+    if (picSrc(w) && PIC_SKIP.indexOf(w) < 0) s += 8;
+    if (!sameNumber(item.answer, w, item.before)) s -= 35;
+    if ((frame === 'verb-trans' || frame === 'verb-intrans' || frame === 'verb') && !sameVerbShape(item.answer, w)) s -= 25;
+    if (FILL_SIP[w] && !/\b(milk|jam|sip|tea|pop|soda|stew|soup)\b/i.test(String(item.after || '') + ' ' + String(item.before || '') + ' ' + String(item.text || ''))) s -= 50;
+    /* Prefer words from this lesson, then recent ones, so early words like "mat" do not win every tie. */
+    if (L) {
+      const rec = reviewLessons(L);
+      const here = rec.length - 1;
+      let src = -1;
+      for (let i = rec.length - 1; i >= 0; i--) {
+        const bw = (rec[i].bellWords || []).map((z) => String(z).toLowerCase());
+        if (bw.indexOf(w) >= 0) { src = i; break; }
+      }
+      if (src === here) s += 22;
+      else if (src >= 0) s += Math.max(0, 12 - (here - src));
+    }
+    return s;
+  }
+  function pinnedFor(L, item) {
+    const fromSent = (item.distractors || []).map((w) => String(w).toLowerCase()).filter((w) => w && w !== item.answer);
+    if (fromSent.length >= 2) return fromSent.slice(0, 2);
+    const tab = (typeof window !== 'undefined' && window.IR_FILL_DISTRACTORS) || {};
+    const hit = tab[L.key + '::' + item.text] || tab[item.text];
+    if (hit && hit.length >= 2) return hit.map((w) => String(w).toLowerCase()).filter((w) => w !== item.answer).slice(0, 2);
+    return [];
+  }
+  function pickFillDistractors(L, item, n) {
+    n = n || 2;
+    const pinned = pinnedFor(L, item);
+    if (pinned.length >= n) return pinned.slice(0, n);
+    const need = n - pinned.length;
+    const used = {};
+    pinned.forEach((w) => { used[w] = 1; });
+    used[item.answer] = 1;
+    const pool = reviewWords(L).filter((w) => !used[w] && !isNameWord(L, w));
+    const ranked = pool.map((w) => ({ w: w, s: fillScore(item, w, L) })).sort((a, b) => b.s - a.s);
+    const good = ranked.filter((x) => x.s >= 20);
+    const pick = [];
+    const take = (list) => {
+      list.forEach((x) => {
+        if (pick.length >= need) return;
+        if (used[x.w]) return;
+        used[x.w] = 1;
+        pick.push(x.w);
+      });
+    };
+    take(good);
+    if (pick.length < need) take(ranked.filter((x) => x.s >= 0));
+    if (pick.length < need) take(ranked);
+    return pinned.concat(pick).slice(0, n);
+  }
+  /* Fill-in-the-blank choices: the answer plus two real words. Wrong choices should still make a
+     readable sentence that is obviously not the picture or the story (no names, no new heart words,
+     and not a second answer that could also fit). Prefer hand-picked distractors when they are set. */
   function fillItems(L) {
     return L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => {
-      const ok = (w) => w !== x.answer && !isNameWord(L, w) && (L.unit !== 0 || (L.newWords || []).indexOf(w) < 0);
-      let pool = realWords(L).filter(ok).filter((w, i, a) => a.indexOf(w) === i);
-      /* Other words with art of their own fit a pictured blank best (nouns for a noun). */
-      const pictured = pool.filter((w) => picSrc(w) && PIC_SKIP.indexOf(w) < 0);
-      if (pictured.length >= 2 && picSrc(x.answer)) pool = pictured;
-      return Object.assign(x, { choices: shuffle([x.answer].concat(shuffle(pool).slice(0, 2))) });
+      return Object.assign(x, { choices: shuffle([x.answer].concat(pickFillDistractors(L, x, 2))) });
     });
   }
   function fishQ(L) {
@@ -1244,7 +1422,7 @@
     const before = words.slice(0, at).join(' ');
     const after = words.slice(at + 1).join(' ');
     const punct = words[at].replace(/[A-Za-z]/g, '');
-    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim(), img: s.img || sentPic(L, s.text, answer) };
+    return { answer: answer, shown: bare, before: before, after: after, punct: punct, text: s.text, say: (before + ' blank ' + after).trim(), img: s.img || sentPic(L, s.text, answer), distractors: s.distractors };
   }
   /* A picture for any practice sentence that is not a story page: the blank word's own art if it has some,
      else the art of the first plain noun in the sentence, else a character (Zip, Frill, Sam). Words such as "can" or "not"
@@ -3187,6 +3365,10 @@
     picSrc: picSrc,
     fillItems: fillItems,
     isNameWord: isNameWord,
+    pickFillDistractors: pickFillDistractors,
+    reviewWords: reviewWords,
+    fillScore: fillScore,
+    fillFrame: fillFrame,
     /* Unit 0 (Foundations) is not a numbered unit: the Library and Practice pickers do not list it. */
     themes: Object.keys(THEMES).filter((k) => k !== '0').reduce((o, k) => { o[k] = THEMES[k]; return o; }, {}),
     stops: STOPS,

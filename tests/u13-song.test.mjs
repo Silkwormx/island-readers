@@ -28,7 +28,7 @@ test('lesson 1.3 song is uncut, uses /e/ and /u/, and has a where-game', () => {
   assert.match(gt, /word: 'mud'/);
   assert.match(gt, /Where is the short e sound, as in bed\?/);
   assert.match(gt, /Where is the short u sound, as in mud\?/);
-  assert.match(sw, /const CACHE = 'ir-20261207ov2'/);
+  assert.match(sw, /const CACHE = 'ir-20261207pub2'/);
   assert.match(sw, /u1_short_e_u\.mp3/);
   const song = fs.readFileSync(new URL('../audio/songs/u1_short_e_u.mp3', import.meta.url));
   assert.ok(song.length > 900000, 'full uncut song should be the new file');

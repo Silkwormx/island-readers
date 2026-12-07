@@ -212,7 +212,7 @@ body:not(.teach) .u11t-rec{display:none}
 
 /* Sentences */
 .u11t-sent{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.33em;row-gap:.15em;gap:.15em .33em;font:700 clamp(1.25rem,4.5vw,1.9rem)/1.2 Andika,sans-serif}
-.u11t-blank{min-width:3.2rem;border-bottom:4px solid #C95A10;display:inline-block}
+.u11t-blank{min-width:4.2em;width:4.2em;flex:0 0 auto;border-bottom:4px solid #C95A10;display:inline-block;box-sizing:content-box}
 
 /* Books and library */
 .u11t-book{width:min(100%,34rem);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center}
@@ -814,4 +814,30 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 @media (min-width:1100px){
   .gt-stopmark{height:2.35rem;font-size:.92rem;padding:0 .7rem 0 .55rem}
   .gt-stopdot{width:.48rem;height:.48rem}
+}
+
+/* Dec 7: Unit 1.1 Picture and sentence at 1280x560 was tight: "Tap mat" sat on the
+   choice buttons, and the blank shrank to a short dash. Shrink the picture first,
+   keep a clear gap above the status and the step line, and keep the underline wide. */
+@media (max-height:600px) and (min-width:700px){
+  .u11trail[data-view="picsent"] .u11t-card.u11t-picsent,
+  .u11trail[data-view="fill"] .u11t-card.u11t-picsent{
+    gap:.22rem;padding-top:.1rem;padding-bottom:.15rem;justify-content:flex-start
+  }
+  .u11trail[data-view="picsent"] .u11t-pic.u11t-bigpic,
+  .u11trail[data-view="fill"] .u11t-pic.u11t-bigpic{
+    flex:0 1 auto!important;min-height:4.5rem!important;max-height:min(24vh,11rem)!important
+  }
+  .u11trail[data-view="picsent"] .u11t-choice,
+  .u11trail[data-view="fill"] .u11t-picsent .u11t-choice{
+    min-height:3.4rem!important;padding:.2rem .5rem 1.85rem!important;font-size:clamp(1.35rem,3.2vh,1.85rem)!important
+  }
+  .u11trail[data-view="picsent"] .u11t-status,
+  .u11trail[data-view="fill"] .u11t-status{
+    flex:0 0 auto;margin-top:.35rem!important;padding-top:.1rem;min-height:1.35rem;line-height:1.25
+  }
+  .u11trail[data-view="picsent"] .u11t-stage,
+  .u11trail[data-view="fill"] .u11t-stage{padding-bottom:.15rem}
+  .u11trail[data-view="picsent"] .u11t-sent,
+  .u11trail[data-view="fill"] .u11t-sent{font-size:clamp(1.2rem,3.4vh,1.7rem)}
 }

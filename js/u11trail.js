@@ -115,7 +115,7 @@
       ],
       ask: [
         { q: 'What does Sam tap?', line: 'I tap a map.', who: 'img/u11-sam-hello.jpg', choices: ['map', 'mat', 'man'], answer: 'map' },
-        { q: 'What does Sam sit on?', line: 'Sam sat at a mat.', who: 'img/u11-sam-hello.jpg', choices: ['mat', 'pan', 'fan'], answer: 'mat' }
+        { q: 'What does Sam sit on?', line: 'Sam sat at a mat.', who: 'img/u11-sam-hello.jpg', choices: ['mat', 'map', 'fan'], answer: 'mat' }
       ]
     },
     {
@@ -132,7 +132,7 @@
       ],
       ask: [
         { q: 'What does Pam tap?', line: 'I tap a fan.', who: 'img/u11-pam-hello.jpg', choices: ['fan', 'pan', 'map'], answer: 'fan' },
-        { q: 'What does Pam sit on?', line: 'Pam sat at a mat.', who: 'img/u11-pam-hello.jpg', choices: ['mat', 'pan', 'map'], answer: 'mat' }
+        { q: 'What does Pam sit on?', line: 'Pam sat at a mat.', who: 'img/u11-pam-hello.jpg', choices: ['mat', 'map', 'fan'], answer: 'mat' }
       ]
     },
     {
@@ -157,25 +157,25 @@
     satchel: {
       title: 'Pack the satchel', scene: 'satchel', done: 'Packed.',
       steps: [
-        { line: 'I tap a', blank: true, pic: 'map', say: 'I tap a blank', full: 'I tap a map.', choices: ['map', 'man', 'nap'], answer: 'map', part: 'map' },
-        { line: 'I tap a', blank: true, pic: 'fan', say: 'I tap a blank', full: 'I tap a fan.', choices: ['fan', 'pan', 'pat'], answer: 'fan', part: 'fan' },
-        { line: 'I tap a', blank: true, pic: 'mat', say: 'I tap a blank', full: 'I tap a mat.', choices: ['mat', 'map', 'man'], answer: 'mat', part: 'mat' }
+        { line: 'I tap a', blank: true, pic: 'map', say: 'I tap a blank', full: 'I tap a map.', choices: ['map', 'mat', 'fan'], answer: 'map', part: 'map' },
+        { line: 'I tap a', blank: true, pic: 'fan', say: 'I tap a blank', full: 'I tap a fan.', choices: ['fan', 'pan', 'map'], answer: 'fan', part: 'fan' },
+        { line: 'I tap a', blank: true, pic: 'mat', say: 'I tap a blank', full: 'I tap a mat.', choices: ['mat', 'map', 'fan'], answer: 'mat', part: 'mat' }
       ]
     },
     raft: {
       title: 'Build a raft', scene: 'raft', done: 'The raft is set.',
       steps: [
-        { line: 'A man sat at a', blank: true, say: 'A man sat at a blank', choices: ['mat', 'map', 'nap'], answer: 'mat', part: 'mat' },
-        { line: 'I tap a fan.', say: 'I tap a fan.', choices: ['fan', 'tan', 'pan'], answer: 'fan', part: 'fan' },
-        { line: 'I tap a map.', say: 'I tap a map.', choices: ['map', 'man', 'mat'], answer: 'map', part: 'map' }
+        { line: 'A man sat at a', blank: true, say: 'A man sat at a blank', choices: ['mat', 'map', 'fan'], answer: 'mat', part: 'mat' },
+        { line: 'I tap a fan.', say: 'I tap a fan.', choices: ['fan', 'pan', 'map'], answer: 'fan', part: 'fan' },
+        { line: 'I tap a map.', say: 'I tap a map.', choices: ['map', 'mat', 'fan'], answer: 'map', part: 'map' }
       ]
     },
     tree: {
       title: 'Light the tree', scene: 'tree', done: 'Lit.',
       steps: [
-        { line: 'I tap. I tap.', say: 'I tap. I tap.', choices: ['tap', 'tan', 'pat'], answer: 'tap', part: 'l1' },
-        { line: 'Pat sat at a', blank: true, say: 'Pat sat at a', choices: ['mat', 'map', 'man'], answer: 'mat', part: 'l2' },
-        { line: 'I tap a pan.', say: 'I tap a pan.', choices: ['pan', 'pat', 'nap'], answer: 'pan', part: 'l3' }
+        { line: 'I tap. I tap.', say: 'I tap. I tap.', choices: ['tap', 'pat', 'fan'], answer: 'tap', part: 'l1' },
+        { line: 'Pat sat at a', blank: true, say: 'Pat sat at a', choices: ['mat', 'map', 'fan'], answer: 'mat', part: 'l2' },
+        { line: 'I tap a pan.', say: 'I tap a pan.', choices: ['pan', 'map', 'mat'], answer: 'pan', part: 'l3' }
       ]
     }
   };
@@ -1319,12 +1319,12 @@
     },
     fill(ctx) {
       const items = [
-        { line: 'Sam sat at a mat.', answer: 'sat', pic: 'samsat', before: 'Sam', after: 'at a mat.', ask: 'Sam blank at a mat', choices: shuffle(['sat', 'pan', 'fan']) },
-        { line: 'A man sat at a mat.', answer: 'mat', pic: 'mansat', before: 'A man sat at a', after: '.', ask: 'A man sat at a blank', choices: shuffle(['mat', 'map', 'nap']) },
-        { line: 'I tap a map.', answer: 'tap', pic: 'sammap', before: 'I', after: 'a map.', ask: 'I blank a map', choices: shuffle(['tap', 'sat', 'nap']) },
-        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'fan']) },
-        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'tan', 'pan']) },
-        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'map', 'man']) }
+        { line: 'Sam sat at a mat.', answer: 'mat', pic: 'samsat', before: 'Sam sat at a', after: '.', ask: 'Sam sat at a blank', choices: shuffle(['mat', 'map', 'fan']) },
+        { line: 'A man sat at a mat.', answer: 'mat', pic: 'mansat', before: 'A man sat at a', after: '.', ask: 'A man sat at a blank', choices: shuffle(['mat', 'map', 'fan']) },
+        { line: 'I tap a map.', answer: 'tap', pic: 'sammap', before: 'I', after: 'a map.', ask: 'I blank a map', choices: shuffle(['tap', 'pat', 'fan']) },
+        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'mat']) },
+        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'pan', 'map']) },
+        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'map', 'fan']) }
       ];
       playRounds(ctx, {
         title: 'Read and choose', view: 'fill', game: 'fill', demo: 'Read. Tap the missing word.', items: items,
@@ -1345,12 +1345,12 @@
     },
     picsent(ctx) {
       const items = [
-        { line: 'Sam sat at a mat.', answer: 'mat', pic: 'samsat', before: 'Sam sat at a', after: '.', ask: 'Sam sat at a blank', choices: shuffle(['mat', 'pan', 'fan']) },
-        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'nap']) },
-        { line: 'I tap a map.', answer: 'map', pic: 'sammap', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['map', 'mat', 'man']) },
-        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'tan', 'pan']) },
-        { line: 'A man sat.', answer: 'man', pic: 'mansat', before: 'A', after: 'sat.', ask: 'A blank sat', choices: shuffle(['man', 'map', 'mat']) },
-        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'pan', 'map']) }
+        { line: 'Sam sat at a mat.', answer: 'mat', pic: 'samsat', before: 'Sam sat at a', after: '.', ask: 'Sam sat at a blank', choices: shuffle(['mat', 'map', 'fan']) },
+        { line: 'I tap a pan.', answer: 'pan', pic: 'sampan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['pan', 'map', 'mat']) },
+        { line: 'I tap a map.', answer: 'map', pic: 'sammap', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['map', 'mat', 'fan']) },
+        { line: 'I tap a fan.', answer: 'fan', pic: 'samfan', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['fan', 'pan', 'map']) },
+        { line: 'I tap a mat.', answer: 'mat', pic: 'samsat', before: 'I tap a', after: '.', ask: 'I tap a blank', choices: shuffle(['mat', 'map', 'pan']) },
+        { line: 'Pam sat at a mat.', answer: 'mat', pic: 'pamsat', before: 'Pam sat at a', after: '.', ask: 'Pam sat at a blank', choices: shuffle(['mat', 'map', 'fan']) }
       ];
       playRounds(ctx, {
         title: 'Picture and sentence', view: 'picsent', game: 'picsent', demo: 'Look at the picture. Tap the missing word.', items: items,
