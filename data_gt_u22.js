@@ -57,8 +57,9 @@
         "action",
         "motion"
        ],
+       "sayWords": ["act", "action", "motion"],
        "cap": "The ending -tion says /shun/.",
-       "text": "Act. Action. The ending t, i, o, n says shun. Act, action. Mo, motion."
+       "text": "The ending t, i, o, n says shun."
       },
       {
        "who": "frill",
@@ -69,8 +70,9 @@
         "lotion",
         "potion"
        ],
+       "sayWords": ["station", "lotion", "potion"],
        "cap": "Read the first part, then /shun/.",
-       "text": "Sta, station. Lo, lotion. Po, potion. Read the first part, then finish with shun."
+       "text": "Read the first part, then finish with shun."
       },
       {
        "who": "zip",
@@ -81,6 +83,7 @@
         "ocean",
         "lemon"
        ],
+       "sayWords": ["motion", "ocean", "lemon"],
        "cap": "See t-i-o-n at the end? Say /shun/.",
        "text": "Motion ends in t, i, o, n, so it says shun. Ocean says shun too, but it is spelled another way. Lemon just ends with un. See t, i, o, n at the end? Say shun."
       }
@@ -657,8 +660,9 @@
         "nature",
         "capture"
        ],
+       "sayWords": ["picture", "nature", "capture"],
        "cap": "The ending -ture says /cher/.",
-       "text": "Pic, picture. Na, nature. The ending t, u, r, e says cher. Read the first part, then cher."
+       "text": "The ending t, u, r, e says cher. Read the first part, then cher."
       },
       {
        "who": "zip",
@@ -669,8 +673,9 @@
         "creature",
         "furniture"
        ],
+       "sayWords": ["adventure", "creature", "furniture"],
        "cap": "Read it part by part.",
-       "text": "Ad, ven, ture. Adventure. Crea, ture. Creature. Read each part, and finish with cher."
+       "text": "Read each part, and finish with cher."
       },
       {
        "who": "frill",
@@ -681,6 +686,7 @@
         "teacher",
         "catcher"
        ],
+       "sayWords": ["picture", "teacher", "catcher"],
        "cap": "See t-u-r-e at the end? Say /cher/.",
        "text": "Picture ends in t, u, r, e, so it says cher. Teacher and catcher say cher too, but they are spelled another way. See t, u, r, e at the end? Say cher."
       }
@@ -1282,8 +1288,9 @@
         "ship",
         "shipment"
        ],
+       "sayWords": ["pay", "payment", "ship", "shipment"],
        "cap": "The ending -ment goes on a base word.",
-       "text": "Pay, payment. Ship, shipment. The ending m, e, n, t goes at the end of a base word. Read the base word, then ment."
+       "text": "The ending m, e, n, t goes at the end of a base word. Read the base word, then ment."
       },
       {
        "who": "frill",
@@ -1295,8 +1302,9 @@
         "move",
         "movement"
        ],
+       "sayWords": ["excite", "excitement", "move", "movement"],
        "cap": "Keep the e, then add -ment.",
-       "text": "Excite, excitement. Move, movement. The base word keeps its silent e. Then add ment."
+       "text": "The base word keeps its silent e. Then add ment."
       },
       {
        "who": "zip",
@@ -1307,8 +1315,9 @@
         "moment",
         "cement"
        ],
+       "sayWords": ["payment", "moment", "cement"],
        "cap": "Cover it. Is a real word left?",
-       "text": "Payment. Cover ment, and pay is left. That is a real word. Moment: cover ment, and mo is left. Not a word, so moment is not a base word plus ment. Cement is the same."
+       "text": "Cover ment, and pay is left. That is a real word. Moment: cover ment, and mo is left. Not a word, so moment is not a base word plus ment. Cement is the same."
       }
      ],
      "pa": [

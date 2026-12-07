@@ -53,7 +53,7 @@ test('Unit 1 Song Stop routes reach a song, and day fallbacks match the new deck
   assert.match(read('js/u11trail.js'), /rest === 'song'/);
   assert.match(read('js/gemtrail.js'), /beats \|\| \[\]\)\.indexOf\('song'\)/);
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261207home7'/);
+  assert.match(sw, /const CACHE = 'ir-20261207home8'/);
   assert.ok(sw.includes('./materials/unit1/slides/u11/manifest.json'));
   assert.ok(!sw.includes('./materials/unit1/slides/u11/slide-067'));
 });

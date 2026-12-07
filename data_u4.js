@@ -35,6 +35,7 @@ window.IR_DATA_U4 = {
       "sing",
       "long"
      ],
+       "sayWords": ["king", "ring", "sing", "long"],
      "cap": "n and g are glued. Together they say one sound.",
      "text": "Look at king. The letters n and g are glued together. Together they say this sound.",
      "sounds": [
@@ -52,6 +53,7 @@ window.IR_DATA_U4 = {
       "bang",
       "hung"
      ],
+       "sayWords": ["wing", "song", "bang", "hung"],
      "cap": "Hum it in your nose. Say it with me.",
      "text": "Put a finger on your nose and hum the sound with me.",
      "sounds": [
@@ -68,6 +70,7 @@ window.IR_DATA_U4 = {
       "song",
       "sung"
      ],
+       "sayWords": ["sang", "sing", "song", "sung"],
      "cap": "ang, ing, ong, ung. Then add s.",
      "text": "A vowel goes in front of ng. Say each chunk with me. Then add s.",
      "sounds": [
@@ -591,6 +594,7 @@ window.IR_DATA_U4 = {
       "pink",
       "wink"
      ],
+       "sayWords": ["ink", "sink", "pink", "wink"],
      "cap": "n and k are glued. Hum, then pop the k.",
      "text": "Look at ink. The letters n and k are glued together. Together they say this sound.",
      "sounds": [
@@ -609,6 +613,7 @@ window.IR_DATA_U4 = {
       "junk",
       "tank"
      ],
+       "sayWords": ["bank", "honk", "junk", "tank"],
      "cap": "Hum in your nose, then pop a little k.",
      "text": "Hum in your nose, then pop a little k. Say it with me.",
      "sounds": [
@@ -626,6 +631,7 @@ window.IR_DATA_U4 = {
       "sunk",
       "honk"
      ],
+       "sayWords": ["sank", "sink", "sunk", "honk"],
      "cap": "Read the whole word.",
      "text": "Now read the whole word. Sound out the start, then say the glued sound.",
      "sounds": []

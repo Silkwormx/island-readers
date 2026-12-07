@@ -50,8 +50,9 @@
         "sat",
         "saw"
        ],
+       "sayWords": ["sat", "saw"],
        "cap": "Sat, saw. The team a w says the sound in saw.",
-       "text": "Sat. Saw. In saw, the letters a w are a team. They say the sound you make when you see a puppy. Aw! Sat, saw."
+       "text": "In saw, the letters a w are a team. They say the sound you make when you see a puppy. Aw!"
       },
       {
        "who": "frill",
@@ -64,8 +65,9 @@
         "haul",
         "fault"
        ],
+       "sayWords": ["paw", "claw", "haul", "fault"],
        "cap": "Drop your jaw. Round your lips a little.",
-       "text": "Drop your jaw and round your lips a little. The team a u says the same sound. Say the words with me. Paw, claw, haul, fault."
+       "text": "Drop your jaw and round your lips a little. The team a u says the same sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -77,8 +79,9 @@
         "haul",
         "hawk"
        ],
+       "sayWords": ["caught", "taught", "haul", "hawk"],
        "cap": "a u g h says it too. The g h is quiet.",
-       "text": "Four letters, a u g h, can say the same sound. The g h is quiet, like it is taking a nap. Caught. Taught."
+       "text": "Four letters, a u g h, can say the same sound. The g h is quiet, like it is taking a nap."
       }
      ],
      "pa": [
@@ -689,8 +692,9 @@
         "bed",
         "bread"
        ],
+       "sayWords": ["bed", "bread"],
        "cap": "Bed, bread. Here e a says the sound in bed.",
-       "text": "Bed. Bread. In bread, the team e a says the short e sound, the sound in bed. Bed, bread."
+       "text": "In bread, the team e a says the short e sound, the sound in bed."
       },
       {
        "who": "frill",
@@ -703,8 +707,9 @@
         "sweat",
         "feather"
        ],
+       "sayWords": ["head", "thread", "sweat", "feather"],
        "cap": "Smile a little. Keep your mouth open.",
-       "text": "Smile a little and keep your mouth open. Say the words with me. Head, thread, sweat, feather."
+       "text": "Smile a little and keep your mouth open. Say the words with me."
       },
       {
        "who": "zip",
@@ -716,8 +721,9 @@
         "team",
         "head"
        ],
+       "sayWords": ["leaf", "bread", "team", "head"],
        "cap": "e a has two sounds. Try both.",
-       "text": "The team e a has two sounds. Leaf has the long e sound. Bread has the short e sound. If one sound makes a silly word, try the other one. Leaf, bread. Team, head."
+       "text": "The team e a has two sounds. Leaf has the long e sound. Bread has the short e sound. If one sound makes a silly word, try the other one."
       }
      ],
      "pa": [

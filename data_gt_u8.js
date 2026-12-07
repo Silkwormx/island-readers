@@ -48,8 +48,9 @@
         "mat",
         "match"
        ],
+       "sayWords": ["mat", "match"],
        "cap": "Mat, match. Tch is a new sound at the end.",
-       "text": "Mat. Match. At the end of match, the three letters t c h work together as one sound. Mat, match."
+       "text": "At the end of match, the three letters t c h work together as one sound."
       },
       {
        "who": "frill",
@@ -62,8 +63,9 @@
         "ditch",
         "hutch"
        ],
+       "sayWords": ["catch", "hatch", "ditch", "hutch"],
        "cap": "Round your lips and push out a quick puff.",
-       "text": "Round your lips and push the air out in a quick puff. Say the words with me. Catch, hatch, ditch, hutch."
+       "text": "Round your lips and push the air out in a quick puff. Say the words with me."
       },
       {
        "who": "zip",
@@ -75,8 +77,9 @@
         "rich",
         "which"
        ],
+       "sayWords": ["much", "such", "rich", "which"],
        "cap": "A few words use just ch. Learn them.",
-       "text": "A few words end with just c h. Much. Such. Rich. Which. We know them by heart."
+       "text": "A few words end with just c h. We know them by heart."
       }
      ],
      "pa": [
@@ -590,8 +593,9 @@
         "bad",
         "badge"
        ],
+       "sayWords": ["bad", "badge"],
        "cap": "Bad, badge. Dge is a new sound at the end.",
-       "text": "Bad. Badge. At the end of badge, the three letters d g e work together as one sound. The e is silent. Bad, badge."
+       "text": "At the end of badge, the three letters d g e work together as one sound. The e is silent."
       },
       {
        "who": "frill",
@@ -604,8 +608,9 @@
         "hedge",
         "wedge"
        ],
+       "sayWords": ["edge", "ledge", "hedge", "wedge"],
        "cap": "Round your lips and turn your voice on.",
-       "text": "Round your lips and turn your voice on. Say the words with me. Edge, ledge, hedge, wedge."
+       "text": "Round your lips and turn your voice on. Say the words with me."
       },
       {
        "who": "zip",
@@ -617,8 +622,9 @@
         "fudge",
         "judge"
        ],
+       "sayWords": ["bridge", "fridge", "fudge", "judge"],
        "cap": "A short vowel, then dge. Read them with me.",
-       "text": "Bridge. Fridge. Fudge. Judge. A short vowel, then d g e. Read them with me."
+       "text": "A short vowel, then d g e. Read them with me."
       }
      ],
      "pa": [
@@ -1146,8 +1152,9 @@
         "will",
         "wild"
        ],
+       "sayWords": ["will", "wild"],
        "cap": "will, wild. The i says its name.",
-       "text": "Will has a short i. Wild has the letters i l d, so the i says its name. Will, wild."
+       "text": "Will has a short i. Wild has the letters i l d, so the i says its name."
       },
       {
        "who": "frill",
@@ -1160,8 +1167,9 @@
         "kind",
         "find"
        ],
+       "sayWords": ["child", "mild", "kind", "find"],
        "cap": "Smile wide. The i says its name.",
-       "text": "Smile wide. The i says its name. Say the words with me. Child, mild, kind, find."
+       "text": "Smile wide. The i says its name. Say the words with me."
       },
       {
        "who": "zip",
@@ -1174,8 +1182,9 @@
         "colt",
         "most"
        ],
+       "sayWords": ["gold", "cold", "colt", "most"],
        "cap": "Make your mouth round. The o says its name.",
-       "text": "Make your mouth round. The o says its name. Say the words with me. Gold, cold, colt, most."
+       "text": "Make your mouth round. The o says its name. Say the words with me."
       }
      ],
      "pa": [
