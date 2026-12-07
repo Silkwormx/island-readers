@@ -39,8 +39,9 @@ window.IR_DATA_U18 = {
       "knee",
       "knife"
      ],
+       "sayWords": ["knot", "knock", "knee", "knife"],
      "cap": "kn says /n/, as in knot.",
-     "text": "Knot. The k is silent. kn says the /n/ sound, as in knot, knock, and knee. Knot, knock."
+     "text": "The k is silent. kn says the /n/ sound, as in knot, knock, and knee."
     },
     {
      "who": "frill",
@@ -52,8 +53,9 @@ window.IR_DATA_U18 = {
       "wrong",
       "wreck"
      ],
+       "sayWords": ["wrap", "write", "wrong", "wreck"],
      "cap": "wr says /r/, as in wrap.",
-     "text": "Wrap. The w is silent. wr says the /r/ sound, as in wrap, write, and wrong. Wrap, write."
+     "text": "The w is silent. wr says the /r/ sound, as in wrap, write, and wrong."
     },
     {
      "who": "zip",
@@ -65,8 +67,9 @@ window.IR_DATA_U18 = {
       "knock",
       "write"
      ],
+       "sayWords": ["knot", "wrap", "knock", "write"],
      "cap": "k is silent in kn. w is silent in wr.",
-     "text": "The k is silent in knot. The w is silent in wrap. kn says /n/. wr says /r/. Knot, wrap, knock, write."
+     "text": "The k is silent in knot. The w is silent in wrap. kn says /n/. wr says /r/."
     }
    ],
    "chant": [
@@ -724,8 +727,9 @@ window.IR_DATA_U18 = {
       "thumb",
       "climb"
      ],
+       "sayWords": ["lamb", "comb", "thumb", "climb"],
      "cap": "mb says /m/, as in lamb.",
-     "text": "Lamb. The b is silent. mb says the /m/ sound, as in lamb, comb, and climb. Lamb, climb."
+     "text": "The b is silent. mb says the /m/ sound, as in lamb, comb, and climb."
     },
     {
      "who": "frill",
@@ -737,8 +741,9 @@ window.IR_DATA_U18 = {
       "gnome",
       "gnaw"
      ],
+       "sayWords": ["sign", "gnat", "gnome", "gnaw"],
      "cap": "gn says /n/, as in sign.",
-     "text": "Sign. The g is silent. gn says the /n/ sound, as in sign, gnat, and gnome. Sign, gnome."
+     "text": "The g is silent. gn says the /n/ sound, as in sign, gnat, and gnome."
     },
     {
      "who": "zip",
@@ -750,8 +755,9 @@ window.IR_DATA_U18 = {
       "sign",
       "climb"
      ],
+       "sayWords": ["ghost", "lamb", "sign", "climb"],
      "cap": "gh can say /g/, as in ghost.",
-     "text": "Ghost. The h is silent. gh says the /g/ sound, as in ghost. mb says /m/. gn says /n/. Ghost, lamb, sign."
+     "text": "The h is silent. gh says the /g/ sound, as in ghost. mb says /m/. gn says /n/."
     }
    ],
    "chant": [

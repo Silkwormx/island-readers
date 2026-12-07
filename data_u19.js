@@ -39,8 +39,9 @@ window.IR_DATA_U19 = {
       "fast",
       "faster"
      ],
+       "sayWords": ["tall", "taller", "fast", "faster"],
      "cap": "-er compares two things, as in taller.",
-     "text": "Tall. Taller. Add -er to compare two things. My tower is taller than yours. Tall, taller."
+     "text": "Add -er to compare two things. My tower is taller than yours."
     },
     {
      "who": "frill",
@@ -51,8 +52,9 @@ window.IR_DATA_U19 = {
       "taller",
       "tallest"
      ],
+       "sayWords": ["tall", "taller", "tallest"],
      "cap": "-est compares three or more, as in tallest.",
-     "text": "Tall, taller, tallest. Add -est to compare three or more things. The tallest one wins. Tall, taller, tallest."
+     "text": "Add -est to compare three or more things. The tallest one wins."
     },
     {
      "who": "zip",
@@ -63,8 +65,9 @@ window.IR_DATA_U19 = {
       "faster",
       "fastest"
      ],
+       "sayWords": ["fast", "faster", "fastest"],
      "cap": "Read the base word, then the suffix.",
-     "text": "Read the base word first, then the suffix. Fast, faster, fastest. Long, longer, longest."
+     "text": "Read the base word first, then the suffix."
     }
    ],
    "chant": [
@@ -726,8 +729,9 @@ window.IR_DATA_U19 = {
       "soft",
       "softly"
      ],
+       "sayWords": ["slow", "slowly", "soft", "softly"],
      "cap": "-ly tells how, as in slowly.",
-     "text": "Slow. Slowly. Add -ly to tell how something is done. The turtle walks slowly. Slow, slowly."
+     "text": "Add -ly to tell how something is done. The turtle walks slowly."
     },
     {
      "who": "frill",
@@ -739,8 +743,9 @@ window.IR_DATA_U19 = {
       "care",
       "careful"
      ],
+       "sayWords": ["help", "helpful", "care", "careful"],
      "cap": "-ful means full of, as in helpful.",
-     "text": "Help. Helpful. -ful means full of. A helpful friend is full of help. Help, helpful. Care, careful."
+     "text": "-ful means full of. A helpful friend is full of help."
     },
     {
      "who": "zip",
@@ -752,8 +757,9 @@ window.IR_DATA_U19 = {
       "loudly",
       "thankful"
      ],
+       "sayWords": ["quickly", "playful", "loudly", "thankful"],
      "cap": "Read the base word, then the suffix.",
-     "text": "Read the base word first, then the suffix. Quick, quickly. Play, playful. Loud, loudly. Thank, thankful."
+     "text": "Read the base word first, then the suffix."
     }
    ],
    "chant": [

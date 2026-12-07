@@ -12,7 +12,8 @@
     log: FS + 'single-log.jpg', boxes: 'img/u6pics/boxes.webp', rocks: 'img/u6pics/rocks.webp', shells: 'img/u6pics/shells.webp',
     crab: 'img/u6pics/crab.webp', sand: 'img/u6pics/sand.webp', snacks: 'img/u6pics/snacks.webp', kite: 'img/u5_c_kite.webp',
     stick: 'img/u6pics/stick.webp', branch: 'img/u6pics/branch.webp', rope: 'img/u6pics/rope.webp', bell: 'img/u6pics/bell.webp',
-    path: 'img/u6pics/path.webp', hill: 'img/u6pics/hill.webp'
+    path: 'img/u6pics/path.webp', hill: 'img/u6pics/hill.webp',
+    jump: 'img/u6pics/jumped.webp', jumped: 'img/u6pics/jumped.webp', filled: 'img/u6pics/filled.webp'
   };
   function sent(t) { return { text: t, words: t.split(' ') }; }
   function pickPics(keys) { const o = {}; keys.forEach((k) => { o[k] = P[k]; }); return o; }
@@ -50,16 +51,20 @@
       meet: [
         { who: 'zip', audio: 'u6g_p_u61_m1', word: 'cats', chips: ['cat', 'cats'],
           cap: 'Add s to cat. More than one: cats.',
-          text: 'Here is cat. I add s at the end. Now it means more than one. Cat, cats. The s says this sound.', sounds: [SND('s')] },
+          text: 'Here is cat. I add s at the end. Now it means more than one. The s says this sound.',
+          sayWords: ['cat', 'cats'], sounds: [SND('s')] },
         { who: 'frill', audio: 'u6g_p_u61_m2', big: 's', mouth: M('s'), chips: ['hats', 'cups', 'maps', 'packs'],
           cap: 'Teeth together, let the air hiss.',
-          text: 'Put your teeth together and let the air hiss. Say it with me. Hats, cups, maps, packs.', sounds: [SND('s')] },
+          text: 'Put your teeth together and let the air hiss. Say it with me.',
+          sayWords: ['hats', 'cups', 'maps', 'packs'], sounds: [SND('s')] },
         { who: 'zip', audio: 'u6g_p_u61_m3', big: 's', mouth: M('z'), chips: ['bugs', 'dogs', 'hugs', 'pigs'],
           cap: 'Sometimes the s buzzes. Say it with me.',
-          text: 'Sometimes the s buzzes, like a bee. Say it with me. Bugs, dogs, hugs, pigs.', sounds: [SND('z')] },
+          text: 'Sometimes the s buzzes, like a bee. Say it with me.',
+          sayWords: ['bugs', 'dogs', 'hugs', 'pigs'], sounds: [SND('z')] },
         { who: 'frill', audio: 'u6g_p_u61_m4', word: 'boxes', chips: ['box', 'boxes', 'dish', 'dishes'],
           cap: 'Box and dish already hiss, so add es.',
-          text: 'Box already ends with a hiss, so I add e s. Box, boxes. Dish, dishes. Hear the extra beat.', sounds: [SND('iz')] }
+          text: 'Box already ends with a hiss, so I add e s. Hear the extra beat.',
+          sayWords: ['box', 'boxes', 'dish', 'dishes'], sounds: [SND('iz')] }
       ],
       pa: [
         { type: 'pick', title: 'One or more?', prompt: 'Tap the picture you hear.', line: 'Tap the picture you hear.',
@@ -90,12 +95,25 @@
       bins: [{ id: 's', label: 's' }, { id: 'es', label: 'es' }],
       sortPrompt: 'Read the word. Does it end with s or es?',
       sort: [{ word: 'cats', bin: 's' }, { word: 'boxes', bin: 'es' }, { word: 'dishes', bin: 'es' }, { word: 'hats', bin: 's' }, { word: 'foxes', bin: 'es' }, { word: 'bugs', bin: 's' }, { word: 'wishes', bin: 'es' }, { word: 'cups', bin: 's' }],
+      sortWarm: [{ word: 'maps', bin: 's' }, { word: 'foxes', bin: 'es' }, { word: 'pigs', bin: 's' }, { word: 'dishes', bin: 'es' }],
+      sortReview: [{ word: 'packs', bin: 's' }, { word: 'wishes', bin: 'es' }, { word: 'dogs', bin: 's' }, { word: 'boxes', bin: 'es' }],
+      changeDemo: { from: 'cat', to: 'cats', part: 'end', toWhat: 's' },
+      changes: [
+        { from: 'cat', to: 'cats', part: 'end', toWhat: 's' },
+        { from: 'box', to: 'boxes', part: 'end', toWhat: 'e s' },
+        { from: 'bug', to: 'bugs', part: 'end', toWhat: 's' },
+        { from: 'dish', to: 'dishes', part: 'end', toWhat: 'e s' },
+        { from: 'cats', to: 'hats', part: 'beginning', toWhat: 'h' }
+      ],
       fishLabel: 'is more than one', fishYes: ['cats', 'boxes', 'dishes', 'bugs'], fishNo: ['cat', 'box', 'dish', 'bug'],
       sentences: [sent('Zip packs the cups.'), sent('The bugs hop in the boxes.'), sent('Frill shifts the dishes.'), sent('Six crabs pop up!')],
       heart: [{ w: 'for' }, { w: 'are' }],
       newWords: ['gone', 'lunches'],
       pics: pickPics(['hats', 'cups', 'bags', 'pans', 'pups', 'pens', 'boxes', 'rocks', 'shells', 'log', 'crab']),
-      practice: [{ id: 'old61', title: 'More -s and -es games', href: '#/u6/u61/more' }],
+      practice: [
+        { id: 'sort', title: 'Sort s and es', href: '#/u6/u61/practice/sort' },
+        { id: 'old61', title: 'More -s and -es games', href: '#/u6/u61/more' }
+      ],
       story: story('u61', [
         'Zip and Frill pack lunches in boxes.', 'Zip sets the boxes on a rock and naps.', 'Six crabs pop up from the sand!', 'The crabs grab the boxes and run.',
         'Zip wakes up. The lunches are gone!', 'Zip and Frill dash past the shells and rocks.', 'Frill spots six red claws in a log.', 'Zip pokes the log. The crabs pinch Zip! Zip yelps.',
@@ -111,16 +129,20 @@
       meet: [
         { who: 'zip', audio: 'u6g_p_u62_m1', word: 'jumped', chips: ['jump', 'jumped'],
           cap: 'Add ed to jump. It already happened.',
-          text: 'Here is jump. I add e d at the end. Now it already happened. Jump, jumped. The ed says this sound.', sounds: [SND('t_cut')] },
+          text: 'Here is jump. I add e d at the end. Now it already happened. The ed says this sound.',
+          sayWords: ['jump', 'jumped'], sounds: [SND('t_cut')] },
         { who: 'frill', audio: 'u6g_p_u62_m2', big: 'ed', mouth: M('t'), chips: ['jumped', 'helped', 'packed', 'missed'],
           cap: 'Tongue taps up. A quick sound.',
-          text: 'Tap your tongue up behind your teeth, quick. Say it with me. Jumped, helped, packed, missed.', sounds: [SND('t_cut')] },
+          text: 'Tap your tongue up behind your teeth, quick. Say it with me.',
+          sayWords: ['jumped', 'helped', 'packed', 'missed'], sounds: [SND('t_cut')] },
         { who: 'zip', audio: 'u6g_p_u62_m3', big: 'ed', mouth: M('d'), chips: ['filled', 'hugged', 'banged', 'rubbed'],
           cap: 'Turn your voice on. Another quick sound.',
-          text: 'Turn your voice on and tap your tongue. Say it with me. Filled, hugged, banged, rubbed.', sounds: [SND('d_cut')] },
+          text: 'Turn your voice on and tap your tongue. Say it with me.',
+          sayWords: ['filled', 'hugged', 'banged', 'rubbed'], sounds: [SND('d_cut')] },
         { who: 'frill', audio: 'u6g_p_u62_m4', word: 'landed', chips: ['landed', 'rested', 'melted', 'handed'],
           cap: 'After t or d, ed is a whole extra beat.',
-          text: 'After a t or a d, the ending is a whole extra beat. Say it with me. Landed, rested, melted, handed.', sounds: [SND('ed_cut')] }
+          text: 'After a t or a d, the ending is a whole extra beat. Say it with me.',
+          sayWords: ['landed', 'rested', 'melted', 'handed'], sounds: [SND('ed_cut')] }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the end', label: '/t/', pre: 'Do you hear ', post: ' at the end?',
@@ -145,12 +167,25 @@
       bins: [{ id: 't', label: '/t/' }, { id: 'd', label: '/d/' }, { id: 'ed', label: '/ed/' }],
       sortPrompt: 'Read the word. What sound does the ending make?',
       sort: [{ word: 'jumped', bin: 't' }, { word: 'filled', bin: 'd' }, { word: 'landed', bin: 'ed' }, { word: 'helped', bin: 't' }, { word: 'hugged', bin: 'd' }, { word: 'rested', bin: 'ed' }, { word: 'packed', bin: 't' }, { word: 'banged', bin: 'd' }],
+      sortWarm: [{ word: 'missed', bin: 't' }, { word: 'yelled', bin: 'd' }, { word: 'handed', bin: 'ed' }, { word: 'wished', bin: 't' }],
+      sortReview: [{ word: 'fixed', bin: 't' }, { word: 'grabbed', bin: 'd' }, { word: 'melted', bin: 'ed' }, { word: 'hunted', bin: 'ed' }],
+      changeDemo: { from: 'jump', to: 'jumped', part: 'end', toWhat: 'e d' },
+      changes: [
+        { from: 'help', to: 'helped', part: 'end', toWhat: 'e d' },
+        { from: 'pack', to: 'packed', part: 'end', toWhat: 'e d' },
+        { from: 'land', to: 'landed', part: 'end', toWhat: 'e d' },
+        { from: 'jumped', to: 'bumped', part: 'beginning', toWhat: 'b' },
+        { from: 'rested', to: 'tested', part: 'beginning', toWhat: 't' }
+      ],
       fishLabel: 'is about yesterday', fishYes: ['jumped', 'packed', 'landed', 'helped'], fishNo: ['jump', 'pack', 'land', 'help'],
       sentences: [sent('Zip jumped up and down.'), sent('The kite landed on the sand.'), sent('The crab grabbed the kite.'), sent('Frill helped Zip.')],
       heart: [{ w: 'as' }],
       newWords: ['wind', 'hole', 'snack'],
-      pics: pickPics(['kite', 'sand', 'crab', 'rocks', 'shells', 'snacks']),
-      practice: [{ id: 'old62', title: 'More -ed games', href: '#/u6/u62/more' }],
+      pics: pickPics(['kite', 'sand', 'crab', 'rocks', 'shells', 'snacks', 'jump', 'jumped', 'filled']),
+      practice: [
+        { id: 'sort', title: 'Sort the endings', href: '#/u6/u62/practice/sort' },
+        { id: 'old62', title: 'More -ed games', href: '#/u6/u62/more' }
+      ],
       story: story('u62', [
         'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the green bell.', 'Snap! The string popped.',
         'The kite drifted and landed on the sand.', 'A crab grabbed the kite and hid in a hole.', 'Zip and Frill hunted and hunted.', 'Frill spotted a red tip by a rock. The crab had it!',
@@ -166,13 +201,16 @@
       meet: [
         { who: 'frill', audio: 'u6g_p_u63_m1', word: 'hanging', chips: ['hang', 'hanging'],
           cap: 'Add ing to hang. It is happening now.',
-          text: 'Here is hang. I add i n g at the end. Now it is happening right now. Hang, hanging. The ending says this sound.', sounds: ['audio/ing.mp3'] },
+          text: 'Here is hang. I add i n g at the end. Now it is happening right now. The ending says this sound.',
+          sayWords: ['hang', 'hanging'], sounds: ['audio/ing.mp3'] },
         { who: 'zip', audio: 'u6g_p_u63_m2', big: 'ing', mouth: 'img/u4-mouth-ng.webp', chips: ['lifting', 'ringing', 'helping', 'jumping'],
           cap: 'Hum in your nose. Say it with me.',
-          text: 'Hum in your nose at the end. Say it with me. Lifting, ringing, helping, jumping.', sounds: ['audio/ing.mp3'] },
+          text: 'Hum in your nose at the end. Say it with me.',
+          sayWords: ['lifting', 'ringing', 'helping', 'jumping'], sounds: ['audio/ing.mp3'] },
         { who: 'frill', audio: 'u6g_p_u63_m3', word: 'hanging', chips: ['hangs', 'hanging'],
           cap: 'Hangs and hanging do different jobs.',
-          text: 'Hangs and hanging do different jobs. Hangs ends with s. Hanging ends with i n g. Read them with me.' }
+          text: 'Hangs and hanging do different jobs. Hangs ends with s. Hanging ends with i n g. Read them with me.',
+          sayWords: ['hangs', 'hanging'] }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the end', label: '/ing/', pre: 'Do you hear ', post: ' at the end?',
@@ -197,12 +235,25 @@
       bins: [{ id: 'base', label: 'no ing' }, { id: 'ing', label: 'ing' }],
       sortPrompt: 'Read the word. Does it end with ing?',
       sort: [{ word: 'hanging', bin: 'ing' }, { word: 'hang', bin: 'base' }, { word: 'lifting', bin: 'ing' }, { word: 'jump', bin: 'base' }, { word: 'helping', bin: 'ing' }, { word: 'lift', bin: 'base' }, { word: 'bumping', bin: 'ing' }, { word: 'help', bin: 'base' }],
+      sortWarm: [{ word: 'ringing', bin: 'ing' }, { word: 'pack', bin: 'base' }, { word: 'resting', bin: 'ing' }, { word: 'ring', bin: 'base' }],
+      sortReview: [{ word: 'jumping', bin: 'ing' }, { word: 'bump', bin: 'base' }, { word: 'packing', bin: 'ing' }, { word: 'rest', bin: 'base' }],
+      changeDemo: { from: 'hang', to: 'hanging', part: 'end', toWhat: 'i n g' },
+      changes: [
+        { from: 'jump', to: 'jumping', part: 'end', toWhat: 'i n g' },
+        { from: 'lift', to: 'lifting', part: 'end', toWhat: 'i n g' },
+        { from: 'help', to: 'helping', part: 'end', toWhat: 'i n g' },
+        { from: 'jumping', to: 'bumping', part: 'beginning', toWhat: 'b' },
+        { from: 'lifting', to: 'sifting', part: 'beginning', toWhat: 's' }
+      ],
       fishLabel: 'is happening now', fishYes: ['hanging', 'lifting', 'helping', 'jumping'], fishNo: ['hang', 'lift', 'help', 'jump'],
       sentences: [sent('The green bell is hanging by the path.'), sent('Zip is jumping and Frill is yelling.'), sent('Frill is lifting a hot bun.'), sent('Zip is ringing the bell.')],
       heart: [{ w: 'is' }, { w: 'by' }, { w: 'green' }],
       newWords: ['crab', 'bun'],
       pics: pickPics(['crab', 'stick', 'rope', 'bell', 'path', 'hill']),
-      practice: [{ id: 'old63', title: 'More -ing games', href: '#/u6/u63/more' }],
+      practice: [
+        { id: 'sort', title: 'Sort ing words', href: '#/u6/u63/practice/sort' },
+        { id: 'old63', title: 'More -ing games', href: '#/u6/u63/more' }
+      ],
       story: story('u63', [
         'The green bell is hanging by the path.', 'Zip is jumping. Frill is yelling, "Ring it!"', 'But a crab is resting in the bell.', 'Zzz, went the crab. Zzz.',
         'Zip is bumping the bell. Clunk! The crab is still resting.', '"Zip, stop yelling," said Frill. "The crab is resting."', 'Frill is lifting a hot bun. The crab is sniffing.',

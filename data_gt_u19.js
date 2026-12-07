@@ -55,8 +55,9 @@
         "tall",
         "taller"
        ],
+       "sayWords": ["tall", "taller"],
        "cap": "Tall, taller. -er compares two things.",
-       "text": "Tall. Taller. Add the suffix -er to compare two things. My tower is taller than yours. Tall, taller."
+       "text": "Add the suffix -er to compare two things. My tower is taller than yours."
       },
       {
        "who": "frill",
@@ -67,8 +68,9 @@
         "taller",
         "tallest"
        ],
+       "sayWords": ["tall", "taller", "tallest"],
        "cap": "-est compares three or more.",
-       "text": "Tall, taller, tallest. Add the suffix -est to compare three or more things. Say the words with me. Tall, taller, tallest."
+       "text": "Add the suffix -est to compare three or more things. Say the words with me."
       },
       {
        "who": "zip",
@@ -79,8 +81,9 @@
         "faster",
         "fastest"
        ],
+       "sayWords": ["fast", "faster", "fastest"],
        "cap": "Read the base word, then the suffix.",
-       "text": "Read the base word first, then the suffix. Fast, faster, fastest. Long, longer, longest."
+       "text": "Read the base word first, then the suffix."
       }
      ],
      "pa": [
@@ -653,8 +656,9 @@
         "slow",
         "slowly"
        ],
+       "sayWords": ["slow", "slowly"],
        "cap": "Slow, slowly. -ly tells how.",
-       "text": "Slow. Slowly. Add the suffix -ly to tell how something is done. The turtle walks slowly. Slow, slowly."
+       "text": "Add the suffix -ly to tell how something is done. The turtle walks slowly."
       },
       {
        "who": "frill",
@@ -666,8 +670,9 @@
         "care",
         "careful"
        ],
+       "sayWords": ["help", "helpful", "care", "careful"],
        "cap": "-ful means full of.",
-       "text": "Help. Helpful. The suffix -ful means full of. A helpful friend is full of help. Say the words with me. Helpful, careful."
+       "text": "The suffix -ful means full of. A helpful friend is full of help. Say the words with me."
       },
       {
        "who": "zip",
@@ -679,8 +684,9 @@
         "loudly",
         "thankful"
        ],
+       "sayWords": ["quickly", "playful", "loudly", "thankful"],
        "cap": "Read the base word, then the suffix.",
-       "text": "Read the base word first, then the suffix. Quick, quickly. Play, playful. Loud, loudly. Thank, thankful."
+       "text": "Read the base word first, then the suffix."
       }
      ],
      "pa": [
