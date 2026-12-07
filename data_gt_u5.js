@@ -35,14 +35,17 @@
       focus: ['a_e', 'i_e', 'o_e', 'u_e', 'e_e'], focusKind: 'vce', vowels: 'aiou', label: 'a_e', keyword: 'cake',
       meet: [
         { who: 'zip', audio: 'u5g_p_u51_m1', word: 'cape', chips: ['cap', 'cape'],
+          sayWords: ['cap', 'cape'],
           cap: 'Add e to cap. The a says its name. Cape!',
-          text: 'Here is cap. I add an e at the end. The e is silent, but now the a says its name. Cap, cape!' },
+          text: 'Here is cap. I add an e at the end. The e is silent, but now the a says its name.' },
         { who: 'frill', audio: 'u5g_p_u51_m2', big: 'a_e', mouth: 'img/u5-mouth-long-a.webp', chips: ['cake', 'made', 'name', 'game'],
+          sayWords: ['cake', 'made', 'name', 'game'],
           cap: 'Open wide and smile. The a says its name.',
-          text: 'Open your mouth and smile. Say the name of a, with me. Cake, made, name, game.' },
+          text: 'Open your mouth and smile. Say the name of a, with me.' },
         { who: 'zip', audio: 'u5g_p_u51_m3', word: 'kite', chips: ['kite', 'bone', 'cube', 'Pete'],
+          sayWords: ['kite', 'bone', 'cube', 'Pete'],
           cap: 'i_e, o_e, u_e, e_e. Each vowel says its name.',
-          text: 'Silent e works with every vowel. Read them with me. Kite, bone, cube, Pete.' }
+          text: 'Silent e works with every vowel. Read them with me.' }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the name', label: '/\u0101/', pre: 'Do you hear ', post: '?',
@@ -99,15 +102,18 @@
       focusWords: ['have', 'give', 'come', 'some', 'love', 'done', 'glove', 'dove', 'live', 'none', 'comes', 'gives', 'loves', 'gloves'],
       meet: [
         { who: 'zip', audio: 'u5g_p_u53_m1', word: 'glove', chips: ['have', 'give', 'come', 'love'],
+          sayWords: ['have', 'give', 'come', 'love'],
           cap: 'These words end in e, but the vowel does not say its name.',
           text: 'Look at glove. It ends in e, but the o does not say its name. These are tricky e words.' },
         { who: 'frill', audio: 'u5g_p_u53_m2', big: 'o_e', mouth: 'foundation/img/mouths/mouth_u_short.jpg', chips: ['love', 'come', 'some', 'done'],
+          sayWords: ['love', 'come', 'some', 'done'],
           cap: 'In these words, the o says /u/, like in up.',
-          text: 'In love, come, some, and done, the o says this sound, like in up. Say it with me.',
+          text: 'In these words, the o says this sound, like in up. Say it with me.',
           sounds: ['audio/phonemes/u.mp3'] },
         { who: 'zip', audio: 'u5g_p_u53_m3', word: 'give', chips: ['have', 'give', 'live'],
+          sayWords: ['have', 'give', 'live'],
           cap: 'In have, give, and live, the vowel stays short.',
-          text: 'In have, give, and live, the e is silent and the vowel stays short. Read them with me. Have, give, live.' }
+          text: 'In these words, the e is silent and the vowel stays short. Read them with me.' }
       ],
       pa: [
         { type: 'yesno', title: 'Hear /u/', label: '/u/', pre: 'Do you hear ', post: '?',

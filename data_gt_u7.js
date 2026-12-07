@@ -22,14 +22,17 @@
       focus: [], focusKind: 'syllable', syl: SYL, vowels: 'aeiou', label: 'two small words', keyword: 'sunset',
       meet: [
         { who: 'zip', audio: 'u7g_p_u71_m1', word: 'sunset', chips: ['sun', 'set', 'sunset'],
+          sayWords: ['sun', 'set', 'sunset'],
           cap: 'sun + set = sunset',
-          text: 'Sun. Set. I put the two small words together. Sunset! Two small words make one big word.' },
+          text: 'I put the two small words together. Two small words make one big word.' },
         { who: 'frill', audio: 'u7g_p_u71_m2', big: 'bath+tub', mouth: CHIN, chips: ['bathtub', 'hotdog', 'laptop', 'catfish'],
+          sayWords: ['bathtub', 'hotdog', 'laptop', 'catfish'],
           cap: 'Hand under your chin. It drops once for each part.',
-          text: 'Put your hand under your chin. Say bathtub. Your chin drops two times, once for each part. Now say hotdog, laptop, catfish with me.' },
+          text: 'Put your hand under your chin. Say bathtub. Your chin drops two times, once for each part. Say the words with me.' },
         { who: 'zip', audio: 'u7g_p_u71_m3', word: 'backpack', chips: ['sandbox', 'eggshell', 'backpack'],
+          sayWords: ['sandbox', 'eggshell', 'backpack'],
           cap: 'Read each part, then say it fast.',
-          text: 'Sandbox. Eggshell. Backpack. Read the first part, read the second part, then say it fast.' }
+          text: 'Read the first part, read the second part, then say it fast.' }
       ],
       pa: [
         { type: 'beats', title: 'Count the parts', prompt: 'How many parts?', line: 'How many parts do you hear?', counts: [1, 2],
@@ -80,14 +83,17 @@
       focus: [], focusKind: 'syllable', syl: SYL, vowels: 'aeiou', label: 'two closed parts', keyword: 'rabbit',
       meet: [
         { who: 'zip', audio: 'u7g_p_u72_m1', word: 'napkin', chips: ['nap', 'kin', 'napkin'],
+          sayWords: ['nap', 'kin', 'napkin'],
           cap: 'nap + kin. Each part is closed.',
-          text: 'Napkin has two parts. Nap. Kin. Each part has a short vowel and ends with a consonant, so each part is closed.' },
+          text: 'Napkin has two parts. Each part has a short vowel and ends with a consonant, so each part is closed.' },
         { who: 'frill', audio: 'u7g_p_u72_m2', big: 'rab|bit', mouth: CHIN, chips: ['rabbit', 'kitten', 'muffin', 'picnic'],
+          sayWords: ['rabbit', 'kitten', 'muffin', 'picnic'],
           cap: 'Chop between the two middle letters.',
-          text: 'Hand under your chin. Say rabbit. Your chin drops two times. Chop it in the middle, between the two middle letters. Now say kitten, muffin, picnic with me.' },
+          text: 'Hand under your chin. Say rabbit. Your chin drops two times. Chop it in the middle, between the two middle letters. Say the words with me.' },
         { who: 'zip', audio: 'u7g_p_u72_m3', word: 'basket', chips: ['basket', 'helmet', 'magnet', 'cactus'],
+          sayWords: ['basket', 'helmet', 'magnet', 'cactus'],
           cap: 'Read part 1, read part 2, say it fast.',
-          text: 'Basket. Helmet. Magnet. Cactus. Read the first part, read the second part, then say it fast.' }
+          text: 'Read the first part, read the second part, then say it fast.' }
       ],
       pa: [
         { type: 'beats', title: 'Count the parts', prompt: 'How many parts?', line: 'How many parts do you hear?', counts: [1, 2],
@@ -139,14 +145,17 @@
       focus: [], focusKind: 'syllable', syl: SYL, vowels: 'aeiou', label: 'open', keyword: 'robot',
       meet: [
         { who: 'zip', audio: 'u7g_p_u73_m1', word: 'go', chips: ['go', 'no', 'so', 'got'],
+          sayWords: ['go', 'no', 'so', 'got'],
           cap: 'Open: the vowel says its name.',
-          text: 'Go ends with a vowel, so the door is open. The o says its name. Go, no, so. Got ends with a t, so the door is shut and the o is short.', sounds: [] },
+          text: 'Go ends with a vowel, so the door is open. The o says its name. Got ends with a t, so the door is shut and the o is short.', sounds: [] },
         { who: 'frill', audio: 'u7g_p_u73_m2', big: 'ro|bot', mouth: CHIN, chips: ['robot', 'pilot', 'tulip', 'bacon'],
+          sayWords: ['robot', 'pilot', 'tulip', 'bacon'],
           cap: 'ro + bot. Open, then closed.',
-          text: 'Hand under your chin. Say robot. Ro, bot. The first part is open, so the o says its name. The second part is closed. Now say pilot, tulip, bacon with me.' },
+          text: 'Hand under your chin. Say robot. The first part is open, so the o says its name. The second part is closed. Say the words with me.' },
         { who: 'zip', audio: 'u7g_p_u73_m3', word: 'me', chips: ['me', 'he', 'we', 'she'],
+          sayWords: ['me', 'he', 'we', 'she'],
           cap: 'An e at the end says its name too.',
-          text: 'Me, he, we, she. Each word is open, so the e says its name. Read them with me.' }
+          text: 'Each word is open, so the e says its name. Read them with me.' }
       ],
       pa: [
         { type: 'yesno', title: 'Hear the name', label: '/\u014d/', pre: 'Do you hear ', post: '?',

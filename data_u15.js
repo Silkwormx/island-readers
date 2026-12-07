@@ -38,8 +38,9 @@ window.IR_DATA_U15 = {
       "point",
       "soil"
      ],
+       "sayWords": ["coin", "join", "point", "soil"],
      "cap": "oi as in coin.",
-     "text": "Coin. Join. Point. Soil. The team o i says the sound in coin."
+     "text": "The team o i says the sound in coin."
     },
     {
      "who": "frill",
@@ -50,8 +51,9 @@ window.IR_DATA_U15 = {
       "toy",
       "joy"
      ],
+       "sayWords": ["boy", "toy", "joy"],
      "cap": "oy says it too.",
-     "text": "Boy. Toy. Joy. The team o y says the same sound as in coin."
+     "text": "The team o y says the same sound as in coin."
     },
     {
      "who": "zip",
@@ -63,8 +65,9 @@ window.IR_DATA_U15 = {
       "coin",
       "boy"
      ],
+       "sayWords": ["noise", "spoil", "coin", "boy"],
      "cap": "oi and oy say the same sound.",
-     "text": "Noise. Spoil. Coin. Boy. The team o i and the team o y say the same sound."
+     "text": "The team o i and the team o y say the same sound."
     }
    ],
    "chant": [
@@ -738,8 +741,9 @@ window.IR_DATA_U15 = {
       "cloud",
       "loud"
      ],
+       "sayWords": ["out", "shout", "cloud", "loud"],
      "cap": "ou as in out.",
-     "text": "Out. Shout. Cloud. Loud. The team o u says the sound in out."
+     "text": "The team o u says the sound in out."
     },
     {
      "who": "frill",
@@ -751,8 +755,9 @@ window.IR_DATA_U15 = {
       "mouth",
       "south"
      ],
+       "sayWords": ["house", "mouse", "mouth", "south"],
      "cap": "Drop your jaw, then round your lips.",
-     "text": "House. Mouse. Mouth. South. Drop your jaw, then round your lips. The team o u says the sound in out."
+     "text": "Drop your jaw, then round your lips. The team o u says the sound in out."
     },
     {
      "who": "zip",
@@ -764,8 +769,9 @@ window.IR_DATA_U15 = {
       "sound",
       "ground"
      ],
+       "sayWords": ["found", "round", "sound", "ground"],
      "cap": "ou says the sound in out.",
-     "text": "Found. Round. Sound. Ground. The team o u says the sound in out."
+     "text": "The team o u says the sound in out."
     }
    ],
    "chant": [
@@ -1436,8 +1442,9 @@ window.IR_DATA_U15 = {
       "down",
       "town"
      ],
+       "sayWords": ["cow", "how", "down", "town"],
      "cap": "ow as in cow.",
-     "text": "Cow. How. Down. Town. The team o w can say the sound in cow."
+     "text": "The team o w can say the sound in cow."
     },
     {
      "who": "frill",
@@ -1449,8 +1456,9 @@ window.IR_DATA_U15 = {
       "clown",
       "crown"
      ],
+       "sayWords": ["owl", "howl", "clown", "crown"],
      "cap": "The same sound as out, with o w.",
-     "text": "Owl. Howl. Clown. Crown. The team o w can say the same sound as the team o u."
+     "text": "The team o w can say the same sound as the team o u."
     },
     {
      "who": "zip",
@@ -1462,8 +1470,9 @@ window.IR_DATA_U15 = {
       "show",
       "how"
      ],
+       "sayWords": ["snow", "cow", "show", "how"],
      "cap": "ow has two sounds.",
-     "text": "Snow. Cow. Show. How. The team o w has two sounds. Try the sound in snow. If it is not a word, try the sound in cow."
+     "text": "The team o w has two sounds. Try the sound in snow. If it is not a word, try the sound in cow."
     }
    ],
    "chant": [

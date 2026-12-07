@@ -49,8 +49,9 @@
         "cat",
         "car"
        ],
+       "sayWords": ["cat", "car"],
        "cap": "Cat, car. The bossy r changes the a.",
-       "text": "Cat. Car. In car, the r is bossy. It changes the sound of the a. Cat, car."
+       "text": "In car, the r is bossy. It changes the sound of the a."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "star",
         "far"
        ],
+       "sayWords": ["car", "jar", "star", "far"],
        "cap": "Open wide, like at the doctor.",
-       "text": "Open your mouth wide, like at the doctor. Say the words with me. Car, jar, star, far."
+       "text": "Open your mouth wide, like at the doctor. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "yarn",
         "cart"
        ],
+       "sayWords": ["farm", "barn", "yarn", "cart"],
        "cap": "Read each word with me.",
-       "text": "Read the words with me. Farm. Barn. Yarn. Cart."
+       "text": "Read the words with me."
       }
      ],
      "pa": [
@@ -621,8 +624,9 @@
         "cot",
         "corn"
        ],
+       "sayWords": ["cot", "corn"],
        "cap": "Cot, corn. The bossy r changes the o.",
-       "text": "Cot. Corn. The r is bossy again. It changes the sound of the o. Cot, corn."
+       "text": "The r is bossy again. It changes the sound of the o."
       },
       {
        "who": "frill",
@@ -635,8 +639,9 @@
         "horn",
         "storm"
        ],
+       "sayWords": ["corn", "fork", "horn", "storm"],
        "cap": "Make your mouth round.",
-       "text": "Make your mouth round. Say the words with me. Corn, fork, horn, storm."
+       "text": "Make your mouth round. Say the words with me."
       },
       {
        "who": "zip",
@@ -648,8 +653,9 @@
         "shore",
         "snore"
        ],
+       "sayWords": ["more", "store", "shore", "snore"],
        "cap": "ore says the same sound. The e is silent.",
-       "text": "O r e says the same sound as o r. The e at the end is silent. More. Store. Shore. Snore."
+       "text": "O r e says the same sound as o r. The e at the end is silent."
       }
      ],
      "pa": [
@@ -1197,8 +1203,9 @@
         "he",
         "her"
        ],
+       "sayWords": ["he", "her"],
        "cap": "He, her. The bossy r changes the e.",
-       "text": "He. Her. The r is bossy again. It changes the sound of the e. He, her."
+       "text": "The r is bossy again. It changes the sound of the e."
       },
       {
        "who": "frill",
@@ -1211,8 +1218,9 @@
         "herd",
         "perch"
        ],
+       "sayWords": ["her", "fern", "herd", "perch"],
        "cap": "Curl your tongue back a little.",
-       "text": "Curl your tongue back a little. Say the words with me. Her, fern, herd, perch."
+       "text": "Curl your tongue back a little. Say the words with me."
       },
       {
        "who": "zip",
@@ -1224,8 +1232,9 @@
         "butter",
         "hammer"
        ],
+       "sayWords": ["sister", "letter", "butter", "hammer"],
        "cap": "At the end of a word, er is very common.",
-       "text": "At the end of a word, e r is very common. Sister. Letter. Butter. Hammer."
+       "text": "At the end of a word, e r is very common."
       }
      ],
      "pa": [
@@ -1747,8 +1756,9 @@
         "bid",
         "bird"
        ],
+       "sayWords": ["bid", "bird"],
        "cap": "Bid, bird. Same sound as her.",
-       "text": "Bid. Bird. The r is bossy again. In bird, the i makes the same sound as e r. Bid, bird."
+       "text": "The r is bossy again. In bird, the i makes the same sound as e r."
       },
       {
        "who": "frill",
@@ -1761,8 +1771,9 @@
         "fur",
         "burn"
        ],
+       "sayWords": ["girl", "shirt", "fur", "burn"],
        "cap": "ir, ur, and er all say the same sound.",
-       "text": "I r, u r, and e r all say the same sound. Say the words with me. Girl, shirt, fur, burn."
+       "text": "I r, u r, and e r all say the same sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -1774,8 +1785,9 @@
         "work",
         "worst"
        ],
+       "sayWords": ["worm", "word", "work", "worst"],
        "cap": "w o r says the same sound too.",
-       "text": "W o r says that sound too. Worm. Word. Work. Worst."
+       "text": "W o r says that sound too."
       }
      ],
      "pa": [

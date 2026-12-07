@@ -9,9 +9,11 @@ window.IR_DATA_U6 = {
       "endings": ["s", "es"],
       "example": { "base": "cat", "end": "s", "word": "cats" },
       "meet": [
-        { "who": "zip", "audio": "u61_m1", "word": "cats", "chips": ["cat", "cats"], "cap": "Add s. The ending hisses, like in cats.", "text": "We add s to a word. Cat becomes cats. The ending sound is the hiss in cats." },
+        { "who": "zip", "audio": "u61_m1", "word": "cats", "chips": ["cat", "cats"],
+       "sayWords": ["cat", "cats"], "cap": "Add s. The ending hisses, like in cats.", "text": "We add s to a word. Cat becomes cats. The ending sound is the hiss in cats." },
         { "who": "frill", "audio": "u61_m2", "pairs": [["box", "boxes"], ["dish", "dishes"]], "cap": "When the word already hisses, like box or dish, add es.", "text": "When the word already hisses, like box or dish, we use the extra ending. Box becomes boxes. Dish becomes dishes. You hear an extra beat, like in boxes." },
-        { "who": "zip", "audio": "u61_m3", "word": "bugs", "chips": ["bug", "bugs"], "cap": "Listen to the sound, not the letter name.", "text": "Bug becomes bugs. That ending buzzes, like in bugs. Listen to the sound, not the letter name." }
+        { "who": "zip", "audio": "u61_m3", "word": "bugs", "chips": ["bug", "bugs"],
+       "sayWords": ["bug", "bugs"], "cap": "Listen to the sound, not the letter name.", "text": "Bug becomes bugs. That ending buzzes, like in bugs. Listen to the sound, not the letter name." }
       ],
       "hear": [
         { "word": "cats", "choices": ["cat", "cats", "caps"] },
@@ -97,7 +99,7 @@ window.IR_DATA_U6 = {
       "meet": [
         { "who": "zip", "audio": "u62_m1", "focus": "", "text": "Letters e and d make three sounds when they end a word." },
         { "who": "frill", "audio": "u62_ed", "focus": "ed", "sound": "ed_cut", "text": "This sound is the extra beat at the end of landed. Landed. Rested. Melted." },
-        { "who": "zip", "audio": "u62_d", "focus": "d", "sound": "d_cut", "text": "This sound is short. Filled, hugged, and banged." },
+        { "who": "zip", "audio": "u62_d", "focus": "d", "sound": "d_cut", "text": "This sound is short." },
         { "who": "frill", "audio": "u62_t", "focus": "t", "sound": "t_cut", "text": "This sound is the end of jumped. Jumped. Helped. Kissed." }
       ],
       "hear": [
@@ -176,9 +178,12 @@ window.IR_DATA_U6 = {
       "endings": ["s", "es", "ed", "ing"],
       "example": { "base": "hang", "end": "ing", "word": "hanging" },
       "meet": [
-        { "who": "frill", "audio": "u63_m1", "word": "hanging", "chips": ["hang", "hanging"], "cap": "Add ing to the base word.", "text": "We add ing to a base word. Hang becomes hanging. It is happening now." },
-        { "who": "zip", "audio": "u63_m2", "word": "ringing", "chips": ["lift", "lifting", "ring", "ringing"], "cap": "The ending sound is ing, like in ringing.", "text": "Lift becomes lifting. The ending sound is ing, like in ringing." },
-        { "who": "frill", "audio": "u63_m3", "word": "hanging", "chips": ["hangs", "hanging"], "cap": "Hangs and hanging do different jobs.", "text": "Hangs and hanging do different jobs. Listen for the ending." }
+        { "who": "frill", "audio": "u63_m1", "word": "hanging", "chips": ["hang", "hanging"],
+       "sayWords": ["hang", "hanging"], "cap": "Add ing to the base word.", "text": "We add ing to a base word. Hang becomes hanging. It is happening now." },
+        { "who": "zip", "audio": "u63_m2", "word": "ringing", "chips": ["lift", "lifting", "ring", "ringing"],
+       "sayWords": ["lift", "lifting", "ring", "ringing"], "cap": "The ending sound is ing, like in ringing.", "text": "Lift becomes lifting. The ending sound is ing, like in ringing." },
+        { "who": "frill", "audio": "u63_m3", "word": "hanging", "chips": ["hangs", "hanging"],
+       "sayWords": ["hangs", "hanging"], "cap": "Hangs and hanging do different jobs.", "text": "Hangs and hanging do different jobs. Listen for the ending." }
       ],
       "hear": [
         { "word": "hanging", "choices": ["hang", "hangs", "hanging"] },

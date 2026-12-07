@@ -49,8 +49,9 @@
         "bat",
         "boat"
        ],
+       "sayWords": ["bat", "boat"],
        "cap": "Bat, boat. The team o a says its name: o.",
-       "text": "Bat. Boat. In boat, the letters o a are a team. They say the name of the letter o. Bat, boat."
+       "text": "In boat, the letters o a are a team. They say the name of the letter o."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "coat",
         "soap"
        ],
+       "sayWords": ["boat", "toad", "coat", "soap"],
        "cap": "Make your mouth round, like an o.",
-       "text": "Make your mouth round, like an o. Say the words with me. Boat, toad, coat, soap."
+       "text": "Make your mouth round, like an o. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "goat",
         "toast"
        ],
+       "sayWords": ["toe", "hoe", "goat", "toast"],
        "cap": "oe at the end says the same sound.",
-       "text": "O e at the end of a word says the same sound as o a. Toe. Hoe. Goat. Toast."
+       "text": "O e at the end of a word says the same sound as o a."
       }
      ],
      "pa": [
@@ -611,8 +614,9 @@
         "lot",
         "low"
        ],
+       "sayWords": ["lot", "low"],
        "cap": "Lot, low. ow says the name of the letter o.",
-       "text": "Lot. Low. In low, the letters o w say the name of the letter o. Lot, low."
+       "text": "In low, the letters o w say the name of the letter o."
       },
       {
        "who": "frill",
@@ -625,8 +629,9 @@
         "low",
         "glow"
        ],
+       "sayWords": ["snow", "row", "low", "glow"],
        "cap": "Make your mouth round, like an o.",
-       "text": "Make your mouth round, like an o. Say the words with me. Snow, row, low, glow."
+       "text": "Make your mouth round, like an o. Say the words with me."
       },
       {
        "who": "zip",
@@ -638,8 +643,9 @@
         "grow",
         "own"
        ],
+       "sayWords": ["slow", "show", "grow", "own"],
        "cap": "Read each word with me.",
-       "text": "Read the words with me. Slow. Show. Grow. Own."
+       "text": "Read the words with me."
       }
      ],
      "pa": [
@@ -1150,8 +1156,9 @@
         "lit",
         "light"
        ],
+       "sayWords": ["lit", "light"],
        "cap": "Lit, light. i g h says the name of the letter i.",
-       "text": "Lit. Light. In light, the letters i g h work together. They say the name of the letter i. Lit, light."
+       "text": "In light, the letters i g h work together. They say the name of the letter i."
       },
       {
        "who": "frill",
@@ -1164,8 +1171,9 @@
         "right",
         "high"
        ],
+       "sayWords": ["night", "light", "right", "high"],
        "cap": "Open wide, then smile.",
-       "text": "Open your mouth wide, then smile. Say the words with me. Night, light, right, high."
+       "text": "Open your mouth wide, then smile. Say the words with me."
       },
       {
        "who": "zip",
@@ -1177,8 +1185,9 @@
         "lie",
         "bright"
        ],
+       "sayWords": ["pie", "tie", "lie", "bright"],
        "cap": "ie at the end says the same sound.",
-       "text": "I e at the end of a word says the same sound. Pie. Tie. Lie. Bright."
+       "text": "I e at the end of a word says the same sound."
       }
      ],
      "pa": [

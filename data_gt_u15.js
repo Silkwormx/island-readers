@@ -49,8 +49,9 @@
         "cot",
         "coin"
        ],
+       "sayWords": ["cot", "coin"],
        "cap": "Cot, coin. The team o i says the sound in coin.",
-       "text": "Cot. Coin. In coin, the letters o i are a team. They say the sound in coin. Cot, coin."
+       "text": "In coin, the letters o i are a team. They say the sound in coin."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "joy",
         "join"
        ],
+       "sayWords": ["boy", "toy", "joy", "join"],
        "cap": "Drop your jaw, then smile a little.",
-       "text": "Drop your jaw, then smile a little. The team o y says the same sound. Say the words with me. Boy, toy, joy, join."
+       "text": "Drop your jaw, then smile a little. The team o y says the same sound. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "soil",
         "toy"
        ],
+       "sayWords": ["coin", "boy", "soil", "toy"],
        "cap": "o i and o y say the same sound.",
-       "text": "The team o i and the team o y say the same sound. You can hear it in the middle of coin and at the end of boy. Coin, boy."
+       "text": "The team o i and the team o y say the same sound. You can hear it in the middle of coin and at the end of boy."
       }
      ],
      "pa": [
@@ -650,8 +653,9 @@
         "at",
         "out"
        ],
+       "sayWords": ["at", "out"],
        "cap": "At, out. The team o u says the sound in out.",
-       "text": "At. Out. In out, the letters o u are a team. They say the sound in out. At, out."
+       "text": "In out, the letters o u are a team. They say the sound in out."
       },
       {
        "who": "frill",
@@ -664,8 +668,9 @@
         "mouse",
         "shout"
        ],
+       "sayWords": ["cloud", "house", "mouse", "shout"],
        "cap": "Drop your jaw, then round your lips.",
-       "text": "Drop your jaw, then round your lips. The team o u says the sound in out. Say the words with me. Cloud, house, mouse, shout."
+       "text": "Drop your jaw, then round your lips. The team o u says the sound in out. Say the words with me."
       },
       {
        "who": "zip",
@@ -677,8 +682,9 @@
         "sound",
         "loud"
        ],
+       "sayWords": ["found", "round", "sound", "loud"],
        "cap": "o u says the sound in out.",
-       "text": "Found. Round. Sound. Loud. The team o u says the sound in out. You can hear it in cloud, house, and found."
+       "text": "The team o u says the sound in out. You can hear it in these words."
       }
      ],
      "pa": [
@@ -1244,8 +1250,9 @@
         "cap",
         "cow"
        ],
+       "sayWords": ["cap", "cow"],
        "cap": "Cap, cow. The team o w can say the sound in cow.",
-       "text": "Cap. Cow. In cow, the letters o w are a team. They can say the sound in cow. Cap, cow."
+       "text": "In cow, the letters o w are a team. They can say the sound in cow."
       },
       {
        "who": "frill",
@@ -1258,8 +1265,9 @@
         "owl",
         "clown"
        ],
+       "sayWords": ["how", "down", "owl", "clown"],
        "cap": "The same sound as out, with o w.",
-       "text": "The team o w can say the same sound as the team o u. Say the words with me. How, down, owl, clown."
+       "text": "The team o w can say the same sound as the team o u. Say the words with me."
       },
       {
        "who": "zip",
@@ -1271,8 +1279,9 @@
         "show",
         "how"
        ],
+       "sayWords": ["snow", "cow", "show", "how"],
        "cap": "o w has two sounds.",
-       "text": "Snow. Cow. Show. How. The team o w has two sounds. Try the sound in snow. If it is not a word, try the sound in cow."
+       "text": "The team o w has two sounds. Try the sound in snow. If it is not a word, try the sound in cow."
       }
      ],
      "pa": [

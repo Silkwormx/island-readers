@@ -39,8 +39,9 @@ window.IR_DATA_U14 = {
       "claw",
       "straw"
      ],
+       "sayWords": ["saw", "paw", "claw", "straw"],
      "cap": "aw as in saw.",
-     "text": "Saw. Paw. Claw. Straw. The team a w says the sound in saw."
+     "text": "The team a w says the sound in saw."
     },
     {
      "who": "frill",
@@ -52,8 +53,9 @@ window.IR_DATA_U14 = {
       "vault",
       "launch"
      ],
+       "sayWords": ["haul", "fault", "vault", "launch"],
      "cap": "au says it too.",
-     "text": "Haul. Fault. Vault. Launch. The team a u says the same sound as in saw."
+     "text": "The team a u says the same sound as in saw."
     },
     {
      "who": "zip",
@@ -64,8 +66,9 @@ window.IR_DATA_U14 = {
       "taught",
       "daughter"
      ],
+       "sayWords": ["caught", "taught", "daughter"],
      "cap": "augh says it too. The g h is quiet.",
-     "text": "Caught. Taught. Daughter. The letters a u g h say the sound in saw. The g h is quiet."
+     "text": "The letters a u g h say the sound in saw. The g h is quiet."
     }
    ],
    "chant": [
@@ -783,8 +786,9 @@ window.IR_DATA_U14 = {
       "thread",
       "spread"
      ],
+       "sayWords": ["bread", "head", "thread", "spread"],
      "cap": "ea as in bread.",
-     "text": "Bread. Head. Thread. Spread. Here the team e a says the sound in bed."
+     "text": "Here the team e a says the sound in bed."
     },
     {
      "who": "frill",
@@ -796,8 +800,9 @@ window.IR_DATA_U14 = {
       "breakfast",
       "instead"
      ],
+       "sayWords": ["feather", "sweater", "breakfast", "instead"],
      "cap": "Smile a little. Keep your mouth open.",
-     "text": "Feather. Sweater. Breakfast. Instead. Smile a little and say the sound in bed."
+     "text": "Smile a little and say the sound in bed."
     },
     {
      "who": "zip",
@@ -809,8 +814,9 @@ window.IR_DATA_U14 = {
       "team",
       "head"
      ],
+       "sayWords": ["leaf", "bread", "team", "head"],
      "cap": "ea has two sounds.",
-     "text": "Leaf. Bread. Team. Head. The team e a has two sounds. Try the sound in leaf. If it is not a word, try the sound in bread."
+     "text": "The team e a has two sounds. Try the sound in leaf. If it is not a word, try the sound in bread."
     }
    ],
    "chant": [

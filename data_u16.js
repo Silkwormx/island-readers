@@ -38,8 +38,9 @@ window.IR_DATA_U16 = {
       "sleigh",
       "freight"
      ],
+       "sayWords": ["eight", "weigh", "sleigh", "freight"],
      "cap": "eigh as in eight.",
-     "text": "Eight. Weigh. Sleigh. Freight. The team e i g h says the long A sound, as in eight."
+     "text": "The team e i g h says the long A sound, as in eight."
     },
     {
      "who": "frill",
@@ -50,8 +51,9 @@ window.IR_DATA_U16 = {
       "veil",
       "eight"
      ],
+       "sayWords": ["vein", "veil", "eight"],
      "cap": "ei can say it too.",
-     "text": "Vein. Veil. Eight. The team e i can say the same long A sound as eigh."
+     "text": "The team e i can say the same long A sound as eigh."
     },
     {
      "who": "zip",
@@ -63,8 +65,9 @@ window.IR_DATA_U16 = {
       "vein",
       "veil"
      ],
+       "sayWords": ["sleigh", "eight", "vein", "veil"],
      "cap": "ei and eigh say the same long A sound.",
-     "text": "Sleigh. Eight. Vein. Veil. The team e i and the team e i g h can say the same long A sound."
+     "text": "The team e i and the team e i g h can say the same long A sound."
     }
    ],
    "chant": [
@@ -698,8 +701,9 @@ window.IR_DATA_U16 = {
       "drew",
       "flew"
      ],
+       "sayWords": ["new", "blew", "drew", "flew"],
      "cap": "ew as in new.",
-     "text": "New. Blew. Drew. Flew. The team e w can say the sound in new."
+     "text": "The team e w can say the sound in new."
     },
     {
      "who": "frill",
@@ -711,8 +715,9 @@ window.IR_DATA_U16 = {
       "stew",
       "chew"
      ],
+       "sayWords": ["few", "dew", "stew", "chew"],
      "cap": "ew can say the sound in few too.",
-     "text": "Few. Dew. Stew. Chew. The team e w can also say the sound in few."
+     "text": "The team e w can also say the sound in few."
     },
     {
      "who": "zip",
@@ -724,8 +729,9 @@ window.IR_DATA_U16 = {
       "few",
       "chew"
      ],
+       "sayWords": ["stew", "new", "few", "chew"],
      "cap": "ew is a tricky team.",
-     "text": "Stew. New. Few. Chew. The team e w can say the sound in new or the sound in few. It is a tricky team."
+     "text": "The team e w can say the sound in new or the sound in few. It is a tricky team."
     }
    ],
    "chant": [
@@ -1349,8 +1355,9 @@ window.IR_DATA_U16 = {
       "thought",
       "bought"
      ],
+       "sayWords": ["though", "dough", "thought", "bought"],
      "cap": "ough can say the sound in though or thought.",
-     "text": "Though. Dough. Thought. Bought. The team o u g h can say the sound in though, or the sound in thought."
+     "text": "The team o u g h can say the sound in though, or the sound in thought."
     },
     {
      "who": "frill",
@@ -1362,8 +1369,9 @@ window.IR_DATA_U16 = {
       "enough",
       "cough"
      ],
+       "sayWords": ["tough", "rough", "enough", "cough"],
      "cap": "ough can say the sound in tough or cough too.",
-     "text": "Tough. Rough. Enough. Cough. The team o u g h can also say the sound in tough, or the sound in cough."
+     "text": "The team o u g h can also say the sound in tough, or the sound in cough."
     },
     {
      "who": "zip",
@@ -1375,8 +1383,9 @@ window.IR_DATA_U16 = {
       "tough",
       "cough"
      ],
+       "sayWords": ["bough", "though", "tough", "cough"],
      "cap": "ough is a very tricky team.",
-     "text": "Bough. Though. Tough. Cough. The team o u g h can say many sounds you already know. That is why it is a tricky team."
+     "text": "The team o u g h can say many sounds you already know. That is why it is a tricky team."
     }
    ],
    "chant": [

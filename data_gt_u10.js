@@ -49,8 +49,9 @@
         "far",
         "fair"
        ],
+       "sayWords": ["far", "fair"],
        "cap": "Far, fair. The letters a i r say air.",
-       "text": "Far. Fair. In fair, the letters a i r make a new sound. It sounds like air. Far, fair."
+       "text": "In fair, the letters a i r make a new sound. It sounds like air."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "chair",
         "stair"
        ],
+       "sayWords": ["fair", "hair", "chair", "stair"],
        "cap": "Open your mouth a little and smile.",
-       "text": "Open your mouth a little and smile. Say the words with me. Fair, hair, chair, stair."
+       "text": "Open your mouth a little and smile. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "scare",
         "spare"
        ],
+       "sayWords": ["care", "share", "scare", "spare"],
        "cap": "a r e says the same sound. The e is silent.",
-       "text": "A r e says the same sound as a i r. The e at the end is silent. Care. Share. Scare. Spare."
+       "text": "A r e says the same sound as a i r. The e at the end is silent."
       }
      ],
      "pa": [
@@ -580,8 +583,9 @@
         "he",
         "hear"
        ],
+       "sayWords": ["he", "hear"],
        "cap": "He, hear. The letters e a r say ear.",
-       "text": "He. Hear. In hear, the letters e a r work together. It sounds like ear. He, hear."
+       "text": "In hear, the letters e a r work together. It sounds like ear."
       },
       {
        "who": "frill",
@@ -594,8 +598,9 @@
         "year",
         "fear"
        ],
+       "sayWords": ["hear", "near", "year", "fear"],
        "cap": "Smile wide, like for a photo.",
-       "text": "Smile wide, like for a photo. Say the words with me. Hear, near, year, fear."
+       "text": "Smile wide, like for a photo. Say the words with me."
       },
       {
        "who": "zip",
@@ -607,8 +612,9 @@
         "beard",
         "dear"
        ],
+       "sayWords": ["clear", "gear", "beard", "dear"],
        "cap": "Read each word with me.",
-       "text": "Read the words with me. Clear. Gear. Beard. Dear."
+       "text": "Read the words with me."
       }
      ],
      "pa": [

@@ -50,8 +50,9 @@ window.IR_DATA_U20 = {
       "hopping",
       "hopped"
      ],
+       "sayWords": ["hop", "hopping", "hopped"],
      "cap": "Hop, hopping. One vowel, one last letter: double it.",
-     "text": "Hop. Hopping. Hop has one vowel and ends with one consonant, so we double the p before we add -ing. Hop, hopping."
+     "text": "Hop has one vowel and ends with one consonant, so we double the p before we add -ing."
     },
     {
      "who": "frill",
@@ -62,8 +63,9 @@ window.IR_DATA_U20 = {
       "bigger",
       "biggest"
      ],
+       "sayWords": ["big", "bigger", "biggest"],
      "cap": "Big, bigger, biggest. Double the g.",
-     "text": "Big, bigger, biggest. The same rule works for -er and -est. Double the g, then add the ending."
+     "text": "The same rule works for -er and -est. Double the g, then add the ending."
     },
     {
      "who": "zip",
@@ -75,8 +77,9 @@ window.IR_DATA_U20 = {
       "hop",
       "hopping"
      ],
+       "sayWords": ["jump", "jumping", "hop", "hopping"],
      "cap": "Two letters at the end? Just add.",
-     "text": "Jump already ends with two consonants, m and p. So we just add -ing. Jump, jumping. Hop, hopping."
+     "text": "Jump already ends with two consonants, m and p. So we just add -ing."
     }
    ],
    "chant": [
@@ -748,8 +751,9 @@ window.IR_DATA_U20 = {
       "baking",
       "baked"
      ],
+       "sayWords": ["bake", "baking", "baked"],
      "cap": "Bake, baking. Drop the e, then add -ing.",
-     "text": "Bake. Baking. Bake ends with a silent e. The ending -ing starts with a vowel, so the e steps aside. Bake, baking."
+     "text": "Bake ends with a silent e. The ending -ing starts with a vowel, so the e steps aside."
     },
     {
      "who": "frill",
@@ -760,8 +764,9 @@ window.IR_DATA_U20 = {
       "cuter",
       "cutest"
      ],
+       "sayWords": ["cute", "cuter", "cutest"],
      "cap": "Cute, cuter, cutest. The e drops again.",
-     "text": "Cute, cuter, cutest. Drop the e before -er and -est too. The vowel still says its name."
+     "text": "Drop the e before -er and -est too. The vowel still says its name."
     },
     {
      "who": "zip",
@@ -773,8 +778,9 @@ window.IR_DATA_U20 = {
       "hop",
       "hopping"
      ],
+       "sayWords": ["hope", "hoping", "hop", "hopping"],
      "cap": "Hoping or hopping? The letters tell you.",
-     "text": "Hope, hoping. Hop, hopping. One p keeps the long o. Two p's keep the short o. Read the letters carefully."
+     "text": "One p keeps the long o. Two p's keep the short o. Read the letters carefully."
     }
    ],
    "chant": [
@@ -1446,8 +1452,9 @@ window.IR_DATA_U20 = {
       "happier",
       "happiest"
      ],
+       "sayWords": ["happy", "happier", "happiest"],
      "cap": "Happy, happier, happiest. The y turns into i.",
-     "text": "Happy, happier, happiest. Happy ends with a consonant and y. Change the y to i, then add the ending."
+     "text": "Happy ends with a consonant and y. Change the y to i, then add the ending."
     },
     {
      "who": "zip",
@@ -1458,8 +1465,9 @@ window.IR_DATA_U20 = {
       "cried",
       "cries"
      ],
+       "sayWords": ["cry", "cried", "cries"],
      "cap": "Cry, cried, cries. Change y to i.",
-     "text": "Cry, cried, cries. The same switch works for -ed and -es. Change the y to i, then add the ending."
+     "text": "The same switch works for -ed and -es. Change the y to i, then add the ending."
     },
     {
      "who": "frill",
@@ -1471,6 +1479,7 @@ window.IR_DATA_U20 = {
       "play",
       "played"
      ],
+       "sayWords": ["cry", "crying", "play", "played"],
      "cap": "Keep the y before -ing.",
      "text": "Two times we keep the y. Before -ing: cry, crying. And after a vowel: play, played. Otherwise, y turns to i."
     }

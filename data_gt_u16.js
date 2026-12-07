@@ -49,8 +49,9 @@
         "eat",
         "eight"
        ],
+       "sayWords": ["eat", "eight"],
        "cap": "Eat, eight. The team e i g h says the long A sound in eight.",
-       "text": "Eat. Eight. In eight, the letters e i g h are a team. They say the long A sound, as in eight. Eat, eight."
+       "text": "In eight, the letters e i g h are a team. They say the long A sound, as in eight."
       },
       {
        "who": "frill",
@@ -63,8 +64,9 @@
         "weigh",
         "sleigh"
        ],
+       "sayWords": ["vein", "veil", "weigh", "sleigh"],
        "cap": "Make a long A. Your mouth is a little smile.",
-       "text": "Make a long A. Your mouth is a little smile. The team e i can say the same sound as e i g h. Say the words with me. Vein, veil, weigh, sleigh."
+       "text": "Make a long A. Your mouth is a little smile. The team e i can say the same sound as e i g h. Say the words with me."
       },
       {
        "who": "zip",
@@ -76,8 +78,9 @@
         "sleigh",
         "veil"
        ],
+       "sayWords": ["eight", "vein", "sleigh", "veil"],
        "cap": "e i and e i g h can say the same long A sound.",
-       "text": "The team e i and the team e i g h can say the same long A sound. You can hear it in eight and in vein. Eight, vein."
+       "text": "The team e i and the team e i g h can say the same long A sound. You can hear it in eight and in vein."
       }
      ],
      "pa": [
@@ -606,8 +609,9 @@
         "now",
         "new"
        ],
+       "sayWords": ["now", "new"],
        "cap": "Now, new. The team e w can say the sound in new.",
-       "text": "Now. New. In new, the letters e w are a team. They can say the sound in new. Now, new."
+       "text": "In new, the letters e w are a team. They can say the sound in new."
       },
       {
        "who": "frill",
@@ -620,8 +624,9 @@
         "stew",
         "chew"
        ],
+       "sayWords": ["few", "dew", "stew", "chew"],
        "cap": "e w can say the sound in few too.",
-       "text": "The team e w can also say the sound in few. Say the words with me. Few, dew, stew, chew."
+       "text": "The team e w can also say the sound in few. Say the words with me."
       },
       {
        "who": "zip",
@@ -633,8 +638,9 @@
         "stew",
         "chew"
        ],
+       "sayWords": ["new", "few", "stew", "chew"],
        "cap": "e w is a tricky team.",
-       "text": "The team e w can say the sound in new, or the sound in few. It is a tricky team. You can hear it in stew, new, and few. Stew, new, few."
+       "text": "The team e w can say the sound in new, or the sound in few. It is a tricky team. You can hear it in these words."
       }
      ],
      "pa": [
@@ -1148,8 +1154,9 @@
         "thaw",
         "though"
        ],
+       "sayWords": ["thaw", "though"],
        "cap": "Thaw, though. The team o u g h can say the sound in though.",
-       "text": "Thaw. Though. In though, the letters o u g h are a team. They can say the sound in though. Thaw, though."
+       "text": "In though, the letters o u g h are a team. They can say the sound in though."
       },
       {
        "who": "frill",
@@ -1162,8 +1169,9 @@
         "cough",
         "dough"
        ],
+       "sayWords": ["thought", "tough", "cough", "dough"],
        "cap": "o u g h can say many sounds you already know.",
-       "text": "The team o u g h can say many sounds you already know. Say the words with me. Thought, tough, cough, dough."
+       "text": "The team o u g h can say many sounds you already know. Say the words with me."
       },
       {
        "who": "zip",
@@ -1175,8 +1183,9 @@
         "cough",
         "dough"
        ],
+       "sayWords": ["though", "tough", "cough", "dough"],
        "cap": "o u g h is a very tricky team.",
-       "text": "The team o u g h is a very tricky team. It can say the sound in though, in thought, in tough, and in cough. Though, tough, dough."
+       "text": "The team o u g h is a very tricky team. It can say the sound in these words."
       }
      ],
      "pa": [
