@@ -71,8 +71,12 @@
           h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
         play = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
       }
-      view.setReplay(play);
-      Promise.resolve(play()).then(() => { if (view.scr.ok()) view.glowNext(); });
+      /* Do not call the same play() used for Repeat in this turn: the opening tap
+         can also hit Repeat and start a second copy (an echo). */
+      view.setReplay(() => { Snd.stop(); return play(); });
+      const start = IR.startPageAudio ? IR.startPageAudio(play)
+        : (Snd.stop(), (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => (view.scr.ok() ? play() : false)));
+      Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
     }
     show();
   }
