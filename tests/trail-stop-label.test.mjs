@@ -40,7 +40,7 @@ function lessonsByUnit() {
 
 function loadInfo() {
   const IR = { MODE: 'teacher', DEMO_UNLOCK_ALL: false };
-  const ctx = { window: { IR }, document: { documentElement: { classList: { add() {} } } }, location: { hash: '' } };
+  const ctx = { window: { IR }, document: { documentElement: { classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } } } }, location: { hash: '' } };
   ctx.window.window = ctx.window;
   vm.createContext(ctx);
   vm.runInContext(core, ctx);
