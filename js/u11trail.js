@@ -2031,7 +2031,7 @@
     app.append(h('div', { class: 'screen home simplepage' },
       h('div', { class: 'mwrap' },
         h('div', { class: 'gtop' }, IR.ui.pageNav('#/home')),
-        h('h1', null, 'Library'),
+        h('h1', null, 'Story Books'),
         h('p', { class: 'calm' }, 'Pick a unit to see only that unit\'s stories.'),
         list)));
   }
@@ -2045,7 +2045,7 @@
     if (!books.length) list.append(h('p', { class: 'calm' }, 'Stories for this unit will be here.'));
     const main = h('div', { class: 'gt-main gt-scroll' },
       h('div', { class: 'gt-practop' },
-        h('h1', null, 'Library'),
+        h('h1', null, 'Story Books'),
         h('p', null, 'Stories from Unit ' + u + (T.name ? ' \u00b7 ' + T.name : '') + '.')),
       list);
     const screen = h('div', {
