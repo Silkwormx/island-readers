@@ -168,7 +168,7 @@ add({
     'pics': ['moon', 'spoon', 'boots', 'broom', 'goose', 'pool', 'tooth', 'stool'],
     'bellExtra': ['noon', 'soon', 'cool', 'tool', 'hoop', 'loop', 'roof', 'book', 'good', 'man', 'pal'],
     'story': [
-        S('At noon, Zip and Frill made a moon ship from a broom and a big tin can.'),
+        S('At noon, Zip and Frill made a moon ship. They made it from a broom and a big tin can.'),
         S('"Three, two, one!" Zoom! The ship shot up past the roof of the barn.'),
         S('Soon they were on the moon. It was cool and still, and the dust was gray.'),
         S('A goose in big boots stood by a pool. She had a spoon in her hand.'),

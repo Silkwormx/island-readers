@@ -51,6 +51,7 @@ window.IR_ASK_LINES = {
  "the wig lands on a big rat": "audio/ask_gt_the_wig_lands_on_a_big_rat.mp3",
  "the wind lifts the wig": "audio/ask_gt_the_wind_lifts_the_wig.mp3",
  "then a big fish flips up smash": "audio/ask_gt_then_a_big_fish_flips_up_smash.mp3",
+ "they made it from a broom and a big tin can": "audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
  "tim taps a tin pan": "audio/ask_gt_tim_taps_a_tin_pan.mp3",
  "viv the vet has a big van": "audio/ask_gt_viv_the_vet_has_a_big_van.mp3",
  "yum the fox and the yak get jam on a quilt": "audio/ask_gt_yum_the_fox_and_the_yak_get_jam_on_a_quilt.mp3",

@@ -590,25 +590,24 @@
        "audio": "audio/u201_s_5.mp3"
       },
       {
-       "text": "Now he is sitting in the sun, and he is the hottest gecko on the beach.",
+       "text": "Now he is sitting in the sun. He is the hottest gecko on the beach.",
        "words": [
-        "Now",
-        "he",
-        "is",
-        "sitting",
-        "in",
-        "the",
-        "sun,",
-        "and",
-        "he",
-        "is",
-        "the",
-        "hottest",
-        "gecko",
-        "on",
-        "the",
-        "beach."
-       ],
+  "Now",
+  "he",
+  "is",
+  "sitting",
+  "in",
+  "the",
+  "sun.",
+  "He",
+  "is",
+  "the",
+  "hottest",
+  "gecko",
+  "on",
+  "the",
+  "beach."
+],
        "img": "img/u201_p06.webp",
        "audio": "audio/u201_s_6.mp3"
       }
