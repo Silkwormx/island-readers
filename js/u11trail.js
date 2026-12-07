@@ -441,6 +441,26 @@
   /* Kids never see a recording note. */
   function recNote() { return null; }
 
+  function songStopIndex() {
+    const at = STOPS.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
+    return at < 0 ? 0 : at;
+  }
+  function stopMark(info) {
+    if (!info) return null;
+    const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
+    for (let i = 0; i < info.total; i++) {
+      dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
+    }
+    const label = 'Stop ' + info.n + ' of ' + info.total;
+    return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
+      dots, h('span', { class: 'gt-stoptext' }, label));
+  }
+  function stepCount(t, info) {
+    const s = t || '';
+    if (info && /^\d+ of \d+$/.test(s)) return 'Step ' + s;
+    return s;
+  }
+
   function shell(app, o) {
     const scr = IR.newScreen();
     app.querySelectorAll(':scope > .screen.u11trail').forEach((el) => el.remove());
@@ -449,7 +469,8 @@
     let doBack = () => { if (o.onBack) o.onBack(); };
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
-    const countEl = h('p', { class: 'qcount' }, o.count || '');
+    const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
+    const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
@@ -479,7 +500,7 @@
     });
     const corner = o.corner || 'unit';
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
-      corner === 'home' ? home : unitBtn);
+      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo) : null);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
@@ -498,7 +519,7 @@
     return {
       scr: scr,
       stage: stage,
-      setCount(t) { countEl.textContent = t || ''; },
+      setCount(t) { countEl.textContent = stepCount(t || '', stopInfo); },
       setReplay(fn) { replay = fn || (() => {}); },
       setNext(fn) { ctx.setNext(() => { if (fn) fn(); return true; }); },
       setBack(fn) { doBack = () => { if (fn) fn(); }; },
@@ -2175,6 +2196,7 @@
       stops: STOPS.map((x) => ({ id: x.id, name: x.name })),
       gems() { return load().gems; },
       save(g) { const st = load(); st.gems = Array.isArray(g) ? g.slice() : []; save(st); },
+      setFrom(v) { const st = load(); st.moveFrom = v; save(st); },
       takeFrom() { const st = load(); const f = st.moveFrom; if (f != null) { st.moveFrom = null; save(st); } return f == null ? null : f; }
     }
   };

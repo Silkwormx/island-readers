@@ -433,7 +433,11 @@
   function setSitting(n) { try { sessionStorage.setItem('ir_gt_sit', String(n)); } catch (e) { /* ignore */ } }
   function walkFrom(L, v) {
     const x = ext(L);
-    if (x) return v === undefined ? x.takeFrom() : null;
+    if (x) {
+      if (v === undefined) return x.takeFrom();
+      if (x.setFrom) x.setFrom(v);
+      return null;
+    }
     const k = 'ir_gt_' + L.key + '_walk';
     try {
       if (v === undefined) { const r = sessionStorage.getItem(k); sessionStorage.removeItem(k); return r == null ? null : parseInt(r, 10); }
@@ -585,6 +589,29 @@
   }
 
   /* ---------- the activity shell (same layout as the Unit 1 trail) ---------- */
+  /* Pill in the stop header: "Stop 3 of 10" plus gem dots. Hidden when a game
+     is opened off the trail (Practice, Word Games, Songs). */
+  function songStopIndex(L) {
+    const list = L ? (ext(L) && ext(L).stops ? ext(L).stops : stopsOf(L)) : [];
+    const at = list.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
+    return at < 0 ? 0 : at;
+  }
+  function stopMark(info) {
+    if (!info) return null;
+    const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
+    for (let i = 0; i < info.total; i++) {
+      dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
+    }
+    const label = 'Stop ' + info.n + ' of ' + info.total;
+    return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
+      dots, h('span', { class: 'gt-stoptext' }, label));
+  }
+  function stepCount(t, info) {
+    const s = t || '';
+    if (info && /^\d+ of \d+$/.test(s)) return 'Step ' + s;
+    return s;
+  }
+
   function shell(app, L, o) {
     const T = themeOf(L);
     const scr = IR.newScreen();
@@ -594,8 +621,9 @@
     let doBack = () => { if (o.onBack) o.onBack(); };
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
-    const countEl = h('p', { class: 'qcount' }, o.count || '');
     const isMap = o.view === 'map';
+    const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex(L))) || null;
+    const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = isMap ? 'Back to Unit' : IR.backToLabel(T);
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
@@ -618,7 +646,7 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -641,7 +669,7 @@
     app.append(screen);
     return {
       scr: scr, stage: stage, screen: screen,
-      setCount(t) { countEl.textContent = t || ''; },
+      setCount(t) { countEl.textContent = stepCount(t || '', stopInfo); },
       setReplay(fn) { replay = fn || (() => {}); },
       setNext(fn) { doNext = () => { clearTimeout(timer); if (fn) fn(); }; },
       setBack(fn) { doBack = () => { if (fn) fn(); }; },
@@ -906,14 +934,16 @@
       marker.style.top = p.y + '%';
     };
     const place = (idx) => put(standBeside(list, idx, T));
-    if (reduced() || fromI == null || fromI === toI || fromI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
+    if (reduced() || fromI == null || fromI === toI || fromI < 0 || toI == null || toI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const spots = list.map((_, i) => standBeside(list, i, T));
     if (!spots[fromI] || !spots[toI]) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
+    const a = Math.min(fromI, toI), b = Math.max(fromI, toI);
     const sg = segs(spots);
     const samples = [];
-    for (let i = fromI; i < toI; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));
+    for (let i = a; i < b; i++) for (let s = 0; s <= 24; s++) samples.push(bez(sg[i], s / 24));
+    if (fromI > toI) samples.reverse();
     marker.classList.add('is-walk');
-    const ms = 1500 * Math.max(1, toI - fromI) ** 0.5;
+    const ms = 1500 * Math.max(1, Math.abs(toI - fromI)) ** 0.5;
     const t0 = performance.now();
     function frame(now) {
       if (!scr.ok()) return;

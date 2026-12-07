@@ -237,7 +237,8 @@
       phoneP: [[16, 90], [48, 91], [80, 89], [18, 76], [48, 75], [80, 74], [18, 61], [48, 60], [78, 58], [44, 44]],
       scenery: [],
       frillPhone: [70, 12, 97, 34],
-      frillWide: [72, 26, 98, 84],
+      /* Bottom stops at 76 so desktop stop 1 (pond, y=90) is not treated as at her feet. */
+      frillWide: [72, 26, 98, 76],
       stopNames: { meet: 'Meet the endings' },
       intro: 'Unit 6. Endings. Tap Start.'
     }
