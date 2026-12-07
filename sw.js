@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261207hl1';
+const CACHE = 'ir-20261207hl2';
 const ASSETS = [
  "./index.html",
  "./js/wordplay.js",
@@ -726,6 +726,13 @@ const ASSETS = [
  "./img/bell_unlit.png",
  "./img/frill.webp",
  "./img/home_zip_frill.webp",
+ "./img/home-tiles/where-to-start.webp",
+ "./img/home-tiles/story-books.webp",
+ "./img/home-tiles/songs.webp",
+ "./img/home-tiles/heart-words.webp",
+ "./img/home-tiles/word-games.webp",
+ "./img/home-tiles/word-games-jacks.webp",
+ "./img/home-tiles/search.webp",
  "./img/sky/sky_far.webp",
  "./img/sky/bridges/bridge-vine.webp",
  "./img/sky/bridges/bridge-net.webp",
@@ -9557,6 +9564,7 @@ const ASSETS = [
  "./img/f0pics/nan.webp",
  "./img/f0pics/net.webp",
  "./img/f0pics/insect.webp",
+ "./img/f0pics/newt.webp",
  "./foundation/img/objects/pen.jpg",
  "./foundation/img/objects/pup.jpg",
  "./foundation/img/letters/p_puku_pufferfish.jpg",

@@ -12,6 +12,12 @@
     link.classList.add('ir-btn', 'ir-back');
     const full = (link.getAttribute('aria-label') || link.textContent || 'Back').replace(/\s+/g, ' ').trim();
     link.setAttribute('aria-label', full || 'Back');
+    /* Teacher Back now steps back inside the lesson, so the leave-to-menu pill must not also say "Back". */
+    const row = link.closest && link.closest('.lesson-nav');
+    if (row && row.querySelector('.stepback') && /menu|lesson|group/i.test(full)) {
+      link.textContent = 'Menu';
+      return;
+    }
     if (full.length > 5) {
       link.textContent = '';
       link.append(icon('back'), document.createTextNode('Back'));
@@ -19,7 +25,7 @@
   }
 
   function order(nav) {
-    const want = ['.homebtn:not(.pageback)', '.menulink', '.storyback', '.pageback', '.ir-repeat', '.btn.next']
+    const want = ['.homebtn:not(.pageback)', '.menulink', '.stepback', '.storyback', '.pageback', '.ir-repeat', '.btn.next']
       .map((sel) => nav.querySelector(sel)).filter(Boolean);
     const have = [...nav.children].filter((el) => want.indexOf(el) >= 0);
     if (want.length === have.length && want.every((el, i) => el === have[i])) return;
@@ -48,7 +54,7 @@
     if (home) nav.insertBefore(home, nav.firstChild);
     if (page) page.classList.add('ir-nav-folded');
     shortenBack(nav.querySelector('.menulink'));
-    nav.querySelectorAll('.homebtn, .storyback, .btn.next').forEach((b) => b.classList.add('ir-btn'));
+    nav.querySelectorAll('.homebtn, .storyback, .stepback, .btn.next').forEach((b) => b.classList.add('ir-btn'));
     const repeat = h('button', {
       class: 'btn big ir-btn ir-repeat',
       type: 'button',
@@ -73,7 +79,7 @@
       busy = true;
       try {
         shortenBack(nav.querySelector('.menulink'));
-        nav.querySelectorAll('.homebtn, .storyback, .btn.next, .ir-repeat').forEach((b) => b.classList.add('ir-btn'));
+        nav.querySelectorAll('.homebtn, .storyback, .stepback, .btn.next, .ir-repeat').forEach((b) => b.classList.add('ir-btn'));
         order(nav);
         stripStoryExtras(screen);
       } finally { busy = false; }

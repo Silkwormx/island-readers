@@ -247,14 +247,22 @@
   IR.dayMenu = dayMenu;
   function gearButton(opts) {
     const label = opts && opts.label;
+    const short = opts && opts.short;
     const lines = label ? String(label).split('\n') : [];
-    const b = h('button', { class: label ? 'grownwrap' : 'gear', type: 'button', 'aria-label': 'Parent and Teacher Materials. Press and hold to open.' },
-      lines.length ? h('span', { class: 'grownlab' }, ...lines.flatMap((line, i) => i ? [h('br'), line] : [line])) : null, icon('gear'));
+    const plain = label ? String(label).replace(/\n/g, ' ') : 'Parent and Teacher Materials';
+    const aria = (opts && opts.ariaLabel) || (plain + '. Press and hold to open.');
+    let lab = null;
+    if (short && label) {
+      lab = h('span', { class: 'grownlab' }, h('span', { class: 'grownlab-full' }, plain), h('span', { class: 'grownlab-short' }, short));
+    } else if (lines.length) {
+      lab = h('span', { class: 'grownlab' }, ...lines.flatMap((line, i) => i ? [h('br'), line] : [line]));
+    }
+    const b = h('button', { class: label ? 'grownwrap' : 'gear', type: 'button', 'aria-label': aria }, lab, icon('gear'));
     let t = null;
     const start = () => { b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openGrownups(); }, 800); };
     const stop = () => { b.classList.remove('holding'); clearTimeout(t); };
     b.addEventListener('pointerdown', start); b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
-    b.addEventListener('click', () => toast('Press and hold for Parent and Teacher Materials.'));
+    b.addEventListener('click', () => toast('Press and hold for ' + plain + '.'));
     b.addEventListener('keydown', (e) => { if (e.key === 'Enter') openGrownups(); });
     return b;
   }
@@ -777,10 +785,19 @@
     const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
     if (!ledgesHome) trailBits.push(walkers);
     const grid = h('div', { class: 'bellpath skytrail', id: 'skymap' }, ...trailBits);
-    /* Square sidebar tiles: icon on top, short label under it. aria-label keeps the full name. */
-    const tab = (href, name, icoName, shortName) => h('a', { class: 'hometab', href: href, 'aria-label': name },
-      h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, icon(icoName)),
-      h('span', { class: 'hometab-name' }, shortName || name));
+    /* Square sidebar tiles: painted icon on top, short label under it. aria-label keeps the full name. */
+    const tilePic = (src) => h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, h('img', { class: 'hometab-pic', src: src, alt: '', width: 256, height: 256 }));
+    const tab = (href, name, pic) => h('a', { class: 'hometab', href: href, 'aria-label': name },
+      tilePic(pic),
+      h('span', { class: 'hometab-name' }, name));
+    const TILE = {
+      start: 'img/home-tiles/where-to-start.webp',
+      books: 'img/home-tiles/story-books.webp',
+      songs: 'img/home-tiles/songs.webp',
+      heart: 'img/home-tiles/heart-words.webp',
+      games: 'img/home-tiles/word-games.webp',
+      search: 'img/home-tiles/search.webp'
+    };
     IR.resetSideGroup('home');
     const aboutDrop = IR.sideDrop({
       group: 'home',
@@ -794,14 +811,14 @@
     const trailBtn = h('button', {
       class: 'hometab trailtab',
       type: 'button',
-      'aria-label': 'Trail Map and Placement Test',
+      'aria-label': 'Where to Start. Opens the trail map and the placement test.',
       onclick: () => openTrailMap()
-    }, h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, icon('map')), h('span', { class: 'hometab-name' }, 'Trail Map'));
+    }, tilePic(TILE.start), h('span', { class: 'hometab-name' }, 'Where to Start'));
     const sightDrop = IR.sideDrop({
       group: 'home',
-      label: 'Sight Word Practice',
-      short: 'Sight Words',
-      ico: 'star',
+      label: 'Heart Words',
+      short: 'Heart Words',
+      pic: TILE.heart,
       fill(body) {
         for (let n = 1; n <= 4; n++) {
           body.append(h('button', { class: 'drop-link', type: 'button', onclick: () => { Snd.stop(); location.hash = '#/chest' + n; } }, 'Sight words ' + n + '. Units ' + (2 * n - 1) + ' and ' + (2 * n)));
@@ -810,8 +827,8 @@
       }
     });
     const tabs = h('nav', { class: 'hometabs', 'aria-label': 'Places' },
-      trailBtn, tab('#/library', 'Library', 'book'), tab('#/songs', 'Songs', 'music'),
-      sightDrop, tab('#/practice', 'Practice', 'grid'), tab('#/find', 'Find It', 'search'));
+      trailBtn, tab('#/library', 'Story Books', TILE.books), tab('#/songs', 'Songs', TILE.songs),
+      sightDrop, tab('#/practice', 'Word Games', TILE.games), tab('#/find', 'Search', TILE.search));
     /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
     const jumpBtn = h('button', {
       class: 'homejump-btn',
@@ -820,9 +837,12 @@
       'aria-expanded': 'false',
       'aria-controls': 'homejump-sheet',
       'aria-label': 'Jump to unit'
-    }, icon('map'), h('span', { class: 'homejump-full' }, 'Jump to unit'), h('span', { class: 'homejump-short' }, 'Jump'));
-    const banner = h('header', { class: 'hbanner' }, jumpBtn, h('h1', null, 'Island Readers'), kidChip(),
-      IR.ui.gearButton({ label: 'Parent and Teacher\nMaterials' }));
+    }, icon('map'), h('span', { class: 'homejump-lab' },
+      h('span', { class: 'homejump-l1' }, 'Jump to'),
+      h('span', { class: 'homejump-l2' }, 'unit')));
+    const teacherBtn = IR.ui.gearButton({ label: 'Teacher\nMaterials', ariaLabel: 'Teacher Materials' });
+    const corner = h('div', { class: 'home-corner' }, jumpBtn, teacherBtn);
+    const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
     function readAloudBtn() {
       const TEXT = 'Learn to read with Zip and Frill. Ring every bell by learning its sounds. Start here to find your first bell.';
@@ -2016,7 +2036,7 @@
     let backHandler = null; let nextHandler = null;
     const nextBtn0 = h('button', { class: 'btn big next', type: 'button', 'aria-label': idx === LESSONS.length - 1 ? 'Next: Zip\u2019s Check' : 'Next lesson', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav' }, nextBtn0);
-    const navApi = IR.simpleNav(nav, nextBtn0, () => { Snd.stop(); location.hash = '#/island3'; });
+    const navApi = IR.simpleNav(nav, nextBtn0, () => { Snd.stop(); location.hash = '#/island3'; }, undefined, ctx);
     function complete() {
       const stars = (L.id === 'listen' || L.id === 'intro') ? 3 : mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1;
       const prev = S.lessons[L.id] || {};
@@ -2052,7 +2072,7 @@
     ctx.goNext = () => { Snd.stop(); if (nextHandler && nextHandler()) return; location.hash = '#/island3'; };
     const checkNext = h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next question', onclick: () => ctx.goNext() }, 'Next', icon('next'));
     const nav = h('div', { class: 'lesson-nav' }, checkNext);
-    IR.simpleNav(nav, checkNext, () => { Snd.stop(); location.hash = '#/island3'; });
+    IR.simpleNav(nav, checkNext, () => { Snd.stop(); location.hash = '#/island3'; }, undefined, ctx);
     const screen = h('div', { class: 'screen lessonscreen checkscreen', style: '--c:#2b2540' }, h('header', { class: 'lesson-top' }, pageNav('#/island3'), bar), instrBox, stage, nav);
     app.append(screen);
     IR.attachGameRules(ctx, screen, 'Zip\u2019s Check');
@@ -2260,7 +2280,7 @@
     app.append(h('div', { class: 'screen home simplepage' },
       h('div', { class: 'mwrap' },
         h('div', { class: 'gtop' }, pageNav('#/home')),
-        h('h1', null, 'Practice'),
+        h('h1', null, 'Word Games'),
         h('p', { class: 'calm' }, 'Pick a unit. You will see only that unit\'s games, and can switch lessons inside the unit.'),
         list)));
   }
@@ -2987,7 +3007,7 @@
     document.addEventListener('pointerdown', IR._trailPointer, true);
     app.append(h('div', { class: 'screen home simplepage trailpage' }, h('div', { class: 'mwrap trailwrap' },
       h('div', { class: 'gtop' }, pageNav('#/home')),
-      h('h1', null, 'Trail Map'),
+      h('h1', null, 'Where to Start'),
       test,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...TRAIL_MAP.marks.map(pin))),
       h('h2', null, 'Every bell'),
@@ -3050,9 +3070,9 @@
     IR._trailPointer = (e) => { pointer = e.pointerType || 'mouse'; if (!e.target.closest('.trailpinwrap')) closeTips(); };
     document.addEventListener('pointerdown', IR._trailPointer, true);
     const pins = TRAIL_MAP.marks.map(pin);
-    const box = h('div', { class: 'modal trailpop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Trail Map' },
+    const box = h('div', { class: 'modal trailpop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Where to Start' },
       x,
-      h('h2', null, 'Trail Map'),
+      h('h2', null, 'Where to Start'),
       h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
       test,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
@@ -3185,7 +3205,7 @@
     paint();
     app.append(h('div', { class: 'screen home simplepage findpage' }, h('div', { class: 'mwrap' },
       h('div', { class: 'gtop' }, pageNav('#/home')),
-      h('h1', null, 'Find It'),
+      h('h1', null, 'Search'),
       h('div', { class: 'findstack' }, input, tabs), host)));
   }
   /* ---------- router ---------- */

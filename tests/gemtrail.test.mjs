@@ -173,7 +173,7 @@ test('one clip at a time: playRounds speaks once, and Snd stops then logs each p
   assert.match(core, /this\.log\.push\(src\)/);
   assert.match(core, /if \(!opts\.keep\) this\.stop\(\)/);
   assert.match(core, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
-  assert.match(gt, /view\.setReplay\(replay\);\s*speak\(\);/);
+  assert.match(gt, /view\.setReplay\(replay\);\s*waitAfterSong\(\(\) => \{ if \(view\.scr\.ok\(\)\) speak\(\); \}\);/);
   const fill = gt.slice(gt.indexOf('fill(ctx) {'), gt.indexOf('story(ctx)'));
   assert.match(fill, /speak\(item\) \{ return sayText\(item\.say\); \}/);
   assert.doesNotMatch(fill, /speak\(item\)[\s\S]*sayText\(item\.say\)[\s\S]*sayText\(item\.say\)/);
