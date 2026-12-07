@@ -159,7 +159,10 @@
       const b = beats[i]; ctx.progress(i / beats.length); st.innerHTML = '';
       ctx.setInstr('', null);
       const face = b.who === 'frill' ? ACT('frill_paint') : ACT('zip_magnify');
-      const replay = speakerBtn(() => Snd.play(P(b.audio)), 'Hear this again');
+      const words = b.sayWords || b.chips || [];
+      const light = (w) => { st.querySelectorAll('.chip').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === w)); };
+      const play = () => IR.playMeetTeach(P(b.audio), words, say, light).then((ok) => { if (ok && b.snd && PH(b.snd) && ctx.scr.ok()) Snd.play(PH(b.snd)); });
+      const replay = speakerBtn(() => play(), 'Hear this again');
       const body = h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, b.text), replay);
       const pure = b.snd && PH(b.snd) ? h('button', { class: 'btn big sndbtn', type: 'button', onclick: () => Snd.play(PH(b.snd)) }, icon('speaker'), 'Sound') : null;
       const rec = i === 0 && (L.rec || []).length ? h('p', { class: 'recneed' }, 'Recording needed: ' + L.rec.map((x) => '/' + x + '/').join(', ') + '. Model this sound yourself.') : null;
@@ -168,9 +171,9 @@
           h('div', { class: 'panelwrap small' }, h('img', { class: 'panel', src: face, alt: b.who === 'frill' ? 'Frill' : 'Zip' })),
           h('p', { class: 'bigword' }, colorWord(b.word, L)), pure),
         b.cap ? h('p', { class: 'cap' }, b.cap) : null, rec,
-        h('div', { class: 'chips' }, ...(b.chips || []).map((w) => h('button', { class: 'chip', type: 'button', onclick: () => say(w) }, colorWord(w, L))))));
+        h('div', { class: 'chips' }, ...words.map((w) => h('button', { class: 'chip', type: 'button', 'data-w': w, onclick: () => { Snd.stop(); say(w); } }, colorWord(w, L))))));
       ctx.setNextLabel(i === beats.length - 1 ? 'Activities' : 'Next');
-      Snd.play(P(b.audio)).then(() => { if (b.snd && PH(b.snd) && ctx.scr.ok()) Snd.play(PH(b.snd)); });
+      play();
     };
     ctx.setNext(() => { if (i < beats.length - 1) { i++; show(); return true; } return false; });
     ctx.setBack(() => { if (i > 0) { i--; show(); return true; } return false; });

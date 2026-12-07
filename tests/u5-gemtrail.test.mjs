@@ -50,7 +50,7 @@ test('Unit 5 pack: 5.1 silent e and 5.2 tricky e on the gem trail, every file pr
 
 test('Unit 5 is wired in: script before the engine, yellow theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u5\.js"><\/script>\s*(<script src="data_(?:gt_u\d+|story_splits|ask_lines)\.js"><\/script>\s*)*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261207hl2'/);
+  assert.match(sw, /const CACHE = 'ir-20261207hl3'/);
   for (const f of ['data_gt_u5.js', 'img/u5-trail-wide.webp', 'img/u5-trail-phone.webp', 'img/u5-bell.webp', 'img/u51g_p1.webp', 'img/u53g_p8.webp', 'img/u5pics/cape.webp', 'audio/u51g_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

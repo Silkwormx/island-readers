@@ -39,8 +39,9 @@ window.IR_DATA_U21 = {
       "zip",
       "unzip"
      ],
+       "sayWords": ["lock", "unlock", "zip", "unzip"],
      "cap": "un- means not, or the opposite.",
-     "text": "Lock. Unlock. The prefix un- goes at the front of a word and flips it. Lock, unlock. Zip, unzip."
+     "text": "The prefix un- goes at the front of a word and flips it."
     },
     {
      "who": "frill",
@@ -52,8 +53,9 @@ window.IR_DATA_U21 = {
       "like",
       "dislike"
      ],
+       "sayWords": ["agree", "disagree", "like", "dislike"],
      "cap": "dis- flips a word too.",
-     "text": "Agree, disagree. Like, dislike. The prefix dis- also means not, or the opposite. Read the prefix, then the base word."
+     "text": "The prefix dis- also means not, or the opposite. Read the prefix, then the base word."
     },
     {
      "who": "zip",
@@ -64,8 +66,9 @@ window.IR_DATA_U21 = {
       "uncle",
       "under"
      ],
+       "sayWords": ["unhappy", "uncle", "under"],
      "cap": "Cover it. Is a real word left?",
-     "text": "Unhappy. Cover un, and happy is left. That is a real word, so un is a prefix. Uncle: cover un, and cle is left. Not a word. No prefix there."
+     "text": "Cover un, and happy is left. That is a real word, so un is a prefix. Uncle: cover un, and cle is left. Not a word. No prefix there."
     }
    ],
    "chant": [
@@ -739,8 +742,9 @@ window.IR_DATA_U21 = {
       "paint",
       "repaint"
      ],
+       "sayWords": ["build", "rebuild", "paint", "repaint"],
      "cap": "re- means again.",
-     "text": "Build, rebuild. Paint, repaint. The prefix re- means again. Rebuild means build it again."
+     "text": "The prefix re- means again. Rebuild means build it again."
     },
     {
      "who": "zip",
@@ -752,8 +756,9 @@ window.IR_DATA_U21 = {
       "view",
       "preview"
      ],
+       "sayWords": ["heat", "preheat", "view", "preview"],
      "cap": "pre- means before.",
-     "text": "Heat, preheat. We preheat the oven before we bake. The prefix pre- means before. View, preview."
+     "text": "We preheat the oven before we bake. The prefix pre- means before."
     },
     {
      "who": "frill",
@@ -764,8 +769,9 @@ window.IR_DATA_U21 = {
       "ready",
       "pretty"
      ],
+       "sayWords": ["refill", "ready", "pretty"],
      "cap": "Cover it. Is a real word left?",
-     "text": "Refill. Cover re, and fill is left, a real word. Ready: cover re, and ady is left. Not a word, so ready has no prefix. Pretty is the same."
+     "text": "Cover re, and fill is left, a real word. Ready: cover re, and ady is left. Not a word, so ready has no prefix. Pretty is the same."
     }
    ],
    "chant": [

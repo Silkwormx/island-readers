@@ -36,6 +36,41 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  /* Shuffle answer choices so the right one does not sit in the same slot more than maxStreak rounds in a row. */
+  function shuffleAnswer(list, answer, prevSlots, maxStreak) {
+    const items = list.slice();
+    const max = maxStreak == null ? 2 : maxStreak;
+    const prev = prevSlots || [];
+    let last = prev.length ? prev[prev.length - 1] : -1;
+    let streak = 0;
+    for (let i = prev.length - 1; i >= 0; i--) { if (prev[i] === last) streak++; else break; }
+    let out = shuffle(items);
+    let pos = out.indexOf(answer);
+    if (items.length > 1 && streak >= max && pos === last && last >= 0) {
+      let j = 0;
+      for (; j < out.length; j++) if (j !== pos) break;
+      if (j < out.length) { const tmp = out[pos]; out[pos] = out[j]; out[j] = tmp; pos = j; }
+    }
+    return out;
+  }
+  /* Teaching clip first, then each model word with a pause, lighting it on screen. */
+  function playMeetTeach(audioSrc, words, sayFn, lightFn) {
+    const pause = 700;
+    Snd.stop();
+    const id = Snd.id;
+    return (async () => {
+      await Snd.play(audioSrc, { keep: true });
+      if (Snd.id !== id) return false;
+      for (const w of (words || [])) {
+        if (Snd.id !== id) return false;
+        if (lightFn) lightFn(w);
+        await sayFn(w);
+        if (Snd.id !== id) return false;
+        await sleep(pause);
+      }
+      return true;
+    })();
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function colorWord(w) {
     const m = /(ang|ing|ong|ung)$/.exec(w);
@@ -430,7 +465,7 @@
     return b;
   }
 
-  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
+  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, shuffleAnswer, playMeetTeach, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,
