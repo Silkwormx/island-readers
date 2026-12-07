@@ -91,7 +91,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261207echo2'/);
+  assert.match(sw, /const CACHE = 'ir-20261207ftsb2'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -161,6 +161,15 @@ test('r2: each team card is one painted scene of that team\'s letter creatures; 
   assert.match(read('js/unitlanding.js'), /SCENE_POS_PHONE = \{ 0: 'center 50%'/);
   assert.match(read('unitlanding.css'), /ul-u0 \.ul-scene\{aspect-ratio:16\/7\.6/);
   assert.match(read('foundationtrail.css'), /gt-u0\[data-view="map"\] \.u11t-top \.acttitle/);
+});
+
+test('Meet the letters cards shrink to the stage so a right-side scroll bar does not appear', () => {
+  const css = read('foundationtrail.css');
+  assert.match(css, /\.gtrail \.ft-card\{[^}]*overflow:hidden/);
+  assert.match(css, /\.gtrail \.ft-row\{[^}]*min-height:0/);
+  assert.match(css, /\.gtrail \.ft-fig img\{[^}]*aspect-ratio:1\/1/);
+  assert.match(css, /\.gtrail \.ft-allit-pic\{[^}]*min-height:0/);
+  assert.match(css, /data-view="fmeet"[^]*overflow:hidden/, 'wins over gemtrail overflow:auto');
 });
 
 test('each Foundations team has its own cheer art of that team\'s letters', () => {
