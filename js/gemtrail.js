@@ -398,7 +398,7 @@
     }
     parts.forEach((tok) => {
       if (!tok) return;
-      if (/^\s+$/.test(tok)) { if (!sentence) box.append(tok); return; }
+      if (/^\s+$/.test(tok)) { box.append(tok); return; }
       const bare = tok.replace(/[^A-Za-z]/g, '');
       if (multi && hearts[bare.toLowerCase()]) {
         box.append(h('span', { class: 'u11t-hw', 'aria-label': bare + ', heart word' },
@@ -2498,7 +2498,8 @@
         yesText(item) { return item.text; },
         render(item, status, hit) {
           const dir = h('p', { class: 'u11t-prompt gt-filldir' }, FILL_DIR);
-          const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), ' ', h('span', { class: 'gt-blank' }, '\u00a0'), item.punct, ' ', wordNode(item.after, L, { sentence: true }));
+          const blank = h('span', { class: 'gt-blankwrap' }, h('span', { class: 'gt-blank' }, '\u00a0'), item.punct || '');
+          const line = h('p', { class: 'u11t-line gt-sent' }, wordNode(item.before, L, { sentence: true }), blank, wordNode(item.after, L, { sentence: true }));
           /* The answer's picture stays hidden (a ? card) until the right word is tapped, so it cannot give the answer away. */
           /* Foundations sentences come with their own picture (the story page), shown from the start so no child is guessing. */
           const ap = item.img ? h('img', { class: 'u11t-pic u11t-bigpic', src: item.img, alt: '' }) : pic(item.answer, 'u11t-pic u11t-bigpic');

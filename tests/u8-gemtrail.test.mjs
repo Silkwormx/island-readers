@@ -50,7 +50,7 @@ test('Unit 8 pack: 8.1 tch, 8.2 dge and 8.3 long vowel endings on the gem trail,
 
 test('Unit 8 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u8\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261207names4'/);
+  assert.match(sw, /const CACHE = 'ir-20261207names5'/);
   for (const f of ['data_gt_u8.js', 'img/u8-trail-wide.webp', 'img/u8-trail-phone.webp', 'img/u8-bell.webp', 'img/u8pics/match.webp', 'img/u81-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

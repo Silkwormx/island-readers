@@ -211,7 +211,7 @@ body:not(.teach) .u11t-rec{display:none}
 .u11t-tile.gone{visibility:hidden}
 
 /* Sentences */
-.u11t-sent{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;font:700 clamp(1.25rem,4.5vw,1.9rem)/1.2 Andika,sans-serif}
+.u11t-sent{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.33em;row-gap:.15em;gap:.15em .33em;font:700 clamp(1.25rem,4.5vw,1.9rem)/1.2 Andika,sans-serif}
 .u11t-blank{min-width:3.2rem;border-bottom:4px solid #C95A10;display:inline-block}
 
 /* Books and library */
