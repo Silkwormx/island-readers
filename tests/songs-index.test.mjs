@@ -14,14 +14,14 @@ const sw = read('sw.js');
 
 test('home has an About bar above the picture and square tiles under it', () => {
   const home = screens.slice(screens.indexOf('function homeScreen()'), screens.indexOf('function gemScreen()'));
-  assert.match(home, /tab\('#\/library', 'Library', 'book'\)/);
-  assert.match(home, /tab\('#\/songs', 'Songs', 'music'\)/);
-  assert.match(home, /tab\('#\/practice', 'Practice', 'grid'\)/);
-  assert.match(home, /tab\('#\/find', 'Find It', 'search'\)/);
+  assert.match(home, /tab\('#\/library', 'Story Books', TILE.books\)/);
+  assert.match(home, /tab\('#\/songs', 'Songs', TILE.songs\)/);
+  assert.match(home, /tab\('#\/practice', 'Word Games', TILE.games\)/);
+  assert.match(home, /tab\('#\/find', 'Search', TILE.search\)/);
   assert.match(home, /short: 'About'/);
-  assert.match(home, /short: 'Sight Words'/);
-  assert.match(home, /'Trail Map'\)/);
-  assert.match(home, /'aria-label': 'Trail Map and Placement Test'/);
+  assert.match(home, /short: 'Heart Words'/);
+  assert.match(home, /'Where to Start'\)/);
+  assert.match(home, /Where to Start\. Opens the trail map and the placement test/);
   assert.match(home, /homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.equal(home.includes('aboutDrop, trailBtn'), false);
   assert.match(tiles, /aspect-ratio:1 \/ 1/);
@@ -58,7 +58,7 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261207ed2'"));
+  assert.ok(sw.includes("const CACHE = 'ir-20261207ed3'"));
   assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');
@@ -73,6 +73,8 @@ test('home remembers the last unit, and the header has Jump to unit', () => {
   assert.match(head, /function lastHomeUnit/);
   assert.match(head, /function setupHomeScroll/);
   assert.match(home, /Jump to unit/);
+  assert.match(home, /Teacher Materials/);
+  assert.match(home, /home-corner/);
   assert.match(home, /homejump-btn/);
   assert.match(home, /setupHomeScroll\(scr, grid, banner, jumpBtn\)/);
   assert.match(screens, /rememberHomeUnit\(remembered\)/);

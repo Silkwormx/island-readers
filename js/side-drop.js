@@ -62,7 +62,7 @@
       'aria-expanded': 'false',
       'aria-label': opts.short ? opts.label : null
     },
-      opts.ico ? h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, IR.icon(opts.ico)) : null,
+      opts.pic ? h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, h('img', { class: 'hometab-pic', src: opts.pic, alt: '', width: 256, height: 256 })) : (opts.ico ? h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, IR.icon(opts.ico)) : null),
       h('span', { class: 'hometab-name sidedrop-label' }, opts.short || opts.label));
     const wrap = h('div', { class: 'sidedrop' + (opts.extraClass ? ' ' + opts.extraClass : '') });
     const item = {
