@@ -477,4 +477,22 @@
     if (s && s.charAt(0) !== '#') return 'Back to ' + s;
     return 'Back to Unit';
   };
+  /* Hash of an open gem-trail stop, or null when a game is opened off the trail
+     (Word Games, Practice, the Songs index, the trail map). Song stops pass songIndex. */
+  window.IR.trailStopInfo = function (hash, songIndex) {
+    const src = hash || (typeof location !== 'undefined' ? location.hash : '') || '';
+    const m = /#\/u\d+\/u\d+\/trail\/(end|song|\d+)(?:\/|$|\?)/.exec(src);
+    if (!m) return null;
+    const total = 10;
+    const tok = m[1];
+    if (tok === 'end') return { n: total, total: total, i: total - 1, kind: 'bell' };
+    if (tok === 'song') {
+      const i = (songIndex == null || songIndex < 0) ? 0 : songIndex;
+      return { n: Math.min(i + 1, total), total: total, i: i, kind: 'song' };
+    }
+    const i = parseInt(tok, 10);
+    if (!isFinite(i) || i < 0) return null;
+    const n = Math.min(i + 1, total);
+    return { n: n, total: total, i: Math.min(i, total - 1), kind: n === total ? 'bell' : 'stop' };
+  };
 })();
