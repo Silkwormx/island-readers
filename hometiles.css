@@ -507,3 +507,50 @@
 @media (min-width:600px) and (max-width:999px){
   .screen.skyhome .homeside .sidecards{grid-template-columns:repeat(4, minmax(0, 1fr));max-width:40rem;margin-left:auto;margin-right:auto}
 }
+
+/* Dec 8 2026: Story Books unit cards expand in place into that unit's stories. The stories panel spans the whole row under the row of the tapped unit. */
+.screen.skyhome .homeside .sbunit{position:relative}
+.screen.skyhome .homeside .sbunit-chev{
+  position:absolute;top:7px;right:7px;width:1.35rem;height:1.35rem;border-radius:999px;
+  background:#FFFDF8;border:2px solid #F28C00;box-sizing:border-box;
+}
+.screen.skyhome .homeside .sbunit-chev::before{
+  content:'';position:absolute;left:50%;top:46%;width:.42rem;height:.42rem;
+  border-right:2.5px solid #C45C00;border-bottom:2.5px solid #C45C00;
+  transform:translate(-50%,-65%) rotate(45deg);
+}
+.screen.skyhome .homeside .sbunit.is-open{background:#FFE7B8;outline:3px solid #2B2540;outline-offset:1px}
+.screen.skyhome .homeside .sbunit.is-open .sbunit-chev::before{top:58%;transform:translate(-50%,-35%) rotate(-135deg)}
+.screen.skyhome .homeside .sbnest{
+  grid-column:1 / -1;box-sizing:border-box;margin:.1rem 0 .2rem;padding:.45rem .5rem .5rem;
+  background:#FFFDF8;border:3px dashed #E0A84A;border-radius:.9rem;
+}
+.screen.skyhome .homeside .sbnest-head{
+  margin:0 0 .35rem;text-align:center;font:700 .95rem/1.2 Andika,sans-serif;color:#2B2540;letter-spacing:0;
+}
+.screen.skyhome .homeside .sbnest-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px}
+.screen.skyhome .homeside .sbstory{
+  display:grid;grid-template-columns:3.6rem minmax(0, 1fr);align-items:center;column-gap:6px;
+  min-width:0;padding:4px;box-sizing:border-box;
+  background:#FFF8E7;color:#2B2540;border:2px solid #F28C00;border-radius:.7rem;
+  box-shadow:0 2px 0 rgba(242,140,0,.25);text-decoration:none;letter-spacing:0;word-spacing:.04em;
+}
+.screen.skyhome .homeside .sbstory:focus-visible{outline:3px solid #1F6F78;outline-offset:2px}
+.screen.skyhome .homeside .sbstory-pic{display:block;width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:.4rem;background:#F6EBD2}
+.screen.skyhome .homeside .sbstory-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.screen.skyhome .homeside .sbstory-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.screen.skyhome .homeside .sbstory-lesson{font:700 .66rem/1.15 Andika,sans-serif;color:#C45C00;overflow-wrap:normal}
+.screen.skyhome .homeside .sbstory-title{font:700 .8rem/1.15 Andika,sans-serif;color:#2B2540;overflow-wrap:normal;text-wrap:balance}
+.screen.skyhome .homeside .sbnest-all{
+  display:block;margin:.4rem auto 0;width:max-content;max-width:100%;
+  font:700 .82rem/1.2 Andika,sans-serif;color:#1F6F78;text-decoration:underline;letter-spacing:0;
+}
+@media (min-width:1000px){
+  .screen.skyhome .homeside .sbnest-grid{gap:8px}
+  .screen.skyhome .homeside .sbstory{grid-template-columns:4.4rem minmax(0, 1fr)}
+  .screen.skyhome .homeside .sbstory-title{font-size:.92rem}
+  .screen.skyhome .homeside .sbstory-lesson{font-size:.74rem}
+}
+@media (min-width:600px) and (max-width:999px){
+  .screen.skyhome .homeside .sbnest-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}

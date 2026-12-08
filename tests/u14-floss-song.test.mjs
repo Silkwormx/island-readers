@@ -21,7 +21,7 @@ test('lesson 1.4 floss song is the first stop, uncut, with real-letter lyrics', 
   assert.doesNotMatch(gt, /Listen to the song/);
   assert.doesNotMatch(gt.slice(gt.indexOf("u14: {")), /^\s*cutEnd: 3/m);
   assert.match(gt, /cutEnd: null/);
-  assert.match(sw, /const CACHE = 'ir-20261208sd1'/);
+  assert.match(sw, /const CACHE = 'ir-20261208sb1'/);
   assert.match(sw, /u1_floss\.mp3/);
   assert.match(sw, /u14-song-cover\.jpg/);
   const song = fs.readFileSync(new URL('../audio/songs/u1_floss.mp3', import.meta.url));

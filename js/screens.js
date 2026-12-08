@@ -849,7 +849,7 @@
     const unitList = () => Object.keys(unitThemes()).map((k) => +k).sort((a, b) => a - b);
     const unitTile = (u) => 'img/units/tile' + String(u).padStart(2, '0') + '.webp';
     function homeLibraryBooks() {
-      const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map((book) => ({ thumb: book.thumb || 'img/u11-book.jpg', unit: 1 }));
+      const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map((book) => ({ id: book.id, title: book.title, thumb: book.thumb || 'img/u11-book.jpg', unit: 1, lessonLabel: 'Lesson 1.1 \u00b7 Short a', href: '#/library/' + book.id }));
       return u11.concat(IR.gemTrail && IR.gemTrail.books ? IR.gemTrail.books() : []);
     }
     /* Keep letter lists like "a m s t" on one line in the small song cards. */
@@ -861,17 +861,83 @@
       short: 'Story Books',
       pic: TILE.books,
       fill(body) {
+        /* Dec 8 2026: each unit card expands in place into that unit's stories (small picture cards). Only a story card opens a story. */
         const books = homeLibraryBooks();
-        const grid = h('div', { class: 'sidecards sidecards-units' });
-        unitList().forEach((u) => {
+        const grid = h('div', { class: 'sidecards sidecards-units sbunits' });
+        const units = unitList();
+        const cards = [];
+        let openUnit = 0;
+        let nest = null;
+        const closeNest = () => {
+          if (nest) { nest.remove(); nest = null; }
+          openUnit = 0;
+          cards.forEach((c) => { c.setAttribute('aria-expanded', 'false'); c.classList.remove('is-open'); });
+        };
+        const cols = () => {
+          const t = getComputedStyle(grid).gridTemplateColumns;
+          return t && t !== 'none' ? t.split(' ').filter(Boolean).length : 3;
+        };
+        const buildNest = (u, mine) => {
+          const T = unitThemes()[u] || {};
+          const box = h('div', { class: 'sbnest', role: 'group', 'aria-label': 'Unit ' + u + ' stories' });
+          const head = h('p', { class: 'sbnest-head' }, 'Unit ' + u + ' stories');
+          const list = h('div', { class: 'sbnest-grid' });
+          mine.forEach((b) => {
+            const lesson = b.lessonLabel || '';
+            list.append(h('a', { class: 'sbstory', href: b.href, 'aria-label': (lesson ? lesson + '. ' : '') + b.title + '. Open the story.' },
+              h('span', { class: 'sbstory-pic', 'aria-hidden': 'true' }, h('img', { src: b.thumb, alt: '', loading: 'lazy' })),
+              h('span', { class: 'sbstory-txt' },
+                lesson ? h('span', { class: 'sbstory-lesson' }, lesson) : null,
+                h('span', { class: 'sbstory-title' }, b.title))));
+          });
+          if (!mine.length) list.append(h('p', { class: 'drop-soon' }, 'Stories for this unit will be here.'));
+          box.append(head, list, h('a', { class: 'sbnest-all', href: '#/library/u' + u }, 'See all Unit ' + u + ' stories'));
+          return box;
+        };
+        const placeNest = () => {
+          if (!nest || !openUnit) return;
+          const i = units.indexOf(openUnit);
+          const c = cols();
+          const end = Math.min(units.length - 1, (Math.floor(i / c) + 1) * c - 1);
+          const anchor = cards[end];
+          if (anchor && anchor.nextSibling !== nest) anchor.after(nest);
+        };
+        units.forEach((u) => {
           const T = unitThemes()[u] || {};
           const mine = books.filter((b) => b.unit === u);
           const n = mine.length;
           const pic = (mine[0] && mine[0].thumb) || unitTile(u);
-          grid.append(picCard('#/library/u' + u, pic, 'Unit ' + u, T.name || '',
-            'Unit ' + u + '. ' + (T.name || '') + '. ' + n + (n === 1 ? ' story.' : ' stories.')));
+          const card = h('button', {
+            class: 'sidecard sbunit', type: 'button', 'aria-expanded': 'false',
+            'aria-label': 'Unit ' + u + '. ' + (T.name || '') + '. ' + n + (n === 1 ? ' story.' : ' stories.') + ' Shows the stories.'
+          },
+            h('span', { class: 'sidecard-pic', 'aria-hidden': 'true' }, h('img', { src: pic, alt: '', loading: 'lazy' })),
+            h('span', { class: 'sidecard-name' }, 'Unit ' + u),
+            h('span', { class: 'sidecard-sub' }, T.name || ''),
+            h('span', { class: 'sbunit-chev', 'aria-hidden': 'true' }));
+          card.addEventListener('click', () => {
+            if (openUnit === u) { closeNest(); return; }
+            closeNest();
+            openUnit = u;
+            nest = buildNest(u, mine);
+            card.setAttribute('aria-expanded', 'true');
+            card.classList.add('is-open');
+            placeNest();
+            requestAnimationFrame(() => {
+              if (!nest) return;
+              const scroller = body.closest('.sidedrop-body') || body;
+              const top = nest.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+              if (top + nest.offsetHeight > scroller.clientHeight) scroller.scrollTop += top + nest.offsetHeight - scroller.clientHeight + 8;
+            });
+          });
+          cards.push(card);
+          grid.append(card);
         });
         body.append(cardsHead('Story Books'), grid);
+        let lastCols = 0;
+        const onResize = () => { const c = cols(); if (c !== lastCols) { lastCols = c; placeNest(); } };
+        window.addEventListener('resize', onResize);
+        window.addEventListener('hashchange', () => window.removeEventListener('resize', onResize), { once: true });
       }
     });
     const songsDrop = IR.sideDrop({
