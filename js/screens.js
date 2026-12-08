@@ -827,9 +827,16 @@
       short: 'Heart Words',
       pic: TILE.heart,
       fill(body) {
+        /* Dec 8 2026: the Heart Words panel shows the four treasure boxes as small cards (same painted chest and number badge as the Heart Words box page). */
+        const grid = h('div', { class: 'hwgrid' });
         for (let n = 1; n <= 4; n++) {
-          body.append(h('button', { class: 'drop-link', type: 'button', onclick: () => { Snd.stop(); location.hash = '#/chest' + n; } }, 'Sight words ' + n + '. Units ' + (2 * n - 1) + ' and ' + (2 * n)));
+          const units = 'Units ' + (2 * n - 1) + ' and ' + (2 * n);
+          grid.append(h('button', { class: 'hwbox', type: 'button', 'aria-label': 'Box ' + n + '. ' + units + '. Open.', onclick: () => { Snd.stop(); location.hash = '#/chest' + n; } },
+            h('span', { class: 'hwbox-pic', html: IR.chestSVG(n, 'home'), 'aria-hidden': 'true' }),
+            h('span', { class: 'hwbox-name' }, 'Box ' + n),
+            h('span', { class: 'hwbox-units' }, units)));
         }
+        body.append(grid);
         body.append(h('p', { class: 'drop-soon' }, 'Units 9 and 10 come later.'));
       }
     });
@@ -2309,7 +2316,7 @@
       IR.newScreen();
       app.append(h('div', { class: 'screen simplepage boxpage' }, h('div', { class: 'mwrap' },
         h('div', { class: 'gtop' }, pageNav('#/home')),
-        h('h1', null, 'Sight Word Practice'),
+        h('h1', null, 'Heart Words'),
         h('p', { class: 'calm' }, 'Tap a box.'),
         h('div', { class: 'chestlist boxgrid' }, ...rows))));
       return;
