@@ -840,9 +840,86 @@
         body.append(h('p', { class: 'drop-soon' }, 'Units 9 and 10 come later.'));
       }
     });
+    /* Dec 8 2026: Story Books, Songs and Word Games open picture-card panels like Heart Words. Each card goes where the matching page's own list goes. */
+    const picCard = (href, pic, name, sub, label) => h('a', { class: 'sidecard', href: href, 'aria-label': label },
+      h('span', { class: 'sidecard-pic', 'aria-hidden': 'true' }, h('img', { src: pic, alt: '', loading: 'lazy' })),
+      h('span', { class: 'sidecard-name' }, name),
+      sub ? h('span', { class: 'sidecard-sub' }, sub) : null);
+    const unitThemes = () => (IR.gemTrail && IR.gemTrail.themes) || {};
+    const unitList = () => Object.keys(unitThemes()).map((k) => +k).sort((a, b) => a - b);
+    const unitTile = (u) => 'img/units/tile' + String(u).padStart(2, '0') + '.webp';
+    function homeLibraryBooks() {
+      const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map((book) => ({ thumb: book.thumb || 'img/u11-book.jpg', unit: 1 }));
+      return u11.concat(IR.gemTrail && IR.gemTrail.books ? IR.gemTrail.books() : []);
+    }
+    /* Keep letter lists like "a m s t" on one line in the small song cards. */
+    const keepLetters = (t) => String(t).replace(/\b(\w) (?=\w\b)/g, '$1\u00a0');
+    const cardsHead = (text) => h('p', { class: 'sidecards-head' }, text);
+    const booksDrop = IR.sideDrop({
+      group: 'home',
+      label: 'Story Books',
+      short: 'Story Books',
+      pic: TILE.books,
+      fill(body) {
+        const books = homeLibraryBooks();
+        const grid = h('div', { class: 'sidecards sidecards-units' });
+        unitList().forEach((u) => {
+          const T = unitThemes()[u] || {};
+          const mine = books.filter((b) => b.unit === u);
+          const n = mine.length;
+          const pic = (mine[0] && mine[0].thumb) || unitTile(u);
+          grid.append(picCard('#/library/u' + u, pic, 'Unit ' + u, T.name || '',
+            'Unit ' + u + '. ' + (T.name || '') + '. ' + n + (n === 1 ? ' story.' : ' stories.')));
+        });
+        body.append(cardsHead('Story Books'), grid);
+      }
+    });
+    const songsDrop = IR.sideDrop({
+      group: 'home',
+      label: 'Songs',
+      short: 'Songs',
+      pic: TILE.songs,
+      fill(body) {
+        const songs = (IR.gemTrail && IR.gemTrail.songIndex) ? IR.gemTrail.songIndex() : [];
+        body.append(cardsHead('Songs'));
+        let unit = null;
+        let grid = null;
+        songs.forEach((song) => {
+          if (song.unit !== unit) {
+            unit = song.unit;
+            body.append(h('p', { class: 'sidecards-unit', style: '--bell:' + song.bell },
+              h('span', { class: 'sidecards-dot', 'aria-hidden': 'true' }),
+              song.unitName + (song.unitTitle ? ' \u00b7 ' + song.unitTitle : '')));
+            grid = h('div', { class: 'sidecards sidecards-songs' });
+            body.append(grid);
+          }
+          const ready = !!song.src;
+          const team = /^u0(\d)$/.exec(song.key);
+          const pic = song.cover ? song.cover.src : (team ? 'img/f0-team' + team[1] + '.webp' : TILE.songs);
+          const lesson = song.unit === 0 ? 'Team ' + (team ? team[1] : '') : song.lessonLabel.split(' \u00b7 ')[0];
+          grid.append(picCard('#/songs/' + song.key, pic, keepLetters(song.title), lesson,
+            song.lessonLabel + '. ' + song.title + (ready ? '.' : '. Coming soon.')));
+        });
+      }
+    });
+    const gamesDrop = IR.sideDrop({
+      group: 'home',
+      label: 'Word Games',
+      short: 'Word Games',
+      pic: TILE.games,
+      fill(body) {
+        const grid = h('div', { class: 'sidecards sidecards-units' });
+        unitList().forEach((u) => {
+          const T = unitThemes()[u] || {};
+          grid.append(picCard(practiceUnitHref(u), unitTile(u), 'Unit ' + u, T.name || '',
+            'Unit ' + u + '. ' + (T.name || '') + '. Practice games for this unit.'));
+        });
+        body.append(cardsHead('Word Games'), grid);
+      }
+    });
     const tabs = h('nav', { class: 'hometabs', 'aria-label': 'Places' },
-      trailBtn, tab('#/library', 'Story Books', TILE.books), tab('#/songs', 'Songs', TILE.songs),
-      sightDrop, tab('#/practice', 'Word Games', TILE.games), tab('#/find', 'Search', TILE.search));
+      trailBtn, booksDrop, songsDrop,
+      sightDrop, gamesDrop, tab('#/find', 'Search', TILE.search));
     /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
     const jumpBtn = h('button', {
       class: 'homejump-btn',

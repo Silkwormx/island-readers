@@ -14,9 +14,9 @@ const sw = read('sw.js');
 
 test('home has an About bar above the picture and square tiles under it', () => {
   const home = screens.slice(screens.indexOf('function homeScreen()'), screens.indexOf('function gemScreen()'));
-  assert.match(home, /tab\('#\/library', 'Story Books', TILE.books\)/);
-  assert.match(home, /tab\('#\/songs', 'Songs', TILE.songs\)/);
-  assert.match(home, /tab\('#\/practice', 'Word Games', TILE.games\)/);
+  assert.match(home, /const booksDrop = IR.sideDrop\(\{[\s\S]*?short: 'Story Books'/);
+  assert.match(home, /const songsDrop = IR.sideDrop\(\{[\s\S]*?short: 'Songs'/);
+  assert.match(home, /const gamesDrop = IR.sideDrop\(\{[\s\S]*?short: 'Word Games'/);
   assert.match(home, /tab\('#\/find', 'Search', TILE.search\)/);
   assert.match(home, /short: 'About'/);
   assert.match(home, /short: 'Heart Words'/);
@@ -58,7 +58,7 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261208hw1'"));
+  assert.ok(sw.includes("const CACHE = 'ir-20261208sd1'"));
   assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');

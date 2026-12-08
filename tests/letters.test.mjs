@@ -117,8 +117,8 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   const home = screens.slice(homeStart, homeEnd);
   assert.equal(home.includes("tab('#/foundation'"), false);
   assert.ok(home.indexOf('Where to Start') < home.indexOf("tab('#/find'"));
-  assert.ok(home.indexOf('Heart Words') < home.indexOf("tab('#/practice'"));
-  assert.ok(home.indexOf("tab('#/practice', 'Word Games'") < home.indexOf("tab('#/find'"));
+  assert.ok(home.indexOf('Heart Words') < home.indexOf("short: 'Word Games'"));
+  assert.ok(home.indexOf("short: 'Word Games'") < home.indexOf("tab('#/find'"));
   assert.ok(home.indexOf("'Foundations'") < home.indexOf('for (let n = 1; n <= 22; n++)'));
   assert.match(home, /foundation\/img\/foundations_cover\.jpg/);
   assert.match(home, /Learn the letters/);
@@ -129,7 +129,7 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   assert.match(html, /js\/foundation\/letters\.js/);
   assert.match(html, /foundation\/foundation\.css/);
   assert.match(sw, /js\/foundation\/letters\.js/);
-  assert.match(sw, /ir-20261208hw1/);
+  assert.match(sw, /ir-20261208sd1/);
   assert.match(sw, /foundation\/img\/foundations_sidebar\.jpg/);
   assert.match(teach, /#\/foundation/);
   assert.match(letters, /Teacher Slideshows/);
