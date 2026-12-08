@@ -466,3 +466,44 @@
 @media (min-width:600px) and (max-width:999px){
   .screen.skyhome .homeside .hwgrid{max-width:34rem;margin-left:auto;margin-right:auto}
 }
+
+/* Dec 8 2026: Story Books, Songs and Word Games panels. Small picture cards in a compact scrollable grid, same warm card style as the Heart Words boxes. */
+.screen.skyhome .homeside .sidecards-head{
+  margin:.1rem 0 .45rem;padding:0;text-align:center;
+  font:700 1.25rem/1.2 Andika,sans-serif;color:#2B2540;letter-spacing:0;
+}
+.screen.skyhome .homeside .sidecards{
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;
+  width:100%;box-sizing:border-box;margin:0 0 .3rem;
+}
+.screen.skyhome .homeside .sidecard{
+  display:flex;flex-direction:column;align-items:stretch;gap:2px;
+  min-width:0;margin:0;padding:4px 4px 6px;box-sizing:border-box;
+  background:#FFF8E7;color:#2B2540;border:3px solid #F28C00;border-radius:.85rem;
+  box-shadow:0 3px 0 rgba(242,140,0,.28);font-family:Andika,sans-serif;text-align:center;text-decoration:none;cursor:pointer;
+  letter-spacing:0;word-spacing:.04em;
+}
+.screen.skyhome .homeside .sidecard:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(242,140,0,.28)}
+.screen.skyhome .homeside .sidecard:focus-visible{outline:3px solid #1F6F78;outline-offset:2px}
+.screen.skyhome .homeside .sidecard-pic{display:block;width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:.5rem;background:#F6EBD2}
+.screen.skyhome .homeside .sidecards-songs .sidecard-pic{aspect-ratio:1 / 1}
+.screen.skyhome .homeside .sidecard-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.screen.skyhome .homeside .sidecard-name{display:block;font-size:.84rem;font-weight:700;line-height:1.15;overflow-wrap:normal;text-wrap:balance}
+.screen.skyhome .homeside .sidecard-sub{display:block;font-size:.76rem;font-weight:700;line-height:1.15;color:#C45C00;overflow-wrap:normal;text-wrap:balance}
+.screen.skyhome .homeside .sidecards-unit{
+  display:flex;align-items:center;gap:.45rem;margin:.55rem 0 .35rem;padding:0;
+  font:700 1rem/1.2 Andika,sans-serif;color:#2B2540;letter-spacing:0;
+}
+.screen.skyhome .homeside .sidecards-dot{flex:none;width:.8rem;height:1.35rem;border-radius:999px;background:var(--bell,#CD7F32)}
+@media (min-width:1000px){
+  .screen.skyhome .homeside .sidecards{gap:10px}
+  .screen.skyhome .homeside .sidecards-songs{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .screen.skyhome .homeside .sidecard-name{font-size:.95rem}
+
+  .screen.skyhome .homeside .sidecard-sub{font-size:.84rem}
+  .screen.skyhome .homeside .sidecards-head{font-size:1.4rem}
+}
+/* Tablet: the bottom sheet is wide, so use more columns and keep the cards a comfortable size. */
+@media (min-width:600px) and (max-width:999px){
+  .screen.skyhome .homeside .sidecards{grid-template-columns:repeat(4, minmax(0, 1fr));max-width:40rem;margin-left:auto;margin-right:auto}
+}

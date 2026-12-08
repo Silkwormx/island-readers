@@ -15,13 +15,14 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261208hw1'/);
+  assert.match(sw, /const CACHE = 'ir-20261208sd1'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
   assert.doesNotMatch(screens, /class: 'homebook'/);
   /* The Library button now sits in the square sidebar tiles (it used to float in the map corner). */
-  assert.match(screens, /tab\('#\/library', 'Story Books', TILE.books\)/);
+  assert.match(screens, /short: 'Story Books'/);
+  assert.match(screens, /picCard\('#\/library\/u' \+ u/);
   assert.match(screens, /h\('div', \{ class: 'homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.match(screens, /h\('div', \{ class: 'bellslot' \}, grid\)/);
 });
@@ -130,13 +131,15 @@ test('library is unit-only from the sidebar and from a home unit picker', () => 
   assert.match(gt, /href: '#\/library\/u' \+ T\.unit/);
   assert.match(gt, /lessonLabel:/);
   assert.doesNotMatch(js, /Unit 2 and later stories come from the gem trails/);
-  assert.match(screens, /tab\('#\/library', 'Story Books', TILE.books\)/);
+  assert.match(screens, /short: 'Story Books'/);
+  assert.match(screens, /picCard\('#\/library\/u' \+ u/);
 });
 
 test('home Practice opens a unit picker and stays inside one unit', () => {
   const screens = read('js/screens.js');
   const gt = read('js/gemtrail.js');
-  assert.match(screens, /tab\('#\/practice', 'Word Games', TILE.games\)/);
+  assert.match(screens, /short: 'Word Games'/);
+  assert.match(screens, /picCard\(practiceUnitHref\(u\)/);
   assert.match(screens, /function practiceUnitPicker\(/);
   assert.match(screens, /hash === '#\/practice'\) practiceUnitPicker\(\)/);
   assert.match(screens, /practiceUnitHref/);
