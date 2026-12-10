@@ -28,7 +28,7 @@ test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-gam
   assert.match(gt, /word: 'frog'/);
   assert.match(gt, /Where is the ih sound\?/);
   assert.match(gt, /Where is the ah sound\?/);
-  assert.match(sw, /const CACHE = 'ir-20261213ub1'/);
+  assert.match(sw, /const CACHE = 'ir-20261213ub3'/);
   assert.match(sw, /u12_short_io\.mp3/);
   assert.ok(fs.existsSync(new URL('../audio/songs/u12_short_io.mp3', import.meta.url)));
   assert.ok(fs.existsSync(new URL('../img/u12-igloo.jpg', import.meta.url)));
@@ -56,6 +56,6 @@ test('pageNav shows Home only on unit pages', () => {
   assert.match(screens, /if \(up === '#\/home'\) return h\('div', \{ class: 'pagenav' \}, homeButton\(\)\)/);
   assert.match(screens, /Back to Unit/);
   assert.match(screens, /IR\.backToLabel\(up\)/);
-  assert.match(gt, /Return to Unit Trail/);
+  assert.match(gt, /const trailLabel = word \+ ' Trail'/);
   assert.match(gt, /const gamesLabel = word \+ ' Games'/);
 });

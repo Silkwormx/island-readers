@@ -590,6 +590,25 @@
     });
     return out;
   }
+  function lessonGameList(L) {
+    if (!L) return [];
+    const root = base(L) + '/trail/';
+    return unitGameList(L.unit).filter((item) => item.href.indexOf(root) === 0);
+  }
+  function lessonStoryItems(L) {
+    if (!L) return [];
+    return unitStoryList(L.unit, L.key).filter((b) => b.lessonKey === L.key);
+  }
+  function teamHasOwn(L) {
+    if (!L || L.unit !== 0) return false;
+    return stopList(L).some((st) => st && (st.id === 'story' || st.id === 'song' || (st.beats || []).indexOf('song') >= 0 || (st.id !== 'story' && st.id !== 'song')));
+  }
+  function teamWord(L) {
+    const raw = String((L && (L.cardTitle || L.name)) || '');
+    const named = raw.split(':')[0].trim();
+    if (/^Team\s+\d+/.test(named)) return named.match(/^Team\s+\d+/)[0];
+    return 'Team ' + (L && L.n ? L.n : '');
+  }
   function unitStoryList(u, currentKey) {
     const fromTrail = books().filter((b) => b.unit === u);
     let list = fromTrail;
@@ -624,8 +643,11 @@
     const trailHref = focus ? base(focus) : ('#/u' + u);
     const storiesLabel = word + ' Stories';
     const gamesLabel = word + ' Games';
+    const trailLabel = word + ' Trail';
+    const onLesson = here === 'trail' || here === 'song' || here === 'lesson';
+    const useDock = here === 'home' || onLesson;
     const nav = h('nav', {
-      class: 'gt-side unitside' + (here === 'home' ? ' unitdock' : ''),
+      class: 'gt-side unitside' + (useDock ? ' unitdock' : ''),
       'data-unit-side': String(u),
       'aria-label': word + ' menu',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
@@ -679,30 +701,54 @@
       });
       return b;
     }
-    const songsDrop = tileDrop('songs', songsLabel, TILE.songs, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, songsLabel));
-      body.append(cardGrid(unitSongCards(u), 'Songs for this unit will be here.'));
-    });
-    const gamesDrop = tileDrop('games', gamesLabel, TILE.games, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, gamesLabel));
-      body.append(cardGrid(unitGameList(u), 'Games for this unit will be here.'));
-    });
-    const storyDrop = tileDrop('story', storiesLabel, TILE.books, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, storiesLabel));
-      const items = unitStoryList(u, focus && focus.key).map((b) => ({
-        title: b.title,
-        sub: b.lessonLabel || '',
-        pic: b.thumb || TILE.books,
-        href: b.href,
-        label: (b.lessonLabel ? b.lessonLabel + '. ' : '') + b.title + '. Open the story.'
-      }));
-      body.append(cardGrid(items, 'Stories for this unit will be here.'));
-      body.append(h('a', { class: 'sbnest-all', href: '#/library/u' + T.unit }, 'See all ' + word + ' stories'));
-    });
-    nav.append(songsDrop.wrap);
-    nav.append(goTile('trail', 'Return to Unit Trail', TILE.trail, trailHref, here === 'trail'));
-    if (focus && hasSong(focus)) nav.append(goTile('lesson-song', 'Lesson Song', TILE.songs, base(focus) + '/trail/song', here === 'song'));
-    nav.append(storyDrop.wrap, gamesDrop.wrap);
+    function songsDrop(label, cards, empty) {
+      return tileDrop('songs', label, TILE.songs, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        body.append(cardGrid(cards, empty || 'Songs for this unit will be here.'));
+      });
+    }
+    function gamesDrop(label, cards) {
+      return tileDrop('games', label, TILE.games, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        body.append(cardGrid(cards, 'Games for this unit will be here.'));
+      });
+    }
+    function storyDrop(label, books, seeAll) {
+      return tileDrop('story', label, TILE.books, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        const items = books.map((b) => ({
+          title: b.title,
+          sub: b.lessonLabel || '',
+          pic: b.thumb || TILE.books,
+          href: b.href,
+          label: (b.lessonLabel ? b.lessonLabel + '. ' : '') + b.title + '. Open the story.'
+        }));
+        body.append(cardGrid(items, 'Stories for this unit will be here.'));
+        if (seeAll) body.append(h('a', { class: 'sbnest-all', href: '#/library/u' + T.unit }, seeAll));
+      });
+    }
+    if (onLesson && L) {
+      const team = teamHasOwn(L) ? teamWord(L) : '';
+      if (team) {
+        const teamSongs = unitSongCards(u).filter((c) => c.href === base(L) + '/trail/song');
+        if (teamSongs.length) nav.append(songsDrop(team + ' Songs', teamSongs, 'Songs for this team will be here.').wrap);
+        const teamStories = lessonStoryItems(L);
+        if (teamStories.length) nav.append(storyDrop(team + ' Stories', teamStories, 'See all ' + word + ' stories').wrap);
+        const teamGames = lessonGameList(L);
+        if (teamGames.length) nav.append(gamesDrop(team + ' Games', teamGames).wrap);
+      } else {
+        if (hasSong(L)) nav.append(goTile('lesson-song', 'Lesson Song', TILE.songs, base(L) + '/trail/song', here === 'song'));
+        const mine = lessonStoryItems(L);
+        if (mine.length) nav.append(storyDrop('Lesson Story', mine, 'See all ' + word + ' stories').wrap);
+        nav.append(gamesDrop('Lesson Games', lessonGameList(L)).wrap);
+      }
+      nav.append(goTile('back-unit', IR.backToLabel ? IR.backToLabel(T) : ('Back to ' + word), TILE.trail, '#/u' + u, false));
+    } else {
+      nav.append(songsDrop(songsLabel, unitSongCards(u)).wrap);
+      nav.append(storyDrop(storiesLabel, unitStoryList(u, null), 'See all ' + word + ' stories').wrap);
+      nav.append(gamesDrop(gamesLabel, unitGameList(u)).wrap);
+      nav.append(goTile('trail', trailLabel, TILE.trail, trailHref, here === 'trail'));
+    }
     return nav;
   }
 
@@ -870,11 +916,12 @@
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
+    const dock = isMap || o.side ? sidebar(T, L, o.side || 'trail') : null;
     screen = h('div', {
-      class: 'screen u11trail gtrail gt-u' + T.unit + (isMap || o.side ? ' gt-hasside' : '') + (showNext ? ' u11t-preview' : ''),
+      class: 'screen u11trail gtrail gt-u' + T.unit + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
-    }, isMap || o.side ? sidebar(T, L, o.side || 'trail') : null, main);
+    }, main, dock);
     if (Snd.hideFallback) Snd.hideFallback();
     app.append(screen);
     return {

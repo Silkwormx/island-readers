@@ -24,9 +24,15 @@ test('Story Books unit cards expand in place into that unit\'s stories', () => {
 });
 
 test('unit side tiles use one set of labels for every unit and Foundations', () => {
-  for (const label of ['Return to Unit Trail', 'Lesson Song']) {
-    assert.match(side, new RegExp(label));
-  }
+  assert.match(side, /const trailLabel = word \+ ' Trail'/);
+  assert.match(side, /'Lesson Song'/);
+  assert.match(side, /'Lesson Story'/);
+  assert.match(side, /'Lesson Games'/);
+  assert.match(side, /team \+ ' Songs'/);
+  assert.match(side, /team \+ ' Stories'/);
+  assert.match(side, /team \+ ' Games'/);
+  assert.match(side, /const onLesson = here === 'trail'/);
+  assert.doesNotMatch(side, /Return to Unit Trail/);
   assert.match(side, /const storiesLabel = word \+ ' Stories'/);
   assert.match(side, /const gamesLabel = word \+ ' Games'/);
   assert.match(side, /const songsLabel = word \+ ' Songs'/);
@@ -42,8 +48,9 @@ test('unit side tiles use one set of labels for every unit and Foundations', () 
   assert.doesNotMatch(side, /More games/);
 });
 
-test('Return to Unit Trail opens the lesson gem trail, and Practice redirects home', () => {
+test('Unit trail opens the lesson gem trail, and Practice redirects home', () => {
   assert.match(side, /const trailHref = focus \? base\(focus\) : \('#\/u' \+ u\)/);
+  assert.match(side, /goTile\('trail', trailLabel/);
   assert.match(gt, /function practice\(app, L\) \{\s*location\.replace\('#\/u' \+ \(L && L\.unit != null \? L\.unit : ''\)\);/);
   assert.match(read('js/u6.js'), /rest === 'more'\) \{ location\.replace\('#\/u6'\)/);
   assert.match(read('js/u789.js'), /sub === 'more'\) \{ location\.replace\('#\/u' \+ u\)/);
@@ -70,8 +77,12 @@ test('the unit page names where you are and lines the lesson column up with the 
   const css = read('unitlanding.css');
   assert.match(css, /100dvh/);
   assert.match(css, /\.unitlanding \.ul-strips\{flex-direction:row/);
-  assert.match(css, /\.unitlanding \.gt-side\.unitside\.unitdock\{/);
+  assert.match(css, /\.unitlanding \.gt-side\.unitside\.unitdock/);
   assert.match(css, /#D9EFE6/);
+  const phoneCss = css.slice(css.lastIndexOf('@media (max-width:800px)'));
+  assert.match(phoneCss, /background:#D9EFE6/);
+  assert.match(phoneCss, /border:2\.5px solid #2F6B5E/);
+  assert.match(phoneCss, /color:#2B2540/);
   assert.match(css, /\.unitlanding \.ul-where\{display:none\}/);
   assert.match(css, /\.unitlanding \.ul-card\{height:100%/);
   assert.match(css, /\.unitlanding \.ul-lessons\.ul-n4\{grid-template-columns:repeat\(4/);
