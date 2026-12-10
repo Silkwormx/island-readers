@@ -25,7 +25,7 @@
   }
 
   function order(nav) {
-    const want = ['.homebtn:not(.pageback)', '.menulink', '.stepback', '.storyback', '.pageback', '.ir-repeat', '.btn.next']
+    const want = ['.homebtn:not(.pageback)', '.menulink', '.stepback', '.storyback', '.pageback', '.ir-repeat', '.ir-story-auto', '.btn.next']
       .map((sel) => nav.querySelector(sel)).filter(Boolean);
     const have = [...nav.children].filter((el) => want.indexOf(el) >= 0);
     if (want.length === have.length && want.every((el, i) => el === have[i])) return;

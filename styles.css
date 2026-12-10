@@ -2114,10 +2114,17 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
   .lesson-nav.storynav .menulink{display:none}
   .lesson-nav.simple.storynav{justify-content:flex-end}
   .lesson-nav.storynav .storyback{flex:0 0 auto;min-width:5.2rem;min-height:44px}
-  .lesson-nav.storynav .btn.next{flex:0 0 auto;min-width:5.5rem}
+  .lesson-nav.storynav .btn.next{flex:0 0 auto;min-width:5.5rem;white-space:nowrap}
   .lesson-nav.storynav .btn,.lesson-nav.storynav .storyback{min-height:44px}
   .lessonscreen:has(.hearts) .pagenav .homebtn,.lessonscreen:has(.listenmode) .pagenav .homebtn,.lessonscreen:has(.activity.story) .pagenav .homebtn{min-height:44px}
 }
+.ir-story-auto{
+  pointer-events:auto;flex:0 0 auto;align-self:center;height:32px;min-height:32px;margin:0;padding:0 .6rem;
+  border:2px solid #d3c6aa;border-radius:999px;background:transparent;color:#6a6356;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.72rem;line-height:1;white-space:nowrap;cursor:pointer
+}
+.ir-story-auto.is-on{border-color:#0E7C7C;background:#E4F6F6;color:#085E5C}
+.u11t-nav .ir-forward{white-space:nowrap}
 .lessonscreen:has(.listenmode){height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 .lessonscreen:has(.listenmode) .stage{flex:1 1 auto;min-height:0;overflow:hidden}
 .lessonscreen:has(.listenmode) .activity.story.listenmode{
