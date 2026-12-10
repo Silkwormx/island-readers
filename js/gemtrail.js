@@ -756,8 +756,9 @@
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
     }
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
-    const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl,
-      isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
+    const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
+    if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
+    const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
     screen = h('div', {
       class: 'screen u11trail gtrail gt-u' + T.unit + (isMap || o.side ? ' gt-hasside' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
@@ -771,6 +772,11 @@
       setReplay(fn) { replay = fn || (() => {}); },
       setNext(fn) { doNext = () => { clearTimeout(timer); if (fn) fn(); }; },
       setBack(fn) { doBack = () => { if (fn) fn(); }; },
+      setForward(label) {
+        const t = label || 'Next';
+        if (forward.firstChild && forward.firstChild.nodeType === 3) forward.firstChild.textContent = t;
+        forward.setAttribute('aria-label', t);
+      },
       auto(ms, fn) { clearTimeout(timer); timer = setTimeout(() => { if (scr.ok()) fn(); }, ms); },
       glowNext() { forward.classList.add('u11t-ready'); }
     };
@@ -2916,19 +2922,50 @@
     const pages = mode === 'ask' ? [] : L.story;
     const ask = mode === 'pages' ? [] : (ASK[L.key] || []).map((q) => Object.assign({}, q));
     let i = 0;
+    let pageTok = 0;
     const len = () => pages.length + ask.length;
+    function pageSpec() {
+      return {
+        lane: 'gt', id: L.key, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: !onDone,
+        goPage() { i++; show(); },
+        finish() { markRead(L.key); if (onDone) onDone(); else location.hash = backHash; },
+        mark() { markRead(L.key); }
+      };
+    }
+    function showEnd(nextStory) {
+      const last = pages[pages.length - 1] || {};
+      const view = shell(app, L, {
+        title: L.storyTitle, view: 'book', count: '', alwaysNext: true,
+        onNext() { IR.storyLeave(nextStory, false); },
+        onBack() { i = Math.max(0, len() - 1); show(); }
+      });
+      if (view.setForward) view.setForward('Next story');
+      const bits = [];
+      if (last.img) bits.push(h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: last.img, alt: '' })));
+      bits.push(h('p', { class: 'u11t-line u11t-storyline' }, 'The end.'));
+      view.stage.append(h('div', { class: 'u11t-book' }, ...bits));
+      if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
+    }
+    function afterBook(auto) {
+      markRead(L.key);
+      const nextStory = !onDone && IR.storyNext ? IR.storyNext('gt', L.key) : null;
+      if (nextStory && auto) { IR.storyLeave(nextStory, true); return; }
+      if (nextStory) { showEnd(nextStory); return; }
+      if (onDone) onDone(); else location.hash = backHash;
+    }
     function show() {
       if (i < pages.length) page();
       else if (i < len()) question();
-      else { markRead(L.key); if (onDone) onDone(); else location.hash = backHash; }
+      else afterBook(false);
     }
     function page() {
       const p = pages[i];
       const view = shell(app, L, {
         title: L.storyTitle, view: 'book', count: (i + 1) + ' of ' + len(), alwaysNext: true,
-        onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
+        onNext() { pageTok++; if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
+        onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
+      if (view.setForward && IR.storyLabel) view.setForward(IR.storyLabel(pageSpec()));
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
@@ -2938,17 +2975,32 @@
       const src = p.audio || ('audio/' + L.key + '_s_' + (i + 1) + '.mp3');
       const play = () => Snd.play(src).then((ok) => ok || sayText(p.text));
       view.setReplay(() => { Snd.stop(); return play(); });
+      const again = view.screen.querySelector('.ir-repeat');
+      if (again) again.addEventListener('click', () => { pageTok++; }, true);
       /* Play once after the opening tap, so that tap cannot start a second copy of the same clip. */
+      const my = ++pageTok;
       const start = IR.startPageAudio ? IR.startPageAudio(play)
         : (IR.readPage ? IR.readPage(src) : (Snd.stop(), IR.afterOpenTap(() => play())));
-      Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
+      Promise.resolve(start).then((ok) => {
+        if (view.scr.ok() && my === pageTok && ok !== false) view.glowNext();
+        if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(ok, () => view.scr.ok() && my === pageTok, () => IR.storyTurn(pageSpec(), true));
+      });
     }
     function question() {
       const q = ask[i - pages.length];
+      const lastQ = i >= len() - 1;
       const view = shell(app, L, {
         title: L.storyTitle, view: 'book-ask', count: (i + 1) + ' of ' + len(),
-        onNext() { i++; show(); }, onBack() { if (i > 0) { i--; show(); } }
+        onNext() {
+          pageTok++;
+          if (!lastQ) { i++; show(); return; }
+          const nextStory = !onDone && IR.storyNext ? IR.storyNext('gt', L.key) : null;
+          if (nextStory) { markRead(L.key); IR.storyLeave(nextStory, false); return; }
+          afterBook(false);
+        },
+        onBack() { pageTok++; if (i > 0) { i--; show(); } }
       });
+      if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'gt', id: L.key, lastPage: true, more: false, chain: !onDone }));
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
       const row = choiceRow(L, shuffle(q.choices.slice()), (w, b) => {
@@ -3462,4 +3514,18 @@
     trails: TRAILS,
     trailOf: trailName
   };
+  if (IR.storyLane) IR.storyLane('gt', function () {
+    const read = /\/read$/.test(location.hash || '');
+    return PACK.lessons.filter(function (L) { return L && L.story && L.story.length && THEMES[L.unit]; }).slice().sort(function (a, b) {
+      if (a.unit !== b.unit) return a.unit - b.unit;
+      return (parseFloat(String(a.n)) || 0) - (parseFloat(String(b.n)) || 0);
+    }).map(function (L) {
+      return {
+        id: L.key,
+        unit: L.unit,
+        title: L.storyTitle || L.name || '',
+        href: '#/u' + L.unit + '/' + L.key + (read ? '/read' : '/story')
+      };
+    });
+  });
 })();
