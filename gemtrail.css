@@ -1300,6 +1300,28 @@
 .gtrail[data-view="sort"] .gt-sortwordbtn{margin-bottom:1.1rem!important;z-index:1;background:transparent;border:0;padding:0}
 .gtrail[data-view="sort"] .gt-bins{margin-top:.15rem;position:relative;z-index:2}
 
+/* Fit the visible screen: pictures and word boxes scale instead of clipping. */
+.gtrail,.u11trail{max-height:100dvh;max-height:100svh}
+.gtrail[data-view="concept"] .u11t-card{overflow:visible;max-height:100%}
+.gt-meet .gt-who{height:clamp(3.6rem,14dvh,8rem)!important}
+.gt-meetpic{max-height:min(16dvh,7.5rem)!important;width:auto;object-fit:contain}
+.gtrail .gt-saywords{flex-wrap:nowrap;background:transparent;padding:0}
+.gtrail .gt-yn{display:flex;flex-direction:row;flex-wrap:nowrap;gap:.55rem;width:min(100%,36rem);margin:.2rem auto}
+.gtrail .gt-nobtn,.gtrail .gt-yesbtn{
+  flex:1 1 0;min-width:0;min-height:clamp(4rem,18dvh,6.6rem);
+  padding:.35rem .2rem;border-radius:1rem;border-width:4px;border-style:solid;color:#fff;
+  font:800 clamp(1.7rem,6dvh,2.8rem)/1 Andika,sans-serif;cursor:pointer
+}
+.gtrail .gt-nobtn{background:#D64545;border-color:#8E1B1B}
+.gtrail .gt-yesbtn{background:#2E9E6B;border-color:#14612E}
+.gtrail .gt-picpick{align-items:stretch}
+.gtrail .gt-picpickbtn{flex-direction:column;padding:.3rem;background:#FFF8E7}
+.gtrail .gt-picpickbtn img{width:100%;height:clamp(5rem,22dvh,11rem);object-fit:contain}
+.gt-surprise.is-small img{height:clamp(3rem,11dvh,4.4rem)!important}
+.gt-miniconf{position:absolute;left:50%;top:30%;width:0;height:0;pointer-events:none}
+.gt-miniconf i{position:absolute;width:.4rem;height:.65rem;border-radius:.1rem;animation:gt-mini .7s ease-out forwards;animation-delay:var(--delay)}
+@keyframes gt-mini{to{transform:translate(var(--dx),-26px);opacity:0}}
+
 /* Dec 7: short desktop windows (1280x560). Keep a gap between the choices and the
    status / step line on Read and choose and Picture and sentence, as in Unit 1.1. */
 @media (max-height:600px) and (min-width:700px){

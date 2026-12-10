@@ -53,23 +53,82 @@
     }
     return out;
   }
-  /* Teaching clip first, then each model word with a pause, lighting it on screen. */
+  /* Teaching clip first, then each model word with a pause, lighting it on screen.
+     sayFn plays through Snd.play, which calls stop() and bumps Snd.id by one. That bump is expected.
+     A second bump means Repeat or a new screen cancelled the list, so the rest stays quiet. */
   function playMeetTeach(audioSrc, words, sayFn, lightFn) {
-    const pause = 700;
+    const pause = 380;
     Snd.stop();
-    const id = Snd.id;
+    let token = Snd.id;
     return (async () => {
       await Snd.play(audioSrc, { keep: true });
-      if (Snd.id !== id) return false;
+      if (Snd.id !== token) return false;
       for (const w of (words || [])) {
-        if (Snd.id !== id) return false;
+        if (Snd.id !== token) return false;
         if (lightFn) lightFn(w);
+        const before = Snd.id;
         await sayFn(w);
-        if (Snd.id !== id) return false;
+        if (Snd.id > before + 1) return false;
+        token = Snd.id;
         await sleep(pause);
+        if (Snd.id !== token) return false;
       }
       return true;
     })();
+  }
+  /* One word list for every lesson: equal cream boxes, one row, each word once. */
+  function wordBoxes(words, opts) {
+    opts = opts || {};
+    const row = h('div', { class: 'ir-wordrow' + (opts.extra ? ' ' + opts.extra : ''), role: 'list' });
+    const seen = {};
+    (words || []).forEach((raw) => {
+      const w = String(raw == null ? '' : raw).trim();
+      const key = w.toLowerCase();
+      if (!w || seen[key]) return;
+      seen[key] = 1;
+      const b = h('button', {
+        class: 'ir-wordbox', type: 'button', 'data-w': w, role: 'listitem',
+        'aria-label': 'Hear ' + w
+      });
+      if (opts.node) b.append(opts.node(w));
+      else b.textContent = w;
+      b.addEventListener('click', () => {
+        row.querySelectorAll('.ir-wordbox').forEach((el) => el.classList.remove('is-on'));
+        b.classList.add('is-on');
+        if (opts.onTap) opts.onTap(w, b);
+      });
+      row.append(b);
+    });
+    return row;
+  }
+  function lightWordBox(row, w) {
+    if (!row) return;
+    row.querySelectorAll('.ir-wordbox').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === String(w)));
+  }
+  function fitWordRow(row) {
+    if (!row || !row.querySelectorAll) return;
+    const boxes = row.querySelectorAll('.ir-wordbox');
+    if (!boxes.length || !row.clientWidth) return;
+    const gap = 8;
+    const each = (row.clientWidth - gap * (boxes.length - 1)) / boxes.length;
+    let longest = 1;
+    boxes.forEach((b) => { longest = Math.max(longest, (b.textContent || '').replace(/\s+/g, '').length); });
+    const size = Math.max(14, Math.min(44, (each - 18) / Math.max(longest, 1) / 0.58));
+    boxes.forEach((b) => { b.style.fontSize = size.toFixed(1) + 'px'; });
+  }
+  /* Scale a lesson card to the visible stage so pictures and words are not clipped. */
+  function fitStage(stage) {
+    if (!stage || !stage.querySelector) return;
+    stage.querySelectorAll('.ir-wordrow').forEach(fitWordRow);
+    const card = stage.querySelector(':scope > .u11t-card');
+    if (!card) return;
+    const view = stage.closest('[data-view]');
+    const v = view ? view.getAttribute('data-view') : '';
+    if (v === 'map' || v === 'song' || v === 'book' || v === 'open') return;
+    card.style.zoom = '1';
+    const avail = stage.clientHeight;
+    const need = card.scrollHeight;
+    if (avail > 48 && need > avail + 1) card.style.zoom = String(Math.max(0.56, Math.min(1, (avail - 2) / need)));
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function colorWord(w) {
@@ -465,7 +524,7 @@
     return b;
   }
 
-  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, shuffleAnswer, playMeetTeach, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
+  window.IR = { celebration, ding, tryAgain, coachMiss, coachTiles, coachReset, againLater, D, S: () => S, save, resetAll, load, h, $, $$, sleep, shuffle, shuffleAnswer, playMeetTeach, wordBoxes, lightWordBox, fitWordRow, fitStage, pick, colorWord, icon, ICON, CHUNK_COLORS, kidLesson,
     kidList, kidPic, useKid, addKid, kidActivityCount, progressCsv, KID_PICS,
     touchStreak, streakInfo, recordActivity, isDone, activityStars, progressRecord, totalStars, applySettings, Snd, A, sayWord, newScreen, speakerBtn, hasPhoneme, playPhoneme,
     DEMO_UNLOCK_ALL: false,

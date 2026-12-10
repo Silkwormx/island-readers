@@ -103,7 +103,7 @@
         });
         return h('div', { class: 'u11t-card gt-sortcard ft-sortcard' },
           k.pic(item.word, 'u11t-pic u11t-bigpic ft-sortpic'),
-          h('div', { class: 'u11t-ask' }, k.speakerBtn(() => k.sayText(item.word), 'Hear the word'), h('p', { class: 'u11t-sortword gt-sortword' }, k.wordNode(item.word, L))),
+          h('div', { class: 'u11t-ask' }, k.speakerBtn(() => k.sayText(item.word), 'Hear the word'), IR.wordBoxes([item.word], { node: (w) => k.wordNode(w, L), onTap: () => { Snd.stop(); k.sayText(item.word); } })),
           h('p', { class: 'u11t-prompt' }, L.sortPrompt),
           row, status);
       }

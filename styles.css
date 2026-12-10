@@ -4496,3 +4496,18 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
     font-size:.95rem;
   }
 }
+
+/* Shared word boxes: one row, equal cream boxes, Andika, no awkward wrap. */
+.ir-wordrow{
+  display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;
+  gap:.4rem;width:100%;max-width:100%;margin:.2rem auto;box-sizing:border-box;padding:.1rem
+}
+.ir-wordbox{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;
+  background:#FFF8E7;border:3px solid #2B2540;border-radius:.85rem;
+  font-family:Andika,"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;font-weight:700;
+  line-height:1.05;color:#2B2540;padding:.45rem .25rem;text-align:center;
+  white-space:nowrap;overflow:hidden;cursor:pointer
+}
+.ir-wordbox.is-on{background:#FFF3C4;border-color:#C95A10;box-shadow:0 0 0 3px #F4B63F}
+.screen.u11trail{max-height:100dvh;max-height:100svh}

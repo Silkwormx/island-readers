@@ -48,10 +48,8 @@ FIND_CORRECT = r"""
     const hit = (L && L.hear || []).find(x => setEq(shown, x.choices));
     want = (hit || item || {}).word;
   } else if (game === 'chain') {
-    const from = (document.querySelector('.gt-chainwas') || {}).textContent || '';
-    const prompt = (document.querySelector('.u11t-prompt') || {}).textContent || '';
-    const m = /Make\s+([A-Za-z]+)/i.exec(prompt);
-    want = m ? m[1].toLowerCase() : null;
+    const marked = answers.find(b => b.getAttribute('data-ok') === '1');
+    want = marked ? marked.dataset.w : null;
   } else if (game === 'build') {
     const shown = answers.map(b => b.dataset.w);
     const setEq = (a, pair) => a.length === 2 && pair && a.indexOf(pair[0]) >= 0 && a.indexOf(pair[1]) >= 0;
