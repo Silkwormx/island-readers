@@ -9,7 +9,7 @@ const u11 = read('js/u11trail.js');
 const sw = read('sw.js');
 
 test('service worker cache is bumped for the story echo fix', () => {
-  assert.match(sw, /const CACHE = 'ir-20261211pb1'/);
+  assert.match(sw, /const CACHE = 'ir-20261212pb2'/);
 });
 
 test('IR.startPageAudio stops leftover audio, waits two frames, and plays once', () => {
@@ -46,13 +46,14 @@ test('Unit 1.1 story pages play once after the opening tap', () => {
 test('trail order stays story, then questions, then Read and choose, with the bell as gem 10', () => {
   const block = gt.slice(gt.indexOf('const STOPS = ['), gt.indexOf('];', gt.indexOf('const STOPS = [')) + 2);
   const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['meet', 'hear', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill']);
+  assert.deepEqual(ids, ['meet', 'hear', 'pics', 'sort', 'build', 'chain', 'fill', 'story', 'ask']);
   assert.match(gt, /const BELL_GEM = GEMS.length - 1;/);
   const u11Stops = u11.slice(u11.indexOf('const STOPS = ['), u11.indexOf('];', u11.indexOf('const STOPS = [')) + 2);
   const u11Ids = [...u11Stops.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
   assert.equal(u11Ids.length, 9);
   assert.ok(u11Ids.indexOf('pics') < u11Ids.findIndex((id) => id.startsWith('book')));
-  assert.equal(u11Ids[u11Ids.length - 1], 'read');
+  assert.equal(u11Ids[u11Ids.length - 1], 'book-tap-map');
+  assert.ok(u11Ids.indexOf('read') < u11Ids.findIndex((id) => id.startsWith('book')));
 });
 
 test('Foundations meet and alliteration pages play once after the opening tap', () => {

@@ -182,16 +182,17 @@
   PACKS.forEach((p) => { Object.assign(KIND, p.kind || {}); Object.assign(ASK, p.ask || {}); });
   const NGHEAR_LINE = 'Do you hear this sound?';
   const BLEND_LINE = 'Blend the sounds. Tap the picture.';
+  /* Hear the sound, match a picture, sort, build, change a sound, read a sentence, then the story and its questions. */
   const STOPS = [
     { id: 'meet', name: 'Meet the blend' },
     { id: 'hear', name: 'Hear and tap' },
-    { id: 'build', name: 'Build a word' },
     { id: 'pics', name: 'Picture match' },
     { id: 'sort', name: 'Sort' },
+    { id: 'build', name: 'Build a word' },
     { id: 'chain', name: 'Change one sound' },
+    { id: 'fill', name: 'Read and choose' },
     { id: 'story', name: 'Story' },
-    { id: 'ask', name: 'Story questions' },
-    { id: 'fill', name: 'Read and choose' }
+    { id: 'ask', name: 'Story questions' }
   ];
   const ALLPICS = {};
   PACK.lessons.forEach((L) => Object.keys(L.pics || {}).forEach((k) => { if (!ALLPICS[k]) ALLPICS[k] = L.pics[k]; }));
@@ -505,27 +506,87 @@
   function demo() { return !!IR.DEMO_UNLOCK_ALL; }
   function reduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
-  /* ---------- progress ---------- */
+  /* ---------- progress ----------
+     Gems are stored as stop ids (plus 'bell'), not as positions. Older saves used 0..8 and 9 for the bell.
+     Those numbers are read once through the stop order this trail used before IR-63, then written back as ids,
+     so a reordered trail does not hand a gem to a different game. */
+  const BELL_ID = 'bell';
   function progKey(L) { return 'ir_gt_' + L.key + '_prog'; }
+  function legacyStopIds(L) {
+    if (!L) return [];
+    if (L.unit === 0) return ['meet', 'song', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill'];
+    if (L.key === 'u12' || L.key === 'u13' || L.key === 'u14') return ['listen', 'hear', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill'];
+    if (L.routine || L.key === 'u41' || L.key === 'u42' || /^u(2[1-4]|3[12])$/.test(L.key || '')) {
+      return ['meet', 'song', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill'];
+    }
+    return ['meet', 'hear', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill'];
+  }
+  function trailStops(L) {
+    const x = ext(L);
+    if (x && x.stops) return x.stops;
+    return stopsOf(L);
+  }
+  function stopIdAt(L, i) {
+    if (i === BELL_GEM) return BELL_ID;
+    const list = trailStops(L);
+    return list[i] ? list[i].id : '';
+  }
+  function hasStop(L, gems, i) {
+    const id = stopIdAt(L, i);
+    return !!(id && (gems || []).indexOf(id) >= 0);
+  }
+  function migrateGemList(L, g) {
+    const old = legacyStopIds(L);
+    const ids = [];
+    g.forEach((n) => {
+      if (n === BELL_GEM || n === BELL_ID) { if (ids.indexOf(BELL_ID) < 0) ids.push(BELL_ID); return; }
+      if (typeof n === 'string') { if (n && ids.indexOf(n) < 0) ids.push(n); return; }
+      const id = old[n];
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+    /* The old song stop also held the first-sound games. Story questions now share the story stop. */
+    if (L && L.unit === 0) {
+      if (ids.indexOf('song') >= 0 && ids.indexOf('ears') < 0) ids.push('ears');
+      if (ids.indexOf('ask') >= 0 && ids.indexOf('story') < 0) ids.push('story');
+    }
+    const keep = {};
+    trailStops(L).forEach((st) => { keep[st.id] = 1; });
+    keep[BELL_ID] = 1;
+    return ids.filter((id) => keep[id]);
+  }
   function gemsOf(L) {
     const x = ext(L);
     if (x) return x.gems().slice();
-    try { const g = JSON.parse(localStorage.getItem(progKey(L)) || '[]'); return Array.isArray(g) ? g : []; } catch (e) { return []; }
+    let g = [];
+    try { const p = JSON.parse(localStorage.getItem(progKey(L)) || '[]'); if (Array.isArray(p)) g = p; } catch (e) { g = []; }
+    if (g.some((n) => typeof n === 'number')) {
+      g = migrateGemList(L, g);
+      saveGems(L, g);
+    }
+    return g;
   }
   function saveGems(L, g) {
     const x = ext(L);
     if (x && x.save) { x.save(g); return; }
     try { localStorage.setItem(progKey(L), JSON.stringify(g)); } catch (e) { /* ignore */ }
   }
-  function gemLabel(g) { return (g || []).length + ' of ' + GEMS.length + ' gems'; }
+  function gemLabel(g, L) {
+    if (L && (g || []).some((x) => typeof x === 'string')) {
+      let n = 0;
+      for (let i = 0; i < stopCount(L); i++) if (hasStop(L, g, i)) n++;
+      if (hasStop(L, g, BELL_GEM)) n++;
+      return n + ' of ' + GEMS.length + ' gems';
+    }
+    return (g || []).length + ' of ' + GEMS.length + ' gems';
+  }
   function stopCount(L) { const x = ext(L); if (x && x.stops) return x.stops.length; return stopsOf(L).length; }
   function allGemsIn(L, g) {
     const n = stopCount(L);
     const gems = g || gemsOf(L);
-    for (let i = 0; i < n; i++) if (gems.indexOf(i) < 0) return false;
+    for (let i = 0; i < n; i++) if (!hasStop(L, gems, i)) return false;
     return true;
   }
-  function hereOf(L) { const g = gemsOf(L); const n = stopCount(L); for (let i = 0; i < n; i++) if (g.indexOf(i) < 0) return i; return n; }
+  function hereOf(L) { const g = gemsOf(L); const n = stopCount(L); for (let i = 0; i < n; i++) if (!hasStop(L, g, i)) return i; return n; }
 
   function sitting() { try { return parseInt(sessionStorage.getItem('ir_gt_sit') || '0', 10) || 0; } catch (e) { return 0; } }
   function setSitting(n) { try { sessionStorage.setItem('ir_gt_sit', String(n)); } catch (e) { /* ignore */ } }
@@ -636,25 +697,16 @@
   let surpriseSpot = -1;
   function cheerBuddy(screen) {
     if (!screen) return;
-    const old = screen.querySelector('.gt-surprise, .gt-buddy');
+    const old = screen.querySelector('.gt-surprise, .gt-buddy, .zc-cheer');
     if (old) old.remove();
     screen.classList.remove('gt-cheering');
-    if (reduced()) return;
-    if (surpriseJust) { surpriseJust = false; surpriseSince++; return; }
-    surpriseSince++;
-    if (surpriseSince < surpriseNext) return;
-    surpriseSince = 0;
-    surpriseJust = true;
-    surpriseNext = 3 + Math.floor(Math.random() * 3);
-    let spot = Math.floor(Math.random() * SURPRISE_SPOTS.length);
-    if (spot === surpriseSpot) spot = (spot + 1 + Math.floor(Math.random() * (SURPRISE_SPOTS.length - 1))) % SURPRISE_SPOTS.length;
-    surpriseSpot = spot;
-    const who = Math.random() < 0.5 ? 'zip' : 'frill';
-    const b = h('div', { class: 'gt-surprise is-' + SURPRISE_SPOTS[spot] + ' is-' + who, 'aria-hidden': 'true' },
-      h('img', { src: SURPRISE_ART[who], alt: '' }));
     const host = screen.querySelector('.u11t-stage') || screen.querySelector('.gt-main') || screen;
+    if (IR.zipShow && IR.zipShow.celebrate) { IR.zipShow.celebrate(host); return; }
+    if (reduced()) return;
+    const who = Math.random() < 0.5 ? 'zip' : 'frill';
+    const b = h('div', { class: 'zc-cheer zc-wave', 'aria-hidden': 'true' }, h('img', { src: SURPRISE_ART[who], alt: '' }));
     host.append(b);
-    setTimeout(() => { if (b.parentNode) b.remove(); }, 1100);
+    setTimeout(() => { if (b.parentNode) b.remove(); }, 1200);
   }
   function smallCheer(screen, n) {
     if (!screen || reduced()) return;
@@ -771,6 +823,8 @@
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
     repeat.addEventListener('click', () => {
+      /* The tap that opened this page can also land on Repeat and start a second copy. The page audio plays once. */
+      if (IR._pageAudioPending) return;
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
@@ -1115,7 +1169,7 @@
     });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch', 'aria-label': gems.length + ' gems collected' });
     GEMS.forEach((g, i) => {
-      const got = gems.indexOf(i) >= 0;
+      const got = hasStop(L, gems, i);
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
@@ -1132,8 +1186,8 @@
     board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
-      const locked = !OPEN_ALL && IR.studentLocks() && i > here;
-      const done = gems.indexOf(i) >= 0;
+      const done = hasStop(L, gems, i);
+      const locked = !OPEN_ALL && IR.studentLocks() && !done && i > here;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: GEMS[i][1], alt: '' }));
       else if (locked) face.append(h('span', { class: 'u11t-lock', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' }));
@@ -1148,8 +1202,8 @@
       board.append(btn);
     });
     const endP = list[STOPS.length];
-    const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L);
-    const endWon = gems.indexOf(BELL_GEM) >= 0;
+    const endWon = hasStop(L, gems, BELL_GEM);
+    const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L) && !endWon;
     const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
       endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
     const end = h('button', {
@@ -1262,7 +1316,13 @@
         return o.speak ? o.speak(item, true) : sayText(item.answer);
       };
       view.setReplay(replay);
-      waitAfterSong(() => { if (view.scr.ok()) speak(); });
+      /* One play. startPageAudio waits out the opening tap so Repeat cannot start a second copy. */
+      const begin = () => { if (!view.scr.ok()) return false; return speak(); };
+      waitAfterSong(() => {
+        if (!view.scr.ok()) return;
+        if (IR.startPageAudio) IR.startPageAudio(begin);
+        else begin();
+      });
     }
     round();
   }
@@ -3315,6 +3375,18 @@
   }
   function sayAs() {
     const out = {};
+    /* Direct instruction says the letter name, then the real sound, not a long vowel. */
+    /* The screen shows /b/. The voice says "this sound", then the recorded phoneme plays.
+       Aria reads a bare letter sound as a long vowel or as "butt", so the clip does not try to fake it. */
+    PACK.lessons.filter((L) => L.unit === 0 && L.fmeet).forEach((L) => {
+      L.fmeet.forEach((m) => {
+        const big = m.id.toUpperCase();
+        if (m.say) out[lineKey(m.say)] = 'This is big ' + big + ' and little ' + big + '. They both say this sound.';
+        if (m.funny) out[lineKey(m.funny)] = "Let's read some funny sentences with this sound.";
+        out[lineKey('Big ' + big + '.')] = 'Big ' + big + '.';
+        out[lineKey('Little ' + m.id + '.')] = 'Little ' + big + '.';
+      });
+    });
     PACK.lessons.filter((L) => THEMES[L.unit] && END_READ[L.key]).forEach((L) => {
       out[lineKey(endLineFor(L))] = 'You rang every ' + bellOne(themeOf(L)) + '! You can read ' + END_READ[L.key][1] + '.';
     });
@@ -3333,10 +3405,10 @@
   function celebrate(app, L, si, xo, goBack) {
     const T = themeOf(L);
     const gems = gemsOf(L);
-    const fresh = xo ? !!xo.fresh : gems.indexOf(si) < 0;
+    const fresh = xo ? !!xo.fresh : !hasStop(L, gems, si);
     if (!xo) {
       const before = hereOf(L);
-      if (fresh) { gems.push(si); saveGems(L, gems); setSitting(sitting() + 1); }
+      if (fresh) { gems.push(stopIdAt(L, si)); saveGems(L, gems); setSitting(sitting() + 1); }
       walkFrom(L, before);
     }
     const after = xo ? xo.after : () => {
@@ -3347,7 +3419,7 @@
     const view = shell(app, L, { title: fresh ? 'You got a gem!' : 'Gem safe', view: 'gem', confirm: false, count: gemLabel(gems), onNext: after, onBack: goBack || after });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch is-big' });
     GEMS.forEach((g, i) => {
-      const got = gems.indexOf(i) >= 0 && (i !== si || !fresh || reduced());
+      const got = hasStop(L, gems, i) && (i !== si || !fresh || reduced());
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') + (i === si ? ' is-target' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const gem = h('img', { class: 'prize gt-prize', src: GEMS[si][1], alt: GEMS[si][0] });
@@ -3419,7 +3491,7 @@
           setTimeout(() => {
             if (!view.scr.ok()) return;
             const won = gemsOf(L);
-            if (won.indexOf(BELL_GEM) < 0) { won.push(BELL_GEM); saveGems(L, won); }
+            if (!hasStop(L, won, BELL_GEM)) { won.push(BELL_ID); saveGems(L, won); }
             view.setCount(gemLabel(won));
             cheer.hidden = false;
             cheerBg.classList.add('is-on');

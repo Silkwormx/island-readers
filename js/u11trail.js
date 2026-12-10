@@ -88,17 +88,19 @@
     { line: 'Tap. Tap. Pan.', art: 'img/u11-sam-pan.jpg' },
     { line: 'Pam sat. Sam sat.', art: 'img/u11-sam-pam.jpg' }
   ];
+  /* Hear the sound, match and sort, build, read a sentence, then the stories. */
   const STOPS = [
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where'] },
-    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
+    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
+    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
-    { id: 'heart', name: 'Heart words', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['heart'] },
-    { id: 'comp', name: 'Tap the match', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['comp'] },
-    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] }
+    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
+    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' }
   ];
+  const OLD_STOPS = ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read'];
 
   const BOOKS = [
     {
@@ -371,10 +373,29 @@
     return h('div', { class: 'u11t-ask' }, speakerBtn(fn, label || 'Hear the word'), h('p', { class: 'u11t-prompt' }, text));
   }
   function demo() { return !!(IR.DEMO_UNLOCK_ALL); }
+  function asIds(gems) {
+    if (!gems.some((n) => typeof n === 'number')) return gems;
+    const ids = [];
+    gems.forEach((n) => {
+      if (n === OLD_STOPS.length || n === 'bell') { if (ids.indexOf('bell') < 0) ids.push('bell'); return; }
+      const id = OLD_STOPS[n];
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids;
+  }
+  function held(gems, i) {
+    if (i === STOPS.length) return gems.indexOf('bell') >= 0;
+    const id = STOPS[i] && STOPS[i].id;
+    return !!(id && gems.indexOf(id) >= 0);
+  }
   function load() {
     let gems = [];
     let moveFrom = null;
     try { const g = JSON.parse(localStorage.getItem(PROG_KEY) || '[]'); if (Array.isArray(g)) gems = g; } catch (e) { /* ignore */ }
+    if (gems.some((n) => typeof n === 'number')) {
+      gems = asIds(gems);
+      try { localStorage.setItem(PROG_KEY, JSON.stringify(gems)); } catch (e) { /* ignore */ }
+    }
     try { const s = JSON.parse(sessionStorage.getItem(SESS_KEY) || '{}'); moveFrom = s.moveFrom; } catch (e) { /* ignore */ }
     return { gems: gems, moveFrom: moveFrom };
   }
@@ -398,7 +419,7 @@
     return true;
   }
   function allGemsIn(gems) {
-    for (let i = 0; i < STOPS.length; i++) if ((gems || []).indexOf(i) < 0) return false;
+    for (let i = 0; i < STOPS.length; i++) if (!held(gems || [], i)) return false;
     return true;
   }
   function afterStop() {
@@ -420,7 +441,7 @@
     try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch (e) { /* ignore */ }
   }
   function markerIndex(gems) {
-    for (let i = 0; i < STOPS.length; i++) if (gems.indexOf(i) < 0) return i;
+    for (let i = 0; i < STOPS.length; i++) if (!held(gems, i)) return i;
     return STOPS.length;
   }
   function takeJump() {
@@ -498,6 +519,7 @@
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
     repeat.addEventListener('click', () => {
+      if (IR._pageAudioPending) return;
       Snd.stop();
       Snd.hideFallback();
       Snd.unlocked = true;
@@ -646,10 +668,10 @@
     const d = curve(list);
     const gems = h('div', { class: 'u11t-gembar', 'aria-label': st.gems.length + ' gems collected' });
     STOPS.forEach((stop, i) => {
-      const got = st.gems.indexOf(i) >= 0;
+      const got = held(st.gems, i);
       gems.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: stop.gem, alt: '' }) : null));
     });
-    const goldGot = st.gems.indexOf(STOPS.length) >= 0;
+    const goldGot = held(st.gems, STOPS.length);
     gems.append(h('span', { class: 'u11t-gemslot' + (goldGot ? ' got' : '') }, goldGot ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
     const board = h('div', { class: 'u11t-map' },
       h('div', { class: 'u11t-path', html:
@@ -661,8 +683,8 @@
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
       const stop = STOPS[i];
-      const locked = IR.studentLocks() && i > here;
-      const done = st.gems.indexOf(i) >= 0;
+      const done = held(st.gems, i);
+      const locked = IR.studentLocks() && !done && i > here;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: stop.gem, alt: '' }));
       else if (locked) face.append(h('span', { class: 'u11t-lock', html: SVG.lock }));
@@ -683,7 +705,7 @@
     });
     const endP = list[STOPS.length];
     const endLocked = IR.studentLocks() && here < STOPS.length;
-    const endWon = st.gems.indexOf(STOPS.length) >= 0;
+    const endWon = held(st.gems, STOPS.length);
     const end = h('button', {
       class: 'u11t-end' + (endLocked ? ' is-locked' : '') + (endWon ? ' is-won' : ''),
       type: 'button',
@@ -774,9 +796,9 @@
     const stop = STOPS[si];
     const st = load();
     const before = markerIndex(st.gems);
-    const fresh = st.gems.indexOf(si) < 0;
+    const fresh = !held(st.gems, si);
     if (fresh) {
-      st.gems.push(si);
+      st.gems.push(STOPS[si] ? STOPS[si].id : si);
       setSitting(sitting() + 1);
     }
     st.moveFrom = before;
@@ -934,8 +956,13 @@
       const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
       const first = (i === 0 && !item.again);
       view.setReplay(() => (o.demo ? sayText(o.demo).then(() => playItem()) : playItem()));
-      if (first && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
-      else playItem();
+      const begin = () => {
+        if (!view.scr.ok()) return false;
+        if (first && o.demo) return whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) return playItem(); });
+        return playItem();
+      };
+      if (IR.startPageAudio) IR.startPageAudio(begin);
+      else begin();
     }
     round();
     return view;
@@ -1586,7 +1613,7 @@
     book(ctx) {
       const book = BOOKS.filter((b) => b.id === ctx.stop.book)[0];
       if (!book) { ctx.next(); return; }
-      const passed = load().gems.indexOf(ctx.si) >= 0;
+      const passed = held(load().gems, ctx.si);
       if (!passed && !reserveLonger() && !PREVIEW_NEXT) { goodbye(ctx.app); return; }
       const mode = (ctx.stop.beats || []).indexOf('ask') >= 0 ? 'pages' : 'all';
       readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), mode, () => ctx.prev());
@@ -2178,7 +2205,7 @@
           setTimeout(() => {
             if (!view.scr.ok()) return;
             const st = load();
-            if (st.gems.indexOf(STOPS.length) < 0) { st.gems.push(STOPS.length); save(st); }
+            if (!held(st.gems, STOPS.length)) { st.gems.push('bell'); save(st); }
             if (view.setCount) view.setCount(st.gems.length + ' of ' + (STOPS.length + 1) + ' gems');
             cheer.hidden = false;
             Snd.seq([SFX.ding, SFX.gong, SFX.done], 160).then(() => sayText('You rang every bell! You can read short a words.'));

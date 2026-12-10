@@ -812,12 +812,13 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
     order:-1;flex:0 1 auto;margin:0;max-width:100%;height:auto;min-height:1.9rem;
     padding:.3rem .6rem;font-size:.78rem;white-space:normal;justify-content:flex-start;text-align:left
   }
+  .gt-stoptext{white-space:normal;text-align:left;line-height:1.2;display:block}
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
     min-width:0;max-width:100%;overflow:visible
   }
 }
 @media (max-width:400px){
-  .gt-stopmark{font-size:.76rem;padding:.28rem .5rem}
+  .gt-stopmark{order:-1;font-size:.76rem;padding:.28rem .5rem;max-width:100%;white-space:normal}
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
     height:2.7rem;font-size:.95rem;padding:0 .55rem;gap:.22rem;max-width:100%
   }
