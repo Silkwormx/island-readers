@@ -450,13 +450,13 @@
     const at = STOPS.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
     return at < 0 ? 0 : at;
   }
-  function stopMark(info) {
+  function stopMark(info, labelText) {
     if (!info) return null;
     const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
     for (let i = 0; i < info.total; i++) {
       dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
     }
-    const label = 'Stop ' + info.n + ' of ' + info.total;
+    const label = labelText || ('Stop ' + info.n + ' of ' + info.total);
     return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
       dots, h('span', { class: 'gt-stoptext' }, label));
   }
@@ -475,6 +475,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
@@ -505,7 +506,7 @@
     });
     const corner = o.corner || 'unit';
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
-      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo) : null);
+      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo, stopLabel) : null);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);

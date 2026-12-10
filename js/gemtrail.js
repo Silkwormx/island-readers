@@ -272,40 +272,56 @@
       return out;
     });
   }
+  function chainStopName(L) {
+    if (!L) return 'Change one sound';
+    /* Suffix and ending-blend lessons change the end of the word, not one sound in the middle. */
+    if (L.focusKind === 'suffix' || L.focusKind === 'endblend') return 'Change the end';
+    return 'Change one sound';
+  }
+  function finishStops(L, list) {
+    const named = dedupeBeats(L, list);
+    const title = chainStopName(L);
+    if (title === 'Change one sound') return named;
+    return named.map((st) => {
+      const beats = st.beats || [st.id];
+      if (st.id !== 'chain' && beats.indexOf('chain') < 0) return st;
+      return Object.assign({}, st, { name: title });
+    });
+  }
   function stopsOf(L) {
     /* IR-35 Foundations: a lesson can list its own stops (id, name, beats). */
-    if (L && L.stops) return dedupeBeats(L, withExtraSort(L, L.stops.map((st) => Object.assign({ beats: [st.id] }, st))));
+    if (L && L.stops) return finishStops(L, withExtraSort(L, L.stops.map((st) => Object.assign({ beats: [st.id] }, st))));
     if (L && L.key === 'u12') {
-      return dedupeBeats(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u13') {
-      return dedupeBeats(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u41') {
       /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
-      return dedupeBeats(L, withExtraSort(L, songStopFor(L, ['nghear', 'ngblend'], 'Sing and hear ng')));
+      return finishStops(L, withExtraSort(L, songStopFor(L, ['nghear', 'ngblend'], 'Sing and hear ng')));
     }
     if (L && L.key === 'u42') {
-      return dedupeBeats(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear nk')));
+      return finishStops(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear nk')));
     }
     if (L && /^u(2[1-4]|3[12])$/.test(L.key)) {
       /* IR-30: Units 2 and 3 get the song stop right after direct instruction; it keeps the lesson's Hear and tap game. */
-      return dedupeBeats(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear')));
+      return finishStops(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear')));
     }
     if (L && L.key === 'u14') {
-      return dedupeBeats(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1))));
     }
     if (L && L.routine) {
       /* IR-30 lesson routine: direct instruction, the song stop with two sound games, word games,
          story, questions, fill in the blank. A lesson can swap a word game (routine.swap: { chain: 'yesno' }). */
       const R = L.routine;
-      return dedupeBeats(L, withExtraSort(L, songStopFor(L, R.paBeats || ['pa1', 'pa2'], R.songName).map((st) => {
+      return finishStops(L, withExtraSort(L, songStopFor(L, R.paBeats || ['pa1', 'pa2'], R.songName).map((st) => {
         const to = R.swap && R.swap[st.id];
         if (!to) return st;
         return { id: to, name: (R.names && R.names[to]) || st.name, beats: [to] };
       })));
     }
-    return dedupeBeats(L, withExtraSort(L, STOPS.map(function (s) { return Object.assign({ beats: [s.id] }, s); })));
+    return finishStops(L, withExtraSort(L, STOPS.map(function (s) { return Object.assign({ beats: [s.id] }, s); })));
   }
   function stopName(L, i) {
     const x = ext(L);
@@ -635,7 +651,7 @@
     const who = Math.random() < 0.5 ? 'zip' : 'frill';
     const b = h('div', { class: 'gt-surprise is-' + SURPRISE_SPOTS[spot] + ' is-' + who, 'aria-hidden': 'true' },
       h('img', { src: SURPRISE_ART[who], alt: '' }));
-    const host = screen.querySelector('.gt-main') || screen;
+    const host = screen.querySelector('.u11t-stage') || screen.querySelector('.gt-main') || screen;
     host.append(b);
     setTimeout(() => { if (b.parentNode) b.remove(); }, 1100);
   }
@@ -655,7 +671,7 @@
       }
       b.append(c);
     }
-    (screen.querySelector('.gt-main') || screen).append(b);
+    (screen.querySelector('.u11t-stage') || screen.querySelector('.gt-main') || screen).append(b);
     setTimeout(() => { if (b.parentNode) b.remove(); }, 850);
   }
   const ACT_PICS = {
@@ -706,13 +722,13 @@
     const at = list.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
     return at < 0 ? 0 : at;
   }
-  function stopMark(info) {
+  function stopMark(info, labelText) {
     if (!info) return null;
     const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
     for (let i = 0; i < info.total; i++) {
       dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
     }
-    const label = 'Stop ' + info.n + ' of ' + info.total;
+    const label = labelText || ('Stop ' + info.n + ' of ' + info.total);
     return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
       dots, h('span', { class: 'gt-stoptext' }, label));
   }
@@ -733,6 +749,7 @@
     const stage = h('div', { class: 'u11t-stage' });
     const isMap = o.view === 'map';
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex(L))) || null;
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: L.unit, unitName: T && T.name, lessonName: L.name }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = isMap ? 'Back to Unit' : IR.backToLabel(T);
     const unitBtn = h('button', {
@@ -756,7 +773,7 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo) : null);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -2787,7 +2804,7 @@
         return shuffle([want].concat(alts.slice(0, 1)));
       }
       playRounds(ctx, {
-        title: 'Change one sound', view: 'chain', items: items, cheer: 'small',
+        title: chainStopName(L), view: 'chain', items: items, cheer: 'small',
         speak(item) {
           const line = promptFor(item);
           const word = sayText(item.answer);

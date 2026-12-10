@@ -479,8 +479,8 @@
 /* Occasional Zip or Frill (v4 B) surprise after a correct answer. CSS only, ~1s, edges only. */
 .gt-surprise{position:absolute;z-index:3;pointer-events:none;height:clamp(3.2rem,10vh,5.2rem);width:auto;overflow:visible}
 .gt-surprise img{display:block;height:100%;width:auto;object-fit:contain}
-.gt-surprise.is-peek-tl{top:.15rem;left:.15rem;animation:gt-peek 1s ease both}
-.gt-surprise.is-peek-tr{top:.15rem;right:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tl{top:.35rem;left:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tr{top:auto;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));right:.35rem;animation:gt-peek 1s ease both}
 .gt-surprise.is-wave-bl{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));left:.2rem;animation:gt-waveup 1s ease both}
 .gt-surprise.is-wave-br{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));right:.2rem;animation:gt-waveup 1s ease both}
 .gt-surprise.is-slide-l{top:2.4rem;left:0;animation:gt-slidel 1s ease both}

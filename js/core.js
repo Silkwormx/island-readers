@@ -626,4 +626,18 @@
     const n = Math.min(i + 1, total);
     return { n: n, total: total, i: Math.min(i, total - 1), kind: n === total ? 'bell' : 'stop' };
   };
+  /* "Unit 6: Endings, Stop 4 of 10" or "Foundations: Team o d c u, Stop 3 of 10". */
+  window.IR.trailStopLabel = function (place, info) {
+    if (!info) return '';
+    const tail = 'Stop ' + info.n + ' of ' + info.total;
+    if (!place) return tail;
+    if (Number(place.unit) === 0) {
+      let team = String(place.lessonName || place.name || '').trim();
+      team = team.replace(/^Team\s+\d+\s*:\s*/i, 'Team ');
+      if (!/^Team\b/i.test(team)) team = team ? 'Team ' + team : 'Team';
+      return 'Foundations: ' + team + ', ' + tail;
+    }
+    const uname = place.unitName || place.name || '';
+    return 'Unit ' + place.unit + ': ' + uname + ', ' + tail;
+  };
 })();

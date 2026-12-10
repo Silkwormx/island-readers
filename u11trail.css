@@ -4,7 +4,7 @@
   background:#FFF8E7;color:#2B2540;
   font-family:Andika,"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
 }
-.u11t-bar{flex:none;display:flex;align-items:center;gap:.4rem;padding:.28rem .4rem 0}
+.u11t-bar{position:relative;z-index:12;flex:none;display:flex;align-items:center;gap:.4rem;padding:.28rem .4rem 0;background:#FFF8E7}
 .u11t-bar.is-unit{justify-content:flex-start}
 .u11t-bar.is-home{justify-content:flex-end}
 .u11t-unit,.u11t-home{
@@ -30,7 +30,7 @@
 .u11trail .teachbox{min-height:1.8rem;padding:.1rem .4rem;font-size:.72rem;border-width:2px;border-radius:.6rem;box-shadow:none}
 .u11trail .teachslides-sub{display:none}
 .u11t-stage{
-  flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center;
+  position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center;
   overflow:hidden;padding:.35rem .5rem .15rem;box-sizing:border-box
 }
 .u11trail .qcount{position:relative;z-index:3;flex:none;margin:0;padding:.16rem .4rem .18rem;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.2;background:#FFF8E7}
@@ -777,16 +777,16 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 
-/* Stop N of 10 pill, in the existing top bar of every trail stop. Cream, Andika.
-   Not the old map name labels (.gt-stoplabel), which stay hidden. */
-.u11t-bar.is-unit:has(.gt-stopmark){justify-content:flex-start;gap:.4rem;flex-wrap:nowrap}
+/* Stop pill in the top bar of every trail stop. Cream, Andika.
+   "Unit 6: Endings, Stop 4 of 10". Not the old map name labels (.gt-stoplabel). */
+.u11t-bar.is-unit:has(.gt-stopmark){justify-content:flex-start;gap:.4rem;flex-wrap:wrap;align-items:center}
 .gt-stopmark{
-  flex:none;display:inline-flex;align-items:center;gap:.32rem;
-  margin-left:auto;max-width:calc(100% - 8.2rem);
-  height:2.15rem;padding:0 .55rem 0 .45rem;box-sizing:border-box;
+  position:relative;z-index:13;flex:none;display:inline-flex;align-items:center;gap:.32rem;
+  margin-left:auto;max-width:100%;
+  height:auto;min-height:2.15rem;padding:.28rem .65rem;box-sizing:border-box;
   border:2px solid #5c5648;border-radius:999px;background:#FFF8E7;color:#2B2540;
   font-family:Andika,"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
-  font-weight:700;font-size:.85rem;line-height:1;white-space:nowrap
+  font-weight:700;font-size:.85rem;line-height:1.25;white-space:nowrap
 }
 .gt-stopdots{display:inline-flex;align-items:center;gap:2px;flex:none}
 .gt-stopdot{
@@ -800,15 +800,19 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
    Step X of Y (the in-stop count) stays on its own row under the stage. */
 @media (max-width:700px){
   .gt-stopdots{display:none}
-  .gt-stopmark{height:1.9rem;padding:0 .5rem;font-size:.8rem;max-width:7.4rem;margin-left:auto}
+  .u11t-bar.is-unit:has(.gt-stopmark){flex-wrap:wrap}
+  .gt-stopmark{
+    flex:1 0 100%;margin-left:0;max-width:100%;height:auto;min-height:1.9rem;
+    padding:.3rem .6rem;font-size:.78rem;white-space:normal;justify-content:flex-end;text-align:right
+  }
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
-    min-width:0;max-width:calc(100% - 7.8rem);overflow:hidden;text-overflow:ellipsis
+    min-width:0;max-width:100%;overflow:visible
   }
 }
 @media (max-width:400px){
-  .gt-stopmark{height:1.85rem;font-size:.76rem;padding:0 .42rem;max-width:7.1rem}
+  .gt-stopmark{font-size:.76rem;padding:.28rem .5rem}
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
-    height:2.7rem;font-size:.95rem;padding:0 .55rem;gap:.22rem;max-width:calc(100% - 7.5rem)
+    height:2.7rem;font-size:.95rem;padding:0 .55rem;gap:.22rem;max-width:100%
   }
 }
 @media (min-width:1100px){
