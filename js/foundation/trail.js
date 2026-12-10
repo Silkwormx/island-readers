@@ -18,9 +18,19 @@
     const out = [];
     L.fmeet.forEach((m) => {
       out.push({ kind: 'letter', m: m });
-      m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1 }));
+      /* The funny-sentence intro is said only with the first alliteration. Later ones are just the sentence. */
+      m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1, intro: i === 0 }));
     });
     return out;
+  }
+  function soundOf(id) {
+    if (id === 'c' || id === 'k') return 'k';
+    if (id === 'q') return 'kw';
+    if (id === 'x') return 'ks';
+    return id;
+  }
+  function funnyLine(m) {
+    return m.funny || ("Let's read some funny sentences with the /" + soundOf(m.id) + "/ sound.");
   }
   /* "Moles make mighty mud mountains." with the first letter of every word colored. */
   function allitLine(text, id) {
@@ -55,21 +65,34 @@
           h('b', null, '/' + m.id + '/'), soon() ? h('span', { class: 'ft-soon' }, 'Sound coming soon') : null);
         chip.addEventListener('click', () => { Snd.stop(); IR.voice.phoneme(m.id); });
         view.stage.append(h('div', { class: 'u11t-card ft-card ft-letter' },
-          h('p', { class: 'ft-big' }, h('span', { style: 'color:' + k.FOCUS }, m.big)),
+          h('p', { class: 'ft-big ft-pair' },
+            h('span', { class: 'ft-biglet', style: 'color:' + k.FOCUS }, m.id.toUpperCase()),
+            h('span', { class: 'ft-and' }, 'and'),
+            h('span', { class: 'ft-biglet' }, m.id)),
+          h('p', { class: 'ft-sayline' }, m.say),
           h('div', { class: 'ft-row' },
             h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-creature', src: m.art, alt: m.name }), h('figcaption', null, m.name)),
             h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-mouth', src: m.mouth, alt: 'A mouth saying ' + m.id }), h('figcaption', null, m.tip))),
           chip));
-        play = () => k.sayText(m.say).then(() => (view.scr.ok() ? sleep(250) : null))
-          .then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null)).then(() => (view.scr.ok() ? sleep(350) : null))
+        /* The clip says "this sound", then Justine's recording plays the real sound. */
+        play = () => k.sayText(m.say).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
+          .then(() => (view.scr.ok() ? sleep(250) : null))
           .then(() => (view.scr.ok() ? k.sayText(m.tipLine) : null));
       } else {
-        view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' },
+        const intro = pg.intro ? funnyLine(m) : '';
+        view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' + (intro ? ' ft-allit-first' : '') },
+          intro ? h('p', { class: 'ft-intro' }, intro) : null,
           h('div', { class: 'ft-allit-pic' },
             h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
           h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
-        play = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
+        const sentence = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
+        /* Intro, then Justine's sound, then the sentence. Only the first alliteration of each letter. */
+        play = () => intro
+          ? k.sayText(intro).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
+            .then(() => (view.scr.ok() ? sleep(200) : null))
+            .then(() => (view.scr.ok() ? sentence() : null))
+          : sentence();
       }
       /* Do not call the same play() used for Repeat in this turn: the opening tap
          can also hit Repeat and start a second copy (an echo). */
@@ -117,7 +140,7 @@
     const items = L.swaps.map((s) => ({ from: s.from, line: s.line, answer: s.to,
       choices: shuffle([s.to].concat(shuffle(pool.filter((w) => w !== s.to && w !== s.from)).slice(0, 2))) }));
     k.playRounds(ctx, {
-      title: k.stopName(L, 5), view: 'fchain', items: items,
+      title: 'Swap a letter', view: 'fchain', items: items,
       speak(item, first) { return first ? k.sayText('Change one letter.').then(() => k.sayText(item.line)) : k.sayText(item.line); },
       render(item, status, hit, first) {
         return h('div', { class: 'u11t-card ft-chaincard' },
@@ -136,7 +159,51 @@
     if (hash === '#/foundation' || hash === '#/foundation/') return IR.gemTrail.route4('#/u0', app);
     return prevRoute ? prevRoute(hash, app) : false;
   };
+  /* Match the big letter to the little letter. Choices sit in one row. A tap says the little letter, then the sound. */
+  function fcase(ctx) {
+    const L = ctx.L;
+    const k = K();
+    const letters = (L.fmeet || []).map((m) => m.id);
+    const items = shuffle(letters.map((id) => {
+      const meta = L.fmeet.filter((m) => m.id === id)[0] || {};
+      const wrong = shuffle(letters.filter((x) => x !== id)).slice(0, 2);
+      return { id: id, prompt: id.toUpperCase(), answer: id, art: meta.art || '', choices: shuffle([id].concat(wrong)) };
+    }));
+    const hearBig = (item) => k.sayText('Big ' + item.prompt + '.').then(() => (IR.voice && IR.voice.phoneme ? IR.voice.phoneme(item.id) : null));
+    const hearLittle = (id) => k.sayText('Little ' + id + '.').then(() => (IR.voice && IR.voice.phoneme ? IR.voice.phoneme(id) : null));
+    k.playRounds(ctx, {
+      title: 'Big and little', view: 'fcase', items: items,
+      speak(item, first) {
+        return first ? k.sayText('Tap the little letter.').then(() => hearBig(item)) : hearBig(item);
+      },
+      after(item) { return hearLittle(item.answer); },
+      hint(item) { return hearLittle(item.answer); },
+      hintText(item) { return item.answer; },
+      yesText(item) { return item.answer; },
+      render(item, status, hit) {
+        const row = h('div', { class: 'u11t-choices ft-caserow' });
+        item.choices.forEach((ch, i) => {
+          const b = h('button', {
+            class: 'u11t-choice ft-casebtn', type: 'button', 'data-w': ch,
+            'aria-label': (i + 1) + '. little ' + ch
+          }, k.badge(i + 1), h('span', { class: 'ft-caselet' }, ch));
+          b.addEventListener('click', () => hit(ch === item.answer, b));
+          row.append(b);
+        });
+        const big = h('button', { class: 'ft-bigbtn', type: 'button', 'aria-label': 'Hear big ' + item.prompt },
+          h('span', { class: 'ft-biglet', style: 'color:' + k.FOCUS }, item.prompt));
+        big.addEventListener('click', () => { Snd.stop(); hearBig(item); });
+        return h('div', { class: 'u11t-card ft-card ft-casecard' },
+          item.art ? h('img', { class: 'ft-casepic', src: item.art, alt: '' }) : null,
+          h('p', { class: 'ft-big ft-pair' }, big),
+          h('p', { class: 'u11t-prompt' }, 'Tap the little letter.'),
+          row, status);
+      }
+    });
+  }
+
   IR.gemTrail.registerPlay('fmeet', fmeet);
   IR.gemTrail.registerPlay('fsort', fsort);
   IR.gemTrail.registerPlay('fchain', fchain);
+  IR.gemTrail.registerPlay('fcase', fcase);
 })();

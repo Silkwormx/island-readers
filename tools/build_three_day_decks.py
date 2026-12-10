@@ -559,7 +559,7 @@ def build_team4():
     write = {}
     for letter, art, kw, cue, sent, img in [
         ("g", "g_gogo_goat.jpg", "goat", "Back of the tongue. Voice on.", "Goats gobble green grapes!", LET("g_gogo_goat.jpg")),
-        ("b", "b_bani_ball.jpg", "ball", "Lips together, then pop. Voice on.", "Bats bounce big blue balls!", LET("b_bani_ball.jpg")),
+        ("b", "b_bani_ball.jpg", "ball", "Lips together, then pop. Voice on.", "Bats bounce big beach balls!", LET("b_bani_ball.jpg")),
         ("e", "e_ellie_elephant.jpg", "elephant", "Smile a little. Mouth a little open.", "Elephants exit the elevator!", STORY("allit-e-elephants.jpg")),
         ("k", "k_kiko_kite.jpg", "kite", "Back of the tongue. Quick and quiet.", "Kids kick kites in the sky!", LET("k_kiko_kite.jpg"))]:
         add(D1, s_meet(D1, letter, LET(art), kw, cue))

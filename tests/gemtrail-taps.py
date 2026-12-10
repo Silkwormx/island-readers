@@ -48,10 +48,18 @@ FIND_CORRECT = r"""
     const hit = (L && L.hear || []).find(x => setEq(shown, x.choices));
     want = (hit || item || {}).word;
   } else if (game === 'chain') {
-    const from = (document.querySelector('.gt-chainwas') || {}).textContent || '';
+    const from = String((document.querySelector('.gt-changefrom, .gt-chainwas') || {}).textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
     const prompt = (document.querySelector('.u11t-prompt') || {}).textContent || '';
-    const m = /Make\s+([A-Za-z]+)/i.exec(prompt);
-    want = m ? m[1].toLowerCase() : null;
+    const chains = [].concat((L && L.chains) || [], (L && L.changes) || []);
+    let hit = null;
+    for (let i = 0; i < chains.length; i++) {
+      const c = chains[i];
+      const a = String((c && (c.from || c[0])) || '').toLowerCase();
+      const b = String((c && (c.to || c.answer || c[1])) || '').toLowerCase();
+      if (a && a === from) { hit = b; break; }
+    }
+    const m = /(?:Make|to)\s+([A-Za-z]+)\s*\.?\s*$/i.exec(prompt);
+    want = hit || (m ? m[1].toLowerCase() : null);
   } else if (game === 'build') {
     const shown = answers.map(b => b.dataset.w);
     const setEq = (a, pair) => a.length === 2 && pair && a.indexOf(pair[0]) >= 0 && a.indexOf(pair[1]) >= 0;
@@ -59,7 +67,7 @@ FIND_CORRECT = r"""
     const onStart = item && setEq(shown, [item.a, item.altA]);
     want = item ? (onStart ? item.a : item.b) : shown[0];
   } else if (game === 'story') {
-    const prompt = ((document.querySelector('.u11t-prompt') || {}).textContent || '').trim();
+    const prompt = ((document.querySelector('.u11t-ask .u11t-prompt') || document.querySelector('.u11t-prompt') || {}).textContent || '').trim();
     const ask = {
       'What is up on the cliff?': 'flag',
       'What does Zip slip on?': 'slug',
@@ -199,7 +207,8 @@ def run_viewport(p, label, w, h, touch):
                 after = state(pg)
         if after['right'] or after['buddy']:
             shot(key + '-' + game + '-lit')
-        later, how = wait_advance(pg, before, 9000)  # Read and choose now waits for the whole sentence first
+        # Story questions wait until the answer sentence finishes (capped at 20s) before the next slide.
+        later, how = wait_advance(pg, before, 23000 if game == 'story' else 9000)
         if how == 'auto':
             log(f'  {game}: registered and auto-advanced ({before["count"]} -> {later["count"]})')
             return True
@@ -212,7 +221,7 @@ def run_viewport(p, label, w, h, touch):
         baseh = '#/u{0}/{1}'.format(unit, key)
         log('  -- lesson {0} --'.format(key))
         # Wrong then right on picture match: second tap must work
-        go(baseh + '/trail/3')
+        go(baseh + '/trail/2')  # picture match
         info = pg.evaluate(FIND_CORRECT, {'game': 'pics', 'key': key})
         if info['found'] and len(info['boxes']) > 1:
             wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
@@ -238,27 +247,38 @@ def run_viewport(p, label, w, h, touch):
             tap_correct('pics', key)
             shot(key + '-pics-yes')
 
-        go(baseh + '/trail/4')
+        go(baseh + '/trail/3')
         tap_correct('sort', key)
         shot(key + '-sort-yes')
 
-        go(baseh + '/trail/8')
+        go(baseh + '/trail/6')
         tap_correct('fill', key)
         shot(key + '-fill-yes')
 
         go(baseh + '/trail/1')
+        # Units 2 and 3 open this stop on the song. Next reaches Hear and tap.
+        for _ in range(3):
+            view = pg.evaluate("() => (document.querySelector('.gtrail')||{}).getAttribute('data-view')")
+            if view != 'song':
+                break
+            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
+            pg.wait_for_timeout(700)
         tap_correct('hear', key)
         shot(key + '-hear-yes')
 
-        go(baseh + '/trail/2')
+        go(baseh + '/trail/4')
         tap_correct('build', key)
         shot(key + '-build-yes')
 
         go(baseh + '/trail/5')
+        # Change one sound opens on a worked example. Next reaches the first question.
+        if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length") == 0:
+            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
+            pg.wait_for_timeout(900)
         tap_correct('chain', key)
         shot(key + '-chain-yes')
 
-        go(baseh + '/trail/6', 1800)
+        go(baseh + '/trail/7', 1800)
         page0 = state(pg)
         pg.wait_for_timeout(2000)
         still = state(pg)
@@ -266,19 +286,8 @@ def run_viewport(p, label, w, h, touch):
             fail(f'{label} {key} story: page turned on its own {page0} -> {still}')
         else:
             log(f'  {key} story: page stayed until Next')
-        for _ in range(12):
-            choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
-            if choices:
-                break
-            nxt = pg.evaluate("""() => {
-              const n = document.querySelector('.ir-forward');
-              if (!n) return null;
-              const r = n.getBoundingClientRect();
-              return {x:r.x+r.width/2, y:r.y+r.height/2, ready: n.classList.contains('u11t-ready')};
-            }""")
-            if nxt:
-                tap_xy(pg, touch, nxt['x'], nxt['y'])
-            pg.wait_for_timeout(900)
+        # Story questions are the next stop. The story stop itself is pages only.
+        go(baseh + '/trail/8', 1800)
         if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
             ok = tap_correct('story', key)
             if ok:
@@ -377,7 +386,7 @@ def run_viewport(p, label, w, h, touch):
             else:
                 log('  u11 {0}: tap registered'.format(name))
 
-    check_u11_item('pics', '#/u1/u11/trail/2')
+    check_u11_item('pics', '#/u1/u11/trail/1')
     check_u11_item('fill', '#/u1/u11/trail/5')
 
 

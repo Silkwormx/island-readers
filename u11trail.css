@@ -803,13 +803,15 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
    Step X of Y (the in-stop count) stays on its own row under the stage. */
 @media (max-width:700px){
   .gt-stopdots{display:none}
-  .gt-stopmark{height:1.9rem;padding:0 .5rem;font-size:.8rem;max-width:7.4rem;margin-left:auto}
+  .u11t-bar.is-unit:has(.gt-stopmark){flex-wrap:wrap;align-items:flex-start}
+  .gt-stopmark{flex:1 1 100%;height:auto;min-height:1.9rem;max-height:none;padding:.15rem .5rem;font-size:.72rem;line-height:1.2;white-space:normal;max-width:100%;margin-left:0;border-radius:.7rem;overflow:visible}
+  .gt-stoptext{white-space:normal;text-align:left;line-height:1.2;display:block}
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
     min-width:0;max-width:calc(100% - 7.8rem);overflow:hidden;text-overflow:ellipsis
   }
 }
 @media (max-width:400px){
-  .gt-stopmark{height:1.85rem;font-size:.76rem;padding:0 .42rem;max-width:7.1rem}
+  .gt-stopmark{flex:1 1 100%;min-height:1.85rem;font-size:.7rem;padding:.12rem .45rem;max-width:100%;height:auto;white-space:normal;overflow:visible}
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
     height:2.7rem;font-size:.95rem;padding:0 .55rem;gap:.22rem;max-width:calc(100% - 7.5rem)
   }
