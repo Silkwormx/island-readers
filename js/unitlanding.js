@@ -211,7 +211,14 @@
       h('span', { class: 'ul-strip-ico', 'aria-hidden': 'true' }, svg(ICONS[iconName])),
       h('span', { class: 'ul-strip-txt' }, h('h2', null, title), h('p', null, sub)),
       h('span', { class: 'ul-strip-thumbs', 'aria-hidden': 'true' }, ...thumbs.map((src) => h('img', { src: src, alt: '', loading: 'lazy' }))));
-    b.addEventListener('click', go(href));
+    b.addEventListener('click', () => {
+      /* Practice opens this unit's games here. It does not go to the old review layout. */
+      if (cls === 'ul-practice') {
+        const games = document.querySelector('[data-btn="games"]');
+        if (games) { if (Snd && Snd.stop) Snd.stop(); games.click(); return; }
+      }
+      go(href)();
+    });
     return b;
   }
 
@@ -235,7 +242,7 @@
       h('img', { class: 'ul-scene', src: HERO[u] || cfg.scene, alt: HERO_ALT[u] || cfg.sceneAlt || '', style: pos ? 'object-position:' + pos : null }),
       h('div', { class: 'ul-ribbon' + (String(cfg.sounds || '').length > 34 ? ' is-long' : '') }, spk,
         h('div', { class: 'ul-ribbon-txt' },
-          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632', !!cfg.rainbow)), (cfg.kicker || 'Unit ' + u) + ' \u00b7 ' + cfg.name),
+          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632', !!cfg.rainbow)), (cfg.kicker || 'Unit ' + u) + ': ' + cfg.name),
           cfg.sounds ? h('p', null, cfg.sounds) : null)));
 
     const cards = h('div', { class: 'ul-lessons ul-n' + cfg.lessons.length });
@@ -262,13 +269,17 @@
       strip('ul-stories', 'book', 'Stories', 'Read the books again', storyThumbs(cfg), cfg.library || '#/library/u' + u),
       strip('ul-practice', 'gamepad', 'Practice', 'Games from every lesson', GAME_THUMBS, cfg.review || '#/u' + u + '/review'));
 
+    const where = (cfg.kicker || (u === 0 ? 'Foundations' : 'Unit ' + u)) + ': ' + cfg.name;
+    const side = IR.gemTrail && IR.gemTrail.sidebar ? IR.gemTrail.sidebar(u, null, 'home') : null;
     const screen = h('div', {
-      class: 'screen unitlanding ul-u' + u,
+      class: 'screen unitlanding ul-u' + u + (side ? ' ul-hasside' : ''),
       style: '--bell:' + (cfg.bell || '#CD7F32') + ';--bellDark:' + (cfg.bellDark || '#7a4413') + ';--bellSoft:' + (cfg.bellSoft || '#f6e3cf')
     },
-      h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('div', { class: 'ul-tools' }, slidesPill(cfg), printPill(cfg))),
-      banner,
-      h('div', { class: 'ul-main' }, cards, strips));
+      side,
+      h('div', { class: 'ul-col' },
+        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slidesPill(cfg), printPill(cfg))),
+        banner,
+        h('div', { class: 'ul-main' }, cards, strips)));
     app.append(screen);
     if (IR.teach) IR.teach.sync();
   };

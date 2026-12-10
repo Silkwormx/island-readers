@@ -69,7 +69,7 @@
       heart: [{ w: 'one' }, { w: 'two' }],
       newWords: ['sandcrab', 'sandcrabs', 'eggshells'],
       pics: pickPics(['sunset', 'bathtub', 'hotdog', 'sandbox', 'backpack', 'laptop', 'cobweb', 'catfish', 'eggshell']),
-      practice: [{ id: 'old71', title: 'More compound word games', href: '#/u7/u71/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u71' }],
       story: story('u71', [
         'Zip and Frill dig in the sandbox at sunset.', 'Zip digs up one big egg. Frill digs up two!', 'Crack! The eggshells split. Up pop the sandcrabs.',
         'The sandcrabs run uphill to the hilltop.', 'Zip and Frill run uphill, but the sandcrabs are fast.', 'At the hilltop, the sandcrabs hop into a backpack. It is Zip\u2019s backpack!'
@@ -131,7 +131,7 @@
       heart: [{ w: 'come' }, { w: 'some' }],
       newWords: [],
       pics: pickPics(['napkin', 'rabbit', 'kitten', 'muffin', 'magnet', 'basket', 'helmet', 'picnic', 'cactus']),
-      practice: [{ id: 'old72', title: 'More closed syllable games', href: '#/u7/u72/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u72' }],
       story: story('u72', [
         'Frill sets a picnic basket on a rug. In it is a big muffin.', 'A rabbit in a black mask hides by a cactus. It has a plan.', 'The rabbit tosses a nut at a log. Thunk! Frill spins to the log.',
         'In a flash, the rabbit grabs the muffin and dashes to the cactus.', 'But the muffin drips jam on the sand. Frill can track the drips.', 'At the cactus, the rabbit has jam on its chin. \u201cCome and get some,\u201d it grins, and it hands Frill a big bit.'
@@ -186,7 +186,7 @@
       heart: [{ w: 'many' }, { w: 'any' }],
       newWords: ['Bo'],
       pics: pickPics(['robot', 'pilot', 'tulip', 'bacon', 'zero', 'hotel', 'menu', 'raven', 'lemon']),
-      practice: [{ id: 'old73', title: 'More open and closed games', href: '#/u7/u73/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u73' }],
       story: story('u73', [
         'Zip made a robot. Its name is Bo.', 'Bo is a pilot. Bo has a big tin jet.', 'Zip and Frill hop in. Go, Bo, go!', 'The jet zips up and up. It is so fun!',
         'Then the jet tips. No! The jet lands in a tulip bed.', 'Zip and Frill are fine. Bo hands them many tulips. What a hero!'

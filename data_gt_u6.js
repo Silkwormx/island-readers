@@ -111,8 +111,7 @@
       newWords: ['gone', 'lunches'],
       pics: pickPics(['hats', 'cups', 'bags', 'pans', 'pups', 'pens', 'boxes', 'rocks', 'shells', 'log', 'crab']),
       practice: [
-        { id: 'sort', title: 'Sort s and es', href: '#/u6/u61/practice/sort' },
-        { id: 'old61', title: 'More -s and -es games', href: '#/u6/u61/more' }
+        { id: 'sort', title: 'Sort s and es', href: '#/u6/u61/practice/sort' }
       ],
       story: story('u61', [
         'Zip and Frill pack lunches in boxes.', 'Zip sets the boxes on a rock and naps.', 'Six crabs pop up from the sand!', 'The crabs grab the boxes and run.',
@@ -183,8 +182,7 @@
       newWords: ['wind', 'hole', 'snack'],
       pics: pickPics(['kite', 'sand', 'crab', 'rocks', 'shells', 'snacks', 'jump', 'jumped', 'filled']),
       practice: [
-        { id: 'sort', title: 'Sort the endings', href: '#/u6/u62/practice/sort' },
-        { id: 'old62', title: 'More -ed games', href: '#/u6/u62/more' }
+        { id: 'sort', title: 'Sort the endings', href: '#/u6/u62/practice/sort' }
       ],
       story: story('u62', [
         'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the green bell.', 'Snap! The string popped.',
@@ -251,8 +249,7 @@
       newWords: ['crab', 'bun'],
       pics: pickPics(['crab', 'stick', 'rope', 'bell', 'path', 'hill']),
       practice: [
-        { id: 'sort', title: 'Sort ing words', href: '#/u6/u63/practice/sort' },
-        { id: 'old63', title: 'More -ing games', href: '#/u6/u63/more' }
+        { id: 'sort', title: 'Sort ing words', href: '#/u6/u63/practice/sort' }
       ],
       story: story('u63', [
         'The green bell is hanging by the path.', 'Zip is jumping. Frill is yelling, "Ring it!"', 'But a crab is resting in the bell.', 'Zzz, went the crab. Zzz.',
