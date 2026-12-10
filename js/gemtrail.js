@@ -622,8 +622,10 @@
     const word = unitWord(T);
     const songsLabel = word + ' Songs';
     const trailHref = focus ? base(focus) : ('#/u' + u);
+    const storiesLabel = word + ' Stories';
+    const gamesLabel = word + ' Games';
     const nav = h('nav', {
-      class: 'gt-side unitside',
+      class: 'gt-side unitside' + (here === 'home' ? ' unitdock' : ''),
       'data-unit-side': String(u),
       'aria-label': word + ' menu',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
@@ -645,7 +647,17 @@
         h('span', { class: 'us-tile-name' }, label));
       const wrap = h('div', { class: 'unitside-drop', 'data-drop': id });
       const op = {
-        open() { closeAll(op); panel.hidden = false; wrap.classList.add('is-open'); tab.setAttribute('aria-expanded', 'true'); },
+        open() {
+          closeAll(op);
+          panel.hidden = false;
+          wrap.classList.add('is-open');
+          tab.setAttribute('aria-expanded', 'true');
+          if (nav.classList.contains('unitdock')) {
+            const dockH = Math.ceil(nav.getBoundingClientRect().height);
+            panel.style.bottom = (dockH + 8) + 'px';
+            panel.style.maxHeight = Math.max(140, window.innerHeight - dockH - 16) + 'px';
+          }
+        },
         close() { panel.hidden = true; wrap.classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); }
       };
       openers.push(op);
@@ -671,12 +683,12 @@
       body.append(h('p', { class: 'sidecards-head' }, songsLabel));
       body.append(cardGrid(unitSongCards(u), 'Songs for this unit will be here.'));
     });
-    const gamesDrop = tileDrop('games', 'Lesson Games', TILE.games, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, 'Lesson Games'));
+    const gamesDrop = tileDrop('games', gamesLabel, TILE.games, (body) => {
+      body.append(h('p', { class: 'sidecards-head' }, gamesLabel));
       body.append(cardGrid(unitGameList(u), 'Games for this unit will be here.'));
     });
-    const storyDrop = tileDrop('story', 'Lesson Story', TILE.books, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, 'Lesson Story'));
+    const storyDrop = tileDrop('story', storiesLabel, TILE.books, (body) => {
+      body.append(h('p', { class: 'sidecards-head' }, storiesLabel));
       const items = unitStoryList(u, focus && focus.key).map((b) => ({
         title: b.title,
         sub: b.lessonLabel || '',
@@ -690,11 +702,7 @@
     nav.append(songsDrop.wrap);
     nav.append(goTile('trail', 'Return to Unit Trail', TILE.trail, trailHref, here === 'trail'));
     if (focus && hasSong(focus)) nav.append(goTile('lesson-song', 'Lesson Song', TILE.songs, base(focus) + '/trail/song', here === 'song'));
-    else nav.append(tileDrop('lesson-song', 'Lesson Song', TILE.songs, (body) => {
-      body.append(h('p', { class: 'sidecards-head' }, songsLabel));
-      body.append(cardGrid(unitSongCards(u), 'Songs for this unit will be here.'));
-    }).wrap);
-    nav.append(gamesDrop.wrap, storyDrop.wrap);
+    nav.append(storyDrop.wrap, gamesDrop.wrap);
     return nav;
   }
 

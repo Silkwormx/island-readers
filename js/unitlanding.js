@@ -1,8 +1,8 @@
 /* Shared unit landing (IR-33, Dec 2026). The first screen when any unit 1 to 14 opens.
    Approved design "c7": Home pill top left; Slides (teacher only) and Printables pills top right;
    a full-width unit scene with a cream ribbon (bell, "Unit N · Title", sounds, round speaker);
-   tappable lesson cards (story scene, number, gems, next-lesson highlight); then a matching
-   sea-glass pair: Stories (that unit's Library) and Practice (that unit's review games).
+   tappable lesson cards (story scene, number, gems, next-lesson highlight); then one mint row
+   of unit tiles (songs, the trail, the lesson song, stories, and games).
    js/gemtrail.js unitLandingFor() gathers the data and calls IR.unitLanding(app, cfg). */
 (function () {
   'use strict';
@@ -74,8 +74,6 @@
   };
   /* Story thumbnails for the Stories strip: the story's first page, unless that page has no characters
      (the old orange bell) or is the cat picture. */
-  const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp', u15: 'img/u153_p06.webp', u16: 'img/u163_p06.webp', u17: 'img/u172_p06.webp', u18: 'img/u182_p06.webp', u19: 'img/u192_p06.webp', u20: 'img/u203_p06.webp' };
-  const GAME_THUMBS = ['foundation/img/games/build.jpg', 'foundation/img/games/sort.jpg', 'foundation/img/games/hunt.jpg'];
   /* Where each unit scene is cropped on wide screens, so the ribbon sits below Zip's and Frill's faces. */
   const SCENE_POS = { 0: 'center 12%', 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%', 14: 'center 30%', 15: 'center 28%', 16: 'center 30%', 17: 'center 32%', 18: 'center 18%', 19: 'center 18%', 20: 'center 12%', 21: 'center 22%', 22: 'center 40%' };
   const SCENE_POS_PHONE = { 0: 'center 50%', 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%', 14: 'center 20%', 15: 'center 18%', 16: 'center 16%', 17: 'center 14%', 18: 'center 14%', 19: 'center 14%', 20: 'center 14%', 21: 'center 14%', 22: 'center 14%' };
@@ -197,31 +195,6 @@
   function lessonArt(L) {
     return L.art || CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
   }
-  function storyThumbs(cfg) {
-    const out = [];
-    cfg.lessons.forEach((L) => {
-      const t = Object.prototype.hasOwnProperty.call(STORY_THUMB, L.key) ? STORY_THUMB[L.key] : (L.pages && L.pages[0]);
-      if (t && out.indexOf(t) < 0) out.push(t);
-    });
-    cfg.lessons.forEach((L) => { const a = lessonArt(L); if (out.length < 3 && out.indexOf(a) < 0) out.push(a); });
-    return out.slice(0, 3);
-  }
-  function strip(cls, iconName, title, sub, thumbs, href) {
-    const b = h('button', { class: 'ul-strip ' + cls, type: 'button', 'aria-label': title + ', ' + sub },
-      h('span', { class: 'ul-strip-ico', 'aria-hidden': 'true' }, svg(ICONS[iconName])),
-      h('span', { class: 'ul-strip-txt' }, h('h2', null, title), h('p', null, sub)),
-      h('span', { class: 'ul-strip-thumbs', 'aria-hidden': 'true' }, ...thumbs.map((src) => h('img', { src: src, alt: '', loading: 'lazy' }))));
-    b.addEventListener('click', () => {
-      /* Practice opens this unit's games here. It does not go to the old review layout. */
-      if (cls === 'ul-practice') {
-        const games = document.querySelector('[data-btn="games"]');
-        if (games) { if (Snd && Snd.stop) Snd.stop(); games.click(); return; }
-      }
-      go(href)();
-    });
-    return b;
-  }
-
   IR.unitLanding = function (app, cfg) {
     IR.newScreen();
     const u = cfg.unit;
@@ -265,21 +238,17 @@
       cards.append(card);
     });
 
-    const strips = h('div', { class: 'ul-strips' },
-      strip('ul-stories', 'book', 'Stories', 'Read the books again', storyThumbs(cfg), cfg.library || '#/library/u' + u),
-      strip('ul-practice', 'gamepad', 'Practice', 'Games from every lesson', GAME_THUMBS, cfg.review || '#/u' + u + '/review'));
-
     const where = (cfg.kicker || (u === 0 ? 'Foundations' : 'Unit ' + u)) + ': ' + cfg.name;
-    const side = IR.gemTrail && IR.gemTrail.sidebar ? IR.gemTrail.sidebar(u, null, 'home') : null;
+    const dock = IR.gemTrail && IR.gemTrail.sidebar ? IR.gemTrail.sidebar(u, null, 'home') : null;
     const screen = h('div', {
-      class: 'screen unitlanding ul-u' + u + (side ? ' ul-hasside' : ''),
+      class: 'screen unitlanding ul-u' + u,
       style: '--bell:' + (cfg.bell || '#CD7F32') + ';--bellDark:' + (cfg.bellDark || '#7a4413') + ';--bellSoft:' + (cfg.bellSoft || '#f6e3cf')
     },
-      side,
       h('div', { class: 'ul-col' },
         h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slidesPill(cfg), printPill(cfg))),
         banner,
-        h('div', { class: 'ul-main' }, cards, strips)));
+        h('div', { class: 'ul-main' }, cards),
+        dock));
     app.append(screen);
     if (IR.teach) IR.teach.sync();
   };

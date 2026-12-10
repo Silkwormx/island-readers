@@ -24,9 +24,11 @@ test('Story Books unit cards expand in place into that unit\'s stories', () => {
 });
 
 test('unit side tiles use one set of labels for every unit and Foundations', () => {
-  for (const label of ['Return to Unit Trail', 'Lesson Song', 'Lesson Games', 'Lesson Story']) {
+  for (const label of ['Return to Unit Trail', 'Lesson Song']) {
     assert.match(side, new RegExp(label));
   }
+  assert.match(side, /const storiesLabel = word \+ ' Stories'/);
+  assert.match(side, /const gamesLabel = word \+ ' Games'/);
   assert.match(side, /const songsLabel = word \+ ' Songs'/);
   assert.match(gt, /T\.unit === 0 \? 'Foundations'/);
   assert.match(side, /data-unit-side/);
@@ -67,8 +69,11 @@ test('the unit page names where you are and lines the lesson column up with the 
   assert.match(gt, /Foundations: Team /);
   const css = read('unitlanding.css');
   assert.match(css, /100dvh/);
-  assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(8\.6rem,15rem\)/);
-  assert.match(css, /\.unitlanding\.ul-u6 \.ul-strips\{[\s\S]*flex-direction:row/);
-  assert.match(css, /\.unitlanding\.ul-u6 \.ul-where\{display:none\}/);
-  assert.match(css, /\.unitlanding\.ul-u6 \.ul-card\{height:100%/);
+  assert.match(css, /\.unitlanding \.ul-strips\{flex-direction:row/);
+  assert.match(css, /\.unitlanding \.gt-side\.unitside\.unitdock\{/);
+  assert.match(css, /#D9EFE6/);
+  assert.match(css, /\.unitlanding \.ul-where\{display:none\}/);
+  assert.match(css, /\.unitlanding \.ul-card\{height:100%/);
+  assert.match(css, /\.unitlanding \.ul-lessons\.ul-n4\{grid-template-columns:repeat\(4/);
+  assert.match(css, /\.unitlanding \.ul-lessons\.ul-n7\{/);
 });
