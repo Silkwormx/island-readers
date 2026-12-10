@@ -1471,10 +1471,13 @@
               'aria-label': (n + 1) + '. Ends like ' + bin.word
             }, badge(n + 1), picNode(bin.pic),
               h('span', { class: 'u11t-binword' }, bin.word.slice(0, 1), h('span', { class: 'u11t-rime' }, bin.word.slice(1))));
-            b.addEventListener('click', () => hit(bin.key === item.answer, b));
+            b.addEventListener('click', () => {
+              if (bin.key === item.answer) card.replaceChildren(wordNode(item.word));
+              hit(bin.key === item.answer, b);
+            });
             row.append(b);
           });
-          const card = h('div', { class: 'u11t-sortword' }, wordNode(item.word));
+          const card = h('div', { class: 'u11t-sortword' }, item.word);
           return h('div', { class: 'u11t-card' },
             h('p', { class: 'u11t-prompt' }, 'Ends like mat or like fan?'),
             card, row, status);

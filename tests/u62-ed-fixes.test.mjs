@@ -34,7 +34,7 @@ function shuffleAnswer() {
 }
 
 test('cache bumped for the -ed trail fixes', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261210ce2'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261210ce3'/);
 });
 
 test('Unit 6 meet pages split the word lists and name sayWords', () => {
@@ -112,6 +112,9 @@ test('Change one sound prompt names the part to change', () => {
 test('the trail engine shows and speaks sort words, and meet words have a pause', () => {
   const src = read('js/gemtrail.js');
   assert.match(src, /function playSort\(/);
+  assert.match(src, /plain: true/);
+  assert.match(src, /function revealWord|revealWord = /);
+  assert.match(read('gemtrail.css'), /\.gt-picpickbtn\{[\s\S]{0,180}position:relative/);
   assert.match(src, /itemSay\(item\) \{ return sayText\(item\.word\); \}/);
   assert.match(src, /WORD_PAUSE = 380/);
   assert.match(src, /lightWord\(w\)/);

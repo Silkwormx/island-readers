@@ -1315,8 +1315,19 @@
 .gtrail .gt-nobtn{background:#D64545;border-color:#8E1B1B}
 .gtrail .gt-yesbtn{background:#2E9E6B;border-color:#14612E}
 .gtrail .gt-picpick{align-items:stretch}
-.gtrail .gt-picpickbtn{flex-direction:column;padding:.3rem;background:#FFF8E7}
-.gtrail .gt-picpickbtn img{width:100%;height:clamp(5rem,22dvh,11rem);object-fit:contain}
+.gtrail .gt-picpickbtn{
+  position:relative;overflow:hidden;flex-direction:column;
+  padding:.35rem .35rem 2.7rem;background:#FFF8E7
+}
+.gtrail .gt-picpickbtn img{width:100%;height:clamp(4.2rem,18dvh,9rem);object-fit:contain;flex:0 1 auto}
+.gtrail[data-view="chain"] .gt-picpickbtn .irnum{
+  width:2.15rem;height:2.15rem;font-size:1.25rem;bottom:.32rem
+}
+@media (max-height:800px){
+  .gtrail .gt-picpickbtn{padding-bottom:2.35rem}
+  .gtrail .gt-picpickbtn img{height:clamp(3.4rem,14dvh,6.4rem)}
+  .gtrail[data-view="chain"] .gt-picpickbtn .irnum{width:1.85rem;height:1.85rem;font-size:1.05rem;bottom:.22rem}
+}
 .gt-surprise.is-small img{height:clamp(3rem,11dvh,4.4rem)!important}
 .gt-miniconf{position:absolute;left:50%;top:30%;width:0;height:0;pointer-events:none}
 .gt-miniconf i{position:absolute;width:.4rem;height:.65rem;border-radius:.1rem;animation:gt-mini .7s ease-out forwards;animation-delay:var(--delay)}

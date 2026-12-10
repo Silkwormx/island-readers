@@ -421,12 +421,12 @@
         const btn = h('button', { class: 'sortbin', type: 'button', 'data-bin': b.id }, h('b', null, b.label));
         btn.addEventListener('click', async () => {
           if (locked || btn.classList.contains('tried')) return;
-          if (b.id === it.bin) { locked = true; btn.classList.add('right'); status.textContent = 'Yes!'; await ding(it.word); if (!ctx.scr.ok()) return; i++; if (i >= items.length) ctx.finish(); else round(); }
+          if (b.id === it.bin) { locked = true; btn.classList.add('right'); wordBtn.replaceChildren(colorWord(it.word, L)); status.textContent = 'Yes!'; await ding(it.word); if (!ctx.scr.ok()) return; i++; if (i >= items.length) ctx.finish(); else round(); }
           else { ctx.miss(); await IR.coachMiss({ key: 'u123-sort-' + L.key + i, wrongEl: btn, correctEl: () => bins.querySelector('[data-bin="' + it.bin + '"]'), statusEl: status, replay: () => say(it.word) }); }
         });
         bins.append(btn);
       });
-      const wordBtn = h('button', { class: 'bigword sorword', type: 'button', onclick: () => say(it.word) }, colorWord(it.word, L));
+      const wordBtn = h('button', { class: 'bigword sorword', type: 'button', onclick: () => say(it.word) }, it.word);
       st.append(h('div', { class: 'activity' }, wordBtn, h('p', { class: 'bigprompt' }, 'Which group?'), bins, status));
       if (i === 0) IR.sayItem(ctx, P('sort'), W(it.word)); else say(it.word);
     }

@@ -467,6 +467,7 @@
     parts.forEach((tok) => {
       if (!tok) return;
       if (/^\s+$/.test(tok)) { box.append(tok); return; }
+      if (opts && opts.plain) { box.append(tok); return; }
       const bare = tok.replace(/[^A-Za-z]/g, '');
       if (multi && hearts[bare.toLowerCase()]) {
         box.append(h('span', { class: 'u11t-hw', 'aria-label': bare + ', heart word' },
@@ -2020,22 +2021,23 @@
       yesText(item) { return item.word; },
       render(item, status, hit, first) {
         const prompt = first ? dir : (SHORT_PROMPTS[shown++ % SHORT_PROMPTS.length] || '');
-        const wordBtn = IR.wordBoxes([item.word], { node: (w) => wordNode(w, L), onTap: (w) => { Snd.stop(); sayText(w); } });
+        const wordBtn = IR.wordBoxes([item.word], { node: (w) => wordNode(w, L, { plain: true }), onTap: (w) => { Snd.stop(); sayText(w); } });
         const wordEl = wordBtn.querySelector('.ir-wordbox');
-        if (wordEl) wordEl.classList.add('gt-sortword', 'u11t-sortword');
+        if (wordEl) wordEl.classList.add('gt-sortword', 'u11t-sortword', 'gt-plainword');
+        const revealWord = () => { if (wordEl) wordEl.replaceChildren(wordNode(item.word, L)); };
         let row;
         if (yn) {
           row = h('div', { class: 'u11t-yn gt-yn' });
           const noBtn = h('button', { class: 'u11t-no gt-nobtn', type: 'button', 'data-w': no.id, 'aria-label': 'No' }, 'No');
           const yesBtn = h('button', { class: 'u11t-yes gt-yesbtn', type: 'button', 'data-w': yes.id, 'aria-label': pat }, pat);
-          noBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); hit(no.id === item.answer, noBtn); });
-          yesBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); hit(yes.id === item.answer, yesBtn); });
+          noBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (no.id === item.answer) revealWord(); hit(no.id === item.answer, noBtn); });
+          yesBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (yes.id === item.answer) revealWord(); hit(yes.id === item.answer, yesBtn); });
           row.append(noBtn, yesBtn);
         } else {
           row = h('div', { class: 'gt-bins ir-wordrow' });
           bins.forEach((bn, n) => {
             const b = h('button', { class: 'u11t-choice gt-bin ir-wordbox', type: 'button', 'data-w': bn.id, 'aria-label': (n + 1) + '. ' + bn.label }, badge(n + 1), h('span', { class: 'gt-chunk' }, bn.label));
-            b.addEventListener('click', () => { Snd.stop(); sayText(item.word); hit(bn.id === item.answer, b); });
+            b.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (bn.id === item.answer) revealWord(); hit(bn.id === item.answer, b); });
             row.append(b);
           });
         }
