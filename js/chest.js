@@ -1,4 +1,4 @@
-/* Treasure chests 1-4: one game menu with 10 games per chest, on that chest's 50 words (D.box1 .. D.box4). Rounds are 6 to 10 words; every game can Keep going round after round. Replayable, never blocks progress, no timers, no scores to lose. */
+/* Treasure chests 1-8: one game menu with 10 games per chest, on that chest's own words (D.box1 .. D.box8). Boxes 1-4 keep 50 words. Boxes 5-8 have 75. Rounds are 6 to 10 words; every game can Keep going round after round. Replayable, never blocks progress, no timers, no scores to lose. */
 (function () {
   'use strict';
   const IR = window.IR;
@@ -77,7 +77,7 @@
       h('span', { class: 'boxdrop-ico', html: IR.chestSVG(N, 'pick'), 'aria-hidden': 'true' }),
       h('span', { class: 'boxdrop-name' }, 'Box ' + N),
       h('span', { class: 'boxdrop-caret', 'aria-hidden': 'true' }, icon('next')));
-    const opts = [1, 2, 3, 4].map((n) => {
+    const opts = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
       const words = (D['box' + n] || []).length;
       const played = boxPlayed(n);
       const opt = h('button', { class: 'boxdrop-opt' + (n === N ? ' is-current' : '') + (played ? ' played' : ''), type: 'button', role: 'menuitem', 'data-n': String(n), 'aria-current': n === N ? 'true' : 'false', 'aria-label': 'Box ' + n + '. ' + words + ' words. ' + (played ? 'Check.' : 'Open.') + (n === N ? ' Current.' : '') },
@@ -103,13 +103,17 @@
       list.style.width = width + 'px';
       list.style.left = left + 'px';
       list.style.right = 'auto';
-      const est = 300;
-      if (window.innerHeight - r.bottom < est && r.top > window.innerHeight - r.bottom) {
-        list.style.top = 'auto';
-        list.style.bottom = (window.innerHeight - r.top + 8) + 'px';
-      } else {
+      list.style.overflowY = 'auto';
+      const below = window.innerHeight - r.bottom - 16;
+      const above = r.top - 16;
+      if (below >= 220 || below >= above) {
         list.style.bottom = 'auto';
         list.style.top = (r.bottom + 8) + 'px';
+        list.style.maxHeight = Math.max(160, below) + 'px';
+      } else {
+        list.style.top = 'auto';
+        list.style.bottom = (window.innerHeight - r.top + 8) + 'px';
+        list.style.maxHeight = Math.max(160, above) + 'px';
       }
     }
     function setOpen(on) {
@@ -417,7 +421,9 @@
     { id: 'heart', A: { name: 'Heart word (tricky part)', words: HEARTW, key: 'heart' }, B: { name: 'Sound it out', words: SOUNDW, key: 'sound' }, ask: 'Heart word or sound it out?' },
     { id: 'vowel', A: { name: 'Starts with a vowel', words: WORDS.filter((w) => /^[aeiouAEIOU]/.test(w)), key: 'vowel' }, B: { name: 'Starts with another letter', words: WORDS.filter((w) => !/^[aeiouAEIOU]/.test(w)), key: 'other' }, ask: 'What does it start with?' }
   ];
-  const sortWords = () => { const k = state().plays.sort || 0; const b = SORT_BOARDS[k % SORT_BOARDS.length]; const visit = Math.floor(k / SORT_BOARDS.length);
+  const liveBoards = SORT_BOARDS.filter((b) => b.A.words.length >= 4 && b.B.words.length >= 4);
+  const BOARDS = liveBoards.length ? liveBoards : SORT_BOARDS;
+  const sortWords = () => { const k = state().plays.sort || 0; const b = BOARDS[k % BOARDS.length]; const visit = Math.floor(k / BOARDS.length);
     const oa = orderOf('sort' + b.id + 'A', b.A.words), ob = orderOf('sort' + b.id + 'B', b.B.words); const out = [];
     for (let i = 0; i < 4; i++) { out.push(oa[(visit * 4 + i) % oa.length]); out.push(ob[(visit * 4 + i) % ob.length]); }
     const t = out[1]; out[1] = out[2]; out[2] = t; return { board: b, words: out }; };                    /* A B B A A B B A feel: mixed, not strictly alternating */
@@ -519,8 +525,16 @@
   const S3 = ['add', 'back', 'hand', 'land', 'last', 'plant', 'spell', 'still', 'tell', 'wish', 'which', 'upon'];
   const H4 = ['because', 'been', 'children', 'does', 'eyes', 'father', 'group', 'many', 'often', 'their', 'thought', 'would', 'your', 'earth'];
   const S4 = ['got', 'left', 'next', 'until', 'together', 'something', 'never', 'begin'];
-  const boxes = { 1: make(1, D.box1, D.fillin || [], H1, S1), 2: make(2, D.box2, D.fillin2 || [], H2, S2), 3: make(3, D.box3 || [], D.fillin3 || [], H3, S3), 4: make(4, D.box4 || [], D.fillin4 || [], H4, S4) };
+  const H5 = ['knew', 'usually', "didn't", 'friends', 'heard', 'sure', 'hours', 'whole', 'early', 'listen', 'toward', 'against', 'piece', 'measure', 'become', 'money', 'today'];
+  const S5 = ['stand', 'sun', 'fish', 'mark', 'dog', 'ship', 'top', 'rock', 'step', 'map', 'farm', 'hold', 'wind', 'room', 'door', 'draw', 'low', 'short', 'better', 'birds', 'horse', 'north', 'told', 'morning', 'space', 'waves', 'reached', 'order', 'across', 'easy', 'music', 'body', 'table', 'voice', 'true', 'pattern'];
+  const H6 = ["I'll", 'done', 'half', 'oh', 'course', 'ocean', 'nothing', 'island', 'brought', 'machine', 'minutes', 'building', 'english', 'known', 'field'];
+  const S6 = ['plan', 'king', 'town', 'wood', 'fire', 'road', 'ten', 'box', 'wait', 'strong', 'stars', 'feel', 'fact', 'street', 'note', 'rest', 'class', 'stay', 'week', 'less', 'boat', 'game', 'bring', 'south', 'ground', 'fall', 'cried', 'notice', 'shown'];
+  const H7 = ['though', 'government', 'built', "can't", 'love', 'among', 'language', 'full', 'dance', 'believe'];
+  const S7 = ['dry', 'yet', 'hot', 'six', 'deep', 'heat', 'check', 'rule', 'dark', 'ball', 'size', 'fine', 'pair', 'matter', 'square', 'bill', 'felt', 'test', 'moon', 'return', 'paint', 'mind', 'rain', 'train', 'drop', 'window', 'clear', 'shape', 'explain', 'cells', 'cause', 'center', 'ready', 'power', 'noun', 'filled'];
+  const H8 = ['heart', 'beautiful', 'brother', 'weather', 'clothes', 'whether', 'gone', 'son', 'either', 'written', 'sign', 'solve', 'months'];
+  const S8 = ['site', 'sum', 'sat', 'job', 'sky', 'lay', 'ice', 'wall', 'forest', 'legs', 'main', 'winter', 'wide', 'kept', 'arms', 'race', 'store', 'edge', 'past', 'wild', 'happy', 'grass', 'west', 'root', 'meet', 'third', 'raised', 'soft', 'flowers', 'shall', 'teacher', 'held', 'drive', 'cross', 'speak', 'jumped', 'snow', 'care', 'floor', 'hill'];
+  const boxes = { 1: make(1, D.box1, D.fillin || [], H1, S1), 2: make(2, D.box2, D.fillin2 || [], H2, S2), 3: make(3, D.box3 || [], D.fillin3 || [], H3, S3), 4: make(4, D.box4 || [], D.fillin4 || [], H4, S4), 5: make(5, D.box5 || [], D.fillin5 || [], H5, S5), 6: make(6, D.box6 || [], D.fillin6 || [], H6, S6), 7: make(7, D.box7 || [], D.fillin7 || [], H7, S7), 8: make(8, D.box8 || [], D.fillin8 || [], H8, S8) };
   IR.chests = boxes;
   const which = (hash) => { const m = /^#\/chest(\d)/.exec(hash || ''); const n = m ? +m[1] : 1; return boxes[n] ? n : 1; };
-  IR.chest = { render: (hash, app) => boxes[which(hash)].render(hash, app), checklist: () => h('div', null, ...[1, 2, 3, 4].map((n) => boxes[n].checklist())), WORDS: D.box1, GAMES: boxes[1].GAMES, ROUND: boxes[1].ROUND, rounds: boxes[1].rounds };
+  IR.chest = { render: (hash, app) => boxes[which(hash)].render(hash, app), checklist: () => h('div', null, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => boxes[n].checklist())), WORDS: D.box1, GAMES: boxes[1].GAMES, ROUND: boxes[1].ROUND, rounds: boxes[1].rounds };
 })();
