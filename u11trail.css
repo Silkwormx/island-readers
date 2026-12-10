@@ -777,12 +777,16 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 
-/* Stop pill in the top bar of every trail stop. Cream, Andika.
+/* Stop pill sits at the top of every trail stop, with Back to Unit directly under it.
    "Unit 6: Endings, Stop 4 of 10". Not the old map name labels (.gt-stoplabel). */
-.u11t-bar.is-unit:has(.gt-stopmark){justify-content:flex-start;gap:.4rem;flex-wrap:wrap;align-items:center}
+.u11t-bar.is-unit:has(.gt-stopmark){
+  position:relative;z-index:14;
+  flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:.22rem;flex-wrap:nowrap
+}
 .gt-stopmark{
-  position:relative;z-index:13;flex:none;display:inline-flex;align-items:center;gap:.32rem;
-  margin-left:auto;max-width:100%;
+  position:relative;z-index:15;order:-1;flex:none;display:inline-flex;align-items:center;gap:.32rem;
+  margin:0;max-width:100%;
   height:auto;min-height:2.15rem;padding:.28rem .65rem;box-sizing:border-box;
   border:2px solid #5c5648;border-radius:999px;background:#FFF8E7;color:#2B2540;
   font-family:Andika,"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
@@ -800,10 +804,10 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
    Step X of Y (the in-stop count) stays on its own row under the stage. */
 @media (max-width:700px){
   .gt-stopdots{display:none}
-  .u11t-bar.is-unit:has(.gt-stopmark){flex-wrap:wrap}
+  .u11t-bar.is-unit:has(.gt-stopmark){flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
   .gt-stopmark{
-    flex:1 0 100%;margin-left:0;max-width:100%;height:auto;min-height:1.9rem;
-    padding:.3rem .6rem;font-size:.78rem;white-space:normal;justify-content:flex-end;text-align:right
+    order:-1;flex:0 1 auto;margin:0;max-width:100%;height:auto;min-height:1.9rem;
+    padding:.3rem .6rem;font-size:.78rem;white-space:normal;justify-content:flex-start;text-align:left
   }
   .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
     min-width:0;max-width:100%;overflow:visible

@@ -21,7 +21,20 @@
   overflow:hidden;
   justify-content:center;
 }
-.gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem);aspect-ratio:1/1;object-fit:cover;border-radius:1.1rem}
+.gtrail .ft-sortpic,.gtrail .ft-chainpic{
+  flex:1 1 auto;width:auto;max-width:min(78%,28rem);height:auto;
+  max-height:min(46vh,26rem);min-height:6rem;aspect-ratio:1/1;object-fit:contain;border-radius:1.1rem
+}
+@media (max-height:700px){
+  .gtrail .ft-sortpic,.gtrail .ft-chainpic{max-height:min(22vh,10rem);max-width:min(46vw,12rem);min-height:3.2rem}
+}
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]):is([data-view="fsort"],[data-view="fchain"]) .u11t-stage{
+  flex-direction:column;align-items:stretch;justify-content:flex-start
+}
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]):is([data-view="fsort"],[data-view="fchain"]) .u11t-stage > .u11t-card{
+  flex:1 1 auto;width:min(100%,56rem)!important;max-width:100%!important;height:100%;min-height:0;
+  justify-content:flex-start!important
+}
 .gtrail .ft-chaincard{display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .gtrail .ft-chainfrom{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:nowrap}
 @media (max-width:800px){

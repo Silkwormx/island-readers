@@ -123,14 +123,17 @@ test('both trail shells put the Stop N of 10 pill in the top bar, and prefix in-
   assert.match(u11, /function shell\(app, o\) \{/);
 });
 
-test('stop pill styles sit in the header, hide dots on phones, and keep map name labels hidden', () => {
+test('stop pill sits above Back to Unit, hides dots on phones, and keeps map name labels hidden', () => {
   assert.match(css, /\.gt-stopmark\{/);
   assert.match(css, /font-family:Andika/);
   assert.match(css, /background:#FFF8E7/);
+  assert.match(css, /flex-direction:column/);
+  assert.match(css, /order:-1/);
+  assert.doesNotMatch(css, /\.gt-stopmark\{[^}]*margin-left:auto/);
   assert.match(css, /@media \(max-width:700px\)\{\s*\.gt-stopdots\{display:none\}/);
   assert.match(css, /\.u11t-bar\.is-unit:has\(\.gt-stopmark\) \.u11t-unit/);
-  assert.match(css, /flex:1 0 100%/);
   assert.match(css, /white-space:normal/);
+  assert.doesNotMatch(css, /flex:1 0 100%/);
   assert.doesNotMatch(css, /max-width:7\.4rem/);
   assert.match(mapCss, /\.gt-stoplabel\{display:none/);
   assert.doesNotMatch(css, /\.gt-stoplabel\{display:(?!none)/);
