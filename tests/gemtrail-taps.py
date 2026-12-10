@@ -67,7 +67,7 @@ FIND_CORRECT = r"""
     const onStart = item && setEq(shown, [item.a, item.altA]);
     want = item ? (onStart ? item.a : item.b) : shown[0];
   } else if (game === 'story') {
-    const prompt = ((document.querySelector('.u11t-prompt') || {}).textContent || '').trim();
+    const prompt = ((document.querySelector('.u11t-ask .u11t-prompt') || document.querySelector('.u11t-prompt') || {}).textContent || '').trim();
     const ask = {
       'What is up on the cliff?': 'flag',
       'What does Zip slip on?': 'slug',
@@ -207,7 +207,8 @@ def run_viewport(p, label, w, h, touch):
                 after = state(pg)
         if after['right'] or after['buddy']:
             shot(key + '-' + game + '-lit')
-        later, how = wait_advance(pg, before, 9000)  # Read and choose now waits for the whole sentence first
+        # Story questions wait until the answer sentence finishes (capped at 20s) before the next slide.
+        later, how = wait_advance(pg, before, 23000 if game == 'story' else 9000)
         if how == 'auto':
             log(f'  {game}: registered and auto-advanced ({before["count"]} -> {later["count"]})')
             return True
@@ -270,6 +271,10 @@ def run_viewport(p, label, w, h, touch):
         shot(key + '-build-yes')
 
         go(baseh + '/trail/5')
+        # Change one sound opens on a worked example. Next reaches the first question.
+        if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length") == 0:
+            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
+            pg.wait_for_timeout(900)
         tap_correct('chain', key)
         shot(key + '-chain-yes')
 
@@ -281,19 +286,8 @@ def run_viewport(p, label, w, h, touch):
             fail(f'{label} {key} story: page turned on its own {page0} -> {still}')
         else:
             log(f'  {key} story: page stayed until Next')
-        for _ in range(12):
-            choices = pg.evaluate("() => document.querySelectorAll('.u11t-choice').length")
-            if choices:
-                break
-            nxt = pg.evaluate("""() => {
-              const n = document.querySelector('.ir-forward');
-              if (!n) return null;
-              const r = n.getBoundingClientRect();
-              return {x:r.x+r.width/2, y:r.y+r.height/2, ready: n.classList.contains('u11t-ready')};
-            }""")
-            if nxt:
-                tap_xy(pg, touch, nxt['x'], nxt['y'])
-            pg.wait_for_timeout(900)
+        # Story questions are the next stop. The story stop itself is pages only.
+        go(baseh + '/trail/8', 1800)
         if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
             ok = tap_correct('story', key)
             if ok:
