@@ -160,6 +160,10 @@
         const heard = new Set();     /* pages listened to the END; only a full listen of every page can finish the lesson */
         const allHeard = () => heard.size >= pages.length;
         const firstUnheard = () => pages.findIndex((_, k) => !heard.has(k));
+        const listenSpec = () => ({
+          lane: 'gt', id: 'u41', lastPage: p >= pages.length - 1, more: false, chain: true,
+          goPage() { goPage(p + 1); }, finish() { finishNow(); }
+        });
         const btn = (cls, ico, text, fn, extra) => { const b = h('button', { class: 'btn ' + cls + (extra ? ' ' + extra : ''), type: 'button' }, ico ? icon(ico) : null, text); b.addEventListener('click', fn); return b; };
         function renderCtl() {
           ctl.innerHTML = '';
@@ -167,7 +171,8 @@
           let mid, nextTxt = 'Next page', nextFn = () => { if (p < pages.length - 1) goPage(p + 1); };
           if (mode === 'reading') { label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length + '. Listening\u2026'; mid = btn('big story-stop', 'pause', 'Pause', () => { halt(); mode = 'stopped'; renderCtl(); }); nextFn = () => { halt(); if (p < pages.length - 1) goPage(p + 1); }; }
           else if (mode === 'blocked') { label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length; mid = btn('big primary story-tap', 'speaker', 'Tap to hear', () => playPage()); }
-          else { label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length + '.'; mid = btn('big story-again', 'replay', 'Read again', () => playPage()); const u = firstUnheard(); if (last) { if (allHeard()) { nextTxt = 'Finish'; nextFn = () => finishNow(); } else { nextTxt = 'Hear page ' + (u + 1); nextFn = () => goPage(u); } } }
+          else { label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length + '.'; mid = btn('big story-again', 'replay', 'Read again', () => playPage()); const u = firstUnheard(); if (last) { if (allHeard()) { if (IR.storyNext && IR.storyNext('gt', 'u41')) { nextTxt = 'Next story'; nextFn = () => { token++; if (IR.storyTurn) IR.storyTurn(listenSpec(), false); else finishNow(); }; } else { nextTxt = 'Finish'; nextFn = () => finishNow(); } } else { nextTxt = 'Hear page ' + (u + 1); nextFn = () => goPage(u); } } }
+          if (ctx.setNextLabel && IR.storyLabel) ctx.setNextLabel(IR.storyLabel(listenSpec()));
           const nb = btn('big primary story-nextpage' + (mode !== 'reading' ? ' glow' : ''), null, nextTxt, nextFn); nb.append(icon('next'));
           ctl.append(mid, nb);
         }
@@ -184,17 +189,20 @@
             ws.forEach((e) => e.classList.remove('hl', 'read'));
             if (my !== token || !ctx.scr.ok()) return ok;
             if (ok) { heard.add(pages.indexOf(pg)); mode = 'done'; } else { mode = 'blocked'; Snd.hideFallback(); }     /* blocked or failed: offer a big tap button */
-            setPage(p); renderCtl(); return ok;
+            setPage(p); renderCtl();
+            if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(ok, () => my === token && ctx.scr.ok(), () => IR.storyTurn(listenSpec(), true));
+            return ok;
           });
         }
         const halt = () => { token++; Snd.stop(); };
         const finishNow = () => { if (finished) return; finished = true; halt(); ctx.progress(1); ctx.finish(); };
         function goPage(i) { halt(); setPage(i); playPage(); }       /* opening a page reads it right away (this runs inside the tap that asked for it) */
         ctx.setBack(() => { if (p > 0) { goPage(p - 1); return true; } token++; Snd.stop(); heartPeek(); return true; });
-        ctx.setNext(() => { if (p < pages.length - 1) { goPage(p + 1); return true; } finishNow(); return true; });
+        ctx.setNext(() => { token++; if (IR.storyTurn) { IR.storyTurn(listenSpec(), false); return true; } if (p < pages.length - 1) { goPage(p + 1); return true; } finishNow(); return true; });
         if (IR.pinStoryNav) IR.pinStoryNav(() => { if (p > 0) goPage(p - 1); else { token++; Snd.stop(); heartPeek(); } });
         stage.append(h('div', { class: 'activity story listenmode' },
           h('div', { class: 'panelwrap' }, picEl), h('div', { class: 'sentrow' }, sentEl), label, ctl));
+        if (IR.storyMount) IR.storyMount(document.querySelector('.lesson-nav'));
         setPage(0); playPage();
       }
       heartPeek();
