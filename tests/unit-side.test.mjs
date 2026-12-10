@@ -70,5 +70,5 @@ test('the unit page names where you are and lines the lesson column up with the 
   assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(8\.6rem,15rem\)/);
   assert.match(css, /\.unitlanding\.ul-u6 \.ul-strips\{[\s\S]*flex-direction:row/);
   assert.match(css, /\.unitlanding\.ul-u6 \.ul-where\{display:none\}/);
-  assert.match(css, /\.unitlanding\.ul-u6 \.ul-card\{height:auto/);
+  assert.match(css, /\.unitlanding\.ul-u6 \.ul-card\{height:100%/);
 });
