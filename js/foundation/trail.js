@@ -18,8 +18,8 @@
     const out = [];
     L.fmeet.forEach((m) => {
       out.push({ kind: 'letter', m: m });
-      out.push({ kind: 'funny', m: m });
-      m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1 }));
+      /* The funny-sentence intro is said only with the first alliteration. Later ones are just the sentence. */
+      m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1, intro: i === 0 }));
     });
     return out;
   }
@@ -78,19 +78,21 @@
         play = () => k.sayText(m.say).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
           .then(() => (view.scr.ok() ? sleep(250) : null))
           .then(() => (view.scr.ok() ? k.sayText(m.tipLine) : null));
-      } else if (pg.kind === 'funny') {
-        const line = funnyLine(m);
-        view.stage.append(h('div', { class: 'u11t-card ft-card ft-funny' },
-          h('p', { class: 'ft-big' }, h('span', { style: 'color:' + k.FOCUS }, '/' + soundOf(m.id) + '/')),
-          h('p', { class: 'ft-sentence' }, line)));
-        play = () => k.sayText(line).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null));
       } else {
-        view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' },
+        const intro = pg.intro ? funnyLine(m) : '';
+        view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' + (intro ? ' ft-allit-first' : '') },
+          intro ? h('p', { class: 'ft-intro' }, intro) : null,
           h('div', { class: 'ft-allit-pic' },
             h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
           h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
-        play = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
+        const sentence = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
+        /* Intro, then Justine's sound, then the sentence. Only the first alliteration of each letter. */
+        play = () => intro
+          ? k.sayText(intro).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
+            .then(() => (view.scr.ok() ? sleep(200) : null))
+            .then(() => (view.scr.ok() ? sentence() : null))
+          : sentence();
       }
       /* Do not call the same play() used for Repeat in this turn: the opening tap
          can also hit Repeat and start a second copy (an echo). */

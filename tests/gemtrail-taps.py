@@ -48,10 +48,18 @@ FIND_CORRECT = r"""
     const hit = (L && L.hear || []).find(x => setEq(shown, x.choices));
     want = (hit || item || {}).word;
   } else if (game === 'chain') {
-    const from = (document.querySelector('.gt-chainwas') || {}).textContent || '';
+    const from = String((document.querySelector('.gt-changefrom, .gt-chainwas') || {}).textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
     const prompt = (document.querySelector('.u11t-prompt') || {}).textContent || '';
-    const m = /Make\s+([A-Za-z]+)/i.exec(prompt);
-    want = m ? m[1].toLowerCase() : null;
+    const chains = [].concat((L && L.chains) || [], (L && L.changes) || []);
+    let hit = null;
+    for (let i = 0; i < chains.length; i++) {
+      const c = chains[i];
+      const a = String((c && (c.from || c[0])) || '').toLowerCase();
+      const b = String((c && (c.to || c.answer || c[1])) || '').toLowerCase();
+      if (a && a === from) { hit = b; break; }
+    }
+    const m = /(?:Make|to)\s+([A-Za-z]+)\s*\.?\s*$/i.exec(prompt);
+    want = hit || (m ? m[1].toLowerCase() : null);
   } else if (game === 'build') {
     const shown = answers.map(b => b.dataset.w);
     const setEq = (a, pair) => a.length === 2 && pair && a.indexOf(pair[0]) >= 0 && a.indexOf(pair[1]) >= 0;
@@ -247,6 +255,13 @@ def run_viewport(p, label, w, h, touch):
         shot(key + '-fill-yes')
 
         go(baseh + '/trail/1')
+        # Units 2 and 3 open this stop on the song. Next reaches Hear and tap.
+        for _ in range(3):
+            view = pg.evaluate("() => (document.querySelector('.gtrail')||{}).getAttribute('data-view')")
+            if view != 'song':
+                break
+            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
+            pg.wait_for_timeout(700)
         tap_correct('hear', key)
         shot(key + '-hear-yes')
 
