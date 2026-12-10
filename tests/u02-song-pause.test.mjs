@@ -48,6 +48,6 @@ test('every live song waits about two seconds after the song before the next ste
   assert.match(u11, /IR\.waitAfterSong/);
 });
 
-test('service worker cache is ir-20261210ce3', () => {
-  assert.match(sw, /const CACHE = 'ir-20261210ce3'/);
+test('service worker cache is ir-20261211pb1', () => {
+  assert.match(sw, /const CACHE = 'ir-20261211pb1'/);
 });

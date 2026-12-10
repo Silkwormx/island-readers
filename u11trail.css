@@ -48,7 +48,8 @@
   z-index:5;
   pointer-events:none
 }
-.u11trail .u11t-nav .ir-btn{
+.u11trail .u11t-nav .ir-btn,
+.u11trail .u11t-nav .ir-story-auto{
   pointer-events:auto;
   flex:0 0 auto;min-width:36px;max-width:none;height:38px;min-height:36px;margin:0;padding:.05rem .55rem;
   display:inline-flex;align-items:center;justify-content:center;gap:.22rem;
@@ -56,6 +57,7 @@
   font-family:Andika,sans-serif;font-weight:700;font-size:.75rem;line-height:1;cursor:pointer
 }
 .u11trail .u11t-nav .ir-btn .ico{width:.8rem;height:.8rem;flex:none}
+.u11trail .u11t-nav .ir-story-auto.is-on{border-color:#0E7C7C;background:#E4F6F6;color:#085E5C}
 .u11trail .u11t-nav .ir-back{display:none}
 .u11trail .u11t-nav .ir-forward{display:inline-flex}
 html.teach .u11trail .u11t-nav .ir-back{display:inline-flex}
@@ -521,7 +523,8 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 }
 
 
-/* Stories use the same small quiet pills as the games. They still auto-read at a normal pace and never turn on their own, so Next stays visible. */
+/* Stories use the same small quiet pills as the games. A page reads itself, then waits for Next.
+   Auto (off until it is turned on) is the only way a page turns on its own, so Next stays visible. */
 
 .u11t-liblevel{display:block;font-weight:700;font-size:.82rem;color:var(--bell,#CD7F32);margin:0 0 .1rem}
 .u11t-libblurb{display:block;font-weight:400}

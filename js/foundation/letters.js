@@ -1559,7 +1559,14 @@
   function runRead(ctx, group) {
     const pages = STORY[group.id] || STORY.g1;
     let i = 0;
+    let tok = 0;
     ctx.setInstr('Read the story. Tap to hear it again.');
+    function spec() {
+      return {
+        lane: 'fsg', id: group.id, lastPage: i >= pages.length - 1, more: false, chain: true,
+        goPage() { i++; show(); }, finish() { ctx.finishRead(); }
+      };
+    }
     function show() {
       if (i >= pages.length) { ctx.finishRead(); return; }
       if (ctx.showRound) ctx.showRound(i + 1, pages.length);
@@ -1568,19 +1575,23 @@
       ctx.stage.innerHTML = '';
       const again = h('button', { class: 'btn big primary', type: 'button' }, 'Hear it again');
       const play = () => playStory(page.text);
-      again.addEventListener('click', () => { Snd.stop(); play(); });
+      again.addEventListener('click', () => { tok++; Snd.stop(); play(); });
       const bits = [h('p', { class: 'llstoryline' }, page.text), again];
       if (page.pic) bits.unshift(h('img', { class: 'llstoryart', src: page.pic, alt: '' }));
       ctx.stage.append(h('div', { class: 'activity llgame llread llstoryact' }, ...bits));
       ctx.setNextLabel(i < pages.length - 1 ? 'Next' : 'Look what I can read!');
-      if (IR.startPageAudio) IR.startPageAudio(play);
-      else (IR.afterOpenTap || ((fn) => fn()))(play);
+      if (IR.storyMount) IR.storyMount(document.querySelector('.lesson-nav'));
+      const my = ++tok;
+      const start = IR.startPageAudio ? IR.startPageAudio(play) : (IR.afterOpenTap || ((fn) => fn()))(play);
+      if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(start, () => my === tok, () => IR.storyTurn(spec(), true));
     }
     ctx.setNext(() => {
+      tok++;
       if (i < pages.length - 1) { i++; show(); return true; }
       ctx.finishRead();
       return true;
     });
+    ctx.setBack(() => { tok++; if (i > 0) { i--; show(); return true; } return false; });
     show();
   }
 
@@ -1647,7 +1658,14 @@
         h('div', { class: 'llreadwords' }, ...words.map((word) => h('span', null, word))))));
     const nav = h('div', { class: 'lesson-nav' });
     screen.append(nav);
-    IR.simpleNav(nav, h('button', { class: 'btn big next', type: 'button' }), () => { location.hash = '#/foundation/letters/' + group.id; }, 'Back to the group');
+    const nextBtn = h('button', { class: 'btn big next', type: 'button' }, 'Next');
+    const api = IR.simpleNav(nav, nextBtn, () => { Snd.stop(); location.hash = '#/foundation/letters/' + group.id; }, 'Back to the group');
+    const nxt = IR.storyNext && IR.storyNext('fsg', group.id);
+    if (nxt && api) {
+      nextBtn.addEventListener('click', () => { if (IR.storyLeave) IR.storyLeave(nxt, false); });
+      api.label('Next story');
+    }
+    if (IR.storyMount) IR.storyMount(nav);
     app.append(screen);
     if (IR.teach) IR.teach.sync();
     Snd.play(A.sfx.done);
@@ -2747,9 +2765,22 @@
     const host = h('p', { class: 'llstoryline' }, line);
     const src = letterArt(id);
     const again = h('button', { class: 'btn big primary', type: 'button' }, 'Hear it again');
-    function play() { playStory(line); }
-    again.addEventListener('click', () => { Snd.stop(); play(); });
-    const next = h('button', { class: 'btn big next', type: 'button', onclick: () => { Snd.stop(); location.hash = back; } }, 'Next');
+    let tok = 0;
+    function play() { return playStory(line); }
+    again.addEventListener('click', () => { tok++; Snd.stop(); play(); });
+    const spec = {
+      lane: 'fsl', id: group.id + ':' + id, lastPage: true, more: false, chain: true,
+      finish() { location.hash = back; }
+    };
+    const nextLabel = IR.storyLabel ? IR.storyLabel(spec) : 'Next';
+    const next = h('button', { class: 'btn big next', type: 'button', onclick: () => {
+      tok++;
+      Snd.stop();
+      if (nextLabel === 'Next story' && IR.storyTurn) IR.storyTurn(spec, false);
+      else location.hash = back;
+    } }, nextLabel);
+    const nav = h('div', { class: 'lesson-nav simple' }, IR.stepBackBtn(() => { tok++; location.hash = back; }), next);
+    if (IR.storyMount) IR.storyMount(nav);
     app.append(h('div', { class: 'screen lessonscreen u5step llstep llstory' },
       h('header', { class: 'lesson-top' }, IR.ui.pageNav(back)),
       narrate('Frill', 'Read with me.'),
@@ -2757,10 +2788,11 @@
         src ? h('img', { class: 'llstoryart', src: src, alt: '' }) : null,
         host,
         again)),
-      h('div', { class: 'lesson-nav simple' }, IR.stepBackBtn(() => { location.hash = back; }), next)));
+      nav));
     if (IR.teach) IR.teach.sync();
-    if (IR.startPageAudio) IR.startPageAudio(play);
-    else setTimeout(play, 900);
+    const my = ++tok;
+    const start = IR.startPageAudio ? IR.startPageAudio(play) : new Promise((r) => setTimeout(() => r(play()), 900));
+    if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(start, () => my === tok, () => IR.storyTurn(spec, true));
   }
   function groupPage(app, group) {
     const base = '#/foundation/letters/' + group.id;
@@ -3800,6 +3832,27 @@
     }
     return false;
   };
+  if (IR.storyLane) {
+    IR.storyLane('fsg', function () {
+      return GROUPS.map(function (g) {
+        return { id: g.id, unit: 0, title: 'Team ' + g.n, href: '#/foundation/letters/' + g.id + '/read' };
+      });
+    });
+    IR.storyLane('fsl', function () {
+      const out = [];
+      GROUPS.forEach(function (g) {
+        (g.letters || []).forEach(function (letter) {
+          out.push({
+            id: g.id + ':' + letter,
+            unit: g.n,
+            title: letter,
+            href: '#/foundation/letters/' + g.id + '/lesson/' + letter + '/story'
+          });
+        });
+      });
+      return out;
+    });
+  }
   IR.foundationRoute = function (hash, app) {
     const mine = hash === '#/foundation' || hash === '#/foundation/' || hash.startsWith('#/foundation/');
     if (!mine) return false;

@@ -362,6 +362,7 @@
     const pages = L.story; const words = heartItems(L); let p = 0; const st = ctx.stage; const seen = new Set();
     function showHeart() {
       st.innerHTML = '';
+      if (IR.storyUnmount) IR.storyUnmount();
       ctx.setInstr('Tap each heart word and new word to hear it before the story.', null);
       ctx.progress(0);
       const done = h('button', { class: 'btn big primary', type: 'button', onclick: () => { Snd.stop(); showPages(); } }, 'Read the story', icon('next'));
@@ -381,12 +382,16 @@
       Snd.play(P6('heart'));
     }
     function showPages() {
-      p = 0; st.innerHTML = '';
+      p = 0; let tok = 0; st.innerHTML = '';
       ctx.setInstr('Read the story. One page at a time.', null);
       const pic = h('img', { class: 'panel', alt: '' });
       const sent = h('p', { class: 'sentence' });
       const label = h('p', { class: 'small story-say' });
       const pageAudio = () => (pages[p] && pages[p].audio) || ('audio/' + L.key + '_s_' + (p + 1) + '.mp3');
+      const spec = () => ({
+        lane: 'gt', id: L.key, lastPage: p >= pages.length - 1, more: false, chain: true,
+        goPage() { p++; show(); }, finish() { ctx.finish(); }
+      });
       function show() {
         const pg = pages[p];
         pic.src = pg.img; sent.innerHTML = '';
@@ -396,14 +401,17 @@
         });
         label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length;
         ctx.progress(p / pages.length);
-        if (ctx.setRepeat) ctx.setRepeat(() => Snd.play(pageAudio()));
-        if (IR.readPage) IR.readPage(pageAudio());
+        if (ctx.setRepeat) ctx.setRepeat(() => { tok++; Snd.play(pageAudio()); });
+        if (ctx.setNextLabel) ctx.setNextLabel(IR.storyLabel ? IR.storyLabel(spec()) : 'Next');
+        if (IR.storyMount) IR.storyMount(document.querySelector('.lesson-nav'));
+        const my = ++tok;
+        const played = IR.readPage ? IR.readPage(pageAudio()) : Promise.resolve(false);
+        if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(played, () => my === tok && ctx.scr.ok(), () => IR.storyTurn(spec(), true));
       }
       st.append(h('div', { class: 'activity story' }, h('div', { class: 'panelwrap' }, pic), h('div', { class: 'sentrow' }, sent), label));
-      ctx.setBack(() => { if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });
-      ctx.setNext(() => { if (p < pages.length - 1) { p++; show(); return true; } ctx.finish(); return true; });
-      if (ctx.setNextLabel) ctx.setNextLabel('Next');
-      if (IR.pinStoryNav) IR.pinStoryNav(() => { if (p > 0) { p--; show(); } else if (words.length) showHeart(); });
+      ctx.setBack(() => { tok++; if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });
+      ctx.setNext(() => { tok++; if (IR.storyTurn) { IR.storyTurn(spec(), false); return true; } if (p < pages.length - 1) { p++; show(); return true; } ctx.finish(); return true; });
+      if (IR.pinStoryNav) IR.pinStoryNav(() => { tok++; if (p > 0) { p--; show(); } else if (words.length) showHeart(); });
       show();
     }
     if (words.length) showHeart(); else showPages();
