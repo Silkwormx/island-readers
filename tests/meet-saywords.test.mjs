@@ -30,8 +30,8 @@ function textsAndSay(src) {
   return items;
 }
 
-test('service worker cache is ir-20261212ir63', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261212ir63'/);
+test('service worker cache is ir-20261212pb2', () => {
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261212pb2'/);
 });
 
 test('gem trail meet items name sayWords and do not rush a list in the teaching line', () => {
@@ -74,7 +74,7 @@ test('Unit 5, 7, 8 and 4 meet pages split the named word lists', () => {
 test('the trail engine pauses between meet words, and older meet pages use playMeetTeach', () => {
   const gt = read('js/gemtrail.js');
   const core = read('js/core.js');
-  assert.match(gt, /const WORD_PAUSE = 700/);
+  assert.match(gt, /const WORD_PAUSE = 380/);
   assert.match(gt, /sayWords && m\.sayWords\.length/);
   assert.match(gt, /function lightWord\(w\)/);
   assert.match(core, /function playMeetTeach/);

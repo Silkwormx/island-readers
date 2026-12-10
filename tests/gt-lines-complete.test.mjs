@@ -73,6 +73,7 @@ test('story page lines are in the spoken list so they get a full-line clip', () 
 test('direction lines use the instruction pace in the clip builder, not the slow story rate', () => {
   const py = read('tools/build_gt_lines.py');
   assert.match(py, /foundations\|open\|lips\|teeth/);
-  assert.match(py, /'-12%'/);
-  assert.match(py, /'-36%'/);
+  assert.match(py, /if story else \('-8%', None\)/);
+  assert.match(py, /'-18%'/);
+  assert.doesNotMatch(py, /'-36%'/);
 });

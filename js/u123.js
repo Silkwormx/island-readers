@@ -142,18 +142,30 @@
         : (i === beats.length - 1 ? { kind: 'blend', key: letter, hint: 'Blend it fast!' } : { kind: 'say', key: letter, hint: 'Your turn!' });
       const choice = IR.zipShow ? IR.zipShow.next(pose) : null;
       const face = choice ? choice.src : (b.who === 'frill' ? 'img/frill.webp' : 'img/zipA.webp');
-      const words = b.sayWords || b.chips || [];
-      const light = (w) => { st.querySelectorAll('.chip').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === w)); };
-      const play = () => IR.playMeetTeach(P(b.audio), words, say, light).then((ok) => { if (ok && b.snd && PH(b.snd) && ctx.scr.ok()) Snd.play(PH(b.snd)); });
+      const words = [];
+      const seen = {};
+      (b.sayWords || b.chips || []).concat(b.word || []).forEach((c) => { const w = String(c || '').trim(); if (!w || seen[w.toLowerCase()]) return; seen[w.toLowerCase()] = 1; words.push(w); });
+      const chips = IR.wordBoxes(words, { node: (w) => colorWord(w, L), onTap: (w) => { Snd.stop(); say(w); } });
+      const light = (w) => IR.lightWordBox(chips, w);
+      let teachTok = 0;
+      const play = () => {
+        const mine = ++teachTok;
+        return IR.playMeetTeach(P(b.audio), words, say, light).then((ok) => {
+          if (ok && b.snd && PH(b.snd) && ctx.scr.ok()) Snd.play(PH(b.snd));
+          if (!ok || mine !== teachTok || !ctx.scr.ok()) return ok;
+          setTimeout(() => { if (mine === teachTok && ctx.scr.ok() && i < beats.length - 1) { i++; show(); } }, 560);
+          return ok;
+        });
+      };
       const replay = speakerBtn(() => play(), 'Hear this again');
       const body = h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, b.text), replay);
       const pure = b.snd && PH(b.snd) ? h('button', { class: 'btn big sndbtn', type: 'button', onclick: () => Snd.play(PH(b.snd)) }, icon('speaker'), 'Sound') : null;
       st.append(h('div', { class: 'activity nkmeet' }, body,
         h('div', { class: 'meetrow' },
           h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null),
-          h('p', { class: 'bigword' }, colorWord(b.word, L)), pure),
+          pure),
         b.cap ? h('p', { class: 'cap' }, b.cap) : null,
-        h('div', { class: 'chips' }, ...words.map((w) => h('button', { class: 'chip', type: 'button', 'data-w': w, onclick: () => { Snd.stop(); say(w); } }, colorWord(w, L))))));
+        chips));
       ctx.setNextLabel(i === beats.length - 1 ? 'Activities' : 'Next');
       play();
     };
@@ -417,12 +429,12 @@
         const btn = h('button', { class: 'sortbin', type: 'button', 'data-bin': b.id }, h('b', null, b.label));
         btn.addEventListener('click', async () => {
           if (locked || btn.classList.contains('tried')) return;
-          if (b.id === it.bin) { locked = true; btn.classList.add('right'); status.textContent = 'Yes!'; await ding(it.word); if (!ctx.scr.ok()) return; i++; if (i >= items.length) ctx.finish(); else round(); }
+          if (b.id === it.bin) { locked = true; btn.classList.add('right'); wordBtn.replaceChildren(colorWord(it.word, L)); status.textContent = 'Yes!'; await ding(it.word); if (!ctx.scr.ok()) return; i++; if (i >= items.length) ctx.finish(); else round(); }
           else { ctx.miss(); await IR.coachMiss({ key: 'u123-sort-' + L.key + i, wrongEl: btn, correctEl: () => bins.querySelector('[data-bin="' + it.bin + '"]'), statusEl: status, replay: () => say(it.word) }); }
         });
         bins.append(btn);
       });
-      const wordBtn = h('button', { class: 'bigword sorword', type: 'button', onclick: () => say(it.word) }, colorWord(it.word, L));
+      const wordBtn = h('button', { class: 'bigword sorword', type: 'button', onclick: () => say(it.word) }, it.word);
       st.append(h('div', { class: 'activity' }, wordBtn, h('p', { class: 'bigprompt' }, 'Which group?'), bins, status));
       if (i === 0) IR.sayItem(ctx, P('sort'), W(it.word)); else say(it.word);
     }

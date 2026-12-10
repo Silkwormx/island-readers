@@ -48,6 +48,7 @@ FIND_CORRECT = r"""
     const hit = (L && L.hear || []).find(x => setEq(shown, x.choices));
     want = (hit || item || {}).word;
   } else if (game === 'chain') {
+    const marked = answers.find(b => b.getAttribute('data-ok') === '1');
     const from = String((document.querySelector('.gt-changefrom, .gt-chainwas') || {}).textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
     const prompt = (document.querySelector('.u11t-prompt') || {}).textContent || '';
     const chains = [].concat((L && L.chains) || [], (L && L.changes) || []);
@@ -59,7 +60,7 @@ FIND_CORRECT = r"""
       if (a && a === from) { hit = b; break; }
     }
     const m = /(?:Make|to)\s+([A-Za-z]+)\s*\.?\s*$/i.exec(prompt);
-    want = hit || (m ? m[1].toLowerCase() : null);
+    want = (marked && marked.dataset.w) || hit || (m ? m[1].toLowerCase() : null);
   } else if (game === 'build') {
     const shown = answers.map(b => b.dataset.w);
     const setEq = (a, pair) => a.length === 2 && pair && a.indexOf(pair[0]) >= 0 && a.indexOf(pair[1]) >= 0;

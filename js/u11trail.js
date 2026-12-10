@@ -471,14 +471,13 @@
     const at = STOPS.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
     return at < 0 ? 0 : at;
   }
-  function stopMark(info) {
+  function stopMark(info, labelText) {
     if (!info) return null;
     const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
     for (let i = 0; i < info.total; i++) {
       dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
     }
-    const tail = 'Stop ' + info.n + ' of ' + info.total;
-    const label = 'Unit 1: short a, ' + tail;
+    const label = labelText || ('Stop ' + info.n + ' of ' + info.total);
     return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
       dots, h('span', { class: 'gt-stoptext' }, label));
   }
@@ -497,6 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
@@ -528,7 +528,7 @@
     });
     const corner = o.corner || 'unit';
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
-      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo) : null);
+      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo, stopLabel) : null);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
@@ -1504,10 +1504,13 @@
               'aria-label': (n + 1) + '. Ends like ' + bin.word
             }, badge(n + 1), picNode(bin.pic),
               h('span', { class: 'u11t-binword' }, bin.word.slice(0, 1), h('span', { class: 'u11t-rime' }, bin.word.slice(1))));
-            b.addEventListener('click', () => hit(bin.key === item.answer, b));
+            b.addEventListener('click', () => {
+              if (bin.key === item.answer) card.replaceChildren(wordNode(item.word));
+              hit(bin.key === item.answer, b);
+            });
             row.append(b);
           });
-          const card = h('div', { class: 'u11t-sortword' }, wordNode(item.word));
+          const card = h('div', { class: 'u11t-sortword' }, item.word);
           return h('div', { class: 'u11t-card' },
             h('p', { class: 'u11t-prompt' }, 'Ends like mat or like fan?'),
             card, row, status);

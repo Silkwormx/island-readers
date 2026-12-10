@@ -38,17 +38,29 @@ function lessonsByUnit() {
   return out;
 }
 
-function loadInfo() {
+function loadCore() {
   const IR = { MODE: 'teacher', DEMO_UNLOCK_ALL: false };
   const ctx = { window: { IR }, document: { documentElement: { classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } } } }, location: { hash: '' } };
   ctx.window.window = ctx.window;
   vm.createContext(ctx);
   vm.runInContext(core, ctx);
-  return ctx.window.IR.trailStopInfo;
+  return ctx.window.IR;
 }
+function loadInfo() { return loadCore().trailStopInfo; }
+function ctxLabel() { return loadCore().trailStopLabel; }
 
 test('cache bumped for the trail stop label', () => {
-  assert.match(sw, /const CACHE = 'ir-20261212ir63'/);
+  assert.match(sw, /const CACHE = 'ir-20261212pb2'/);
+});
+
+test('the stop pill names the unit and the stop', () => {
+  const info = loadInfo();
+  const label = ctxLabel();
+  assert.equal(label({ unit: 6, unitName: 'Endings' }, info('#/u6/u63/trail/3')), 'Unit 6: Endings, Stop 4 of 10');
+  assert.equal(label({ unit: 0, lessonName: 'Team 3: o d c u' }, info('#/u0/u03/trail/2')), 'Foundations: Team o d c u, Stop 3 of 10');
+  assert.match(read('js/gemtrail.js'), /trailStopLabel/);
+  assert.match(read('js/u11trail.js'), /trailStopLabel/);
+  assert.match(read('js/gemtrail.js'), /Change the end/);
 });
 
 test('shared parser: trail hashes only, bell is stop 10 of 10', () => {
@@ -111,13 +123,18 @@ test('both trail shells put the Stop N of 10 pill in the top bar, and prefix in-
   assert.match(u11, /function shell\(app, o\) \{/);
 });
 
-test('stop pill styles sit in the header, hide dots on phones, and keep map name labels hidden', () => {
+test('stop pill sits above Back to Unit, hides dots on phones, and keeps map name labels hidden', () => {
   assert.match(css, /\.gt-stopmark\{/);
   assert.match(css, /font-family:Andika/);
   assert.match(css, /background:#FFF8E7/);
+  assert.match(css, /flex-direction:column/);
+  assert.match(css, /order:-1/);
+  assert.doesNotMatch(css, /\.gt-stopmark\{[^}]*margin-left:auto/);
   assert.match(css, /@media \(max-width:700px\)\{\s*\.gt-stopdots\{display:none\}/);
   assert.match(css, /\.u11t-bar\.is-unit:has\(\.gt-stopmark\) \.u11t-unit/);
-  assert.match(css, /max-width:calc\(100% - 7/);
+  assert.match(css, /white-space:normal/);
+  assert.doesNotMatch(css, /flex:1 0 100%/);
+  assert.doesNotMatch(css, /max-width:7\.4rem/);
   assert.match(mapCss, /\.gt-stoplabel\{display:none/);
   assert.doesNotMatch(css, /\.gt-stoplabel\{display:(?!none)/);
 });

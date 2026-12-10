@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261212ir63';
+const CACHE = 'ir-20261212pb2';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -10269,6 +10269,12 @@ const ASSETS = [
  "./img/f0allit/bears-beach-balls.webp",
  "./img/f0pics/pup-up.webp",
  "./js/wordhl.js",
+ "./img/act/lifting.webp",
+ "./img/act/helping.webp",
+ "./img/act/hanging.webp",
+ "./img/act/ringing.webp",
+ "./img/act/hugged.webp",
+ "./img/act/packed.webp",
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
