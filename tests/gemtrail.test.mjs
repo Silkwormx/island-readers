@@ -159,7 +159,7 @@ test('trail order is story, then questions, then fill, and yesno stays off the t
   const src = fs.readFileSync(new URL('../js/gemtrail.js', import.meta.url), 'utf8');
   const block = src.slice(src.indexOf('const STOPS = ['), src.indexOf('];', src.indexOf('const STOPS = [')) + 2);
   const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['meet', 'hear', 'build', 'pics', 'sort', 'chain', 'story', 'ask', 'fill']);
+  assert.deepEqual(ids, ['meet', 'hear', 'pics', 'sort', 'build', 'chain', 'fill', 'story', 'ask']);
   assert.equal(ids.includes('yesno'), false);
   assert.match(src, /function changeLine\(a, b\)/);
   assert.match(src, /Change one sound\./);
@@ -173,7 +173,9 @@ test('one clip at a time: playRounds speaks once, and Snd stops then logs each p
   assert.match(core, /this\.log\.push\(src\)/);
   assert.match(core, /if \(!opts\.keep\) this\.stop\(\)/);
   assert.match(core, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
-  assert.match(gt, /view\.setReplay\(replay\);\s*waitAfterSong\(\(\) => \{ if \(view\.scr\.ok\(\)\) speak\(\); \}\);/);
+  assert.match(gt, /const begin = \(\) => \{ if \(!view\.scr\.ok\(\)\) return false; return speak\(\); \};/);
+  assert.match(gt, /waitAfterSong\(\(\) => \{/);
+  assert.match(gt, /IR\.startPageAudio\(begin\)/);
   const fill = gt.slice(gt.indexOf('fill(ctx) {'), gt.indexOf('story(ctx)'));
   assert.match(fill, /speak\(item, first\) \{ return first \? sayText\(FILL_DIR\)\.then\(\(\) => sayText\(item\.say\)\) : sayText\(item\.say\); \}/);
   assert.doesNotMatch(fill, /speak\(item, first\)[\s\S]*?\n\s*after\(item\)[\s\S]*?sayText\(item\.say\)[\s\S]*?sayText\(item\.say\)/);
@@ -184,7 +186,7 @@ test('the bell awards the 10th gold gem and landings count out of 10', () => {
   assert.match(gt, /total: GEMS.length/);
   assert.match(gt, /GEMS.forEach/);
   assert.match(gt, /gt-endgem/);
-  assert.match(gt, /won.push\(BELL_GEM\)/);
+  assert.match(gt, /won.push\(BELL_ID\)/);
   assert.match(gt, /audio\/sfx_bell_jingle\.mp3/);
   const u11 = read('js/u11trail.js');
   assert.match(u11, /save\(g\) \{ const st = load\(\); st.gems = Array.isArray\(g\) \? g.slice\(\) : \[\]; save\(st\); \}/);

@@ -21,7 +21,17 @@
   overflow:hidden;
   justify-content:center;
 }
-.gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem);aspect-ratio:1/1;object-fit:cover;border-radius:1.1rem}
+.gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem);max-height:min(28vh,10rem);aspect-ratio:1/1;object-fit:contain;object-position:center;background:#f6ead4;border-radius:1.1rem}
+.gtrail .ft-pair{display:flex;align-items:baseline;justify-content:center;gap:.45rem;flex-wrap:nowrap}
+.gtrail .ft-biglet{font-size:1em;line-height:1}
+.gtrail .ft-and{font-size:.42em;font-weight:700;color:#5c5648}
+.gtrail .ft-sayline{margin:0;font-weight:700;font-size:clamp(.95rem,2.6vh,1.25rem);line-height:1.25;max-width:36rem}
+.gtrail .ft-casecard{width:min(100%,34rem)}
+.gtrail .ft-casepic{width:min(34vw,8rem);max-height:22vh;object-fit:contain;border-radius:1rem;background:#f6ead4}
+.gtrail .ft-bigbtn{border:0;background:transparent;font:inherit;font-weight:700;cursor:pointer;padding:0}
+.gtrail .ft-caserow{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:.4rem;width:100%}
+.gtrail .ft-casebtn{flex:1 1 0;min-width:0;max-width:7rem}
+.gtrail .ft-caselet{font-size:clamp(1.8rem,6vh,2.8rem);line-height:1}
 .gtrail .ft-chaincard{display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .gtrail .ft-chainfrom{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:nowrap}
 @media (max-width:800px){

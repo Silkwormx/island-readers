@@ -37,7 +37,11 @@
     const img = popEl.querySelector('img');
     const say = popEl.querySelector('b');
     if (img) img.src = who;
-    if (say) say.textContent = yes ? 'Yes' : 'Try again';
+    if (say) say.textContent = yes ? '' : 'Try again';
+    if (yes && IR.zipShow && IR.zipShow.celebrate) {
+      const home = document.querySelector('.u5step') || document.querySelector('.screen');
+      if (home) IR.zipShow.celebrate(home);
+    }
     popEl.classList.toggle('yes', yes);
     popEl.classList.toggle('again', !yes);
     popEl.hidden = false;

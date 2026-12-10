@@ -28,9 +28,9 @@ test('every clip in the gem trail line index exists on disk', () => {
   for (const [k, f] of Object.entries(lines())) assert.ok(fs.existsSync(new URL(f, root)), f + ' missing for "' + k + '"');
 });
 
-test('Foundations "This is the letter X" has a clip for all 26 letters', () => {
+test('Foundations big and little line has a clip for all 26 letters', () => {
   const L = lines();
-  for (const c of 'abcdefghijklmnopqrstuvwxyz') assert.ok(L['this is the letter ' + c], 'letter ' + c);
+  for (const c of 'abcdefghijklmnopqrstuvwxyz') assert.ok(L['this is big ' + c + ' and little ' + c + ' they both say ' + (c === 'c' || c === 'k' ? 'k' : c === 'q' ? 'kw' : c === 'x' ? 'ks' : c)], 'letter ' + c);
 });
 
 test('a word with no clip is skipped in the last-resort fallback, and Unit 1 hints say the word once', () => {
@@ -47,15 +47,18 @@ test('Foundations direction lines have a full-line clip, not only a word-by-word
   const L = lines();
   const spoken = JSON.parse(execFileSync('node', ['tools/gt_spoken.js'], { cwd: new URL('.', root).pathname, maxBuffer: 1 << 26 }).toString());
   const key = (t) => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const dirs = spoken.filter((t) => /^(this is the letter|open |lips |teeth |make |lift |push |top teeth|foundations|change one letter|tap the letter|tap the next|tap start)/i.test(t)
+  const dirs = spoken.filter((t) => /^(this is big |this is the letter|let's read|open |lips |teeth |make |lift |push |top teeth|foundations|change one letter|tap the letter|tap the little|tap the next|tap start)/i.test(t)
     || /tap start/i.test(t)
-    || /^this is the letter [a-z]\.$/i.test(t));
+    || /^this is big [a-z] and little [a-z]/i.test(t));
   const missing = dirs.filter((t) => {
     const k = key(t);
     return k.split(' ').length > 1 && !L[k];
   });
   assert.deepEqual(missing.slice(0, 10), [], missing.length + ' direction lines have no full-line clip');
-  for (const c of 'abcdefghijklmnopqrstuvwxyz') assert.ok(L['this is the letter ' + c], 'letter ' + c);
+  for (const c of 'abcdefghijklmnopqrstuvwxyz') {
+    const sound = (c === 'c' || c === 'k') ? 'k' : c === 'q' ? 'kw' : c === 'x' ? 'ks' : c;
+    assert.ok(L['this is big ' + c + ' and little ' + c + ' they both say ' + sound], 'letter ' + c);
+  }
   assert.ok(L['open your mouth wide'], 'Open your mouth wide.');
   assert.ok(L['foundations learn the letters tap start'], 'Foundations intro');
 });
@@ -70,6 +73,6 @@ test('story page lines are in the spoken list so they get a full-line clip', () 
 test('direction lines use the instruction pace in the clip builder, not the slow story rate', () => {
   const py = read('tools/build_gt_lines.py');
   assert.match(py, /foundations\|open\|lips\|teeth/);
-  assert.match(py, /if story else \('-12%', None\)/);
+  assert.match(py, /'-12%'/);
   assert.match(py, /'-36%'/);
 });

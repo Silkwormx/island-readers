@@ -212,7 +212,7 @@ def run_viewport(p, label, w, h, touch):
         baseh = '#/u{0}/{1}'.format(unit, key)
         log('  -- lesson {0} --'.format(key))
         # Wrong then right on picture match: second tap must work
-        go(baseh + '/trail/3')
+        go(baseh + '/trail/2')  # picture match
         info = pg.evaluate(FIND_CORRECT, {'game': 'pics', 'key': key})
         if info['found'] and len(info['boxes']) > 1:
             wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
@@ -238,11 +238,11 @@ def run_viewport(p, label, w, h, touch):
             tap_correct('pics', key)
             shot(key + '-pics-yes')
 
-        go(baseh + '/trail/4')
+        go(baseh + '/trail/3')
         tap_correct('sort', key)
         shot(key + '-sort-yes')
 
-        go(baseh + '/trail/8')
+        go(baseh + '/trail/6')
         tap_correct('fill', key)
         shot(key + '-fill-yes')
 
@@ -250,7 +250,7 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('hear', key)
         shot(key + '-hear-yes')
 
-        go(baseh + '/trail/2')
+        go(baseh + '/trail/4')
         tap_correct('build', key)
         shot(key + '-build-yes')
 
@@ -258,7 +258,7 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('chain', key)
         shot(key + '-chain-yes')
 
-        go(baseh + '/trail/6', 1800)
+        go(baseh + '/trail/7', 1800)
         page0 = state(pg)
         pg.wait_for_timeout(2000)
         still = state(pg)
@@ -377,7 +377,7 @@ def run_viewport(p, label, w, h, touch):
             else:
                 log('  u11 {0}: tap registered'.format(name))
 
-    check_u11_item('pics', '#/u1/u11/trail/2')
+    check_u11_item('pics', '#/u1/u11/trail/1')
     check_u11_item('fill', '#/u1/u11/trail/5')
 
 

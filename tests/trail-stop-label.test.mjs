@@ -48,7 +48,7 @@ function loadInfo() {
 }
 
 test('cache bumped for the trail stop label', () => {
-  assert.match(sw, /const CACHE = 'ir-20261208sd1'/);
+  assert.match(sw, /const CACHE = 'ir-20261211ir63'/);
 });
 
 test('shared parser: trail hashes only, bell is stop 10 of 10', () => {
@@ -97,11 +97,11 @@ test('every unit with a gem trail has lessons, and every stop hash is Stop N of 
 
 test('both trail shells put the Stop N of 10 pill in the top bar, and prefix in-stop counts with Step', () => {
   for (const [name, src] of [['gemtrail', gt], ['u11trail', u11]]) {
-    assert.match(src, /function stopMark\(info\)/, name);
+    assert.match(src, /function stopMark\(info/, name);
     assert.match(src, /class: 'gt-stopmark'/, name);
     assert.match(src, /Stop ' \+ info\.n \+ ' of ' \+ info\.total/, name);
     assert.match(src, /IR\.trailStopInfo\(location\.hash/, name);
-    assert.match(src, /stopMark\(stopInfo\)/, name);
+    assert.match(src, /stopMark\(stopInfo/, name);
     assert.match(src, /function stepCount\(t, info\)/, name);
     assert.match(src, /return 'Step ' \+ s/, name);
     assert.doesNotMatch(src, /gt-stoplabel/, name + ' must not reuse the hidden map labels');

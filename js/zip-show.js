@@ -199,6 +199,42 @@
     return choice;
   }
 
+  /* Right-answer celebration shared by the trails, Feed Zip, and lesson games.
+     Zip and Frill take turns. The same move never plays twice in a row.
+     No spoken praise. About a second. Reduced motion keeps a still picture. */
+  const CHEERS = [
+    { id: 'dance', src: 'img/zip-show/dance.webp', cls: 'zc-dance' },
+    { id: 'spin', src: 'img/zip-show/cheer.webp', cls: 'zc-spin' },
+    { id: 'jump', src: 'img/zip-show/frill-shell.webp', cls: 'zc-jump' },
+    { id: 'wave', src: 'img/zipA.webp', cls: 'zc-wave' },
+    { id: 'surf', src: 'img/zip-show/surf.webp', cls: 'zc-surf' },
+    { id: 'gem', src: 'img/zip-show/frill-cheer.webp', cls: 'zc-gem' },
+    { id: 'peek-l', src: 'img/zip-show/frill-peek.webp', cls: 'zc-peek zc-from-l' },
+    { id: 'peek-r', src: 'img/zip-show/surprise.webp', cls: 'zc-peek zc-from-r' },
+    { id: 'peek-t', src: 'img/zip-show/frill-wave.webp', cls: 'zc-peek zc-from-t' }
+  ];
+  let lastCheer = '';
+  function celebrate(host) {
+    if (!host || !host.appendChild) return null;
+    const prev = host.querySelector('.zc-cheer');
+    if (prev) prev.remove();
+    let i = Math.floor(Math.random() * CHEERS.length);
+    if (CHEERS[i].id === lastCheer) i = (i + 1) % CHEERS.length;
+    const move = CHEERS[i];
+    lastCheer = move.id;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const spark = !reduce && Math.random() < 0.4;
+    const el = IR.h('div', {
+      class: 'zc-cheer ' + move.cls + (spark ? ' zc-spark' : '') + (reduce ? ' zc-still' : ''),
+      'data-cheer': move.id,
+      'aria-hidden': 'true'
+    }, IR.h('img', { src: move.src, alt: '' }));
+    if (spark) el.append(IR.h('span', { class: 'zc-bits', 'aria-hidden': 'true' }, IR.h('i'), IR.h('i'), IR.h('i'), IR.h('i')));
+    host.append(el);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, reduce ? 700 : 1300);
+    return move.id;
+  }
+
   IR.zipShow = {
     SCENES: SCENES,
     PROMPTS: PROMPTS,
@@ -209,6 +245,7 @@
     next: pick,
     figure: figure,
     retarget: retarget,
+    celebrate: celebrate,
     state: function () { return { scene: state.scene, prompt: state.prompt, n: state.n }; }
   };
 })();
