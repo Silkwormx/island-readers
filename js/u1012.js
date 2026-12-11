@@ -687,6 +687,13 @@
         { title: 'Word list', href: dir + 'Lesson' + L.n + '_WordList.pdf' },
         { title: 'Check', href: dir + 'Lesson' + L.n + '_Teacher_Led_Checks.pdf' },
         { title: 'Independent', href: dir + 'Unit' + u + '_Independent_Worksheets.pdf' }
+      ]).concat(String(u) !== '10' ? [] : [
+        /* Unit 10 full kit (Dec 2026); Units 11 and 12 do not have one yet. */
+        { title: 'Slides (print)', href: dir + 'Lesson' + L.n + '_Slides.pdf' },
+        { title: 'Teacher notes', href: dir + 'Lesson' + L.n + '_Teacher_Notes.pdf' },
+        { title: 'Teacher guide', href: dir + 'Lesson' + L.n + '_Teacher_Guide.pdf' },
+        { title: 'Independent practice (3 days)', href: dir + 'Lesson' + L.n + '_Independent_Practice.pdf' },
+        { title: 'Tests', href: dir + 'Lesson' + L.n + '_Assessments.pdf' }
       ])
     };
   }

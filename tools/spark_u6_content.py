@@ -23,7 +23,7 @@ for _c, _ws in {'ed': 'landed rested melted handed lifted tested ended hunted',
 
 LESSONS = [
   dict(
-    key='u62', n='6.2', unit=6, name='-ed', pos='end', kind='suffix', spell=True, hl=['ed'], agenda=True,
+    key='u62', n='6.2', unit=6, name='-ed', pos='end', kind='suffix', spell=True, hl=['ed'], agenda=True, notesPdf='Lesson6.2_ed_Teacher_Notes.pdf',
     heart='for', heartSentence='Frill swapped a snack for the kite.',
     setupArt='u62_setup', setupSide='right', jokeArt='u62_joke',
     song=dict(title='Yesterday Was Silly', cover='img/u62-song-cover.jpg', href='#/u6/u62/trail/song'),
