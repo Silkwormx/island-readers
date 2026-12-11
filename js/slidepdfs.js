@@ -178,22 +178,29 @@
     }
     /* focusN puts that lesson's card first. A file used by more than one lesson,
        and any hub file that no lesson already lists, sits on one unit card at the end.
-       An in-app slide deck is the Slideshow only when that lesson has no slideshow PDF. */
+       When a lesson has an in-app deck, Slideshow opens that deck. The PDF is a small print link. */
     IR.slideDecks = function (unit, lessons, focusN, hubFiles) {
       const rows = [];
       (lessons || []).forEach(function (L) {
         const files = filesFor(unit, L.n).slice();
+        let pdf = '';
+        const deck = L.slides && String(L.slides).charAt(0) === '#' ? String(L.slides) : '';
+        if (deck) {
+          const slidePdf = files.filter(function (f) { return f.label === 'Slideshow'; })[0];
+          if (slidePdf) {
+            pdf = slidePdf.href;
+            files.splice(files.indexOf(slidePdf), 1);
+          }
+          files.push({ label: 'Slideshow', href: deck });
+        }
         function add(label, href) {
           const name = clearName(label, href);
           if (!name || !href || files.some(function (f) { return f.href === href || f.label === name; })) return;
           files.push({ label: name, href: href });
         }
-        if (L.slides && String(L.slides).charAt(0) === '#' && !files.some(function (f) { return f.label === 'Slideshow'; })) {
-          files.push({ label: 'Slideshow', href: L.slides });
-        }
         (L.more || []).forEach(function (f) { if (f) add(f.label || f.title, f.href); });
         byKind(files);
-        rows.push({ L: L, files: files });
+        rows.push({ L: L, files: files, pdf: pdf });
       });
       const count = {};
       rows.forEach(function (row) {
@@ -222,7 +229,7 @@
         byKind(files);
         out.push({
           n: L.n, title: L.title || ('Lesson ' + L.n), pic: pic,
-          href: files[0].href, files: files
+          href: files[0].href, pdf: row.pdf || '', files: files
         });
       });
       if (focusN != null && focusN !== '') {
@@ -274,6 +281,12 @@
           });
           card.append(link);
         });
+        if (d.pdf) {
+          card.append(h('a', {
+            class: 'ul-slidepdf', href: d.pdf, target: '_blank', rel: 'noopener',
+            'aria-label': d.title + '. Print slides, PDF.'
+          }, 'Print slides (PDF)'));
+        }
         panel.append(card);
       });
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);

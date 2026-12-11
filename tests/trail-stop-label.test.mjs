@@ -50,7 +50,7 @@ function loadInfo() { return loadCore().trailStopInfo; }
 function ctxLabel() { return loadCore().trailStopLabel; }
 
 test('cache bumped for the trail stop label', () => {
-  assert.match(sw, /const CACHE = 'ir-20261215t1'/);
+  assert.match(sw, /const CACHE = 'ir-20261216a1'/);
 });
 
 test('the stop pill names the unit and the stop', () => {
