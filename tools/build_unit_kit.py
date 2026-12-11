@@ -404,6 +404,11 @@ def load_manifest(U):
         ex = man['extras'][str(i)]
         day = next(d['day'] for d in man['days'] if d['start'] <= i <= d['end'])
         slides.append(dict(n=i, file=f, day=day, **{k: ex.get(k) for k in ('title', 'phase', 'token', 'core', 'notes', 'reveal')}))
+    # Dec 11, 2026: number slides by their page in the clean Slides PDF (a reveal is its own page), the same numbers as the Teacher Notes.
+    import slide_pdfs
+    sd = os.path.dirname(U['slides']); pm = slide_pdfs.page_map(sd)
+    for s in slides: s['n'] = pm[s['n']]
+    man = dict(man, days=[dict(d, start=r['start'], end=r['end']) for d, r in zip(man['days'], slide_pdfs.day_ranges(sd))])
     return man, slides
 
 def nums(ns):
@@ -438,7 +443,7 @@ def build_guide(K, ck, problems):
             d['day'], d['start'], d['end'], d['end'] - d['start'] + 1, nums(core), d['day'],
             {1: '. Pretest before this lesson.', 2: '. Midpoint Check after the practice page.', 3: '. End-of-Unit Test the next day.'}[d['day']])
     inner = ('<h1>Teacher Guide: %s</h1><p>Island Readers, Unit %d %s, the %s ending. Three days, about 10 minutes of teacher-led lesson each day (the CORE slides), plus independent practice. '
-             'The full slideshow (all slides) runs about 20 minutes if you have the time. Slide numbers in this guide are generated from the same slide file the app plays, so they always match the Slideshow button in Teacher Materials.</p>'
+             'The full slideshow (all slides) runs about 20 minutes if you have the time. Slide numbers in this guide are the page numbers of the Slides PDF and the Teacher Notes (an answer reveal is its own page), generated from the same slide file the app plays, matching the Slideshow button in Teacher Materials.</p>'
              '<h2>The lesson at a glance</h2><table><tr><th>Day</th><th>Slideshow</th><th>10-minute lesson</th><th>Practice and checks</th></tr>%s</table>'
              '<h2>The rule: one spelling, three sounds</h2><p>We always <b>write e d</b>. We hear it three ways. Ask in this order: <b>1)</b> Does the base word end in t or d? Then e d adds a whole extra beat: /ed/ (sounds like a quick /id/: landed, rested). '
              '<b>2)</b> If not, hand on your throat for the last sound of the base word. Buzz (voice on): /d/ (filled). <b>3)</b> Quiet (voice off: p, k, s, sh, ch, f, x): /t/ (jumped). '
@@ -462,7 +467,7 @@ def build_guide(K, ck, problems):
         extras = [s for s in slides if s['day'] == day and not s['core']]
         ex_html = ', '.join('%d %s' % (s['n'], esc(s['title'])) for s in extras)
         pd = next(D for D in K.PRACTICE if D['day'] == day)
-        inner = ('<h1>Day %d: 10-minute lesson</h1><p>Focus: %s. I do (Learn), We do (Practice Together), You do (Your Turn). Slide numbers are the numbers in the app slideshow. Total about %d minutes.</p>'
+        inner = ('<h1>Day %d: 10-minute lesson</h1><p>Focus: %s. I do (Learn), We do (Practice Together), You do (Your Turn). Slide numbers are the page numbers of the Slides PDF and the Teacher Notes. Total about %d minutes.</p>'
                  '<table><tr><th style="width:44px">Time</th><th style="width:62px">Slide</th><th style="width:150px">Step</th><th>You say and do</th><th style="width:180px">Kids do</th></tr>%s</table>'
                  '<h2>Have more time? Extra slides for Day %d</h2><p style="font-size:13px">%s</p>'
                  '<h2>Practice Day %d (kids work alone, 10 to 15 minutes)</h2><p>Read each direction aloud once and point to the done example. Then kids work alone. Sections go from easier to harder. '
@@ -489,7 +494,7 @@ def build_guide(K, ck, problems):
             s['n'], esc(s['title']), ' <span style="color:#9A8670">(tap to reveal)</span>' if s['reveal'] else '', s['phase'], PH[s['phase']], 'core' if s['core'] else 'extra', 'Core' if s['core'] else 'Extra')
             for s in slides if s['day'] == d['day'])
         thumbs = ''.join('<figure><img src="%s/%s"><figcaption><b>%d</b> %s</figcaption></figure>' % (sdir, s['file'], s['n'], esc(s['title'])) for s in slides if s['day'] == d['day'])
-        pages.append(tp_page('<h1>Slide reference: Day %d (slides %d to %d)</h1><p style="font-size:13px">Generated from %s, the file the app slideshow plays. Numbers, order, titles and pictures match the app.</p>'
+        pages.append(tp_page('<h1>Slide reference: Day %d (slides %d to %d)</h1><p style="font-size:13px">Generated from %s, the file the app slideshow plays. Numbers are Slides PDF pages; order, titles and pictures match the app.</p>'
                              '<table><tr><th style="width:40px">#</th><th>Slide</th><th style="width:130px">Step</th><th style="width:60px">10 min</th></tr>%s</table>%s' % (
                                  d['day'], d['start'], d['end'], esc(U['slides']), rows, footer(U, 'Teacher Guide  |  slide list, Day %d' % d['day']))))
         pages.append(tp_page('<h1>Slide thumbnails: Day %d</h1><div class="thumbs">%s</div>%s' % (d['day'], thumbs, footer(U, 'Teacher Guide  |  thumbnails, Day %d' % d['day']))))

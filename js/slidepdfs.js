@@ -52,6 +52,7 @@
     'materials/unit6/Lesson6.2_ed_Assessments.pdf',
     'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf',
     'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf',
+    'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf',
     'materials/unit7/Lesson7.1_Slides.pdf',
     'materials/unit7/Lesson7.2_Slides.pdf',
     'materials/unit7/Lesson7.3_Slides.pdf',
