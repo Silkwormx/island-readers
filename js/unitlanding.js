@@ -192,6 +192,37 @@
     }
     return popPill('', btn, files.map((f) => h('a', { class: 'ul-poplink' + (f.small ? ' tmsmall' : ''), href: f.href, target: '_blank', rel: 'noopener' }, f.title)));
   }
+  /* Slideshow PDFs that are actually on disk (js/slidepdfs.js). Hidden when this unit has none. */
+  function slideshowButton(cfg) {
+    const decks = IR.slideDecks ? IR.slideDecks(cfg.unit, cfg.lessons) : [];
+    if (!decks.length) return null;
+    const btn = h('button', { class: 'ul-slideshow', type: 'button', 'aria-expanded': 'false', 'aria-label': 'Slideshow' },
+      h('span', { class: 'ico' }, svg(ICONS.slides)), h('span', null, 'Slideshow'));
+    const panel = h('div', { class: 'ul-slidepop', hidden: '' });
+    decks.forEach((d) => {
+      panel.append(h('a', {
+        class: 'ul-slidecard', href: d.href, target: '_blank', rel: 'noopener',
+        'aria-label': d.title + '. Open the slideshow.'
+      },
+        d.pic ? h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })) : null,
+        h('span', { class: 'ul-slidecard-name' }, d.title)));
+    });
+    const wrap = h('div', { class: 'ul-popwrap ul-slidewrap' }, btn, panel);
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const r = btn.getBoundingClientRect();
+        panel.style.top = Math.round(r.bottom + 8) + 'px';
+        panel.style.right = Math.round(Math.max(8, window.innerWidth - r.right)) + 'px';
+        panel.style.left = 'auto';
+      }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(panel.hidden); });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    return wrap;
+  }
   function lessonArt(L) {
     return L.art || CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
   }
@@ -245,7 +276,7 @@
       style: '--bell:' + (cfg.bell || '#CD7F32') + ';--bellDark:' + (cfg.bellDark || '#7a4413') + ';--bellSoft:' + (cfg.bellSoft || '#f6e3cf')
     },
       h('div', { class: 'ul-col' },
-        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slidesPill(cfg), printPill(cfg))),
+        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slideshowButton(cfg), slidesPill(cfg), printPill(cfg))),
         banner,
         h('div', { class: 'ul-main' }, cards),
         dock));

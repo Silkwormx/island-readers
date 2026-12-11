@@ -21,6 +21,23 @@
   const PACK_UNITS = {};
   PACKS.forEach((p) => Object.keys(p.themes || {}).forEach((u) => { PACK_UNITS[u] = p; }));
   const { h, icon, shuffle, Snd } = IR;
+  function unitBackTile(T) {
+    const label = IR.backToLabel ? IR.backToLabel(T) : ('Back to Unit ' + (T && T.unit != null ? T.unit : ''));
+    const b = h('button', {
+      class: 'us-tile us-back',
+      type: 'button',
+      'aria-label': label
+    },
+      h('span', { class: 'us-tile-ico', 'aria-hidden': 'true' }, icon('back')),
+      h('span', { class: 'us-tile-name' }, label));
+    b.addEventListener('click', () => {
+      Snd.stop();
+      clearTimeout(timer);
+      const href = '#/u' + T.unit;
+      if (location.hash !== href) location.hash = href;
+    });
+    return b;
+  }
   const shuffleAnswer = IR.shuffleAnswer || function (list) { return shuffle(list); };
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
@@ -873,6 +890,7 @@
       });
     }
     if (onLesson && L) {
+      nav.append(unitBackTile(T));
       const team = teamHasOwn(L) ? teamWord(L) : '';
       if (team) {
         const teamSongs = unitSongCards(u).filter((c) => c.href === base(L) + '/trail/song');
@@ -1069,7 +1087,7 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -1079,6 +1097,15 @@
       /* The map stays compact: Printables only. Slides stay on the unit home. */
       const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+    }
+    if (isMap && IR.slidePdf) {
+      const pdf = IR.slidePdf(L.unit, L.n);
+      if (pdf) {
+        top.append(h('a', {
+          class: 'gt-slideshow', href: pdf, target: '_blank', rel: 'noopener',
+          'aria-label': 'Slideshow'
+        }, h('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="7.2" width="14.2" height="11.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.2 7.2V5.8A1.8 1.8 0 0 1 9 4h10.2A1.8 1.8 0 0 1 21 5.8v9.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>' }), h('span', null, 'Slideshow')));
+      }
     }
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);

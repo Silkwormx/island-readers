@@ -4617,6 +4617,7 @@ const ASSETS = [
  "./u11trail.css",
  "./gemtrail.css",
  "./js/gemtrail.js",
+ "./js/slidepdfs.js",
  "./audio/gt_a_blank_is_on_the_grill.mp3",
  "./audio/gt_a_blank_sat_on_the_rug.mp3",
  "./audio/gt_a_bug_sat_on_the_rug.mp3",
