@@ -126,8 +126,9 @@ def make_kit(key):
     used = {c['say'] for c in END}
     pool = [w for w in bkd.lesson_words(LD) if w not in used and w in set(LD['words'])]
     def distract(w):
-        cands = [x for x in LD['words'] if x != w and (x[0] == w[0] or x[-2:] == w[-2:])] or [x for x in LD['words'] if x != w]
-        r = random.Random(w); r.shuffle(cands); return cands[:2]
+        cands = [x for x in LD['words'] if x != w and (x[0] == w[0] or x[-2:] == w[-2:])]
+        rest = [x for x in LD['words'] if x != w and x not in cands]
+        r = random.Random(w); r.shuffle(cands); r.shuffle(rest); return (cands + rest)[:2]
     PRE = []
     for w in pool:
         if len(PRE) == 10: break
