@@ -852,8 +852,13 @@
     const unitList = () => Object.keys(unitThemes()).map((k) => +k).sort((a, b) => a - b);
     const unitTile = (u) => 'img/units/tile' + String(u).padStart(2, '0') + '.webp';
     function homeLibraryBooks() {
-      const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map((book) => ({ thumb: book.thumb || 'img/u11-book.jpg', unit: 1 }));
-      return u11.concat(IR.gemTrail && IR.gemTrail.books ? IR.gemTrail.books() : []);
+      const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map((book) => ({ id: book.id, title: book.title, thumb: book.thumb || 'img/u11-book.jpg', unit: 1, lessonLabel: 'Lesson 1.1 \u00b7 Short a', href: '#/library/' + book.id }));
+      const rest = IR.gemTrail && IR.gemTrail.books ? IR.gemTrail.books() : [];
+      const found = (IR.gemTrail && IR.gemTrail.lessonsIn ? IR.gemTrail.lessonsIn(0) : []).filter((L) => L.story && L.story.length).map((L) => ({
+        id: L.key, title: L.storyTitle, thumb: (L.story[0] && L.story[0].img) || 'img/f0-team1.webp', unit: 0,
+        lessonLabel: L.name || '', href: '#/u0/' + L.key + '/story'
+      }));
+      return found.concat(u11).concat(rest.filter((b) => b.unit !== 0));
     }
     /* Keep letter lists like "a m s t" on one line in the small song cards. */
     const keepLetters = (t) => String(t).replace(/\b(\w) (?=\w\b)/g, '$1\u00a0');
@@ -864,17 +869,86 @@
       short: 'Story Books',
       pic: TILE.books,
       fill(body) {
+        /* Dec 8 2026: each unit card expands in place into that unit's stories (small picture cards). Only a story card opens a story. */
         const books = homeLibraryBooks();
-        const grid = h('div', { class: 'sidecards sidecards-units' });
-        unitList().forEach((u) => {
+        const grid = h('div', { class: 'sidecards sidecards-units sbunits' });
+        let units = unitList().filter((n) => n !== 0);
+        if (books.some((b) => b.unit === 0)) units = [0].concat(units);
+        const unitName = (n) => n === 0 ? 'Foundations' : ('Unit ' + n);
+        const themeName = (n, T) => n === 0 ? 'Learn the letters' : (T.name || '');
+        const cards = [];
+        let openUnit = null;
+        let nest = null;
+        const closeNest = () => {
+          if (nest) { nest.remove(); nest = null; }
+          openUnit = null;
+          cards.forEach((c) => { c.setAttribute('aria-expanded', 'false'); c.classList.remove('is-open'); });
+        };
+        const cols = () => {
+          const t = getComputedStyle(grid).gridTemplateColumns;
+          return t && t !== 'none' ? t.split(' ').filter(Boolean).length : 3;
+        };
+        const buildNest = (u, mine) => {
           const T = unitThemes()[u] || {};
+          const box = h('div', { class: 'sbnest', role: 'group', 'aria-label': unitName(u) + ' stories' });
+          const head = h('p', { class: 'sbnest-head' }, unitName(u) + ' stories');
+          const list = h('div', { class: 'sbnest-grid' });
+          mine.forEach((b) => {
+            const lesson = b.lessonLabel || '';
+            list.append(h('a', { class: 'sbstory', href: b.href, 'aria-label': (lesson ? lesson + '. ' : '') + b.title + '. Open the story.' },
+              h('span', { class: 'sbstory-pic', 'aria-hidden': 'true' }, h('img', { src: b.thumb, alt: '', loading: 'lazy' })),
+              h('span', { class: 'sbstory-txt' },
+                lesson ? h('span', { class: 'sbstory-lesson' }, lesson) : null,
+                h('span', { class: 'sbstory-title' }, b.title))));
+          });
+          if (!mine.length) list.append(h('p', { class: 'drop-soon' }, 'Stories for this unit will be here.'));
+          box.append(head, list, h('a', { class: 'sbnest-all', href: '#/library/u' + u }, 'See all ' + unitName(u) + ' stories'));
+          return box;
+        };
+        const placeNest = () => {
+          if (!nest || openUnit == null) return;
+          const i = units.indexOf(openUnit);
+          const c = cols();
+          const end = Math.min(units.length - 1, (Math.floor(i / c) + 1) * c - 1);
+          const anchor = cards[end];
+          if (anchor && anchor.nextSibling !== nest) anchor.after(nest);
+        };
+        units.forEach((u) => {
+          const T = u === 0 ? { name: 'Learn the letters' } : (unitThemes()[u] || {});
           const mine = books.filter((b) => b.unit === u);
           const n = mine.length;
-          const pic = (mine[0] && mine[0].thumb) || unitTile(u);
-          grid.append(picCard('#/library/u' + u, pic, 'Unit ' + u, T.name || '',
-            'Unit ' + u + '. ' + (T.name || '') + '. ' + n + (n === 1 ? ' story.' : ' stories.')));
+          const pic = (mine[0] && mine[0].thumb) || (u === 0 ? 'img/f0-hero.webp' : unitTile(u));
+          const card = h('button', {
+            class: 'sidecard sbunit', type: 'button', 'aria-expanded': 'false',
+            'aria-label': unitName(u) + '. ' + themeName(u, T) + '. ' + n + (n === 1 ? ' story.' : ' stories.') + ' Shows the stories.'
+          },
+            h('span', { class: 'sidecard-pic', 'aria-hidden': 'true' }, h('img', { src: pic, alt: '', loading: 'lazy' })),
+            h('span', { class: 'sidecard-name' }, unitName(u)),
+            h('span', { class: 'sidecard-sub' }, themeName(u, T)),
+            h('span', { class: 'sbunit-chev', 'aria-hidden': 'true' }));
+          card.addEventListener('click', () => {
+            if (openUnit === u) { closeNest(); return; }
+            closeNest();
+            openUnit = u;
+            nest = buildNest(u, mine);
+            card.setAttribute('aria-expanded', 'true');
+            card.classList.add('is-open');
+            placeNest();
+            requestAnimationFrame(() => {
+              if (!nest) return;
+              const scroller = body.closest('.sidedrop-body') || body;
+              const top = nest.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+              if (top + nest.offsetHeight > scroller.clientHeight) scroller.scrollTop += top + nest.offsetHeight - scroller.clientHeight + 8;
+            });
+          });
+          cards.push(card);
+          grid.append(card);
         });
         body.append(cardsHead('Story Books'), grid);
+        let lastCols = 0;
+        const onResize = () => { const c = cols(); if (c !== lastCols) { lastCols = c; placeNest(); } };
+        window.addEventListener('resize', onResize);
+        window.addEventListener('hashchange', () => window.removeEventListener('resize', onResize), { once: true });
       }
     });
     const songsDrop = IR.sideDrop({
@@ -3424,7 +3498,7 @@
     const scr = app.querySelector(':scope > .screen');
     if (!std || !scr) return;
     if (/^#\/u\d+$/.test(hash)) return;                                  /* unit landing: Home */
-    if (scr.querySelector('.u11t-unit, .u11t-home')) return;                /* trail map, trail stops, song, end screens */
+    if (scr.querySelector('.u11t-unit, .u11t-home') || scr.classList.contains('gt-hasdock')) return; /* trail map uses the bottom tile; stops keep .u11t-unit */
     if (scr.classList.contains('placement') || scr.querySelector('.pagenav .homebtn:not(.pageback)')) return;   /* screens that show Home keep it */
     if (scr.querySelector('.ir-stdback')) return;
     const label = std.label || 'Back to Unit';
