@@ -710,6 +710,8 @@
   }
   .gtrail[data-view="map"] .acttitle .gt-lessondot{display:none}
   .gtrail[data-view="map"] .acttitle .gt-lessonname{white-space:nowrap}
+  /* The unit badge on the map already names the unit, so this line is not repeated on a phone. */
+  .gtrail[data-view="map"] .u11t-top .gt-where{display:none}
 }
 
 /* IR-29 Unit 4 direct instruction: the painted mouth picture */

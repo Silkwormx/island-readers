@@ -879,7 +879,8 @@
     const isMap = o.view === 'map';
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex(L))) || null;
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    const trailLab = isMap ? 'Back to Unit' : IR.backToLabel(T);
+    /* The lesson map's way back is the bottom tile. Stops still use the top pill, which returns to the lesson trail. */
+    const trailLab = IR.backToLabel(T);
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
       'aria-label': trailLab
@@ -901,7 +902,7 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo) : null);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn, stopInfo ? stopMark(stopInfo) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
