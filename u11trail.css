@@ -442,10 +442,10 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 /* IR-26 Dec 4: Unit 1 fixes */
 /* Heart words: the heart sits above the word */
 /* heart words: the heart floats ABOVE the word, so the word keeps the normal baseline and descenders (p, g) are never cut */
-.u11t-hw{position:relative;display:inline-block;line-height:inherit}
-.u11t-hwmark{position:absolute;left:50%;bottom:88%;transform:translateX(-50%);color:#E0476B;font-size:.5em;line-height:1}
+.u11t-hw{position:relative;display:inline;line-height:inherit;vertical-align:baseline}
+.u11t-hwmark{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);color:#E0476B;font-size:.5em;line-height:1;pointer-events:none}
 .u11t-hwtext{line-height:inherit}
-.u11t-wd:has(.u11t-hw){display:inline-block;padding-top:.45em}
+.u11t-line:has(.u11t-hw){padding-top:.55em}
 .u11t-line{padding-bottom:.08em}
 .u11t-wd{white-space:pre-wrap}
 /* Gentle hint (orange outline), never a green "right" before the child taps */

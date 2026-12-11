@@ -75,10 +75,12 @@
        "chips": [
         "toe",
         "hoe",
-        "goat",
-        "toast"
+        "Joe",
+        "foe",
+        "doe",
+        "woe"
        ],
-       "sayWords": ["toe", "hoe", "goat", "toast"],
+       "sayWords": ["toe", "hoe", "Joe", "foe", "doe", "woe"],
        "cap": "oe at the end says the same sound.",
        "text": "O e at the end of a word says the same sound as o a."
       }
@@ -448,7 +450,12 @@
       "coat": "img/u12pics/coat.webp",
       "soap": "img/u12pics/soap.webp",
       "toast": "img/u12pics/toast.webp",
-      "toe": "img/u12pics/toe.webp"
+      "toe": "img/u12pics/toe.webp",
+      "hoe": "img/u12pics/hoe.webp",
+      "joe": "img/u12pics/joe.webp",
+      "foe": "img/u12pics/foe.webp",
+      "doe": "img/u12pics/doe.webp",
+      "woe": "img/u12pics/woe.webp"
      },
      "practice": [
       {
