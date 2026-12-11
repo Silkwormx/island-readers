@@ -2538,7 +2538,7 @@
       ] },
       { name: 'Unit 6 \u00b7 Endings', sounds: [
         { s: '-s -es', lesson: 'Lesson 6.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u61', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'foundation/slides/Lesson6.1_Endings_s_es.pdf', wordlist: 'materials/unit6/Lesson6.1_WordList_s_es.pdf', pack: 'materials/unit6/Lesson6.1_Teacher_Led_Checks.pdf' },
-        { s: '-ed', lesson: 'Lesson 6.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u62', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit6/Lesson6.2_Slides.pdf', wordlist: 'materials/unit6/Lesson6.2_WordList_ed.pdf', pack: 'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf' },
+        { s: '-ed', lesson: 'Lesson 6.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u62', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit6/Lesson6.2_Slides.pdf', wordlist: 'materials/unit6/Lesson6.2_WordList_ed.pdf', pack: 'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf', indep: 'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf', files: [{ title: 'Teacher guide', href: 'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit6/Lesson6.2_ed_Assessments.pdf' }] },
         { s: '-ing', lesson: 'Lesson 6.3', days: [1, 2].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u63', daily: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf', deck: 'foundation/slides/Lesson6.3_Endings_ing.pdf', wordlist: 'materials/unit6/Lesson6.3_WordList_ing.pdf', pack: 'materials/unit6/Lesson6.3_Teacher_Led_Checks.pdf' }
       ] },
       { name: 'Unit 7 \u00b7 Syllables', sounds: [
@@ -2604,9 +2604,9 @@
       { label: 'Day 3', start: 49, end: 77 }
     ],
     u62: [
-      { label: 'Day 1', start: 1, end: 22 },
-      { label: 'Day 2', start: 23, end: 44 },
-      { label: 'Day 3', start: 45, end: 69 }
+      { label: 'Day 1', start: 1, end: 29 },
+      { label: 'Day 2', start: 30, end: 59 },
+      { label: 'Day 3', start: 60, end: 91 }
     ],
     u63: [
       { label: 'Day 1', start: 1, end: 20 },
@@ -2633,24 +2633,24 @@
       { label: 'Day 3', start: 35, end: 54 }
     ],
     u21: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 19 },
+      { label: 'Day 2', start: 20, end: 38 },
+      { label: 'Day 3', start: 39, end: 59 }
     ],
     u22: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 21 },
+      { label: 'Day 2', start: 22, end: 40 },
+      { label: 'Day 3', start: 41, end: 61 }
     ],
     u23: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 1', start: 1, end: 19 },
+      { label: 'Day 2', start: 20, end: 40 },
+      { label: 'Day 3', start: 41, end: 61 }
     ],
     u24: [
-      { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 71 }
+      { label: 'Day 1', start: 1, end: 17 },
+      { label: 'Day 2', start: 18, end: 36 },
+      { label: 'Day 3', start: 37, end: 61 }
     ],
     u31: [
       { label: 'Day 1', start: 1, end: 15 },

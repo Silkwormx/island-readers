@@ -5,6 +5,7 @@ directions and questions, a calm read-aloud pace for sentences made only of deco
 """
 import asyncio, json, os, re, subprocess
 import edge_tts
+import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
@@ -55,9 +56,16 @@ def spoken(t):
 def fname(k):
     return 'audio/gt_' + re.sub(r'[^a-z]+', '_', k)[:60].strip('_') + '.mp3'
 
+# Single words this voice says wrong on their own reuse the checked word clip (IR-64: Aria said a lone "cat" as "Kate";
+# audio/w_cat.mp3 has the short a). Check with tools/check_ed_audio.py before adding a word here.
+WORD_CLIP = {'cat'}
+
 async def one(t, sem):
     k = key(t)
     out = os.path.join(ROOT, fname(k))
+    if k in WORD_CLIP:
+        shutil.copyfile(os.path.join(ROOT, 'audio', 'w_%s.mp3' % k), out)
+        return k, fname(k)
     if os.path.exists(out):
         return k, fname(k)
     async with sem:
