@@ -340,7 +340,7 @@
   .gtrail .gt-side.unitside.unitdock > .us-tile,
   .unitlanding .gt-side.unitside.unitdock > .unitside-drop,
   .gtrail .gt-side.unitside.unitdock > .unitside-drop{
-    flex:0 0 calc(50% - .3rem);min-width:calc(50% - .3rem);max-width:calc(50% - .3rem);
+    flex:1 1 0;min-width:0;max-width:none;
     height:auto;align-self:center;min-height:44px;scroll-snap-align:start
   }
   .unitlanding .unitdock .unitside-panel,
@@ -461,7 +461,41 @@
   .gtrail.gt-hasdock .gt-side.unitside.lessondock > .unitside-drop{
     flex:1 1 0;width:auto;min-width:0;max-width:none;height:auto;aspect-ratio:1;min-height:44px;align-self:center
   }
-  .gtrail.gt-hasdock[data-view="map"] .u11t-top .acttitle{padding-top:2.55rem!important}
-  .gtrail.gt-hasdock[data-view="map"]:has(.gt-slideshow) .u11t-top .acttitle{padding-top:3.35rem!important}
+  .gtrail[data-view="map"] .u11t-top .acttitle{padding:0!important}
   .gtrail .gt-side.unitside.lessondock .us-back{margin-bottom:0;margin-right:.85rem}
+}
+/* Lesson trail: same header as the unit page. Back on the left, title and gem pips in the middle, Slides & Printables on the right. The map fills the rest. */
+.screen.gtrail[data-view="map"]{height:100%;max-height:100%;overflow:hidden}
+.gtrail[data-view="map"] .u11t-bar{display:none}
+.gtrail[data-view="map"] .u11t-top{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.35rem .5rem;
+  padding:.28rem .5rem .15rem;min-height:0;position:relative;z-index:8;box-sizing:border-box
+}
+.gtrail[data-view="map"] .gt-mapback{
+  grid-column:1;justify-self:start;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+  min-height:2.15rem;min-width:44px;margin:0;padding:.12rem .75rem;box-sizing:border-box;
+  border:2px solid #2B2540;border-radius:999px;background:#fff;color:#2B2540;
+  box-shadow:0 2px 0 #2B2540;font:700 .92rem/1 Andika,sans-serif;letter-spacing:.02em;
+  white-space:nowrap;cursor:pointer
+}
+.gtrail[data-view="map"] .gt-mapback .ico{width:1.08rem;height:1.08rem;display:inline-flex;flex:none;color:#2B2540}
+.gtrail[data-view="map"] .gt-mapback .ico svg{width:100%;height:100%;display:block}
+.gtrail[data-view="map"] .gt-maptitle{
+  grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:.12rem
+}
+.gtrail[data-view="map"] .gt-maptitle .gt-pouch{margin:0}
+.gtrail[data-view="map"] .gt-slidewrap{position:static;grid-column:3;justify-self:end;top:auto;right:auto;z-index:8}
+.gtrail[data-view="map"] .u11t-top .acttitle{padding:0!important;font-size:clamp(1.05rem,2.2vw,1.45rem)}
+.gtrail[data-view="map"] .u11t-stage{flex:1 1 auto;min-height:0;width:100%;padding:.1rem .4rem 0}
+.gtrail[data-view="map"] .u11t-mapwrap{width:100%;height:100%;max-height:100%}
+.gtrail[data-view="map"] .qcount{flex:none}
+@media (max-width:800px){
+  .gtrail[data-view="map"] .u11t-top{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"back slides" "title title"
+  }
+  .gtrail[data-view="map"] .gt-mapback{grid-area:back;font-size:.78rem;padding:.08rem .5rem}
+  .gtrail[data-view="map"] .gt-slidewrap{grid-area:slides}
+  .gtrail[data-view="map"] .gt-maptitle{grid-area:title;grid-column:1 / -1}
 }

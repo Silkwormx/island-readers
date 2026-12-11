@@ -24,7 +24,7 @@ test('Story Books unit cards expand in place into that unit\'s stories', () => {
 });
 
 test('unit side tiles use one set of labels for every unit and Foundations', () => {
-  assert.match(side, /const trailLabel = word \+ ' Trail'/);
+  assert.doesNotMatch(side, /goTile\('trail'/);
   assert.match(side, /'Lesson Song'/);
   assert.match(side, /'Lesson Story'/);
   assert.match(side, /'Lesson Games'/);
@@ -48,9 +48,11 @@ test('unit side tiles use one set of labels for every unit and Foundations', () 
   assert.doesNotMatch(side, /More games/);
 });
 
-test('Unit trail opens the lesson gem trail, and Practice redirects home', () => {
-  assert.match(side, /const trailHref = focus \? base\(focus\) : \('#\/u' \+ u\)/);
-  assert.match(side, /goTile\('trail', trailLabel/);
+test('the unit row has songs, stories and games, and Practice redirects home', () => {
+  assert.doesNotMatch(side, /goTile\('trail'/);
+  assert.match(side, /songsDrop\(songsLabel, unitSongCards\(u\)\)/);
+  assert.match(side, /storyDrop\(storiesLabel, unitStoryList\(u, null\)/);
+  assert.match(side, /gamesDrop\(gamesLabel, unitGameList\(u\)\)/);
   assert.match(gt, /function practice\(app, L\) \{\s*location\.replace\('#\/u' \+ \(L && L\.unit != null \? L\.unit : ''\)\);/);
   assert.match(read('js/u6.js'), /rest === 'more'\) \{ location\.replace\('#\/u6'\)/);
   assert.match(read('js/u789.js'), /sub === 'more'\) \{ location\.replace\('#\/u' \+ u\)/);

@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261215ss5'/);
+  assert.match(sw, /const CACHE = 'ir-20261215ss6'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -147,8 +147,8 @@ test('home Practice opens a unit picker and stays inside one unit', () => {
   assert.match(screens, /practiceUnitHref/);
   assert.match(screens, /Games for this unit only/);
   assert.doesNotMatch(screens, /mixed practice across units/i);
-  assert.match(gt, /const trailLabel = word \+ ' Trail'/);
-  assert.match(gt, /const trailHref = focus \? base\(focus\) : \('#\/u' \+ u\)/);
+  assert.doesNotMatch(gt, /goTile\('trail'/);
+  assert.match(gt, /const songsLabel = word \+ ' Songs'/);
   assert.doesNotMatch(gt.slice(gt.indexOf('function sidebar'), gt.indexOf('function sparkle')), /label: 'Practice'/);
 });
 

@@ -779,13 +779,10 @@
   }
   function sidebar(T, L, here) {
     const u = T.unit;
-    const focus = L || focusLesson(u);
     const word = unitWord(T);
     const songsLabel = word + ' Songs';
-    const trailHref = focus ? base(focus) : ('#/u' + u);
     const storiesLabel = word + ' Stories';
     const gamesLabel = word + ' Games';
-    const trailLabel = word + ' Trail';
     const onLesson = here === 'trail' || here === 'song' || here === 'lesson';
     const useDock = here === 'home' || onLesson;
     const nav = h('nav', {
@@ -909,7 +906,6 @@
       nav.append(songsDrop(songsLabel, unitSongCards(u)).wrap);
       nav.append(storyDrop(storiesLabel, unitStoryList(u, null), 'See all ' + word + ' stories').wrap);
       nav.append(gamesDrop(gamesLabel, unitGameList(u)).wrap);
-      nav.append(goTile('trail', trailLabel, TILE.trail, trailHref, here === 'trail'));
     }
     return nav;
   }
@@ -1104,6 +1100,14 @@
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
     const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereLabel(T, L)), titleEl);
+    if (isMap) {
+      const lab = IR.backToLabel(T);
+      const mapBack = h('button', {
+        class: 'back homebtn pageback gt-mapback', type: 'button', 'aria-label': lab
+      }, icon('back'), h('span', null, lab));
+      mapBack.addEventListener('click', () => go('#/u' + T.unit));
+      top.prepend(mapBack);
+    }
     if (!isMap && o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
       const plan = planTeach(L.unit, L.key);
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(plan)));
@@ -1117,7 +1121,7 @@
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
-    const dock = isMap || o.side ? sidebar(T, L, o.side || 'trail') : null;
+    const dock = !isMap && o.side ? sidebar(T, L, o.side) : null;
     screen = h('div', {
       class: 'screen u11trail gtrail gt-u' + T.unit + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
@@ -1494,7 +1498,10 @@
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
     const nowText = here >= STOPS.length ? 'Ring the ' + bellOne(T) + '.' : (here + 1) + '. ' + stopName(L, here);
-    view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board, h('p', { class: 'gt-nowline' }, nowText)));
+    const title = view.screen.querySelector('.acttitle');
+    const cluster = h('div', { class: 'gt-maptitle' });
+    if (title) { title.replaceWith(cluster); cluster.append(title, pouch); }
+    view.stage.append(h('div', { class: 'u11t-mapwrap' }, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr, null, T);
     const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
