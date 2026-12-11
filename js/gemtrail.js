@@ -2490,19 +2490,22 @@
     return [s.slice(0, a), h('span', { class: cls || 'gt-changebox' }, s.slice(a, b)), s.slice(b)];
   }
 
-  /* Units 7 to 12 chants still live on the older lesson data. Stop 1 plays them one line at a time. */
-  function chantOf(L) {
-    if (L.chant && L.chant.length) return L.chant;
+  /* Units 7 to 12 chants still live on the older lesson data. Other lessons use IR_STOP1_CHANTS. */
+  function chantPack(L) {
+    if (L.chant && L.chant.length) return { lines: L.chant, pics: null };
+    const extra = window.IR_STOP1_CHANTS && IR_STOP1_CHANTS[L.key];
+    if (extra && extra.lines && extra.lines.length) return extra;
     const packs = [window.IR_DATA_U789, window.IR_DATA_U1012];
     for (let p = 0; p < packs.length; p++) {
       const lessons = packs[p] && packs[p].lessons;
       if (!lessons) continue;
       for (let i = 0; i < lessons.length; i++) {
-        if (lessons[i].key === L.key && lessons[i].chant && lessons[i].chant.length) return lessons[i].chant;
+        if (lessons[i].key === L.key && lessons[i].chant && lessons[i].chant.length) return { lines: lessons[i].chant, pics: null };
       }
     }
-    return [];
+    return { lines: [], pics: null };
   }
+  function chantOf(L) { return chantPack(L).lines || []; }
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
@@ -3048,7 +3051,9 @@
 
     meet(ctx) {
       const L = ctx.L;
-      const chant = chantOf(L);
+      const pack = chantPack(L);
+      const chant = pack.lines || [];
+      const chantPics = pack.pics || null;
       let k = 0;
       function show() {
         if (k >= L.meet.length + chant.length) { ctx.next(); return; }
@@ -3170,18 +3175,17 @@
       function showChant(i) {
         const line = chant[i];
         const words = String(line).split(/\s+/).filter(Boolean);
+        const picSrc = (chantPics && chantPics[i]) || (chantPics ? '' : ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp'));
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
           onNext() { k++; show(); },
           onBack() { if (k > 0) { k--; show(); } else ctx.prev(); }
         });
-        const img = h('img', {
-          class: 'gt-chantpic',
-          src: 'img/chants/gt/' + L.key + '_' + (i + 1) + '.webp',
-          alt: line
-        });
-        img.addEventListener('error', () => { img.hidden = true; if (IR.fitStage) IR.fitStage(view.stage); });
-        img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
+        const img = picSrc ? h('img', { class: 'gt-chantpic', src: picSrc, alt: line }) : null;
+        if (img) {
+          img.addEventListener('error', () => { img.hidden = true; if (IR.fitStage) IR.fitStage(view.stage); });
+          img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
+        }
         const lineEl = h('p', { class: 'gt-chantline' });
         const buttons = words.map((tok) => {
           const bare = tok.replace(/[^A-Za-z']/g, '');
