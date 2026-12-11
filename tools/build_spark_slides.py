@@ -1260,28 +1260,13 @@ def main():
         days = [{'day': k + 1, 'label': 'Day %d' % (k + 1), 'start': starts[k], 'end': starts[k + 1] - 1, 'page': starts[k]} for k in range(len(d.starts))]
         man = {'title': 'Lesson %s \u00b7 %s' % (L['n'], L['name']), 'format': 'spark', 'count': len(files), 'days': days, 'slides': files, 'extras': extras}
         json.dump(man, open(os.path.join(outdir, 'manifest.json'), 'w'), indent=1, ensure_ascii=False)
-        # PDF: each slide with its teacher notes underneath (reveal slides follow their slide)
-        pages_img = []
-        def nlines(t):
-            dr0 = ImageDraw.Draw(Image.new('RGB', (10, 10))); n, line = 1, ''
-            for w in t.split():
-                if dr0.textlength(line + ' ' + w, font=fnt) > W - 60: n += 1; line = ''
-                line += ' ' + w
-            return n
-        NH = max(230, max(70 + 29 * nlines(s['notes']) for s in d.slides) + 20)
-        for i, s in enumerate(d.slides):
-            for suf in ([''] + (['r'] if s['reveal'] else [])):
-                im = Image.open(os.path.join(outdir, 'slide-%03d%s.jpg' % (i + 1, suf))).convert('RGB')
-                pg = Image.new('RGB', (W, H + NH), 'white'); pg.paste(im, (0, 0)); dr = ImageDraw.Draw(pg)
-                dr.text((30, H + 14), 'Slide %d%s  \u00b7  Teacher notes' % (i + 1, ' (after reveal)' if suf else ''), font=fntb, fill=(43, 37, 64))
-                words, line, y = s['notes'].split(), '', H + 50
-                for w in words:
-                    if dr.textlength(line + ' ' + w, font=fnt) > W - 60: dr.text((30, y), line.strip(), font=fnt, fill=(60, 50, 70)); y += 29; line = ''
-                    line += ' ' + w
-                dr.text((30, y), line.strip(), font=fnt, fill=(60, 50, 70))
-                pages_img.append(pg.resize((960, int((H + NH) * 0.75))))
+        # Dec 11, 2026 (Justine): the slideshow PDF is clean (slides only, nothing for kids to see but the slide), and the notes
+        # are a separate printable Teacher Notes PDF with thumbnails. Slide numbers in both are the Slides PDF page numbers.
+        import slide_pdfs
+        sdir = os.path.relpath(outdir, ROOT)
         pdf = os.path.join(ROOT, L['_U']['out'], 'Lesson%s_Slides.pdf' % L['n'])
-        pages_img[0].save(pdf, save_all=True, append_images=pages_img[1:], quality=72, resolution=96)
+        notes_name = L.get('notesPdf') or 'Lesson%s_Teacher_Notes.pdf' % L['n']
+        slide_pdfs.build(sdir, os.path.relpath(pdf, ROOT), os.path.join(L['_U']['out'], notes_name), 'Lesson %s: %s' % (L['n'], L['name']))
         print(key, 'slides', len(files), 'reveals', sum(1 for s in d.slides if s['reveal']), 'days', [(x['start'], x['end']) for x in days], 'pdf', os.path.getsize(pdf) // 1024, 'KB')
     if over: print('check overflow pages:', [(pages[i][0], pages[i][1], pages[i][2]) for i in over])
 

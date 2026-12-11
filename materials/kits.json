@@ -1,0 +1,38 @@
+{
+ "about": "Teacher kit files per lesson. Built by tools/build_kits_manifest.py. Only files that exist are listed.",
+ "lessons": [
+  {
+   "key": "u62",
+   "lesson": "6.2",
+   "unit": 6,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit6/Lesson6.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit6/Lesson6.2_ed_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit6/Lesson6.2_ed_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u62"
+  }
+ ]
+}
