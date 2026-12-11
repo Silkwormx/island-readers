@@ -78,6 +78,16 @@ def pic_for(LD, w):
     p = LD.get('pics', {}).get(w) or PICS.get(w)
     return p if p and os.path.exists(os.path.join(ROOT, p)) else None
 
+def sent_pic(LD, s):
+    """Picture for a sentence: a lesson word that is not a quantity word (skip 'pair' in 'pair of'), plurals use the singular picture."""
+    ws = words_in(s); low = s.lower(); lw = set(LD['words'])
+    for x in ws:
+        xl = x.lower()
+        if xl + ' of' in low: continue
+        for c in (xl, xl[:-1] if xl.endswith('s') else None):
+            if c and (c in lw or xl in lw) and pic_for(LD, c): return pic_for(LD, c)
+    return None
+
 def lesson_obj(key):
     LD = APP[key]; CF = C.LESSONS[key]; U = dict(C.UNITS[LD['unit']])
     U.update(rule=True, allow_upto=key)
@@ -207,7 +217,7 @@ def build_day(deck, di):
                 [('Say', '"%s"' % CF['rule']), ('Kids', 'Echo the key word %s and the rule.' % kw) if first else ('Do', '20-second reminder, then go.')], fx='pop', check=[kw])
         elif name == 'model':
             M = (CF.get('models') or [None, None, None])[k] if k < len(CF.get('models') or []) else None
-            M = M or LD['meet'][min(k, len(LD['meet']) - 1)]
+            M = dict(LD['meet'][min(k, len(LD['meet']) - 1)], **(M or {}))
             w = M['word']; pic = M.get('pic') or pic_for(LD, w)
             ps = parts(L, w)
             if LD['key'] == 'u73':
@@ -221,7 +231,7 @@ def build_day(deck, di):
                 labels = [s for s, _ in C.SYL_STEPS]
             else:
                 sp = team_span(L, w); team = w[sp[0]:sp[1]] if sp else ''
-                ex = [wh(L, w, 'x'), esc(CF['say'].get(team, team)), esc(w)]
+                ex = [wh(L, w, 'x'), esc(M.get('say') or CF['say'].get(team, team)), esc(w)]
                 labels = [s for s, _ in C.PAT_STEPS]
             def ms(rev):
                 cells = ''
@@ -238,7 +248,7 @@ def build_day(deck, di):
                 reveal=frame(L, day, 'P', ms(True) + head, cue='echo', title='Watch me read %s' % w), fx='rise', check=[w])
         elif name == 'echo':
             M = (CF.get('models') or [None, None, None])[k] if k < len(CF.get('models') or []) else None
-            M = M or LD['meet'][min(k, len(LD['meet']) - 1)]
+            M = dict(LD['meet'][min(k, len(LD['meet']) - 1)], **(M or {}))
             ws = M['chips'][:4]
             items = ''.join('<div class="labw">%s%s</div>' % (wh(L, c), '<small>%s</small>' % ('like go: open' if c == 'go' else 'like got: closed') if LD['key'] == 'u73' and c in ('go', 'got') else '') for c in ws)
             add(frame(L, day, 'P', '<div class="chipsrow">%s</div>' % items, cue='echo', title='My turn, your turn'),
@@ -297,7 +307,7 @@ def build_day(deck, di):
                 [('Do', 'Point and read together, then partners take turns.'), ('If stuck', 'Use the 3 steps from the Watch me slide.')], fx='pop', check=ws)
         elif name == 'sent':
             s = S[min(k, len(S) - 1)]
-            pic = next((pic_for(LD, x) for x in words_in(s) if pic_for(LD, x) and x.lower() in set(LD['words'])), None)
+            pic = sent_pic(LD, s)
             body = ('<div class="sentrow"><img src="%s"><div class="sent withpic">%s</div></div>' % (pic, bss.sentence_html(s))) if pic else '<div class="sent">%s</div>' % bss.sentence_html(s)
             add(frame(L, day, 'A', body, cue='all', title='Read the sentence'),
                 [('Do', 'Read in your head, whisper read, then read it together.'), ('If stuck', 'Stop at the word, read it part by part, reread the sentence.')], fx='rise', check=[s])
