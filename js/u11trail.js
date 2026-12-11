@@ -2153,8 +2153,9 @@
     if (!books.length) list.append(h('p', { class: 'calm' }, 'Stories for this unit will be here.'));
     const main = h('div', { class: 'gt-main gt-scroll' },
       h('div', { class: 'gt-practop' },
+        h('p', { class: 'gt-where' }, (IR.gemTrail && IR.gemTrail.placeLabel && IR.gemTrail.placeLabel(u, null)) || (u === 0 ? 'Foundations: Learn the letters' : ('Unit ' + u + (T.name ? ': ' + T.name : '')))),
         h('h1', null, 'Story Books'),
-        h('p', null, 'Stories from Unit ' + u + (T.name ? ' \u00b7 ' + T.name : '') + '.')),
+        h('p', null, 'Stories from ' + (u === 0 ? 'Foundations' : ('Unit ' + u + (T.name ? ' \u00b7 ' + T.name : ''))) + '.')),
       list);
     const screen = h('div', {
       class: 'screen u11trail gtrail gt-library' + (side ? ' gt-hasside' : '') + ' gt-u' + u,

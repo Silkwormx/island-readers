@@ -21,6 +21,23 @@
   const PACK_UNITS = {};
   PACKS.forEach((p) => Object.keys(p.themes || {}).forEach((u) => { PACK_UNITS[u] = p; }));
   const { h, icon, shuffle, Snd } = IR;
+  function unitBackTile(T) {
+    const label = IR.backToLabel ? IR.backToLabel(T) : ('Back to Unit ' + (T && T.unit != null ? T.unit : ''));
+    const b = h('button', {
+      class: 'us-tile us-back',
+      type: 'button',
+      'aria-label': label
+    },
+      h('span', { class: 'us-tile-ico', 'aria-hidden': 'true' }, icon('back')),
+      h('span', { class: 'us-tile-name' }, label));
+    b.addEventListener('click', () => {
+      Snd.stop();
+      clearTimeout(timer);
+      const href = '#/u' + T.unit;
+      if (location.hash !== href) location.hash = href;
+    });
+    return b;
+  }
   const shuffleAnswer = IR.shuffleAnswer || function (list) { return shuffle(list); };
   const SFX = (IR.A && IR.A.sfx) || {};
   const PREVIEW_NEXT = true;
@@ -632,27 +649,264 @@
       h('span', { class: 'gt-badge-txt' }, h('b', null, T.kicker || 'Unit ' + T.unit), h('span', null, T.name)));
   }
 
-  /* ---------- sidebar: Home, Trail, Practice, Library ---------- */
-  function sidebar(T, L, here) {
-    const lessonBase = L ? base(L) : '#/u' + T.unit;
-    const items = [];
-    if (!L) {
-      items.push({ id: 'home', label: 'Home', ico: 'home', href: '#/home' });
+  /* ---------- unit side tiles: songs, trail, lesson song, games, story ----------
+     Square tiles, the same painted icons as the home sidebar. One open picture-card panel. */
+  const TILE = {
+    songs: 'img/home-tiles/songs.webp',
+    trail: 'img/home-tiles/where-to-start.webp',
+    games: 'img/home-tiles/word-games.webp',
+    books: 'img/home-tiles/story-books.webp'
+  };
+  const GAME_ICON = {
+    meet: 'foundation/img/games/icons/bell.svg', fmeet: 'foundation/img/games/icons/bell.svg',
+    hear: 'foundation/img/games/icons/hear.svg', listen: 'foundation/img/games/icons/hear.svg', where: 'foundation/img/games/icons/find.svg',
+    build: 'foundation/img/games/icons/build.svg', spell: 'foundation/img/games/icons/build.svg',
+    pics: 'foundation/img/games/icons/matchword.svg', sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
+    chain: 'foundation/img/games/icons/chain.svg', fchain: 'foundation/img/games/icons/chain.svg', satchel: 'foundation/img/games/icons/catch.svg',
+    ask: 'foundation/img/games/icons/storycheck.svg', fill: 'foundation/img/games/icons/read.svg', read: 'foundation/img/games/icons/read.svg',
+    yesno: 'foundation/img/games/icons/choice.svg', pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg'
+  };
+  function unitWord(T) { return T.unit === 0 ? 'Foundations' : ('Unit ' + T.unit); }
+  function whereLabel(T, L) {
+    if (!T) return '';
+    if (T.unit === 0) {
+      const focus = L && (L.label || String(L.name || '').split(':').slice(1).join(':').trim());
+      return focus ? ('Foundations: Team ' + focus) : ('Foundations: ' + (T.name || 'Learn the letters'));
     }
-    items.push(
-      { id: 'trail', label: 'Trail', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 4-4 7-5s5 1 7-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.5 3"/><circle cx="5" cy="20" r="2" fill="currentColor"/><path d="M17 3l1.6 3.3 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L12 6.8l3.4-.5z" fill="currentColor"/></svg>', href: L ? lessonBase : '#/u' + T.unit },
-      { id: 'practice', label: 'Practice', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>', href: (L ? lessonBase : '#/u' + T.unit + '/' + lessonsIn(T.unit)[0].key) + '/practice' },
-      { id: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.4-5.5-1.4-8 .4-2.5-1.8-5.5-1.8-8-.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8V19.4" stroke="currentColor" stroke-width="2"/></svg>', href: '#/library/u' + T.unit }
-    );
-    /* Foundations has no numbered Library page: its Library button opens the Team 1 story. */
-    if (T.unit === 0 && L) items.forEach((it) => { if (it.id === 'library') it.href = lessonBase + '/story'; });
-    const nav = h('nav', { class: 'gt-side', 'aria-label': 'Unit ' + T.unit + ' menu', style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft });
-    items.forEach((it) => {
-      const b = h('button', { class: 'gt-sidebtn' + (it.id === here ? ' is-here' : ''), type: 'button', 'aria-current': it.id === here ? 'page' : null },
-        it.ico ? icon(it.ico) : h('span', { class: 'ico', html: it.svg }), h('span', null, it.label));
-      b.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); location.hash = it.href; });
-      nav.append(b);
+    return 'Unit ' + T.unit + ': ' + (T.name || '');
+  }
+  function focusLesson(u) {
+    const ls = lessonsIn(u);
+    if (!ls.length) return null;
+    return ls.find((L) => gemsOf(L).length < GEMS.length) || ls[0];
+  }
+  function stopList(L) {
+    const x = ext(L);
+    if (x && x.stops) return x.stops.map((st) => Object.assign({ beats: st.beats || [st.id] }, st));
+    return stopsOf(L);
+  }
+  function hasSong(L) {
+    if (!L) return false;
+    return stopList(L).some((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
+  }
+  function lessonBit(L) {
+    if (!L) return '';
+    if (L.unit === 0) return L.name || '';
+    return 'Lesson ' + IR.kidLesson(L.n);
+  }
+  function unitSongCards(u) {
+    const indexed = {};
+    songIndex().forEach((s) => { if (s.unit === u) indexed[s.key] = s; });
+    const out = [];
+    lessonsIn(u).forEach((L) => {
+      if (!hasSong(L)) return;
+      const s = indexed[L.key];
+      out.push({
+        title: (s && s.title) || (L.routine && L.routine.songName) || 'Song',
+        sub: lessonBit(L),
+        pic: (s && s.cover && s.cover.src) || TILE.songs,
+        href: base(L) + '/trail/song',
+        label: lessonBit(L) + '. ' + ((s && s.title) || 'Song') + '. Open the song.'
+      });
     });
+    return out;
+  }
+  /* Every playable stop in the unit, story and song excluded (those have their own tiles). */
+  function unitGameList(u) {
+    const out = [];
+    lessonsIn(u).forEach((L) => {
+      stopList(L).forEach((st, i) => {
+        if (!st || st.id === 'story' || st.id === 'song' || String(st.id).indexOf('book') === 0) return;
+        const beats = st.beats || [st.id];
+        if (beats.length === 1 && beats[0] === 'song') return;
+        const title = stopName(L, i) || st.name || 'Game';
+        const thumb = (L.story && L.story[0] && L.story[0].img) || TILE.games;
+        out.push({
+          title: title,
+          sub: lessonBit(L),
+          pic: GAME_ICON[st.id] || thumb,
+          href: base(L) + '/trail/' + i,
+          label: lessonBit(L) + '. ' + title + '. Open the game.'
+        });
+      });
+    });
+    return out;
+  }
+  function lessonGameList(L) {
+    if (!L) return [];
+    const root = base(L) + '/trail/';
+    return unitGameList(L.unit).filter((item) => item.href.indexOf(root) === 0);
+  }
+  function lessonStoryItems(L) {
+    if (!L) return [];
+    return unitStoryList(L.unit, L.key).filter((b) => b.lessonKey === L.key);
+  }
+  function teamHasOwn(L) {
+    if (!L || L.unit !== 0) return false;
+    return stopList(L).some((st) => st && (st.id === 'story' || st.id === 'song' || (st.beats || []).indexOf('song') >= 0 || (st.id !== 'story' && st.id !== 'song')));
+  }
+  function teamWord(L) {
+    const raw = String((L && (L.cardTitle || L.name)) || '');
+    const named = raw.split(':')[0].trim();
+    if (/^Team\s+\d+/.test(named)) return named.match(/^Team\s+\d+/)[0];
+    return 'Team ' + (L && L.n ? L.n : '');
+  }
+  function unitStoryList(u, currentKey) {
+    const fromTrail = books().filter((b) => b.unit === u);
+    let list = fromTrail;
+    if (u === 1 && IR.u11Trail && IR.u11Trail.books) {
+      const u11 = IR.u11Trail.books.map((book) => ({
+        id: book.id, title: book.title, thumb: book.thumb || 'img/u11-book.jpg', unit: 1,
+        lessonKey: 'u11', lessonLabel: 'Lesson 1.1', href: '#/library/' + book.id
+      }));
+      list = u11.concat(fromTrail.filter((b) => b.lessonKey !== 'u11'));
+    }
+    if (!currentKey) return list;
+    const cur = list.filter((b) => b.lessonKey === currentKey);
+    return cur.concat(list.filter((b) => b.lessonKey !== currentKey));
+  }
+  function sideCard(item) {
+    return h('a', { class: 'sidecard', href: item.href, 'aria-label': item.label || item.title },
+      h('span', { class: 'sidecard-pic', 'aria-hidden': 'true' }, h('img', { src: item.pic, alt: '', loading: 'lazy' })),
+      h('span', { class: 'sidecard-name' }, item.title),
+      item.sub ? h('span', { class: 'sidecard-sub' }, item.sub) : null);
+  }
+  function cardGrid(items, empty) {
+    const grid = h('div', { class: 'sidecards' });
+    if (!items.length) grid.append(h('p', { class: 'drop-soon' }, empty));
+    else items.forEach((item) => grid.append(sideCard(item)));
+    return grid;
+  }
+  function sidebar(T, L, here) {
+    const u = T.unit;
+    const word = unitWord(T);
+    const songsLabel = word + ' Songs';
+    const storiesLabel = word + ' Stories';
+    const gamesLabel = word + ' Games';
+    const onLesson = here === 'trail' || here === 'song' || here === 'lesson';
+    const useDock = here === 'home' || onLesson;
+    const nav = h('nav', {
+      class: 'gt-side unitside' + (useDock ? ' unitdock' : '') + (onLesson ? ' lessondock' : ''),
+      'data-unit-side': String(u),
+      'aria-label': word + ' menu',
+      style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
+    });
+    const openers = [];
+    function closeAll(except) {
+      openers.forEach((op) => { if (op !== except) op.close(); });
+    }
+    function tileDrop(id, label, pic, fill) {
+      const panel = h('div', { class: 'unitside-panel', hidden: '' });
+      const closeBtn = h('button', { class: 'unitside-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
+      const body = h('div', { class: 'unitside-body' });
+      panel.append(h('div', { class: 'unitside-bar' }, closeBtn), body);
+      fill(body);
+      const tab = h('button', {
+        class: 'us-tile', type: 'button', 'data-btn': id, 'aria-expanded': 'false', 'aria-label': label
+      },
+        h('span', { class: 'us-tile-ico', 'aria-hidden': 'true' }, h('img', { src: pic, alt: '' })),
+        h('span', { class: 'us-tile-name' }, label));
+      const wrap = h('div', { class: 'unitside-drop', 'data-drop': id });
+      const op = {
+        open() {
+          closeAll(op);
+          panel.hidden = false;
+          wrap.classList.add('is-open');
+          tab.setAttribute('aria-expanded', 'true');
+          if (nav.classList.contains('lessondock')) {
+            const narrow = window.matchMedia('(max-width:800px)').matches;
+            panel.style.transform = 'none';
+            if (narrow) {
+              const dockH = Math.ceil(nav.getBoundingClientRect().height);
+              panel.style.left = '.4rem';
+              panel.style.right = '.4rem';
+              panel.style.top = 'auto';
+              panel.style.bottom = (dockH + 8) + 'px';
+              panel.style.width = 'auto';
+              panel.style.maxHeight = Math.max(140, window.innerHeight - dockH - 16) + 'px';
+            } else {
+              const r = nav.getBoundingClientRect();
+              panel.style.left = Math.round(r.right + 8) + 'px';
+              panel.style.right = 'auto';
+              panel.style.top = Math.round(Math.max(8, r.top)) + 'px';
+              panel.style.bottom = 'auto';
+              panel.style.width = 'min(36rem, calc(100vw - ' + Math.round(r.right + 20) + 'px))';
+              panel.style.maxHeight = Math.max(160, window.innerHeight - 24) + 'px';
+            }
+          } else if (nav.classList.contains('unitdock')) {
+            const dockH = Math.ceil(nav.getBoundingClientRect().height);
+            panel.style.bottom = (dockH + 8) + 'px';
+            panel.style.maxHeight = Math.max(140, window.innerHeight - dockH - 16) + 'px';
+          }
+        },
+        close() { panel.hidden = true; wrap.classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); }
+      };
+      openers.push(op);
+      tab.addEventListener('click', () => { if (panel.hidden) op.open(); else op.close(); });
+      closeBtn.addEventListener('click', () => { op.close(); tab.focus(); });
+      wrap.append(tab, panel);
+      return { wrap: wrap, open: () => op.open() };
+    }
+    function goTile(id, label, pic, href, isHere) {
+      const b = h('button', {
+        class: 'us-tile' + (isHere ? ' is-here' : ''), type: 'button', 'data-btn': id,
+        'aria-label': label, 'aria-current': isHere ? 'page' : null
+      },
+        h('span', { class: 'us-tile-ico', 'aria-hidden': 'true' }, h('img', { src: pic, alt: '' })),
+        h('span', { class: 'us-tile-name' }, label));
+      b.addEventListener('click', () => {
+        Snd.stop(); clearTimeout(timer); closeAll(null);
+        if (location.hash !== href) location.hash = href;
+      });
+      return b;
+    }
+    function songsDrop(label, cards, empty) {
+      return tileDrop('songs', label, TILE.songs, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        body.append(cardGrid(cards, empty || 'Songs for this unit will be here.'));
+      });
+    }
+    function gamesDrop(label, cards) {
+      return tileDrop('games', label, TILE.games, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        body.append(cardGrid(cards, 'Games for this unit will be here.'));
+      });
+    }
+    function storyDrop(label, books, seeAll) {
+      return tileDrop('story', label, TILE.books, (body) => {
+        body.append(h('p', { class: 'sidecards-head' }, label));
+        const items = books.map((b) => ({
+          title: b.title,
+          sub: b.lessonLabel || '',
+          pic: b.thumb || TILE.books,
+          href: b.href,
+          label: (b.lessonLabel ? b.lessonLabel + '. ' : '') + b.title + '. Open the story.'
+        }));
+        body.append(cardGrid(items, 'Stories for this unit will be here.'));
+        if (seeAll) body.append(h('a', { class: 'sbnest-all', href: '#/library/u' + T.unit }, seeAll));
+      });
+    }
+    if (onLesson && L) {
+      nav.append(unitBackTile(T));
+      const team = teamHasOwn(L) ? teamWord(L) : '';
+      if (team) {
+        const teamSongs = unitSongCards(u).filter((c) => c.href === base(L) + '/trail/song');
+        if (teamSongs.length) nav.append(songsDrop(team + ' Songs', teamSongs, 'Songs for this team will be here.').wrap);
+        const teamStories = lessonStoryItems(L);
+        if (teamStories.length) nav.append(storyDrop(team + ' Stories', teamStories, 'See all ' + word + ' stories').wrap);
+        const teamGames = lessonGameList(L);
+        if (teamGames.length) nav.append(gamesDrop(team + ' Games', teamGames).wrap);
+      } else {
+        if (hasSong(L)) nav.append(goTile('lesson-song', 'Lesson Song', TILE.songs, base(L) + '/trail/song', here === 'song'));
+        const mine = lessonStoryItems(L);
+        if (mine.length) nav.append(storyDrop('Lesson Story', mine, 'See all ' + word + ' stories').wrap);
+        nav.append(gamesDrop('Lesson Games', lessonGameList(L)).wrap);
+      }
+    } else {
+      nav.append(songsDrop(songsLabel, unitSongCards(u)).wrap);
+      nav.append(storyDrop(storiesLabel, unitStoryList(u, null), 'See all ' + word + ' stories').wrap);
+      nav.append(gamesDrop(gamesLabel, unitGameList(u)).wrap);
+    }
     return nav;
   }
 
@@ -791,6 +1045,18 @@
     return s;
   }
 
+  function materialsLessons(unit) {
+    return lessonsIn(unit).map(function (x) {
+      const t = planTeach(unit, x.key) || {};
+      return {
+        n: x.n,
+        title: x.cardTitle || x.name || ('Lesson ' + x.n),
+        pages: (x.story || []).map(function (pg) { return pg && pg.img; }).filter(Boolean),
+        slides: t.slides || '',
+        more: (t.files || []).map(function (f) { return { label: f.title, href: f.href }; })
+      };
+    });
+  }
   function shell(app, L, o) {
     const T = themeOf(L);
     const scr = IR.newScreen();
@@ -804,7 +1070,8 @@
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex(L))) || null;
     const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: L.unit, unitName: T && T.name, lessonName: L.name }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    const trailLab = isMap ? 'Back to Unit' : IR.backToLabel(T);
+    /* One way back to the unit: this pill. On a stop it returns to the lesson trail. */
+    const trailLab = IR.backToLabel(T);
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
       'aria-label': trailLab
@@ -828,27 +1095,40 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
-    const top = h('div', { class: 'u11t-top' }, titleEl);
-    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
-      const plan = planTeach(L.unit, L.key);
-      /* The map stays compact: Printables only. Slides stay on the unit home. */
-      const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
-      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+    const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereLabel(T, L)), titleEl);
+    if (isMap) {
+      const lab = IR.backToLabel(T);
+      const mapBack = h('button', {
+        class: 'back homebtn pageback gt-mapback', type: 'button', 'aria-label': lab
+      }, icon('back'), h('span', null, lab));
+      mapBack.addEventListener('click', () => go('#/u' + T.unit));
+      top.prepend(mapBack);
     }
+    if (!isMap && o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
+      const plan = planTeach(L.unit, L.key);
+      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(plan)));
+    }
+    /* One Slides & Printables button. The current lesson's files come first, then the rest of the unit. */
+    const onTrail = isMap || /\/trail(\/|$)/.test(location.hash || '');
+    const hubFiles = (planTeach(L.unit, 'hub') || {}).files || [];
+    const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats', L.n, hubFiles) : null;
+    if (materials && isMap) top.append(materials);
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
+    const dock = !isMap && o.side ? sidebar(T, L, o.side) : null;
     screen = h('div', {
-      class: 'screen u11trail gtrail gt-u' + T.unit + (isMap || o.side ? ' gt-hasside' : '') + (showNext ? ' u11t-preview' : ''),
+      class: 'screen u11trail gtrail gt-u' + T.unit + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
-    }, isMap || o.side ? sidebar(T, L, o.side || 'trail') : null, main);
+    }, dock, main);
     if (Snd.hideFallback) Snd.hideFallback();
+    if (materials && !isMap) screen.append(materials);
     app.append(screen);
     if (IR.fitStage && !isMap) {
       const fit = () => { if (scr.ok()) IR.fitStage(stage); };
@@ -1183,7 +1463,6 @@
       const at = wide() ? sc.wide : sc.phone;
       board.append(h('img', { class: 'gt-scenery' + (sc.sway ? ' gt-sway' : '') + (sc.idle ? ' gt-idle' : ''), src: sc.src, alt: sc.alt || '', style: 'left:' + at[0] + '%;top:' + at[1] + '%;width:' + at[2] + '%' }));
     });
-    board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
       const done = hasStop(L, gems, i);
@@ -1219,7 +1498,10 @@
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
     const nowText = here >= STOPS.length ? 'Ring the ' + bellOne(T) + '.' : (here + 1) + '. ' + stopName(L, here);
-    view.stage.append(h('div', { class: 'u11t-mapwrap' }, pouch, board, h('p', { class: 'gt-nowline' }, nowText)));
+    const title = view.screen.querySelector('.acttitle');
+    const cluster = h('div', { class: 'gt-maptitle' });
+    if (title) { title.replaceWith(cluster); cluster.append(title, pouch); }
+    view.stage.append(h('div', { class: 'u11t-mapwrap' }, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr, null, T);
     const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
@@ -3731,38 +4013,18 @@
     b.addEventListener('click', () => { Snd.stop(); location.hash = '#/u' + L.unit; });
     return b;
   }
-  /* ---------- Practice tab: the games that were already built ---------- */
+  /* The Practice list (one game plus a More games link) is gone. Deep links land on the unit page. */
   function practice(app, L) {
-    const T = themeOf(L);
-    IR.newScreen();
-    const steps = (IR.u123SkillSteps ? IR.u123SkillSteps() : []).filter((x) => x.key === L.key)[0];
-    let games = steps ? steps.steps.filter((s) => s.group === 'activities').map((s) => ({ id: s.id, title: s.title, href: base(L) + '/practice/' + s.id, min: 3 })) : [];
-    /* Unit 4: the games already built for ng (#/lesson/N) and nk (#/nk/id) stay here. */
-    if (L.key === 'u41') games = (IR.LESSONS || []).map((x, n) => ({ id: x.id, title: x.title, href: '#/lesson/' + (n + 1), min: 3 })).filter((x) => x.id !== 'intro' && x.id !== 'listen');
-    if (L.practice) games = L.practice.map((x) => ({ id: x.id, title: x.title, href: x.href, min: x.min || 3 }));
-    if (L.key === 'u42') games = ((IR.nk && IR.nk.steps) || []).filter((x) => x.group === 'activities' || x.group === 'extra').map((x) => ({ id: x.id, title: x.title, href: '#/nk/' + x.id, min: 3 }));
-    const tabs = h('div', { class: 'gt-lessontabs' });
-    (L.unit === 0 ? [] : lessonsIn(L.unit)).forEach((x) => {
-      const b = h('button', { class: 'gt-ltab' + (x.key === L.key ? ' is-here' : ''), type: 'button' }, 'Lesson ' + IR.kidLesson(x.n) + ' \u00b7 ' + x.name);
-      b.addEventListener('click', () => { location.hash = base(x) + '/practice'; });
-      tabs.append(b);
-    });
-    const screen = h('div', { class: 'screen u11trail gtrail gt-practice gt-hasside gt-u' + T.unit, style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft },
-      sidebar(T, L, 'practice'),
-      h('div', { class: 'gt-main gt-scroll' },
-        h('div', { class: 'gt-practop' }, unitBackPill(L), unitBadge(T, true), h('h1', null, 'Practice'), h('p', null, 'Extra games for this lesson. Play any time.')),
-        tabs,
-        h('div', { class: 'unitA stepage gt-modebar' }, IR.modeBar ? IR.modeBar({ lesson: false, games: games }) : null)));
-    app.append(screen);
+    location.replace('#/u' + (L && L.unit != null ? L.unit : ''));
   }
 
   /* ---------- library rows for these stories ---------- */
   function books() {
     const done = readsDone();
-    return PACK.lessons.filter((L) => THEMES[L.unit] && L.unit !== 0 && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
+    return PACK.lessons.filter((L) => THEMES[L.unit] && L.key !== 'u11' && L.story && L.story.length).map((L) => ({
       id: L.key, title: L.storyTitle, thumb: L.story[0].img, blurb: L.story[0].text, unit: L.unit,
       lessonKey: L.key, lessonName: L.name, lessonN: L.n,
-      lessonLabel: 'Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name,
+      lessonLabel: L.unit === 0 ? (L.name || 'Foundations') : ('Lesson ' + IR.kidLesson(L.n) + ' \u00b7 ' + L.name),
       href: base(L) + '/story', read: !!done[L.key]
     }));
   }
@@ -3851,7 +4113,8 @@
         href: '#/u' + u + '/' + L.key,
         pages: (L.story || []).map((pg) => pg.img).filter(Boolean),
         done: gemsOf(L).length, total: GEMS.length,
-        slides: (plan(L.key) || {}).slides || ''
+        slides: (plan(L.key) || {}).slides || '',
+        more: ((plan(L.key) || {}).files || []).map((f) => ({ label: f.title, href: f.href }))
       })),
       review: u === 4 ? '#/review3' : (pk && pk.review) || '#/u' + u + '/review',
       library: '#/library/u' + u,
@@ -3861,6 +4124,11 @@
     };
     /* IR-35 Foundations: the pack builds its own cards (seven teams) and sets the Slides and Printables lists. */
     if (pk && pk.landing) pk.landing(cfg, { gemsOf: gemsOf, lessonOf: lessonOf, total: GEMS.length, soundOff: () => !!(IR.foundationsSoundOff && IR.foundationsSoundOff()) });
+    (cfg.lessons || []).forEach((L) => {
+      const t = plan(L.key) || {};
+      if (!L.slides && t.slides) L.slides = t.slides;
+      if (!L.more || !L.more.length) L.more = (t.files || []).map((f) => ({ label: f.title, href: f.href }));
+    });
     IR.unitLanding(app, cfg);
   }
   function unit4Hub(app) { unitLandingFor(app, 4); }
@@ -3960,12 +4228,13 @@
       if (rest === 'story') { readStory(app, L, L.unit === 0 ? '#/u0' : '#/library/u' + L.unit); return; }
       if (rest === 'practice') { practice(app, L); return; }
       const pm = /^practice\/([a-z]+)$/.exec(rest);
+      const unitHome = '#/u' + L.unit;
       if (pm && PLAY[pm[1]]) {
-        const back = () => { Snd.stop(); location.hash = base(L) + '/practice'; };
+        const back = () => { Snd.stop(); location.hash = unitHome; };
         PLAY[pm[1]]({ app: app, L: L, si: -1, next: back, prev: back });
         return;
       }
-      if (pm && IR.u123Step) { if (!IR.u123Step(app, L, pm[1], base(L) + '/practice')) practice(app, L); return; }
+      if (pm && IR.u123Step) { if (!IR.u123Step(app, L, pm[1], unitHome)) practice(app, L); return; }
       const t = rest.replace(/^trail\/?/, '');
       if (!t) { map(app, L); return; }
       if (ext(L)) { map(app, L); return; }
@@ -3993,6 +4262,8 @@
     endExt(app, key) { const L = lessonOf(key); if (L) endPrize(app, L); },
     cheer(screen) { cheerBuddy(screen); },
     sidebar(unit, key, here) { const L = key ? lessonOf(key) : null; return THEMES[unit] ? sidebar(THEMES[unit], L, here) : null; },
+    placeLabel(unit, key) { const T = THEMES[unit]; return T ? whereLabel(T, key ? lessonOf(key) : null) : ''; },
+    unitGameList: unitGameList,
     books: books,
     spoken: spoken,
     sentPic: sentPic,

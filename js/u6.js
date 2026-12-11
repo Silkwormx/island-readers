@@ -638,7 +638,8 @@
     const L = PACK.lessons.filter((x) => x.key === lesson[1])[0];
     if (!L) return false;
     const rest = lesson[2] || '';
-    if (!rest || rest === 'more') { lessonMenu(app, L); return true; }
+    if (rest === 'more') { location.replace('#/u6'); return true; }
+    if (!rest) { lessonMenu(app, L); return true; }
     if (rest === 'result') { resultPage(app, L); return true; }
     const STEPS = stepsFor(L);
     const i = STEPS.findIndex((s) => s.id === rest);
