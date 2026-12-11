@@ -538,9 +538,8 @@
     const kit = 'materials/unit6/Lesson' + n + (which === 'u62' ? '_ed' : '');
     files.push(
       { title: 'Slides (print)', href: 'materials/unit6/Lesson' + n + '_Slides.pdf' },
-      { title: 'Teacher notes', href: kit + '_Teacher_Notes.pdf' },
-      { title: 'Teacher guide', href: kit + '_Teacher_Guide.pdf' },
-      { title: 'Independent practice (3 days)', href: kit + '_Independent_Practice.pdf' },
+      { title: 'Teacher guide (lesson plan and slide tips)', href: kit + '_Teacher_Guide.pdf' },
+      { title: 'Worksheets (3 days)', href: kit + '_Independent_Practice.pdf' },
       { title: 'Tests', href: kit + '_Assessments.pdf' }
     );
     return {

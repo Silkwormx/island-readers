@@ -572,9 +572,8 @@
     }
     const kit = dir + 'Lesson' + L.n + '_';   /* teacher kit: notes, guide, practice, tests (after the slideshow) */
     files.unshift(
-      { title: 'Teacher notes (print and follow along)', href: kit + 'Teacher_Notes.pdf' },
-      { title: 'Teacher guide', href: kit + 'Teacher_Guide.pdf' },
-      { title: 'Independent practice (3 days)', href: kit + 'Independent_Practice.pdf' },
+      { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
+      { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
       { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' });
     files.push({ title: 'Word List', href: dir + 'Lesson' + L.n + '_WordList.pdf' });
     return {

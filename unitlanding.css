@@ -400,14 +400,25 @@
   background:#2F6B5E;color:#FFFDF8;border:2.5px solid #2F6B5E;text-decoration:none;text-align:center;
   font:700 1.1rem/1.15 Andika,sans-serif;letter-spacing:.02em;min-height:44px;box-sizing:border-box
 }
-.ul-slidegrid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin:.35rem .25rem 0}
+.ul-slidegrid{display:grid;grid-template-columns:1fr;gap:.3rem;margin:.35rem .25rem 0}
+.ul-slidegrid.tiles{grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem .3rem .2rem}
+.ul-slidegrid.tiles .ul-slidelink{min-height:62px;padding:.45rem .3rem;gap:3px;border-radius:.75rem}
+.ul-slidegrid.tiles .ul-slidelink b{font-size:.95rem}
+.ul-slidegrid.tiles .ul-slidelink small{font-size:.7rem}
+.ul-slidetile-main{background:#2F6B5E!important;border-color:#2F6B5E!important;color:#FFFDF8!important}
+.ul-slidetile-main small{color:#EAF6F1!important}
+.ul-slidecard{padding:.45rem .45rem .5rem!important}
+.ul-slidecard-name{margin:.45rem 0 .1rem!important}
 .ul-slidelink{
-  display:flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:.2rem .35rem;border-radius:.6rem;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;margin:0;padding:.25rem .3rem;border-radius:.6rem;box-sizing:border-box;
   background:#D9EFE6;color:#2B2540;border:2px solid #2F6B5E;text-decoration:none;
-  font:700 .85rem/1.15 Andika,sans-serif;white-space:normal
+  font:700 .85rem/1.15 Andika,sans-serif;white-space:normal;text-align:center
 }
+.ul-slidelink b{font-weight:700;font-size:.92rem;line-height:1.15;white-space:nowrap}
+.ul-slidelink small{font-weight:400;font-size:.72rem;line-height:1.15;color:#4A635B;white-space:nowrap}
+.ul-slidecard.compact .ul-slidelink{min-height:46px}
 .ul-slidepdf{
-  display:block;margin:.3rem .35rem .1rem;padding:0;background:none;border:0;box-shadow:none;
+  display:block;margin:.55rem .35rem .15rem;padding:0;background:none;border:0;box-shadow:none;
   color:#2F6B5E;font:400 .78rem/1.2 Andika,sans-serif;text-align:center;text-decoration:underline
 }
 .ul-slidetoggle{

@@ -4,13 +4,13 @@
   python3 tools/build_kits_manifest.py
 
 The app's "Slides & Printables" button reads this and shows only files that exist. Scans materials/unit*/ for
-Lesson<N.M>_Slides.pdf, Lesson<N.M>[_tag]_Teacher_Notes.pdf, _Teacher_Guide.pdf, _Independent_Practice.pdf, _Assessments.pdf,
+Lesson<N.M>_Slides.pdf, Lesson<N.M>[_tag]_Teacher_Guide.pdf (the guide now includes the thumbnail Teacher Notes), _Independent_Practice.pdf, _Assessments.pdf,
 plus the slide folder (materials/unitN/slides/u<NM>/manifest.json) the in-app slideshow plays. Run it after building a kit.
 """
 import glob, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = [('slides', 'Slideshow', r'_Slides\.pdf$'), ('notes', 'Teacher Notes', r'_Teacher_Notes\.pdf$'), ('guide', 'Teacher Guide', r'_Teacher_Guide\.pdf$'),
-         ('practice', 'Independent Practice (3 days)', r'_Independent_Practice\.pdf$'), ('tests', 'Assessments: pretest, midpoint, end of unit', r'_Assessments\.pdf$')]
+KINDS = [('slides', 'Slideshow', r'_Slides\.pdf$'), ('guide', 'Teacher Guide (lesson plan and slide tips)', r'_Teacher_Guide\.pdf$'),
+         ('practice', 'Worksheets (3 days)', r'_Independent_Practice\.pdf$'), ('tests', 'Assessments: pretest, midpoint, end of unit', r'_Assessments\.pdf$')]
 def main():
     lessons = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'materials', 'unit*', 'Lesson*.pdf'))):
@@ -25,7 +25,7 @@ def main():
     out = []
     for key, L in sorted(lessons.items(), key=lambda kv: (kv[1]['unit'], int(kv[1]['lesson'].split('.')[1]))):
         kinds = {x['kind'] for x in L['files']}
-        if not ({'notes', 'guide', 'practice', 'tests'} & kinds): continue   # only lessons with a teacher kit
+        if not ({'guide', 'practice', 'tests'} & kinds): continue   # only lessons with a teacher kit
         L['files'].sort(key=lambda x: [k for k, _, _ in KINDS].index(x['kind']))
         sd = 'materials/unit%d/slides/%s/manifest.json' % (L['unit'], key)
         if os.path.exists(os.path.join(ROOT, sd)): L['slideshow'] = '#/teachers/slides/' + key

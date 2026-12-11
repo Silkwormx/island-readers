@@ -10,32 +10,26 @@
     'materials/unit1/Lesson1.1_Independent_Practice.pdf',
     'materials/unit1/Lesson1.1_Slides.pdf',
     'materials/unit1/Lesson1.1_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.1_Teacher_Notes.pdf',
     'materials/unit1/Lesson1.2_Assessments.pdf',
     'materials/unit1/Lesson1.2_Independent_Practice.pdf',
     'materials/unit1/Lesson1.2_Slides.pdf',
     'materials/unit1/Lesson1.2_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.2_Teacher_Notes.pdf',
     'materials/unit1/Lesson1.3_Assessments.pdf',
     'materials/unit1/Lesson1.3_Independent_Practice.pdf',
     'materials/unit1/Lesson1.3_Slides.pdf',
     'materials/unit1/Lesson1.3_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.3_Teacher_Notes.pdf',
     'materials/unit1/Lesson1.4_Assessments.pdf',
     'materials/unit1/Lesson1.4_Independent_Practice.pdf',
     'materials/unit1/Lesson1.4_Slides.pdf',
     'materials/unit1/Lesson1.4_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.4_Teacher_Notes.pdf',
     'materials/unit10/Lesson10.1_Assessments.pdf',
     'materials/unit10/Lesson10.1_Independent_Practice.pdf',
     'materials/unit10/Lesson10.1_Slides.pdf',
     'materials/unit10/Lesson10.1_Teacher_Guide.pdf',
-    'materials/unit10/Lesson10.1_Teacher_Notes.pdf',
     'materials/unit10/Lesson10.2_Assessments.pdf',
     'materials/unit10/Lesson10.2_Independent_Practice.pdf',
     'materials/unit10/Lesson10.2_Slides.pdf',
     'materials/unit10/Lesson10.2_Teacher_Guide.pdf',
-    'materials/unit10/Lesson10.2_Teacher_Notes.pdf',
     'materials/unit11/Lesson11.1_Slides.pdf',
     'materials/unit11/Lesson11.2_Slides.pdf',
     'materials/unit12/Lesson12.1_Slides.pdf',
@@ -62,22 +56,18 @@
     'materials/unit2/Lesson2.1_Independent_Practice.pdf',
     'materials/unit2/Lesson2.1_Slides.pdf',
     'materials/unit2/Lesson2.1_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.1_Teacher_Notes.pdf',
     'materials/unit2/Lesson2.2_Assessments.pdf',
     'materials/unit2/Lesson2.2_Independent_Practice.pdf',
     'materials/unit2/Lesson2.2_Slides.pdf',
     'materials/unit2/Lesson2.2_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.2_Teacher_Notes.pdf',
     'materials/unit2/Lesson2.3_Assessments.pdf',
     'materials/unit2/Lesson2.3_Independent_Practice.pdf',
     'materials/unit2/Lesson2.3_Slides.pdf',
     'materials/unit2/Lesson2.3_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.3_Teacher_Notes.pdf',
     'materials/unit2/Lesson2.4_Assessments.pdf',
     'materials/unit2/Lesson2.4_Independent_Practice.pdf',
     'materials/unit2/Lesson2.4_Slides.pdf',
     'materials/unit2/Lesson2.4_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.4_Teacher_Notes.pdf',
     'materials/unit20/Lesson20.1_Slides.pdf',
     'materials/unit20/Lesson20.2_Slides.pdf',
     'materials/unit20/Lesson20.3_Slides.pdf',
@@ -90,77 +80,62 @@
     'materials/unit3/Lesson3.1_Independent_Practice.pdf',
     'materials/unit3/Lesson3.1_Slides.pdf',
     'materials/unit3/Lesson3.1_Teacher_Guide.pdf',
-    'materials/unit3/Lesson3.1_Teacher_Notes.pdf',
     'materials/unit3/Lesson3.2_Assessments.pdf',
     'materials/unit3/Lesson3.2_Independent_Practice.pdf',
     'materials/unit3/Lesson3.2_Slides.pdf',
     'materials/unit3/Lesson3.2_Teacher_Guide.pdf',
-    'materials/unit3/Lesson3.2_Teacher_Notes.pdf',
     'materials/unit6/Lesson6.1_Assessments.pdf',
     'materials/unit6/Lesson6.1_Independent_Practice.pdf',
     'materials/unit6/Lesson6.1_Slides.pdf',
     'materials/unit6/Lesson6.1_Teacher_Guide.pdf',
-    'materials/unit6/Lesson6.1_Teacher_Notes.pdf',
     'materials/unit6/Lesson6.2_Slides.pdf',
     'materials/unit6/Lesson6.2_ed_Assessments.pdf',
     'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf',
     'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf',
-    'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf',
     'materials/unit6/Lesson6.3_Assessments.pdf',
     'materials/unit6/Lesson6.3_Independent_Practice.pdf',
     'materials/unit6/Lesson6.3_Slides.pdf',
     'materials/unit6/Lesson6.3_Teacher_Guide.pdf',
-    'materials/unit6/Lesson6.3_Teacher_Notes.pdf',
     'materials/unit7/Lesson7.1_Assessments.pdf',
     'materials/unit7/Lesson7.1_Independent_Practice.pdf',
     'materials/unit7/Lesson7.1_Slides.pdf',
     'materials/unit7/Lesson7.1_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.1_Teacher_Notes.pdf',
     'materials/unit7/Lesson7.2_Assessments.pdf',
     'materials/unit7/Lesson7.2_Independent_Practice.pdf',
     'materials/unit7/Lesson7.2_Slides.pdf',
     'materials/unit7/Lesson7.2_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.2_Teacher_Notes.pdf',
     'materials/unit7/Lesson7.3_Assessments.pdf',
     'materials/unit7/Lesson7.3_Independent_Practice.pdf',
     'materials/unit7/Lesson7.3_Slides.pdf',
     'materials/unit7/Lesson7.3_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.3_Teacher_Notes.pdf',
     'materials/unit8/Lesson8.1_Assessments.pdf',
     'materials/unit8/Lesson8.1_Independent_Practice.pdf',
     'materials/unit8/Lesson8.1_Slides.pdf',
     'materials/unit8/Lesson8.1_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.1_Teacher_Notes.pdf',
     'materials/unit8/Lesson8.2_Assessments.pdf',
     'materials/unit8/Lesson8.2_Independent_Practice.pdf',
     'materials/unit8/Lesson8.2_Slides.pdf',
     'materials/unit8/Lesson8.2_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.2_Teacher_Notes.pdf',
     'materials/unit8/Lesson8.3_Assessments.pdf',
     'materials/unit8/Lesson8.3_Independent_Practice.pdf',
     'materials/unit8/Lesson8.3_Slides.pdf',
     'materials/unit8/Lesson8.3_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.3_Teacher_Notes.pdf',
     'materials/unit9/Lesson9.1_Assessments.pdf',
     'materials/unit9/Lesson9.1_Independent_Practice.pdf',
     'materials/unit9/Lesson9.1_Slides.pdf',
     'materials/unit9/Lesson9.1_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.1_Teacher_Notes.pdf',
     'materials/unit9/Lesson9.2_Assessments.pdf',
     'materials/unit9/Lesson9.2_Independent_Practice.pdf',
     'materials/unit9/Lesson9.2_Slides.pdf',
     'materials/unit9/Lesson9.2_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.2_Teacher_Notes.pdf',
     'materials/unit9/Lesson9.3_Assessments.pdf',
     'materials/unit9/Lesson9.3_Independent_Practice.pdf',
     'materials/unit9/Lesson9.3_Slides.pdf',
     'materials/unit9/Lesson9.3_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.3_Teacher_Notes.pdf',
     'materials/unit9/Lesson9.4_Assessments.pdf',
     'materials/unit9/Lesson9.4_Independent_Practice.pdf',
     'materials/unit9/Lesson9.4_Slides.pdf',
     'materials/unit9/Lesson9.4_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.4_Teacher_Notes.pdf'
   ];
   const HAVE = {};
   LIST.forEach(function (p) { HAVE[p] = 1; });
@@ -324,11 +299,16 @@
         'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
       }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
       const panel = h('div', { class: 'ul-slidepop', hidden: '' });
-      /* One calm card: a short picture, the lesson name, one big Slideshow button, a 2x2 grid
-         (Notes, Practice, Guide, Tests) and a small Print slides link. Only the current lesson shows;
+      /* One calm card: a short picture, the lesson name, a 2x2 grid of tiles and a small Print slides link. Only the current lesson shows;
          the other lessons of the unit sit behind one small "Other lessons" toggle. */
-      const SHORT = { 'Teacher Notes': 'Notes', 'Independent Practice': 'Practice', 'Teacher Guide': 'Guide', 'Assessments': 'Tests' };
-      const GRID = ['Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments'];
+      /* Bold name plus a small second line, so each tile says what it opens. */
+      const SHORT = {
+        'Slideshow': ['Slideshow', 'teach on screen'],
+        'Teacher Guide': ['Teacher Guide', 'lesson plan + slide tips'],
+        'Independent Practice': ['Worksheets', '3 days of pages'],
+        'Assessments': ['Tests & Tracker', 'pretest, midpoint, end']
+      };
+      const GRID = ['Teacher Guide', 'Independent Practice', 'Assessments'];
       function openLink(cls, f, d, text) {
         const external = String(f.href).charAt(0) !== '#';
         const link = h('a', {
@@ -348,16 +328,31 @@
         if (d.pic && !compact) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
         card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
         const kit = d.files.some(function (f) { return GRID.indexOf(f.label) >= 0; });
-        const main = d.files.filter(function (f) { return f.label === 'Slideshow'; })[0] || (kit ? null : d.files[0]);
-        if (main) card.append(openLink('ul-slidemain', main, d, main.label === 'Slideshow' ? 'Slideshow' : main.label));
-        const grid = d.files.filter(function (f) {
-          if (f === main) return false;
-          return kit ? GRID.indexOf(f.label) >= 0 : true;
-        });
-        if (grid.length) {
-          const g = h('div', { class: 'ul-slidegrid' });
-          grid.forEach(function (f) { g.append(openLink('ul-slidelink', f, d, SHORT[f.label] || f.label)); });
+        const show = d.files.filter(function (f) { return f.label === 'Slideshow'; })[0];
+        if (kit) {
+          /* 2x2 grid of four equal tiles: Slideshow (opens the in-app slideshow), Teacher Guide, Worksheets, Tests and Tracker. */
+          const grid = d.files.filter(function (f) { return GRID.indexOf(f.label) >= 0; });
+          grid.sort(function (x, y) { return GRID.indexOf(x.label) - GRID.indexOf(y.label); });
+          if (show) grid.unshift(show);
+          const g = h('div', { class: 'ul-slidegrid tiles' });
+          grid.forEach(function (f) {
+            const pair = SHORT[f.label];
+            const link = openLink('ul-slidelink' + (f.label === 'Slideshow' ? ' ul-slidetile-main' : ''), f, d, '');
+            if (pair) link.append(h('b', null, pair[0]), h('small', null, pair[1]));
+            else link.textContent = f.label;
+            link.setAttribute('aria-label', d.title + '. ' + (pair ? pair[0] + ', ' + pair[1] : f.label) + '.');
+            g.append(link);
+          });
           card.append(g);
+        } else {
+          const main = show || d.files[0];
+          if (main) card.append(openLink('ul-slidemain', main, d, main.label === 'Slideshow' ? 'Slideshow' : main.label));
+          const grid = d.files.filter(function (f) { return f !== main; });
+          if (grid.length) {
+            const g = h('div', { class: 'ul-slidegrid' });
+            grid.forEach(function (f) { g.append(openLink('ul-slidelink', f, d, f.label)); });
+            card.append(g);
+          }
         }
         if (d.pdf) {
           card.append(h('a', {
