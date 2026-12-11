@@ -111,7 +111,7 @@ def make_kit(key):
       dict(day=2, focus=CF['learn'][1], pages=[
         [dict(type='circle', dir='Circle the word that matches the picture.', example=cyc(circ, 3), items=[cyc(circ, 4), cyc(circ, 5)]),
          dict(type='build2', dir='Put the parts together. Write the word.', example=builds[0], items=builds[1:4])],
-        [dict(type='which', dir=LD['whichLabel'] + ' Circle it.', example=whichs[0], items=whichs[1:3]),
+        [dict(type='which', dir=LD['whichLabel'].replace('Tap the', 'Find the').replace('Listen to the end.', 'Look at the end.') + ' Circle it.', example=whichs[0], items=whichs[1:3]),
          dict(type='pick', dir='Circle the sentence that matches the picture.', example=('story%d' % (sh[0] + 1), stext[sh[0]], stext[sh[1]]), items=[('story%d' % (sh[2] + 1), stext[sh[2]], stext[sh[3]])])]]),
       dict(day=3, focus=CF['learn'][2], pages=[
         [dict(type='read', dir='Read the story two times.', title=LD['storyTitle'], pics=['story1', 'story6'], text=stext)],
