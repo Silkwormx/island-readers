@@ -30,8 +30,8 @@ function textsAndSay(src) {
   return items;
 }
 
-test('service worker cache is ir-20261215v1', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261215v1'/);
+test('service worker cache is ir-20261216a2', () => {
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261216a2'/);
 });
 
 test('gem trail meet items name sayWords and do not rush a list in the teaching line', () => {
