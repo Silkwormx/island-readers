@@ -11,7 +11,7 @@ VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
 # Lines the voice says differently from the text (bell endings name letter teams as letters).
 SAYAS = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js'), '--sayas'], cwd=ROOT))
-DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|this is the letter|this is big|let\'s read|big |little |this is |foundations|open|lips|teeth|make|lift|push|top teeth|meet|tongue up|smile and|smile a|put your tongue|click the back|round your lips|back of your tongue|top teeth|think about|tongue taps|round mouth|round lips|small smile|smile(?=\.)|click, then|lips out|smile, |press the green|pick the picture|tap the ending|tap the letter|tap the letters|finish the sentence|your turn|now this one|next one|you try|green or red|tap the missing)\b|\?|change one sound|tap start', re.I)
+DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|listen|this is the letter|this is big|let\'s read|big |little |this is |foundations|open|lips|teeth|make|lift|push|top teeth|meet|tongue up|smile and|smile a|put your tongue|click the back|round your lips|back of your tongue|top teeth|think about|tongue taps|round mouth|round lips|small smile|smile(?=\.)|click, then|lips out|smile, |press the green|pick the picture|tap the ending|tap the letter|tap the letters|finish the sentence|your turn|now this one|next one|you try|green or red|tap the missing)\b|\?|change one sound|tap start', re.I)
 
 def key(t):
     t = re.sub(r'[^a-z\s]', ' ', t.lower())

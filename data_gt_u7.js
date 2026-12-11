@@ -69,7 +69,7 @@
       heart: [{ w: 'one' }, { w: 'two' }],
       newWords: ['sandcrab', 'sandcrabs', 'eggshells'],
       pics: pickPics(['sunset', 'bathtub', 'hotdog', 'sandbox', 'backpack', 'laptop', 'cobweb', 'catfish', 'eggshell']),
-      practice: [{ id: 'old71', title: 'More compound word games', href: '#/u7/u71/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u71' }],
       story: story('u71', [
         'Zip and Frill dig in the sandbox at sunset.', 'Zip digs up one big egg. Frill digs up two!', 'Crack! The eggshells split. Up pop the sandcrabs.',
         'The sandcrabs run uphill to the hilltop.', 'Zip and Frill run uphill, but the sandcrabs are fast.', 'At the hilltop, the sandcrabs hop into a backpack. It is Zip\u2019s backpack!'
@@ -131,7 +131,7 @@
       heart: [{ w: 'come' }, { w: 'some' }],
       newWords: [],
       pics: pickPics(['napkin', 'rabbit', 'kitten', 'muffin', 'magnet', 'basket', 'helmet', 'picnic', 'cactus']),
-      practice: [{ id: 'old72', title: 'More closed syllable games', href: '#/u7/u72/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u72' }],
       story: story('u72', [
         'Frill sets a picnic basket on a rug. In it is a big muffin.', 'A rabbit in a black mask hides by a cactus. It has a plan.', 'The rabbit tosses a nut at a log. Thunk! Frill spins to the log.',
         'In a flash, the rabbit grabs the muffin and dashes to the cactus.', 'But the muffin drips jam on the sand. Frill can track the drips.', 'At the cactus, the rabbit has jam on its chin. \u201cCome and get some,\u201d it grins, and it hands Frill a big bit.'
@@ -140,30 +140,33 @@
     {
       key: 'u73', n: '7.3', unit: 7, name: 'Open and closed', cardTitle: 'Open and closed',
       storyTitle: 'Bo the Robot', blurb: 'UFLI open syllables: the vowel says its name.',
-      routine: { songName: 'Sing and hear open and closed', swap: { chain: 'yesno' }, names: { yesno: 'Open or not?' } },
+      routine: { songName: 'Sing and hear open and closed', swap: { chain: 'picmatch' }, names: { picmatch: 'Pick the picture' } },
       stopNames: { meet: 'Meet open syllables' },
       focus: [], focusKind: 'syllable', syl: SYL, vowels: 'aeiou', label: 'open', keyword: 'robot',
       meet: [
-        { who: 'zip', audio: 'u7g_p_u73_m1', word: 'go', chips: ['go', 'no', 'so', 'got'],
-          sayWords: ['go', 'no', 'so', 'got'],
+        { who: 'zip', audio: 'u7g_p_u73_m1', word: 'go', chips: ['go', 'got'],
+          sayWords: ['go', 'got'],
+          pic: 'img/u7pics/robot.webp', picAlt: 'robot',
           cap: 'Open: the vowel says its name.',
-          text: 'Go ends with a vowel, so the door is open. The o says its name. Got ends with a t, so the door is shut and the o is short.', sounds: [] },
+          text: 'Go ends with a vowel, so the door is open. The o says its name. Got ends with a t, so the door is shut and the o is short.',
+          try: { prompt: 'Tap the word that is closed, like got.', answer: 'got', choices: ['go', 'got'] } },
         { who: 'frill', audio: 'u7g_p_u73_m2', big: 'ro|bot', mouth: CHIN, chips: ['robot', 'pilot', 'tulip', 'bacon'],
           sayWords: ['robot', 'pilot', 'tulip', 'bacon'],
           cap: 'ro + bot. Open, then closed.',
-          text: 'Hand under your chin. Say robot. The first part is open, so the o says its name. The second part is closed. Say the words with me.' },
+          text: 'Hand under your chin. Say robot. The first part is open, so the o says its name. The second part is closed. Say the words with me.',
+          try: { prompt: 'Tap the word that starts like go.', answer: 'robot', choices: ['robot', 'tulip', 'bacon'] } },
         { who: 'zip', audio: 'u7g_p_u73_m3', word: 'me', chips: ['me', 'he', 'we', 'she'],
           sayWords: ['me', 'he', 'we', 'she'],
           cap: 'An e at the end says its name too.',
-          text: 'Each word is open, so the e says its name. Read them with me.' }
+          text: 'Each word is open, so the e says its name. Read them with me.',
+          try: { prompt: 'Tap the word that is open, like me.', answer: 'me', choices: ['me', 'met'] } }
       ],
       pa: [
-        { type: 'yesno', title: 'Hear the name', label: '/\u014d/', pre: 'Do you hear ', post: '?',
-          line: 'Does the o say its name, like in go?',
-          items: [{ word: 'go', answer: 'yes' }, { word: 'hot', answer: 'no' }, { word: 'no', answer: 'yes' }, { word: 'got', answer: 'no' }, { word: 'so', answer: 'yes' }, { word: 'pot', answer: 'no' }] },
-        { type: 'beats', title: 'Count the parts', prompt: 'How many parts?', line: 'How many parts do you hear?', counts: [1, 2],
-          pics: pickPics(['robot', 'pilot', 'tulip', 'hotel']),
-          items: [{ word: 'robot', n: 2 }, { word: 'go', n: 1 }, { word: 'pilot', n: 2 }, { word: 'me', n: 1 }, { word: 'tulip', n: 2 }, { word: 'hotel', n: 2 }] }
+        { type: 'beats', title: 'One part or two parts', prompt: 'One part or two parts?', line: 'Hear the word. Tap 1 part or 2 parts.', noun: 'part', keepOrder: true, counts: [1, 2],
+          items: [{ word: 'go', n: 1 }, { word: 'me', n: 1 }, { word: 'robot', n: 2 }, { word: 'no', n: 1 }, { word: 'tulip', n: 2 }, { word: 'hotel', n: 2 }] },
+        { type: 'yesno', title: 'Long o or short o', label: '/\u014d/', lengthVowel: 'o', keepOrder: true,
+          line: 'Hear the word. Tap long o or short o.',
+          items: [{ word: 'go', answer: 'yes' }, { word: 'pot', answer: 'no' }, { word: 'no', answer: 'yes' }, { word: 'hot', answer: 'no' }, { word: 'so', answer: 'yes' }, { word: 'got', answer: 'no' }] }
       ],
       hear: [
         { word: 'go', choices: ['go', 'got', 'gap'] }, { word: 'me', choices: ['me', 'met', 'men'] },
@@ -178,15 +181,25 @@
         { word: 'hotel', a: 'ho', b: 'tel', altA: 'ba', altB: 'con' }
       ],
       chains: [],
-      bins: [{ id: 'open', label: 'Open' }, { id: 'closed', label: 'Closed' }],
+      bins: [{ id: 'open', label: 'Open', cue: 'like go' }, { id: 'closed', label: 'Closed', cue: 'like got' }],
       sortPrompt: 'Read the word. Is the first part open or closed?',
+      sortKeep: true,
       sort: [{ word: 'go', bin: 'open' }, { word: 'got', bin: 'closed' }, { word: 'me', bin: 'open' }, { word: 'met', bin: 'closed' }, { word: 'robot', bin: 'open' }, { word: 'rocket', bin: 'closed' }, { word: 'tulip', bin: 'open' }, { word: 'tablet', bin: 'closed' }],
+      choiceWords: ['robot', 'pilot', 'tulip', 'bacon', 'hotel', 'lemon', 'menu', 'zero'],
+      picsList: ['robot', 'tulip', 'bacon', 'lemon', 'hotel', 'pilot'],
+      picmatch: [
+        { answer: 'robot', choices: ['robot', 'tulip', 'lemon'] },
+        { answer: 'tulip', choices: ['tulip', 'bacon', 'hotel'] },
+        { answer: 'bacon', choices: ['bacon', 'lemon', 'robot'] },
+        { answer: 'lemon', choices: ['lemon', 'hotel', 'pilot'] },
+        { answer: 'hotel', choices: ['hotel', 'robot', 'tulip'] }
+      ],
       fishLabel: 'is open', fishYes: ['go', 'no', 'so', 'me', 'he', 'we'], fishNo: ['got', 'not', 'hot', 'met', 'men', 'wet'],
       sentences: [sent('Zip made a robot.'), sent('The robot is a pilot.'), sent('We had bacon at the hotel.'), sent('He has many tulips.')],
       heart: [{ w: 'many' }, { w: 'any' }],
       newWords: ['Bo'],
       pics: pickPics(['robot', 'pilot', 'tulip', 'bacon', 'zero', 'hotel', 'menu', 'raven', 'lemon']),
-      practice: [{ id: 'old73', title: 'More open and closed games', href: '#/u7/u73/more' }],
+      practice: [{ id: 'games', title: 'Lesson games', href: '#/u7/u73' }],
       story: story('u73', [
         'Zip made a robot. Its name is Bo.', 'Bo is a pilot. Bo has a big tin jet.', 'Zip and Frill hop in. Go, Bo, go!', 'The jet zips up and up. It is so fun!',
         'Then the jet tips. No! The jet lands in a tulip bed.', 'Zip and Frill are fine. Bo hands them many tulips. What a hero!'
