@@ -50,7 +50,7 @@ test('Unit 7 pack: 7.1 compound, 7.2 closed and 7.3 open and closed on the gem t
 
 test('Unit 7 is wired in: script before the engine, blue theme left to right, cache bumped', () => {
   assert.match(html, /<script src="data_gt_u7\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261214hw1'/);
+  assert.match(sw, /const CACHE = 'ir-20261214hw2'/);
   for (const f of ['data_gt_u7.js', 'img/u7-trail-wide.webp', 'img/u7-trail-phone.webp', 'img/u7-bell.webp', 'img/u7pics/sunset.webp', 'img/u71-song-cover.jpg']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
@@ -62,6 +62,31 @@ test('Unit 7 is wired in: script before the engine, blue theme left to right, ca
   }
   assert.match(gt, /window\.IR_GT_PACKS/);
   assert.match(gt, /if \(L && L\.routine\)/);
+});
+
+test('Lesson 7.3 long o and short o keys, and the trail mixes games', () => {
+  const L = pack().lessons.filter((x) => x.key === 'u73')[0];
+  const vowel = L.pa.filter((g) => g.lengthVowel === 'o')[0];
+  const parts = L.pa.filter((g) => g.noun === 'part')[0];
+  assert.ok(vowel && parts);
+  const key = {};
+  vowel.items.forEach((it) => { key[it.word] = it.answer === 'yes' ? 'long' : 'short'; });
+  assert.equal(key.pot, 'short');
+  assert.equal(key.got, 'short');
+  assert.equal(key.hot, 'short');
+  assert.equal(key.go, 'long');
+  assert.equal(key.no, 'long');
+  assert.equal(key.so, 'long');
+  parts.items.forEach((it) => {
+    const n = it.word === 'go' || it.word === 'me' || it.word === 'no' ? 1 : 2;
+    assert.equal(it.n, n, it.word);
+  });
+  assert.equal(L.sort.filter((s) => s.word === 'robot')[0].bin, 'open');
+  assert.equal(L.sort.filter((s) => s.word === 'rocket')[0].bin, 'closed');
+  assert.equal(L.sort.filter((s) => s.word === 'tablet')[0].bin, 'closed');
+  assert.ok(L.picmatch && L.picmatch.length >= 4);
+  assert.doesNotMatch(read('data_gt_u7.js'), /Press the green button if the word has long o/);
+  assert.doesNotMatch(read('data_gt_u7.js'), /Is there an o/);
 });
 
 test('Unit 7 lessons have 9 stops: meet, song + 2 sound games, words, story, questions, fill', () => {
