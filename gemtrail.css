@@ -967,8 +967,8 @@
   flex:none
 }
 
-/* Heart marks sit in the flow above their own word, so a wrap cannot
-   park the heart on a different word in the line above. */
+/* The heart floats above its own word and takes no line space, so every word
+   in the line shares one baseline. Row gap leaves room when a line wraps. */
 .gtrail .u11t-storyline,
 .u11trail .u11t-storyline,
 .gtrail .u11t-sentline,
@@ -976,9 +976,9 @@
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
-  align-items:flex-end;
+  align-items:baseline;
   column-gap:.33em;
-  row-gap:.15em;
+  row-gap:.7em;
   max-width:100%;
   white-space:normal
 }
@@ -998,25 +998,26 @@
 }
 .gtrail .u11t-hw,
 .u11trail .u11t-hw{
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  white-space:nowrap;
+  display:inline;
   position:relative;
-  padding-top:0;
-  margin-top:0;
-  vertical-align:bottom;
+  padding:0;
+  margin:0;
+  vertical-align:baseline;
+  line-height:inherit;
+  white-space:nowrap
+}
+.gtrail .u11t-hwtext,
+.u11trail .u11t-hwtext{
   line-height:inherit
 }
 .gtrail .u11t-hwmark,
 .u11trail .u11t-hwmark{
-  position:static;
-  left:auto;
-  top:auto;
-  bottom:auto;
-  transform:none;
-  line-height:1
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform:translateX(-50%);
+  line-height:1;
+  pointer-events:none
 }
 
 /* Phone trail map: keep "Lesson 17.1" and "soft c" together, and leave room
@@ -1391,21 +1392,31 @@
 }
 
 /* Stop 1 chant: one line, picture above it, still inside the stop. */
-.gtrail[data-view="chant"] .u11t-stage{overflow:hidden}
-.gtrail[data-view="chant"] .gt-chant{
-  width:min(100%,52rem);max-height:100%;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem
+.gtrail[data-view="chant"] .u11t-stage{
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card.gt-chant{
+  width:min(100%,52rem);height:auto;max-height:100%;flex:0 1 auto;margin:auto;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem
 }
 .gtrail[data-view="chant"] .gt-chantpic{
   display:block;width:auto;max-width:min(100%,46rem);max-height:min(48vh,24rem);
   object-fit:contain;margin:0 auto;border-radius:1rem;background:#FFF8E7
 }
 .gtrail[data-view="chant"] .gt-chantline{
-  margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .35rem;max-width:100%;
+  margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.15rem .35rem;
+  max-width:100%;padding-top:.7em;
   font:700 clamp(1.55rem,min(5vw,5.5vh),2.7rem)/1.2 Andika,sans-serif;color:#2B2540;text-align:center
 }
 .gtrail[data-view="chant"] .gt-chantw{
-  background:none;border:0;padding:.04rem .12rem;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:.4rem
+  display:inline-block;background:none;border:0;padding:0 .12rem;margin:0;line-height:1.2;
+  font:inherit;color:inherit;cursor:pointer;border-radius:.4rem;vertical-align:baseline
+}
+.gtrail[data-view="chant"] .gt-chantw .u11t-wd,
+.gtrail[data-view="chant"] .gt-chantw .u11t-sentline,
+.gtrail[data-view="chant"] .gt-chantw .u11t-w,
+.gtrail[data-view="chant"] .gt-chantw .u11t-hw{
+  display:inline;padding:0;margin:0;line-height:inherit;vertical-align:baseline
 }
 .gtrail[data-view="chant"] .gt-chantw.is-on{background:#FFE3B0}
 .gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk{
@@ -1415,7 +1426,13 @@
   margin:0;min-height:1.35rem;font:700 1.15rem/1.2 Andika,sans-serif;color:#2B2540;text-align:center
 }
 @media (max-width:520px){
-  .gtrail[data-view="chant"] .gt-chantpic{max-height:min(36vh,16rem)}
+  .gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage{
+    justify-content:flex-start;padding-top:.2rem
+  }
+  .gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card.gt-chant{
+    margin:.2rem auto 0;justify-content:flex-start
+  }
+  .gtrail[data-view="chant"] .gt-chantpic{width:100%;max-width:100%;max-height:min(42vh,18rem)}
   .gtrail[data-view="chant"] .gt-chantline{font-size:clamp(1.3rem,5vw,1.9rem)}
 }
 .gt-saywords.haspics{flex-wrap:wrap}
