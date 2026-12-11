@@ -31,10 +31,13 @@ buk.CSS += r"""
 """
 
 class Checker:
-    def __init__(self, L):
+    def __init__(self, L, skip=()):
+        if L['_U']['num'] == 2: L = next(x for x in bss.LESSONS if x['key'] == L['key'])   # Unit 2 checks by taught blends
         self.on, self.en, self.he = bss.scope(L, 2); self.bad = []
+        self.skip = {w.lower() for w in skip}   # wrong answer choices copied from Zip's Check in the app (some are made-up words on purpose)
     def text(self, t, where):
         for w in bss.words_in(t):
+            if w.lower() in self.skip and t == w: continue
             if not bss.decodable(w, self.on, self.en, self.he): self.bad.append('%s: "%s" in "%s"' % (where, w, t))
         if re.search('[\u2013\u2014]', t): self.bad.append('%s: dash in "%s"' % (where, t))
         return t
@@ -90,18 +93,25 @@ buk.SECTIONS.update(sort2=sec_sort2, build2=sec_build2, which=sec_which, spell2=
 
 def which_label(c): return ('%s part%s' % (c, '' if c == '1' else 's')) if c.isdigit() else c
 
+# Existing pictures that do not show their word clearly enough for a child working alone (kept out of picture items).
+UNCLEAR_PICS = {'sat', 'at', 'sip', 'glad', 'grin', 'smell', 'brim', 'prop', 'snap', 'blot', 'plan', 'chin', 'trip', 'flip'}
+
 def make_kit(key):
     L, LD, P = setup(key); CF = L['CF']; U = L['_U']
     rnd = random.Random(key)
     pw = [w for w in LD.get('pics', {}) if w in P]
     circ = [c for c in LD['check'] if c['word'] in P] or [c for c in LD['hear'] if c['word'] in P]
     circ = [(c['word'], c['choices']) for c in circ]
+    if LD['unit'] <= 5:   # Units 1 to 5: picture items use real-word choices (the hear lists), more lesson pictures for matching
+        circ = [(h['word'], list(h['choices'])) for h in LD['hear'] if h['word'] in P and h['word'] not in UNCLEAR_PICS] or circ
+        lw = bkd.lesson_words(LD)
+        pw = [w for w in pw if w in lw] + [w for w in lw if w in P and w not in pw and w not in UNCLEAR_PICS]
     if CF.get('circle'): circ = [(w, list(ch)) for w, ch in CF['circle'] if w in P]
     bins = bkd.bins_of(L); srt = [(s['word'], s['bin']) for s in LD['sort']]
     builds = LD['build']
     whichs = [(it['word'], [which_label(c) for c in ((LD.get('whichItems') or {}).get(it['word']) or LD['whichChoices'])], which_label(it['part'])) for it in LD['which']]
     st = LD['story']; stext = [p['text'] for p in st]
-    others = [s['text'] for s in LD['sentences'] if s['text'] not in stext]
+    others = [s['text'] for s in LD['sentences'] if s['text'] not in stext] + list(LD.get('sillyNo') or []) + ([CF['noSent']] if CF.get('noSent') else [])
     S0 = bkd.day_sents(LD, 0)
     sh = sorted(range(len(stext)), key=lambda i: len(stext[i]))[:4]
     def cyc(lst, i): return lst[i % len(lst)]
@@ -110,7 +120,7 @@ def make_kit(key):
         [dict(type='match', dir='Draw a line from the picture to its word.', example=(pw[0], pw[0]), items=[(w, w) for w in pw[1:4]]),
          dict(type='circle', dir='Circle the word that matches the picture.', example=cyc(circ, 0), items=[cyc(circ, 1), cyc(circ, 2)])],
         [dict(type='sort2', dir='Read the word. Write it in its house.', bins=bins, example=srt[0], items=srt[1:5]),
-         dict(type='draw', dir='Read it. Draw it.', example=(stext[0], 'story1'), items=[S0[0]])]]),
+         dict(type='draw', dir='Read it. Draw it.', example=(stext[0], 'story1'), items=[next((x for x in S0 if x != stext[0]), S0[-1])])]]),
       dict(day=2, focus=CF['learn'][1], pages=[
         [dict(type='circle', dir='Circle the word that matches the picture.', example=cyc(circ, 3), items=[cyc(circ, 4), cyc(circ, 5)]),
          dict(type='build2', dir='Put the parts together. Write the word.', example=builds[0], items=builds[1:4])],
@@ -128,9 +138,14 @@ def make_kit(key):
     END = [dict(type='listen', say=c['word'], choices=list(c['choices'])) for c in LD['check']][:10]
     used = {c['say'] for c in END}
     pool = [w for w in bkd.lesson_words(LD) if w not in used and w in set(LD['words'])]
+    if LD['unit'] <= 5 and len(pool) < 10:   # short early lessons: add the lesson's other taught words, then reuse end-test words
+        extra = [w for w in LD.get('bellWords', []) if w.islower() and len(w) > 2 and w not in pool and w not in used]
+        pool += extra + [w for w in bkd.lesson_words(LD) if w not in pool and w not in extra]
+    WW = LD['words'] if LD['unit'] > 5 else [x for x in dict.fromkeys(LD['words'] + LD.get('bellWords', [])) if x.islower() and len(x) > 2]
+    if LD['unit'] <= 5: pool = [w for w in pool if w.islower() and len(w) > 2]
     def distract(w):
-        cands = [x for x in LD['words'] if x != w and (x[0] == w[0] or x[-2:] == w[-2:])]
-        rest = [x for x in LD['words'] if x != w and x not in cands]
+        cands = [x for x in WW if x.lower() != w.lower() and (x[0] == w[0] or x[-2:] == w[-2:])]
+        rest = [x for x in WW if x.lower() != w.lower() and x not in cands]
         r = random.Random(w); r.shuffle(cands); r.shuffle(rest); return (cands + rest)[:2]
     PRE = []
     for w in pool:
@@ -200,16 +215,20 @@ def scoring(LD, nxt):
            ('3 or below', 'Re-teach', 'Re-teach Day 2 in a small group before Day 3.')])
 
 MIN = {'setup': 0.5, 'warm': 0.75, 'anchor': 1.0, 'model': 1.0, 'echo': 0.5, 'point': 0.75, 'sort': 1.25, 'check': 0.5, 'dict': 1.5, 'reflect': 0.25, 'kudos': 0.25,
-       'which': 0.75, 'beat': 1.0, 'story': 0.5, 'yesno': 0.75}
+       'which': 0.75, 'beat': 1.0, 'story': 0.5, 'yesno': 0.75,
+       'wedo': 0.75, 'heart': 0.75, 'heartcheck': 0.5, 'chain': 1.0, 'sent': 0.5}   # Units 1 to 3 slide types (tools/kit_u123_meta.py)
 
 def build(key, nxt):
     L, LD, P, CF, U, PR, PRE, MID, END = make_kit(key)
-    ck = Checker(L)
+    ck = Checker(L, skip=[c for it in LD['check'] for c in it['choices'] if c != it['word']])
     UU = dict(key=key, lesson=LD['n'], unit=LD['unit'], name=LD['name'], title='Lesson %s: %s' % (LD['n'], LD['name']))
     K = type('K', (), dict(UNIT=UU, P=P, PRACTICE=PR))
     practice = buk.build_practice(K, ck)
     # tests
     pages = []; exs = {'listen': dict(type='listen', say=END[0]['choices'][1], choices=END[0]['choices'])}
+    if LD['unit'] <= 5:   # example row with real words (Zip's Check in Units 1 to 5 can have made-up choices)
+        hx = LD['hear'][-1]; exs['listen'] = dict(type='listen', say=hx['choices'][1], choices=list(hx['choices'])[:3])
+        if LD.get('whichLabel'): DIRS['which'] = 'Read the word. %s. Circle it.' % LD['whichLabel'].replace('Tap the', 'Find the').rstrip('.')
     for title, when, items, cut in [('Pretest', 'Before Day 1', PRE, 5), ('Midpoint Check', 'After Day 2', MID, 3), ('End-of-Unit Test', 'After Day 3', END, 5)]:
         seen = set()
         for part, chunk, off in ((1, items[:cut], 0), (2, items[cut:], cut)):
@@ -249,11 +268,12 @@ def build(key, nxt):
              '<h2>The lesson at a glance</h2><table><tr><th>Day</th><th>Slideshow</th><th>10-minute lesson</th><th>Practice and checks</th></tr>%s</table>'
              '<h2>The big idea</h2><p>%s</p><p>How we read a new word: %s.</p>'
              '<h2>Words and sentences by day</h2><table><tr><th>Day</th><th>Words</th><th>Sentences</th></tr>%s</table>'
-             '<h2>Heart words</h2><p>New: <b class="kw">%s</b>. Sentence: "%s"</p><h2>Story</h2><p><b>%s</b>: Day 2 reads pages 1 to 3, Day 3 reads the whole story.</p>'
+             '<h2>Heart words</h2><p>%s: <b class="kw">%s</b>. Sentence: "%s"</p><h2>Story</h2><p><b>%s</b>: %s</p>'
              '<h2>Materials</h2><ul><li>Slides PDF (project it) or the Slideshow button in Teacher Materials. Teacher Notes PDF: print it and follow along.</li>'
              '<li>Whiteboards and markers; the Practice page for the day; stickers.</li><li>Assessments PDF: Pretest, Midpoint Check, End-of-Unit Test, script, scoring sheet.</li></ul>') % (
         esc(UU['title']), esc(U['kicker']), flow, esc(CF['rule']),
-        esc('; '.join(s for s, _ in (bkd.C.SYL_STEPS if CF['kind'] == 'syl' else bkd.C.PAT_STEPS))), wl, esc(', '.join(L['hearts'])), esc(CF['heartSent']), esc(LD['storyTitle']))
+        esc('; '.join(CF.get('steps') or [s for s, _ in (bkd.C.SYL_STEPS if CF['kind'] == 'syl' else (bkd.C.SUF_STEPS if CF['kind'] == 'suf' else bkd.C.PAT_STEPS))])),
+        wl, esc(CF.get('heartLabel', 'New')), esc(', '.join(L['hearts'])), esc(CF['heartSent']), esc(LD['storyTitle']), esc(CF.get('storyPlan') or 'Day 2 reads pages 1 to 3, Day 3 reads the whole story.'))
     gp.append(tp_page(inner + footer(UU, 'Teacher Guide  |  overview')))
     for d in dr:
         t = 0.0; body = ''; seen = set()
@@ -305,11 +325,13 @@ def build(key, nxt):
         f = os.path.join(out, 'Lesson%s_%s.pdf' % (n, kind)); render_pdf(pg, f); res[kind] = f
     return res
 
-NEXT = {'u61': 'Lesson 6.2', 'u63': 'Lesson 7.1', 'u71': 'Lesson 7.2', 'u72': 'Lesson 7.3', 'u73': 'Lesson 8.1', 'u81': 'Lesson 8.2', 'u82': 'Lesson 8.3', 'u83': 'Lesson 9.1', 'u91': 'Lesson 9.2',
+NEXT = {'u11': 'Lesson 1.2', 'u12': 'Lesson 1.3', 'u13': 'Lesson 1.4', 'u14': 'Lesson 2.1', 'u21': 'Lesson 2.2', 'u22': 'Lesson 2.3', 'u23': 'Lesson 2.4',
+        'u24': 'Lesson 3.1', 'u31': 'Lesson 3.2', 'u32': 'Lesson 4.1', 'u41': 'Lesson 4.2', 'u42': 'Lesson 5.1', 'u51': 'Lesson 5.2', 'u53': 'Lesson 6.1',
+        'u61': 'Lesson 6.2', 'u63': 'Lesson 7.1', 'u71': 'Lesson 7.2', 'u72': 'Lesson 7.3', 'u73': 'Lesson 8.1', 'u81': 'Lesson 8.2', 'u82': 'Lesson 8.3', 'u83': 'Lesson 9.1', 'u91': 'Lesson 9.2',
         'u92': 'Lesson 9.3', 'u93': 'Lesson 9.4', 'u94': 'Lesson 10.1', 'u101': 'Lesson 10.2', 'u102': 'Lesson 11.1'}
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     want = []
-    for a in args: want += [k for k in bkd.KEYS if bkd.APP[k]['unit'] == int(a)] if a.isdigit() else [a]
+    for a in args: want += [k for k in bkd.PRINT_KEYS if bkd.APP[k]['unit'] == int(a)] if a.isdigit() else [a]
     for key in want: build(key, NEXT[key])

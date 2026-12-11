@@ -283,3 +283,8 @@ LESSONS.update({
               [['lifting', 'resting', 'packing'], 'The stick is bumping the bell.'],
               [['hanging', 'wishing', 'swinging'], 'Frill is helping Zip.']])),
 })
+
+# Units 1 to 5 (Dec 2026): same kit, content in tools/spark_kit_early.py. Units 1 to 3 keep their SPARK slideshows (deck=False).
+import spark_kit_early as _early
+UNITS.update(_early.UNITS)
+LESSONS.update(_early.LESSONS)
