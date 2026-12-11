@@ -124,8 +124,10 @@
   IR.startPageAudio = function (play) {
     const Snd = IR.Snd;
     const tok = (IR._pageTok = (IR._pageTok || 0) + 1);
+    IR._pageAudioPending = tok;
     Snd.stop();
     return IR.afterOpenTap(() => {
+      if (IR._pageAudioPending === tok) IR._pageAudioPending = 0;
       if (tok !== IR._pageTok) return false;
       return Promise.resolve(typeof play === 'function' ? play() : play).then(
         (ok) => (tok === IR._pageTok ? ok : false),

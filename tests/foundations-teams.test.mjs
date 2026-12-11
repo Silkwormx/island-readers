@@ -32,8 +32,8 @@ for (const L of teams) {
   const readable = (w) => { const b = bare(w); return !b || hearts.includes(b) || b === 'a' || L.newWords.includes(b) || [...b].every((c) => taught.includes(c)); };
 
   test('Team ' + n + ': same ten stops as Team 1, own letters, every file present', () => {
-    assert.equal(JSON.stringify(L.stops.map((s) => s.id)), '["meet","song","build","pics","sort","chain","story","ask","fill"]');
-    assert.equal(JSON.stringify(L.stops[1].beats), '["song","pa1","pa2"]');
+    assert.equal(JSON.stringify(L.stops.map((s) => s.id)), '["meet","case","ears","pics","sort","build","chain","fill","story"]');
+    assert.equal(JSON.stringify(L.stops[2].beats), '["pa1","pa2"]');
     assert.equal(L.fmeet.map((m) => m.id).join(' '), TEAMS[n - 1]);
     const files = [];
     const used = new Set();

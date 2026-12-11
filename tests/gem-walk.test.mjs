@@ -8,7 +8,7 @@ const gt = read('js/gemtrail.js');
 
 test('finishing a gem returns to the lesson trail, and gongs wait for every gem', () => {
   assert.match(u11, /function allGemsIn\(gems\)/);
-  assert.match(u11, /for \(let i = 0; i < STOPS\.length; i\+\+\) if \(\(gems \|\| \[\]\)\.indexOf\(i\) < 0\) return false;/);
+  assert.match(u11, /for \(let i = 0; i < STOPS\.length; i\+\+\) if \(!held\(gems \|\| \[\], i\)\) return false;/);
   const after = u11.slice(u11.indexOf('function afterStop()'), u11.indexOf('function afterStop()') + 800);
   assert.match(after, /if \(allGemsIn\(st\.gems\)\) \{ location\.hash = '#\/u1\/u11\/trail\/end'/);
   assert.match(after, /location\.hash = '#\/u1\/u11';/);

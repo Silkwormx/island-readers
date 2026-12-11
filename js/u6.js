@@ -105,9 +105,20 @@
         : (i === beats.length - 1 ? { kind: 'blend', hint: 'Blend it fast!' } : { kind: 'say', hint: 'Your turn!' });
       const choice = IR.zipShow ? IR.zipShow.next(pose) : null;
       const face = choice ? choice.src : (b.who === 'frill' ? 'img/frill.webp' : 'img/zipA.webp');
-      const words = b.sayWords || b.chips || [];
-      const light = (w) => { st.querySelectorAll('.chip').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === w)); };
-      const play = () => IR.playMeetTeach(P(b.audio), words, say, light);
+      const words = [];
+      const seen = {};
+      (b.sayWords || b.chips || []).concat(b.word || []).forEach((c) => { const w = String(c || '').trim(); if (!w || seen[w.toLowerCase()]) return; seen[w.toLowerCase()] = 1; words.push(w); });
+      const chips = IR.wordBoxes(words, { extra: 'u6-saywords', node: (w) => colorEnd(w), onTap: (w) => { Snd.stop(); say(w); } });
+      const light = (w) => IR.lightWordBox(chips, w);
+      let teachTok = 0;
+      const play = () => {
+        const mine = ++teachTok;
+        return IR.playMeetTeach(P(b.audio), words, say, light).then((ok) => {
+          if (!ok || mine !== teachTok || !ctx.scr.ok()) return ok;
+          setTimeout(() => { if (mine === teachTok && ctx.scr.ok() && i < beats.length - 1) { i++; show(); } }, 560);
+          return ok;
+        });
+      };
       const replay = speakerBtn(() => play(), 'Hear this again');
       const body = h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, b.text), replay);
       let visual;
@@ -124,10 +135,9 @@
       } else {
         visual = h('div', null,
           h('div', { class: 'meetrow' },
-            h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null),
-            h('p', { class: 'bigword' }, colorEnd(b.word))),
+            h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null)),
           b.cap ? h('p', { class: 'cap' }, b.cap) : null,
-          h('div', { class: 'chips' }, ...words.map((w) => h('button', { class: 'chip', type: 'button', 'data-w': w, onclick: () => { Snd.stop(); say(w); } }, colorEnd(w)))));
+          chips);
       }
       st.append(h('div', { class: 'activity nkmeet' }, body,
         groups ? h('div', { class: 'meetrow' }, h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : '' }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null)) : null,
@@ -215,7 +225,7 @@
         h('span', { class: 'gt-sayword is-on', id: 'u6ex-a' }, colorEnd(ex.base)),
         h('span', { class: 'gt-sayword', id: 'u6ex-b' }, colorEnd(ex.word)));
       st.querySelector('.activity').append(shown);
-      Snd.seq([W(ex.base), W(ex.word)], 700).then(() => {
+      Snd.seq([W(ex.base), W(ex.word)], 380).then(() => {
         const b = document.getElementById('u6ex-b'); if (b) b.classList.add('is-on');
       });
     }

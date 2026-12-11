@@ -12,7 +12,7 @@ test('teacher mode opens every stop; a locked tap says "This one is still locked
   assert.match(core, /IR\.studentLocks = function \(\) \{ return window\.IR\.MODE === 'student'/);
   assert.match(core, /STILL_LOCKED = 'This one is still locked\.'/);
   for (const src of [gt, u11]) {
-    assert.match(src, /IR\.studentLocks\(\) && i > here/);
+    assert.match(src, /IR\.studentLocks\(\) && !done && i > here/);
     assert.match(src, /IR\.stillLocked\(btn\)/);
     assert.match(src, /IR\.stillLocked\(end\)/);
     assert.doesNotMatch(src, /btn\.disabled = true/);
