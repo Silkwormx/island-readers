@@ -88,17 +88,19 @@
     { line: 'Tap. Tap. Pan.', art: 'img/u11-sam-pan.jpg' },
     { line: 'Pam sat. Sam sat.', art: 'img/u11-sam-pam.jpg' }
   ];
+  /* Hear the sound, match and sort, build, read a sentence, then the stories. */
   const STOPS = [
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where'] },
-    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
+    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
     { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
+    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
     { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
-    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' },
-    { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] }
+    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' }
   ];
+  const OLD_STOPS = ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read'];
 
   const BOOKS = [
     {
@@ -371,10 +373,29 @@
     return h('div', { class: 'u11t-ask' }, speakerBtn(fn, label || 'Hear the word'), h('p', { class: 'u11t-prompt' }, text));
   }
   function demo() { return !!(IR.DEMO_UNLOCK_ALL); }
+  function asIds(gems) {
+    if (!gems.some((n) => typeof n === 'number')) return gems;
+    const ids = [];
+    gems.forEach((n) => {
+      if (n === OLD_STOPS.length || n === 'bell') { if (ids.indexOf('bell') < 0) ids.push('bell'); return; }
+      const id = OLD_STOPS[n];
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids;
+  }
+  function held(gems, i) {
+    if (i === STOPS.length) return gems.indexOf('bell') >= 0;
+    const id = STOPS[i] && STOPS[i].id;
+    return !!(id && gems.indexOf(id) >= 0);
+  }
   function load() {
     let gems = [];
     let moveFrom = null;
     try { const g = JSON.parse(localStorage.getItem(PROG_KEY) || '[]'); if (Array.isArray(g)) gems = g; } catch (e) { /* ignore */ }
+    if (gems.some((n) => typeof n === 'number')) {
+      gems = asIds(gems);
+      try { localStorage.setItem(PROG_KEY, JSON.stringify(gems)); } catch (e) { /* ignore */ }
+    }
     try { const s = JSON.parse(sessionStorage.getItem(SESS_KEY) || '{}'); moveFrom = s.moveFrom; } catch (e) { /* ignore */ }
     return { gems: gems, moveFrom: moveFrom };
   }
@@ -398,7 +419,7 @@
     return true;
   }
   function allGemsIn(gems) {
-    for (let i = 0; i < STOPS.length; i++) if ((gems || []).indexOf(i) < 0) return false;
+    for (let i = 0; i < STOPS.length; i++) if (!held(gems || [], i)) return false;
     return true;
   }
   function afterStop() {
@@ -420,7 +441,7 @@
     try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch (e) { /* ignore */ }
   }
   function markerIndex(gems) {
-    for (let i = 0; i < STOPS.length; i++) if (gems.indexOf(i) < 0) return i;
+    for (let i = 0; i < STOPS.length; i++) if (!held(gems, i)) return i;
     return STOPS.length;
   }
   function takeJump() {
@@ -450,13 +471,13 @@
     const at = STOPS.findIndex((st) => st.id === 'song' || (st.beats || []).indexOf('song') >= 0);
     return at < 0 ? 0 : at;
   }
-  function stopMark(info) {
+  function stopMark(info, labelText) {
     if (!info) return null;
     const dots = h('span', { class: 'gt-stopdots', 'aria-hidden': 'true' });
     for (let i = 0; i < info.total; i++) {
       dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
     }
-    const label = 'Stop ' + info.n + ' of ' + info.total;
+    const label = labelText || ('Stop ' + info.n + ' of ' + info.total);
     return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
       dots, h('span', { class: 'gt-stoptext' }, label));
   }
@@ -475,6 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
@@ -497,6 +519,7 @@
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
     repeat.addEventListener('click', () => {
+      if (IR._pageAudioPending) return;
       Snd.stop();
       Snd.hideFallback();
       Snd.unlocked = true;
@@ -505,13 +528,14 @@
     });
     const corner = o.corner || 'unit';
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
-      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo) : null);
+      corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo, stopLabel) : null);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
+    const nav = h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
+    if ((o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
     screen = h('div', { class: 'screen u11trail' + (showNext ? ' u11t-preview' : ''), 'data-view': o.view || '' },
-      bar, top, stage, countEl,
-      h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward));
+      bar, top, stage, countEl, nav);
     Snd.hideFallback();
     app.append(screen);
     const ctx = {
@@ -528,6 +552,11 @@
       setReplay(fn) { replay = fn || (() => {}); },
       setNext(fn) { ctx.setNext(() => { if (fn) fn(); return true; }); },
       setBack(fn) { doBack = () => { if (fn) fn(); }; },
+      setForward(label) {
+        const t = label || 'Next';
+        if (forward.firstChild && forward.firstChild.nodeType === 3) forward.firstChild.textContent = t;
+        forward.setAttribute('aria-label', t);
+      },
       auto(ms, fn) {
         clearTimeout(timer);
         timer = setTimeout(() => { if (scr.ok()) fn(); }, ms);
@@ -639,10 +668,10 @@
     const d = curve(list);
     const gems = h('div', { class: 'u11t-gembar', 'aria-label': st.gems.length + ' gems collected' });
     STOPS.forEach((stop, i) => {
-      const got = st.gems.indexOf(i) >= 0;
+      const got = held(st.gems, i);
       gems.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: stop.gem, alt: '' }) : null));
     });
-    const goldGot = st.gems.indexOf(STOPS.length) >= 0;
+    const goldGot = held(st.gems, STOPS.length);
     gems.append(h('span', { class: 'u11t-gemslot' + (goldGot ? ' got' : '') }, goldGot ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
     const board = h('div', { class: 'u11t-map' },
       h('div', { class: 'u11t-path', html:
@@ -654,8 +683,8 @@
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
       const stop = STOPS[i];
-      const locked = IR.studentLocks() && i > here;
-      const done = st.gems.indexOf(i) >= 0;
+      const done = held(st.gems, i);
+      const locked = IR.studentLocks() && !done && i > here;
       const face = h('span', { class: 'u11t-stop-face' });
       if (done) face.append(h('img', { src: stop.gem, alt: '' }));
       else if (locked) face.append(h('span', { class: 'u11t-lock', html: SVG.lock }));
@@ -676,7 +705,7 @@
     });
     const endP = list[STOPS.length];
     const endLocked = IR.studentLocks() && here < STOPS.length;
-    const endWon = st.gems.indexOf(STOPS.length) >= 0;
+    const endWon = held(st.gems, STOPS.length);
     const end = h('button', {
       class: 'u11t-end' + (endLocked ? ' is-locked' : '') + (endWon ? ' is-won' : ''),
       type: 'button',
@@ -767,9 +796,9 @@
     const stop = STOPS[si];
     const st = load();
     const before = markerIndex(st.gems);
-    const fresh = st.gems.indexOf(si) < 0;
+    const fresh = !held(st.gems, si);
     if (fresh) {
-      st.gems.push(si);
+      st.gems.push(STOPS[si] ? STOPS[si].id : si);
       setSitting(sitting() + 1);
     }
     st.moveFrom = before;
@@ -927,8 +956,13 @@
       const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
       const first = (i === 0 && !item.again);
       view.setReplay(() => (o.demo ? sayText(o.demo).then(() => playItem()) : playItem()));
-      if (first && o.demo) whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) playItem(); });
-      else playItem();
+      const begin = () => {
+        if (!view.scr.ok()) return false;
+        if (first && o.demo) return whenDone(sayText(o.demo), 2500).then(() => { if (view.scr.ok()) return playItem(); });
+        return playItem();
+      };
+      if (IR.startPageAudio) IR.startPageAudio(begin);
+      else begin();
     }
     round();
     return view;
@@ -1470,10 +1504,13 @@
               'aria-label': (n + 1) + '. Ends like ' + bin.word
             }, badge(n + 1), picNode(bin.pic),
               h('span', { class: 'u11t-binword' }, bin.word.slice(0, 1), h('span', { class: 'u11t-rime' }, bin.word.slice(1))));
-            b.addEventListener('click', () => hit(bin.key === item.answer, b));
+            b.addEventListener('click', () => {
+              if (bin.key === item.answer) card.replaceChildren(wordNode(item.word));
+              hit(bin.key === item.answer, b);
+            });
             row.append(b);
           });
-          const card = h('div', { class: 'u11t-sortword' }, wordNode(item.word));
+          const card = h('div', { class: 'u11t-sortword' }, item.word);
           return h('div', { class: 'u11t-card' },
             h('p', { class: 'u11t-prompt' }, 'Ends like mat or like fan?'),
             card, row, status);
@@ -1576,7 +1613,7 @@
     book(ctx) {
       const book = BOOKS.filter((b) => b.id === ctx.stop.book)[0];
       if (!book) { ctx.next(); return; }
-      const passed = load().gems.indexOf(ctx.si) >= 0;
+      const passed = held(load().gems, ctx.si);
       if (!passed && !reserveLonger() && !PREVIEW_NEXT) { goodbye(ctx.app); return; }
       const mode = (ctx.stop.beats || []).indexOf('ask') >= 0 ? 'pages' : 'all';
       readBook(ctx.app, book, '#/u1/u11', () => ctx.next(), mode, () => ctx.prev());
@@ -1880,27 +1917,53 @@
   function readBook(app, book, backHash, onDone, mode, onBack) {
     mode = mode || 'all';
     let i = 0;
+    let pageTok = 0;
     const pages = mode === 'ask' ? [] : book.pages;
     const ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
     function len() { return pages.length + ask.length; }
+    function pageSpec() {
+      return {
+        lane: 'u11book', id: book.id, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: !onDone,
+        goPage() { i++; show(); },
+        finish() { markRead(book.id); if (onDone) onDone(); else location.hash = backHash; },
+        mark() { markRead(book.id); }
+      };
+    }
+    function showEnd(nextStory) {
+      const last = pages[pages.length - 1] || {};
+      const view = shell(app, {
+        title: book.title, view: 'book', count: '', home: backHash, alwaysNext: true,
+        onNext() { IR.storyLeave(nextStory, false); },
+        onBack() { i = Math.max(0, len() - 1); show(); }
+      });
+      if (view.setForward) view.setForward('Next story');
+      view.stage.append(h('div', { class: 'u11t-book' },
+        last.art ? h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: last.art, alt: '' })) : null,
+        h('p', { class: 'u11t-line' }, 'The end.')));
+      if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
+    }
+    function afterBook(auto) {
+      markRead(book.id);
+      const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
+      if (nextStory && auto) { IR.storyLeave(nextStory, true); return; }
+      if (nextStory) { showEnd(nextStory); return; }
+      if (onDone) onDone(); else location.hash = backHash;
+    }
     function show() {
       if (i < pages.length) showPage();
       else if (i < len()) showAsk();
-      else {
-        markRead(book.id);
-        if (onDone) onDone();
-        else location.hash = backHash;
-      }
+      else afterBook(false);
     }
-    /* Each page reads itself once at a normal pace, then waits for Next. Pages never turn on their own. */
+    /* Each page reads itself once at a normal pace, then waits for Next. It turns on its own only when Auto is on. */
     function showPage() {
       const page = pages[i];
       const view = shell(app, {
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
         home: backHash, alwaysNext: true,
-        onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
+        onNext() { pageTok++; if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
+        onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
+      if (view.setForward && IR.storyLabel) view.setForward(IR.storyLabel(pageSpec()));
       const scene = h('div', { class: 'u11t-page' + (page.hello ? ' is-hello' : '') },
         h('img', { class: 'u11t-scene', src: page.art, alt: page.alt || '' }));
       if (page.hello) scene.append(h('p', { class: 'u11t-bubble', 'aria-hidden': 'true' }, page.line));
@@ -1909,23 +1972,35 @@
         h('p', { class: 'u11t-line' }, wordNode(page.line))));
       if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
       view.setReplay(() => { Snd.stop(); return sayText(page.line); });
+      const again = view.screen.querySelector('.ir-repeat');
+      if (again) again.addEventListener('click', () => { pageTok++; }, true);
       /* Play once on the next frames so the tap that opened this page cannot
          unlock a second copy of the same clip (that sounded like an echo). */
       Snd.stop();
-      (IR.afterOpenTap || ((fn) => new Promise((r) => requestAnimationFrame(() => r(fn())))))(() => {
+      const my = ++pageTok;
+      const start = (IR.afterOpenTap || ((fn) => new Promise((r) => requestAnimationFrame(() => r(fn())))))(() => {
         if (!view.scr.ok()) return false;
-        return sayText(page.line).then(() => { if (view.scr.ok()) view.glowNext(); });
+        return sayText(page.line).then((ok) => { if (view.scr.ok() && my === pageTok) view.glowNext(); return ok; });
       });
+      if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(start, () => view.scr.ok() && my === pageTok, () => IR.storyTurn(pageSpec(), true));
     }
     /* Questions after the story: the question is read aloud, and every answer is a picture with its word. */
     function showAsk() {
       const q = ask[i - pages.length];
+      const lastQ = i >= len() - 1;
       const view = shell(app, {
         title: book.title, view: 'book-ask', count: (i + 1) + ' of ' + len(),
         home: backHash,
-        onNext() { i++; show(); },
-        onBack() { if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
+        onNext() {
+          pageTok++;
+          if (!lastQ) { i++; show(); return; }
+          const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
+          if (nextStory) { markRead(book.id); IR.storyLeave(nextStory, false); return; }
+          afterBook(false);
+        },
+        onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
+      if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'u11book', id: book.id, lastPage: true, more: false, chain: !onDone }));
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
       const choices = shuffle(q.choices.slice());
@@ -2130,7 +2205,7 @@
           setTimeout(() => {
             if (!view.scr.ok()) return;
             const st = load();
-            if (st.gems.indexOf(STOPS.length) < 0) { st.gems.push(STOPS.length); save(st); }
+            if (!held(st.gems, STOPS.length)) { st.gems.push('bell'); save(st); }
             if (view.setCount) view.setCount(st.gems.length + ' of ' + (STOPS.length + 1) + ' gems');
             cheer.hidden = false;
             Snd.seq([SFX.ding, SFX.gong, SFX.done], 160).then(() => sayText('You rang every bell! You can read short a words.'));
@@ -2206,4 +2281,9 @@
       takeFrom() { const st = load(); const f = st.moveFrom; if (f != null) { st.moveFrom = null; save(st); } return f == null ? null : f; }
     }
   };
+  if (IR.storyLane) IR.storyLane('u11book', function () {
+    return BOOKS.map(function (b) {
+      return { id: b.id, unit: 1, title: b.title, href: '#/library/' + b.id };
+    });
+  });
 })();

@@ -5,6 +5,19 @@
    No teacher-role labels on any screen. Letter sounds are Justine's own recordings (audio/phonemes/<letter>.mp3, see recording-checklist). */
 (function () {
   const FI = 'foundation/img/';
+  /* The sound a letter makes, written the way the screen shows it. c and k are /k/, q is /kw/, x is /ks/. */
+  function soundOf(id) {
+    if (id === 'c' || id === 'k') return 'k';
+    if (id === 'q') return 'kw';
+    if (id === 'x') return 'ks';
+    return id;
+  }
+  function letterSay(id) {
+    return 'This is big ' + id.toUpperCase() + ' and little ' + id + '. They both say /' + soundOf(id) + '/.';
+  }
+  function funnySay(id) {
+    return "Let's read some funny sentences with the /" + soundOf(id) + "/ sound.";
+  }
   const PICS = {
     sam: 'img/f0pics/sam.webp', tam: 'img/f0pics/tam.webp', sat: 'img/f0pics/sat.webp', at: 'img/f0pics/at.webp',
     am: FI + 'scenes/am.jpg', mat: FI + 'scenes/mat.jpg', mats: FI + 'scenes/mats.jpg',
@@ -16,19 +29,19 @@
   /* A letter sound plays only once her recording is in the app (IR.voice.phonemeSrc is empty until then). */
   function snd(k) { return 'audio/phonemes/' + k + '.mp3'; }
   const MEET = [
-    { id: 'a', big: 'Aa', name: 'Apple', art: FI + 'letters/a_apple.jpg', mouth: FI + 'mouths/mouth_a.jpg', say: 'This is the letter a.', tip: 'Open wide. Voice on.', tipLine: 'Open wide. Voice on.',
+    { id: 'a', big: 'Aa', name: 'Apple', art: FI + 'letters/a_apple.jpg', mouth: FI + 'mouths/mouth_a.jpg', say: letterSay('a'), funny: funnySay('a'), tip: 'Open wide. Voice on.', tipLine: 'Open wide. Voice on.',
       lines: [
         { text: 'Ants add apples.', img: FI + 'story/allit-a-ants.jpg', say: 'audio/t1/frill_allit_a1.mp3' },
         { text: 'Alligators act angry.', img: FI + 'story/allit-a-alligators.jpg', say: 'audio/t1/frill_allit_a2.mp3' }] },
-    { id: 'm', big: 'Mm', name: 'Mangrove', art: FI + 'letters/m_manny_mangrove.jpg', mouth: FI + 'mouths/mouth_m.jpg', say: 'This is the letter m.', tip: 'Lips together. Hum.', tipLine: 'Lips together. Hum.',
+    { id: 'm', big: 'Mm', name: 'Mangrove', art: FI + 'letters/m_manny_mangrove.jpg', mouth: FI + 'mouths/mouth_m.jpg', say: letterSay('m'), funny: funnySay('m'), tip: 'Lips together. Hum.', tipLine: 'Lips together. Hum.',
       lines: [
         { text: 'Moles make mighty mud mountains.', img: FI + 'story/allit-m-moles.jpg', say: 'audio/t1/frill_allit_m1.mp3' },
         { text: 'Messy monkeys munch muffins.', img: FI + 'story/allit-m-monkeys.jpg', say: 'audio/t1/frill_allit_m2.mp3' }] },
-    { id: 's', big: 'Ss', name: 'Snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: 'This is the letter s.', tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss.',
+    { id: 's', big: 'Ss', name: 'Snake', art: FI + 'letters/s_sami_sea_snake.jpg', mouth: FI + 'mouths/mouth_s.jpg', say: letterSay('s'), funny: funnySay('s'), tip: 'Teeth together. Hiss.', tipLine: 'Teeth together. Hiss.',
       lines: [
         { text: 'Snakes sell sandy socks.', img: FI + 'story/allit-s-snakes.jpg', say: 'audio/t1/frill_allit_s1.mp3' },
         { text: 'Silly seals sip soup.', img: FI + 'story/allit-s-seals.jpg', say: 'audio/t1/frill_allit_s2.mp3' }] },
-    { id: 't', big: 'Tt', name: 'Turtle', art: FI + 'letters/t_tama_sea_turtle.jpg', mouth: FI + 'mouths/mouth_t.jpg', say: 'This is the letter t.', tip: 'Tap your tongue. Short and quick.', tipLine: 'Tap your tongue. Short and quick.',
+    { id: 't', big: 'Tt', name: 'Turtle', art: FI + 'letters/t_tama_sea_turtle.jpg', mouth: FI + 'mouths/mouth_t.jpg', say: letterSay('t'), funny: funnySay('t'), tip: 'Tap your tongue. Short and quick.', tipLine: 'Tap your tongue. Short and quick.',
       lines: [
         { text: 'Tigers tap ten toes.', img: FI + 'story/allit-t-tigers.jpg', say: 'audio/t1/frill_allit_t1.mp3' },
         { text: 'Tiny turtles tumble.', img: FI + 'story/allit-t-turtles.jpg', say: 'audio/t1/frill_allit_t2.mp3' }] }
@@ -50,16 +63,18 @@
     storyTitle: 'Sam Sat on a Mat', blurb: 'The first four letters, a m s t, and the words they make.',
     focus: [], focusKind: 'letters', vowels: 'aeiou', label: 'a m s t', keyword: 'apple, mango, sun, top',
     /* The ten stops: nine stops, then the bell self-check (its gem comes from the shared engine, as in Units 1 to 13). */
+    /* Easiest first: letters, big and little, first sound, matching, building, sentences, then the story.
+       The song rides with Meet the letters. Story questions ride with the story, so the trail stays nine stops plus the bell. */
     stops: [
-      { id: 'meet', name: 'Meet the letters', beats: ['fmeet'] },
-      { id: 'song', name: 'Sing the song', beats: ['song', 'pa1', 'pa2'] },
-      { id: 'build', name: 'Build a word' },
+      { id: 'meet', name: 'Meet the letters', beats: ['fmeet', 'song'] },
+      { id: 'case', name: 'Big and little', beats: ['fcase'] },
+      { id: 'ears', name: 'First sound', beats: ['pa1', 'pa2'] },
       { id: 'pics', name: 'Picture match' },
       { id: 'sort', name: 'First letter sort', beats: ['fsort'] },
+      { id: 'build', name: 'Build a word' },
       { id: 'chain', name: 'Swap a letter', beats: ['fchain'] },
-      { id: 'story', name: 'Story' },
-      { id: 'ask', name: 'Story questions' },
-      { id: 'fill', name: 'Read and choose' }
+      { id: 'fill', name: 'Read and choose' },
+      { id: 'story', name: 'Story', beats: ['story', 'ask'] }
     ],
     fmeet: MEET,
     /* Beginner support: more items than the later units (8 per ear game, 6 build, 7 picture match, 5 read and choose). */
@@ -124,7 +139,8 @@
   const SLIDES = (g) => '#/foundation/slides/' + g;
 
   const SPOKEN = ['Foundations. Learn the letters.', 'Change one letter.', 'Tap the letter it starts with.'];
-  MEET.forEach((m) => { SPOKEN.push(m.say, m.tipLine); });
+  MEET.forEach((m) => { SPOKEN.push(m.say, m.funny, m.tipLine, 'Little ' + m.id + '.', 'Big ' + m.id.toUpperCase() + '.'); });
+  SPOKEN.push('Tap the little letter.');
   LESSON.swaps.forEach((s) => SPOKEN.push(s.line));
   LESSON.fsort.forEach((s) => SPOKEN.push(s.word));
   Object.keys(PICS).forEach((w) => SPOKEN.push(w));
@@ -153,7 +169,7 @@
   const picOf = (w) => HAVE[w] || (P0 + w + '.webp');
   const LETTER = (id, name, art, tip, tipLine, l1, i1, l2) => ({
     id: id, big: id.toUpperCase() + id, name: name, art: FI + 'letters/' + art, mouth: FI + 'mouths/mouth_' + id + '.jpg',
-    say: 'This is the letter ' + id + '.', tip: tip, tipLine: tip,
+    say: letterSay(id), funny: funnySay(id), tip: tip, tipLine: tip,
     lines: [{ text: l1, img: i1 }, { text: l2, img: AL + id + '2.webp' }]
   });
   const Wd = (t) => t.split(' ');
@@ -172,7 +188,14 @@
   }
   const SW = (from, to, line) => ({ from: from, to: to, line: line });
   /* A sentence is plain text or [text, blankWord, storyPage]. Sentences from the story show that page's picture, so they never contradict it. */
-  const SENT = (t) => (Array.isArray(t) ? { text: t[0], words: Wd(t[0]), blank: t[1], page: t[2] } : { text: t, words: Wd(t) });
+  /* A sentence is plain text, [text, blank, storyPage], or [text, blank, imagePath]. */
+  const SENT = (t) => {
+    if (!Array.isArray(t)) return { text: t, words: Wd(t) };
+    const o = { text: t[0], words: Wd(t[0]), blank: t[1] };
+    if (typeof t[2] === 'number') o.page = t[2];
+    else if (typeof t[2] === 'string') o.img = t[2];
+    return o;
+  };
 
   const TEAM_SPECS = [
     { n: 2, g: 'g2', label: 'p f i n', storyTitle: 'Pam in a Pit', keyword: 'pufferfish, fish, insect, noodle',
@@ -220,7 +243,7 @@
       swaps: [SW('cup', 'pup', 'Change c to p.'), SW('pot', 'dot', 'Change p to d.'), SW('dot', 'cot', 'Change d to c.'), SW('cat', 'mat', 'Change c to m.'),
         SW('mop', 'top', 'Change m to t.'), SW('cot', 'pot', 'Change c to p.'), SW('pup', 'cup', 'Change p to c.')],
       fsort: [['otter', 'o'], ['duck', 'd'], ['cat', 'c'], ['umbrella', 'u'], ['ox', 'o'], ['drum', 'd'], ['crab', 'c'], ['up', 'u']],
-      sentences: [['A pup is in the mud.', 'pup', 1], ['Mom pats the pup.', 'pats', 2], ['The pup sits in a pot.', 'pot', 3], ['Up, pup, up!', 'pup', 4], 'The cat is in the sun.', 'Mom is in the sun.'],
+      sentences: [['A pup is in the mud.', 'pup', 1], ['Mom pats the pup.', 'pats', 2], ['The pup sits in a pot.', 'pot', 3], ['Up, pup, up!', 'pup', 4], ['The pup is up!', 'up', 'img/f0pics/pup-up.webp'], 'The pup is fun!'],
       heart: ['the', 'is', 'I'], newWords: [], extraPics: ['mom', 'otter', 'ox', 'umbrella', 'up'],
       story: ['A pup is in the mud. Mud, mud, mud!', 'Mom pats the pup. Pat, pat!', 'The pup sits in a pot.', 'Up, pup, up! It is fun!'],
       ask: [{ q: 'What is the pup in?', line: 'A pup is in the mud.', choices: ['mud', 'pot', 'sun'] },
@@ -234,7 +257,7 @@
       trail: 'hill', path: { edge: '#2f5d1e', fill: '#fdf3d0', dash: '#e5533d' },
       meet: [
         LETTER('g', 'Goat', 'g_gogo_goat.jpg', 'Back of your tongue. Voice on.', 'Lift the back of your tongue. Voice on.', 'Goats gulp green grapes!', AL + 'g1.webp', 'Gorillas gobble gumdrops!'),
-        LETTER('b', 'Ball', 'b_bani_ball.jpg', 'Lips together. Pop, voice on.', 'Lips together, then pop. Voice on.', 'Bears bounce big blue balls!', AL + 'b1.webp', 'Bunnies bake banana bread!'),
+        LETTER('b', 'Ball', 'b_bani_ball.jpg', 'Lips together. Pop, voice on.', 'Lips together, then pop. Voice on.', 'Bears bounce big beach balls!', 'img/f0allit/bears-beach-balls.webp', 'Bunnies bake banana bread!'),
         LETTER('e', 'Elephant', 'e_ellie_elephant.jpg', 'Smile a little. Jaw drops.', 'Smile a little and drop your jaw.', 'Elephants enter the elevator!', ST + 'allit-e-elephants.jpg', 'Elves exercise with eggs!'),
         LETTER('k', 'Kite', 'k_kiko_kite.jpg', 'Back of your tongue. Click.', 'Lift the back of your tongue. Click.', 'Kangaroos kick kites!', AL + 'k1.webp', 'Koalas kiss kittens!')
       ],
@@ -386,7 +409,8 @@
     };
     TEACH2[k] = { slides: SLIDES(S.g), files: [{ title: 'Team ' + S.n + ' daily practice sheets', href: 'foundation/printables/Team' + S.n + '_Quick_Sounds.pdf' }],
       days: [{ label: 'Day 1' }, { label: 'Day 2' }, { label: 'Day 3' }, { label: 'Bonus Practice' }] };
-    S.meet.forEach((m) => { SPOKEN.push(m.say, m.tipLine); m.lines.forEach((ln) => SPOKEN.push(ln.text)); });
+    S.meet.forEach((m) => { SPOKEN.push(m.say, m.funny, m.tipLine, 'Little ' + m.id + '.', 'Big ' + m.id.toUpperCase() + '.'); m.lines.forEach((ln) => SPOKEN.push(ln.text)); });
+    S.sentences.forEach((x) => SPOKEN.push(Array.isArray(x) ? x[0] : x));
     L.swaps.forEach((s) => SPOKEN.push(s.line));
     Object.keys(L.pics).forEach((w) => SPOKEN.push(w));
   });

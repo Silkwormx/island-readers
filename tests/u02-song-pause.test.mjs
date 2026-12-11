@@ -42,12 +42,13 @@ test('every live song waits about two seconds after the song before the next ste
   assert.match(gt, /function waitAfterSong\(/);
   assert.match(gt, /markSongEnded\(\);\s*if \(view\.scr\.ok\(\)\) view\.glowNext\(\);/);
   assert.match(gt, /holdAfterSong\(\); unhook\(\); ctx\.next\(\);/);
-  assert.match(gt, /waitAfterSong\(\(\) => \{ if \(view\.scr\.ok\(\)\) speak\(\); \}\);/);
+  assert.match(gt, /waitAfterSong\(\(\) => \{/);
+  assert.match(gt, /if \(!view\.scr\.ok\(\)\) return;/);
   assert.match(u11, /IR\.markSongEnded\(\)/);
   assert.match(u11, /IR\.holdAfterSong\(\)/);
   assert.match(u11, /IR\.waitAfterSong/);
 });
 
-test('service worker cache is ir-20261210hw1', () => {
-  assert.match(sw, /const CACHE = 'ir-20261210hw1'/);
+test('service worker cache is ir-20261213hw1', () => {
+  assert.match(sw, /const CACHE = 'ir-20261213hw1'/);
 });

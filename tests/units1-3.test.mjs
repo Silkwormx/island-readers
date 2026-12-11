@@ -63,7 +63,7 @@ test('house style: no em dashes, no banned words, no letter-sound TTS', () => {
 });
 
 test('service worker caches the new code', () => {
-  assert.match(sw, /ir-20261210hw1/);
+  assert.match(sw, /ir-20261213hw1/);
   assert.match(sw, /"\.\/data_u123\.js"/);
   assert.match(sw, /"\.\/js\/u123\.js"/);
 });
