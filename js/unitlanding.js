@@ -1,8 +1,8 @@
 /* Shared unit landing (IR-33, Dec 2026). The first screen when any unit 1 to 14 opens.
-   Approved design "c7": Home pill top left; Slides (teacher only) and Printables pills top right;
+   Approved design "c7": Home pill top left; one Slides & Printables button top right;
    a full-width unit scene with a cream ribbon (bell, "Unit N · Title", sounds, round speaker);
-   tappable lesson cards (story scene, number, gems, next-lesson highlight); then a matching
-   sea-glass pair: Stories (that unit's Library) and Practice (that unit's review games).
+   tappable lesson cards (story scene, number, gems, next-lesson highlight); then one mint row
+   of unit tiles (songs, the trail, the lesson song, stories, and games).
    js/gemtrail.js unitLandingFor() gathers the data and calls IR.unitLanding(app, cfg). */
 (function () {
   'use strict';
@@ -74,8 +74,6 @@
   };
   /* Story thumbnails for the Stories strip: the story's first page, unless that page has no characters
      (the old orange bell) or is the cat picture. */
-  const STORY_THUMB = { u12: null, u14: 'img/u14_p06.webp', u15: 'img/u153_p06.webp', u16: 'img/u163_p06.webp', u17: 'img/u172_p06.webp', u18: 'img/u182_p06.webp', u19: 'img/u192_p06.webp', u20: 'img/u203_p06.webp' };
-  const GAME_THUMBS = ['foundation/img/games/build.jpg', 'foundation/img/games/sort.jpg', 'foundation/img/games/hunt.jpg'];
   /* Where each unit scene is cropped on wide screens, so the ribbon sits below Zip's and Frill's faces. */
   const SCENE_POS = { 0: 'center 12%', 2: 'center 62%', 7: 'center 30%', 8: 'center 30%', 9: 'center 10%', 10: 'center 40%', 11: 'center 35%', 12: 'center 35%', 13: 'center 35%', 14: 'center 30%', 15: 'center 28%', 16: 'center 30%', 17: 'center 32%', 18: 'center 18%', 19: 'center 18%', 20: 'center 12%', 21: 'center 22%', 22: 'center 40%' };
   const SCENE_POS_PHONE = { 0: 'center 50%', 7: 'center 12%', 8: 'center 4%', 9: 'center 6%', 10: 'center 20%', 11: 'center 12%', 12: 'center 6%', 13: 'center 10%', 14: 'center 20%', 15: 'center 18%', 16: 'center 16%', 17: 'center 14%', 18: 'center 14%', 19: 'center 14%', 20: 'center 14%', 21: 'center 14%', 22: 'center 14%' };
@@ -144,77 +142,15 @@
   function go(href) {
     return () => { if (Snd && Snd.stop) Snd.stop(); location.hash = href; };
   }
-  function pill(label, iconName, cls) {
-    return h('button', { class: 'ul-pill' + (cls ? ' ' + cls : ''), type: 'button' },
-      h('span', { class: 'ico' }, svg(ICONS[iconName])), h('span', null, label));
-  }
-  /* A pill that opens a short list of links under it (Printables with several files, Slides for every lesson). */
-  function popPill(wrapCls, button, items) {
-    const wrap = h('div', { class: 'ul-popwrap ' + wrapCls });
-    const list = h('div', { class: 'ul-pop', hidden: '' }, ...items);
-    button.setAttribute('aria-expanded', 'false');
-    function onDoc(e) { if (!wrap.contains(e.target)) setOpen(false); }
-    function onKey(e) { if (e.key === 'Escape') setOpen(false); }
-    function setOpen(open) {
-      list.hidden = !open;
-      button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      button.classList.toggle('is-open', open);
-      document.removeEventListener('click', onDoc);
-      document.removeEventListener('keydown', onKey);
-      if (open) { document.addEventListener('click', onDoc); document.addEventListener('keydown', onKey); }
-    }
-    button.addEventListener('click', (e) => { e.stopPropagation(); setOpen(list.hidden); });
-    wrap.append(button, list);
-    return wrap;
-  }
-  /* Slides: teacher only. Opens this unit's slideshow list (the Teacher Slides each lesson had before).
-     It sits in .teacher-controls, so it is hidden in a student build (no teacher-controls class on <html>). */
-  function slidesPill(cfg) {
-    const decks = [];
-    if (cfg.hub && cfg.hub.slides) decks.push({ title: 'Unit ' + cfg.unit + ' slides', href: cfg.hub.slides });
-    cfg.lessons.forEach((L) => { if (L.slides && !decks.some((d) => d.href === L.slides)) decks.push({ title: L.deckLabel || ('Lesson ' + L.n + ' \u00b7 ' + L.title), href: L.slides }); });
-    if (!decks.length) return null;
-    const btn = pill('Slides', 'slides', 'ul-slides');
-    btn.setAttribute('aria-label', 'Slides, this unit\u2019s slideshows');
-    if (decks.length === 1) {
-      btn.addEventListener('click', go(decks[0].href));
-      return h('div', { class: 'ul-popwrap teacher-controls' }, btn);
-    }
-    return popPill('teacher-controls', btn, decks.map((d) => h('a', { class: 'ul-poplink', href: d.href, onclick: () => { if (Snd && Snd.stop) Snd.stop(); } }, d.title)));
-  }
-  /* Printables: same files as before (the unit's teacher box). */
-  function printPill(cfg) {
-    const files = (cfg.hub && cfg.hub.files) || [];
-    const btn = pill('Printables', 'print', 'ul-print');
-    if (!files.length) {
-      btn.disabled = true;
-      btn.classList.add('is-soon');
-      btn.setAttribute('aria-label', 'Printables. Coming soon');
-      return h('div', { class: 'ul-popwrap' }, btn);
-    }
-    return popPill('', btn, files.map((f) => h('a', { class: 'ul-poplink' + (f.small ? ' tmsmall' : ''), href: f.href, target: '_blank', rel: 'noopener' }, f.title)));
+  /* One materials button. The old Slides and Printables pills are folded into its pop-up. */
+  function slideshowButton(cfg) {
+    if (!IR.materialsButton) return null;
+    const hub = (cfg.hub && cfg.hub.files) || [];
+    return IR.materialsButton(cfg.unit, cfg.lessons, 'ul-popwrap ul-slidewrap', '', hub);
   }
   function lessonArt(L) {
     return L.art || CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
   }
-  function storyThumbs(cfg) {
-    const out = [];
-    cfg.lessons.forEach((L) => {
-      const t = Object.prototype.hasOwnProperty.call(STORY_THUMB, L.key) ? STORY_THUMB[L.key] : (L.pages && L.pages[0]);
-      if (t && out.indexOf(t) < 0) out.push(t);
-    });
-    cfg.lessons.forEach((L) => { const a = lessonArt(L); if (out.length < 3 && out.indexOf(a) < 0) out.push(a); });
-    return out.slice(0, 3);
-  }
-  function strip(cls, iconName, title, sub, thumbs, href) {
-    const b = h('button', { class: 'ul-strip ' + cls, type: 'button', 'aria-label': title + ', ' + sub },
-      h('span', { class: 'ul-strip-ico', 'aria-hidden': 'true' }, svg(ICONS[iconName])),
-      h('span', { class: 'ul-strip-txt' }, h('h2', null, title), h('p', null, sub)),
-      h('span', { class: 'ul-strip-thumbs', 'aria-hidden': 'true' }, ...thumbs.map((src) => h('img', { src: src, alt: '', loading: 'lazy' }))));
-    b.addEventListener('click', go(href));
-    return b;
-  }
-
   IR.unitLanding = function (app, cfg) {
     IR.newScreen();
     const u = cfg.unit;
@@ -235,7 +171,7 @@
       h('img', { class: 'ul-scene', src: HERO[u] || cfg.scene, alt: HERO_ALT[u] || cfg.sceneAlt || '', style: pos ? 'object-position:' + pos : null }),
       h('div', { class: 'ul-ribbon' + (String(cfg.sounds || '').length > 34 ? ' is-long' : '') }, spk,
         h('div', { class: 'ul-ribbon-txt' },
-          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632', !!cfg.rainbow)), (cfg.kicker || 'Unit ' + u) + ' \u00b7 ' + cfg.name),
+          h('h1', null, h('span', { class: 'ul-bell' }, bellSvg(cfg.bell || '#CD7F32', cfg.bellDark || '#5a4632', !!cfg.rainbow)), (cfg.kicker || 'Unit ' + u) + ': ' + cfg.name),
           cfg.sounds ? h('p', null, cfg.sounds) : null)));
 
     const cards = h('div', { class: 'ul-lessons ul-n' + cfg.lessons.length });
@@ -258,17 +194,17 @@
       cards.append(card);
     });
 
-    const strips = h('div', { class: 'ul-strips' },
-      strip('ul-stories', 'book', 'Stories', 'Read the books again', storyThumbs(cfg), cfg.library || '#/library/u' + u),
-      strip('ul-practice', 'gamepad', 'Practice', 'Games from every lesson', GAME_THUMBS, cfg.review || '#/u' + u + '/review'));
-
+    const where = (cfg.kicker || (u === 0 ? 'Foundations' : 'Unit ' + u)) + ': ' + cfg.name;
+    const dock = IR.gemTrail && IR.gemTrail.sidebar ? IR.gemTrail.sidebar(u, null, 'home') : null;
     const screen = h('div', {
       class: 'screen unitlanding ul-u' + u,
       style: '--bell:' + (cfg.bell || '#CD7F32') + ';--bellDark:' + (cfg.bellDark || '#7a4413') + ';--bellSoft:' + (cfg.bellSoft || '#f6e3cf')
     },
-      h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('div', { class: 'ul-tools' }, slidesPill(cfg), printPill(cfg))),
-      banner,
-      h('div', { class: 'ul-main' }, cards, strips));
+      h('div', { class: 'ul-col' },
+        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slideshowButton(cfg))),
+        banner,
+        h('div', { class: 'ul-main' }, cards),
+        dock));
     app.append(screen);
     if (IR.teach) IR.teach.sync();
   };

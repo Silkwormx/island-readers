@@ -123,11 +123,14 @@
 
 /* Phone */
 @media (max-width:800px){
-  .unitlanding .ul-top{padding:.32rem .5rem;gap:.25rem}
+  .unitlanding .ul-top{flex-wrap:wrap;padding:.32rem .5rem;gap:.25rem}
+  .unitlanding .ul-tools{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
   .unitlanding .ul-top .homebtn,
-  .unitlanding .ul-pill{min-height:2.35rem;padding:.08rem .55rem;font-size:.84rem;gap:.2rem}
+  .unitlanding .ul-pill,
+  .unitlanding .ul-slideshow{min-height:2.35rem;padding:.08rem .42rem;font-size:.76rem;gap:.15rem}
   .unitlanding .ul-top .homebtn .ico,
-  .unitlanding .ul-pill .ico{width:1rem;height:1rem}
+  .unitlanding .ul-pill .ico,
+  .unitlanding .ul-slideshow .ico{width:1rem;height:1rem}
   .unitlanding .ul-tools{gap:.3rem}
   .unitlanding .ul-scene{aspect-ratio:16/8;max-height:34vh;object-position:center 26%}
   .unitlanding .ul-ribbon{bottom:.45rem;padding:.28rem 1.25rem .28rem .4rem;gap:.35rem;max-width:calc(100% - 1rem)}
@@ -189,4 +192,310 @@
 .unitlanding .ul-img img{object-position:center}
 @media (min-width:801px){
   .unitlanding .ul-lessons.ul-n2{width:min(100%,44rem);margin:0 auto}
+}
+
+/* Approved layout on every unit and Foundations.
+   The title shows once, in the banner. The side tiles sit in one mint row under the lessons.
+   Lesson pictures use the full width and grow down to that row.
+   One row for 1 to 4 lessons. Five, six and seven use two rows so the pictures stay wide. */
+.unitlanding .ul-where{display:none}
+.unitlanding .ul-col{min-width:0;display:flex;flex-direction:column}
+@media (min-width:801px){
+  .screen.unitlanding{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+  .screen.unitlanding .ul-col{flex:1 1 auto;height:100dvh;min-height:0;overflow:hidden;padding-bottom:4px;box-sizing:border-box}
+  .unitlanding .ul-top{flex:none}
+  .unitlanding .ul-banner{flex:none}
+  .unitlanding .ul-scene,
+  .unitlanding.ul-u0 .ul-scene,
+  .unitlanding.ul-u6 .ul-scene{
+    height:clamp(7.2rem,26dvh,13.5rem);max-height:clamp(7.2rem,26dvh,13.5rem);
+    aspect-ratio:auto;width:100%;object-fit:cover
+  }
+  .unitlanding.ul-u6 .ul-scene{object-position:center 36%}
+  .unitlanding .ul-ribbon{bottom:.4rem}
+  .unitlanding .ul-main{
+    display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+    flex:1 1 auto;min-height:0;width:100%;max-width:none;height:auto;overflow:hidden;
+    gap:clamp(.28rem,.7dvh,.45rem);
+    padding:clamp(.28rem,.8dvh,.55rem) .7rem clamp(.3rem,.9dvh,.6rem);box-sizing:border-box
+  }
+  .unitlanding .ul-lessons,
+  .unitlanding .ul-lessons.ul-n1,
+  .unitlanding .ul-lessons.ul-n2,
+  .unitlanding .ul-lessons.ul-n3,
+  .unitlanding .ul-lessons.ul-n4,
+  .unitlanding .ul-lessons.ul-n5,
+  .unitlanding .ul-lessons.ul-n6,
+  .unitlanding .ul-lessons.ul-n7{
+    width:100%;height:auto;min-height:0;margin:0;flex:1 1 auto;
+    align-items:stretch;align-content:stretch
+  }
+  .unitlanding .ul-lessons.ul-n1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .unitlanding .ul-lessons.ul-n2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  .unitlanding .ul-lessons.ul-n3{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  .unitlanding .ul-lessons.ul-n4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  .unitlanding .ul-lessons.ul-n5,
+  .unitlanding .ul-lessons.ul-n6{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr)
+  }
+  .unitlanding .ul-lessons.ul-n5 .ul-card,
+  .unitlanding .ul-lessons.ul-n6 .ul-card{grid-column:span 2}
+  .unitlanding .ul-lessons.ul-n5 .ul-card:nth-child(4){grid-column:2 / span 2}
+  .unitlanding .ul-lessons.ul-n5 .ul-card:nth-child(5){grid-column:4 / span 2}
+  .unitlanding .ul-lessons.ul-n7{
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr)
+  }
+  .unitlanding .ul-lessons.ul-n7 .ul-card{grid-column:span 2}
+  .unitlanding .ul-lessons.ul-n7 .ul-card:nth-child(5){grid-column:2 / span 2}
+  .unitlanding .ul-lessons.ul-n7 .ul-card:nth-child(6){grid-column:4 / span 2}
+  .unitlanding .ul-lessons.ul-n7 .ul-card:nth-child(7){grid-column:6 / span 2}
+  .unitlanding .ul-card{height:100%;min-height:0;align-self:stretch}
+  .unitlanding .ul-img,
+  .unitlanding .ul-lessons.ul-n2 .ul-img,
+  .unitlanding .ul-lessons.ul-n3 .ul-img,
+  .unitlanding .ul-lessons.ul-n7 .ul-img{
+    flex:1 1 auto;width:100%;min-height:clamp(3.2rem,10dvh,6rem);height:auto;max-height:none;aspect-ratio:auto
+  }
+  .unitlanding .ul-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+  .unitlanding .ul-body{flex:0 0 auto;gap:0;padding:.08rem .35rem .14rem}
+  .unitlanding .ul-n{width:1.4rem;height:1.4rem;margin:.04rem auto;font-size:.82rem}
+  .unitlanding .ul-title{font-size:clamp(.88rem,1.25vw,1.08rem);line-height:1.05}
+  .unitlanding .ul-note{font-size:.75rem;line-height:1.1}
+  .unitlanding .ul-gems{margin-top:0;font-size:.78rem}
+  .unitlanding .ul-strips{flex-direction:row;height:auto;flex:0 0 auto;width:100%;margin-top:0}
+  .unitlanding .ul-strip{flex:1 1 0;height:auto;min-height:0;padding:.32rem .65rem}
+  .unitlanding .ul-strip-txt p{white-space:normal}
+  .unitlanding .gt-side.unitside.unitdock,
+  .gtrail .gt-side.unitside.unitdock{
+    flex:0 0 auto;width:100%;height:auto;min-height:0;flex-direction:row;align-items:stretch;
+    border-right:0;border-top:3px solid #2F6B5E;background:#FFF8E7;
+    gap:.4rem;padding:.35rem .55rem;box-sizing:border-box;overflow:visible
+  }
+  .unitlanding .unitdock > .us-tile,
+  .gtrail .unitdock > .us-tile,
+  .unitlanding .unitdock > .unitside-drop,
+  .gtrail .unitdock > .unitside-drop{flex:1 1 0;min-width:0;height:auto;min-height:44px}
+  .unitlanding .unitdock .us-tile,
+  .gtrail .unitdock .us-tile{
+    flex-direction:row;justify-content:center;align-items:center;gap:.4rem;min-height:44px;height:auto;
+    padding:.28rem .45rem;border:2.5px solid #2F6B5E;border-radius:1.4rem;
+    background:#D9EFE6;color:#2B2540;box-shadow:0 3px 0 #2F6B5E;
+    font-size:clamp(13px,1.1vw,16px);overflow:visible;text-align:center
+  }
+  .unitlanding .unitdock .us-tile-ico,
+  .gtrail .unitdock .us-tile-ico{
+    width:2.15rem;height:2.15rem;border-radius:50%;background:#fff;border:2px solid #2F6B5E;padding:3px;box-sizing:border-box
+  }
+  .unitlanding .unitdock .us-tile-name,
+  .gtrail .unitdock .us-tile-name{font-size:inherit;line-height:1.15;text-align:center;text-wrap:balance}
+  .unitlanding .unitdock .unitside-panel,
+  .gtrail .unitdock .unitside-panel{
+    position:fixed;left:50%;right:auto;top:auto;bottom:4.6rem;transform:translateX(-50%);
+    width:min(42rem,calc(100vw - 1.4rem));max-height:min(64dvh,30rem)
+  }
+}
+/* 125% of 1366x768 is a short layout viewport. A shorter banner gives the lesson pictures the height they need. */
+@media (min-width:801px) and (max-height:680px){
+  .unitlanding .ul-scene,
+  .unitlanding.ul-u0 .ul-scene,
+  .unitlanding.ul-u6 .ul-scene{
+    height:clamp(4.4rem,14dvh,7.2rem);max-height:clamp(4.4rem,14dvh,7.2rem)
+  }
+}
+@media (max-width:800px){
+  .screen.unitlanding{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden}
+  .screen.unitlanding .ul-col{flex:1 1 auto;min-height:0;overflow:hidden;height:auto}
+  .unitlanding .ul-main{flex:1 1 auto;min-height:0;overflow:auto}
+  .unitlanding .ul-lessons,
+  .unitlanding .ul-lessons.ul-n2,
+  .unitlanding .ul-lessons.ul-n3,
+  .unitlanding .ul-lessons.ul-n4,
+  .unitlanding .ul-lessons.ul-n7{grid-template-columns:minmax(0,1fr)}
+  .unitlanding .ul-lessons.ul-n3 .ul-card:last-child,
+  .unitlanding .ul-lessons.ul-n7 .ul-card:last-child{grid-column:auto;width:100%;justify-self:stretch}
+  .unitlanding .gt-side.unitside.unitdock,
+  .gtrail .gt-side.unitside.unitdock{
+    flex:0 0 auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;width:100%;height:auto;
+    scroll-snap-type:x mandatory;
+    gap:.35rem;padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom));
+    border-right:0;border-top:3px solid #2F6B5E;background:#FFF8E7
+  }
+  .unitlanding .unitdock .us-tile,
+  .gtrail .unitdock .us-tile{
+    flex:none;flex-direction:row;align-items:center;justify-content:center;width:100%;min-width:0;height:auto;
+    min-height:44px;font-size:13px;gap:.35rem;padding:.28rem .45rem;
+    border:2.5px solid #2F6B5E;border-radius:1.4rem;
+    background:#D9EFE6;color:#2B2540;box-shadow:0 3px 0 #2F6B5E;
+    overflow:visible;text-align:center
+  }
+  .unitlanding .unitdock .us-tile-ico,
+  .gtrail .unitdock .us-tile-ico{
+    width:2rem;height:2rem;flex:none;border-radius:50%;background:#fff;border:2px solid #2F6B5E;padding:3px;box-sizing:border-box
+  }
+  .unitlanding .unitdock .us-tile-name,
+  .gtrail .unitdock .us-tile-name{overflow-wrap:normal;height:auto;width:auto;max-width:100%;color:#2B2540}
+  .unitlanding .gt-side.unitside.unitdock > .us-tile,
+  .gtrail .gt-side.unitside.unitdock > .us-tile,
+  .unitlanding .gt-side.unitside.unitdock > .unitside-drop,
+  .gtrail .gt-side.unitside.unitdock > .unitside-drop{
+    flex:1 1 0;min-width:0;max-width:none;
+    height:auto;align-self:center;min-height:44px;scroll-snap-align:start
+  }
+  .unitlanding .unitdock .unitside-panel,
+  .gtrail .unitdock .unitside-panel{position:fixed;left:.4rem;right:.4rem;top:auto;bottom:4.8rem;width:auto;max-height:62dvh;transform:none}
+}
+.gt-side.unitside.unitdock .us-tile{background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E}
+.gt-side.unitside.unitdock .us-tile-ico{border-radius:50%;background:#fff;border:2px solid #2F6B5E}
+/* Lesson maps: a yellow back square at the top of the left column, level with the title,
+   then a gap, then the mint lesson squares. The trail picture fills the rest. */
+.gtrail[data-view="map"] .u11t-top .gt-where{display:none}
+.screen.gtrail.gt-hasdock{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  height:100%;max-height:100%;overflow:hidden
+}
+.gtrail.gt-hasdock .gt-main{display:contents}
+.gtrail.gt-hasdock .u11t-top{
+  grid-column:1 / -1;grid-row:1;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;min-height:3.2rem;
+  padding:.3rem 8.5rem .3rem 9.4rem;box-sizing:border-box
+}
+.gtrail.gt-hasdock .u11t-teach{position:absolute;top:.35rem;right:.4rem;z-index:6;padding:0}
+.gtrail .gt-slideshow{
+  position:absolute;top:.28rem;right:.4rem;z-index:7;display:inline-flex;align-items:center;gap:.35rem;
+  min-height:44px;padding:.15rem .75rem;box-sizing:border-box;border-radius:1rem;text-decoration:none;
+  background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E;
+  font:700 15px/1.1 Andika,sans-serif
+}
+.gtrail .gt-slideshow .ico{width:1.15rem;height:1.15rem;color:#2B2540}
+.gtrail.gt-hasdock:has(.gt-slideshow) .u11t-top{padding-right:14.5rem}
+.gtrail .gt-stopmats{z-index:20}
+.gtrail:has(.gt-stopmats) .gt-stopmark{max-width:calc(100% - 15rem)}
+.unitlanding .ul-slideshow{
+  display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.15rem .75rem;box-sizing:border-box;
+  border-radius:1rem;background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E;
+  font:700 15px/1.1 Andika,sans-serif;cursor:pointer
+}
+.unitlanding .ul-slideshow .ico{width:1.15rem;height:1.15rem}
+.ul-slidepop{
+  position:fixed;z-index:200;display:flex;flex-direction:column;align-items:stretch;gap:.45rem;
+  width:min(400px,calc(100vw - 1rem));max-width:min(420px,calc(100vw - 1rem));
+  max-height:min(70dvh,36rem);overflow:auto;padding:.55rem;box-sizing:border-box;
+  background:#FFFDF8;border:3px solid #2F6B5E;border-radius:1rem;box-shadow:0 8px 20px rgba(47,107,94,.22)
+}
+.ul-slidepop[hidden]{display:none}
+.unitlanding .ul-slidecard,
+.gtrail .ul-slidecard,
+.ul-slidecard{
+  display:flex;flex-direction:column;gap:.2rem;width:100%;min-width:0;margin:0;padding:.3rem;box-sizing:border-box;
+  background:#FFF8E7;color:#2B2540;border:3px solid #2F6B5E;border-radius:.8rem;text-decoration:none;text-align:center;
+  font:700 .85rem/1.15 Andika,sans-serif
+}
+.ul-slidecard-pic{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:.4rem;background:#F6EBD2}
+.ul-slidecard-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ul-slidelink{
+  display:block;margin:.15rem .2rem 0;padding:.2rem .35rem;border-radius:.55rem;
+  background:#D9EFE6;color:#2B2540;border:2px solid #2F6B5E;text-decoration:none;
+  font:700 .78rem/1.15 Andika,sans-serif;white-space:normal
+}
+.gtrail .gt-slidewrap{position:absolute;top:.28rem;right:.4rem;z-index:7}
+.gtrail .gt-slidewrap.gt-stopmats{z-index:20}
+.gtrail .gt-slidewrap .gt-slideshow{position:static}
+.gtrail .gt-slidepop{
+  position:absolute;top:calc(100% + .35rem);right:0;z-index:8;display:flex;flex-direction:column;gap:.3rem;
+  min-width:9rem;padding:.4rem;background:#FFFDF8;border:3px solid #2F6B5E;border-radius:.8rem
+}
+.gtrail .gt-slidepop[hidden]{display:none}
+.gtrail .gt-slidepop a{
+  display:block;padding:.35rem .5rem;border-radius:.55rem;background:#D9EFE6;color:#2B2540;
+  border:2px solid #2F6B5E;text-decoration:none;font:700 14px/1.15 Andika,sans-serif;text-align:center
+}
+@media (max-width:800px){
+  .gtrail .gt-slideshow,.unitlanding .ul-slideshow{font-size:13px;padding:.1rem .45rem;min-height:44px}
+  .gtrail.gt-hasdock:has(.gt-slideshow) .u11t-top{padding-right:.45rem}
+  .gtrail:has(.gt-stopmats) .gt-stopmark{max-width:calc(100% - 12.4rem)}
+  .ul-slidepop{left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
+}
+.gtrail.gt-hasdock .u11t-stage{grid-column:2;grid-row:2;min-height:0;min-width:0;height:100%}
+.gtrail.gt-hasdock .qcount{grid-column:2;grid-row:3}
+.gtrail.gt-hasdock .gt-side.unitside.lessondock{
+  grid-column:1;grid-row:1 / 4;width:clamp(6.2rem,15vh,8.2rem);height:auto;min-height:0;z-index:6;
+  flex-direction:column;align-items:stretch;justify-content:flex-start;
+  border-top:0;border-right:3px solid #2F6B5E;background:#FFF8E7;
+  gap:.4rem;padding:.35rem .4rem .45rem;box-sizing:border-box;overflow:visible
+}
+.gtrail.gt-hasdock .gt-side.unitside.lessondock > .us-tile,
+.gtrail.gt-hasdock .gt-side.unitside.lessondock > .unitside-drop{
+  flex:0 0 auto;width:100%;min-width:0;max-width:none;height:auto;aspect-ratio:1;min-height:44px;align-self:center
+}
+.gtrail .lessondock > .unitside-drop > .us-tile{width:100%;height:100%;aspect-ratio:auto}
+.gtrail .lessondock .us-tile{
+  flex-direction:column;justify-content:center;align-items:center;gap:.2rem;
+  min-height:44px;padding:.3rem .25rem;border-radius:1rem;
+  background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E;
+  font-size:clamp(12px,1.5vh,15px);text-align:center
+}
+.gtrail .lessondock .us-tile-ico{width:42%;height:42%;max-width:2.6rem;max-height:2.6rem}
+.gtrail .lessondock .us-tile-name{font-size:inherit;line-height:1.1;text-align:center}
+.gtrail .gt-side.unitside.lessondock .us-back{
+  background:#F6C945;color:#2B2540;border:2.5px solid #C49212;box-shadow:0 3px 0 #C49212;
+  margin-bottom:.95rem
+}
+.gtrail .gt-side.unitside.lessondock .us-back .us-tile-ico{background:transparent;border:0;border-radius:0}
+.gtrail .gt-side.unitside.lessondock .us-back .us-tile-name,
+.gtrail .gt-side.unitside.lessondock .us-back .ico{color:#2B2540}
+@media (max-width:800px){
+  .screen.gtrail.gt-hasdock{display:flex;flex-direction:column;height:100dvh;max-height:100dvh}
+  .gtrail.gt-hasdock .gt-main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+  .gtrail.gt-hasdock .u11t-bar{top:.15rem;left:.25rem}
+  .gtrail.gt-hasdock .u11t-top{padding:.15rem .35rem 0;min-height:0}
+  .gtrail.gt-hasdock .u11t-stage{flex:1 1 auto;grid-column:auto;min-height:0}
+  .gtrail.gt-hasdock .qcount{grid-column:auto}
+  .gtrail.gt-hasdock .gt-side.unitside.lessondock{
+    order:3;flex-direction:row;flex-wrap:nowrap;width:100%;height:auto;
+    border-right:0;border-top:3px solid #2F6B5E;
+    justify-content:stretch;gap:.35rem;padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom))
+  }
+  .gtrail.gt-hasdock .gt-side.unitside.lessondock > .us-tile,
+  .gtrail.gt-hasdock .gt-side.unitside.lessondock > .unitside-drop{
+    flex:1 1 0;width:auto;min-width:0;max-width:none;height:auto;aspect-ratio:1;min-height:44px;align-self:center
+  }
+  .gtrail[data-view="map"] .u11t-top .acttitle{padding:0!important}
+  .gtrail .gt-side.unitside.lessondock .us-back{margin-bottom:0;margin-right:.85rem}
+}
+/* Lesson trail: same header as the unit page. Back on the left, title and gem pips in the middle, Slides & Printables on the right. The map fills the rest. */
+.screen.gtrail[data-view="map"]{height:100%;max-height:100%;overflow:hidden}
+.gtrail[data-view="map"] .u11t-bar{display:none}
+.gtrail[data-view="map"] .u11t-top{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.35rem .5rem;
+  padding:.28rem .5rem .15rem;min-height:0;position:relative;z-index:8;box-sizing:border-box
+}
+.gtrail[data-view="map"] .gt-mapback{
+  grid-column:1;justify-self:start;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+  min-height:2.15rem;min-width:44px;margin:0;padding:.12rem .75rem;box-sizing:border-box;
+  border:2px solid #2B2540;border-radius:999px;background:#fff;color:#2B2540;
+  box-shadow:0 2px 0 #2B2540;font:700 .92rem/1 Andika,sans-serif;letter-spacing:.02em;
+  white-space:nowrap;cursor:pointer
+}
+.gtrail[data-view="map"] .gt-mapback .ico{width:1.08rem;height:1.08rem;display:inline-flex;flex:none;color:#2B2540}
+.gtrail[data-view="map"] .gt-mapback .ico svg{width:100%;height:100%;display:block}
+.gtrail[data-view="map"] .gt-maptitle{
+  grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:.12rem
+}
+.gtrail[data-view="map"] .gt-maptitle .gt-pouch{margin:0}
+.gtrail[data-view="map"] .gt-slidewrap{position:static;grid-column:3;justify-self:end;top:auto;right:auto;z-index:8}
+.gtrail[data-view="map"] .u11t-top .acttitle{padding:0!important;font-size:clamp(1.05rem,2.2vw,1.45rem)}
+.gtrail[data-view="map"] .u11t-stage{flex:1 1 auto;min-height:0;width:100%;padding:.1rem .4rem 0}
+.gtrail[data-view="map"] .u11t-mapwrap{width:100%;height:100%;max-height:100%}
+.gtrail[data-view="map"] .qcount{flex:none}
+@media (max-width:800px){
+  .gtrail[data-view="map"] .u11t-top{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"back slides" "title title"
+  }
+  .gtrail[data-view="map"] .gt-mapback{grid-area:back;font-size:.78rem;padding:.08rem .5rem}
+  .gtrail[data-view="map"] .gt-slidewrap{grid-area:slides}
+  .gtrail[data-view="map"] .gt-maptitle{grid-area:title;grid-column:1 / -1}
 }

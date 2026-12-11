@@ -113,8 +113,16 @@
     const each = (row.clientWidth - gap * (boxes.length - 1)) / boxes.length;
     let longest = 1;
     boxes.forEach((b) => { longest = Math.max(longest, (b.textContent || '').replace(/\s+/g, '').length); });
-    const size = Math.max(14, Math.min(44, (each - 18) / Math.max(longest, 1) / 0.58));
+    let size = Math.max(12, Math.min(44, (each - 18) / Math.max(longest, 1) / 0.62));
     boxes.forEach((b) => { b.style.fontSize = size.toFixed(1) + 'px'; });
+    let guard = 0;
+    while (guard++ < 10) {
+      let over = false;
+      boxes.forEach((b) => { if (b.scrollWidth > b.clientWidth + 1) over = true; });
+      if (!over || size <= 12) break;
+      size = Math.max(12, size - 1.5);
+      boxes.forEach((b) => { b.style.fontSize = size.toFixed(1) + 'px'; });
+    }
   }
   /* Scale a lesson card to the visible stage so pictures and words are not clipped. */
   function fitStage(stage) {

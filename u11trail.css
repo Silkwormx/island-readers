@@ -442,10 +442,10 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 /* IR-26 Dec 4: Unit 1 fixes */
 /* Heart words: the heart sits above the word */
 /* heart words: the heart floats ABOVE the word, so the word keeps the normal baseline and descenders (p, g) are never cut */
-.u11t-hw{position:relative;display:inline-block;line-height:inherit}
-.u11t-hwmark{position:absolute;left:50%;bottom:88%;transform:translateX(-50%);color:#E0476B;font-size:.5em;line-height:1}
+.u11t-hw{position:relative;display:inline;line-height:inherit;vertical-align:baseline}
+.u11t-hwmark{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);color:#E0476B;font-size:.5em;line-height:1;pointer-events:none}
 .u11t-hwtext{line-height:inherit}
-.u11t-wd:has(.u11t-hw){display:inline-block;padding-top:.45em}
+.u11t-line:has(.u11t-hw){padding-top:.55em}
 .u11t-line{padding-bottom:.08em}
 .u11t-wd{white-space:pre-wrap}
 /* Gentle hint (orange outline), never a green "right" before the child taps */
@@ -645,6 +645,21 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
 .u11t-lyric{
   margin:0;padding:.1rem .2rem;font:700 clamp(1.15rem,3.6vh,1.85rem)/1.25 Andika,sans-serif;
   color:#8a8376;text-align:center
+}
+/* Before the song plays, every line stays on one screen. No edge fade, and the size follows the room above the buttons. */
+.gtrail[data-view="song"] .u11t-stage > .u11t-card.u11t-song{
+  height:100%;max-height:100%;min-height:0;overflow:hidden;justify-content:flex-start
+}
+.gtrail[data-view="song"] .u11t-lyrics{flex:1 1 0;min-height:0;overflow:hidden}
+.u11t-lyrics.is-list::before,.u11t-lyrics.is-list::after{display:none}
+.u11t-lyrics.is-list .u11t-lyric{
+  font-size:var(--lyric, clamp(1.05rem, 3vh, 1.55rem));
+  line-height:1.2;padding:.02rem .15rem
+}
+@media (max-height:780px){
+  .gtrail[data-view="song"] .u11t-cover{width:3.5rem;height:3.5rem}
+  .gtrail[data-view="song"] .u11t-songplay{width:3.5rem;height:3.5rem}
+  .gtrail[data-view="song"] .u11t-songplay .ico{width:1.5rem;height:1.5rem}
 }
 .u11t-lw{white-space:nowrap}
 .u11t-lyricin{display:inline-block;max-width:100%;box-sizing:border-box;padding:.08rem .45rem;border-radius:.55rem}

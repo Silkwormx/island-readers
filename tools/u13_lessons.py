@@ -257,7 +257,7 @@ add({
     ],
     'heart': [],
     'newWords': [],
-    'pics': ['glue', 'fruit', 'suit', 'stew', 'newt', 'screw'],
+    'pics': ['glue', 'fruit', 'suit', 'stew', 'newt', 'chew'],
     'bellExtra': ['few', 'dew', 'grew', 'drew', 'flew', 'true', 'clue', 'net', 'sit', 'glad'],
     'story': [
         S('Frill made a pot of stew. Then the fruit for the stew went missing!'),
