@@ -1634,7 +1634,6 @@ window.IR_DATA_U13 = {
     "few",
     "crew",
     "newt",
-    "screw",
     "dew",
     "grew",
     "drew",
@@ -1829,7 +1828,6 @@ window.IR_DATA_U13 = {
     "few",
     "crew",
     "newt",
-    "screw",
     "dew",
     "grew",
     "drew",
@@ -2083,7 +2081,7 @@ window.IR_DATA_U13 = {
     "suit": "img/u13pics/suit.webp",
     "stew": "img/u13pics/stew.webp",
     "newt": "img/u13pics/newt.webp",
-    "screw": "img/u13pics/screw.webp"
+    "chew": "img/u13pics/chew.webp"
    },
    "story": [
     {
