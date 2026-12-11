@@ -1,5 +1,5 @@
 /* Shared unit landing (IR-33, Dec 2026). The first screen when any unit 1 to 14 opens.
-   Approved design "c7": Home pill top left; Slides (teacher only) and Printables pills top right;
+   Approved design "c7": Home pill top left; one Slides & Printables button top right;
    a full-width unit scene with a cream ribbon (bell, "Unit N · Title", sounds, round speaker);
    tappable lesson cards (story scene, number, gems, next-lesson highlight); then one mint row
    of unit tiles (songs, the trail, the lesson song, stories, and games).
@@ -142,59 +142,11 @@
   function go(href) {
     return () => { if (Snd && Snd.stop) Snd.stop(); location.hash = href; };
   }
-  function pill(label, iconName, cls) {
-    return h('button', { class: 'ul-pill' + (cls ? ' ' + cls : ''), type: 'button' },
-      h('span', { class: 'ico' }, svg(ICONS[iconName])), h('span', null, label));
-  }
-  /* A pill that opens a short list of links under it (Printables with several files, Slides for every lesson). */
-  function popPill(wrapCls, button, items) {
-    const wrap = h('div', { class: 'ul-popwrap ' + wrapCls });
-    const list = h('div', { class: 'ul-pop', hidden: '' }, ...items);
-    button.setAttribute('aria-expanded', 'false');
-    function onDoc(e) { if (!wrap.contains(e.target)) setOpen(false); }
-    function onKey(e) { if (e.key === 'Escape') setOpen(false); }
-    function setOpen(open) {
-      list.hidden = !open;
-      button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      button.classList.toggle('is-open', open);
-      document.removeEventListener('click', onDoc);
-      document.removeEventListener('keydown', onKey);
-      if (open) { document.addEventListener('click', onDoc); document.addEventListener('keydown', onKey); }
-    }
-    button.addEventListener('click', (e) => { e.stopPropagation(); setOpen(list.hidden); });
-    wrap.append(button, list);
-    return wrap;
-  }
-  /* Slides: teacher only. Opens this unit's slideshow list (the Teacher Slides each lesson had before).
-     It sits in .teacher-controls, so it is hidden in a student build (no teacher-controls class on <html>). */
-  function slidesPill(cfg) {
-    const decks = [];
-    if (cfg.hub && cfg.hub.slides) decks.push({ title: 'Unit ' + cfg.unit + ' slides', href: cfg.hub.slides });
-    cfg.lessons.forEach((L) => { if (L.slides && !decks.some((d) => d.href === L.slides)) decks.push({ title: L.deckLabel || ('Lesson ' + L.n + ' \u00b7 ' + L.title), href: L.slides }); });
-    if (!decks.length) return null;
-    const btn = pill('Slides', 'slides', 'ul-slides');
-    btn.setAttribute('aria-label', 'Slides, this unit\u2019s slideshows');
-    if (decks.length === 1) {
-      btn.addEventListener('click', go(decks[0].href));
-      return h('div', { class: 'ul-popwrap teacher-controls' }, btn);
-    }
-    return popPill('teacher-controls', btn, decks.map((d) => h('a', { class: 'ul-poplink', href: d.href, onclick: () => { if (Snd && Snd.stop) Snd.stop(); } }, d.title)));
-  }
-  /* Printables: same files as before (the unit's teacher box). */
-  function printPill(cfg) {
-    const files = (cfg.hub && cfg.hub.files) || [];
-    const btn = pill('Printables', 'print', 'ul-print');
-    if (!files.length) {
-      btn.disabled = true;
-      btn.classList.add('is-soon');
-      btn.setAttribute('aria-label', 'Printables. Coming soon');
-      return h('div', { class: 'ul-popwrap' }, btn);
-    }
-    return popPill('', btn, files.map((f) => h('a', { class: 'ul-poplink' + (f.small ? ' tmsmall' : ''), href: f.href, target: '_blank', rel: 'noopener' }, f.title)));
-  }
-  /* Slides & Printables: files that are actually on disk (js/slidepdfs.js). Hidden when this unit has none. */
+  /* One materials button. The old Slides and Printables pills are folded into its pop-up. */
   function slideshowButton(cfg) {
-    return IR.materialsButton ? IR.materialsButton(cfg.unit, cfg.lessons, 'ul-popwrap ul-slidewrap') : null;
+    if (!IR.materialsButton) return null;
+    const hub = (cfg.hub && cfg.hub.files) || [];
+    return IR.materialsButton(cfg.unit, cfg.lessons, 'ul-popwrap ul-slidewrap', '', hub);
   }
   function lessonArt(L) {
     return L.art || CARD_ART[L.key] || (L.pages && (L.pages[L.pages.length - 1] || L.pages[0])) || 'img/pick_review.webp';
@@ -249,7 +201,7 @@
       style: '--bell:' + (cfg.bell || '#CD7F32') + ';--bellDark:' + (cfg.bellDark || '#7a4413') + ';--bellSoft:' + (cfg.bellSoft || '#f6e3cf')
     },
       h('div', { class: 'ul-col' },
-        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slideshowButton(cfg), slidesPill(cfg), printPill(cfg))),
+        h('header', { class: 'ul-top' }, IR.ui.pageNav('#/home'), h('p', { class: 'ul-where' }, where), h('div', { class: 'ul-tools' }, slideshowButton(cfg))),
         banner,
         h('div', { class: 'ul-main' }, cards),
         dock));

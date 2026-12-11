@@ -369,8 +369,7 @@
   font:700 15px/1.1 Andika,sans-serif
 }
 .gtrail .gt-slideshow .ico{width:1.15rem;height:1.15rem;color:#2B2540}
-.gtrail.gt-hasdock:has(.gt-slideshow) .u11t-top{padding-right:16.4rem}
-.gtrail.gt-hasdock:has(.gt-slideshow) .u11t-teach{right:15.2rem}
+.gtrail.gt-hasdock:has(.gt-slideshow) .u11t-top{padding-right:14.5rem}
 .gtrail .gt-stopmats{z-index:20}
 .gtrail:has(.gt-stopmats) .gt-stopmark{max-width:calc(100% - 15rem)}
 .unitlanding .ul-slideshow{
@@ -417,7 +416,6 @@
 }
 @media (max-width:800px){
   .gtrail .gt-slideshow,.unitlanding .ul-slideshow{font-size:13px;padding:.1rem .45rem;min-height:44px}
-  .gtrail.gt-hasdock:has(.gt-slideshow) .u11t-teach{right:12.2rem}
   .gtrail.gt-hasdock:has(.gt-slideshow) .u11t-top{padding-right:.45rem}
   .gtrail:has(.gt-stopmats) .gt-stopmark{max-width:calc(100% - 12.4rem)}
 }

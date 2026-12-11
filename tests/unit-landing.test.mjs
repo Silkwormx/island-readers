@@ -15,10 +15,11 @@ test('one shared landing renderer is loaded and precached', () => {
   for (let u = 1; u <= 12; u++) { assert.ok(exists('audio/ul_u' + u + '.mp3'), 'ul_u' + u); assert.ok(sw.includes('./audio/ul_u' + u + '.mp3')); }
 });
 
-test('the landing follows c7: banner ribbon, tappable cards, bottom unit tiles, teacher-only Slides', () => {
+test('the landing follows c7: banner ribbon, tappable cards, bottom unit tiles, one materials button', () => {
   const ul = read('js/unitlanding.js');
   assert.match(ul, /IR\.unitLanding = function/);
-  for (const c of ['ul-ribbon', 'ul-card', 'ul-gems', 'is-next', 'teacher-controls']) assert.match(ul, new RegExp(c));
+  for (const c of ['ul-ribbon', 'ul-card', 'ul-gems', 'is-next', 'materialsButton']) assert.match(ul, new RegExp(c));
+  assert.doesNotMatch(ul, /slidesPill|printPill|teacher-controls/);
   assert.match(ul, /sidebar\(u, null, 'home'\)/);
   assert.doesNotMatch(ul, /class: 'ul-strips'/);
   assert.doesNotMatch(ul, />\s*Start\s*</);

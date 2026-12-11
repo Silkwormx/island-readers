@@ -1051,10 +1051,13 @@
 
   function materialsLessons(unit) {
     return lessonsIn(unit).map(function (x) {
+      const t = planTeach(unit, x.key) || {};
       return {
         n: x.n,
         title: x.cardTitle || x.name || ('Lesson ' + x.n),
-        pages: (x.story || []).map(function (pg) { return pg && pg.img; }).filter(Boolean)
+        pages: (x.story || []).map(function (pg) { return pg && pg.img; }).filter(Boolean),
+        slides: t.slides || '',
+        more: (t.files || []).map(function (f) { return { label: f.title, href: f.href }; })
       };
     });
   }
@@ -1101,16 +1104,14 @@
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
     const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereLabel(T, L)), titleEl);
-    if (o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
+    if (!isMap && o.teach && IR.teacherBox && (IR.u123Teach || L.unit === 4 || (IR.unitTeach && IR.unitTeach[L.unit]))) {
       const plan = planTeach(L.unit, L.key);
-      /* The map stays compact: Printables only. Slides stay on the unit home. */
-      const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
-      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
+      top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(plan)));
     }
-    /* Same Slides & Printables button as the unit page. On the trail map and on a stop
-       it opens this unit's files only (slideshow, teacher notes, independent practice, teacher guide, assessments). */
+    /* One Slides & Printables button. The current lesson's files come first, then the rest of the unit. */
     const onTrail = isMap || /\/trail(\/|$)/.test(location.hash || '');
-    const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats') : null;
+    const hubFiles = (planTeach(L.unit, 'hub') || {}).files || [];
+    const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats', L.n, hubFiles) : null;
     if (materials && isMap) top.append(materials);
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
@@ -3889,7 +3890,8 @@
         href: '#/u' + u + '/' + L.key,
         pages: (L.story || []).map((pg) => pg.img).filter(Boolean),
         done: gemsOf(L).length, total: GEMS.length,
-        slides: (plan(L.key) || {}).slides || ''
+        slides: (plan(L.key) || {}).slides || '',
+        more: ((plan(L.key) || {}).files || []).map((f) => ({ label: f.title, href: f.href }))
       })),
       review: u === 4 ? '#/review3' : (pk && pk.review) || '#/u' + u + '/review',
       library: '#/library/u' + u,
@@ -3899,6 +3901,11 @@
     };
     /* IR-35 Foundations: the pack builds its own cards (seven teams) and sets the Slides and Printables lists. */
     if (pk && pk.landing) pk.landing(cfg, { gemsOf: gemsOf, lessonOf: lessonOf, total: GEMS.length, soundOff: () => !!(IR.foundationsSoundOff && IR.foundationsSoundOff()) });
+    (cfg.lessons || []).forEach((L) => {
+      const t = plan(L.key) || {};
+      if (!L.slides && t.slides) L.slides = t.slides;
+      if (!L.more || !L.more.length) L.more = (t.files || []).map((f) => ({ label: f.title, href: f.href }));
+    });
     IR.unitLanding(app, cfg);
   }
   function unit4Hub(app) { unitLandingFor(app, 4); }

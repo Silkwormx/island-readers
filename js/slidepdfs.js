@@ -110,23 +110,72 @@
         files: files
       };
     };
-    IR.slideDecks = function (unit, lessons) {
-      const out = [];
+    /* focusN puts that lesson's card first. A file used by more than one lesson,
+       and any hub file that no lesson already lists, sits on one unit card at the end. */
+    IR.slideDecks = function (unit, lessons, focusN, hubFiles) {
+      const rows = [];
       (lessons || []).forEach(function (L) {
-        const files = filesFor(unit, L.n);
+        const files = filesFor(unit, L.n).slice();
+        function add(label, href) {
+          if (!label || !href || files.some(function (f) { return f.href === href; })) return;
+          files.push({ label: label, href: href });
+        }
+        if (L.slides && String(L.slides).charAt(0) === '#') add('Teacher Slides', L.slides);
+        (L.more || []).forEach(function (f) { if (f) add(f.label || f.title, f.href); });
+        rows.push({ L: L, files: files });
+      });
+      const count = {};
+      rows.forEach(function (row) {
+        row.files.forEach(function (f) {
+          if (f.href.charAt(0) === '#') return;
+          count[f.href] = (count[f.href] || 0) + 1;
+        });
+      });
+      const shared = [];
+      const seenShared = {};
+      function keepShared(f) {
+        if (!f || !f.href || seenShared[f.href]) return;
+        seenShared[f.href] = 1;
+        shared.push(f);
+      }
+      const out = [];
+      rows.forEach(function (row) {
+        const files = [];
+        row.files.forEach(function (f) {
+          if (f.href.charAt(0) !== '#' && count[f.href] > 1) { keepShared(f); return; }
+          files.push(f);
+        });
         if (!files.length) return;
+        const L = row.L;
         const pic = L.art || L.pic || (L.pages && L.pages[0]) || '';
         out.push({
           n: L.n, title: L.title || ('Lesson ' + L.n), pic: pic,
           href: files[0].href, files: files
         });
       });
+      if (focusN != null && focusN !== '') {
+        const key = String(focusN);
+        out.sort(function (a, b) { return (String(a.n) === key ? 0 : 1) - (String(b.n) === key ? 0 : 1); });
+      }
+      (hubFiles || []).forEach(function (f) {
+        if (!f || !f.href) return;
+        const href = f.href;
+        const listed = rows.some(function (row) { return row.files.some(function (x) { return x.href === href; }); });
+        if (listed) return;
+        keepShared({ label: f.label || f.title, href: href });
+      });
+      if (shared.length) {
+        out.push({
+          n: '', title: Number(unit) === 0 ? 'Foundations' : ('Unit ' + unit), pic: '',
+          href: shared[0].href, files: shared
+        });
+      }
       return out;
     };
     /* One mint button. Hidden when this unit has none of these files.
        The pop-up is picture cards for the lessons that do have files. */
-    IR.materialsButton = function (unit, lessons, wrapClass) {
-      const decks = IR.slideDecks(unit, lessons);
+    IR.materialsButton = function (unit, lessons, wrapClass, focusN, hubFiles) {
+      const decks = IR.slideDecks(unit, lessons, focusN, hubFiles);
       const h = IR.h;
       if (!decks.length || !h) return null;
       const btn = h('button', {
@@ -139,10 +188,18 @@
         if (d.pic) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
         card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
         d.files.forEach(function (f) {
-          card.append(h('a', {
-            class: 'ul-slidelink', href: f.href, target: '_blank', rel: 'noopener',
+          const external = String(f.href).charAt(0) !== '#';
+          const link = h('a', {
+            class: 'ul-slidelink', href: f.href,
+            target: external ? '_blank' : null,
+            rel: external ? 'noopener' : null,
             'aria-label': d.title + '. ' + f.label + '.'
-          }, f.label));
+          }, f.label);
+          if (!external) link.addEventListener('click', function () {
+            const Snd = IR.Snd;
+            if (Snd && Snd.stop) Snd.stop();
+          });
+          card.append(link);
         });
         panel.append(card);
       });

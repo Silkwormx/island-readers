@@ -73,4 +73,30 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   assert.equal(decks[0].title, '-ed');
   assert.equal(decks[0].pic, 'img/u62_p09.webp');
   assert.equal(decks[0].files.length, 4);
+  const ordered = win.IR.slideDecks(6, [
+    { n: '6.1', title: '-s and -es', slides: '#/teachers/slides/u61', more: [
+      { label: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' },
+      { label: 'Word List', href: 'materials/unit6/Lesson6.1_WordList_s_es.pdf' }
+    ] },
+    { n: '6.2', title: '-ed', more: [
+      { label: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' },
+      { label: 'Word List', href: 'materials/unit6/Lesson6.2_WordList_ed.pdf' }
+    ] },
+    { n: '6.3', title: '-ing', slides: '#/teachers/slides/u63', more: [
+      { label: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' },
+      { label: 'Word List', href: 'materials/unit6/Lesson6.3_WordList_ing.pdf' }
+    ] }
+  ], '6.3', [
+    { title: 'Teacher pack', href: 'materials/unit6/Unit6_Teacher_Led_Checks_Combined.pdf' }
+  ]);
+  assert.equal(ordered[0].title, '-ing');
+  assert.ok(Array.from(ordered[0].files, (f) => f.href).indexOf('materials/unit6/Lesson6.3_WordList_ing.pdf') >= 0);
+  assert.ok(Array.from(ordered[0].files, (f) => f.label).indexOf('Teacher Slides') >= 0);
+  assert.equal(ordered[ordered.length - 1].title, 'Unit 6');
+  const sharedHrefs = Array.from(ordered[ordered.length - 1].files, (f) => f.href);
+  assert.ok(sharedHrefs.indexOf('materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf') >= 0);
+  assert.ok(sharedHrefs.indexOf('materials/unit6/Unit6_Teacher_Led_Checks_Combined.pdf') >= 0);
+  assert.equal(sharedHrefs.indexOf('materials/unit6/Lesson6.3_WordList_ing.pdf'), -1);
+  assert.doesNotMatch(read('js/unitlanding.js'), /slidesPill\(cfg\)|printPill\(cfg\)/);
+  assert.match(read('js/gemtrail.js'), /!isMap && o\.teach/);
 });
