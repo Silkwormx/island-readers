@@ -92,7 +92,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20261215ss3'/);
+  assert.match(sw, /const CACHE = 'ir-20261215ss4'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }
