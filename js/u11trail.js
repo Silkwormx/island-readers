@@ -90,7 +90,7 @@
   ];
   /* Hear the sound, match and sort, build, read a sentence, then the stories. */
   const STOPS = [
-    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where'] },
+    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'linechant'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
@@ -534,7 +534,7 @@
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if ((o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
-    screen = h('div', { class: 'screen u11trail' + (showNext ? ' u11t-preview' : ''), 'data-view': o.view || '' },
+    screen = h('div', { class: 'screen u11trail' + (o.gemChant ? ' gtrail' : '') + (showNext ? ' u11t-preview' : ''), 'data-view': o.gemChant ? 'chant' : (o.view || '') },
       bar, top, stage, countEl, nav);
     Snd.hideFallback();
     app.append(screen);
@@ -1603,6 +1603,78 @@
         title: 'Tongue twister', view: 'twist', pose: POSE.frill, ms: 2400, lines: TWIST_LINES,
         done() { ctx.next(); }, back() { ctx.prev(); }
       });
+    },
+    linechant(ctx) {
+      const pack = window.IR_STOP1_CHANTS && IR_STOP1_CHANTS.u11;
+      const lines = (pack && pack.lines) || [];
+      const pics = (pack && pack.pics) || [];
+      if (!lines.length) { ctx.next(); return; }
+      let i = 0;
+      const hearts = { i: 1, a: 1 };
+      function show() {
+        if (i >= lines.length) { ctx.next(); return; }
+        const line = lines[i];
+        const view = shell(ctx.app, {
+          title: 'Find the sound', gemChant: true, count: (i + 1) + ' of ' + lines.length,
+          onNext() { i++; show(); },
+          onBack() { if (i > 0) { i--; show(); } else ctx.prev(); }
+        });
+        const bits = [];
+        if (pics[i]) {
+          const img = h('img', { class: 'gt-chantpic', src: pics[i], alt: line });
+          img.addEventListener('error', () => { img.hidden = true; });
+          bits.push(img);
+        }
+        const lineEl = h('p', { class: 'gt-chantline' });
+        const buttons = String(line).split(/\s+/).filter(Boolean).map((tok) => {
+          const bare = tok.replace(/[^A-Za-z']/g, '');
+          const low = bare.toLowerCase();
+          let node;
+          if (hearts[low]) {
+            node = h('span', { class: 'u11t-hw' }, h('span', { class: 'u11t-hwmark', 'aria-hidden': 'true' }, '\u2665'), h('span', { class: 'u11t-hwtext' }, tok));
+          } else {
+            const bitsw = [];
+            for (let c = 0; c < tok.length; c++) {
+              if (/[Aa]/.test(tok[c])) bitsw.push(h('span', { class: 'gt-chunk', style: 'color:#C95A10' }, tok[c]));
+              else bitsw.push(tok[c]);
+            }
+            node = h('span', null, ...bitsw);
+          }
+          const btn = h('button', { class: 'gt-chantw', type: 'button' }, node);
+          btn.addEventListener('click', () => { Snd.stop(); if (low) Snd.play(W(low)); });
+          lineEl.append(btn);
+          return btn;
+        });
+        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
+        bits.push(lineEl, turn);
+        view.stage.append(h('div', { class: 'u11t-card gt-chant' }, ...bits));
+        let tok = 0;
+        const play = () => {
+          const mine = ++tok;
+          buttons.forEach((b) => b.classList.remove('is-on'));
+          lineEl.classList.remove('is-read');
+          turn.textContent = '\u00a0';
+          Snd.stop();
+          return (async () => {
+            for (const btn of buttons) {
+              if (mine !== tok || !view.scr.ok()) return false;
+              buttons.forEach((b) => b.classList.remove('is-on'));
+              btn.classList.add('is-on');
+              const word = (btn.textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
+              if (word) await Snd.play(W(word));
+              await new Promise((r) => setTimeout(r, 460));
+            }
+            if (mine !== tok || !view.scr.ok()) return false;
+            buttons.forEach((b) => b.classList.remove('is-on'));
+            turn.textContent = 'Your turn. Read the line.';
+            lineEl.classList.add('is-read');
+            return true;
+          })();
+        };
+        view.setReplay(play);
+        play().then((ok) => { if (ok && view.scr.ok()) view.glowNext && view.glowNext(); });
+      }
+      show();
     },
     chant(ctx) {
       runLines(ctx.app, {
