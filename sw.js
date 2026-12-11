@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261212pb2';
+const CACHE = 'ir-20261212pb3';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -4723,6 +4723,15 @@ const ASSETS = [
  "./audio/gt_tap_change_one_sound_make_map.mp3",
  "./audio/gt_tap_the_next_stop_on_the_trail.mp3",
  "./audio/gt_tap_the_word_that_names_the_picture.mp3",
+ "./audio/gt_hear_the_word_is_the_vowel_long_or_short.mp3",
+ "./audio/gt_hear_the_word_tap_long_a_or_short_a.mp3",
+ "./audio/gt_hear_the_word_tap_long_e_or_short_e.mp3",
+ "./audio/gt_hear_the_word_tap_long_i_or_short_i.mp3",
+ "./audio/gt_hear_the_word_tap_long_o_or_short_o.mp3",
+ "./audio/gt_hear_the_word_tap_part_or_parts.mp3",
+ "./audio/gt_tap_the_word_that_is_closed_like_got.mp3",
+ "./audio/gt_tap_the_word_that_is_open_like_me.mp3",
+ "./audio/gt_tap_the_word_that_starts_like_go.mp3",
  "./audio/gt_tell_change_one_sound_make_bell.mp3",
  "./audio/gt_ten_change_one_sound_make_hen.mp3",
  "./audio/gt_that_moth_is_on_the_path.mp3",
