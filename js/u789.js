@@ -670,14 +670,19 @@
   function teach(u, key) {
     const dir = 'materials/unit' + u + '/';
     const L = PACK.lessons.filter((x) => x.key === key)[0];
-    const files = [
-      { title: 'Daily practice sheets', href: dir + 'Unit' + u + '_Teacher_Led_Student_Sheets.pdf' }
-    ];
+    const files = [];
     if (!L) {
+      files.push({ title: 'Daily practice sheets', href: dir + 'Unit' + u + '_Teacher_Led_Student_Sheets.pdf' });
       files.push({ title: 'Teacher pack', href: dir + 'Unit' + u + '_Teacher_Led_Checks_Combined.pdf' });
       return { files: files, hideSlides: true };
     }
-    files.push({ title: 'Teacher pack', href: dir + 'Lesson' + L.n + '_Teacher_Led_Checks.pdf' });
+    /* New kit: notes, guide, independent practice, tests. The old daily sheets and teacher-led checks are not listed. */
+    const kit = dir + 'Lesson' + L.n + '_';
+    files.push(
+      { title: 'Teacher notes (print and follow along)', href: kit + 'Teacher_Notes.pdf' },
+      { title: 'Teacher guide', href: kit + 'Teacher_Guide.pdf' },
+      { title: 'Independent practice (3 days)', href: kit + 'Independent_Practice.pdf' },
+      { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' });
     return {
       slides: '#/teachers/slides/' + key,
       days: (L.days || ['', '', '']).map((d, i) => ({ label: 'Day ' + (i + 1) })),

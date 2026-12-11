@@ -218,6 +218,13 @@
       if (label === 'Teacher pack' || label === 'Teacher Slides') return '';
       return label || '';
     }
+    /* Old checks and older worksheet sets are replaced by Assessments and Independent Practice.
+       They are left out of the panel only where the new kit exists. The files stay on disk. */
+    const OLD_KINDS = ['Teacher-led checks', 'All teacher-led checks', 'Daily practice sheets', 'Independent worksheets'];
+    function hasKit(files) {
+      return files.some(function (f) { return f.label === 'Assessments'; }) &&
+        files.some(function (f) { return f.label === 'Independent Practice'; });
+    }
     function byKind(files) {
       files.sort(function (a, b) {
         const ia = FILE_ORDER.indexOf(a.label);
@@ -243,8 +250,10 @@
           }
           files.push({ label: 'Slideshow', href: deck });
         }
+        const kit = hasKit(files);
         function add(label, href) {
           const name = clearName(label, href);
+          if (kit && OLD_KINDS.indexOf(name) >= 0) return;
           if (!name || !href || files.some(function (f) { return f.href === href || f.label === name; })) return;
           files.push({ label: name, href: href });
         }
@@ -291,7 +300,9 @@
         const href = f.href;
         const listed = rows.some(function (row) { return row.files.some(function (x) { return x.href === href; }); });
         if (listed) return;
-        keepShared({ label: clearName(f.label || f.title, href) || (f.label || f.title), href: href });
+        const hubName = clearName(f.label || f.title, href) || (f.label || f.title);
+        if (rows.some(function (row) { return hasKit(row.files); }) && OLD_KINDS.indexOf(hubName) >= 0) return;
+        keepShared({ label: hubName, href: href });
       });
       if (shared.length) {
         byKind(shared);
@@ -313,32 +324,67 @@
         'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
       }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
       const panel = h('div', { class: 'ul-slidepop', hidden: '' });
-      decks.forEach(function (d) {
-        const card = h('div', { class: 'ul-slidecard' });
-        if (d.pic) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
-        card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
-        d.files.forEach(function (f) {
-          const external = String(f.href).charAt(0) !== '#';
-          const link = h('a', {
-            class: 'ul-slidelink', href: f.href,
-            target: external ? '_blank' : null,
-            rel: external ? 'noopener' : null,
-            'aria-label': d.title + '. ' + f.label + '.'
-          }, f.label);
-          if (!external) link.addEventListener('click', function () {
-            const Snd = IR.Snd;
-            if (Snd && Snd.stop) Snd.stop();
-          });
-          card.append(link);
+      /* One calm card: a short picture, the lesson name, one big Slideshow button, a 2x2 grid
+         (Notes, Practice, Guide, Tests) and a small Print slides link. Only the current lesson shows;
+         the other lessons of the unit sit behind one small "Other lessons" toggle. */
+      const SHORT = { 'Teacher Notes': 'Notes', 'Independent Practice': 'Practice', 'Teacher Guide': 'Guide', 'Assessments': 'Tests' };
+      const GRID = ['Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments'];
+      function openLink(cls, f, d, text) {
+        const external = String(f.href).charAt(0) !== '#';
+        const link = h('a', {
+          class: cls, href: f.href,
+          target: external ? '_blank' : null,
+          rel: external ? 'noopener' : null,
+          'aria-label': d.title + '. ' + f.label + '.'
+        }, text);
+        if (!external) link.addEventListener('click', function () {
+          const Snd = IR.Snd;
+          if (Snd && Snd.stop) Snd.stop();
         });
+        return link;
+      }
+      function makeCard(d, compact) {
+        const card = h('div', { class: 'ul-slidecard' + (compact ? ' compact' : '') });
+        if (d.pic && !compact) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
+        card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
+        const kit = d.files.some(function (f) { return GRID.indexOf(f.label) >= 0; });
+        const main = d.files.filter(function (f) { return f.label === 'Slideshow'; })[0] || (kit ? null : d.files[0]);
+        if (main) card.append(openLink('ul-slidemain', main, d, main.label === 'Slideshow' ? 'Slideshow' : main.label));
+        const grid = d.files.filter(function (f) {
+          if (f === main) return false;
+          return kit ? GRID.indexOf(f.label) >= 0 : true;
+        });
+        if (grid.length) {
+          const g = h('div', { class: 'ul-slidegrid' });
+          grid.forEach(function (f) { g.append(openLink('ul-slidelink', f, d, SHORT[f.label] || f.label)); });
+          card.append(g);
+        }
         if (d.pdf) {
           card.append(h('a', {
             class: 'ul-slidepdf', href: d.pdf, target: '_blank', rel: 'noopener',
             'aria-label': d.title + '. Print slides, PDF.'
-          }, 'Print slides (PDF)'));
+          }, 'Print slides'));
         }
-        panel.append(card);
-      });
+        return card;
+      }
+      const lessonCards = decks.filter(function (d) { return d.n !== '' && d.n != null; });
+      const sharedCards = decks.filter(function (d) { return d.n === '' || d.n == null; });
+      const shown = lessonCards.length ? lessonCards : sharedCards;
+      panel.append(makeCard(shown[0], false));
+      const others = shown.slice(1);
+      if (others.length) {
+        const more = h('div', { class: 'ul-slidemore', hidden: '' });
+        others.forEach(function (d) { more.append(makeCard(d, true)); });
+        const tog = h('button', { class: 'ul-slidetoggle', type: 'button', 'aria-expanded': 'false' }, 'Other lessons \u25BE');
+        tog.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = more.hidden;
+          more.hidden = !open;
+          tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+          tog.textContent = open ? 'Other lessons \u25B4' : 'Other lessons \u25BE';
+        });
+        panel.append(tog, more);
+      }
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);
       /* On the page, not inside the trail, so the map cannot paint over it. */
       document.body.appendChild(panel);

@@ -527,11 +527,11 @@
       u63: { slides: '#/teachers/slides/u63', days: 3, word: 'materials/unit6/Lesson6.3_WordList_ing.pdf' }
     };
     const spec = decks[which];
-    const files = [
-      { title: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' },
-      { title: 'Teacher pack', href: pack }
-    ];
-    if (!spec) return { files: files, hideSlides: true };
+    const files = [];
+    if (!spec) {
+      files.push({ title: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' }, { title: 'Teacher pack', href: pack });
+      return { files: files, hideSlides: true };
+    }
     files.push({ title: 'Word List', href: spec.word });
     /* Full teacher kit, same buttons in the same order for 6.1, 6.2 and 6.3 (Dec 11, 2026). */
     const n = which.charAt(1) + '.' + which.charAt(2);
