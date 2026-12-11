@@ -1,4 +1,8 @@
-/* Every materials/unitN/LessonN.N_Slides.pdf on disk. The slideshow button offers only these. */
+/* Slideshow and printable PDFs that are on disk.
+   A lesson file is materials/unitN/Lesson{n}_Slides.pdf, or the same stem
+   with a middle word, such as Lesson6.2_ed_Independent_Practice.pdf.
+   Lesson 6.20 does not match lesson 6.2. A missing file is left out.
+   The button is "Slides & Printables" on the unit page, the lesson map, and the trail stops. */
 (function () {
   const LIST = [
     'materials/unit1/Lesson1.1_Slides.pdf',
@@ -44,6 +48,9 @@
     'materials/unit3/Lesson3.1_Slides.pdf',
     'materials/unit3/Lesson3.2_Slides.pdf',
     'materials/unit6/Lesson6.2_Slides.pdf',
+    'materials/unit6/Lesson6.2_ed_Assessments.pdf',
+    'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf',
+    'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf',
     'materials/unit7/Lesson7.1_Slides.pdf',
     'materials/unit7/Lesson7.2_Slides.pdf',
     'materials/unit7/Lesson7.3_Slides.pdf',
@@ -53,28 +60,109 @@
     'materials/unit9/Lesson9.1_Slides.pdf',
     'materials/unit9/Lesson9.2_Slides.pdf',
     'materials/unit9/Lesson9.3_Slides.pdf',
-    'materials/unit9/Lesson9.4_Slides.pdf',
+    'materials/unit9/Lesson9.4_Slides.pdf'
   ];
   const HAVE = {};
   LIST.forEach(function (p) { HAVE[p] = 1; });
-  function path(unit, n) { return 'materials/unit' + unit + '/Lesson' + n + '_Slides.pdf'; }
+  const LABEL = 'Slides & Printables';
+  const KINDS = [
+    { suffix: '_Slides.pdf', label: 'Slideshow' },
+    { suffix: '_Independent_Practice.pdf', label: 'Independent Practice' },
+    { suffix: '_Teacher_Guide.pdf', label: 'Teacher Guide' },
+    { suffix: '_Assessments.pdf', label: 'Assessments' }
+  ];
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="7.2" width="14.2" height="11.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.2 7.2V5.8A1.8 1.8 0 0 1 9 4h10.2A1.8 1.8 0 0 1 21 5.8v9.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+  function stem(unit, n) { return 'materials/unit' + unit + '/Lesson' + n; }
+  function filesFor(unit, n) {
+    if (n == null || n === '') return [];
+    const base = stem(unit, n);
+    const out = [];
+    KINDS.forEach(function (k) {
+      LIST.forEach(function (p) {
+        if (p.indexOf(base + '_') !== 0 || p.slice(base.length).indexOf('_') !== 0) return;
+        if (!p.endsWith(k.suffix) || !HAVE[p]) return;
+        out.push({ label: k.label, href: p });
+      });
+    });
+    return out;
+  }
+  function hrefFor(files, label) {
+    const hit = files.filter(function (f) { return f.label === label; })[0];
+    return hit ? hit.href : '';
+  }
   function api() {
     const IR = window.IR;
     if (!IR) return;
-    IR.slidePdf = function (unit, n) {
-      if (n == null || n === '') return '';
-      const href = path(unit, n);
-      return HAVE[href] ? href : '';
+    IR.slidePdf = function (unit, n) { return hrefFor(filesFor(unit, n), 'Slideshow'); };
+    IR.slideLinks = function (unit, n) {
+      const files = filesFor(unit, n);
+      return {
+        slideshow: hrefFor(files, 'Slideshow'),
+        practice: hrefFor(files, 'Independent Practice'),
+        guide: hrefFor(files, 'Teacher Guide'),
+        assessments: hrefFor(files, 'Assessments'),
+        files: files
+      };
     };
     IR.slideDecks = function (unit, lessons) {
       const out = [];
       (lessons || []).forEach(function (L) {
-        const href = IR.slidePdf(unit, L.n);
-        if (!href) return;
-        const pic = L.art || (L.pages && L.pages[0]) || '';
-        out.push({ n: L.n, title: L.title || ('Lesson ' + L.n), href: href, pic: pic });
+        const files = filesFor(unit, L.n);
+        if (!files.length) return;
+        const pic = L.art || L.pic || (L.pages && L.pages[0]) || '';
+        out.push({
+          n: L.n, title: L.title || ('Lesson ' + L.n), pic: pic,
+          href: files[0].href, files: files
+        });
       });
       return out;
+    };
+    /* One mint button. Hidden when this unit has none of these files.
+       The pop-up is picture cards for the lessons that do have files. */
+    IR.materialsButton = function (unit, lessons, wrapClass) {
+      const decks = IR.slideDecks(unit, lessons);
+      const h = IR.h;
+      if (!decks.length || !h) return null;
+      const btn = h('button', {
+        class: 'gt-slideshow ul-slideshow', type: 'button',
+        'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
+      }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
+      const panel = h('div', { class: 'ul-slidepop', hidden: '' });
+      decks.forEach(function (d) {
+        const card = h('div', { class: 'ul-slidecard' });
+        if (d.pic) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
+        card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
+        d.files.forEach(function (f) {
+          card.append(h('a', {
+            class: 'ul-slidelink', href: f.href, target: '_blank', rel: 'noopener',
+            'aria-label': d.title + '. ' + f.label + '.'
+          }, f.label));
+        });
+        panel.append(card);
+      });
+      const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn, panel);
+      function setOpen(open) {
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) return;
+        const r = btn.getBoundingClientRect();
+        let top = r.bottom + 8;
+        const title = document.querySelector('.gtrail[data-view="map"] .acttitle');
+        if (title) {
+          const tr = title.getBoundingClientRect();
+          if (tr.width > 0 && tr.bottom > r.bottom && tr.left < r.right && tr.right > r.left) top = tr.bottom + 6;
+        }
+        panel.style.top = Math.round(top) + 'px';
+        panel.style.right = Math.round(Math.max(8, window.innerWidth - r.right)) + 'px';
+        panel.style.left = 'auto';
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(panel.hidden);
+      });
+      document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      return wrap;
     };
     IR.slidePdfList = LIST;
   }

@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+
+const SUFFIXES = ['_Slides.pdf', '_Independent_Practice.pdf', '_Teacher_Guide.pdf', '_Assessments.pdf'];
 
 function onDisk() {
   const out = [];
@@ -12,23 +15,51 @@ function onDisk() {
     for (const name of fs.readdirSync(dir)) {
       const abs = path.join(dir, name);
       if (fs.statSync(abs).isDirectory()) walk(abs);
-      else if (name.endsWith('_Slides.pdf')) out.push(path.relative(root, abs).split(path.sep).join('/'));
+      else if (SUFFIXES.some((s) => name.endsWith(s))) out.push(path.relative(root, abs).split(path.sep).join('/'));
     }
   }
   walk(path.join(root, 'materials'));
   return out.sort();
 }
 
-test('the slideshow list is every Lesson slides PDF on disk and nothing missing', () => {
+test('the materials list is the slideshow and printable PDFs on disk', () => {
   const src = read('js/slidepdfs.js');
-  const listed = [...src.matchAll(/'(materials\/unit\d+\/Lesson[^']+_Slides\.pdf)'/g)].map((m) => m[1]).sort();
+  const listed = [...src.matchAll(/'(materials\/unit\d+\/Lesson[^']+\.pdf)'/g)].map((m) => m[1]).sort();
   assert.deepEqual(listed, onDisk());
-  assert.match(src, /IR\.slidePdf = function/);
-  assert.match(src, /materials\/unit' \+ unit \+ '\/Lesson' \+ n \+ '_Slides\.pdf'/);
+  assert.match(src, /IR\.materialsButton = function/);
+  assert.match(src, /Slides & Printables/);
+  assert.match(src, /label: 'Slideshow'/);
+  assert.match(src, /label: 'Independent Practice'/);
+  assert.match(src, /label: 'Teacher Guide'/);
+  assert.match(src, /label: 'Assessments'/);
+  assert.match(src, /indexOf\(base \+ '_'\)/);
+  assert.doesNotMatch(src, /Teacher Notes/);
+  assert.doesNotMatch(src, /_Teacher_Notes\.pdf/);
   assert.match(read('index.html'), /js\/slidepdfs\.js/);
   assert.match(read('sw.js'), /\.\/js\/slidepdfs\.js/);
-  assert.match(read('js/unitlanding.js'), /ul-slideshow/);
-  assert.match(read('js/gemtrail.js'), /gt-slideshow/);
-  assert.match(read('js/unitlanding.js'), /IR\.slideDecks/);
+  assert.match(read('js/unitlanding.js'), /materialsButton/);
+  assert.match(read('js/gemtrail.js'), /materialsButton/);
+  assert.match(read('js/gemtrail.js'), /\/trail/);
   assert.doesNotMatch(read('js/gemtrail.js'), /lessonLayout/);
+
+  const win = { IR: {}, addEventListener() {} };
+  vm.runInNewContext(src, { window: win });
+  const ed = win.IR.slideLinks(6, '6.2');
+  assert.deepEqual(Array.from(ed.files, (f) => f.label), ['Slideshow', 'Independent Practice', 'Teacher Guide', 'Assessments']);
+  assert.equal(ed.slideshow, 'materials/unit6/Lesson6.2_Slides.pdf');
+  assert.equal(ed.practice, 'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf');
+  assert.equal(ed.guide, 'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf');
+  assert.equal(ed.assessments, 'materials/unit6/Lesson6.2_ed_Assessments.pdf');
+  assert.equal(win.IR.slideLinks(6, '6.3').files.length, 0);
+  assert.equal(win.IR.slideLinks(6, '6.20').files.length, 0);
+  assert.equal(win.IR.slideLinks(0, '3').files.length, 0);
+  const decks = win.IR.slideDecks(6, [
+    { n: '6.1', title: '-s and -es' },
+    { n: '6.2', title: '-ed', pages: ['img/u62_p09.webp'] },
+    { n: '6.3', title: '-ing' }
+  ]);
+  assert.equal(decks.length, 1);
+  assert.equal(decks[0].title, '-ed');
+  assert.equal(decks[0].pic, 'img/u62_p09.webp');
+  assert.equal(decks[0].files.length, 4);
 });

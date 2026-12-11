@@ -1049,6 +1049,15 @@
     return s;
   }
 
+  function materialsLessons(unit) {
+    return lessonsIn(unit).map(function (x) {
+      return {
+        n: x.n,
+        title: x.cardTitle || x.name || ('Lesson ' + x.n),
+        pages: (x.story || []).map(function (pg) { return pg && pg.img; }).filter(Boolean)
+      };
+    });
+  }
   function shell(app, L, o) {
     const T = themeOf(L);
     const scr = IR.newScreen();
@@ -1098,15 +1107,11 @@
       const boxPlan = isMap ? Object.assign({}, plan, { hideSlides: true, slides: '', pdf: '' }) : plan;
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
     }
-    if (isMap && IR.slidePdf) {
-      const pdf = IR.slidePdf(L.unit, L.n);
-      if (pdf) {
-        top.append(h('a', {
-          class: 'gt-slideshow', href: pdf, target: '_blank', rel: 'noopener',
-          'aria-label': 'Slideshow'
-        }, h('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="7.2" width="14.2" height="11.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.2 7.2V5.8A1.8 1.8 0 0 1 9 4h10.2A1.8 1.8 0 0 1 21 5.8v9.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>' }), h('span', null, 'Slideshow')));
-      }
-    }
+    /* Same Slides & Printables button as the unit page. On the trail map and on a stop
+       it opens this unit's files only (slideshow, independent practice, teacher guide, assessments). */
+    const onTrail = isMap || /\/trail(\/|$)/.test(location.hash || '');
+    const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats') : null;
+    if (materials && isMap) top.append(materials);
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
@@ -1118,6 +1123,7 @@
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
     }, dock, main);
     if (Snd.hideFallback) Snd.hideFallback();
+    if (materials && !isMap) screen.append(materials);
     app.append(screen);
     if (IR.fitStage && !isMap) {
       const fit = () => { if (scr.ok()) IR.fitStage(stage); };
