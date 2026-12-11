@@ -1177,35 +1177,42 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Says its name?",
+       "title": "Long or short?",
        "label": "its name",
+       "lengthVowel": "mix",
        "pre": "Does the vowel say ",
        "post": "?",
-       "line": "Does the vowel say its name?",
+       "line": "Hear the word. Is the vowel long or short?",
        "items": [
         {
          "word": "wild",
-         "answer": "yes"
+         "answer": "yes",
+         "vowel": "i"
         },
         {
          "word": "will",
-         "answer": "no"
+         "answer": "no",
+         "vowel": "i"
         },
         {
          "word": "gold",
-         "answer": "yes"
+         "answer": "yes",
+         "vowel": "o"
         },
         {
          "word": "got",
-         "answer": "no"
+         "answer": "no",
+         "vowel": "o"
         },
         {
          "word": "find",
-         "answer": "yes"
+         "answer": "yes",
+         "vowel": "i"
         },
         {
          "word": "fin",
-         "answer": "no"
+         "answer": "no",
+         "vowel": "i"
         }
        ]
       },

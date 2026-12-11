@@ -86,18 +86,19 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ā/?",
+       "title": "Long a or short a",
        "label": "/ā/",
+       "lengthVowel": "a",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long a or short a.",
        "items": [
         {
          "word": "wait",
          "answer": "yes"
         },
         {
-         "word": "wet",
+         "word": "ran",
          "answer": "no"
         },
         {
@@ -105,7 +106,7 @@
          "answer": "yes"
         },
         {
-         "word": "den",
+         "word": "dad",
          "answer": "no"
         },
         {
@@ -640,18 +641,19 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ē/?",
+       "title": "Long e or short e",
        "label": "/ē/",
+       "lengthVowel": "e",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long e or short e.",
        "items": [
         {
          "word": "tree",
          "answer": "yes"
         },
         {
-         "word": "trip",
+         "word": "ten",
          "answer": "no"
         },
         {
@@ -667,7 +669,7 @@
          "answer": "yes"
         },
         {
-         "word": "kit",
+         "word": "bed",
          "answer": "no"
         }
        ],
