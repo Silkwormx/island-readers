@@ -1527,8 +1527,7 @@
       "blue",
       "few",
       "crew",
-      "newt",
-      "screw"
+      "newt"
      ],
      "build": [
       {
@@ -1709,7 +1708,7 @@
       "suit": "img/u13pics/suit.webp",
       "stew": "img/u13pics/stew.webp",
       "newt": "img/u13pics/newt.webp",
-      "screw": "img/u13pics/screw.webp"
+      "chew": "img/u13pics/chew.webp"
      },
      "practice": [
       {
@@ -2261,9 +2260,9 @@
        "src": "img/u13pics/glue.webp",
        "alt": "glue"
       },
-      "screw": {
-       "src": "img/u13pics/screw.webp",
-       "alt": "screw"
+      "chew": {
+       "src": "img/u13pics/chew.webp",
+       "alt": "chew"
       }
      },
      "lyrics": [
@@ -2312,10 +2311,10 @@
        "pics": []
       },
       {
-       "text": "Screw, crew, true, clue! (/ū/!)",
+       "text": "Chew, crew, true, clue! (/ū/!)",
        "at": 28,
        "pics": [
-        "screw"
+        "chew"
        ]
       }
      ],
@@ -2383,7 +2382,7 @@
       "choices": [
        "suit",
        "glue",
-       "screw"
+       "chew"
       ],
       "answer": "suit"
      },

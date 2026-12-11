@@ -75,10 +75,12 @@
        "chips": [
         "toe",
         "hoe",
-        "goat",
-        "toast"
+        "Joe",
+        "foe",
+        "doe",
+        "woe"
        ],
-       "sayWords": ["toe", "hoe", "goat", "toast"],
+       "sayWords": ["toe", "hoe", "Joe", "foe", "doe", "woe"],
        "cap": "oe at the end says the same sound.",
        "text": "O e at the end of a word says the same sound as o a."
       }
@@ -86,11 +88,12 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ō/?",
+       "title": "Long o or short o",
        "label": "/ō/",
+       "lengthVowel": "o",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long o or short o.",
        "items": [
         {
          "word": "coat",
@@ -447,7 +450,12 @@
       "coat": "img/u12pics/coat.webp",
       "soap": "img/u12pics/soap.webp",
       "toast": "img/u12pics/toast.webp",
-      "toe": "img/u12pics/toe.webp"
+      "toe": "img/u12pics/toe.webp",
+      "hoe": "img/u12pics/hoe.webp",
+      "joe": "img/u12pics/joe.webp",
+      "foe": "img/u12pics/foe.webp",
+      "doe": "img/u12pics/doe.webp",
+      "woe": "img/u12pics/woe.webp"
      },
      "practice": [
       {
@@ -651,11 +659,12 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ō/?",
+       "title": "Long o or short o",
        "label": "/ō/",
+       "lengthVowel": "o",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long o or short o.",
        "items": [
         {
          "word": "row",
@@ -678,7 +687,7 @@
          "answer": "yes"
         },
         {
-         "word": "glad",
+         "word": "log",
          "answer": "no"
         }
        ],
@@ -1193,18 +1202,19 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ī/?",
+       "title": "Long i or short i",
        "label": "/ī/",
+       "lengthVowel": "i",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long i or short i.",
        "items": [
         {
          "word": "light",
          "answer": "yes"
         },
         {
-         "word": "lot",
+         "word": "lit",
          "answer": "no"
         },
         {
@@ -1212,7 +1222,7 @@
          "answer": "yes"
         },
         {
-         "word": "hug",
+         "word": "hid",
          "answer": "no"
         },
         {

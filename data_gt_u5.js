@@ -48,8 +48,8 @@
           text: 'Silent e works with every vowel. Read them with me.' }
       ],
       pa: [
-        { type: 'yesno', title: 'Hear the name', label: '/\u0101/', pre: 'Do you hear ', post: '?',
-          line: 'Does a say its name, like in cake?',
+        { type: 'yesno', title: 'Long a or short a', label: '/\u0101/', lengthVowel: 'a', pre: 'Do you hear ', post: '?',
+          line: 'Hear the word. Tap long a or short a.',
           items: [{ word: 'cake', answer: 'yes' }, { word: 'cap', answer: 'no' }, { word: 'snake', answer: 'yes' }, { word: 'cat', answer: 'no' }, { word: 'cane', answer: 'yes' }, { word: 'map', answer: 'no' }] },
         { type: 'pick', title: 'Add an e', prompt: 'Tap the picture you hear.', line: 'Tap the picture you hear.',
           rounds: [
