@@ -2,6 +2,39 @@
  "about": "Teacher kit files per lesson. Built by tools/build_kits_manifest.py. Only files that exist are listed.",
  "lessons": [
   {
+   "key": "u61",
+   "lesson": "6.1",
+   "unit": 6,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit6/Lesson6.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit6/Lesson6.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit6/Lesson6.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit6/Lesson6.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit6/Lesson6.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u61"
+  },
+  {
    "key": "u62",
    "lesson": "6.2",
    "unit": 6,
@@ -33,6 +66,39 @@
     }
    ],
    "slideshow": "#/teachers/slides/u62"
+  },
+  {
+   "key": "u63",
+   "lesson": "6.3",
+   "unit": 6,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit6/Lesson6.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit6/Lesson6.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit6/Lesson6.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit6/Lesson6.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit6/Lesson6.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u63"
   },
   {
    "key": "u71",
