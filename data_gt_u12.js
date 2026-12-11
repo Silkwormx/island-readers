@@ -88,11 +88,12 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ō/?",
+       "title": "Long o or short o",
        "label": "/ō/",
+       "lengthVowel": "o",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long o or short o.",
        "items": [
         {
          "word": "coat",
@@ -658,11 +659,12 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ō/?",
+       "title": "Long o or short o",
        "label": "/ō/",
+       "lengthVowel": "o",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long o or short o.",
        "items": [
         {
          "word": "row",
@@ -685,7 +687,7 @@
          "answer": "yes"
         },
         {
-         "word": "glad",
+         "word": "log",
          "answer": "no"
         }
        ],
@@ -1200,18 +1202,19 @@
      "pa": [
       {
        "type": "yesno",
-       "title": "Hear /ī/?",
+       "title": "Long i or short i",
        "label": "/ī/",
+       "lengthVowel": "i",
        "pre": "Do you hear ",
        "post": "?",
-       "line": "Do you hear this sound?",
+       "line": "Hear the word. Tap long i or short i.",
        "items": [
         {
          "word": "light",
          "answer": "yes"
         },
         {
-         "word": "lot",
+         "word": "lit",
          "answer": "no"
         },
         {
@@ -1219,7 +1222,7 @@
          "answer": "yes"
         },
         {
-         "word": "hug",
+         "word": "hid",
          "answer": "no"
         },
         {

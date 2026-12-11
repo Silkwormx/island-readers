@@ -59,7 +59,7 @@ test('stories are Lunch Crabs, Kite That Zipped, and Stick by the Bell', () => {
   assert.doesNotMatch(data, /A thick branch landed on the bell/);
   assert.doesNotMatch(data, /Zip packs the cups and the hats/);
   assert.doesNotMatch(u6 + data, /\u2014|—/);
-  assert.match(sw, /ir-20261215c/);
+  assert.match(sw, /ir-20261215t1/);
   const rules = fs.readFileSync(new URL('../js/gamerules.js', import.meta.url), 'utf8');
   assert.match(rules, /IR\.pairCard/);
   assert.match(rules, /lesson \? 'Learn' : 'Read'/);
@@ -100,8 +100,9 @@ test('Unit 6 review mixes every lesson and the printables are linked', () => {
   assert.match(u6, /hideSlides: true/);
   assert.match(screens, /plan\.hideSlides/);
   assert.match(u6, /#\/u6\/review/);
-  /* IR-33: the old picker card is gone; the shared landing's Practice strip opens the review. */
-  assert.match(fs.readFileSync(new URL('../js/unitlanding.js', import.meta.url), 'utf8'), /ul-practice/);
+  /* IR-33: the old picker card is gone. Unit games open from the bottom tile row. */
+  assert.match(fs.readFileSync(new URL('../js/unitlanding.js', import.meta.url), 'utf8'), /sidebar\(u, null, 'home'\)/);
+  assert.match(fs.readFileSync(new URL('../js/gemtrail.js', import.meta.url), 'utf8'), /const gamesLabel = word \+ ' Games'/);
   assert.match(u6, /IR\.unitTeach\[6\]/);
   assert.match(u6, /fromEach\('hear', 2\)/);
   assert.match(u6, /fromEach\('build', 2\)/);

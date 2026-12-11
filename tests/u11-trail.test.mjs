@@ -15,14 +15,15 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261215c'/);
+  assert.match(sw, /const CACHE = 'ir-20261215t1'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
   assert.doesNotMatch(screens, /class: 'homebook'/);
   /* The Library button now sits in the square sidebar tiles (it used to float in the map corner). */
   assert.match(screens, /short: 'Story Books'/);
-  assert.match(screens, /picCard\('#\/library\/u' \+ u/);
+  assert.match(screens, /class: 'sidecard sbunit'/);
+  assert.match(screens, /href: '#\/library\/u' \+ u/);
   assert.match(screens, /h\('div', \{ class: 'homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.match(screens, /h\('div', \{ class: 'bellslot' \}, grid\)/);
 });
@@ -132,7 +133,8 @@ test('library is unit-only from the sidebar and from a home unit picker', () => 
   assert.match(gt, /lessonLabel:/);
   assert.doesNotMatch(js, /Unit 2 and later stories come from the gem trails/);
   assert.match(screens, /short: 'Story Books'/);
-  assert.match(screens, /picCard\('#\/library\/u' \+ u/);
+  assert.match(screens, /class: 'sidecard sbunit'/);
+  assert.match(screens, /href: '#\/library\/u' \+ u/);
 });
 
 test('home Practice opens a unit picker and stays inside one unit', () => {
@@ -145,7 +147,9 @@ test('home Practice opens a unit picker and stays inside one unit', () => {
   assert.match(screens, /practiceUnitHref/);
   assert.match(screens, /Games for this unit only/);
   assert.doesNotMatch(screens, /mixed practice across units/i);
-  assert.match(gt, /href: \(L \? lessonBase : '#\/u' \+ T\.unit \+ '\/' \+ lessonsIn\(T\.unit\)\[0\]\.key\) \+ '\/practice'/);
+  assert.doesNotMatch(gt, /goTile\('trail'/);
+  assert.match(gt, /const songsLabel = word \+ ' Songs'/);
+  assert.doesNotMatch(gt.slice(gt.indexOf('function sidebar'), gt.indexOf('function sparkle')), /label: 'Practice'/);
 });
 
 test('picture and sentence and read and choose sit the picture up under the title', () => {

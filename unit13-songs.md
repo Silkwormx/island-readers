@@ -113,7 +113,7 @@ ooh, ooh, e-w, u-i, u-e! (ooh!)
 New, fruit, glue, blue! (ooh!)
 
 [Outro]
-Screw, crew, true, clue! (ooh!)
+Chew, crew, true, clue! (ooh!)
 ```
 
 ### On-screen version
@@ -125,7 +125,7 @@ He put in some fruit and a blob of glue! (Oops!)
 His crew took a sip and they gave it a chew, (Crunch!)
 "The best new stew! And the glue holds it, too!" (Ole!)
 /ū/, /ū/, e-w, u-i, u-e! (/ū/!)
-Screw, crew, true, clue! (/ū/!)
+Chew, crew, true, clue! (/ū/!)
 ```
 
 ### Suno style prompts (pick one)
