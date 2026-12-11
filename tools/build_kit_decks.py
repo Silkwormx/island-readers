@@ -113,13 +113,16 @@ def wh(L, w, cls='w', split=False):
         sp = team_span(L, w)
         if sp:
             a, b = sp
-            return '<span class="%s">%s<b class="bl">%s</b>%s</span>' % (cls, esc(w[:a]), esc(w[a:b]), esc(w[b:]))
+            return '<span class="%s">%s<span class="bl" style="font-weight:700">%s</span>%s</span>' % (cls, esc(w[:a]), esc(w[a:b]), esc(w[b:]))
     return '<span class="%s">%s</span>' % (cls, esc(w))
 
 def vowels_html(w):
     return ''.join('<span class="bl">%s</span>' % esc(c) if c in 'aeiou' else esc(c) for c in w)
 
 # ---------- add with short notes ----------
+def nw(t):
+    return ' '.join('<span style="white-space:nowrap">%s</span>' % esc(w) for w in t.split(' '))
+
 def addn(deck, di, html_, bullets, core_title=None, **kw):
     notes = ' '.join('%s: %s' % (a, b) for a, b in bullets)
     deck.add(html_, notes, day_index=di, title_=core_title, **kw)
@@ -168,7 +171,8 @@ def build_day(deck, di):
             img = LD['story'][[0, 2, 4][di]]['img']
             chips = ''.join('<span>%s</span>' % esc(c) for c in CF['chips'])
             inner = '<div class="kick">%s &middot; Day %d: %s</div><h1>%s</h1><div class="today">%s</div><div class="mission"><b>Mission:</b> %s</div>' % (
-                esc(U['kicker']), day, esc(CF['learn'][di]), esc(LD['name']), chips, esc(CF['mission'][di]))
+                esc(U['kicker']), day, nw(CF['learn'][di]), nw(LD['name']), chips, esc(CF['mission'][di]))
+            if len(LD['name']) > 18: inner = inner.replace('<h1>', '<h1 style="font-size:60px">', 1)
             add(art_slide(L, day, 'S', img, inner, side='right'),
                 [('Say', '"%s"' % CF['mission'][di]), ('Do', 'Boards, markers and Practice Day %d ready.%s' % (day, ' Give the Pretest before today.' if di == 0 else ''))], fx='rise')
         elif name == 'agenda':
@@ -281,7 +285,7 @@ def build_day(deck, di):
             bins = bins_of(L); cls = 'bins4' if len(bins) >= 4 else ('bins3' if len(bins) == 3 else '')
             ws = mixed_order([s['word'] for s in srt], seed + 'sort')
             def bn(rev):
-                cells = ''.join('<div class="bin"><div class="binh">%s</div>%s</div>' % (esc(lab), ''.join(wh(L, s['word']) for s in srt if s['bin'] == bid) if rev else '') for bid, lab in bins)
+                cells = ''.join('<div class="bin"><div class="binh">%s</div>%s</div>' % (nw(lab), ''.join(wh(L, s['word']) for s in srt if s['bin'] == bid) if rev else '') for bid, lab in bins)
                 return ('<div class="bank2">%s</div>' % ''.join(wh(L, w) for w in ws) if not rev else '') + '<div class="bins %s">%s</div>' % (cls, cells)
             add(frame(L, day, 'A', bn(False), cue='fingers', title='Sort it'),
                 [('Say', '"Read the word. Which house? Show fingers: %s."' % ', '.join('%d %s' % (i + 1, lab) for i, (_, lab) in enumerate(bins))),
