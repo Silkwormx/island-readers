@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261216pub1';
+const CACHE = 'ir-20261216u61r';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -8059,6 +8059,13 @@ const ASSETS = [
  "./materials/unit6/slides/u61/slide-068.jpg",
  "./materials/unit6/slides/u61/slide-069.jpg",
  "./materials/unit6/slides/u61/slide-070.jpg",
+ "./materials/unit6/slides/u61/slide-071.jpg",
+ "./materials/unit6/slides/u61/slide-072.jpg",
+ "./materials/unit6/slides/u61/slide-073.jpg",
+ "./materials/unit6/slides/u61/slide-074.jpg",
+ "./materials/unit6/slides/u61/slide-075.jpg",
+ "./materials/unit6/slides/u61/slide-076.jpg",
+ "./materials/unit6/slides/u61/slide-077.jpg",
  "./materials/unit6/slides/u62/manifest.json",
  "./materials/unit6/slides/u62/slide-001.jpg",
  "./materials/unit6/slides/u62/slide-002.jpg",
