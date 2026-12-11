@@ -110,18 +110,40 @@
         files: files
       };
     };
+    const FILE_ORDER = ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Word List', 'Teacher-led checks', 'All teacher-led checks', 'Daily practice sheets', 'Independent worksheets'];
+    function clearName(label, href) {
+      const path = String(href || '');
+      if (/Teacher_Led_Checks_Combined/.test(path)) return 'All teacher-led checks';
+      if (/Teacher_Led_Checks/.test(path)) return 'Teacher-led checks';
+      if (/WordList/.test(path)) return 'Word List';
+      if (label === 'Teacher pack' || label === 'Teacher Slides') return '';
+      return label || '';
+    }
+    function byKind(files) {
+      files.sort(function (a, b) {
+        const ia = FILE_ORDER.indexOf(a.label);
+        const ib = FILE_ORDER.indexOf(b.label);
+        return (ia < 0 ? FILE_ORDER.length : ia) - (ib < 0 ? FILE_ORDER.length : ib);
+      });
+      return files;
+    }
     /* focusN puts that lesson's card first. A file used by more than one lesson,
-       and any hub file that no lesson already lists, sits on one unit card at the end. */
+       and any hub file that no lesson already lists, sits on one unit card at the end.
+       An in-app slide deck is the Slideshow only when that lesson has no slideshow PDF. */
     IR.slideDecks = function (unit, lessons, focusN, hubFiles) {
       const rows = [];
       (lessons || []).forEach(function (L) {
         const files = filesFor(unit, L.n).slice();
         function add(label, href) {
-          if (!label || !href || files.some(function (f) { return f.href === href; })) return;
-          files.push({ label: label, href: href });
+          const name = clearName(label, href);
+          if (!name || !href || files.some(function (f) { return f.href === href || f.label === name; })) return;
+          files.push({ label: name, href: href });
         }
-        if (L.slides && String(L.slides).charAt(0) === '#') add('Teacher Slides', L.slides);
+        if (L.slides && String(L.slides).charAt(0) === '#' && !files.some(function (f) { return f.label === 'Slideshow'; })) {
+          files.push({ label: 'Slideshow', href: L.slides });
+        }
         (L.more || []).forEach(function (f) { if (f) add(f.label || f.title, f.href); });
+        byKind(files);
         rows.push({ L: L, files: files });
       });
       const count = {};
@@ -148,6 +170,7 @@
         if (!files.length) return;
         const L = row.L;
         const pic = L.art || L.pic || (L.pages && L.pages[0]) || '';
+        byKind(files);
         out.push({
           n: L.n, title: L.title || ('Lesson ' + L.n), pic: pic,
           href: files[0].href, files: files
@@ -162,9 +185,10 @@
         const href = f.href;
         const listed = rows.some(function (row) { return row.files.some(function (x) { return x.href === href; }); });
         if (listed) return;
-        keepShared({ label: f.label || f.title, href: href });
+        keepShared({ label: clearName(f.label || f.title, href) || (f.label || f.title), href: href });
       });
       if (shared.length) {
+        byKind(shared);
         out.push({
           n: '', title: Number(unit) === 0 ? 'Foundations' : ('Unit ' + unit), pic: '',
           href: shared[0].href, files: shared
@@ -203,11 +227,14 @@
         });
         panel.append(card);
       });
-      const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn, panel);
+      const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);
+      /* On the page, not inside the trail, so the map cannot paint over it. */
+      document.body.appendChild(panel);
       function setOpen(open) {
         panel.hidden = !open;
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (!open) return;
+        if (panel.parentNode !== document.body) document.body.appendChild(panel);
         const r = btn.getBoundingClientRect();
         let top = r.bottom + 8;
         const title = document.querySelector('.gtrail[data-view="map"] .acttitle');
@@ -215,16 +242,27 @@
           const tr = title.getBoundingClientRect();
           if (tr.width > 0 && tr.bottom > r.bottom && tr.left < r.right && tr.right > r.left) top = tr.bottom + 6;
         }
+        const phone = window.innerWidth <= 800;
         panel.style.top = Math.round(top) + 'px';
-        panel.style.right = Math.round(Math.max(8, window.innerWidth - r.right)) + 'px';
-        panel.style.left = 'auto';
+        if (phone) {
+          panel.style.left = '8px';
+          panel.style.right = '8px';
+          panel.style.width = 'auto';
+        } else {
+          panel.style.left = 'auto';
+          panel.style.right = Math.round(Math.max(8, window.innerWidth - r.right)) + 'px';
+          panel.style.width = '';
+        }
       }
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         setOpen(panel.hidden);
       });
-      document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+      document.addEventListener('click', function (e) {
+        if (!wrap.contains(e.target) && !panel.contains(e.target)) setOpen(false);
+      });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      window.addEventListener('hashchange', function () { panel.remove(); });
       return wrap;
     };
     IR.slidePdfList = LIST;

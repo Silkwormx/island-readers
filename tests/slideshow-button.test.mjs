@@ -91,11 +91,21 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   ]);
   assert.equal(ordered[0].title, '-ing');
   assert.ok(Array.from(ordered[0].files, (f) => f.href).indexOf('materials/unit6/Lesson6.3_WordList_ing.pdf') >= 0);
-  assert.ok(Array.from(ordered[0].files, (f) => f.label).indexOf('Teacher Slides') >= 0);
+  assert.deepEqual(Array.from(ordered[0].files, (f) => f.label), ['Slideshow', 'Word List']);
+  const edCard = win.IR.slideDecks(6, [{
+    n: '6.2', title: '-ed', slides: '#/teachers/slides/u62',
+    more: [
+      { label: 'Teacher pack', href: 'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf' },
+      { label: 'Word List', href: 'materials/unit6/Lesson6.2_WordList_ed.pdf' }
+    ]
+  }])[0];
+  assert.deepEqual(Array.from(edCard.files, (f) => f.label), ['Slideshow', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Word List', 'Teacher-led checks']);
+  assert.equal(Array.from(edCard.files, (f) => f.label).indexOf('Teacher Slides'), -1);
   assert.equal(ordered[ordered.length - 1].title, 'Unit 6');
   const sharedHrefs = Array.from(ordered[ordered.length - 1].files, (f) => f.href);
   assert.ok(sharedHrefs.indexOf('materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf') >= 0);
   assert.ok(sharedHrefs.indexOf('materials/unit6/Unit6_Teacher_Led_Checks_Combined.pdf') >= 0);
+  assert.ok(Array.from(ordered[ordered.length - 1].files, (f) => f.label).indexOf('All teacher-led checks') >= 0);
   assert.equal(sharedHrefs.indexOf('materials/unit6/Lesson6.3_WordList_ing.pdf'), -1);
   assert.doesNotMatch(read('js/unitlanding.js'), /slidesPill\(cfg\)|printPill\(cfg\)/);
   assert.match(read('js/gemtrail.js'), /!isMap && o\.teach/);
