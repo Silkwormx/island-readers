@@ -47,7 +47,9 @@ def setup(key):
     P = {}
     for w in set(LD['words']) | set(LD.get('pics', {})) | {c['word'] for c in LD['check']} | {h['word'] for h in LD['hear']}:
         p = bkd.pic_for(LD, w)
-        if p: P[w] = (p, 'center')
+        if p:
+            v = LD.get('pics', {}).get(w)
+            P[w] = (p, v[1] if isinstance(v, (list, tuple)) else 'center')
     for i, pg in enumerate(LD['story']): P['story%d' % (i + 1)] = (pg['img'], 'center')
     return L, LD, P
 
@@ -94,6 +96,7 @@ def make_kit(key):
     pw = [w for w in LD.get('pics', {}) if w in P]
     circ = [c for c in LD['check'] if c['word'] in P] or [c for c in LD['hear'] if c['word'] in P]
     circ = [(c['word'], c['choices']) for c in circ]
+    if CF.get('circle'): circ = [(w, list(ch)) for w, ch in CF['circle'] if w in P]
     bins = bkd.bins_of(L); srt = [(s['word'], s['bin']) for s in LD['sort']]
     builds = LD['build']
     whichs = [(it['word'], [which_label(c) for c in ((LD.get('whichItems') or {}).get(it['word']) or LD['whichChoices'])], which_label(it['part'])) for it in LD['which']]
@@ -302,7 +305,7 @@ def build(key, nxt):
         f = os.path.join(out, 'Lesson%s_%s.pdf' % (n, kind)); render_pdf(pg, f); res[kind] = f
     return res
 
-NEXT = {'u71': 'Lesson 7.2', 'u72': 'Lesson 7.3', 'u73': 'Lesson 8.1', 'u81': 'Lesson 8.2', 'u82': 'Lesson 8.3', 'u83': 'Lesson 9.1', 'u91': 'Lesson 9.2',
+NEXT = {'u61': 'Lesson 6.2', 'u63': 'Lesson 7.1', 'u71': 'Lesson 7.2', 'u72': 'Lesson 7.3', 'u73': 'Lesson 8.1', 'u81': 'Lesson 8.2', 'u82': 'Lesson 8.3', 'u83': 'Lesson 9.1', 'u91': 'Lesson 9.2',
         'u92': 'Lesson 9.3', 'u93': 'Lesson 9.4', 'u94': 'Lesson 10.1', 'u101': 'Lesson 10.2', 'u102': 'Lesson 11.1'}
 
 if __name__ == '__main__':

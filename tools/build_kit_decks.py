@@ -45,6 +45,8 @@ bss.CSS += r"""
 .steps3{display:flex;gap:20px;justify-content:center}
 .chipsrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .chipsrow .w{font-size:66px;padding:0 26px 8px}
+.board.sfx[data-long] .w{font-size:42px;padding:0 4px 6px}
+.bwords[data-long]{gap:14px 12px}.bwords[data-long] .w{font-size:44px;padding:0 12px 8px}
 .labw{display:flex;flex-direction:column;align-items:center;gap:6px}.labw small{font-size:24px;font-weight:700;color:#7A6650}
 """
 
@@ -55,6 +57,32 @@ _D789 = load('data_u789.js'); _D1012 = load('data_u1012.js'); _D6 = load('data_u
 SYL = dict(_D789.get('syl', {}))
 APP = {l['key']: l for l in _D789['lessons'] + _D1012['lessons'] + _D6['lessons']}
 KEYS = [k for k in C.LESSONS]
+
+def _adapt_u6():
+    """Unit 6 app data has no sort/which/day lists; the kit content file fills them in (C.LESSONS[key]['app'])."""
+    for k, CF in C.LESSONS.items():
+        if 'app' not in CF: continue
+        LD = dict(APP[k]); LD.update(CF['app']); LD['unit'] = 6
+        chk = []
+        for c in APP[k]['check']:
+            if c.get('type') == 'pick': chk.append(dict(type='pick', word=c['word'], choices=list(c['choices'])))
+            elif c.get('type') == 'sound': chk.append(dict(type='pick', word=c['answer'], choices=list(c['choices'])))
+        for h in APP[k]['hear']:
+            if len(chk) >= 10: break
+            if h['word'] not in {c['word'] for c in chk}: chk.append(dict(type='pick', word=h['word'], choices=list(h['choices'])))
+        LD['check'] = chk[:10]
+        LD['build'] = [dict(b, a=b['base'], b=b['end']) for b in APP[k]['build']]
+        meet = [m for m in APP[k]['meet'] if m.get('word')]
+        while len(meet) < 3: meet.append(meet[-1])
+        LD['meet'] = meet
+        ws = []
+        for lst in (sum(LD['dayWords'], []), [b['word'] for b in LD['build']], LD.get('fishYes', []), [h['word'] for h in LD['hear']],
+                    [s_['word'] for s_ in LD['sort']], [c['word'] for c in chk], list(LD['pics'])):
+            for w in lst:
+                if w not in ws: ws.append(w)
+        LD['words'] = ws
+        APP[k] = LD
+_adapt_u6()
 
 def lesson_words(LD):
     hearts = {h['w'].lower() for h in LD.get('heart', [])}
@@ -76,6 +104,7 @@ def day_dict(LD, d):
 def pic_for(LD, w):
     w = w.lower().strip('.,!?')
     p = LD.get('pics', {}).get(w) or PICS.get(w)
+    if isinstance(p, (list, tuple)): p = p[0]
     return p if p and os.path.exists(os.path.join(ROOT, p)) else None
 
 def sent_pic(LD, s):
@@ -91,20 +120,30 @@ def sent_pic(LD, s):
 def lesson_obj(key):
     LD = APP[key]; CF = C.LESSONS[key]; U = dict(C.UNITS[LD['unit']])
     U.update(rule=True, allow_upto=key)
-    hearts = [h['w'] for h in LD.get('heart', [])]
+    hearts = CF.get('hearts') or [h['w'] for h in LD.get('heart', [])]
     return dict(key=key, n=LD['n'], unit=LD['unit'], name=LD['name'], pos='mid', kind='kit', agenda=True,
                 heart=(hearts[0] if hearts else 'the'), hearts=hearts, _U=U, CF=CF, LD=LD, focus=LD.get('focus') or [])
 
 # ---------- word display ----------
 def parts(L, w):
     """Syllable split for syllable lessons (the app's own split), else None."""
+    if L['CF']['kind'] == 'suf': return suf_split(L, w)
     if L['CF']['kind'] != 'syl': return None
     sp = SYL.get(w.lower())
     if sp: return sp
     b = next((b for b in L['LD']['build'] if b['word'] == w.lower()), None)
     return [b['a'], b['b']] if b else None
 
+def suf_split(L, w):
+    low = w.lower()
+    for e in sorted(set(L['CF']['chips']) | set(L['CF'].get('endings', [])), key=len, reverse=True):
+        if low.endswith(e) and len(low) - len(e) >= 2: return [low[:-len(e)], e]
+    return None
+
 def team_span(L, w):
+    if L['CF']['kind'] == 'suf':
+        sp = suf_split(L, w)
+        return (len(sp[0]), len(w)) if sp else None
     fs = sorted(L['focus'] or [c for c in L['CF']['chips']], key=len, reverse=True)
     low = w.lower()
     for f in fs:
@@ -191,7 +230,8 @@ def build_day(deck, di):
             add(frame(L, day, 'S', '<div class="agenda">%s</div><div class="say">Watch the strip at the bottom. It shows where we are.</div>' % cells, cue='eyes', title="Today's map"),
                 [('Say', '"Here is our map: warm up, learn, practice together, your turn, wrap up."'), ('Kids', 'Say the five steps as you point.')], fx='rise', core_title='Agenda')
         elif name == 'warm':
-            if di == 0:
+            if di == 0 and CF.get('warm'): rv = CF['warm']
+            elif di == 0:
                 P = APP.get(CF['prev'], {})
                 rv = (P.get('dayWords') or [[]])[-1] if P.get('dayWords') else [w for w in P.get('words', []) if len(w) > 2][:8]
                 if not rv: rv = [h['word'] for h in P.get('hear', [])][:8]
@@ -229,6 +269,10 @@ def build_day(deck, di):
             elif syl:
                 ex = [vowels_html(w), wh(L, w, 'x', split=True) if ps else esc(w), wh(L, w, 'x')]
                 labels = [s for s, _ in C.SYL_STEPS]
+            elif CF['kind'] == 'suf':
+                b_, e_ = ps or [w, '']
+                ex = ['<span class="syl1">%s</span><span style="color:#CDB49A">%s</span>' % (esc(b_), esc(e_)), '<span style="color:#CDB49A">+</span> <span class="syl2">%s</span>' % esc(e_), wh(L, w, 'x')]
+                labels = [s for s, _ in C.SUF_STEPS]
             else:
                 sp = team_span(L, w); team = w[sp[0]:sp[1]] if sp else ''
                 ex = [wh(L, w, 'x'), esc(M.get('say') or CF['say'].get(team, team)), esc(w)]
@@ -243,7 +287,7 @@ def build_day(deck, di):
             chips = ''.join(wh(L, c) for c in M['chips'] if c != w)[:0]
             head = '<div class="say">%s</div>' % esc(M['text'])
             add(frame(L, day, 'P', ms(False) + head, cue='eyes', title='Watch me read %s' % w),
-                [('Say', '"Watch me. %s"' % ('Look at the end of the part. Vowel: open, long. Consonant: closed, short.' if LD['key'] == 'u73' else ('Find the vowels. Split. Read each part. Say it fast.' if syl else 'Find the team. Say its sound. Read the word.'))),
+                [('Say', '"Watch me. %s"' % ('Look at the end of the part. Vowel: open, long. Consonant: closed, short.' if LD['key'] == 'u73' else ('Find the vowels. Split. Read each part. Say it fast.' if syl else ('Find the base word. Add the ending. Read the whole word.' if CF['kind'] == 'suf' else 'Find the team. Say its sound. Read the word.')))),
                  ('Kids', 'Watch only, then echo %s twice.' % w), ('If stuck', 'Model it smooth once more, kids repeat.')],
                 reveal=frame(L, day, 'P', ms(True) + head, cue='echo', title='Watch me read %s' % w), fx='rise', check=[w])
         elif name == 'echo':
@@ -314,7 +358,7 @@ def build_day(deck, di):
         elif name == 'timer':
             tw = sorted(W, key=len)[:6]; tw = mixed_order(tw, seed + 't')
             game = ('<img class="bg" src="%s/game_show.webp" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover">'
-                    '<div class="board sfx">%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ''.join(wh(L, w) for w in tw))
+                    '<div class="board sfx"%s>%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ' style="--fs:1"' if max(len(w) for w in tw) <= 6 else ' data-long="1"', ''.join(wh(L, w) for w in tw))
             add(frame(L, day, 'A', game, cue='all', cls='art'),
                 [('Do', 'Tap the timer (30 s). Group reads all six, then partners.'), ('If stuck', 'Pause the clock, read the word together, restart.')], timer=30, check=tw)
         elif name == 'which':
@@ -333,10 +377,10 @@ def build_day(deck, di):
         elif name == 'beat':
             hs = LD['hear'][:6] if k == 0 else (LD['hear'][2:] + LD['hear'][:2])[:6]
             r = random.Random(seed + 'beat'); wrong = set(r.sample(range(6), 3))
-            bt = [(it['word'], (it['choices'][1] if i in wrong else it['word']), i not in wrong) for i, it in enumerate(hs)]
+            bt = [(it['word'], (next((c for c in it['choices'] if c != it['word']), it['word']) if i in wrong else it['word']), i not in wrong) for i, it in enumerate(hs)]
             def brd(rev):
                 cells = ''.join('<span class="w">%s%s</span>' % (esc(w), ('<i class="mk ok">&#10003;</i>' if ok else '<i class="mk no">&#10007;</i>') if rev else '') for w, _, ok in bt)
-                return '<div class="beatgame"><img class="bz" src="img/zip-show/point.webp"><div class="bwords">%s</div></div><div class="score"><span>Class: ___</span><span>Zip: ___</span></div>' % cells
+                return '<div class="beatgame"><img class="bz" src="img/zip-show/point.webp"><div class="bwords"%s>%s</div></div><div class="score"><span>Class: ___</span><span>Zip: ___</span></div>' % ((' data-long="1"' if max(len(w) for w, _, _ in bt) > 6 else ''), cells)
             add(frame(L, day, 'A', brd(False) + '<div class="say">Zip reads. Catch the mistakes!</div>', cue='thumbs', title='Beat Zip!'),
                 [('Say', 'Read as Zip: %s.' % '; '.join('"%s"' % zs for _, zs, _ in bt)), ('Kids', 'Thumbs up or down. Fix each mistake: %s.' % ', '.join(w for w, _, ok in bt if not ok)),
                  ('If stuck', 'Say both versions side by side and ask which one matches the letters.')],
@@ -412,7 +456,7 @@ def build_day(deck, di):
             lvl = ['Spell it together', 'Spell it: your turn', 'Spell it on your own'][k]
             def rows(rev):
                 return '<div class="dict">%s</div>' % ''.join('<div class="drow"><i class="num2">%d</i>%s</div>' % (n, wh(L, w, 'dw', split=syl) if rev else '<span class="dw"><span class="wline long" style="width:520px"></span></span>') for n, w in enumerate(ws, 1))
-            how = ['Clap the parts, spell each part.' if syl else 'Say the word, tap the sounds, write the team.', 'Kids say the steps in a whisper.', 'No help: steps in their heads.'][k]
+            how = ['Clap the parts, spell each part.' if syl else ('Say the base word, write it, then add the ending.' if CF['kind'] == 'suf' else 'Say the word, tap the sounds, write the team.'), 'Kids say the steps in a whisper.', 'No help: steps in their heads.'][k]
             add(frame(L, day, 'A', rows(False) + '<div class="say">Listen. Say it. Write it.</div>', cue='boards', title=lvl),
                 [('Say', 'Each word, in a short sentence, again: %s.' % ', '.join(ws)), ('Do', how), ('If stuck', 'Fix only the wrong part, not the whole word.')],
                 reveal=frame(L, day, 'A', rows(True) + '<div class="say">Check every letter.</div>', cue='boards', title=lvl), fx='pop', check=ws)
