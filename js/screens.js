@@ -3498,7 +3498,7 @@
     const scr = app.querySelector(':scope > .screen');
     if (!std || !scr) return;
     if (/^#\/u\d+$/.test(hash)) return;                                  /* unit landing: Home */
-    if (scr.querySelector('.u11t-unit, .u11t-home') || scr.classList.contains('gt-hasdock')) return; /* trail map uses the bottom tile; stops keep .u11t-unit */
+    if (scr.querySelector('.u11t-unit, .u11t-home, .gt-mapback') || scr.classList.contains('gt-hasdock')) return; /* lesson trail maps already have their own Back to Unit N */ /* trail map uses the bottom tile; stops keep .u11t-unit */
     if (scr.classList.contains('placement') || scr.querySelector('.pagenav .homebtn:not(.pageback)')) return;   /* screens that show Home keep it */
     if (scr.querySelector('.ir-stdback')) return;
     const label = std.label || 'Back to Unit';
