@@ -132,6 +132,105 @@
     }
    ],
    "slideshow": "#/teachers/slides/u73"
+  },
+  {
+   "key": "u81",
+   "lesson": "8.1",
+   "unit": 8,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit8/Lesson8.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit8/Lesson8.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit8/Lesson8.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit8/Lesson8.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit8/Lesson8.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u81"
+  },
+  {
+   "key": "u82",
+   "lesson": "8.2",
+   "unit": 8,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit8/Lesson8.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit8/Lesson8.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit8/Lesson8.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit8/Lesson8.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit8/Lesson8.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u82"
+  },
+  {
+   "key": "u83",
+   "lesson": "8.3",
+   "unit": 8,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit8/Lesson8.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit8/Lesson8.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit8/Lesson8.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit8/Lesson8.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit8/Lesson8.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u83"
   }
  ]
 }

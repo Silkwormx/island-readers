@@ -1,96 +1,1463 @@
 {
-  "title": "Lesson 8.2 \u00b7 dge",
-  "count": 67,
-  "days": [
-    {
-      "day": 1,
-      "label": "Day 1",
-      "start": 1,
-      "end": 20,
-      "page": 1
-    },
-    {
-      "day": 2,
-      "label": "Day 2",
-      "start": 21,
-      "end": 40,
-      "page": 21
-    },
-    {
-      "day": 3,
-      "label": "Day 3",
-      "start": 41,
-      "end": 67,
-      "page": 41
-    }
-  ],
-  "slides": [
-    "slide-001.jpg",
-    "slide-002.jpg",
-    "slide-003.jpg",
-    "slide-004.jpg",
-    "slide-005.jpg",
-    "slide-006.jpg",
-    "slide-007.jpg",
-    "slide-008.jpg",
-    "slide-009.jpg",
-    "slide-010.jpg",
-    "slide-011.jpg",
-    "slide-012.jpg",
-    "slide-013.jpg",
-    "slide-014.jpg",
-    "slide-015.jpg",
-    "slide-016.jpg",
-    "slide-017.jpg",
-    "slide-018.jpg",
-    "slide-019.jpg",
-    "slide-020.jpg",
-    "slide-021.jpg",
-    "slide-022.jpg",
-    "slide-023.jpg",
-    "slide-024.jpg",
-    "slide-025.jpg",
-    "slide-026.jpg",
-    "slide-027.jpg",
-    "slide-028.jpg",
-    "slide-029.jpg",
-    "slide-030.jpg",
-    "slide-031.jpg",
-    "slide-032.jpg",
-    "slide-033.jpg",
-    "slide-034.jpg",
-    "slide-035.jpg",
-    "slide-036.jpg",
-    "slide-037.jpg",
-    "slide-038.jpg",
-    "slide-039.jpg",
-    "slide-040.jpg",
-    "slide-041.jpg",
-    "slide-042.jpg",
-    "slide-043.jpg",
-    "slide-044.jpg",
-    "slide-045.jpg",
-    "slide-046.jpg",
-    "slide-047.jpg",
-    "slide-048.jpg",
-    "slide-049.jpg",
-    "slide-050.jpg",
-    "slide-051.jpg",
-    "slide-052.jpg",
-    "slide-053.jpg",
-    "slide-054.jpg",
-    "slide-055.jpg",
-    "slide-056.jpg",
-    "slide-057.jpg",
-    "slide-058.jpg",
-    "slide-059.jpg",
-    "slide-060.jpg",
-    "slide-061.jpg",
-    "slide-062.jpg",
-    "slide-063.jpg",
-    "slide-064.jpg",
-    "slide-065.jpg",
-    "slide-066.jpg",
-    "slide-067.jpg"
-  ]
+ "title": "Lesson 8.2 · dge",
+ "format": "spark",
+ "count": 66,
+ "days": [
+  {
+   "day": 1,
+   "label": "Day 1",
+   "start": 1,
+   "end": 20,
+   "page": 1
+  },
+  {
+   "day": 2,
+   "label": "Day 2",
+   "start": 21,
+   "end": 41,
+   "page": 21
+  },
+  {
+   "day": 3,
+   "label": "Day 3",
+   "start": 42,
+   "end": 66,
+   "page": 42
+  }
+ ],
+ "slides": [
+  "slide-001.jpg",
+  "slide-002.jpg",
+  "slide-003.jpg",
+  "slide-004.jpg",
+  "slide-005.jpg",
+  "slide-006.jpg",
+  "slide-007.jpg",
+  "slide-008.jpg",
+  "slide-009.jpg",
+  "slide-010.jpg",
+  "slide-011.jpg",
+  "slide-012.jpg",
+  "slide-013.jpg",
+  "slide-014.jpg",
+  "slide-015.jpg",
+  "slide-016.jpg",
+  "slide-017.jpg",
+  "slide-018.jpg",
+  "slide-019.jpg",
+  "slide-020.jpg",
+  "slide-021.jpg",
+  "slide-022.jpg",
+  "slide-023.jpg",
+  "slide-024.jpg",
+  "slide-025.jpg",
+  "slide-026.jpg",
+  "slide-027.jpg",
+  "slide-028.jpg",
+  "slide-029.jpg",
+  "slide-030.jpg",
+  "slide-031.jpg",
+  "slide-032.jpg",
+  "slide-033.jpg",
+  "slide-034.jpg",
+  "slide-035.jpg",
+  "slide-036.jpg",
+  "slide-037.jpg",
+  "slide-038.jpg",
+  "slide-039.jpg",
+  "slide-040.jpg",
+  "slide-041.jpg",
+  "slide-042.jpg",
+  "slide-043.jpg",
+  "slide-044.jpg",
+  "slide-045.jpg",
+  "slide-046.jpg",
+  "slide-047.jpg",
+  "slide-048.jpg",
+  "slide-049.jpg",
+  "slide-050.jpg",
+  "slide-051.jpg",
+  "slide-052.jpg",
+  "slide-053.jpg",
+  "slide-054.jpg",
+  "slide-055.jpg",
+  "slide-056.jpg",
+  "slide-057.jpg",
+  "slide-058.jpg",
+  "slide-059.jpg",
+  "slide-060.jpg",
+  "slide-061.jpg",
+  "slide-062.jpg",
+  "slide-063.jpg",
+  "slide-064.jpg",
+  "slide-065.jpg",
+  "slide-066.jpg"
+ ],
+ "extras": {
+  "1": {
+   "notes": "CORE (10-minute lesson). Say: \"Help Frill cross the bridge. Learn three letters that say /j/.\" Do: Boards, markers and Practice Day 1 ready. Give the Pretest before today.",
+   "fx": "rise",
+   "title": "Set Up: mission",
+   "phase": "warm",
+   "token": "setup",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Help Frill cross the bridge. Learn three letters that say /j/.\""
+    ],
+    [
+     "Do",
+     "Boards, markers and Practice Day 1 ready. Give the Pretest before today."
+    ]
+   ]
+  },
+  "2": {
+   "notes": "EXTRA (add if you have time). Say: \"Here is our map: warm up, learn, practice together, your turn, wrap up.\" Kids: Say the five steps as you point.",
+   "fx": "rise",
+   "title": "Agenda",
+   "phase": "warm",
+   "token": "agenda",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Here is our map: warm up, learn, practice together, your turn, wrap up.\""
+    ],
+    [
+     "Kids",
+     "Say the five steps as you point."
+    ]
+   ]
+  },
+  "3": {
+   "notes": "CORE (10-minute lesson). Do: Point, everyone reads. Then 3 words out of order. If stuck: Read it, kids echo, come back to it at the end.",
+   "fx": "pop",
+   "title": "Warm-up: words you know",
+   "phase": "warm",
+   "token": "warm",
+   "core": true,
+   "short": [
+    [
+     "Do",
+     "Point, everyone reads. Then 3 words out of order."
+    ],
+    [
+     "If stuck",
+     "Read it, kids echo, come back to it at the end."
+    ]
+   ]
+  },
+  "4": {
+   "notes": "CORE (10-minute lesson). Say: \"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\" Kids: Echo the key word badge and the rule.",
+   "fx": "pop",
+   "title": "The big idea",
+   "phase": "learn",
+   "token": "anchor",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\""
+    ],
+    [
+     "Kids",
+     "Echo the key word badge and the rule."
+    ]
+   ]
+  },
+  "5": {
+   "notes": "CORE (10-minute lesson). Say: \"Watch me. Find the team. Say its sound. Read the word.\" Kids: Watch only, then echo badge twice. If stuck: Model it smooth once more, kids repeat.",
+   "fx": "rise",
+   "reveal": "slide-005r.jpg",
+   "title": "Watch me read badge",
+   "phase": "learn",
+   "token": "model:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Watch me. Find the team. Say its sound. Read the word.\""
+    ],
+    [
+     "Kids",
+     "Watch only, then echo badge twice."
+    ],
+    [
+     "If stuck",
+     "Model it smooth once more, kids repeat."
+    ]
+   ]
+  },
+  "6": {
+   "notes": "CORE (10-minute lesson). Say: \"My turn: badge. Your turn.\" Kids: Echo each word, then read the row alone. If stuck: Cover part of the word, read the part, then the whole word.",
+   "fx": "pop",
+   "title": "My turn, your turn",
+   "phase": "learn",
+   "token": "echo:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"My turn: badge. Your turn.\""
+    ],
+    [
+     "Kids",
+     "Echo each word, then read the row alone."
+    ],
+    [
+     "If stuck",
+     "Cover part of the word, read the part, then the whole word."
+    ]
+   ]
+  },
+  "7": {
+   "notes": "EXTRA (add if you have time). Say: \"Heart words. The heart shows the part we learn by heart.\" Kids: Say it, spell it in the air, say it again. Read the sentence. If stuck: \"This is a heart word. We know it by heart.\" Point to the heart.",
+   "fx": "pop",
+   "title": "Heart words",
+   "phase": "learn",
+   "token": "heart",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Heart words. The heart shows the part we learn by heart.\""
+    ],
+    [
+     "Kids",
+     "Say it, spell it in the air, say it again. Read the sentence."
+    ],
+    [
+     "If stuck",
+     "\"This is a heart word. We know it by heart.\" Point to the heart."
+    ]
+   ]
+  },
+  "8": {
+   "notes": "EXTRA (add if you have time). Say: Each word twice: badge, batch, edge, ditch, fudge, hutch. Kids: Eyes closed, show fingers, then open and say it with you. If stuck: Say it slowly, then fast. Ask the question again.",
+   "fx": "pop",
+   "reveal": "slide-008r.jpg",
+   "title": "Ears only",
+   "phase": "together",
+   "token": "ears",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "Each word twice: badge, batch, edge, ditch, fudge, hutch."
+    ],
+    [
+     "Kids",
+     "Eyes closed, show fingers, then open and say it with you."
+    ],
+    [
+     "If stuck",
+     "Say it slowly, then fast. Ask the question again."
+    ]
+   ]
+  },
+  "9": {
+   "notes": "CORE (10-minute lesson). Say: \"Row 1: badge. Row 2: edge. Row 3: bridge.\" Hold, then \"Show me.\" Kids: Point, hold still, check. If stuck: Say it again in parts; find the part that is different.",
+   "fx": "pop",
+   "reveal": "slide-009r.jpg",
+   "title": "Point to the word I say",
+   "phase": "together",
+   "token": "point:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Row 1: badge. Row 2: edge. Row 3: bridge.\" Hold, then \"Show me.\""
+    ],
+    [
+     "Kids",
+     "Point, hold still, check."
+    ],
+    [
+     "If stuck",
+     "Say it again in parts; find the part that is different."
+    ]
+   ]
+  },
+  "10": {
+   "notes": "EXTRA (add if you have time). Say: \"Read the parts with me. Now say it fast.\" Kids: Read parts, then the whole word on your signal. If stuck: Slide a finger under the parts, faster each time.",
+   "fx": "pop",
+   "reveal": "slide-010r.jpg",
+   "title": "Build the word",
+   "phase": "together",
+   "token": "build:0",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Read the parts with me. Now say it fast.\""
+    ],
+    [
+     "Kids",
+     "Read parts, then the whole word on your signal."
+    ],
+    [
+     "If stuck",
+     "Slide a finger under the parts, faster each time."
+    ]
+   ]
+  },
+  "11": {
+   "notes": "CORE (10-minute lesson). Say: \"Read the word. Which house? Show fingers: 1 tch, 2 dge.\" Kids: Whisper-read, show fingers, tell how they know. If stuck: Ask the big-idea question again and point to the part that decides.",
+   "fx": "pop",
+   "reveal": "slide-011r.jpg",
+   "title": "Sort it",
+   "phase": "together",
+   "token": "sort:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Read the word. Which house? Show fingers: 1 tch, 2 dge.\""
+    ],
+    [
+     "Kids",
+     "Whisper-read, show fingers, tell how they know."
+    ],
+    [
+     "If stuck",
+     "Ask the big-idea question again and point to the part that decides."
+    ]
+   ]
+  },
+  "12": {
+   "notes": "EXTRA (add if you have time). Do: Point and read together, then partners take turns. If stuck: Use the 3 steps from the Watch me slide.",
+   "fx": "pop",
+   "title": "Read the words",
+   "phase": "together",
+   "token": "read:0",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Point and read together, then partners take turns."
+    ],
+    [
+     "If stuck",
+     "Use the 3 steps from the Watch me slide."
+    ]
+   ]
+  },
+  "13": {
+   "notes": "EXTRA (add if you have time). Do: Read in your head, whisper read, then read it together. If stuck: Stop at the word, read it part by part, reread the sentence.",
+   "fx": "rise",
+   "title": "Read the sentence",
+   "phase": "together",
+   "token": "sent:0",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Read in your head, whisper read, then read it together."
+    ],
+    [
+     "If stuck",
+     "Stop at the word, read it part by part, reread the sentence."
+    ]
+   ]
+  },
+  "14": {
+   "notes": "EXTRA (add if you have time). Do: Tap the timer (30 s). Group reads all six, then partners. If stuck: Pause the clock, read the word together, restart.",
+   "timer": 30,
+   "title": "Beat the Timer",
+   "phase": "together",
+   "token": "timer",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Tap the timer (30 s). Group reads all six, then partners."
+    ],
+    [
+     "If stuck",
+     "Pause the clock, read the word together, restart."
+    ]
+   ]
+  },
+  "15": {
+   "notes": "CORE (10-minute lesson). Say: \"On your own. Read it in your head. Fingers on your chest.\" Do: Note who is unsure: fudge (2), hutch (1), lodge (2). If stuck: Quietly ask the big-idea question, child rereads.",
+   "fx": "pop",
+   "reveal": "slide-015r.jpg",
+   "title": "Quick check: your turn",
+   "phase": "yourturn",
+   "token": "check:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"On your own. Read it in your head. Fingers on your chest.\""
+    ],
+    [
+     "Do",
+     "Note who is unsure: fudge (2), hutch (1), lodge (2)."
+    ],
+    [
+     "If stuck",
+     "Quietly ask the big-idea question, child rereads."
+    ]
+   ]
+  },
+  "16": {
+   "notes": "CORE (10-minute lesson). Say: Each word, in a short sentence, again: badge, edge, bridge. Do: Say the word, tap the sounds, write the team. If stuck: Fix only the wrong part, not the whole word.",
+   "fx": "pop",
+   "reveal": "slide-016r.jpg",
+   "title": "Spell it together",
+   "phase": "yourturn",
+   "token": "dict:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "Each word, in a short sentence, again: badge, edge, bridge."
+    ],
+    [
+     "Do",
+     "Say the word, tap the sounds, write the team."
+    ],
+    [
+     "If stuck",
+     "Fix only the wrong part, not the whole word."
+    ]
+   ]
+  },
+  "17": {
+   "notes": "EXTRA (add if you have time). Say: \"The fudge is on the ledge.\" Twice, then in chunks. Kids: Write it, reread it, check capital, spaces, dot. If stuck: Say the sentence again; count the words on fingers.",
+   "fx": "pop",
+   "reveal": "slide-017r.jpg",
+   "title": "Spell the sentence",
+   "phase": "yourturn",
+   "token": "sdict:0",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"The fudge is on the ledge.\" Twice, then in chunks."
+    ],
+    [
+     "Kids",
+     "Write it, reread it, check capital, spaces, dot."
+    ],
+    [
+     "If stuck",
+     "Say the sentence again; count the words on fingers."
+    ]
+   ]
+  },
+  "18": {
+   "notes": "EXTRA (add if you have time). Do: Stand up. Chant it twice, clap the beat, then whisper it. Kids: Chant and clap, then sit down calm.",
+   "fx": "rise",
+   "title": "Stand up and chant",
+   "phase": "wrap",
+   "token": "chant",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Stand up. Chant it twice, clap the beat, then whisper it."
+    ],
+    [
+     "Kids",
+     "Chant and clap, then sit down calm."
+    ]
+   ]
+  },
+  "19": {
+   "notes": "CORE (10-minute lesson). Say: \"Thumbs: easy, getting there, or tricky?\" Do: Hand out Practice Day 1.",
+   "fx": "rise",
+   "title": "Thumbs check",
+   "phase": "wrap",
+   "token": "reflect",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Thumbs: easy, getting there, or tricky?\""
+    ],
+    [
+     "Do",
+     "Hand out Practice Day 1."
+    ]
+   ]
+  },
+  "20": {
+   "notes": "CORE (10-minute lesson). Say: \"Read these with me, fast.\" Name one thing the group did well. Kids: Read, silent cheer, add the sticker.",
+   "fx": "rise",
+   "title": "Kudos and sticker",
+   "phase": "wrap",
+   "token": "kudos",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Read these with me, fast.\" Name one thing the group did well."
+    ],
+    [
+     "Kids",
+     "Read, silent cheer, add the sticker."
+    ]
+   ]
+  },
+  "21": {
+   "notes": "CORE (10-minute lesson). Say: \"Find dge words with every short vowel.\" Do: Boards, markers and Practice Day 2 ready.",
+   "fx": "rise",
+   "title": "Set Up: mission",
+   "phase": "warm",
+   "token": "setup",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Find dge words with every short vowel.\""
+    ],
+    [
+     "Do",
+     "Boards, markers and Practice Day 2 ready."
+    ]
+   ]
+  },
+  "22": {
+   "notes": "EXTRA (add if you have time). Say: \"Here is our map: warm up, learn, practice together, your turn, wrap up.\" Kids: Say the five steps as you point.",
+   "fx": "rise",
+   "title": "Agenda",
+   "phase": "warm",
+   "token": "agenda",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Here is our map: warm up, learn, practice together, your turn, wrap up.\""
+    ],
+    [
+     "Kids",
+     "Say the five steps as you point."
+    ]
+   ]
+  },
+  "23": {
+   "notes": "CORE (10-minute lesson). Do: Point, everyone reads. Then 3 words out of order. If stuck: Read it, kids echo, come back to it at the end.",
+   "fx": "pop",
+   "title": "Warm-up: words you know",
+   "phase": "warm",
+   "token": "warm",
+   "core": true,
+   "short": [
+    [
+     "Do",
+     "Point, everyone reads. Then 3 words out of order."
+    ],
+    [
+     "If stuck",
+     "Read it, kids echo, come back to it at the end."
+    ]
+   ]
+  },
+  "24": {
+   "notes": "CORE (10-minute lesson). Say: \"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\" Do: 20-second reminder, then go.",
+   "fx": "pop",
+   "title": "Remember the big idea",
+   "phase": "learn",
+   "token": "anchor",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\""
+    ],
+    [
+     "Do",
+     "20-second reminder, then go."
+    ]
+   ]
+  },
+  "25": {
+   "notes": "CORE (10-minute lesson). Say: \"Watch me. Find the team. Say its sound. Read the word.\" Kids: Watch only, then echo bridge twice. If stuck: Model it smooth once more, kids repeat.",
+   "fx": "rise",
+   "reveal": "slide-025r.jpg",
+   "title": "Watch me read bridge",
+   "phase": "learn",
+   "token": "model:1",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Watch me. Find the team. Say its sound. Read the word.\""
+    ],
+    [
+     "Kids",
+     "Watch only, then echo bridge twice."
+    ],
+    [
+     "If stuck",
+     "Model it smooth once more, kids repeat."
+    ]
+   ]
+  },
+  "26": {
+   "notes": "EXTRA (add if you have time). Say: \"My turn: bridge. Your turn.\" Kids: Echo each word, then read the row alone. If stuck: Cover part of the word, read the part, then the whole word.",
+   "fx": "pop",
+   "title": "My turn, your turn",
+   "phase": "learn",
+   "token": "echo:1",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"My turn: bridge. Your turn.\""
+    ],
+    [
+     "Kids",
+     "Echo each word, then read the row alone."
+    ],
+    [
+     "If stuck",
+     "Cover part of the word, read the part, then the whole word."
+    ]
+   ]
+  },
+  "27": {
+   "notes": "EXTRA (add if you have time). Do: Read, spell aloud, write from memory. Boards up. If stuck: Show it, trace the heart part, erase, write again.",
+   "fx": "pop",
+   "title": "Heart word check",
+   "phase": "together",
+   "token": "heartcheck",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Read, spell aloud, write from memory. Boards up."
+    ],
+    [
+     "If stuck",
+     "Show it, trace the heart part, erase, write again."
+    ]
+   ]
+  },
+  "28": {
+   "notes": "CORE (10-minute lesson). Say: \"Listen to the end. tch or dge?\" Kids: Read the word, point to the answer, hold, then \"Show me.\" If stuck: Cover parts of the word and look again.",
+   "fx": "pop",
+   "reveal": "slide-028r.jpg",
+   "title": "Tap the answer",
+   "phase": "together",
+   "token": "which",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Listen to the end. tch or dge?\""
+    ],
+    [
+     "Kids",
+     "Read the word, point to the answer, hold, then \"Show me.\""
+    ],
+    [
+     "If stuck",
+     "Cover parts of the word and look again."
+    ]
+   ]
+  },
+  "29": {
+   "notes": "CORE (10-minute lesson). Say: Read as Zip: \"bad\"; \"edge\"; \"brick\"; \"fudge\"; \"hem\"; \"judge\". Kids: Thumbs up or down. Fix each mistake: badge, bridge, hedge. If stuck: Say both versions side by side and ask which one matches the letters.",
+   "fx": "pop",
+   "reveal": "slide-029r.jpg",
+   "title": "Game: Beat Zip",
+   "phase": "together",
+   "token": "beat:0",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "Read as Zip: \"bad\"; \"edge\"; \"brick\"; \"fudge\"; \"hem\"; \"judge\"."
+    ],
+    [
+     "Kids",
+     "Thumbs up or down. Fix each mistake: badge, bridge, hedge."
+    ],
+    [
+     "If stuck",
+     "Say both versions side by side and ask which one matches the letters."
+    ]
+   ]
+  },
+  "30": {
+   "notes": "EXTRA (add if you have time). Say: \"ledge. Now change it to hedge.\" Keep going. Kids: Change one part on boards, read it, boards up. If stuck: Say both words; which part changed?",
+   "fx": "pop",
+   "reveal": "slide-030r.jpg",
+   "title": "Word chain",
+   "phase": "together",
+   "token": "chain:0",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"ledge. Now change it to hedge.\" Keep going."
+    ],
+    [
+     "Kids",
+     "Change one part on boards, read it, boards up."
+    ],
+    [
+     "If stuck",
+     "Say both words; which part changed?"
+    ]
+   ]
+  },
+  "31": {
+   "notes": "EXTRA (add if you have time). Say: \"Read the word. Which house? Show fingers: 1 tch, 2 dge.\" Kids: Whisper-read, show fingers, tell how they know. If stuck: Ask the big-idea question again and point to the part that decides.",
+   "fx": "pop",
+   "reveal": "slide-031r.jpg",
+   "title": "Sort it",
+   "phase": "together",
+   "token": "sort:1",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Read the word. Which house? Show fingers: 1 tch, 2 dge.\""
+    ],
+    [
+     "Kids",
+     "Whisper-read, show fingers, tell how they know."
+    ],
+    [
+     "If stuck",
+     "Ask the big-idea question again and point to the part that decides."
+    ]
+   ]
+  },
+  "32": {
+   "notes": "EXTRA (add if you have time). Do: Point and read together, then partners take turns. If stuck: Use the 3 steps from the Watch me slide.",
+   "fx": "pop",
+   "title": "Read the words",
+   "phase": "together",
+   "token": "read:1",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Point and read together, then partners take turns."
+    ],
+    [
+     "If stuck",
+     "Use the 3 steps from the Watch me slide."
+    ]
+   ]
+  },
+  "33": {
+   "notes": "EXTRA (add if you have time). Do: Everyone reads the page. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 1",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Everyone reads the page."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "34": {
+   "notes": "EXTRA (add if you have time). Do: Partners, one line each, then the group rereads. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 2",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Partners, one line each, then the group rereads."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "35": {
+   "notes": "EXTRA (add if you have time). Do: Everyone reads the page. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 3",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Everyone reads the page."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "36": {
+   "notes": "EXTRA (add if you have time). Do: Read in your head, whisper read, then read it together. If stuck: Stop at the word, read it part by part, reread the sentence.",
+   "fx": "rise",
+   "title": "Read the sentence",
+   "phase": "together",
+   "token": "sent:1",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Read in your head, whisper read, then read it together."
+    ],
+    [
+     "If stuck",
+     "Stop at the word, read it part by part, reread the sentence."
+    ]
+   ]
+  },
+  "37": {
+   "notes": "CORE (10-minute lesson). Say: \"On your own. Read it in your head. Fingers on your chest.\" Do: Note who is unsure: notch (1), lodge (2), hutch (1). If stuck: Quietly ask the big-idea question, child rereads.",
+   "fx": "pop",
+   "reveal": "slide-037r.jpg",
+   "title": "Quick check: your turn",
+   "phase": "yourturn",
+   "token": "check:1",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"On your own. Read it in your head. Fingers on your chest.\""
+    ],
+    [
+     "Do",
+     "Note who is unsure: notch (1), lodge (2), hutch (1)."
+    ],
+    [
+     "If stuck",
+     "Quietly ask the big-idea question, child rereads."
+    ]
+   ]
+  },
+  "38": {
+   "notes": "CORE (10-minute lesson). Say: Each word, in a short sentence, again: fudge, judge, lodge. Do: Kids say the steps in a whisper. If stuck: Fix only the wrong part, not the whole word.",
+   "fx": "pop",
+   "reveal": "slide-038r.jpg",
+   "title": "Spell it: your turn",
+   "phase": "yourturn",
+   "token": "dict:1",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "Each word, in a short sentence, again: fudge, judge, lodge."
+    ],
+    [
+     "Do",
+     "Kids say the steps in a whisper."
+    ],
+    [
+     "If stuck",
+     "Fix only the wrong part, not the whole word."
+    ]
+   ]
+  },
+  "39": {
+   "notes": "EXTRA (add if you have time). Say: \"Zip wrote baj for badge. Fix it on your board.\" Kids: Write it right, boards up, read it back. If stuck: Spell it part by part with you.",
+   "fx": "pop",
+   "reveal": "slide-039r.jpg",
+   "title": "Fix the spelling",
+   "phase": "yourturn",
+   "token": "fix:0",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Zip wrote baj for badge. Fix it on your board.\""
+    ],
+    [
+     "Kids",
+     "Write it right, boards up, read it back."
+    ],
+    [
+     "If stuck",
+     "Spell it part by part with you."
+    ]
+   ]
+  },
+  "40": {
+   "notes": "CORE (10-minute lesson). Say: \"Thumbs: easy, getting there, or tricky?\" Do: Hand out Practice Day 2. Midpoint Check after it.",
+   "fx": "rise",
+   "title": "Thumbs check",
+   "phase": "wrap",
+   "token": "reflect",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Thumbs: easy, getting there, or tricky?\""
+    ],
+    [
+     "Do",
+     "Hand out Practice Day 2. Midpoint Check after it."
+    ]
+   ]
+  },
+  "41": {
+   "notes": "CORE (10-minute lesson). Say: \"Read these with me, fast.\" Name one thing the group did well. Kids: Read, silent cheer, add the sticker.",
+   "fx": "rise",
+   "title": "Kudos and sticker",
+   "phase": "wrap",
+   "token": "kudos",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Read these with me, fast.\" Name one thing the group did well."
+    ],
+    [
+     "Kids",
+     "Read, silent cheer, add the sticker."
+    ]
+   ]
+  },
+  "42": {
+   "notes": "CORE (10-minute lesson). Say: \"Listen for the last sound: tch or dge?\" Do: Boards, markers and Practice Day 3 ready.",
+   "fx": "rise",
+   "title": "Set Up: mission",
+   "phase": "warm",
+   "token": "setup",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Listen for the last sound: tch or dge?\""
+    ],
+    [
+     "Do",
+     "Boards, markers and Practice Day 3 ready."
+    ]
+   ]
+  },
+  "43": {
+   "notes": "EXTRA (add if you have time). Say: \"Here is our map: warm up, learn, practice together, your turn, wrap up.\" Kids: Say the five steps as you point.",
+   "fx": "rise",
+   "title": "Agenda",
+   "phase": "warm",
+   "token": "agenda",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Here is our map: warm up, learn, practice together, your turn, wrap up.\""
+    ],
+    [
+     "Kids",
+     "Say the five steps as you point."
+    ]
+   ]
+  },
+  "44": {
+   "notes": "CORE (10-minute lesson). Do: Point, everyone reads. Then 3 words out of order. If stuck: Read it, kids echo, come back to it at the end.",
+   "fx": "pop",
+   "title": "Warm-up: words you know",
+   "phase": "warm",
+   "token": "warm",
+   "core": true,
+   "short": [
+    [
+     "Do",
+     "Point, everyone reads. Then 3 words out of order."
+    ],
+    [
+     "If stuck",
+     "Read it, kids echo, come back to it at the end."
+    ]
+   ]
+  },
+  "45": {
+   "notes": "EXTRA (add if you have time). Say: \"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\" Do: 20-second reminder, then go.",
+   "fx": "pop",
+   "title": "Remember the big idea",
+   "phase": "learn",
+   "token": "anchor",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.\""
+    ],
+    [
+     "Do",
+     "20-second reminder, then go."
+    ]
+   ]
+  },
+  "46": {
+   "notes": "CORE (10-minute lesson). Say: \"Watch me. Find the team. Say its sound. Read the word.\" Kids: Watch only, then echo hedge twice. If stuck: Model it smooth once more, kids repeat.",
+   "fx": "rise",
+   "reveal": "slide-046r.jpg",
+   "title": "Watch me read hedge",
+   "phase": "learn",
+   "token": "model:2",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Watch me. Find the team. Say its sound. Read the word.\""
+    ],
+    [
+     "Kids",
+     "Watch only, then echo hedge twice."
+    ],
+    [
+     "If stuck",
+     "Model it smooth once more, kids repeat."
+    ]
+   ]
+  },
+  "47": {
+   "notes": "EXTRA (add if you have time). Say: \"My turn: hedge. Your turn.\" Kids: Echo each word, then read the row alone. If stuck: Cover part of the word, read the part, then the whole word.",
+   "fx": "pop",
+   "title": "My turn, your turn",
+   "phase": "learn",
+   "token": "echo:2",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"My turn: hedge. Your turn.\""
+    ],
+    [
+     "Kids",
+     "Echo each word, then read the row alone."
+    ],
+    [
+     "If stuck",
+     "Cover part of the word, read the part, then the whole word."
+    ]
+   ]
+  },
+  "48": {
+   "notes": "EXTRA (add if you have time). Say: \"Row 1: judge. Row 2: lodge. Row 3: ridge.\" Hold, then \"Show me.\" Kids: Point, hold still, check. If stuck: Say it again in parts; find the part that is different.",
+   "fx": "pop",
+   "reveal": "slide-048r.jpg",
+   "title": "Point to the word I say",
+   "phase": "together",
+   "token": "point:1",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Row 1: judge. Row 2: lodge. Row 3: ridge.\" Hold, then \"Show me.\""
+    ],
+    [
+     "Kids",
+     "Point, hold still, check."
+    ],
+    [
+     "If stuck",
+     "Say it again in parts; find the part that is different."
+    ]
+   ]
+  },
+  "49": {
+   "notes": "CORE (10-minute lesson). Say: \"Thumbs up if the word ends with dge.\" Kids: Read, then thumbs on \"Show me.\" If stuck: Look at the part that decides, then decide again.",
+   "fx": "pop",
+   "reveal": "slide-049r.jpg",
+   "title": "Thumbs up or down",
+   "phase": "together",
+   "token": "yesno",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Thumbs up if the word ends with dge.\""
+    ],
+    [
+     "Kids",
+     "Read, then thumbs on \"Show me.\""
+    ],
+    [
+     "If stuck",
+     "Look at the part that decides, then decide again."
+    ]
+   ]
+  },
+  "50": {
+   "notes": "EXTRA (add if you have time). Say: Say each word: badge, edge, fudge. \"Which letters are missing?\" Kids: Write the whole word on boards. If stuck: Say the word slowly; listen for the team sound.",
+   "fx": "pop",
+   "reveal": "slide-050r.jpg",
+   "title": "Missing letters",
+   "phase": "together",
+   "token": "missing",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "Say each word: badge, edge, fudge. \"Which letters are missing?\""
+    ],
+    [
+     "Kids",
+     "Write the whole word on boards."
+    ],
+    [
+     "If stuck",
+     "Say the word slowly; listen for the team sound."
+    ]
+   ]
+  },
+  "51": {
+   "notes": "EXTRA (add if you have time). Say: Read as Zip: \"brick\"; \"fudge\"; \"hem\"; \"judge\"; \"log\"; \"ridge\". Kids: Thumbs up or down. Fix each mistake: bridge, hedge, lodge. If stuck: Say both versions side by side and ask which one matches the letters.",
+   "fx": "pop",
+   "reveal": "slide-051r.jpg",
+   "title": "Game: Beat Zip",
+   "phase": "together",
+   "token": "beat:1",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "Read as Zip: \"brick\"; \"fudge\"; \"hem\"; \"judge\"; \"log\"; \"ridge\"."
+    ],
+    [
+     "Kids",
+     "Thumbs up or down. Fix each mistake: bridge, hedge, lodge."
+    ],
+    [
+     "If stuck",
+     "Say both versions side by side and ask which one matches the letters."
+    ]
+   ]
+  },
+  "52": {
+   "notes": "EXTRA (add if you have time). Do: Point and read together, then partners take turns. If stuck: Use the 3 steps from the Watch me slide.",
+   "fx": "pop",
+   "title": "Read the words",
+   "phase": "together",
+   "token": "read:2",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Point and read together, then partners take turns."
+    ],
+    [
+     "If stuck",
+     "Use the 3 steps from the Watch me slide."
+    ]
+   ]
+  },
+  "53": {
+   "notes": "EXTRA (add if you have time). Do: Everyone reads the page. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 1",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Everyone reads the page."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "54": {
+   "notes": "EXTRA (add if you have time). Do: Partners, one line each, then the group rereads. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 2",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Partners, one line each, then the group rereads."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "55": {
+   "notes": "EXTRA (add if you have time). Do: Everyone reads the page. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 3",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Everyone reads the page."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "56": {
+   "notes": "EXTRA (add if you have time). Do: Partners, one line each, then the group rereads. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 4",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Partners, one line each, then the group rereads."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "57": {
+   "notes": "EXTRA (add if you have time). Do: Everyone reads the page. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 5",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Everyone reads the page."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "58": {
+   "notes": "EXTRA (add if you have time). Do: Partners, one line each, then the group rereads. Ask: One quick who, what or where question. If stuck: Read the word part by part, then reread the line.",
+   "fx": "rise",
+   "title": "Story page 6",
+   "phase": "together",
+   "token": "story",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Partners, one line each, then the group rereads."
+    ],
+    [
+     "Ask",
+     "One quick who, what or where question."
+    ],
+    [
+     "If stuck",
+     "Read the word part by part, then reread the line."
+    ]
+   ]
+  },
+  "59": {
+   "notes": "EXTRA (add if you have time). Say: \"Where did Zip and Frill go in the story?\" Kids: Turn and tell a partner, then 2 share. Find the page that shows it.",
+   "fx": "rise",
+   "title": "Talk about the story",
+   "phase": "together",
+   "token": "question",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Where did Zip and Frill go in the story?\""
+    ],
+    [
+     "Kids",
+     "Turn and tell a partner, then 2 share. Find the page that shows it."
+    ]
+   ]
+  },
+  "60": {
+   "notes": "CORE (10-minute lesson). Say: \"On your own. Read it in your head. Fingers on your chest.\" Do: Note who is unsure: batch (1), etch (1), ditch (1). If stuck: Quietly ask the big-idea question, child rereads.",
+   "fx": "pop",
+   "reveal": "slide-060r.jpg",
+   "title": "Quick check: your turn",
+   "phase": "yourturn",
+   "token": "check:2",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"On your own. Read it in your head. Fingers on your chest.\""
+    ],
+    [
+     "Do",
+     "Note who is unsure: batch (1), etch (1), ditch (1)."
+    ],
+    [
+     "If stuck",
+     "Quietly ask the big-idea question, child rereads."
+    ]
+   ]
+  },
+  "61": {
+   "notes": "CORE (10-minute lesson). Say: Each word, in a short sentence, again: hedge, patch, ditch. Do: No help: steps in their heads. If stuck: Fix only the wrong part, not the whole word.",
+   "fx": "pop",
+   "reveal": "slide-061r.jpg",
+   "title": "Spell it on your own",
+   "phase": "yourturn",
+   "token": "dict:2",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "Each word, in a short sentence, again: hedge, patch, ditch."
+    ],
+    [
+     "Do",
+     "No help: steps in their heads."
+    ],
+    [
+     "If stuck",
+     "Fix only the wrong part, not the whole word."
+    ]
+   ]
+  },
+  "62": {
+   "notes": "EXTRA (add if you have time). Say: \"We should run on the bridge.\" Twice, then in chunks. Kids: Write it, reread it, check capital, spaces, dot. If stuck: Say the sentence again; count the words on fingers.",
+   "fx": "pop",
+   "reveal": "slide-062r.jpg",
+   "title": "Spell the sentence",
+   "phase": "yourturn",
+   "token": "sdict:2",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"We should run on the bridge.\" Twice, then in chunks."
+    ],
+    [
+     "Kids",
+     "Write it, reread it, check capital, spaces, dot."
+    ],
+    [
+     "If stuck",
+     "Say the sentence again; count the words on fingers."
+    ]
+   ]
+  },
+  "63": {
+   "notes": "EXTRA (add if you have time). Say: \"Zip wrote brige for bridge. Fix it on your board.\" Kids: Write it right, boards up, read it back. If stuck: Spell it part by part with you.",
+   "fx": "pop",
+   "reveal": "slide-063r.jpg",
+   "title": "Fix the spelling",
+   "phase": "yourturn",
+   "token": "fix:1",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"Zip wrote brige for bridge. Fix it on your board.\""
+    ],
+    [
+     "Kids",
+     "Write it right, boards up, read it back."
+    ],
+    [
+     "If stuck",
+     "Spell it part by part with you."
+    ]
+   ]
+  },
+  "64": {
+   "notes": "EXTRA (add if you have time). Do: Stand up. Chant it twice, clap the beat, then whisper it. Kids: Chant and clap, then sit down calm.",
+   "fx": "rise",
+   "title": "Stand up and chant",
+   "phase": "wrap",
+   "token": "chant",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Stand up. Chant it twice, clap the beat, then whisper it."
+    ],
+    [
+     "Kids",
+     "Chant and clap, then sit down calm."
+    ]
+   ]
+  },
+  "65": {
+   "notes": "CORE (10-minute lesson). Say: \"Thumbs: easy, getting there, or tricky?\" Do: Hand out Practice Day 3. End-of-Unit Test the next day.",
+   "fx": "rise",
+   "title": "Thumbs check",
+   "phase": "wrap",
+   "token": "reflect",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Thumbs: easy, getting there, or tricky?\""
+    ],
+    [
+     "Do",
+     "Hand out Practice Day 3. End-of-Unit Test the next day."
+    ]
+   ]
+  },
+  "66": {
+   "notes": "CORE (10-minute lesson). Say: \"Read these with me, fast.\" Name one thing the group did well. Kids: Read, silent cheer, add the sticker.",
+   "fx": "rise",
+   "title": "Kudos and sticker",
+   "phase": "wrap",
+   "token": "kudos",
+   "core": true,
+   "short": [
+    [
+     "Say",
+     "\"Read these with me, fast.\" Name one thing the group did well."
+    ],
+    [
+     "Kids",
+     "Read, silent cheer, add the sticker."
+    ]
+   ]
+  }
+ }
 }
