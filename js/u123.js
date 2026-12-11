@@ -569,6 +569,12 @@
       files.push({ title: 'Teacher pack', href: dir + 'Unit' + u + '_Teacher_Led_Checks_Combined.pdf' });
       return { files: files, hideSlides: true };
     }
+    const kit = dir + 'Lesson' + L.n + '_';   /* teacher kit: notes, guide, practice, tests (after the slideshow) */
+    files.unshift(
+      { title: 'Teacher notes (print and follow along)', href: kit + 'Teacher_Notes.pdf' },
+      { title: 'Teacher guide', href: kit + 'Teacher_Guide.pdf' },
+      { title: 'Independent practice (3 days)', href: kit + 'Independent_Practice.pdf' },
+      { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' });
     files.push({ title: 'Teacher pack', href: dir + 'Lesson' + L.n + '_Teacher_Led_Checks.pdf' });
     files.push({ title: 'Word List', href: dir + 'Lesson' + L.n + '_WordList.pdf' });
     return {
