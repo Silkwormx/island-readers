@@ -2,6 +2,336 @@
  "about": "Teacher kit files per lesson. Built by tools/build_kits_manifest.py. Only files that exist are listed.",
  "lessons": [
   {
+   "key": "u11",
+   "lesson": "1.1",
+   "unit": 1,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit1/Lesson1.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit1/Lesson1.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit1/Lesson1.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit1/Lesson1.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit1/Lesson1.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u11"
+  },
+  {
+   "key": "u12",
+   "lesson": "1.2",
+   "unit": 1,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit1/Lesson1.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit1/Lesson1.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit1/Lesson1.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit1/Lesson1.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit1/Lesson1.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u12"
+  },
+  {
+   "key": "u13",
+   "lesson": "1.3",
+   "unit": 1,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit1/Lesson1.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit1/Lesson1.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit1/Lesson1.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit1/Lesson1.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit1/Lesson1.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u13"
+  },
+  {
+   "key": "u14",
+   "lesson": "1.4",
+   "unit": 1,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit1/Lesson1.4_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit1/Lesson1.4_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit1/Lesson1.4_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit1/Lesson1.4_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit1/Lesson1.4_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u14"
+  },
+  {
+   "key": "u21",
+   "lesson": "2.1",
+   "unit": 2,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit2/Lesson2.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit2/Lesson2.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit2/Lesson2.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit2/Lesson2.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit2/Lesson2.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u21"
+  },
+  {
+   "key": "u22",
+   "lesson": "2.2",
+   "unit": 2,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit2/Lesson2.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit2/Lesson2.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit2/Lesson2.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit2/Lesson2.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit2/Lesson2.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u22"
+  },
+  {
+   "key": "u23",
+   "lesson": "2.3",
+   "unit": 2,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit2/Lesson2.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit2/Lesson2.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit2/Lesson2.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit2/Lesson2.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit2/Lesson2.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u23"
+  },
+  {
+   "key": "u24",
+   "lesson": "2.4",
+   "unit": 2,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit2/Lesson2.4_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit2/Lesson2.4_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit2/Lesson2.4_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit2/Lesson2.4_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit2/Lesson2.4_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u24"
+  },
+  {
+   "key": "u31",
+   "lesson": "3.1",
+   "unit": 3,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit3/Lesson3.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit3/Lesson3.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit3/Lesson3.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit3/Lesson3.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit3/Lesson3.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u31"
+  },
+  {
+   "key": "u32",
+   "lesson": "3.2",
+   "unit": 3,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit3/Lesson3.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit3/Lesson3.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit3/Lesson3.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit3/Lesson3.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit3/Lesson3.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u32"
+  },
+  {
    "key": "u62",
    "lesson": "6.2",
    "unit": 6,
