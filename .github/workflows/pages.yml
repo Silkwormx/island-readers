@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow pikepdf
       - name: Fit the site under the 1 GB Pages limit
         run: python3 tools/pages_slim.py .
       - uses: actions/configure-pages@v5
