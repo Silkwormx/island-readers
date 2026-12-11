@@ -343,7 +343,60 @@
   .unitlanding .unitdock .unitside-panel,
   .gtrail .unitdock .unitside-panel{position:fixed;left:.4rem;right:.4rem;top:auto;bottom:4.8rem;width:auto;max-height:62dvh;transform:none}
 }
-.screen.gtrail.gt-hasdock{display:flex;flex-direction:column;height:100%;max-height:100%;overflow:hidden}
-.gtrail.gt-hasdock .gt-main{flex:1 1 auto;min-height:0}
 .gt-side.unitside.unitdock .us-tile{background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E}
 .gt-side.unitside.unitdock .us-tile-ico{border-radius:50%;background:#fff;border:2px solid #2F6B5E}
+/* Lesson maps: square mint tiles in a left column, the trail picture beside them.
+   The top Back pill is the only way to the unit, in coral so it is not another mint tile. */
+.gtrail[data-view="map"] .u11t-top .gt-where{display:none}
+.screen.gtrail.gt-hasdock{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  height:100%;max-height:100%;overflow:hidden
+}
+.gtrail.gt-hasdock .gt-main{display:contents}
+.gtrail.gt-hasdock .u11t-bar{
+  position:absolute;top:.28rem;left:.4rem;z-index:8;grid-column:1 / -1;grid-row:1;
+  width:max-content;height:auto;background:transparent;padding:0
+}
+.gtrail.gt-hasdock .u11t-top{
+  grid-column:1 / -1;grid-row:1;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;min-height:3.4rem;
+  padding:.25rem 12.5rem;box-sizing:border-box
+}
+.gtrail.gt-hasdock .u11t-teach{position:absolute;top:.35rem;right:.4rem;z-index:6;padding:0}
+.gtrail.gt-hasdock .u11t-stage{grid-column:2;grid-row:2;min-height:0;min-width:0;height:100%}
+.gtrail.gt-hasdock .qcount{grid-column:2;grid-row:3}
+.gtrail.gt-hasdock .gt-side.unitside.lessondock{
+  grid-column:1;grid-row:2 / 4;width:clamp(6.6rem,12vh,8.6rem);height:auto;min-height:0;
+  flex-direction:column;align-items:stretch;justify-content:center;
+  border-top:0;border-right:3px solid #2F6B5E;background:#FFF8E7;
+  gap:.4rem;padding:.4rem;box-sizing:border-box;overflow:visible
+}
+.gtrail .lessondock > .us-tile,
+.gtrail .lessondock > .unitside-drop{flex:0 0 auto;width:100%;min-width:0;height:auto;aspect-ratio:1;min-height:44px}
+.gtrail .lessondock .us-tile{
+  flex-direction:column;justify-content:center;align-items:center;gap:.2rem;
+  width:100%;height:100%;min-height:44px;padding:.3rem .25rem;border-radius:1rem;
+  background:#D9EFE6;color:#2B2540;border:2.5px solid #2F6B5E;box-shadow:0 3px 0 #2F6B5E;
+  font-size:clamp(12px,1.5vh,15px);text-align:center
+}
+.gtrail .lessondock .us-tile-ico{width:42%;height:42%;max-width:2.6rem;max-height:2.6rem}
+.gtrail .lessondock .us-tile-name{font-size:inherit;line-height:1.1;text-align:center}
+.gtrail.gt-hasdock .u11t-unit{
+  background:#B33A2C;color:#fff;border:2px solid #7A241C;box-shadow:0 2px 0 #7A241C
+}
+.gtrail.gt-hasdock .u11t-unit .ico{color:#fff}
+@media (max-width:800px){
+  .screen.gtrail.gt-hasdock{display:flex;flex-direction:column;height:100dvh;max-height:100dvh}
+  .gtrail.gt-hasdock .gt-main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+  .gtrail.gt-hasdock .u11t-bar{top:.15rem;left:.25rem}
+  .gtrail.gt-hasdock .u11t-top{padding:.15rem .35rem 0;min-height:0}
+  .gtrail.gt-hasdock .u11t-stage{flex:1 1 auto;grid-column:auto;min-height:0}
+  .gtrail.gt-hasdock .qcount{grid-column:auto}
+  .gtrail.gt-hasdock .gt-side.unitside.lessondock{
+    order:3;flex-direction:row;flex-wrap:nowrap;width:100%;height:auto;
+    border-right:0;border-top:3px solid #2F6B5E;
+    justify-content:stretch;gap:.35rem;padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom))
+  }
+  .gtrail .lessondock > .us-tile,
+  .gtrail .lessondock > .unitside-drop{flex:1 1 0;width:auto;max-width:7.2rem;aspect-ratio:1;min-height:44px}
+}

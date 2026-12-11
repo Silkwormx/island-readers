@@ -647,7 +647,7 @@
     const onLesson = here === 'trail' || here === 'song' || here === 'lesson';
     const useDock = here === 'home' || onLesson;
     const nav = h('nav', {
-      class: 'gt-side unitside' + (useDock ? ' unitdock' : ''),
+      class: 'gt-side unitside' + (useDock ? ' unitdock' : '') + (onLesson ? ' lessondock' : ''),
       'data-unit-side': String(u),
       'aria-label': word + ' menu',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
@@ -674,7 +674,27 @@
           panel.hidden = false;
           wrap.classList.add('is-open');
           tab.setAttribute('aria-expanded', 'true');
-          if (nav.classList.contains('unitdock')) {
+          if (nav.classList.contains('lessondock')) {
+            const narrow = window.matchMedia('(max-width:800px)').matches;
+            panel.style.transform = 'none';
+            if (narrow) {
+              const dockH = Math.ceil(nav.getBoundingClientRect().height);
+              panel.style.left = '.4rem';
+              panel.style.right = '.4rem';
+              panel.style.top = 'auto';
+              panel.style.bottom = (dockH + 8) + 'px';
+              panel.style.width = 'auto';
+              panel.style.maxHeight = Math.max(140, window.innerHeight - dockH - 16) + 'px';
+            } else {
+              const r = nav.getBoundingClientRect();
+              panel.style.left = Math.round(r.right + 8) + 'px';
+              panel.style.right = 'auto';
+              panel.style.top = Math.round(Math.max(8, r.top)) + 'px';
+              panel.style.bottom = 'auto';
+              panel.style.width = 'min(36rem, calc(100vw - ' + Math.round(r.right + 20) + 'px))';
+              panel.style.maxHeight = Math.max(160, window.innerHeight - 24) + 'px';
+            }
+          } else if (nav.classList.contains('unitdock')) {
             const dockH = Math.ceil(nav.getBoundingClientRect().height);
             panel.style.bottom = (dockH + 8) + 'px';
             panel.style.maxHeight = Math.max(140, window.innerHeight - dockH - 16) + 'px';
@@ -742,7 +762,6 @@
         if (mine.length) nav.append(storyDrop('Lesson Story', mine, 'See all ' + word + ' stories').wrap);
         nav.append(gamesDrop('Lesson Games', lessonGameList(L)).wrap);
       }
-      nav.append(goTile('back-unit', IR.backToLabel ? IR.backToLabel(T) : ('Back to ' + word), TILE.trail, '#/u' + u, false));
     } else {
       nav.append(songsDrop(songsLabel, unitSongCards(u)).wrap);
       nav.append(storyDrop(storiesLabel, unitStoryList(u, null), 'See all ' + word + ' stories').wrap);
@@ -879,7 +898,7 @@
     const isMap = o.view === 'map';
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex(L))) || null;
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    /* The lesson map's way back is the bottom tile. Stops still use the top pill, which returns to the lesson trail. */
+    /* One way back to the unit: this pill. On a stop it returns to the lesson trail. */
     const trailLab = IR.backToLabel(T);
     const unitBtn = h('button', {
       class: 'u11t-unit', type: 'button',
@@ -902,7 +921,7 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn, stopInfo ? stopMark(stopInfo) : null);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, unitBtn, stopInfo ? stopMark(stopInfo) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -922,7 +941,7 @@
       class: 'screen u11trail gtrail gt-u' + T.unit + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
-    }, main, dock);
+    }, dock, main);
     if (Snd.hideFallback) Snd.hideFallback();
     app.append(screen);
     return {
@@ -1249,7 +1268,6 @@
       const at = wide() ? sc.wide : sc.phone;
       board.append(h('img', { class: 'gt-scenery' + (sc.sway ? ' gt-sway' : '') + (sc.idle ? ' gt-idle' : ''), src: sc.src, alt: sc.alt || '', style: 'left:' + at[0] + '%;top:' + at[1] + '%;width:' + at[2] + '%' }));
     });
-    board.append(unitBadge(T, true));
     list.forEach((p, i) => {
       if (i >= STOPS.length) return;
       const locked = !OPEN_ALL && IR.studentLocks() && i > here;
