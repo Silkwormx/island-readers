@@ -437,7 +437,7 @@
         st.append(h('div', { class: 'activity nkmeet' }, h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, N.prompts[b.p].text), speakerBtn(() => Snd.play(AU.p(b.p)), 'Hear this again')),
           h('div', { class: 'meetrow' + (uSay ? ' u5sayrow' : '') }, uSay ? null : h('div', { class: 'panelwrap small' }, h('img', { class: 'panel', src: b.img, alt: '' })), tapBtn),
           h('p', { class: 'cap' }, uSay ? 'In come, some, and done, o says /u/. The e is silent. Tap a word to hear it.' : N.tip + ' Tap a word to hear it.'),
-          h('div', { class: 'chips' }, ...(uSay ? ['come', 'some', 'done'] : N.chips).map((w) => h('button', { class: 'chip', type: 'button', onclick: () => say(w) }, colorNk(w))))));
+          IR.wordBoxes(uSay ? ['come', 'some', 'done'] : N.chips, { node: (w) => colorNk(w), onTap: (w) => say(w) })));
         ctx.setNextLabel(i === beats.length - 1 ? 'Watch Zip' : 'Next');
         Snd.seq([AU.p(b.p)], 250); };
       ctx.setNext(() => { if (i < beats.length - 1) { i++; show(); } else runIdo(ctx); return true; });
@@ -575,6 +575,10 @@
       const picEl = h('img', { class: 'panel', alt: '' }); const sentEl = h('p', { class: 'sentence', 'aria-live': 'polite' });
       const label = h('p', { class: 'small story-say' }); const ctl = h('div', { class: 'row center story-ctl' });
       const allHeard = () => heard.size >= pages.length; const firstUnheard = () => pages.findIndex((_, k) => !heard.has(k));
+      const listenSpec = () => ({
+        lane: 'gt', id: KEY, lastPage: p >= pages.length - 1, more: false, chain: true,
+        goPage() { goPage(p + 1); }, finish() { finishNow(); }
+      });
       const btn = (cls, ico, text, fn) => { const b = h('button', { class: 'btn big ' + cls, type: 'button' }, ico ? icon(ico) : null, text); b.addEventListener('click', fn); return b; };
       function renderCtl() { ctl.innerHTML = ''; const last = p === pages.length - 1;
         let mid, nextLbl = 'Next page', nextFn = () => { if (p < pages.length - 1) goPage(p + 1); };
@@ -589,7 +593,8 @@
           label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length + '.';
           mid = btn('story-again', 'replay', 'Read again', () => playPage());
           const u = firstUnheard();
-          if (last) { if (allHeard()) { nextLbl = 'Finish'; nextFn = finishNow; } else { nextLbl = 'Hear page ' + (u + 1); nextFn = () => goPage(u); } }
+          if (last) { if (allHeard()) { if (IR.storyNext && IR.storyNext('gt', KEY)) { nextLbl = 'Next story'; nextFn = () => { token++; if (IR.storyTurn) IR.storyTurn(listenSpec(), false); else finishNow(); }; } else { nextLbl = 'Finish'; nextFn = finishNow; } } else { nextLbl = 'Hear page ' + (u + 1); nextFn = () => goPage(u); } }
+        if (ctx.setNextLabel && IR.storyLabel) ctx.setNextLabel(IR.storyLabel(listenSpec()));
         }
         const nb = btn('primary story-nextpage' + (mode !== 'reading' ? ' glow' : ''), null, nextLbl, nextFn); nb.append(icon('next'));
         if (last && mode !== 'reading' && allHeard()) { /* ok */ } else if (last && mode === 'reading') nb.disabled = true;
@@ -597,15 +602,17 @@
       function setPage(i) { p = i; picEl.src = pages[p].img; wordsInto(sentEl, pages[p]); ctx.progress(heard.size / pages.length); if (ctx.armReveal) ctx.armReveal(pages[p].text); }
       function playPage() { const pg = pages[p]; const ws = $$('.w', sentEl); const my = ++token; mode = 'reading'; Snd.hideFallback(); renderCtl();
         return Snd.play(pg.audio, { onTime: hl(pg, ws) }).then((ok) => { ws.forEach((e) => e.classList.remove('hl', 'read')); if (my !== token || !ctx.scr.ok()) return;
-          if (ok) { heard.add(p); mode = 'done'; } else { mode = 'blocked'; Snd.hideFallback(); } setPage(p); renderCtl(); }); }
+          if (ok) { heard.add(p); mode = 'done'; } else { mode = 'blocked'; Snd.hideFallback(); } setPage(p); renderCtl();
+          if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(ok, () => my === token && ctx.scr.ok(), () => IR.storyTurn(listenSpec(), true)); }); }
       const halt = () => { token++; Snd.stop(); };
       const finishNow = () => { if (finished) return; finished = true; halt(); ctx.finish(3); };
       const goPage = (i) => { halt(); setPage(i); playPage(); };
       ctx.setBack(() => { if (p > 0) { goPage(p - 1); return true; } return false; });
-      ctx.setNext(() => { if (p < pages.length - 1) { goPage(p + 1); return true; } finishNow(); return true; });
+      ctx.setNext(() => { token++; if (IR.storyTurn) { IR.storyTurn(listenSpec(), false); return true; } if (p < pages.length - 1) { goPage(p + 1); return true; } finishNow(); return true; });
       if (ctx.setNextLabel) ctx.setNextLabel('Next');
       if (IR.pinStoryNav) IR.pinStoryNav(() => { if (p > 0) goPage(p - 1); });
       st.append(h('div', { class: 'activity story listenmode' }, h('div', { class: 'panelwrap' }, picEl), h('div', { class: 'sentrow' }, sentEl), label, ctl));
+      if (IR.storyMount) IR.storyMount(document.querySelector('.lesson-nav'));
       setPage(0); playPage();
       IR['_story' + KEY] = { heardAll: () => { pages.forEach((_, k) => heard.add(k)); mode = 'done'; setPage(pages.length - 1); renderCtl(); } };
     }

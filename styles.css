@@ -2114,10 +2114,17 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
   .lesson-nav.storynav .menulink{display:none}
   .lesson-nav.simple.storynav{justify-content:flex-end}
   .lesson-nav.storynav .storyback{flex:0 0 auto;min-width:5.2rem;min-height:44px}
-  .lesson-nav.storynav .btn.next{flex:0 0 auto;min-width:5.5rem}
+  .lesson-nav.storynav .btn.next{flex:0 0 auto;min-width:5.5rem;white-space:nowrap}
   .lesson-nav.storynav .btn,.lesson-nav.storynav .storyback{min-height:44px}
   .lessonscreen:has(.hearts) .pagenav .homebtn,.lessonscreen:has(.listenmode) .pagenav .homebtn,.lessonscreen:has(.activity.story) .pagenav .homebtn{min-height:44px}
 }
+.ir-story-auto{
+  pointer-events:auto;flex:0 0 auto;align-self:center;height:32px;min-height:32px;margin:0;padding:0 .6rem;
+  border:2px solid #d3c6aa;border-radius:999px;background:transparent;color:#6a6356;
+  font-family:Andika,sans-serif;font-weight:700;font-size:.72rem;line-height:1;white-space:nowrap;cursor:pointer
+}
+.ir-story-auto.is-on{border-color:#0E7C7C;background:#E4F6F6;color:#085E5C}
+.u11t-nav .ir-forward{white-space:nowrap}
 .lessonscreen:has(.listenmode){height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 .lessonscreen:has(.listenmode) .stage{flex:1 1 auto;min-height:0;overflow:hidden}
 .lessonscreen:has(.listenmode) .activity.story.listenmode{
@@ -4496,3 +4503,18 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
     font-size:.95rem;
   }
 }
+
+/* Shared word boxes: one row, equal cream boxes, Andika, no awkward wrap. */
+.ir-wordrow{
+  display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;
+  gap:.4rem;width:100%;max-width:100%;margin:.2rem auto;box-sizing:border-box;padding:.1rem
+}
+.ir-wordbox{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;
+  background:#FFF8E7;border:3px solid #2B2540;border-radius:.85rem;
+  font-family:Andika,"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;font-weight:700;
+  line-height:1.05;color:#2B2540;padding:.45rem .25rem;text-align:center;
+  white-space:nowrap;overflow:hidden;cursor:pointer
+}
+.ir-wordbox.is-on{background:#FFF3C4;border-color:#C95A10;box-shadow:0 0 0 3px #F4B63F}
+.screen.u11trail{max-height:100dvh;max-height:100svh}

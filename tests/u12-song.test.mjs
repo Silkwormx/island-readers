@@ -28,27 +28,23 @@ test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-gam
   assert.match(gt, /word: 'frog'/);
   assert.match(gt, /Where is the ih sound\?/);
   assert.match(gt, /Where is the ah sound\?/);
-  assert.match(sw, /const CACHE = 'ir-20261211ir64'/);
+  assert.match(sw, /const CACHE = 'ir-20261212ir64'/);
   assert.match(sw, /u12_short_io\.mp3/);
   assert.ok(fs.existsSync(new URL('../audio/songs/u12_short_io.mp3', import.meta.url)));
   assert.ok(fs.existsSync(new URL('../img/u12-igloo.jpg', import.meta.url)));
 });
 
-test('correct-answer surprises are occasional, CSS-only, and skip reduced motion', () => {
-  assert.match(gt, /SURPRISE_ART/);
-  assert.match(gt, /img\/frill\.webp/);
-  assert.match(gt, /img\/zip\.webp/);
-  assert.match(gt, /surpriseNext = 3 \+ Math\.floor\(Math\.random\(\) \* 3\)/);
-  assert.match(gt, /if \(surpriseJust\)/);
-  assert.match(gt, /gt-surprise/);
-  assert.match(gt, /peek-tl/);
-  assert.match(gt, /wave-bl/);
-  assert.match(gt, /slide-l/);
-  assert.match(css, /@keyframes gt-peek/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  const reduce = css.slice(css.lastIndexOf('@media (prefers-reduced-motion:reduce)'));
-  assert.match(reduce, /gt-surprise/);
-  assert.match(reduce, /display:none/);
+test('correct-answer cheers use one shared Zip or Frill celebration and respect reduced motion', () => {
+  assert.match(gt, /function cheerBuddy\(screen\)/);
+  assert.match(gt, /IR\.zipShow\.celebrate/);
+  const show = read('js/zip-show.js');
+  assert.match(show, /function celebrate\(host\)/);
+  assert.match(show, /lastCheer/);
+  assert.match(show, /prefers-reduced-motion/);
+  const zcss = read('zip-show.css');
+  assert.match(zcss, /\.zc-cheer\{/);
+  assert.match(zcss, /prefers-reduced-motion:reduce/);
+  assert.match(zcss, /\.zc-cheer,\.zc-cheer img,\.zc-bits\{animation:none/);
 });
 
 test('pageNav shows Home only on unit pages', () => {

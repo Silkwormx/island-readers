@@ -109,6 +109,10 @@
 .gtrail .u11t-marker{z-index:4}
 @media (min-width:900px){
   .gtrail[data-view="map"] .u11t-mapwrap{width:min(100%,74rem)}
+.gtrail[data-view="map"] .gt-main{overflow:hidden;min-height:0}
+.gtrail[data-view="map"] .u11t-stage{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;align-items:stretch;justify-content:center}
+.gtrail[data-view="map"] .u11t-mapwrap{height:100%;max-height:100%;min-height:0}
+.gtrail[data-view="map"] .gt-map,.gtrail[data-view="map"] .u11t-map{flex:1 1 auto;min-height:0;max-height:100%;height:auto}
 }
 
 /* Games */
@@ -162,8 +166,8 @@
 .gt-pouch.is-big .u11t-gemslot{width:2.3rem;height:2.3rem}
 .gt-pouch.is-big .u11t-gemslot img{width:1.8rem;height:1.8rem}
 .gt-pouch .u11t-gemslot.is-target:not(.got){border-color:var(--bell);border-style:dashed}
-.gt-gemspot{display:flex;align-items:center;justify-content:center;width:9rem;height:9rem}
-.gt-prize{width:7.5rem!important;height:7.5rem!important}
+.gt-gemspot{display:flex;align-items:center;justify-content:center;width:min(9rem,28vh);height:min(9rem,28vh);overflow:visible}
+.gt-prize{width:min(7.2rem,24vh)!important;height:min(7.2rem,24vh)!important;object-fit:contain;background:transparent}
 .gt-land{animation:gt-pop .5s ease}
 .gt-cast{display:flex;align-items:flex-end;gap:1rem}
 .gt-cast img{height:clamp(5rem,16vh,8rem);width:auto}
@@ -245,8 +249,24 @@
   -webkit-mask:url("img/zipA.webp") center bottom/contain no-repeat;mask:url("img/zipA.webp") center bottom/contain no-repeat;mix-blend-mode:soft-light}
 /* The gem screen and the bell ending use painted scenes with the pair painted in. */
 .gt-cheerscene{background-position:center 62%!important;justify-content:flex-start!important;padding-top:.8rem!important}
-.gt-cheerscene .gt-gemspot{height:7rem}
-.gt-cheerscene .gt-prize{width:6rem!important;height:6rem!important}
+.gt-cheerscene{max-height:100%;overflow:visible;box-sizing:border-box}
+.gt-cheerscene .gt-gemspot{height:min(7rem,22vh);width:min(7rem,22vh)}
+.gt-cheerscene .gt-prize{width:min(6rem,20vh)!important;height:min(6rem,20vh)!important;object-fit:contain}
+.gtrail[data-view="gem"] .u11t-stage{overflow:hidden;align-items:center;justify-content:center}
+.gtrail[data-view="gem"] .gt-cheerscene{
+  width:min(100%,34rem);height:auto;max-height:100%;aspect-ratio:16/10;
+  overflow:hidden;justify-content:center!important;align-items:center!important;
+  padding:.45rem .6rem!important;gap:.3rem;background-position:center 28%!important;box-sizing:border-box
+}
+.gtrail[data-view="gem"] .gt-gemspot{width:auto;height:auto;max-height:22vh}
+.gtrail[data-view="gem"] .gt-prize{width:min(4.6rem,16vh)!important;height:min(4.6rem,16vh)!important;object-fit:contain;display:block}
+.gtrail[data-view="gem"] .u11t-line{background:rgba(255,248,231,.94);border-radius:.5rem;padding:.05rem .5rem}
+@media (max-width:700px){
+  .gtrail[data-view="gem"] .gt-cheerscene{width:100%}
+  .gtrail[data-view="gem"] .gt-pouch.is-big{max-width:100%;flex-wrap:nowrap;justify-content:center}
+  .gtrail[data-view="gem"] .gt-pouch.is-big .u11t-gemslot{width:1.15rem;height:1.15rem}
+  .gtrail[data-view="gem"] .gt-pouch.is-big .u11t-gemslot img{width:.9rem;height:.9rem}
+}
 .gt-cheerbg{position:absolute;inset:0;z-index:0;background:center 62%/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
 .gt-cheerbg.is-on{opacity:1}
 .gt-endcard>*:not(.gt-cheerbg){position:relative;z-index:1}
@@ -479,8 +499,8 @@
 /* Occasional Zip or Frill (v4 B) surprise after a correct answer. CSS only, ~1s, edges only. */
 .gt-surprise{position:absolute;z-index:3;pointer-events:none;height:clamp(3.2rem,10vh,5.2rem);width:auto;overflow:visible}
 .gt-surprise img{display:block;height:100%;width:auto;object-fit:contain}
-.gt-surprise.is-peek-tl{top:.15rem;left:.15rem;animation:gt-peek 1s ease both}
-.gt-surprise.is-peek-tr{top:.15rem;right:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tl{top:.35rem;left:.15rem;animation:gt-peek 1s ease both}
+.gt-surprise.is-peek-tr{top:auto;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));right:.35rem;animation:gt-peek 1s ease both}
 .gt-surprise.is-wave-bl{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));left:.2rem;animation:gt-waveup 1s ease both}
 .gt-surprise.is-wave-br{bottom:calc(2.55rem + env(safe-area-inset-bottom,0px));right:.2rem;animation:gt-waveup 1s ease both}
 .gt-surprise.is-slide-l{top:2.4rem;left:0;animation:gt-slidel 1s ease both}
@@ -1052,11 +1072,11 @@
    A tapped answer bounces, shakes or shows the "Yes." strip, which briefly made the card or the choice row taller than its box,
    and overflow:auto drew a scroll bar for a moment. These steps are built to fit, so they clip instead of scrolling
    (a small clip margin keeps the bounce and the glow from being shaved). */
-:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+:is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="fcase"],[data-view="yesno"],[data-view="pa-yesno"],[data-view="pa-pick"],[data-view="pa-beats"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
   overflow:hidden;
 }
 @supports (overflow:clip){
-  :is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="yesno"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
+  :is(.gtrail,.u11trail):is([data-view="fill"],[data-view="picsent"],[data-view="sort"],[data-view="fsort"],[data-view="chain"],[data-view="fchain"],[data-view="fcase"],[data-view="yesno"],[data-view="pa-yesno"],[data-view="pa-pick"],[data-view="pa-beats"],[data-view="hear"],[data-view="where"],[data-view="comp"],[data-view="buildword"],[data-view="nghear"],[data-view="ngblend"]) :is(.u11t-stage,.u11t-stage > .u11t-card,.u11t-choices){
     overflow:clip;overflow-clip-margin:.5rem;
   }
 }
@@ -1093,7 +1113,7 @@
 }
 @media (max-height:700px){
   .gtrail .gt-bin{min-height:clamp(4.4rem,12vh,5.4rem)!important}
-  .gtrail .ft-sortpic,.gtrail .ft-chainpic{width:min(40vw,10rem,17vh)}
+  .gtrail .ft-sortpic,.gtrail .ft-chainpic{max-height:min(22vh,10rem);max-width:min(46vw,12rem)}
 }
 @media (max-height:700px){
   :is(.u11trail,.gtrail) .u11t-picsent .u11t-bigpic{max-height:22vh!important;width:auto!important}
@@ -1299,6 +1319,60 @@
 /* Keep the sort word card clear of the three choice bins. */
 .gtrail[data-view="sort"] .gt-sortwordbtn{margin-bottom:1.1rem!important;z-index:1;background:transparent;border:0;padding:0}
 .gtrail[data-view="sort"] .gt-bins{margin-top:.15rem;position:relative;z-index:2}
+
+/* Fit the visible screen: pictures and word boxes scale instead of clipping. */
+.gtrail,.u11trail{max-height:100dvh;max-height:100svh}
+.gtrail[data-view="concept"] .u11t-card{overflow:visible;max-height:100%}
+.gt-meet .gt-who{height:clamp(3.6rem,14dvh,8rem)!important}
+.gt-meetpic{max-height:min(16dvh,7.5rem)!important;width:auto;object-fit:contain}
+.gtrail .gt-saywords{flex-wrap:nowrap;background:transparent;padding:0}
+.gtrail .gt-yn{display:flex;flex-direction:row;flex-wrap:nowrap;gap:.55rem;width:min(100%,36rem);margin:.2rem auto}
+.gtrail .gt-nobtn,.gtrail .gt-yesbtn{
+  flex:1 1 0;min-width:0;min-height:clamp(4rem,18dvh,6.6rem);
+  padding:.35rem .2rem;border-radius:1rem;border-width:4px;border-style:solid;color:#fff;
+  font:800 clamp(1.7rem,6dvh,2.8rem)/1 Andika,sans-serif;cursor:pointer
+}
+.gtrail .gt-nobtn{background:#D64545;border-color:#8E1B1B}
+.gtrail .gt-yesbtn{background:#2E9E6B;border-color:#14612E}
+/* Change the end picture pick: the two cards grow into the open cream on desktop and iPad.
+   The row shrinks first on a short window so the pill, word, badges, and step line stay whole. */
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"])[data-view="chain"] .u11t-stage:has(.gt-picpick){
+  flex-direction:column;align-items:stretch;justify-content:flex-start
+}
+.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"])[data-view="chain"] .u11t-stage > .u11t-card:has(.gt-picpick){
+  flex:1 1 auto;align-self:stretch;width:100%!important;max-width:100%!important;height:auto;min-height:0;
+  justify-content:flex-start!important;overflow:hidden;gap:.35rem
+}
+.gtrail[data-view="chain"] .u11t-card:has(.gt-picpick) > :not(.gt-picpick){flex:0 0 auto}
+.gtrail[data-view="chain"] .u11t-card:has(.gt-picpick) .u11t-ask{gap:.2rem}
+.gtrail[data-view="chain"] .u11t-card:has(.gt-picpick) .u11t-ask .u11t-spk{width:3.5rem;height:3.5rem;min-width:3.5rem}
+.gtrail[data-view="chain"] .u11t-card:has(.gt-picpick) .ir-wordrow:not(.gt-picpick){margin:0}
+.gtrail[data-view="chain"] .u11t-card:has(.gt-picpick) .ir-wordrow:not(.gt-picpick) .ir-wordbox{padding-top:.15rem;padding-bottom:.15rem}
+.gtrail .gt-picpick{flex:1 1 auto;min-height:0;width:100%;align-items:stretch;justify-content:center;margin:0}
+.gtrail .gt-picpickbtn{
+  position:relative;overflow:hidden;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;
+  width:auto;max-width:calc(50% - .3rem);height:100%;aspect-ratio:1/1;min-height:0;
+  padding:.35rem .35rem 2.45rem;background:#FFF8E7
+}
+.gtrail .gt-picpickbtn img{
+  width:100%;max-width:100%;height:100%;flex:1 1 auto;min-height:0;object-fit:contain;object-position:center
+}
+.gtrail[data-view="chain"] .gt-picpickbtn .irnum{
+  width:2.15rem;height:2.15rem;font-size:1.25rem;bottom:.32rem
+}
+@media (max-height:800px){
+  .gtrail .gt-picpickbtn{padding-bottom:2.2rem}
+  .gtrail[data-view="chain"] .gt-picpickbtn .irnum{width:1.85rem;height:1.85rem;font-size:1.05rem;bottom:.2rem}
+}
+@media (max-width:700px){
+  .gtrail[data-view="chain"] .u11t-card:has(.gt-picpick){gap:.28rem}
+  .gtrail .gt-picpick{align-items:flex-start}
+  .gtrail .gt-picpickbtn{flex:1 1 0;aspect-ratio:1/1;max-width:none;width:auto;height:auto;padding:.28rem .28rem 2.05rem}
+}
+.gt-surprise.is-small img{height:clamp(3rem,11dvh,4.4rem)!important}
+.gt-miniconf{position:absolute;left:50%;top:30%;width:0;height:0;pointer-events:none}
+.gt-miniconf i{position:absolute;width:.4rem;height:.65rem;border-radius:.1rem;animation:gt-mini .7s ease-out forwards;animation-delay:var(--delay)}
+@keyframes gt-mini{to{transform:translate(var(--dx),-26px);opacity:0}}
 
 /* Dec 7: short desktop windows (1280x560). Keep a gap between the choices and the
    status / step line on Read and choose and Picture and sentence, as in Unit 1.1. */

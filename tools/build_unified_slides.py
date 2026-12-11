@@ -304,7 +304,7 @@ TEAMS = [
         "id": "team4", "day1": 5, "day1_end": 40, "day2": 41, "day2_end": 74,
         "letters": [
             ("g", "goat", "Back of the tongue. Voice on.", "Goats gobble green grapes!", os.path.join(LETTERS, "g_gogo_goat.jpg"), "g_gogo_goat.jpg"),
-            ("b", "ball", "Lips pop. Voice on.", "Bats bounce big blue balls!", os.path.join(LETTERS, "b_bani_ball.jpg"), "b_bani_ball.jpg"),
+            ("b", "ball", "Lips pop. Voice on.", "Bats bounce big beach balls!", os.path.join(LETTERS, "b_bani_ball.jpg"), "b_bani_ball.jpg"),
             ("e", "egg", "Smile a little.", "Eggs in every empty nest!", os.path.join(LETTERS, "e_egg.jpg"), "e_egg.jpg"),
             ("k", "kite", "Back of the tongue.", "Kids kick kites in the sky!", os.path.join(LETTERS, "k_kiko_kite.jpg"), "k_kiko_kite.jpg"),
         ],

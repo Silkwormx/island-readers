@@ -34,7 +34,7 @@ function shuffleAnswer() {
 }
 
 test('cache bumped for the -ed trail fixes', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261211ir64'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261212ir64'/);
 });
 
 test('Unit 6 meet pages split the word lists and name sayWords', () => {
@@ -89,8 +89,11 @@ test('all three Unit 6 lessons keep 9 stops and mix sort into later stops, not n
     assert.equal(stops.length, 9, key + ' has 9 stops');
     const chain = stops.find((s) => (s.beats || []).includes('chain') || s.id === 'chain');
     const fill = stops.find((s) => (s.beats || []).includes('fill') || s.id === 'fill');
-    assert.ok(chain && chain.beats[0] === 'sortWarm' && chain.beats.includes('chain'), key + ' chain starts with sortWarm');
-    assert.ok(fill && fill.beats[0] === 'sortReview' && fill.beats.includes('fill'), key + ' fill starts with sortReview');
+    assert.ok(chain && chain.beats.includes('chain') && chain.beats[0] !== 'sortWarm', key + ' chain is not another sort');
+    assert.ok(fill && fill.beats.includes('fill') && fill.beats[0] !== 'sortReview', key + ' fill is not another sort');
+    const beats = stops.flatMap((s) => s.beats || [s.id]);
+    const sorts = beats.filter((b) => b === 'sort' || b === 'sortWarm' || b === 'sortReview');
+    assert.equal(sorts.length, 1, key + ' sort plays once');
   }
 });
 
@@ -109,8 +112,11 @@ test('Change one sound prompt names the part to change', () => {
 test('the trail engine shows and speaks sort words, and meet words have a pause', () => {
   const src = read('js/gemtrail.js');
   assert.match(src, /function playSort\(/);
+  assert.match(src, /plain: true/);
+  assert.match(src, /function revealWord|revealWord = /);
+  assert.match(read('gemtrail.css'), /\.gt-picpickbtn\{[\s\S]{0,180}position:relative/);
   assert.match(src, /itemSay\(item\) \{ return sayText\(item\.word\); \}/);
-  assert.match(src, /WORD_PAUSE = 700/);
+  assert.match(src, /WORD_PAUSE = 380/);
   assert.match(src, /lightWord\(w\)/);
   assert.match(src, /sayWords/);
   assert.match(src, /shuffleAnswer\(/);
@@ -133,7 +139,7 @@ test('three choices stay in one row on phones, including sort bins', () => {
 test('the older Unit 6 Build a Word game shuffles the ending tiles', () => {
   const src = read('js/u6.js');
   assert.match(src, /shuffleAnswer/);
-  assert.match(src, /Snd\.seq\(\[W\(ex\.base\), W\(ex\.word\)\], 700\)/);
+  assert.match(src, /Snd\.seq\(\[W\(ex\.base\), W\(ex\.word\)\], 380\)/);
 });
 
 test('shuffleAnswer never keeps the right choice in the same slot more than 2 rounds in a row', () => {

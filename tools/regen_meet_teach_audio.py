@@ -16,6 +16,8 @@ FILT = (
 )
 
 def voice_letters(s):
+    s = re.sub(r'\bcat\b', 'kat', s)
+    s = re.sub(r'\bCat\b', 'Kat', s)
     s = re.sub(r'\be d\b', 'E D', s)
     s = re.sub(r'\be s\b', 'E S', s)
     s = re.sub(r'\bi n g\b', 'I N G', s)

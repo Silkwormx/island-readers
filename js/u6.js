@@ -105,9 +105,20 @@
         : (i === beats.length - 1 ? { kind: 'blend', hint: 'Blend it fast!' } : { kind: 'say', hint: 'Your turn!' });
       const choice = IR.zipShow ? IR.zipShow.next(pose) : null;
       const face = choice ? choice.src : (b.who === 'frill' ? 'img/frill.webp' : 'img/zipA.webp');
-      const words = b.sayWords || b.chips || [];
-      const light = (w) => { st.querySelectorAll('.chip').forEach((el) => el.classList.toggle('is-on', el.getAttribute('data-w') === w)); };
-      const play = () => IR.playMeetTeach(P(b.audio), words, say, light);
+      const words = [];
+      const seen = {};
+      (b.sayWords || b.chips || []).concat(b.word || []).forEach((c) => { const w = String(c || '').trim(); if (!w || seen[w.toLowerCase()]) return; seen[w.toLowerCase()] = 1; words.push(w); });
+      const chips = IR.wordBoxes(words, { extra: 'u6-saywords', node: (w) => colorEnd(w), onTap: (w) => { Snd.stop(); say(w); } });
+      const light = (w) => IR.lightWordBox(chips, w);
+      let teachTok = 0;
+      const play = () => {
+        const mine = ++teachTok;
+        return IR.playMeetTeach(P(b.audio), words, say, light).then((ok) => {
+          if (!ok || mine !== teachTok || !ctx.scr.ok()) return ok;
+          setTimeout(() => { if (mine === teachTok && ctx.scr.ok() && i < beats.length - 1) { i++; show(); } }, 560);
+          return ok;
+        });
+      };
       const replay = speakerBtn(() => play(), 'Hear this again');
       const body = h('div', { class: 'bubble ' + b.who }, h('b', { class: 'who' }, b.who === 'zip' ? 'Zip' : 'Frill'), h('p', null, b.text), replay);
       let visual;
@@ -124,10 +135,9 @@
       } else {
         visual = h('div', null,
           h('div', { class: 'meetrow' },
-            h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null),
-            h('p', { class: 'bigword' }, colorEnd(b.word))),
+            h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : (b.who === 'frill' ? 'Frill' : 'Zip') }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null)),
           b.cap ? h('p', { class: 'cap' }, b.cap) : null,
-          h('div', { class: 'chips' }, ...words.map((w) => h('button', { class: 'chip', type: 'button', 'data-w': w, onclick: () => { Snd.stop(); say(w); } }, colorEnd(w)))));
+          chips);
       }
       st.append(h('div', { class: 'activity nkmeet' }, body,
         groups ? h('div', { class: 'meetrow' }, h('div', { class: 'panelwrap small zs-face' }, h('img', { class: 'panel zs-art' + (choice ? ' zs-' + choice.motion : ''), src: face, alt: choice ? choice.alt : '' }), choice ? h('b', { class: 'zs-chip' }, choice.prompt) : null)) : null,
@@ -215,7 +225,7 @@
         h('span', { class: 'gt-sayword is-on', id: 'u6ex-a' }, colorEnd(ex.base)),
         h('span', { class: 'gt-sayword', id: 'u6ex-b' }, colorEnd(ex.word)));
       st.querySelector('.activity').append(shown);
-      Snd.seq([W(ex.base), W(ex.word)], 700).then(() => {
+      Snd.seq([W(ex.base), W(ex.word)], 380).then(() => {
         const b = document.getElementById('u6ex-b'); if (b) b.classList.add('is-on');
       });
     }
@@ -330,6 +340,7 @@
     const pages = L.story; const words = heartItems(L); let p = 0; const st = ctx.stage; const seen = new Set();
     function showHeart() {
       st.innerHTML = '';
+      if (IR.storyUnmount) IR.storyUnmount();
       ctx.setInstr('Tap each new or heart word to hear it before the story.', 'heart');
       ctx.progress(0);
       const row = h('div', { class: 'hearts' }, ...words.map((it) => h('button', {
@@ -348,26 +359,34 @@
       if (IR.pinStoryNav) IR.pinStoryNav(null);
     }
     function showPages() {
-      p = 0; st.innerHTML = '';
+      p = 0; let tok = 0; st.innerHTML = '';
       ctx.setInstr('Read the story. One page at a time.', 'listen');
       const pic = h('img', { class: 'panel', alt: '' });
       const sent = h('p', { class: 'sentence' });
-      const label = h('p', { class: 'small' });
+      const label = h('p', { class: 'small story-say' });
       const pageAudio = () => (pages[p] && pages[p].audio) || ('audio/' + L.key + '_s_' + (p + 1) + '.mp3');
-      const replay = speakerBtn(() => Snd.play(pageAudio()), 'Hear this page'); replay.classList.add('huge');
+      const spec = () => ({
+        lane: 'gt', id: L.key, lastPage: p >= pages.length - 1, more: false, chain: true,
+        goPage() { p++; show(); }, finish() { ctx.finish(); }
+      });
       function show() {
         pic.src = pages[p].img; sent.textContent = pages[p].text;
         label.textContent = 'Page ' + (p + 1) + ' of ' + pages.length;
         ctx.progress(p / pages.length);
-        if (IR.readPage) IR.readPage(pageAudio());
+        if (ctx.setNextLabel) ctx.setNextLabel(IR.storyLabel ? IR.storyLabel(spec()) : 'Next');
+        if (IR.storyMount) IR.storyMount(document.querySelector('.lesson-nav'));
+        const my = ++tok;
+        const played = IR.readPage ? IR.readPage(pageAudio()) : Promise.resolve(false);
+        if (IR.storyAfterPage && IR.storyTurn) IR.storyAfterPage(played, () => my === tok && ctx.scr.ok(), () => IR.storyTurn(spec(), true));
       }
-      const next = h('button', { class: 'btn big primary', type: 'button', onclick: () => { if (p < pages.length - 1) { p++; show(); } else ctx.finish(); } }, 'Next page', icon('next'));
-      st.append(h('div', { class: 'activity story' }, h('div', { class: 'panelwrap' }, pic), h('div', { class: 'sentrow' }, replay, sent), label, h('div', { class: 'row center' }, next)));
-      ctx.setBack(() => { if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });
-      ctx.setNext(() => { if (p < pages.length - 1) { p++; show(); return true; } ctx.finish(); return true; });
+      const replay = speakerBtn(() => Snd.play(pageAudio()), 'Hear this page'); replay.classList.add('huge');
+      replay.addEventListener('click', () => { tok++; }, true);
+      st.append(h('div', { class: 'activity story' }, h('div', { class: 'panelwrap' }, pic), h('div', { class: 'sentrow' }, replay, sent), label));
+      ctx.setBack(() => { tok++; if (p > 0) { p--; show(); return true; } if (words.length) { showHeart(); return true; } return false; });
+      ctx.setNext(() => { tok++; if (IR.storyTurn) { IR.storyTurn(spec(), false); return true; } if (p < pages.length - 1) { p++; show(); return true; } ctx.finish(); return true; });
       if (ctx.setNextLabel) ctx.setNextLabel('Next');
       if (ctx.showNav) ctx.showNav(true);
-      if (IR.pinStoryNav) IR.pinStoryNav(() => { if (p > 0) { p--; show(); } else if (words.length) showHeart(); });
+      if (IR.pinStoryNav) IR.pinStoryNav(() => { tok++; if (p > 0) { p--; show(); } else if (words.length) showHeart(); });
       show();
     }
     if (words.length) showHeart(); else showPages();

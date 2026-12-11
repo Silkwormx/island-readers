@@ -143,3 +143,43 @@ html.teach .llkid .llnarr img.zs-art{
     max-height:clamp(3rem, 12vh, 5.8rem)
   }
 }
+
+/* Right-answer cheer: Zip or Frill, big enough to see, never over the choices, never a scrollbar. */
+/* Below the header, on the left. The stop pill sits at the top right and must stay clear. */
+.zc-cheer{
+  position:absolute; z-index:8; pointer-events:none; top:5.6rem; left:.45rem; right:auto;
+  width:clamp(4.2rem, 18vw, 6.2rem); height:clamp(4.2rem, 16vh, 6.2rem);
+  display:flex; align-items:flex-end; justify-content:center; overflow:visible
+}
+.zc-cheer img{width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 2px rgba(43,37,64,.28))}
+.zc-cheer.zc-from-l{left:.45rem; right:auto; top:5.6rem}
+.zc-cheer.zc-from-r{left:.45rem; right:auto; top:auto; bottom:5.6rem}
+.zc-cheer.zc-from-t{left:2.2rem; right:auto; top:5.6rem; transform:none}
+@media (max-width:700px){
+  .zc-cheer,.zc-cheer.zc-from-l,.zc-cheer.zc-from-t{top:8.4rem; left:.4rem}
+  .zc-cheer.zc-from-r{top:auto; bottom:6.2rem; left:.4rem}
+}
+.zc-dance img{animation:zc-wiggle 1.15s ease-in-out}
+.zc-spin img{animation:zc-spin 1.15s ease}
+.zc-jump img{animation:zc-jump 1.15s ease}
+.zc-wave img{transform-origin:70% 80%; animation:zc-wave 1.15s ease-in-out}
+.zc-surf{animation:zc-surf 1.2s ease}
+.zc-gem img{animation:zc-gem 1.15s ease}
+.zc-peek img{animation:zc-peek 1.15s ease}
+.zc-bits{position:absolute; inset:0; pointer-events:none}
+.zc-bits i{position:absolute; width:.4rem; height:.62rem; border-radius:.12rem; background:#F28C00; animation:zc-bit 1s ease forwards}
+.zc-bits i:nth-child(2){left:20%; background:#E6A0FF}
+.zc-bits i:nth-child(3){left:48%; background:#2E9E6B}
+.zc-bits i:nth-child(4){left:74%; background:#3BA3C4}
+@keyframes zc-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg) translateY(-6px)}60%{transform:rotate(8deg) translateY(-2px)}}
+@keyframes zc-spin{0%{transform:rotate(-12deg) scale(.8)}40%{transform:rotate(200deg) scale(1.05)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes zc-jump{0%,100%{transform:translateY(0)}35%{transform:translateY(-28px) rotate(-6deg)}65%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes zc-wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-16deg)}60%{transform:rotate(12deg)}}
+@keyframes zc-surf{0%{transform:translateX(40%)}100%{transform:translateX(-10%)}}
+@keyframes zc-gem{0%{transform:translateY(8px) scale(.85)}40%{transform:translateY(-22px) rotate(12deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes zc-peek{0%{transform:translateY(30%) scale(.7); opacity:0}30%{opacity:1}100%{transform:translateY(0) scale(1); opacity:1}}
+@keyframes zc-bit{0%{transform:translateY(0) scale(1); opacity:1}100%{transform:translateY(-2.2rem) scale(.4); opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .zc-cheer,.zc-cheer img,.zc-bits{animation:none!important}
+  .zc-bits{display:none}
+}
