@@ -2162,6 +2162,19 @@
     return [s.slice(0, a), h('span', { class: cls || 'gt-changebox' }, s.slice(a, b)), s.slice(b)];
   }
 
+  /* Units 7 to 12 chants still live on the older lesson data. Stop 1 plays them one line at a time. */
+  function chantOf(L) {
+    if (L.chant && L.chant.length) return L.chant;
+    const packs = [window.IR_DATA_U789, window.IR_DATA_U1012];
+    for (let p = 0; p < packs.length; p++) {
+      const lessons = packs[p] && packs[p].lessons;
+      if (!lessons) continue;
+      for (let i = 0; i < lessons.length; i++) {
+        if (lessons[i].key === L.key && lessons[i].chant && lessons[i].chant.length) return lessons[i].chant;
+      }
+    }
+    return [];
+  }
   const PLAY = {
     /* Lesson 1.2 short i and o song: real letters on screen, not the phonetic spellings Suno sang. */
     song(ctx) {
@@ -2647,9 +2660,11 @@
 
     meet(ctx) {
       const L = ctx.L;
+      const chant = chantOf(L);
       let k = 0;
       function show() {
-        if (k >= L.meet.length) { ctx.next(); return; }
+        if (k >= L.meet.length + chant.length) { ctx.next(); return; }
+        if (k >= L.meet.length) { showChant(k - L.meet.length); return; }
         const m = L.meet[k];
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'concept', count: (k + 1) + ' of ' + L.meet.length,
@@ -2711,12 +2726,78 @@
             return mine === teachTok;
           })();
         };
+        const allPic = sayWords.length && sayWords.every((w) => pic(w));
+        if (allPic) {
+          chips.classList.add('haspics');
+          chips.querySelectorAll('.ir-wordbox').forEach((box) => {
+            const im = pic(box.getAttribute('data-w'), 'gt-chippic');
+            if (!im) return;
+            box.classList.add('haspic');
+            box.insertBefore(im, box.firstChild);
+          });
+        }
         view.setReplay(play);
         play().then((ok) => {
           if (!ok || !view.scr.ok()) return;
           view.glowNext();
           view.auto(520, () => { k++; show(); });
         });
+      }
+      function showChant(i) {
+        const line = chant[i];
+        const words = String(line).split(/\s+/).filter(Boolean);
+        const view = shell(ctx.app, L, {
+          title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
+          onNext() { k++; show(); },
+          onBack() { if (k > 0) { k--; show(); } else ctx.prev(); }
+        });
+        const img = h('img', {
+          class: 'gt-chantpic',
+          src: 'img/chants/gt/' + L.key + '_' + (i + 1) + '.webp',
+          alt: line
+        });
+        img.addEventListener('error', () => { img.hidden = true; if (IR.fitStage) IR.fitStage(view.stage); });
+        img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
+        const lineEl = h('p', { class: 'gt-chantline' });
+        const buttons = words.map((tok) => {
+          const bare = tok.replace(/[^A-Za-z']/g, '');
+          const btn = h('button', { class: 'gt-chantw', type: 'button', 'data-w': bare.toLowerCase() }, wordNode(tok, L, { sentence: true }));
+          btn.addEventListener('click', () => { Snd.stop(); if (bare) sayText(bare); });
+          lineEl.append(btn);
+          return btn;
+        });
+        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
+        view.stage.append(h('div', { class: 'u11t-card gt-chant' }, img, lineEl, turn));
+        if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
+        let readTok = 0;
+        const play = () => {
+          const mine = ++readTok;
+          buttons.forEach((b) => b.classList.remove('is-on'));
+          lineEl.classList.remove('is-read');
+          turn.textContent = '\u00a0';
+          Snd.stop();
+          let token = Snd.id;
+          return (async () => {
+            for (const btn of buttons) {
+              if (mine !== readTok || Snd.id !== token || !view.scr.ok()) return false;
+              buttons.forEach((b) => b.classList.remove('is-on'));
+              btn.classList.add('is-on');
+              const bare = btn.getAttribute('data-w');
+              const before = Snd.id;
+              if (bare) await sayText(bare);
+              if (Snd.id > before + 1 || mine !== readTok) return false;
+              token = Snd.id;
+              await IR.sleep(460);
+            }
+            if (mine !== readTok || !view.scr.ok()) return false;
+            buttons.forEach((b) => b.classList.remove('is-on'));
+            turn.textContent = 'Your turn. Read the line.';
+            lineEl.classList.add('is-read');
+            return true;
+          })();
+        };
+        view.setReplay(play);
+        play().then((ok) => { if (ok && view.scr.ok()) view.glowNext(); });
       }
       show();
     },

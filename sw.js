@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261214hw1';
+const CACHE = 'ir-20261215a';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -10595,6 +10595,29 @@ const ASSETS = [
  "./img/act/ringing.webp",
  "./img/act/hugged.webp",
  "./img/act/packed.webp",
+ "./img/chants/gt/u71_1.webp",
+ "./img/chants/gt/u71_2.webp",
+ "./img/chants/gt/u71_3.webp",
+ "./img/chants/gt/u71_4.webp",
+ "./img/chants/gt/u72_1.webp",
+ "./img/chants/gt/u72_2.webp",
+ "./img/chants/gt/u72_3.webp",
+ "./img/chants/gt/u72_4.webp",
+ "./img/chants/gt/u73_1.webp",
+ "./img/chants/gt/u73_2.webp",
+ "./img/chants/gt/u73_3.webp",
+ "./img/chants/gt/u73_4.webp",
+ "./img/chants/gt/u121_1.webp",
+ "./img/chants/gt/u121_2.webp",
+ "./img/chants/gt/u121_3.webp",
+ "./img/chants/gt/u121_4.webp",
+ "./img/u12pics/hoe.webp",
+ "./img/u12pics/joe.webp",
+ "./img/u12pics/foe.webp",
+ "./img/u12pics/doe.webp",
+ "./img/u12pics/woe.webp",
+ "./audio/w_joe.mp3",
+ "./audio/w_woe.mp3",
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
