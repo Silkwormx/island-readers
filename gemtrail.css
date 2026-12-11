@@ -725,7 +725,11 @@
   .gtrail .gt-vowelbtn { padding-bottom: 4.7rem; min-height: 8.2rem; }
 }
 .gtrail .gt-vowelcue, .gtrail .gt-bincue {
-  display: block; font: 700 clamp(.78rem, 2.2vh, 1.05rem)/1.15 Andika, sans-serif; color: #5c5648;
+  display: flex; align-items: center; justify-content: center; gap: .28rem;
+  font: 700 clamp(.78rem, 2.2vh, 1.05rem)/1.15 Andika, sans-serif; color: #5c5648;
+}
+.gtrail .gt-cuepic {
+  width: 1.55rem; height: 1.55rem; object-fit: contain; border-radius: .25rem; flex: none; background: #fff;
 }
 .gtrail .gt-binlab { display: block; line-height: 1.05; }
 .gtrail[data-view="concept"] .gt-saywords { width: 100%; box-sizing: border-box; padding: 0 .25rem; }

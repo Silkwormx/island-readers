@@ -1581,13 +1581,25 @@
   }
   /* Long vowel vs short vowel. A yes/no "does it have long o?" is confusing when the
      word still has the letter (pot has an o, but it is short). Two labeled buttons instead. */
+  /* Fixed anchors, never a word from the item list (so "pot" never says "o as in pot").
+     [0] is the long vowel, [1] is the short vowel. pic is a tiny cue when we have one. */
   const VOWEL_CUE = {
-    a: ['a as in cake', 'a as in cap'],
-    e: ['e as in tree', 'e as in bed'],
-    i: ['i as in kite', 'i as in sit'],
-    o: ['o as in go', 'o as in pot'],
-    u: ['u as in mule', 'u as in cub']
+    a: [{ text: 'a as in apron' }, { text: 'a as in apple', pic: 'foundation/img/letters/a_apple.jpg' }],
+    e: [{ text: 'e as in eel' }, { text: 'e as in egg', pic: 'foundation/img/letters/e_egg.jpg' }],
+    i: [{ text: 'i as in ice', pic: 'img/u17pics/ice.webp' }, { text: 'i as in igloo', pic: 'img/u12-igloo.jpg' }],
+    o: [{ text: 'o as in open' }, { text: 'o as in octopus', pic: 'foundation/img/letters/o_ollie_octopus.jpg' }],
+    u: [{ text: 'u as in unicorn' }, { text: 'u as in umbrella', pic: 'img/f0pics/umbrella.webp' }]
   };
+  function vowelCue(v, side) {
+    const pair = VOWEL_CUE[v];
+    if (!pair) return null;
+    return side === 'short' ? pair[1] : pair[0];
+  }
+  function cueLine(c) {
+    if (!c) return null;
+    const pic = c.pic ? h('img', { class: 'gt-cuepic', src: c.pic, alt: '' }) : null;
+    return h('small', { class: 'gt-vowelcue' }, pic, c.text);
+  }
   function isLengthGame(g) {
     return !!(g && g.type === 'yesno' && g.lengthVowel);
   }
@@ -1605,11 +1617,10 @@
   function lengthSide(item) {
     return item.answer === 'yes' || item.answer === 'long' ? 'long' : 'short';
   }
-  function binCueText(bn) {
-    if (bn && bn.cue) return bn.cue;
+  function binCue(bn) {
+    if (bn && bn.cue) return { text: bn.cue };
     const m = /^(long|short) ([aeiou])$/.exec(String(bn && bn.label || '').toLowerCase());
-    if (!m || !VOWEL_CUE[m[2]]) return '';
-    return m[1] === 'long' ? VOWEL_CUE[m[2]][0] : VOWEL_CUE[m[2]][1];
+    return (m && vowelCue(m[2], m[1])) || null;
   }
   const SHORT_PROMPTS = ['Your turn.', 'Now this one.', 'Next one.', 'You try.', ''];
   function shortPrompt(n) { return SHORT_PROMPTS[n % SHORT_PROMPTS.length] || ''; }
@@ -2136,8 +2147,8 @@
         } else {
           row = h('div', { class: 'gt-bins ir-wordrow' });
           shuffle(bins.slice()).forEach((bn, n) => {
-            const cue = binCueText(bn);
-            const b = h('button', { class: 'u11t-choice gt-bin ir-wordbox', type: 'button', 'data-w': bn.id, 'aria-label': (n + 1) + '. ' + bn.label + (cue ? ', ' + cue : '') }, badge(n + 1), h('span', { class: 'gt-binlab' }, bn.label), cue ? h('small', { class: 'gt-bincue' }, cue) : null);
+            const cue = binCue(bn);
+            const b = h('button', { class: 'u11t-choice gt-bin ir-wordbox', type: 'button', 'data-w': bn.id, 'aria-label': (n + 1) + '. ' + bn.label + (cue ? ', ' + cue.text : '') }, badge(n + 1), h('span', { class: 'gt-binlab' }, bn.label), cue ? cueLine(cue) : null);
             b.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (bn.id === item.answer) revealWord(); hit(bn.id === item.answer, b); });
             row.append(b);
           });
@@ -2767,7 +2778,9 @@
         function lightWord(w) { IR.lightWordBox(chips, w); }
         /* Direct instruction: picture, pattern letters when they are not already a word box, caption, then the words.
            Unit 4 adds a painted mouth picture (m.mouth). Zip and Frill teach without announcing I do / We do / You do. */
-        const picEl = m.mouth ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') }) : pic(m.word, 'u11t-pic gt-meetpic');
+        const picEl = m.mouth
+          ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') })
+          : (m.pic ? h('img', { class: 'u11t-pic gt-meetpic', src: m.pic, alt: m.picAlt || '' }) : pic(m.word, 'u11t-pic gt-meetpic'));
         const bigEl = m.big ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big)) : null;
         view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
           h('div', { class: 'u11t-conceptrow' },
@@ -3233,10 +3246,9 @@
         yesText(item) { return item.word; },
         render(item, status, hit, first) {
           const v = lengthVowelOf(g, item) || 'o';
-          const cues = VOWEL_CUE[v] || ['', ''];
           const want = lengthSide(item);
           const prompt = first ? dir0 : laterLine(v);
-          const sides = shuffle([{ id: 'long', label: 'long ' + v, cue: cues[0] }, { id: 'short', label: 'short ' + v, cue: cues[1] }]);
+          const sides = shuffle([{ id: 'long', label: 'long ' + v, cue: vowelCue(v, 'long') }, { id: 'short', label: 'short ' + v, cue: vowelCue(v, 'short') }]);
           const row = h('div', { class: 'gt-vowelrow' });
           const word = IR.wordBoxes([item.word], {
             node: (w) => wordNode(w, L, { plain: true }),
@@ -3247,8 +3259,8 @@
           sides.forEach((side, n) => {
             const b = h('button', {
               class: 'gt-vowelbtn', type: 'button', 'data-w': side.id,
-              'aria-label': (n + 1) + '. ' + side.label + ', ' + side.cue
-            }, badge(n + 1), h('span', { class: 'gt-vowellab' }, side.label), h('small', { class: 'gt-vowelcue' }, side.cue));
+              'aria-label': (n + 1) + '. ' + side.label + (side.cue ? ', ' + side.cue.text : '')
+            }, badge(n + 1), h('span', { class: 'gt-vowellab' }, side.label), cueLine(side.cue));
             b.addEventListener('click', () => {
               Snd.stop();
               sayText(item.word);

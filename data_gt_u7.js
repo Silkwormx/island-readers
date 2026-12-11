@@ -146,6 +146,7 @@
       meet: [
         { who: 'zip', audio: 'u7g_p_u73_m1', word: 'go', chips: ['go', 'got'],
           sayWords: ['go', 'got'],
+          pic: 'img/u7pics/robot.webp', picAlt: 'robot',
           cap: 'Open: the vowel says its name.',
           text: 'Go ends with a vowel, so the door is open. The o says its name. Got ends with a t, so the door is shut and the o is short.',
           try: { prompt: 'Tap the word that is closed, like got.', answer: 'got', choices: ['go', 'got'] } },
