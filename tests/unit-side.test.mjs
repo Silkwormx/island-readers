@@ -79,10 +79,9 @@ test('the unit page names where you are and lines the lesson column up with the 
   assert.match(css, /\.unitlanding \.ul-strips\{flex-direction:row/);
   assert.match(css, /\.unitlanding \.gt-side\.unitside\.unitdock/);
   assert.match(css, /#D9EFE6/);
-  const phoneCss = css.slice(css.lastIndexOf('@media (max-width:800px)'));
-  assert.match(phoneCss, /background:#D9EFE6/);
-  assert.match(phoneCss, /border:2\.5px solid #2F6B5E/);
-  assert.match(phoneCss, /color:#2B2540/);
+  assert.match(css, /@media \(max-width:800px\)\{[\s\S]*?\.unitlanding \.unitdock \.us-tile[\s\S]*?background:#D9EFE6/);
+  assert.match(css, /@media \(max-width:800px\)\{[\s\S]*?\.unitlanding \.unitdock \.us-tile[\s\S]*?border:2\.5px solid #2F6B5E/);
+  assert.match(css, /@media \(max-width:800px\)\{[\s\S]*?\.unitlanding \.unitdock \.us-tile[\s\S]*?color:#2B2540/);
   assert.match(css, /\.unitlanding \.ul-where\{display:none\}/);
   assert.match(css, /\.unitlanding \.ul-card\{height:100%/);
   assert.match(css, /\.unitlanding \.ul-lessons\.ul-n4\{grid-template-columns:repeat\(4/);
