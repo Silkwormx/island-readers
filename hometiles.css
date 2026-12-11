@@ -432,39 +432,51 @@
   text-align:center;
 }
 
-/* Heart Words panel: four small treasure box cards in a 2 by 2 grid (desktop and phone). */
+/* Heart Words panel: eight chest cards. Units 1 to 10 over boxes 1 to 4, Units 11 to 20 over boxes 5 to 8.
+   The panel is a flex column so all eight cards stay inside the sheet on a laptop, an iPad, and a phone. */
+.screen.skyhome .homeside .heart-drop .sidedrop-body{
+  display:flex;flex-direction:column;min-height:0;overflow:auto;
+}
+.screen.skyhome .homeside .hwgroups{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.28rem;width:100%;
+}
+.screen.skyhome .homeside .hwgroup{
+  flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:.15rem;
+}
+.screen.skyhome .homeside .hwhead{
+  flex:none;margin:0;padding:0;text-align:center;
+  font:700 .95rem/1.15 Andika,sans-serif;color:#2B2540;
+}
 .screen.skyhome .homeside .hwgrid{
-  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;
-  width:100%;box-sizing:border-box;margin:.1rem 0 .5rem;
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));grid-template-rows:1fr 1fr;gap:6px;
+  width:100%;box-sizing:border-box;margin:0;
 }
 .screen.skyhome .homeside .hwbox{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-width:0;min-height:7.6rem;margin:0;padding:.5rem .3rem .55rem;box-sizing:border-box;
-  background:#FFFDF8;color:#2B2540;border:3px solid #F28C00;border-radius:1rem;
-  box-shadow:0 3px 0 rgba(242,140,0,.28);font-family:Andika,sans-serif;text-align:center;cursor:pointer;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;min-height:0;height:100%;margin:0;padding:.2rem .25rem .28rem;box-sizing:border-box;
+  background:#FFFDF8;color:#2B2540;border:3px solid #F28C00;border-radius:.85rem;
+  box-shadow:0 2px 0 rgba(242,140,0,.28);font-family:Andika,sans-serif;text-align:center;cursor:pointer;overflow:hidden;
 }
-.screen.skyhome .homeside .hwbox:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(242,140,0,.28)}
+.screen.skyhome .homeside .hwbox:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(242,140,0,.28)}
 .screen.skyhome .homeside .hwbox:focus-visible{outline:3px solid #1F6F78;outline-offset:2px}
-.screen.skyhome .homeside .hwbox-pic{display:block;width:76px;height:64px;flex:none}
+.screen.skyhome .homeside .hwbox-pic{display:block;width:auto;height:46%;max-height:64px;min-height:28px;flex:none}
 .screen.skyhome .homeside .hwbox-pic svg{display:block;width:100%;height:100%}
-.screen.skyhome .homeside .hwbox-name{font-size:1.1rem;font-weight:700;line-height:1.15}
-.screen.skyhome .homeside .hwbox-units{font-size:.88rem;font-weight:700;line-height:1.2;color:#C45C00}
-.screen.skyhome .homeside .hwgrid + .drop-soon{margin:.15rem 0 0;font-size:.85rem;text-align:center}
+.screen.skyhome .homeside .hwbox-name{font-size:clamp(.82rem, 2.1vh, 1.15rem);font-weight:700;line-height:1.05}
+.screen.skyhome .homeside .hwbox-units{font-size:clamp(.68rem, 1.7vh, .9rem);font-weight:700;line-height:1.1;color:#C45C00}
 @media (max-width:999px){
-  .screen.skyhome .homeside .hwbox{min-height:8rem}
-  .screen.skyhome .homeside .hwbox-pic{width:84px;height:70px}
+  .screen.skyhome .homeside .heart-drop .sidedrop-panel{height:82dvh;max-height:82dvh}
+  .screen.skyhome .homeside .hwbox-pic{max-height:72px}
+  .screen.skyhome .homeside .hwhead{font-size:1.05rem}
 }
 @media (min-width:1000px){
-  .screen.skyhome .homeside .hwgrid{gap:12px;margin-top:.3rem}
-  .screen.skyhome .homeside .hwbox{min-height:10rem}
-  .screen.skyhome .homeside .hwbox-pic{width:108px;height:90px}
-  .screen.skyhome .homeside .hwbox-name{font-size:1.3rem}
-  .screen.skyhome .homeside .hwbox-units{font-size:.98rem}
-  .screen.skyhome .homeside .hwgrid + .drop-soon{font-size:.92rem}
+  .screen.skyhome .homeside .hwgrid{gap:8px}
+  .screen.skyhome .homeside .hwhead{font-size:clamp(.9rem, 2vh, 1.15rem)}
+  .screen.skyhome .homeside .hwbox-pic{max-height:72px}
 }
 /* Tablet: the bottom sheet is wide, so keep the box grid a comfortable width and center it. */
 @media (min-width:600px) and (max-width:999px){
-  .screen.skyhome .homeside .hwgrid{max-width:34rem;margin-left:auto;margin-right:auto}
+  .screen.skyhome .homeside .hwgroups{max-width:36rem;margin-left:auto;margin-right:auto}
 }
 
 /* Dec 8 2026: Story Books, Songs and Word Games panels. Small picture cards in a compact scrollable grid, same warm card style as the Heart Words boxes. */

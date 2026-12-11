@@ -2,6 +2,11 @@
 Frill: en-US-AriaNeural -12%. Zip: en-US-RogerNeural +0%. Words: Aria -15%.
 -ed words use a clear spoken form (jumped as jumpt). Overwrites listed files.
 Run: python3 tools/regen_u6_ed_audio.py
+     python3 tools/regen_u6_ed_audio.py --words landed rested   (only those word clips, nothing else)
+IR-64 (Dec 11, 2026): the extra-beat words (landed, rested, melted, handed, tested, hunted) were voiced as two
+words ("land ed"), so the narrator stressed the ending like its own word. They are now voiced as the real word
+at -10%, which keeps the stress on the base word with a light, quick /ed/. Checked by transcribing back with
+tools/check_ed_audio.py (each now comes back as one word, not "Land Ed").
 """
 import asyncio, os, re, subprocess, sys
 import edge_tts
@@ -22,9 +27,12 @@ ED_SAY = {
     'wished': 'wisht', 'fixed': 'fikst', 'bumped': 'bumpt',
     'filled': 'filld', 'hugged': 'hugd', 'banged': 'bangd', 'rubbed': 'rubd',
     'yelled': 'yelld', 'grabbed': 'grabd',
-    'landed': 'land ed', 'rested': 'rest ed', 'melted': 'melt ed',
-    'handed': 'hand ed', 'tested': 'test ed', 'hunted': 'hunt ed',
+    # Extra-beat words: the real word, so the stress stays on the base word (never "land ed").
+    'landed': 'landed', 'rested': 'rested', 'melted': 'melted',
+    'handed': 'handed', 'tested': 'tested', 'hunted': 'hunted',
 }
+ID_WORDS = {'landed', 'rested', 'melted', 'handed', 'tested', 'hunted'}
+ID_VOICE = ('en-US-AriaNeural', '-10%')
 
 def word_say(w):
     return ED_SAY.get(w, w)
@@ -58,7 +66,7 @@ def word_jobs():
     for w in sorted(words):
         path = os.path.join(ROOT, 'audio', 'w_%s.mp3' % w)
         if w in ED_SAY or not os.path.exists(path):
-            jobs.append((path, word_say(w), WORD))
+            jobs.append((path, word_say(w), ID_VOICE if w in ID_WORDS else WORD))
     return jobs
 
 async def one(path, text, voice, sem, force=True):
@@ -83,6 +91,9 @@ async def one(path, text, voice, sem, force=True):
 
 async def main():
     jobs = meet_jobs() + word_jobs()
+    if '--words' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--words') + 1:])
+        jobs = [j for j in jobs if os.path.basename(j[0])[2:-4] in only]
     print('jobs', len(jobs))
     for p, text, v in jobs:
         print(' ', os.path.relpath(p, ROOT), v[0], repr(text))
