@@ -92,7 +92,7 @@ test('Unit 20 home tiles count three lessons for Suffix Spelling Rules', () => {
 
 test('Unit 20 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261213kf1';/);
+  assert.match(sw, /const CACHE = 'ir-20261214hw3';/);
 });
 
 test('Unit 20 songs have no audio yet and use the draft titles', () => {

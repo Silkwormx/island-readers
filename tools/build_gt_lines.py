@@ -5,12 +5,13 @@ directions and questions, a calm read-aloud pace for sentences made only of deco
 """
 import asyncio, json, os, re, subprocess
 import edge_tts
+import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = 'en-US-AriaNeural'
 texts = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js')], cwd=ROOT))
 # Lines the voice says differently from the text (bell endings name letter teams as letters).
 SAYAS = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/gt_spoken.js'), '--sayas'], cwd=ROOT))
-DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|this is the letter|this is big|let\'s read|big |little |this is |foundations|open|lips|teeth|make|lift|push|top teeth|meet|tongue up|smile and|smile a|put your tongue|click the back|round your lips|back of your tongue|top teeth|think about|tongue taps|round mouth|round lips|small smile|smile(?=\.)|click, then|lips out|smile, |press the green|pick the picture|tap the ending|tap the letter|tap the letters|finish the sentence|your turn|now this one|next one|you try|green or red|tap the missing)\b|\?|change one sound|tap start', re.I)
+DIRECTION = re.compile(r'^(tap|read|you|ring|great|unit|team|what|change|build|listen|this is the letter|this is big|let\'s read|big |little |this is |foundations|open|lips|teeth|make|lift|push|top teeth|meet|tongue up|smile and|smile a|put your tongue|click the back|round your lips|back of your tongue|top teeth|think about|tongue taps|round mouth|round lips|small smile|smile(?=\.)|click, then|lips out|smile, |press the green|pick the picture|tap the ending|tap the letter|tap the letters|finish the sentence|your turn|now this one|next one|you try|green or red|tap the missing)\b|\?|change one sound|tap start', re.I)
 
 def key(t):
     t = re.sub(r'[^a-z\s]', ' ', t.lower())
@@ -55,9 +56,16 @@ def spoken(t):
 def fname(k):
     return 'audio/gt_' + re.sub(r'[^a-z]+', '_', k)[:60].strip('_') + '.mp3'
 
+# Single words this voice says wrong on their own reuse the checked word clip (IR-64: Aria said a lone "cat" as "Kate";
+# audio/w_cat.mp3 has the short a). Check with tools/check_ed_audio.py before adding a word here.
+WORD_CLIP = {'cat'}
+
 async def one(t, sem):
     k = key(t)
     out = os.path.join(ROOT, fname(k))
+    if k in WORD_CLIP:
+        shutil.copyfile(os.path.join(ROOT, 'audio', 'w_%s.mp3' % k), out)
+        return k, fname(k)
     if os.path.exists(out):
         return k, fname(k)
     async with sem:
