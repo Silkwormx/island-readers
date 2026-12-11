@@ -45,6 +45,8 @@ bss.CSS += r"""
 .steps3{display:flex;gap:20px;justify-content:center}
 .chipsrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .chipsrow .w{font-size:66px;padding:0 26px 8px}
+.board.sfx[data-long] .w{font-size:42px;padding:0 4px 6px}
+.bwords[data-long]{gap:14px 12px}.bwords[data-long] .w{font-size:44px;padding:0 12px 8px}
 .labw{display:flex;flex-direction:column;align-items:center;gap:6px}.labw small{font-size:24px;font-weight:700;color:#7A6650}
 """
 
@@ -78,7 +80,17 @@ def pic_for(LD, w):
     p = LD.get('pics', {}).get(w) or PICS.get(w)
     return p if p and os.path.exists(os.path.join(ROOT, p)) else None
 
+# Sentence slides: a picture only when it shows what the sentence is about (checked by eye).
+# None means the sentence slide has no picture.
+SENT_PIC = {
+    'Do not budge the wedge.': None,                       # wedge picture is cheese
+    'Hold the gold cup.': None,                            # gold picture is gold bars
+    'The other hen can perch on the fern.': 'img/u9pics/fern.webp',
+    'Zip has a fear of the bell this year.': 'img/u15pics/bell.webp',   # not the calendar
+}
+
 def sent_pic(LD, s):
+    if s in SENT_PIC: return SENT_PIC[s]
     """Picture for a sentence: a lesson word that is not a quantity word (skip 'pair' in 'pair of'), plurals use the singular picture."""
     ws = words_in(s); low = s.lower(); lw = set(LD['words'])
     for x in ws:
@@ -314,7 +326,7 @@ def build_day(deck, di):
         elif name == 'timer':
             tw = sorted(W, key=len)[:6]; tw = mixed_order(tw, seed + 't')
             game = ('<img class="bg" src="%s/game_show.webp" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover">'
-                    '<div class="board sfx">%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ''.join(wh(L, w) for w in tw))
+                    '<div class="board sfx"%s>%s</div><div class="gametitle"><span>Beat the Timer!</span></div>') % (SHARED_ART, ' style="--fs:1"' if max(len(w) for w in tw) <= 6 else ' data-long="1"', ''.join(wh(L, w) for w in tw))
             add(frame(L, day, 'A', game, cue='all', cls='art'),
                 [('Do', 'Tap the timer (30 s). Group reads all six, then partners.'), ('If stuck', 'Pause the clock, read the word together, restart.')], timer=30, check=tw)
         elif name == 'which':
@@ -336,7 +348,7 @@ def build_day(deck, di):
             bt = [(it['word'], (it['choices'][1] if i in wrong else it['word']), i not in wrong) for i, it in enumerate(hs)]
             def brd(rev):
                 cells = ''.join('<span class="w">%s%s</span>' % (esc(w), ('<i class="mk ok">&#10003;</i>' if ok else '<i class="mk no">&#10007;</i>') if rev else '') for w, _, ok in bt)
-                return '<div class="beatgame"><img class="bz" src="img/zip-show/point.webp"><div class="bwords">%s</div></div><div class="score"><span>Class: ___</span><span>Zip: ___</span></div>' % cells
+                return '<div class="beatgame"><img class="bz" src="img/zip-show/point.webp"><div class="bwords"%s>%s</div></div><div class="score"><span>Class: ___</span><span>Zip: ___</span></div>' % ((' data-long="1"' if max(len(w) for w, _, _ in bt) > 7 else ''), cells)
             add(frame(L, day, 'A', brd(False) + '<div class="say">Zip reads. Catch the mistakes!</div>', cue='thumbs', title='Beat Zip!'),
                 [('Say', 'Read as Zip: %s.' % '; '.join('"%s"' % zs for _, zs, _ in bt)), ('Kids', 'Thumbs up or down. Fix each mistake: %s.' % ', '.join(w for w, _, ok in bt if not ok)),
                  ('If stuck', 'Say both versions side by side and ask which one matches the letters.')],

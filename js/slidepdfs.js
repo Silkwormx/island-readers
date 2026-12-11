@@ -6,10 +6,26 @@
    The button is "Slides & Printables" on the unit page, the lesson map, and the trail stops. */
 (function () {
   const LIST = [
+    'materials/unit1/Lesson1.1_Assessments.pdf',
+    'materials/unit1/Lesson1.1_Independent_Practice.pdf',
     'materials/unit1/Lesson1.1_Slides.pdf',
+    'materials/unit1/Lesson1.1_Teacher_Guide.pdf',
+    'materials/unit1/Lesson1.1_Teacher_Notes.pdf',
+    'materials/unit1/Lesson1.2_Assessments.pdf',
+    'materials/unit1/Lesson1.2_Independent_Practice.pdf',
     'materials/unit1/Lesson1.2_Slides.pdf',
+    'materials/unit1/Lesson1.2_Teacher_Guide.pdf',
+    'materials/unit1/Lesson1.2_Teacher_Notes.pdf',
+    'materials/unit1/Lesson1.3_Assessments.pdf',
+    'materials/unit1/Lesson1.3_Independent_Practice.pdf',
     'materials/unit1/Lesson1.3_Slides.pdf',
+    'materials/unit1/Lesson1.3_Teacher_Guide.pdf',
+    'materials/unit1/Lesson1.3_Teacher_Notes.pdf',
+    'materials/unit1/Lesson1.4_Assessments.pdf',
+    'materials/unit1/Lesson1.4_Independent_Practice.pdf',
     'materials/unit1/Lesson1.4_Slides.pdf',
+    'materials/unit1/Lesson1.4_Teacher_Guide.pdf',
+    'materials/unit1/Lesson1.4_Teacher_Notes.pdf',
     'materials/unit10/Lesson10.1_Assessments.pdf',
     'materials/unit10/Lesson10.1_Independent_Practice.pdf',
     'materials/unit10/Lesson10.1_Slides.pdf',
@@ -42,10 +58,26 @@
     'materials/unit18/Lesson18.2_Slides.pdf',
     'materials/unit19/Lesson19.1_Slides.pdf',
     'materials/unit19/Lesson19.2_Slides.pdf',
+    'materials/unit2/Lesson2.1_Assessments.pdf',
+    'materials/unit2/Lesson2.1_Independent_Practice.pdf',
     'materials/unit2/Lesson2.1_Slides.pdf',
+    'materials/unit2/Lesson2.1_Teacher_Guide.pdf',
+    'materials/unit2/Lesson2.1_Teacher_Notes.pdf',
+    'materials/unit2/Lesson2.2_Assessments.pdf',
+    'materials/unit2/Lesson2.2_Independent_Practice.pdf',
     'materials/unit2/Lesson2.2_Slides.pdf',
+    'materials/unit2/Lesson2.2_Teacher_Guide.pdf',
+    'materials/unit2/Lesson2.2_Teacher_Notes.pdf',
+    'materials/unit2/Lesson2.3_Assessments.pdf',
+    'materials/unit2/Lesson2.3_Independent_Practice.pdf',
     'materials/unit2/Lesson2.3_Slides.pdf',
+    'materials/unit2/Lesson2.3_Teacher_Guide.pdf',
+    'materials/unit2/Lesson2.3_Teacher_Notes.pdf',
+    'materials/unit2/Lesson2.4_Assessments.pdf',
+    'materials/unit2/Lesson2.4_Independent_Practice.pdf',
     'materials/unit2/Lesson2.4_Slides.pdf',
+    'materials/unit2/Lesson2.4_Teacher_Guide.pdf',
+    'materials/unit2/Lesson2.4_Teacher_Notes.pdf',
     'materials/unit20/Lesson20.1_Slides.pdf',
     'materials/unit20/Lesson20.2_Slides.pdf',
     'materials/unit20/Lesson20.3_Slides.pdf',
@@ -54,13 +86,31 @@
     'materials/unit22/Lesson22.1_Slides.pdf',
     'materials/unit22/Lesson22.2_Slides.pdf',
     'materials/unit22/Lesson22.3_Slides.pdf',
+    'materials/unit3/Lesson3.1_Assessments.pdf',
+    'materials/unit3/Lesson3.1_Independent_Practice.pdf',
     'materials/unit3/Lesson3.1_Slides.pdf',
+    'materials/unit3/Lesson3.1_Teacher_Guide.pdf',
+    'materials/unit3/Lesson3.1_Teacher_Notes.pdf',
+    'materials/unit3/Lesson3.2_Assessments.pdf',
+    'materials/unit3/Lesson3.2_Independent_Practice.pdf',
     'materials/unit3/Lesson3.2_Slides.pdf',
+    'materials/unit3/Lesson3.2_Teacher_Guide.pdf',
+    'materials/unit3/Lesson3.2_Teacher_Notes.pdf',
+    'materials/unit6/Lesson6.1_Assessments.pdf',
+    'materials/unit6/Lesson6.1_Independent_Practice.pdf',
+    'materials/unit6/Lesson6.1_Slides.pdf',
+    'materials/unit6/Lesson6.1_Teacher_Guide.pdf',
+    'materials/unit6/Lesson6.1_Teacher_Notes.pdf',
     'materials/unit6/Lesson6.2_Slides.pdf',
     'materials/unit6/Lesson6.2_ed_Assessments.pdf',
     'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf',
     'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf',
     'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf',
+    'materials/unit6/Lesson6.3_Assessments.pdf',
+    'materials/unit6/Lesson6.3_Independent_Practice.pdf',
+    'materials/unit6/Lesson6.3_Slides.pdf',
+    'materials/unit6/Lesson6.3_Teacher_Guide.pdf',
+    'materials/unit6/Lesson6.3_Teacher_Notes.pdf',
     'materials/unit7/Lesson7.1_Assessments.pdf',
     'materials/unit7/Lesson7.1_Independent_Practice.pdf',
     'materials/unit7/Lesson7.1_Slides.pdf',
@@ -178,22 +228,29 @@
     }
     /* focusN puts that lesson's card first. A file used by more than one lesson,
        and any hub file that no lesson already lists, sits on one unit card at the end.
-       An in-app slide deck is the Slideshow only when that lesson has no slideshow PDF. */
+       When a lesson has an in-app deck, Slideshow opens that deck. The PDF is a small print link. */
     IR.slideDecks = function (unit, lessons, focusN, hubFiles) {
       const rows = [];
       (lessons || []).forEach(function (L) {
         const files = filesFor(unit, L.n).slice();
+        let pdf = '';
+        const deck = L.slides && String(L.slides).charAt(0) === '#' ? String(L.slides) : '';
+        if (deck) {
+          const slidePdf = files.filter(function (f) { return f.label === 'Slideshow'; })[0];
+          if (slidePdf) {
+            pdf = slidePdf.href;
+            files.splice(files.indexOf(slidePdf), 1);
+          }
+          files.push({ label: 'Slideshow', href: deck });
+        }
         function add(label, href) {
           const name = clearName(label, href);
           if (!name || !href || files.some(function (f) { return f.href === href || f.label === name; })) return;
           files.push({ label: name, href: href });
         }
-        if (L.slides && String(L.slides).charAt(0) === '#' && !files.some(function (f) { return f.label === 'Slideshow'; })) {
-          files.push({ label: 'Slideshow', href: L.slides });
-        }
         (L.more || []).forEach(function (f) { if (f) add(f.label || f.title, f.href); });
         byKind(files);
-        rows.push({ L: L, files: files });
+        rows.push({ L: L, files: files, pdf: pdf });
       });
       const count = {};
       rows.forEach(function (row) {
@@ -222,7 +279,7 @@
         byKind(files);
         out.push({
           n: L.n, title: L.title || ('Lesson ' + L.n), pic: pic,
-          href: files[0].href, files: files
+          href: files[0].href, pdf: row.pdf || '', files: files
         });
       });
       if (focusN != null && focusN !== '') {
@@ -274,6 +331,12 @@
           });
           card.append(link);
         });
+        if (d.pdf) {
+          card.append(h('a', {
+            class: 'ul-slidepdf', href: d.pdf, target: '_blank', rel: 'noopener',
+            'aria-label': d.title + '. Print slides, PDF.'
+          }, 'Print slides (PDF)'));
+        }
         panel.append(card);
       });
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);

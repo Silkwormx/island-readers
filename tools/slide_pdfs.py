@@ -110,6 +110,7 @@ def short_notes(ex):
     core = None
     m = re.match(r'(CORE \(10-minute lesson\)\. |EXTRA \(add if you have time\)\. )', n)
     if m: core = n.startswith('CORE'); n = n[m.end():]
+    elif isinstance(ex.get('core'), bool): core = ex['core']   # Units 1 to 3: labels added by tools/kit_u123_meta.py
     if ex.get('short'): return core, [tuple(x) for x in ex['short']]
     i = n.find('Error correction')
     main, ec = (n[:i], n[i:]) if i >= 0 else (n, '')
