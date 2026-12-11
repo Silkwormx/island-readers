@@ -1108,7 +1108,7 @@
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(boxPlan)));
     }
     /* Same Slides & Printables button as the unit page. On the trail map and on a stop
-       it opens this unit's files only (slideshow, independent practice, teacher guide, assessments). */
+       it opens this unit's files only (slideshow, teacher notes, independent practice, teacher guide, assessments). */
     const onTrail = isMap || /\/trail(\/|$)/.test(location.hash || '');
     const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats') : null;
     if (materials && isMap) top.append(materials);

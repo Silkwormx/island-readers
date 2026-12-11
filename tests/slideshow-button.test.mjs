@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const root = new URL('..', import.meta.url).pathname;
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
-const SUFFIXES = ['_Slides.pdf', '_Independent_Practice.pdf', '_Teacher_Guide.pdf', '_Assessments.pdf'];
+const SUFFIXES = ['_Slides.pdf', '_Teacher_Notes.pdf', '_Independent_Practice.pdf', '_Teacher_Guide.pdf', '_Assessments.pdf'];
 
 function onDisk() {
   const out = [];
@@ -29,12 +29,12 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   assert.match(src, /IR\.materialsButton = function/);
   assert.match(src, /Slides & Printables/);
   assert.match(src, /label: 'Slideshow'/);
+  assert.match(src, /label: 'Teacher Notes'/);
   assert.match(src, /label: 'Independent Practice'/);
   assert.match(src, /label: 'Teacher Guide'/);
   assert.match(src, /label: 'Assessments'/);
+  assert.match(src, /_Teacher_Notes\.pdf/);
   assert.match(src, /indexOf\(base \+ '_'\)/);
-  assert.doesNotMatch(src, /Teacher Notes/);
-  assert.doesNotMatch(src, /_Teacher_Notes\.pdf/);
   assert.match(read('index.html'), /js\/slidepdfs\.js/);
   assert.match(read('sw.js'), /\.\/js\/slidepdfs\.js/);
   assert.match(read('js/unitlanding.js'), /materialsButton/);
@@ -47,9 +47,20 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   const ed = win.IR.slideLinks(6, '6.2');
   assert.deepEqual(Array.from(ed.files, (f) => f.label), ['Slideshow', 'Independent Practice', 'Teacher Guide', 'Assessments']);
   assert.equal(ed.slideshow, 'materials/unit6/Lesson6.2_Slides.pdf');
+  assert.equal(ed.notes, '');
   assert.equal(ed.practice, 'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf');
   assert.equal(ed.guide, 'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf');
   assert.equal(ed.assessments, 'materials/unit6/Lesson6.2_ed_Assessments.pdf');
+  assert.ok(!listed.includes('materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf'));
+  const withNotes = win.IR.slideLinks(6, '6.2', listed.concat([
+    'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf'
+  ]));
+  assert.deepEqual(Array.from(withNotes.files, (f) => f.label), ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments']);
+  assert.equal(withNotes.notes, 'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf');
+  const plain = win.IR.slideLinks(6, '6.2', ['materials/unit6/Lesson6.2_Teacher_Notes.pdf']);
+  assert.equal(plain.notes, 'materials/unit6/Lesson6.2_Teacher_Notes.pdf');
+  const otherLesson = win.IR.slideLinks(6, '6.2', ['materials/unit6/Lesson6.20_Teacher_Notes.pdf']);
+  assert.equal(otherLesson.notes, '');
   assert.equal(win.IR.slideLinks(6, '6.3').files.length, 0);
   assert.equal(win.IR.slideLinks(6, '6.20').files.length, 0);
   assert.equal(win.IR.slideLinks(0, '3').files.length, 0);

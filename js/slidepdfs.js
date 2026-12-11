@@ -1,7 +1,8 @@
 /* Slideshow and printable PDFs that are on disk.
    A lesson file is materials/unitN/Lesson{n}_Slides.pdf, or the same stem
-   with a middle word, such as Lesson6.2_ed_Independent_Practice.pdf.
-   Lesson 6.20 does not match lesson 6.2. A missing file is left out.
+   with a middle word, such as Lesson6.2_ed_Independent_Practice.pdf
+   or Lesson6.2_ed_Teacher_Notes.pdf. Lesson 6.20 does not match lesson 6.2.
+   Teacher Notes is listed only when that PDF is in this inventory.
    The button is "Slides & Printables" on the unit page, the lesson map, and the trail stops. */
 (function () {
   const LIST = [
@@ -67,20 +68,24 @@
   const LABEL = 'Slides & Printables';
   const KINDS = [
     { suffix: '_Slides.pdf', label: 'Slideshow' },
+    { suffix: '_Teacher_Notes.pdf', label: 'Teacher Notes' },
     { suffix: '_Independent_Practice.pdf', label: 'Independent Practice' },
     { suffix: '_Teacher_Guide.pdf', label: 'Teacher Guide' },
     { suffix: '_Assessments.pdf', label: 'Assessments' }
   ];
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="7.2" width="14.2" height="11.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.2 7.2V5.8A1.8 1.8 0 0 1 9 4h10.2A1.8 1.8 0 0 1 21 5.8v9.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
   function stem(unit, n) { return 'materials/unit' + unit + '/Lesson' + n; }
-  function filesFor(unit, n) {
+  function filesFor(unit, n, paths) {
     if (n == null || n === '') return [];
     const base = stem(unit, n);
+    const src = paths || LIST;
     const out = [];
     KINDS.forEach(function (k) {
-      LIST.forEach(function (p) {
-        if (p.indexOf(base + '_') !== 0 || p.slice(base.length).indexOf('_') !== 0) return;
-        if (!p.endsWith(k.suffix) || !HAVE[p]) return;
+      src.forEach(function (p) {
+        /* stem + '_' so Lesson 6.2 matches Lesson6.2_ed_... and not Lesson6.20. */
+        if (p.indexOf(base + '_') !== 0) return;
+        if (!p.endsWith(k.suffix)) return;
+        if (!paths && !HAVE[p]) return;
         out.push({ label: k.label, href: p });
       });
     });
@@ -94,10 +99,11 @@
     const IR = window.IR;
     if (!IR) return;
     IR.slidePdf = function (unit, n) { return hrefFor(filesFor(unit, n), 'Slideshow'); };
-    IR.slideLinks = function (unit, n) {
-      const files = filesFor(unit, n);
+    IR.slideLinks = function (unit, n, paths) {
+      const files = filesFor(unit, n, paths);
       return {
         slideshow: hrefFor(files, 'Slideshow'),
+        notes: hrefFor(files, 'Teacher Notes'),
         practice: hrefFor(files, 'Independent Practice'),
         guide: hrefFor(files, 'Teacher Guide'),
         assessments: hrefFor(files, 'Assessments'),
