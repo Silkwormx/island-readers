@@ -45,18 +45,13 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   const win = { IR: {}, addEventListener() {} };
   vm.runInNewContext(src, { window: win });
   const ed = win.IR.slideLinks(6, '6.2');
-  assert.deepEqual(Array.from(ed.files, (f) => f.label), ['Slideshow', 'Independent Practice', 'Teacher Guide', 'Assessments']);
+  assert.deepEqual(Array.from(ed.files, (f) => f.label), ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments']);
   assert.equal(ed.slideshow, 'materials/unit6/Lesson6.2_Slides.pdf');
-  assert.equal(ed.notes, '');
+  assert.equal(ed.notes, 'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf');
   assert.equal(ed.practice, 'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf');
   assert.equal(ed.guide, 'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf');
   assert.equal(ed.assessments, 'materials/unit6/Lesson6.2_ed_Assessments.pdf');
-  assert.ok(!listed.includes('materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf'));
-  const withNotes = win.IR.slideLinks(6, '6.2', listed.concat([
-    'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf'
-  ]));
-  assert.deepEqual(Array.from(withNotes.files, (f) => f.label), ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments']);
-  assert.equal(withNotes.notes, 'materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf');
+  assert.ok(listed.includes('materials/unit6/Lesson6.2_ed_Teacher_Notes.pdf'));
   const plain = win.IR.slideLinks(6, '6.2', ['materials/unit6/Lesson6.2_Teacher_Notes.pdf']);
   assert.equal(plain.notes, 'materials/unit6/Lesson6.2_Teacher_Notes.pdf');
   const otherLesson = win.IR.slideLinks(6, '6.2', ['materials/unit6/Lesson6.20_Teacher_Notes.pdf']);
@@ -72,7 +67,7 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
   assert.equal(decks.length, 1);
   assert.equal(decks[0].title, '-ed');
   assert.equal(decks[0].pic, 'img/u62_p09.webp');
-  assert.equal(decks[0].files.length, 4);
+  assert.equal(decks[0].files.length, 5);
   const ordered = win.IR.slideDecks(6, [
     { n: '6.1', title: '-s and -es', slides: '#/teachers/slides/u61', more: [
       { label: 'Daily practice sheets', href: 'materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf' },
@@ -99,8 +94,11 @@ test('the materials list is the slideshow and printable PDFs on disk', () => {
       { label: 'Word List', href: 'materials/unit6/Lesson6.2_WordList_ed.pdf' }
     ]
   }])[0];
-  assert.deepEqual(Array.from(edCard.files, (f) => f.label), ['Slideshow', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Word List', 'Teacher-led checks']);
+  assert.deepEqual(Array.from(edCard.files, (f) => f.label), ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Word List', 'Teacher-led checks']);
+  assert.equal(edCard.files[0].href, '#/teachers/slides/u62');
+  assert.equal(edCard.pdf, 'materials/unit6/Lesson6.2_Slides.pdf');
   assert.equal(Array.from(edCard.files, (f) => f.label).indexOf('Teacher Slides'), -1);
+  assert.match(src, /Print slides \(PDF\)/);
   assert.equal(ordered[ordered.length - 1].title, 'Unit 6');
   const sharedHrefs = Array.from(ordered[ordered.length - 1].files, (f) => f.href);
   assert.ok(sharedHrefs.indexOf('materials/unit6/Unit6_Teacher_Led_Student_Sheets.pdf') >= 0);
