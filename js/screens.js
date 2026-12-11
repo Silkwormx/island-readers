@@ -826,18 +826,21 @@
       label: 'Heart Words',
       short: 'Heart Words',
       pic: TILE.heart,
+      extraClass: 'heart-drop',
       fill(body) {
-        /* Dec 8 2026: the Heart Words panel shows the four treasure boxes as small cards (same painted chest and number badge as the Heart Words box page). */
-        const grid = h('div', { class: 'hwgrid' });
-        for (let n = 1; n <= 4; n++) {
-          const units = 'Units ' + (2 * n - 1) + ' and ' + (2 * n);
-          grid.append(h('button', { class: 'hwbox', type: 'button', 'aria-label': 'Box ' + n + '. ' + units + '. Open.', onclick: () => { Snd.stop(); location.hash = '#/chest' + n; } },
-            h('span', { class: 'hwbox-pic', html: IR.chestSVG(n, 'home'), 'aria-hidden': 'true' }),
-            h('span', { class: 'hwbox-name' }, 'Box ' + n),
-            h('span', { class: 'hwbox-units' }, units)));
-        }
-        body.append(grid);
-        body.append(h('p', { class: 'drop-soon' }, 'Units 9 and 10 come later.'));
+        /* Dec 10 2026: eight treasure boxes. Units 1 to 10 over boxes 1 to 4, Units 11 to 20 over boxes 5 to 8. Same painted chest and number badge as the Heart Words box page. */
+        const group = (title, from, to) => {
+          const grid = h('div', { class: 'hwgrid' });
+          for (let n = from; n <= to; n++) {
+            const words = (D['box' + n] || []).length;
+            grid.append(h('button', { class: 'hwbox', type: 'button', 'aria-label': 'Box ' + n + '. ' + words + ' words. ' + title + '. Open.', onclick: () => { Snd.stop(); location.hash = '#/chest' + n; } },
+              h('span', { class: 'hwbox-pic', html: IR.chestSVG(n, 'home'), 'aria-hidden': 'true' }),
+              h('span', { class: 'hwbox-name' }, 'Box ' + n),
+              h('span', { class: 'hwbox-units' }, words + ' words')));
+          }
+          return h('section', { class: 'hwgroup' }, h('h2', { class: 'hwhead' }, title), grid);
+        };
+        body.append(h('div', { class: 'hwgroups' }, group('Units 1 to 10', 1, 4), group('Units 11 to 20', 5, 8)));
       }
     });
     /* Dec 8 2026: Story Books, Songs and Word Games open picture-card panels like Heart Words. Each card goes where the matching page's own list goes. */
@@ -2377,7 +2380,7 @@
   }
     function practiceScreen(key) {
     if (key === 'sight') {
-      const rows = [1, 2, 3, 4].map((n) => {
+      const card = (n) => {
         const href = '#/chest' + n;
         const words = (D['box' + n] || []).length;
         const st = IR.S()['chest' + n];
@@ -2389,13 +2392,18 @@
           h('span', { class: 'boxmark' + (played ? ' is-check' : ' is-open'), 'aria-hidden': 'true' }, icon('check')));
         b.addEventListener('click', () => { location.hash = href; });
         return b;
-      });
+      };
+      const group = (title, from, to) => {
+        const rows = [];
+        for (let n = from; n <= to; n++) rows.push(card(n));
+        return h('section', { class: 'boxgroup' }, h('h2', { class: 'boxhead' }, title), h('div', { class: 'chestlist boxgrid' }, ...rows));
+      };
       IR.newScreen();
       app.append(h('div', { class: 'screen simplepage boxpage' }, h('div', { class: 'mwrap' },
         h('div', { class: 'gtop' }, pageNav('#/home')),
         h('h1', null, 'Heart Words'),
         h('p', { class: 'calm' }, 'Tap a box.'),
-        h('div', { class: 'chestlist boxgrid' }, ...rows))));
+        h('div', { class: 'boxgroups' }, group('Units 1 to 10', 1, 4), group('Units 11 to 20', 5, 8)))));
       return;
     }
     if (key === 'fluency') {
@@ -3208,12 +3216,12 @@
       items: (s.items || []).filter((it) => it.href).map((it) => link(it.name + (it.title ? ' \u00b7 ' + it.title : ''), it.href, s.name + ' ' + (it.lesson || '')))
     }));
     const games = (IR.chest && IR.chest.GAMES) || [];
-    const sight = [1, 2, 3, 4].map((n) => {
+    const sight = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
       const href = '#/chest' + n;
-      const range = 'Units ' + (n * 2 - 1) + '\u2013' + (n * 2);
+      const range = n <= 4 ? 'Units 1 to 10' : 'Units 11 to 20';
       const items = [link('Treasure chest ' + n, href, 'sight words heart words treasure ' + range)];
       games.forEach((g) => items.push(link(g.title, href + '/' + g.id, 'sight words heart words treasure ' + range + ' ' + (g.blurb || ''))));
-      return { name: 'Sight words ' + n + ' \u00b7 ' + range, items: items };
+      return { name: 'Heart Words box ' + n + ', ' + range, items: items };
     });
     const fluency = [
       { name: 'Stories', items: stories },
@@ -3325,7 +3333,7 @@
     else if (IR.u789Route && IR.u789Route(hash, app)) { /* Units 7 to 9 (js/u789.js) */ }
     else if (IR.u1012Route && IR.u1012Route(hash, app)) { /* Units 10 to 12 (js/u1012.js) */ }
     else if ((m = /^#\/lesson\/(\d+)/.exec(hash))) lessonScreen(parseInt(m[1], 10) - 1);
-    else if (/^#\/chest[1-4]/.test(hash)) IR.chest.render(hash, app);
+    else if (/^#\/chest[1-8]/.test(hash)) IR.chest.render(hash, app);
     else if (hash === '#/practice') practiceUnitPicker();
     else if (hash === '#/practice/spelling' || hash === '#/practice/fluency') { location.replace(hash.replace('#/practice/', '#/practice/skills/')); return; }
     else if ((m = /^#\/practice\/skills(?:\/([a-z]+))?$/.exec(hash))) skillScreen(m[1]);

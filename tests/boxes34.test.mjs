@@ -26,7 +26,7 @@ test('boxes 3 and 4 have 50 words, fill-in rounds, and every audio file', () => 
   assert.match(chest, /make\(4, D\.box4/);
   assert.match(screens, /href: '#\/chest3'/);
   assert.match(screens, /href: '#\/chest4'/);
-  assert.match(screens, /chest\[1-4\]/);
+  assert.match(screens, /chest\[1-8\]/);
   const files = new Set();
   for (const w of D.box3.concat(D.box4)) files.add('audio/w_' + w + '.mp3');
   for (const list of [D.fillin3, D.fillin4]) {
