@@ -33,6 +33,105 @@
     }
    ],
    "slideshow": "#/teachers/slides/u62"
+  },
+  {
+   "key": "u71",
+   "lesson": "7.1",
+   "unit": 7,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit7/Lesson7.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit7/Lesson7.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit7/Lesson7.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit7/Lesson7.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit7/Lesson7.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u71"
+  },
+  {
+   "key": "u72",
+   "lesson": "7.2",
+   "unit": 7,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit7/Lesson7.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit7/Lesson7.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit7/Lesson7.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit7/Lesson7.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit7/Lesson7.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u72"
+  },
+  {
+   "key": "u73",
+   "lesson": "7.3",
+   "unit": 7,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit7/Lesson7.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit7/Lesson7.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit7/Lesson7.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit7/Lesson7.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit7/Lesson7.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u73"
   }
  ]
 }
