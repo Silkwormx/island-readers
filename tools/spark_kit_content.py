@@ -190,6 +190,7 @@ LESSONS = {
             'Review air, are and ear, then finish the story.'],
    ears=dict(title='Ears only: /ear/ or /air/?', opts=['/ear/, like hear', '/air/, like chair'], items=[('hear', 0), ('hair', 1), ('near', 0), ('share', 1), ('year', 0), ('care', 1)]),
    heartSent='The bear has a pear. It is near!',
+   models=[None, None, dict(word='bear', say='/air/')],
    fixes=[('hear', 'heer'), ('year', 'yeer')],
    question='What did they hear in the story?',
    errors=[('Reads e a r as two sounds', '"e a r is one sound: /ear/." Touch the team, blend.'),

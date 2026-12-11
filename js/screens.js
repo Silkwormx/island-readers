@@ -2632,8 +2632,8 @@
         { s: 'ir ur (w)or', lesson: 'Lesson 9.4', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u94', daily: 'materials/unit9/Unit9_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit9/Lesson9.4_Slides.pdf', pack: 'materials/unit9/Lesson9.4_Teacher_Led_Checks.pdf', indep: 'materials/unit9/Lesson9.4_Independent_Practice.pdf', files: [{ title: 'Teacher notes (print and follow along)', href: 'materials/unit9/Lesson9.4_Teacher_Notes.pdf' }, { title: 'Teacher guide', href: 'materials/unit9/Lesson9.4_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit9/Lesson9.4_Assessments.pdf' }] }
       ] },
       { name: 'Unit 10 \u00b7 More Bossy R', sounds: [
-        { s: 'air, are', lesson: 'Lesson 10.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u101', daily: 'materials/unit10/Unit10_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit10/Lesson10.1_Slides.pdf', pack: 'materials/unit10/Lesson10.1_Teacher_Led_Checks.pdf' },
-        { s: 'ear', lesson: 'Lesson 10.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u102', daily: 'materials/unit10/Unit10_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit10/Lesson10.2_Slides.pdf', pack: 'materials/unit10/Lesson10.2_Teacher_Led_Checks.pdf' }
+        { s: 'air, are', lesson: 'Lesson 10.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u101', daily: 'materials/unit10/Unit10_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit10/Lesson10.1_Slides.pdf', pack: 'materials/unit10/Lesson10.1_Teacher_Led_Checks.pdf', indep: 'materials/unit10/Lesson10.1_Independent_Practice.pdf', files: [{ title: 'Teacher notes (print and follow along)', href: 'materials/unit10/Lesson10.1_Teacher_Notes.pdf' }, { title: 'Teacher guide', href: 'materials/unit10/Lesson10.1_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit10/Lesson10.1_Assessments.pdf' }] },
+        { s: 'ear', lesson: 'Lesson 10.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u102', daily: 'materials/unit10/Unit10_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit10/Lesson10.2_Slides.pdf', pack: 'materials/unit10/Lesson10.2_Teacher_Led_Checks.pdf', indep: 'materials/unit10/Lesson10.2_Independent_Practice.pdf', files: [{ title: 'Teacher notes (print and follow along)', href: 'materials/unit10/Lesson10.2_Teacher_Notes.pdf' }, { title: 'Teacher guide', href: 'materials/unit10/Lesson10.2_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit10/Lesson10.2_Assessments.pdf' }] }
       ] },
       { name: 'Unit 11 \u00b7 Long A and E Teams', sounds: [
         { s: 'ai, ay', lesson: 'Lesson 11.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u111', daily: 'materials/unit11/Unit11_Teacher_Led_Student_Sheets.pdf', deck: 'materials/unit11/Lesson11.1_Slides.pdf', pack: 'materials/unit11/Lesson11.1_Teacher_Led_Checks.pdf' },
@@ -2790,7 +2790,7 @@
   /* In-app week-deck slideshow for smartboard (ng / nk / unit 5). Keeps PPTX download on the teachers page. */
   function slidesViewer(sound) {
     IR.newScreen();
-    const calm = /^u[123789]\d$/.test(sound);
+    const calm = /^u[123789]\d$/.test(sound) || /^u10[12]$/.test(sound);
     const root = h('div', { class: 'screen slidescreen' + (calm ? ' slidecalm' : ''), tabindex: '0', 'data-sound': sound });
     const stage = h('div', { class: 'slide-stage' });
     const img = h('img', { class: 'slide-img', alt: sound + ' week slide' });
@@ -2994,7 +2994,7 @@
       window.removeEventListener('keydown', keyHandler);
       if (root._onFs) document.removeEventListener('fullscreenchange', root._onFs);
     };
-    const slideRoot = /^u[123789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/' }[sound];
+    const slideRoot = /^u[123789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/' }[sound];
     fetch(slideRoot ? slideRoot + 'manifest.json' : 'teachers/' + sound + '/slides.json').then((r) => r.json()).then((man) => {
       slides = (man.slides || []).map((name) => (slideRoot && name.indexOf('/') < 0) ? slideRoot + name : name);
       extras = (man.extras && typeof man.extras === 'object') ? man.extras : {};
@@ -3416,6 +3416,7 @@
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/find')) findScreen();
+    else if ((m = /^#\/teachers\/slides\/(u101|u102)$/.exec(hash))) slidesViewer(m[1]); /* Unit 10 SPARK kit decks (reveals, notes, timer) */
     else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
     else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
