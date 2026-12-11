@@ -83,10 +83,26 @@
     'materials/unit8/Lesson8.3_Slides.pdf',
     'materials/unit8/Lesson8.3_Teacher_Guide.pdf',
     'materials/unit8/Lesson8.3_Teacher_Notes.pdf',
+    'materials/unit9/Lesson9.1_Assessments.pdf',
+    'materials/unit9/Lesson9.1_Independent_Practice.pdf',
     'materials/unit9/Lesson9.1_Slides.pdf',
+    'materials/unit9/Lesson9.1_Teacher_Guide.pdf',
+    'materials/unit9/Lesson9.1_Teacher_Notes.pdf',
+    'materials/unit9/Lesson9.2_Assessments.pdf',
+    'materials/unit9/Lesson9.2_Independent_Practice.pdf',
     'materials/unit9/Lesson9.2_Slides.pdf',
+    'materials/unit9/Lesson9.2_Teacher_Guide.pdf',
+    'materials/unit9/Lesson9.2_Teacher_Notes.pdf',
+    'materials/unit9/Lesson9.3_Assessments.pdf',
+    'materials/unit9/Lesson9.3_Independent_Practice.pdf',
     'materials/unit9/Lesson9.3_Slides.pdf',
-    'materials/unit9/Lesson9.4_Slides.pdf'
+    'materials/unit9/Lesson9.3_Teacher_Guide.pdf',
+    'materials/unit9/Lesson9.3_Teacher_Notes.pdf',
+    'materials/unit9/Lesson9.4_Assessments.pdf',
+    'materials/unit9/Lesson9.4_Independent_Practice.pdf',
+    'materials/unit9/Lesson9.4_Slides.pdf',
+    'materials/unit9/Lesson9.4_Teacher_Guide.pdf',
+    'materials/unit9/Lesson9.4_Teacher_Notes.pdf'
   ];
   const HAVE = {};
   LIST.forEach(function (p) { HAVE[p] = 1; });

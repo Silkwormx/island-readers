@@ -231,6 +231,138 @@
     }
    ],
    "slideshow": "#/teachers/slides/u83"
+  },
+  {
+   "key": "u91",
+   "lesson": "9.1",
+   "unit": 9,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit9/Lesson9.1_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit9/Lesson9.1_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit9/Lesson9.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit9/Lesson9.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit9/Lesson9.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u91"
+  },
+  {
+   "key": "u92",
+   "lesson": "9.2",
+   "unit": 9,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit9/Lesson9.2_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit9/Lesson9.2_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit9/Lesson9.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit9/Lesson9.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit9/Lesson9.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u92"
+  },
+  {
+   "key": "u93",
+   "lesson": "9.3",
+   "unit": 9,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit9/Lesson9.3_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit9/Lesson9.3_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit9/Lesson9.3_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit9/Lesson9.3_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit9/Lesson9.3_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u93"
+  },
+  {
+   "key": "u94",
+   "lesson": "9.4",
+   "unit": 9,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit9/Lesson9.4_Slides.pdf"
+    },
+    {
+     "kind": "notes",
+     "title": "Teacher Notes",
+     "href": "materials/unit9/Lesson9.4_Teacher_Notes.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide",
+     "href": "materials/unit9/Lesson9.4_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Independent Practice (3 days)",
+     "href": "materials/unit9/Lesson9.4_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit9/Lesson9.4_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u94"
   }
  ]
 }
