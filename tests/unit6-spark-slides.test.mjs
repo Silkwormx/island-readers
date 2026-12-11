@@ -10,10 +10,10 @@ test('Lesson 6.2 SPARK deck: 3 days, spelling focus, notes, reveals, song stop',
   const man = JSON.parse(read(dir + 'manifest.json'));
   assert.equal(man.format, 'spark');
   assert.equal(man.title, 'Lesson 6.2 · -ed');
-  assert.equal(man.count, 69);
-  assert.equal(man.slides.length, 69);
+  assert.equal(man.count, 91);
+  assert.equal(man.slides.length, 91);
   assert.equal(man.days.length, 3);
-  assert.deepEqual(man.days.map((d) => [d.start, d.end]), [[1, 22], [23, 44], [45, 69]]);
+  assert.deepEqual(man.days.map((d) => [d.start, d.end]), [[1, 29], [30, 59], [60, 91]]);
   let reveals = 0; let timers = 0; let songs = 0;
   man.slides.forEach((file, i) => {
     assert.ok(existsSync(root + dir + file), dir + file);
@@ -28,7 +28,8 @@ test('Lesson 6.2 SPARK deck: 3 days, spelling focus, notes, reveals, song stop',
   assert.ok(timers >= 1, 'at least one Beat the Timer');
   assert.equal(songs, 3, 'one Song Stop per day');
   for (const d of man.days) {
-    const notes = man.slides.slice(d.start - 1, d.end).map((_, j) => man.extras[String(d.start + j)].notes);
+    /* IR-64: every note opens with CORE (10-minute lesson) or EXTRA (add if you have time). */
+    const notes = man.slides.slice(d.start - 1, d.end).map((_, j) => man.extras[String(d.start + j)].notes.replace(/^(CORE|EXTRA) \([^)]*\)\. /, ''));
     assert.ok(notes[0].startsWith('Set Up'), 'day ' + d.day + ' starts with Set Up');
     assert.ok(notes.some((n) => n.startsWith('Reflect') && /On your own/.test(n)), 'day ' + d.day + ' Reflect points to independent practice');
     assert.ok(notes[notes.length - 1].startsWith('Kudos'), 'day ' + d.day + ' ends with Kudos');
@@ -49,12 +50,46 @@ test('Lesson 6.2 is routed, the teacher PDF points at the new deck, and day fall
   assert.match(s, /board: '#\/teachers\/slides\/u62'/);
   assert.match(s, /deck: 'materials\/unit6\/Lesson6\.2_Slides\.pdf'/);
   assert.doesNotMatch(s, /deck: 'foundation\/slides\/Lesson6\.2_Endings_ed\.pdf'/);
-  assert.match(s, /u62: \[\s*\{ label: 'Day 1', start: 1, end: 22 \}/);
-  assert.match(s, /\{ label: 'Day 3', start: 45, end: 69 \}/);
+  assert.match(s, /u62: \[\s*\{ label: 'Day 1', start: 1, end: 29 \}/);
+  assert.match(s, /\{ label: 'Day 3', start: 60, end: 91 \}/);
   assert.ok(s.includes('man.extras') && s.includes('slide-reveal'));
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261212pb2'/);
+  assert.match(sw, /const CACHE = 'ir-20261213ir64'/);
   assert.ok(sw.includes('./materials/unit6/slides/u62/manifest.json'));
   assert.ok(sw.includes('./materials/unit6/Lesson6.2_Slides.pdf'));
-  assert.ok(!sw.includes('./materials/unit6/slides/u62/slide-070'));
+  assert.ok(sw.includes('./materials/unit6/slides/u62/slide-091.jpg'));
+  assert.ok(!sw.includes('./materials/unit6/slides/u62/slide-092'));
+});
+
+test('IR-64: Lesson 6.2 agenda strip, CORE path, and the -ed kit files', () => {
+  const dir = 'materials/unit6/slides/u62/';
+  const man = JSON.parse(read(dir + 'manifest.json'));
+  const phases = new Set(['warm', 'learn', 'together', 'yourturn', 'wrap']);
+  man.slides.forEach((_, i) => {
+    const ex = man.extras[String(i + 1)];
+    assert.ok(phases.has(ex.phase), 'slide ' + (i + 1) + ' phase');
+    assert.ok(ex.title && ex.token, 'slide ' + (i + 1) + ' title and token');
+    assert.ok(/^(CORE|EXTRA) \(/.test(ex.notes), 'slide ' + (i + 1) + ' says CORE or EXTRA');
+    assert.equal(ex.notes.startsWith('CORE'), !!ex.core);
+  });
+  for (const d of man.days) {
+    const ex = man.slides.slice(d.start - 1, d.end).map((_, j) => man.extras[String(d.start + j)]);
+    assert.ok(ex.some((e) => e.token === 'agenda'), 'day ' + d.day + ' agenda');
+    assert.ok(ex.some((e) => /^model:/.test(e.token)), 'day ' + d.day + ' I do model');
+    assert.ok(ex.filter((e) => e.core).length >= 10, 'day ' + d.day + ' core path');
+  }
+  for (const f of ['Lesson6.2_ed_Independent_Practice.pdf', 'Lesson6.2_ed_Assessments.pdf', 'Lesson6.2_ed_Teacher_Guide.pdf']) {
+    assert.ok(existsSync(root + 'materials/unit6/' + f), f);
+    assert.ok(read('sw.js').includes('./materials/unit6/' + f), 'sw caches ' + f);
+    assert.ok(read('js/screens.js').includes('materials/unit6/' + f), 'Teacher Materials lists ' + f);
+  }
+});
+
+test('IR-64: -ed words with the extra beat are voiced as one word, and a lone cat is not "Kate"', () => {
+  const s = read('tools/regen_u6_ed_audio.py');
+  for (const w of ['landed', 'rested', 'melted', 'handed', 'tested', 'hunted']) {
+    assert.match(s, new RegExp("'" + w + "': '" + w + "'"), w + ' is said as the real word');
+  }
+  assert.deepEqual(readFileSync(root + 'audio/gt_cat.mp3'), readFileSync(root + 'audio/w_cat.mp3'));
+  assert.match(read('tools/build_gt_lines.py'), /WORD_CLIP = \{'cat'\}/);
 });

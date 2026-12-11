@@ -99,7 +99,7 @@ test('Unit 18 Frill stands in the open left of the hook, not on early stops', ()
 
 test('Unit 18 service worker cache is bumped', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261212pb2';/);
+  assert.match(sw, /const CACHE = 'ir-20261213ir64';/);
 });
 
 test('Unit 18 songs have no audio yet and use the approved titles', () => {
