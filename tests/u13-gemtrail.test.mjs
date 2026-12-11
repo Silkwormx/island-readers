@@ -57,7 +57,7 @@ test('Unit 13 pack: u131, u132, u133 (oo book, oo moon, ew ui ue) on the gem tra
 test('Unit 13 is wired in: scripts, teal theme, the new zed trail, cache bumped', () => {
   assert.match(html, /<script src="data_u13\.js"><\/script>/);
   assert.match(html, /<script src="data_gt_u13\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>/);
-  assert.match(sw, /const CACHE = 'ir-20261215ss4'/);
+  assert.match(sw, /const CACHE = 'ir-20261215ss5'/);
   for (const f of ['data_u13.js', 'data_gt_u13.js', 'img/u13-trail-wide.webp', 'img/u13-trail-phone.webp', 'img/u13-bell.webp', 'img/u13-hero.webp', 'img/u13pics/book.webp', 'img/u131-song-cover.jpg', 'img/sky/stops/u13.webp', 'audio/ul_u13.mp3']) {
     assert.ok(exists(f), f);
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
