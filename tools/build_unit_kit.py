@@ -475,7 +475,7 @@ def build_guide(K, ck, problems):
                  '<h2>Practice Day %d (kids work alone, 10 to 15 minutes)</h2><p>Read each direction aloud once and point to the done example. Then kids work alone. Sections go from easier to harder. '
                  'Walk the room: for a stuck child, use the slide moves (clap, buzz, quiet) and the 4 spelling steps. Sticker when the page is done.</p>') % (
             day, esc(pd['focus']), round(t), body, day, ex_html, day)
-        if day == 2: inner += '<div class="box2"><b>Midpoint Check today.</b> After the Day 2 practice page (6 items, about 5 minutes). Scores: 5 to 6 go on; 4 extra practice; 3 or below re-teach Day 2 first.</div>'
+        if day == 2: inner += '<div class="box2"><b>Midpoint Check today.</b> After Day 2 practice: Part A read 10, Part B spell 10. Each part out of 10: 9 to 10 move on, 7 to 8 review, 6 or below re-teach.</div>'
         if day == 3: inner += '<div class="box2"><b>End-of-Unit Test next.</b> Give it the day after Day 3 (10 items, about 8 minutes). 9 to 10 move on, 7 to 8 review first, 6 or below re-teach.</div>'
         pages.append(tp_page(inner + footer(U, 'Teacher Guide  |  Day %d' % day)))
     # errors, practice, tests, scores

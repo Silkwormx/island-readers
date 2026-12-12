@@ -211,8 +211,8 @@ def scoring(LD, nxt):
            ('6 or below', 'Re-teach', 'Re-teach Lesson %s in a small group (Day 1 and Day 2 core slides, then practice Day 2 again), then retest.' % n)],
       pre=[('9 to 10', 'Already strong', 'Teach the lesson quickly (core slides only) and push spelling and the story.'), ('5 to 8', 'Teach as planned', 'Teach all three days. Watch the item types they missed.'),
            ('4 or below', 'Extra support', 'Teach all three days and add a 5-minute small-group repeat of the I do and We do slides each day.')],
-      mid=[('5 to 6', 'On track', 'Go on to Day 3.'), ('4', 'Extra practice', 'Before Day 3, a 5-minute small group: replay the Day 2 sort and Beat Zip slides.'),
-           ('3 or below', 'Re-teach', 'Re-teach Day 2 in a small group before Day 3.')])
+      mid=[('9 to 10', 'Move on', 'Go on to Day 3.'), ('7 to 8', 'Review', 'Before Day 3, a 5-minute small group: replay the Day 2 sort and Beat Zip slides.'),
+           ('6 or below', 'Re-teach', 'Re-teach Day 2 in a small group before Day 3.')])
 
 MIN = {'setup': 0.5, 'warm': 0.75, 'anchor': 1.0, 'model': 1.0, 'echo': 0.5, 'point': 0.75, 'sort': 1.25, 'check': 0.5, 'dict': 1.5, 'reflect': 0.25, 'kudos': 0.25,
        'which': 0.75, 'beat': 1.0, 'story': 0.5, 'yesno': 0.75,
@@ -297,7 +297,7 @@ def build(key, nxt):
                  '<h2>Have more time? Extra slides for Day %d</h2><p style="font-size:13px">%s</p>'
                  '<h2>Practice Day %d (kids work alone, 10 to 15 minutes)</h2><p>Read each direction aloud once and point to the done example. Then kids work alone. Sticker when the page is done.</p>') % (
             d['day'], esc(pd['focus']), round(t), body, d['day'], extras, d['day'])
-        if d['day'] == 2: inner += '<div class="box2"><b>Midpoint Check today.</b> After the Day 2 practice page (6 items, about 5 minutes). 5 to 6 go on; 4 extra practice; 3 or below re-teach Day 2 first.</div>'
+        if d['day'] == 2: inner += '<div class="box2"><b>Midpoint Check today.</b> After Day 2 practice: Part A read 10, Part B spell 10. Each part out of 10: 9 to 10 move on, 7 to 8 review, 6 or below re-teach.</div>'
         if d['day'] == 3: inner += '<div class="box2"><b>End-of-Unit Test next.</b> The day after Day 3 (10 items, about 8 minutes). 9 to 10 move on, 7 to 8 review first, 6 or below re-teach.</div>'
         gp.append(tp_page(inner + footer(UU, 'Teacher Guide  |  Day %d' % d['day'])))
     err = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in CF['errors'])
