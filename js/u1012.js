@@ -683,16 +683,17 @@
     return {
       slides: '#/teachers/slides/' + key,
       days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })),
-      files: [1, 2, 3].map((n) => ({ title: 'Day ' + n + ' practice', href: dir + 'Lesson' + L.n + '_Day' + n + '_Practice.pdf' })).concat([
-        { title: 'Word list', href: dir + 'Lesson' + L.n + '_WordList.pdf' },
+      /* Unit 10 has the new kit, so its old day sheets, checks and worksheets are not listed. Units 11 and 12 keep them. */
+      files: (String(u) === '10' ? [] : [1, 2, 3].map((n) => ({ title: 'Day ' + n + ' practice', href: dir + 'Lesson' + L.n + '_Day' + n + '_Practice.pdf' }))).concat([
+        { title: 'Word list', href: dir + 'Lesson' + L.n + '_WordList.pdf' }
+      ]).concat(String(u) === '10' ? [] : [
         { title: 'Check', href: dir + 'Lesson' + L.n + '_Teacher_Led_Checks.pdf' },
         { title: 'Independent', href: dir + 'Unit' + u + '_Independent_Worksheets.pdf' }
       ]).concat(String(u) !== '10' ? [] : [
         /* Unit 10 full kit (Dec 2026); Units 11 and 12 do not have one yet. */
         { title: 'Slides (print)', href: dir + 'Lesson' + L.n + '_Slides.pdf' },
-        { title: 'Teacher notes', href: dir + 'Lesson' + L.n + '_Teacher_Notes.pdf' },
-        { title: 'Teacher guide', href: dir + 'Lesson' + L.n + '_Teacher_Guide.pdf' },
-        { title: 'Independent practice (3 days)', href: dir + 'Lesson' + L.n + '_Independent_Practice.pdf' },
+        { title: 'Teacher guide (lesson plan and slide tips)', href: dir + 'Lesson' + L.n + '_Teacher_Guide.pdf' },
+        { title: 'Worksheets (3 days)', href: dir + 'Lesson' + L.n + '_Independent_Practice.pdf' },
         { title: 'Tests', href: dir + 'Lesson' + L.n + '_Assessments.pdf' }
       ])
     };

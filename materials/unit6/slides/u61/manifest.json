@@ -1,7 +1,7 @@
 {
  "title": "Lesson 6.1 · -s and -es",
  "format": "spark",
- "count": 77,
+ "count": 73,
  "days": [
   {
    "day": 1,
@@ -21,7 +21,7 @@
    "day": 3,
    "label": "Day 3",
    "start": 42,
-   "end": 77,
+   "end": 73,
    "page": 42
   }
  ],
@@ -96,10 +96,6 @@
   "slide-068.jpg",
   "slide-069.jpg",
   "slide-070.jpg",
-  "slide-071.jpg",
-  "slide-072.jpg",
-  "slide-073.jpg",
-  "slide-074.jpg",
   "slide-075.jpg",
   "slide-076.jpg",
   "slide-077.jpg"
@@ -1555,6 +1551,53 @@
     [
      "Kids",
      "Read, silent cheer, add the sticker."
+    ]
+   ]
+  },
+  "71": {
+   "notes": "EXTRA (add if you have time). Do: Quick Check. Read each word, mark right or not yet. No help.",
+   "title": "Quick Check",
+   "phase": "wrap",
+   "token": "quick",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Child reads each word. Mark right or not yet. No help."
+    ],
+    [
+     "If stuck",
+     "Say \"my turn\", read the word, kids repeat, check again later."
+    ]
+   ]
+  },
+  "72": {
+   "notes": "EXTRA (add if you have time). Say: \"I can read -s and -es words.\" Kids: Read it together and give a thumbs up.",
+   "title": "I can read -s and -es words",
+   "phase": "wrap",
+   "token": "reflect",
+   "core": false,
+   "short": [
+    [
+     "Say",
+     "\"I can read -s and -es words.\""
+    ],
+    [
+     "Kids",
+     "Read it together, thumbs up."
+    ]
+   ]
+  },
+  "73": {
+   "notes": "EXTRA (add if you have time). Do: Read the word list together, row by row.",
+   "title": "Word list",
+   "phase": "wrap",
+   "token": "list",
+   "core": false,
+   "short": [
+    [
+     "Do",
+     "Read the word list together, row by row."
     ]
    ]
   }

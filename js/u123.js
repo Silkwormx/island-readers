@@ -557,25 +557,24 @@
   function lights(key) { try { return JSON.parse(sessionStorage.getItem('ir_sess_' + key) || '{}'); } catch (e) { return {}; } }
   function mark(key, id) { const L = lights(key); L[id] = 1; sessionStorage.setItem('ir_sess_' + key, JSON.stringify(L)); }
 
-  /* Teacher materials per lesson: slideshow with Day buttons, teacher-led checks, daily sheets, independent pages, word list. */
+  /* Teacher materials per lesson: slideshow with Day buttons, teacher kit, word list. */
   function teach(u, key) {
     const dir = 'materials/unit' + u + '/';
     const L = PACK.lessons.filter((x) => x.key === key)[0];
-    const files = [
-      { title: 'Daily practice sheets', href: dir + 'Unit' + u + '_Teacher_Led_Student_Sheets.pdf' },
-      { title: 'Independent worksheets', href: dir + 'Unit' + u + '_Independent_Worksheets.pdf' }
-    ];
+    /* Lessons with the new kit no longer list the old daily sheets, older worksheets or teacher-led checks. */
+    const files = [];
     if (!L) {
-      files.push({ title: 'Teacher pack', href: dir + 'Unit' + u + '_Teacher_Led_Checks_Combined.pdf' });
+      files.push(
+        { title: 'Daily practice sheets', href: dir + 'Unit' + u + '_Teacher_Led_Student_Sheets.pdf' },
+        { title: 'Independent worksheets', href: dir + 'Unit' + u + '_Independent_Worksheets.pdf' },
+        { title: 'Teacher pack', href: dir + 'Unit' + u + '_Teacher_Led_Checks_Combined.pdf' });
       return { files: files, hideSlides: true };
     }
     const kit = dir + 'Lesson' + L.n + '_';   /* teacher kit: notes, guide, practice, tests (after the slideshow) */
     files.unshift(
-      { title: 'Teacher notes (print and follow along)', href: kit + 'Teacher_Notes.pdf' },
-      { title: 'Teacher guide', href: kit + 'Teacher_Guide.pdf' },
-      { title: 'Independent practice (3 days)', href: kit + 'Independent_Practice.pdf' },
+      { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
+      { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
       { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' });
-    files.push({ title: 'Teacher pack', href: dir + 'Lesson' + L.n + '_Teacher_Led_Checks.pdf' });
     files.push({ title: 'Word List', href: dir + 'Lesson' + L.n + '_WordList.pdf' });
     return {
       slides: '#/teachers/slides/' + key,

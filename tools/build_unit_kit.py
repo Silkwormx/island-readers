@@ -283,7 +283,7 @@ def build_practice(K, ck):
             st = ('<div class="sticker"><div class="spot">sticker<br>here</div><img src="%s" style="width:54px;height:54px;object-fit:contain"><span>All done! Add your sticker.</span></div>' % STICKER[D['sticker']]) if last else ''
             pages.append('<section class="page">%s%s%s</section>' % (
                 header(U, 'Practice Day %d' % D['day'], 'Island Readers %s %s' % (U['lesson'], U['name'])), body,
-                footer(U, 'Practice Day %d  |  page %d of %d' % (D['day'], pi + 1, len(D['pages'])), st)))
+                footer(U, '', st)))
     return pages
 
 # ---------------- assessments ----------------

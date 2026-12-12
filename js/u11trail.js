@@ -457,9 +457,9 @@
       slides: '#/teachers/slides/u11',
       days: [{ label: 'Day 1' }, { label: 'Day 2' }, { label: 'Day 3' }],
       files: [
-        { title: 'Daily practice sheets', href: 'materials/unit1/Unit1_Teacher_Led_Student_Sheets.pdf' },
-        { title: 'Independent worksheets', href: 'materials/unit1/Unit1_Independent_Worksheets.pdf' },
-        { title: 'Teacher pack', href: 'materials/unit1/Lesson1.1_Teacher_Led_Checks.pdf' },
+        { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit1/Lesson1.1_Teacher_Guide.pdf' },
+        { title: 'Worksheets (3 days)', href: 'materials/unit1/Lesson1.1_Independent_Practice.pdf' },
+        { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit1/Lesson1.1_Assessments.pdf' },
         { title: 'Word List', href: 'materials/unit1/Lesson1.1_WordList.pdf' }
       ]
     };
