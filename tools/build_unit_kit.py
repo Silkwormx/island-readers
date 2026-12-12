@@ -123,6 +123,7 @@ body{font-family:Andika,sans-serif;font-variant-ligatures:none;font-feature-sett
 .story .pics{display:flex;flex-direction:column;gap:8px}.story .pics img{width:100px;height:100px}
 .story ol{list-style:none;flex:1}.story li{font-size:27px;letter-spacing:.03em;word-spacing:.1em;line-height:1.45}
 .story h3{font-size:26px;margin-bottom:4px}
+.story.long li{font-size:23px;line-height:1.36}
 .yn{display:flex;align-items:center;gap:14px;padding:6px 0}.yn .sent{flex:1}
 .yn .o{font-size:24px;font-weight:700;border:3px solid #E8D6B8;border-radius:30px;padding:0 16px 3px}.yn .o.on{border-color:#0E7C7C;color:#0E7C7C}
 .qpics{display:flex;gap:28px;justify-content:center;margin-top:6px}.qpics div{text-align:center}.qpics img{width:120px;height:120px}.qpics span{display:block;font-size:26px;letter-spacing:.04em}
@@ -247,8 +248,9 @@ def sec_spell(S, K, P, ck, rnd):
 
 def sec_read(S, K, P, ck, rnd):
     for t in S['text'] + [S['title']]: ck.text(t, 'read')
-    return '<div class="story"><div class="pics">%s</div><div style="flex:1"><h3>%s</h3><ol>%s</ol></div></div><div class="sticker" style="margin-top:6px"><span>Read it 2 times:</span><span style="font-size:30px;color:#F2A65A">&#9734; &#9734;</span><span style="font-weight:400">(color a star each time)</span></div>' % (
-        ''.join(pic(P, k) for k in S['pics']), esc(S['title']), ''.join('<li>%s</li>' % esc(t) for t in S['text']))
+    long_ = sum(len(t) for t in S['text']) > 560   # long stories (Lesson 4.2): slightly smaller lines so the story fits one page
+    return '<div class="story%s"><div class="pics">%s</div><div style="flex:1"><h3>%s</h3><ol>%s</ol></div></div><div class="sticker" style="margin-top:6px"><span>Read it 2 times:</span><span style="font-size:30px;color:#F2A65A">&#9734; &#9734;</span><span style="font-weight:400">(color a star each time)</span></div>' % (
+        ' long' if long_ else '', ''.join(pic(P, k) for k in S['pics']), esc(S['title']), ''.join('<li>%s</li>' % esc(t) for t in S['text']))
 
 def sec_yesno(S, K, P, ck, rnd):
     def row(t, a, done):

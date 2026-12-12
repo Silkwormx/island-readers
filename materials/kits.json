@@ -282,6 +282,118 @@
    "slideshow": "#/teachers/slides/u32"
   },
   {
+   "key": "u41",
+   "lesson": "4.1",
+   "unit": 4,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit4/Lesson4.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit4/Lesson4.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Worksheets (3 days)",
+     "href": "materials/unit4/Lesson4.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit4/Lesson4.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u41"
+  },
+  {
+   "key": "u42",
+   "lesson": "4.2",
+   "unit": 4,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit4/Lesson4.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit4/Lesson4.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Worksheets (3 days)",
+     "href": "materials/unit4/Lesson4.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit4/Lesson4.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u42"
+  },
+  {
+   "key": "u51",
+   "lesson": "5.1",
+   "unit": 5,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit5/Lesson5.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit5/Lesson5.1_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Worksheets (3 days)",
+     "href": "materials/unit5/Lesson5.1_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit5/Lesson5.1_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u51"
+  },
+  {
+   "key": "u53",
+   "lesson": "5.2",
+   "unit": 5,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit5/Lesson5.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit5/Lesson5.2_Teacher_Guide.pdf"
+    },
+    {
+     "kind": "practice",
+     "title": "Worksheets (3 days)",
+     "href": "materials/unit5/Lesson5.2_Independent_Practice.pdf"
+    },
+    {
+     "kind": "tests",
+     "title": "Assessments: pretest, midpoint, end of unit",
+     "href": "materials/unit5/Lesson5.2_Assessments.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u53"
+  },
+  {
    "key": "u61",
    "lesson": "6.1",
    "unit": 6,

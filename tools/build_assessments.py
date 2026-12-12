@@ -24,9 +24,15 @@ def _load(f):
 LES = {}
 for _f in ('data_u123.js', 'data_u789.js', 'data_u1012.js', 'data_u6.js'):
     for _l in _load(_f)['lessons']: LES[_l['key']] = _l
-KEYS = ['u11', 'u12', 'u13', 'u14', 'u21', 'u22', 'u23', 'u24', 'u31', 'u32', 'u61', 'u62', 'u63', 'u71', 'u72', 'u73',
+for _l in _load('data_u4.js')['lessons']: LES[_l['key']] = _l
+_D5 = _load('data_u5.js')
+for _k in ('u51', 'u53'): LES[_k] = _D5[_k]   # Unit 5 data is keyed by lesson (Lesson 5.2 is key u53)
+KEYS = ['u11', 'u12', 'u13', 'u14', 'u21', 'u22', 'u23', 'u24', 'u31', 'u32', 'u41', 'u42', 'u51', 'u53', 'u61', 'u62', 'u63', 'u71', 'u72', 'u73',
         'u81', 'u82', 'u83', 'u91', 'u92', 'u93', 'u94', 'u101', 'u102']
 
+U5_TRICKY = {'have', 'give', 'live', 'come', 'some', 'done', 'none', 'love', 'dove', 'glove', 'shove'}
+PATTERN_FIRST = {'u41', 'u42', 'u51', 'u53'}
+NOT_WORDS = {'zake'}   # made-up words from the app's real-or-silly games are never test words
 def word_pool(key):
     """Real words for this lesson, best first: words that show the lesson's pattern, then the rest. Parts of words are left out."""
     L = LES[key]; hearts = {h['w'].lower() for h in L.get('heart', [])}
@@ -50,10 +56,16 @@ def word_pool(key):
         if end: return any(w.endswith(e) and len(w) > len(e) + 1 for e in end if e in ('ed', 'ing')) if key in ('u62', 'u63') and any(w.endswith(e) for e in ('ed', 'ing')) else (w.endswith('s') and key == 'u61')
         if key in ('u71', 'u72', 'u73'): return len(w) >= (4 if key == 'u73' else 5)
         return any(f in w for f in foc)
+    if key == 'u41': match = lambda w: 'ng' in w
+    if key == 'u42': match = lambda w: 'nk' in w
+    if key == 'u51': match = lambda w: re.search(r'[aeiou][^aeiou]e$', w) is not None and w not in U5_TRICKY
+    if key == 'u53': match = lambda w: re.search(r'(ve|me|ne)$', w) is not None and w in ('have', 'give', 'live', 'come', 'some', 'done', 'none', 'love', 'dove', 'glove', 'shove')
     if key == 'u62': match = lambda w: w.endswith('ed') and len(w) > 4
     if key == 'u63': match = lambda w: w.endswith('ing') and len(w) > 5
     if key == 'u61': match = lambda w: w.endswith('s') and len(w) > 3
     ws = sorted(cnt, key=lambda w: (not match(w), -cnt[w], first[w]))
+    if key == 'u51': ws = [w for w in ws if w not in U5_TRICKY and w not in NOT_WORDS]   # o says /u/ words wait for Lesson 5.2
+    ws = [w for w in ws if w not in NOT_WORDS]
     return [w for w in ws if match(w)], [w for w in ws if not match(w)]
 
 def pick_sets(key):
@@ -67,10 +79,20 @@ def pick_sets(key):
     for t in range(3):
         mine = set()
         for part in 'AB':
-            cand = sorted(pool, key=lambda w: (w in mine, w in partuse[part], used.get(w, 0), w not in good, pool.index(w)))
+            if key in PATTERN_FIRST:   # Units 4 and 5: few pattern words, so every test checks the lesson's pattern (words may repeat across tests)
+                cand = sorted(pool, key=lambda w: (w in mine, w not in good, w in partuse[part], used.get(w, 0), pool.index(w)))
+            else:
+                cand = sorted(pool, key=lambda w: (w in mine, w in partuse[part], used.get(w, 0), w not in good, pool.index(w)))
             s = cand[:10]
             for w in s: used[w] = used.get(w, 0) + 1; mine.add(w); partuse[part].add(w)
             rnd.shuffle(s); sets.append(s)
+    if key == 'u53':   # 9 tricky e words: split them across reading and spelling in every test, the rest are taught silent e words
+        for t in range(3):
+            both = sets[2 * t] + sets[2 * t + 1]
+            tr = [w for w in both if w in good]; ot = [w for w in both if w not in good]
+            A = tr[0::2]; B = tr[1::2]
+            A += ot[:10 - len(A)]; B += ot[10 - len(tr[0::2]):][:10 - len(B)]
+            rnd.shuffle(A); rnd.shuffle(B); sets[2 * t], sets[2 * t + 1] = A, B
     return sets, good, pool
 
 CSS = r"""
