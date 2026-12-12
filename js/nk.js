@@ -79,11 +79,12 @@
     if (story) { story.title = N.storyTitle || story.title; story.note = 'Story Time'; story.img = IR.pickerScene.nk; story.alt = N.storyTitle || ''; story.big = true; }
     app.append(h('div', { class: 'screen trailscreen unitpage unitA nkunit stepage ngpreview lessonpick' },
       h('header', { class: 'uA-top' }, IR.ui.pageNav('#/island3'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 4 Lesson 2'), 'nk'), IR.teacherBox({
-        slides: '#/teachers/slides/nk',
-        days: (IR.weekDays && IR.weekDays.nk) || [],
+        slides: '#/teachers/slides/u42',
+        days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })),
         files: [
-          { title: 'Daily practice sheets', href: 'teachers/nk/Lesson3.2_nk_Daily_Practice_Sheets.pdf' },
-          { title: 'Teacher pack', href: 'teachers/nk/Lesson3.2_nk_Teacher_Pack.pdf' }
+          { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.2_Teacher_Guide.pdf' },
+          { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.2_Independent_Practice.pdf' },
+          { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
         ]
       })),
       IR.modeBar({
@@ -106,12 +107,13 @@
           return list.concat(rest);
         })(),
         story: story,
-        slides: '#/teachers/slides/nk',
+        slides: '#/teachers/slides/u42',
         slideTitle: 'nk',
         slideNote: 'Slideshow',
         files: [
-          { title: 'Daily practice sheets', href: 'teachers/nk/Lesson3.2_nk_Daily_Practice_Sheets.pdf' },
-          { title: 'Teacher pack', href: 'teachers/nk/Lesson3.2_nk_Teacher_Pack.pdf' }
+          { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.2_Teacher_Guide.pdf' },
+          { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.2_Independent_Practice.pdf' },
+          { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
         ]
       })));
   }

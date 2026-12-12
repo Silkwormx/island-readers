@@ -95,7 +95,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(sw.includes('home_zip_frill.webp'));
 });
 
-test('Unit 5 teacher-led checks are linked from Teacher materials', () => {
+test('Unit 5 teacher kits are linked from Teacher materials', () => {
   const teachers = screens.slice(screens.indexOf('function teachersScreen()'), screens.indexOf('function slidesViewer'));
   assert.ok(teachers.includes("name: 'Unit 5 \\u00b7 Silent e'"));
   assert.ok(teachers.includes("s: 'a_e', lesson: 'Lesson 5.1'"));
@@ -103,9 +103,10 @@ test('Unit 5 teacher-led checks are linked from Teacher materials', () => {
   assert.equal(teachers.includes('tmchecks'), false);
   assert.equal(teachers.includes('tmcheck'), false);
   for (const file of [
-    'materials/unit5/Lesson5.1_Teacher_Led_Checks.pdf',
-    'materials/unit5/Lesson5.2_Teacher_Led_Checks.pdf',
-    'materials/unit5/Unit5_Teacher_Led_Student_Sheets.pdf'
+    'materials/unit5/Lesson5.1_Teacher_Guide.pdf',
+    'materials/unit5/Lesson5.2_Teacher_Guide.pdf',
+    'materials/unit5/Lesson5.1_Independent_Practice.pdf',
+    'materials/unit5/Lesson5.2_Assessments.pdf'
   ]) {
     assert.ok(teachers.includes(file), file);
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);

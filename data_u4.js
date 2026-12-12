@@ -394,6 +394,7 @@ window.IR_DATA_U4 = {
     "swing": "img/u4pics/swing.webp",
     "string": "img/u4pics/string.webp",
     "sing": "img/u4pics/sing.webp",
+    "song": "img/u4pics/song.webp",
     "gong": "img/u1-gong.webp",
     "bell": "img/u1pics/bell.webp"
    },

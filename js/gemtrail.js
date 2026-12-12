@@ -992,16 +992,18 @@
     return ACT_PICS[k] || ALLPICS[k] || null;
   }
 
-  /* Teacher corner. Unit 4 keeps its own slides and packs from the first ng and nk lessons. */
+  /* Teacher corner. Unit 4 has the full teacher kit (Dec 12, 2026): 3-day slideshow, Teacher Guide, Worksheets, Tests.
+     The older ng and nk week decks and packs stay on disk under teachers/ng and teachers/nk. */
+  function u4Kit(n) {
+    const kit = 'materials/unit4/Lesson' + n + '_';
+    return [
+      { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
+      { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
+      { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' }];
+  }
   const U4_TEACH = {
-    u41: { slides: '#/teachers/slides/ng', days: [1, 2, 3, 4, 5].map((n) => ({ label: 'Day ' + n })), files: [
-      { title: 'Daily practice sheets', href: 'teachers/ng/Lesson3.1_ng_Daily_Practice_Sheets.pdf' },
-      { title: 'Teacher pack', href: 'teachers/ng/Lesson3.1_ng_Teacher_Pack.pdf' },
-      { title: 'Slides (PowerPoint)', href: 'teachers/ng/Lesson3.1_ng_Week_Slides_v2.pptx' }] },
-    u42: { slides: '#/teachers/slides/nk', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), files: [
-      { title: 'Daily practice sheets', href: 'teachers/nk/Lesson3.2_nk_Daily_Practice_Sheets.pdf' },
-      { title: 'Teacher pack', href: 'teachers/nk/Lesson3.2_nk_Teacher_Pack.pdf' },
-      { title: 'Slides (PowerPoint)', href: 'teachers/nk/Lesson3.2_nk_Slide_Presentation.pptx' }] }
+    u41: { slides: '#/teachers/slides/u41', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), files: u4Kit('4.1') },
+    u42: { slides: '#/teachers/slides/u42', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), files: u4Kit('4.2') }
   };
   function teachOf(u, key) {
     if (PACK_UNITS[u]) return (PACK_UNITS[u].teach && (PACK_UNITS[u].teach[key] || PACK_UNITS[u].teach.hub)) || { files: [], hideSlides: true };

@@ -45,7 +45,7 @@ u41 = dict(
   which=[], whichChoices=[], whichLabel='', check=[],
   heart=[{'w': x['w']} for x in NG['heart']], newWords=NG.get('newWords', []),
   pics={'king': 'img/u4pics/king.webp', 'ring': 'img/u4pics/ring.webp', 'wing': 'img/u4pics/wing.webp', 'swing': 'img/u4pics/swing.webp',
-        'string': 'img/u4pics/string.webp', 'sing': 'img/u4pics/sing.webp', 'gong': 'img/u1-gong.webp', 'bell': 'img/u1pics/bell.webp'},
+        'string': 'img/u4pics/string.webp', 'sing': 'img/u4pics/sing.webp', 'song': 'img/u4pics/song.webp', 'gong': 'img/u1-gong.webp', 'bell': 'img/u1pics/bell.webp'},
   story=[dict(text=p['text'], words=p['words'], img=p['img'], audio='audio/s_%d.mp3' % p['n']) for p in NG['story']],
   days=['ang ing ong ung', 'Build and chain', 'Read the story'],
 )

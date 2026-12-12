@@ -111,9 +111,8 @@ SCORING = dict(
   pre=[('9 to 10', 'Already strong', 'Teach the lesson quickly (core slides only) and push spelling: Day 3 dictation on Day 1.'),
        ('5 to 8', 'Teach as planned', 'Teach all three days. Watch the item types they missed.'),
        ('4 or below', 'Extra support', 'Teach all three days and add a 5-minute small-group repeat of the I do and We do slides each day.')],
-  mid=[('5 to 6', 'On track', 'Go on to Day 3.'),
-       ('4', 'Extra practice', 'Before Day 3, a 5-minute small group: Ears only and Sound sort slides from Day 2.'),
-       ('3 or below', 'Re-teach', 'Re-teach Day 2 (/t/ and the rule) in a small group before Day 3.')],
+  mid=[('9 to 10', 'Move on', 'Go on to Day 3.'), ('7 to 8', 'Review', 'Before Day 3, a 5-minute small group: Ears only and Sound sort slides from Day 2.'),
+           ('6 or below', 'Re-teach', 'Re-teach Day 2 (/t/ and the rule) in a small group before Day 3.')],
 )
 
 # ---------------- Teacher guide: 10-minute scripts (slide numbers come from the app's slide manifest by token) ----------------

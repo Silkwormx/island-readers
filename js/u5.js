@@ -22,22 +22,23 @@
   }
   const U5PROG = {}, U5ROUTE = {};
   function capName(s) { s = String(s || ''); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  /* Full teacher kit for 5.1 and 5.2 (Dec 12, 2026): 3-day slideshow, Teacher Guide, Worksheets, Tests.
+     Lesson 5.2 keeps the key u53. The older decks and teacher-led checks stay on disk. */
   function u5Teach(key) {
-    const pack = key === 'u53'
-      ? 'materials/unit5/Lesson5.2_Teacher_Led_Checks.pdf'
-      : key === 'hub'
-        ? 'materials/unit5/Unit5_Teacher_Led_Checks_Combined.pdf'
-        : 'materials/unit5/Lesson5.1_Teacher_Led_Checks.pdf';
-    const slides = key === 'u53' ? '#/teachers/slides/tricky' : (key === 'u51' ? '#/teachers/slides/u5' : '');
-    return {
-      slides: slides,
-      hideSlides: !slides,
-      days: key === 'u53'
-        ? [1, 2, 3].map((n) => ({ label: 'Day ' + n }))
-        : (key === 'u51' ? [{ label: 'Day 1' }] : []),
-      files: [
+    if (key !== 'u51' && key !== 'u53') {
+      return { files: [
         { title: 'Daily practice sheets', href: 'materials/unit5/Unit5_Teacher_Led_Student_Sheets.pdf' },
-        { title: 'Teacher pack', href: pack }
+        { title: 'Teacher pack', href: 'materials/unit5/Unit5_Teacher_Led_Checks_Combined.pdf' }
+      ], hideSlides: true };
+    }
+    const kit = 'materials/unit5/Lesson' + (key === 'u53' ? '5.2' : '5.1') + '_';
+    return {
+      slides: '#/teachers/slides/' + key,
+      days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })),
+      files: [
+        { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
+        { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
+        { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' }
       ]
     };
   }
@@ -357,7 +358,7 @@
             return list.concat(rest);
           })(),
           story: story,
-          slides: KEY === 'u53' ? '#/teachers/slides/tricky' : '#/teachers/slides/u5',
+          slides: '#/teachers/slides/' + KEY,
           slideTitle: pageName,
           slideNote: 'Slideshow'
         })));

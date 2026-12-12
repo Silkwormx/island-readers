@@ -401,10 +401,11 @@
   font:700 1.1rem/1.15 Andika,sans-serif;letter-spacing:.02em;min-height:44px;box-sizing:border-box
 }
 .ul-slidegrid{display:grid;grid-template-columns:1fr;gap:.3rem;margin:.35rem .25rem 0}
-.ul-slidegrid.tiles{grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem .3rem .2rem}
-.ul-slidegrid.tiles .ul-slidelink{min-height:62px;padding:.45rem .3rem;gap:3px;border-radius:.75rem}
+/* Equal columns even when one subtitle is wider (minmax 0 lets a column shrink past its text). */
+.ul-slidegrid.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6rem .3rem .2rem}
+.ul-slidegrid.tiles .ul-slidelink{min-height:62px;padding:.45rem .15rem;gap:3px;border-radius:.75rem}
 .ul-slidegrid.tiles .ul-slidelink b{font-size:.95rem}
-.ul-slidegrid.tiles .ul-slidelink small{font-size:.7rem}
+.ul-slidegrid.tiles .ul-slidelink small{font-size:.68rem;letter-spacing:0}
 .ul-slidetile-main{background:#2F6B5E!important;border-color:#2F6B5E!important;color:#FFFDF8!important}
 .ul-slidetile-main small{color:#EAF6F1!important}
 .ul-slidecard{padding:.45rem .45rem .5rem!important}

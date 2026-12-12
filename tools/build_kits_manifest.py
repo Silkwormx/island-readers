@@ -11,6 +11,7 @@ import glob, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = [('slides', 'Slideshow', r'_Slides\.pdf$'), ('guide', 'Teacher Guide (lesson plan and slide tips)', r'_Teacher_Guide\.pdf$'),
          ('practice', 'Worksheets (3 days)', r'_Independent_Practice\.pdf$'), ('tests', 'Assessments: pretest, midpoint, end of unit', r'_Assessments\.pdf$')]
+KEY_FIX = {'u52': 'u53'}   # Lesson 5.2 keeps the app key u53 (its audio and saved stars use it)
 def main():
     lessons = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'materials', 'unit*', 'Lesson*.pdf'))):
@@ -20,6 +21,7 @@ def main():
         for k, title, pat in KINDS:
             if re.search(pat, name):
                 key = 'u%s%s' % (m.group(1), m.group(2))
+                key = KEY_FIX.get(key, key)
                 L = lessons.setdefault(key, {'lesson': '%s.%s' % (m.group(1), m.group(2)), 'unit': int(m.group(1)), 'files': []})
                 L['files'].append({'kind': k, 'title': title, 'href': rel})
     out = []

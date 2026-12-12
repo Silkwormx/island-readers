@@ -84,6 +84,22 @@
     'materials/unit3/Lesson3.2_Independent_Practice.pdf',
     'materials/unit3/Lesson3.2_Slides.pdf',
     'materials/unit3/Lesson3.2_Teacher_Guide.pdf',
+    'materials/unit4/Lesson4.1_Assessments.pdf',
+    'materials/unit4/Lesson4.1_Independent_Practice.pdf',
+    'materials/unit4/Lesson4.1_Slides.pdf',
+    'materials/unit4/Lesson4.1_Teacher_Guide.pdf',
+    'materials/unit4/Lesson4.2_Assessments.pdf',
+    'materials/unit4/Lesson4.2_Independent_Practice.pdf',
+    'materials/unit4/Lesson4.2_Slides.pdf',
+    'materials/unit4/Lesson4.2_Teacher_Guide.pdf',
+    'materials/unit5/Lesson5.1_Assessments.pdf',
+    'materials/unit5/Lesson5.1_Independent_Practice.pdf',
+    'materials/unit5/Lesson5.1_Slides.pdf',
+    'materials/unit5/Lesson5.1_Teacher_Guide.pdf',
+    'materials/unit5/Lesson5.2_Assessments.pdf',
+    'materials/unit5/Lesson5.2_Independent_Practice.pdf',
+    'materials/unit5/Lesson5.2_Slides.pdf',
+    'materials/unit5/Lesson5.2_Teacher_Guide.pdf',
     'materials/unit6/Lesson6.1_Assessments.pdf',
     'materials/unit6/Lesson6.1_Independent_Practice.pdf',
     'materials/unit6/Lesson6.1_Slides.pdf',
@@ -135,7 +151,7 @@
     'materials/unit9/Lesson9.4_Assessments.pdf',
     'materials/unit9/Lesson9.4_Independent_Practice.pdf',
     'materials/unit9/Lesson9.4_Slides.pdf',
-    'materials/unit9/Lesson9.4_Teacher_Guide.pdf',
+    'materials/unit9/Lesson9.4_Teacher_Guide.pdf'
   ];
   const HAVE = {};
   LIST.forEach(function (p) { HAVE[p] = 1; });

@@ -2143,11 +2143,12 @@
     const listen = byId.listen;
     app.append(h('div', { class: 'screen trailscreen unitpage unitA orangeunit stepage ngpreview lessonpick' },
       h('header', { class: 'uA-top' }, pageNav('#/home'), h('h1', { class: 'uA-title' }, h('small', null, 'Unit 4 Lesson 1'), 'ng'), teacherBox({
-        slides: '#/teachers/slides/ng',
-        days: WEEK_DAYS.ng,
+        slides: '#/teachers/slides/u41',
+        days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })),
         files: [
-          { title: 'Daily practice sheets', href: 'teachers/ng/Lesson3.1_ng_Daily_Practice_Sheets.pdf' },
-          { title: 'Teacher pack', href: 'teachers/ng/Lesson3.1_ng_Teacher_Pack.pdf' }
+          { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.1_Teacher_Guide.pdf' },
+          { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.1_Independent_Practice.pdf' },
+          { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.1_Assessments.pdf' }
         ]
       })),
       modeBar({
@@ -2603,12 +2604,12 @@
         { s: 'ck wh', lesson: 'Lesson 3.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u32', deck: 'materials/unit3/Lesson3.2_Slides.pdf', wordlist: 'materials/unit3/Lesson3.2_WordList.pdf', indep: 'materials/unit3/Lesson3.2_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit3/Lesson3.2_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit3/Lesson3.2_Assessments.pdf' }] }
       ] },
       { name: 'Unit 4 \u00b7 Glued Sounds', sounds: [
-        { s: 'ng', lesson: 'Lesson 4.1', days: [1, 2, 3, 4, 5].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/ng', slides: 'teachers/ng/Lesson3.1_ng_Week_Slides_v2.pptx', daily: 'teachers/ng/Lesson3.1_ng_Daily_Practice_Sheets.pdf', pack: 'teachers/ng/Lesson3.1_ng_Teacher_Pack.pdf' },
-        { s: 'nk', lesson: 'Lesson 4.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/nk', slides: 'teachers/nk/Lesson3.2_nk_Slide_Presentation.pptx', daily: 'teachers/nk/Lesson3.2_nk_Daily_Practice_Sheets.pdf', pack: 'teachers/nk/Lesson3.2_nk_Teacher_Pack.pdf' }
+        { s: 'ng', lesson: 'Lesson 4.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u41', deck: 'materials/unit4/Lesson4.1_Slides.pdf', indep: 'materials/unit4/Lesson4.1_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.1_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.1_Assessments.pdf' }] },
+        { s: 'nk', lesson: 'Lesson 4.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u42', deck: 'materials/unit4/Lesson4.2_Slides.pdf', indep: 'materials/unit4/Lesson4.2_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.2_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }] }
       ] },
       { name: 'Unit 5 \u00b7 Silent e', sounds: [
-        { s: 'a_e', lesson: 'Lesson 5.1', days: [{ label: 'Day 1' }], board: '#/teachers/slides/u5', slides: 'materials/unit5/Island_Readers_Magic_e_Lesson.pptx', daily: 'materials/unit5/Unit5_Teacher_Led_Student_Sheets.pdf', pack: 'materials/unit5/Lesson5.1_Teacher_Led_Checks.pdf' },
-        { s: 'e', lesson: 'Lesson 5.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/tricky', slides: 'materials/unit5/Island_Readers_Tricky_e_Endings.pptx', daily: 'materials/unit5/Unit5_Teacher_Led_Student_Sheets.pdf', pack: 'materials/unit5/Lesson5.2_Teacher_Led_Checks.pdf' }
+        { s: 'a_e', lesson: 'Lesson 5.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u51', deck: 'materials/unit5/Lesson5.1_Slides.pdf', indep: 'materials/unit5/Lesson5.1_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit5/Lesson5.1_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit5/Lesson5.1_Assessments.pdf' }] },
+        { s: 'e', lesson: 'Lesson 5.2', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u53', deck: 'materials/unit5/Lesson5.2_Slides.pdf', indep: 'materials/unit5/Lesson5.2_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit5/Lesson5.2_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit5/Lesson5.2_Assessments.pdf' }] }
       ] },
       { name: 'Unit 6 \u00b7 Endings', sounds: [
         { s: '-s -es', lesson: 'Lesson 6.1', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), board: '#/teachers/slides/u61', deck: 'materials/unit6/Lesson6.1_Slides.pdf', wordlist: 'materials/unit6/Lesson6.1_WordList_s_es.pdf', indep: 'materials/unit6/Lesson6.1_Independent_Practice.pdf', files: [{ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit6/Lesson6.1_Teacher_Guide.pdf' }, { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit6/Lesson6.1_Assessments.pdf' }] },
@@ -2994,7 +2995,7 @@
       window.removeEventListener('keydown', keyHandler);
       if (root._onFs) document.removeEventListener('fullscreenchange', root._onFs);
     };
-    const slideRoot = /^u[123789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/' }[sound];
+    const slideRoot = /^u[12345789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/' }[sound];
     fetch(slideRoot ? slideRoot + 'manifest.json' : 'teachers/' + sound + '/slides.json').then((r) => r.json()).then((man) => {
       slides = (man.slides || []).map((name) => (slideRoot && name.indexOf('/') < 0) ? slideRoot + name : name);
       extras = (man.extras && typeof man.extras === 'object') ? man.extras : {};
@@ -3418,7 +3419,7 @@
     else if (hash.startsWith('#/find')) findScreen();
     else if ((m = /^#\/teachers\/slides\/(u101|u102)$/.exec(hash))) slidesViewer(m[1]); /* Unit 10 SPARK kit decks (reveals, notes, timer) */
     else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
-    else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
+    else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u41|u42|u51|u53|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
     else if (hash.startsWith('#/placement/classic')) IR.placementClassic.render(app, (n) => {
       const bell = (IR.placementClassic.BELL || {})[n] || { unit: n, name: 'this bell' };
