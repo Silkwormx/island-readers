@@ -62,11 +62,14 @@ test('Units 1-3 and 7-9 play the deck in the app', async () => {
     const look = `(() => {
       const img = document.querySelector('.slide-img');
       const r = img ? img.getBoundingClientRect() : null;
-      const row = document.querySelector('.slide-controls');
+      const row = document.querySelector('.slide-top');
       const labels = row ? [...row.querySelectorAll('button')].map((b) => (b.innerText || '').replace(/\\s+/g, ' ').trim()) : [];
       const cut = row ? [...row.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.bottom > innerHeight + 1 || q.right > innerWidth + 1 || q.height < 44; }).length : 0;
       return {
         calm: document.querySelector('.slidescreen').classList.contains('slidecalm'),
+        back: (document.querySelector('.slide-top .pageback') || {}).innerText || '',
+        full: !!document.querySelector('.slide-top .slide-fullbtn'),
+        home: [...document.querySelectorAll('button')].some((b) => b.offsetParent && /^home$/i.test((b.innerText || '').trim())),
         sides: document.querySelectorAll('.slide-nav').length,
         count: (document.querySelector('.slide-count') || {}).textContent || '',
         labels, cut,
@@ -77,18 +80,20 @@ test('Units 1-3 and 7-9 play the deck in the app', async () => {
     for (const [hash, w, h] of [['#/teachers/slides/u21', 390, 844], ['#/teachers/slides/u81', 1280, 800], ['#/teachers/slides/u21', 1280, 800]]) {
       await open(hash, w, h);
       const st = await ev(look);
-      assert.equal(st.calm, true, hash);
-      assert.equal(st.sides, 0, hash + ' still has side arrows');
-      assert.equal(st.rows, 1, hash);
-      assert.match(st.count, /^\d+ of \d+$/, st.count);
-      assert.deepEqual(st.labels, ['Home', 'Back', 'Next', 'Full']);
-      assert.equal(st.cut, 0, hash + ' controls cut off');
+      /* IR-75: Unit 6 layout for every kit deck: side arrows, top bar with Back to Unit N and Full, no bottom bar, no Home. */
+      assert.equal(st.calm, false, hash);
+      assert.equal(st.sides, 2, hash + ' side arrows');
+      assert.equal(st.rows, 0, hash + ' bottom bar');
+      assert.match(st.count, /^\d+ \/ \d+$/, st.count);
+      assert.equal(st.back.trim(), 'Back to Unit ' + hash.slice(-2, -1), hash + ' back label ' + st.back);
+      assert.equal(st.full, true, hash + ' Full button');
+      assert.equal(st.home, false, hash + ' Home button');
       assert.equal(st.img, true, hash + ' slide not fully on screen');
     }
-    await ev(`document.querySelector('.slide-forward').click()`);
+    await ev(`document.querySelector('.slide-next').click()`);
     await new Promise((r) => setTimeout(r, 200));
     const next = await ev(`document.querySelector('.slide-count').textContent`);
-    assert.equal(next, '2 of 59');
+    assert.equal(next, '2 / 59');
     await open('#/teachers/slides/ng', 390, 844);
     const ng = await ev(look);
     assert.equal(ng.calm, false, 'Unit 4 deck should keep its own player');

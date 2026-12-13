@@ -272,9 +272,9 @@ def build_day(deck, di):
                 [('Say', '"%s"' % CF['mission'][di]), ('Do', 'Boards, markers and Practice Day %d ready.%s' % (day, ' Give the Pretest before today.' if di == 0 else ''))], fx='rise')
         elif name == 'agenda':
             ag = dict(warm='Words you know', learn=CF['learn'][di], together='Games and %s' % ('the story' if di else 'reading'), yourturn='Quick check, then spell', wrap='Thumbs and a sticker')
-            cells = ''.join('<div class="ag ag-%s"><i class="num2">%d</i><b>%s</b><span>%s</span></div>' % (kk, n, esc(t), esc(ag[kk])) for n, (kk, t) in enumerate(AGENDA, 1))
+            cells = ''.join('<div class="ag ag-%s"><i class="num2">%d</i><b>%s</b><span>%s</span></div>' % (kk, n, esc(bss.SPARKN[kk]), esc(ag[kk])) for n, (kk, t) in enumerate(AGENDA, 1))
             add(frame(L, day, 'S', '<div class="agenda">%s</div><div class="say">Watch the strip at the bottom. It shows where we are.</div>' % cells, cue='eyes', title="Today's map"),
-                [('Say', '"Here is our map: warm up, learn, practice together, your turn, wrap up."'), ('Kids', 'Say the five steps as you point.')], fx='rise', core_title='Agenda')
+                [('Say', '"Here is our map: set up, power up, adventure, reflect, kudos."'), ('Kids', 'Say the five steps as you point.')], fx='rise', core_title='Agenda')
         elif name == 'warm':
             if di == 0 and CF.get('warm'): rv = CF['warm']
             elif di == 0:

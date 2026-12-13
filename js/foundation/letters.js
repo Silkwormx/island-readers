@@ -3215,6 +3215,7 @@
   const SLIDES = {
     g1: {
       images: 'materials/team1/slides/',
+      mission: 'materials/team1/mission.jpg',
       days: [
         { label: 'Day 1', page: 1 },
         { label: 'Day 2', page: 33 },
@@ -3224,6 +3225,7 @@
     },
     g2: {
       images: 'materials/team2/slides/',
+      mission: 'materials/team2/mission.jpg',
       pdf: 'foundation/slides/Learn_the_Letters_Team2.pdf',
       /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
@@ -3235,6 +3237,7 @@
     },
     g3: {
       images: 'materials/team3/slides/',
+      mission: 'materials/team3/mission.jpg',
       days: [
         { label: 'Day 1', page: 5 },
         { label: 'Day 2', page: 28 },
@@ -3244,6 +3247,7 @@
     },
     g4: {
       images: 'materials/team4/slides/',
+      mission: 'materials/team4/mission.jpg',
       /* Dec 4, 2026: three strong days (tools/build_three_day_decks.py) */
       days: [
         { label: 'Day 1', page: 5 },
@@ -3254,6 +3258,7 @@
     },
     g5: {
       images: 'materials/team5/slides/',
+      mission: 'materials/team5/mission.jpg',
       days: [
         { label: 'Day 1', page: 5 },
         { label: 'Day 2', page: 28 },
@@ -3263,6 +3268,7 @@
     },
     g6: {
       images: 'materials/team6/slides/',
+      mission: 'materials/team6/mission.jpg',
       days: [
         { label: 'Day 1', page: 1 },
         { label: 'Day 2', page: 29 },
@@ -3273,6 +3279,7 @@
     },
     g7: {
       images: 'materials/team7/slides/',
+      mission: 'materials/team7/mission.jpg',
       days: [
         { label: 'Day 1', page: 1 },
         { label: 'Day 2', page: 23 },
@@ -3631,28 +3638,37 @@
   IR.writeBoard = writeBoard;
   function imageSlides(app, team, page, deck) {
     IR.newScreen();
+    /* IR-81: each team deck opens with a Unit 3 style mission slide (deck.mission). It is page 1; the old pages move up by one,
+       and the page numbers other code uses (day pages, write pages) stay the old numbers. */
+    const lead = deck.mission ? 1 : 0;
+    const toPage = (p) => (p <= 1 ? 1 : p + lead);
     const requested = parseInt(page, 10);
-    const start = Math.max(1, requested || 1);
+    const start = toPage(Math.max(1, requested || 1));
     let onMenu = false;
     const named = TEAM_NAME[team] || ('Team ' + team.slice(1) + ' slideshow');
     const counter = h('p', { class: 'fs-slidecount', 'aria-live': 'polite' }, 'Opening…');
     const dayEl = h('p', { class: 'fs-slideday' }, '');
     const img = h('img', { class: 'fs-slideimg', alt: '' });
     const writeHost = h('div', { class: 'fs-writehost', hidden: true });
-    const prev = h('button', { class: 'btn big', type: 'button' }, 'Back');
-    const next = h('button', { class: 'btn big next', type: 'button' }, 'Next');
+    /* IR-81: same big side arrows as every other slideshow (no bottom button row). */
+    const prev = h('button', { class: 'slide-nav slide-prev', type: 'button', 'aria-label': 'Previous slide' }, '\u25C0');
+    const next = h('button', { class: 'slide-nav slide-next', type: 'button', 'aria-label': 'Next slide' }, '\u25B6');
     const jumps = h('div', { class: 'fs-dayjumps' });
     const menuHold = h('div', { class: 'fs-slidemenu' });
-    const view = h('div', { class: 'screen fs-slideview' },
-      h('header', { class: 'uA-top' },
-        IR.ui.pageNav('#/foundation/letters/' + team),
-        h('div', { class: 'fs-slidehead' }, h('h1', { class: 'uA-title' }, named), dayEl, counter)),
+    let view = null;
+    const fsFull = IR.slideFullButton ? IR.slideFullButton(() => view) : null;
+    const fsExit = IR.slideFsExit ? IR.slideFsExit(() => view) : null;
+    view = h('div', { class: 'screen fs-slideview' },
+      h('header', { class: 'uA-top slide-top fs-slidetop' },
+        /* IR-75: one back button that returns to the Foundations page. */
+        IR.slideExit ? IR.slideExit('foundation') : IR.ui.pageNav('#/foundation', 'Back to Foundations'),
+        h('div', { class: 'fs-slidehead' }, h('h1', { class: 'uA-title' }, named), dayEl, counter),
+        IR.slideFullButton ? fsFull : null),
       jumps,
-      h('div', { class: 'fs-slidestage' }, menuHold, writeHost, img),
-      h('div', { class: 'lesson-nav fs-slidenav' }, prev, next));
+      h('div', { class: 'fs-slidestage' }, menuHold, writeHost, img, prev, next));
     app.append(view);
-    let total = deck.days.length ? deck.days[deck.days.length - 1].page : 1;
-    let days = deck.days.map((day, i) => ({ day: i + 1, start: day.page, end: day.page, label: day.label }));
+    let total = (deck.days.length ? deck.days[deck.days.length - 1].page : 1) + lead;
+    let days = deck.days.map((day, i) => ({ day: i + 1, start: toPage(day.page), end: toPage(day.page), label: day.label }));
     let pageNum = start;
     function dayFor(n) {
       return days.filter((day) => n >= day.start && n <= day.end)[0] || days[0];
@@ -3684,7 +3700,8 @@
       menuHold.hidden = true;
       jumps.hidden = false;
       pageNum = Math.max(1, Math.min(total, n));
-      const writeLetter = (WRITE_PAGES[team] || {})[pageNum];
+      const basePage = lead && pageNum === 1 ? 0 : pageNum - lead;
+      const writeLetter = basePage ? (WRITE_PAGES[team] || {})[basePage] : null;
       if (writeLetter) {
         img.hidden = true;
         writeHost.hidden = false;
@@ -3693,8 +3710,8 @@
         writeHost.hidden = true;
         img.hidden = false;
       }
-      const file = 'slide-' + String(pageNum).padStart(3, '0') + '.jpg';
-      img.src = deck.images + file;
+      const file = 'slide-' + String(basePage).padStart(3, '0') + '.jpg';
+      img.src = basePage ? deck.images + file : deck.mission;
       img.alt = 'Slide ' + pageNum;
       const day = dayFor(pageNum);
       counter.textContent = pageNum + ' / ' + total;
@@ -3725,11 +3742,16 @@
     window.addEventListener('keydown', onKey);
     const old = IR._slideCleanup;
     if (typeof old === 'function') old();
-    IR._slideCleanup = () => window.removeEventListener('keydown', onKey);
+    if (fsExit) view.querySelector('.uA-top').append(fsExit);
+    IR._slideCleanup = () => {
+      window.removeEventListener('keydown', onKey);
+      if (fsFull && fsFull._sync) document.removeEventListener('fullscreenchange', fsFull._sync);
+      if (fsExit && fsExit._sync) document.removeEventListener('fullscreenchange', fsExit._sync);
+    };
     fetch(deck.images + 'manifest.json').then((res) => res.json()).then((data) => {
-      if (data && data.count) total = data.count;
+      if (data && data.count) total = data.count + lead;
       if (data && data.days && data.days.length) {
-        days = data.days.map((day) => ({ day: day.day, start: day.start, end: day.end, label: day.label || ('Day ' + day.day) }));
+        days = data.days.map((day) => ({ day: day.day, start: toPage(day.start), end: day.end + lead, label: day.label || ('Day ' + day.day) }));
         paintDays();
         mountMenu();
       }
