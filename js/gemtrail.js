@@ -366,6 +366,20 @@
     return LTHEME[L.key] || (LTHEME[L.key] = Object.assign({}, T, L.theme));
   }
   function lessonsIn(u) { return PACK.lessons.filter((x) => x.unit === u); }
+  /* IR-76: lesson trails in the same unit looked alike. The first lesson keeps the unit trail art;
+     each later lesson shows its own story scene (the picture on its unit page card) behind the trail,
+     with a soft cream wash so the path, numbers and buttons stay clear. Foundations teams already
+     have their own trail art, so they are left as they are. No new images. */
+  function lessonSceneBg(L) {
+    if (!L || !L.unit) return '';
+    const mates = lessonsIn(L.unit);
+    if (!mates.length || mates[0].key === L.key) return '';
+    const cardArt = (IR.unitLanding && IR.unitLanding.cardArt) || {};
+    const pages = (L.story || []).map((pg) => pg.img).filter(Boolean);
+    const src = L.art || cardArt[L.key] || pages[pages.length - 1] || pages[0];
+    if (!src) return '';
+    return 'linear-gradient(rgba(255,249,236,.42),rgba(255,249,236,.42)),url("' + src + '")';
+  }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
 
   /* ---------- sound ---------- */
@@ -1455,7 +1469,8 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
-    const board = h('div', { class: 'u11t-map gt-map', style: 'background-image:url("' + (wide() ? T.wide : T.phone) + '")' },
+    const sceneBg = lessonSceneBg(L);
+    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : ''), style: 'background-image:' + (sceneBg || 'url("' + (wide() ? T.wide : T.phone) + '")') },
       h('div', { class: 'u11t-path', html: '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.edge + '" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.9rem"/>' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.fill + '" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.2rem"/>' +
