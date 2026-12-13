@@ -1,11 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-<<<<<<< HEAD
-const CACHE = 'ir-20261214yesno80';
-=======
-const CACHE = 'ir-20261220slide75';
->>>>>>> origin/ir75-slide-exit
+const CACHE = 'ir-20261214slides81';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
