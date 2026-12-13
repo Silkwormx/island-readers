@@ -71,7 +71,7 @@ def build_deck(key):
     for di, day in enumerate(L['dayPlan']):
         starts.append(len(slides) + 1)
         chips = ''.join('<span>%s</span>' % esc(c.strip()) for c in day['focus'].replace(' and ', ',').split(',') if c.strip() and len(c.strip()) <= 4)
-        img = 'img/%s_p%02d.webp' % (key, ART_PAGE[di])
+        img = 'img/slides/mission/%s_p%02d.jpg' % (key, ART_PAGE[di])  # IR-81 fix: scene shrunk to the left so the card does not hide Frill
         inner = '<div class="kick">%s &middot; Day %d</div><h1>%s</h1><div class="today">%s</div><div class="mission"><b>Mission:</b> %s</div>' % (
             esc(KICK[L['unit']]), di + 1, esc(L['name']), chips, esc(MISSION[key][di]))
         slides.append(dict(html=art_slide(Lx, di + 1, 'S', img, inner, side='right'), notes='Say: "%s" Do: boards and markers ready.' % MISSION[key][di], title='Set Up: mission'))

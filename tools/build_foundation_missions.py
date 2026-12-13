@@ -21,7 +21,7 @@ TEAMS = {
   4: ('g b e k', ['g', 'b', 'e', 'k'], 'img/slides/u1/u14_setup.webp', 'Ring the bell on the hill. Find g, b, e, k.'),
   5: ('h r l w', ['h', 'r', 'l', 'w'], 'img/slides/u2/u21_setup.webp', 'Get the flag on the hill. Find h, r, l, w.'),
   6: ('j y x q', ['j', 'y', 'x', 'q'], 'img/slides/u2/u22_setup.webp', 'Tap the drum with Zip and Frill. Find j, y, x, q.'),
-  7: ('v z', ['v', 'z'], 'img/slides/u2/u23_setup.webp', 'Run up the steps. Find v and z.'),
+  7: ('v z', ['v', 'z'], 'img/slides/mission/team7.jpg', 'Run up the steps. Find v and z.'),
 }
 slides = []
 for n, (name, chips, art, mission) in TEAMS.items():

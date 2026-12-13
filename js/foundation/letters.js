@@ -3659,7 +3659,7 @@
     const fsFull = IR.slideFullButton ? IR.slideFullButton(() => view) : null;
     const fsExit = IR.slideFsExit ? IR.slideFsExit(() => view) : null;
     view = h('div', { class: 'screen fs-slideview' },
-      h('header', { class: 'uA-top' },
+      h('header', { class: 'uA-top slide-top fs-slidetop' },
         /* IR-75: one back button that returns to the Foundations page. */
         IR.slideExit ? IR.slideExit('foundation') : IR.ui.pageNav('#/foundation', 'Back to Foundations'),
         h('div', { class: 'fs-slidehead' }, h('h1', { class: 'uA-title' }, named), dayEl, counter),
