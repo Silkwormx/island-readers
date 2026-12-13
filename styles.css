@@ -4542,3 +4542,9 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 }
 @media (max-width:700px){.fs-slideview .slide-fullbtn{order:3}.fs-slideview .uA-top .slide-fsexit{order:3}.fs-slideview .fs-slidehead{order:2;flex:1 1 5rem}}
 @media (max-width:700px){.fs-slideview .slide-fullbtn{margin-left:auto}.fs-slideview .uA-top .slide-fsexit{margin-left:auto}}
+/* IR-81: big, obvious back and forward arrows on every slideshow (units and Foundations) */
+.slide-nav{width:4.8rem;height:4.8rem;font-size:2rem;background:rgba(232,115,28,.95);border:3px solid #fff;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.slide-nav:disabled{opacity:.3}
+.slide-nav:not(:disabled):hover,.slide-nav:not(:disabled):focus-visible{background:#C95A10;border-color:#fff}
+.fs-slideview .slide-nav{z-index:5}
+@media (max-width:700px){.slide-nav{width:3.6rem;height:3.6rem;font-size:1.5rem}}

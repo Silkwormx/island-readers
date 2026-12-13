@@ -1,27 +1,28 @@
 {
-  "title": "Lesson 12.3 \u00b7 ie, igh",
-  "count": 29,
+  "title": "Lesson 12.3 · ie, igh",
+  "format": "spark",
+  "count": 32,
   "days": [
     {
       "day": 1,
       "label": "Day 1",
       "start": 1,
-      "end": 9,
+      "end": 10,
       "page": 1
     },
     {
       "day": 2,
       "label": "Day 2",
-      "start": 10,
-      "end": 18,
-      "page": 10
+      "start": 11,
+      "end": 20,
+      "page": 11
     },
     {
       "day": 3,
       "label": "Day 3",
-      "start": 19,
-      "end": 29,
-      "page": 19
+      "start": 21,
+      "end": 32,
+      "page": 21
     }
   ],
   "slides": [
@@ -53,6 +54,139 @@
     "slide-026.jpg",
     "slide-027.jpg",
     "slide-028.jpg",
-    "slide-029.jpg"
-  ]
+    "slide-029.jpg",
+    "slide-030.jpg",
+    "slide-031.jpg",
+    "slide-032.jpg"
+  ],
+  "extras": {
+    "1": {
+      "notes": "Say: \"Light the way at night. Read the igh words.\" Do: boards and markers ready.",
+      "title": "Set Up: mission"
+    },
+    "2": {
+      "notes": "Say: \"igh says the long i sound. Night, light, right, and high.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do"
+    },
+    "3": {
+      "notes": "Say: \"Blend each word. Touch the team, then say it fast.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do · blend"
+    },
+    "4": {
+      "notes": "Say: \"Say it with the class.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · blend"
+    },
+    "5": {
+      "notes": "Say: \"Spell it together. Say each sound, then write.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · spell"
+    },
+    "6": {
+      "notes": "Say: \"Read the words on your own.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · read"
+    },
+    "7": {
+      "notes": "Say: \"The teacher says the word. Students write it.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · spell"
+    },
+    "8": {
+      "notes": "Say: \"-ight: night, light, right, sight, bright\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Word families"
+    },
+    "9": {
+      "notes": "Say: \"Mix in words you already know.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Review"
+    },
+    "10": {
+      "notes": "Do: hand out the day page. Kids read, blend, spell, and sort. Walk around and check.",
+      "title": "Written practice"
+    },
+    "11": {
+      "notes": "Say: \"Tie up the pie tin. Read the ie words.\" Do: boards and markers ready.",
+      "title": "Set Up: mission"
+    },
+    "12": {
+      "notes": "Say: \"ie says the long i sound at the end. Pie, tie, and lie.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do"
+    },
+    "13": {
+      "notes": "Say: \"Blend each word. Touch the team, then say it fast.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do · blend"
+    },
+    "14": {
+      "notes": "Say: \"Say it with the class.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · blend"
+    },
+    "15": {
+      "notes": "Say: \"Spell it together. Say each sound, then write.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · spell"
+    },
+    "16": {
+      "notes": "Say: \"Read the words on your own.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · read"
+    },
+    "17": {
+      "notes": "Say: \"The teacher says the word. Students write it.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · spell"
+    },
+    "18": {
+      "notes": "Say: \"-ie: pie, tie, lie\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Word families"
+    },
+    "19": {
+      "notes": "Say: \"Mix in words you already know.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Review"
+    },
+    "20": {
+      "notes": "Do: hand out the day page. Kids read, blend, spell, and sort. Walk around and check.",
+      "title": "Written practice"
+    },
+    "21": {
+      "notes": "Say: \"Eat the pie in the bright light. Read ie and igh words.\" Do: boards and markers ready.",
+      "title": "Set Up: mission"
+    },
+    "22": {
+      "notes": "Say: \"Review ie and igh, then the long o teams from this unit. The story is The Bright Night Pie.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do"
+    },
+    "23": {
+      "notes": "Say: \"Blend each word. Touch the team, then say it fast.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "I do · blend"
+    },
+    "24": {
+      "notes": "Say: \"Say it with the class.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · blend"
+    },
+    "25": {
+      "notes": "Say: \"Spell it together. Say each sound, then write.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "We do · spell"
+    },
+    "26": {
+      "notes": "Say: \"Read the words on your own.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · read"
+    },
+    "27": {
+      "notes": "Say: \"The teacher says the word. Students write it.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "You do · spell"
+    },
+    "28": {
+      "notes": "Say: \"-ight: night, light, right\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Word families"
+    },
+    "29": {
+      "notes": "Say: \"Mix in words you already know.\" Kids: repeat after you. If stuck: say the sound, then blend it again.",
+      "title": "Review"
+    },
+    "30": {
+      "notes": "Do: hand out the day page. Kids read, blend, spell, and sort. Walk around and check.",
+      "title": "Written practice"
+    },
+    "31": {
+      "notes": "Say: \"Let us read the story.\" Kids point and read each line after you.",
+      "title": "Story"
+    },
+    "32": {
+      "notes": "Do: give the check with no help. Score in groups of 10.",
+      "title": "End check"
+    }
+  }
 }

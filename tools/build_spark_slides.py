@@ -200,18 +200,16 @@ CUE = {'all': 'Everyone reads', 'echo': 'My turn, your turn', 'boards': 'Whitebo
        'fingers': 'Show 1 or 2 fingers', 'listen': 'Listen', 'sing': 'Stand up and sing', 'eyes': 'Eyes up here'}
 
 def frame(L, day, spark, body, cue=None, cls='', title=None):
+    # IR-81: no step pill and no cue pill at the top (the cue stays in the teacher notes). The bottom SPARK strip is the only progress marker.
     lit = ''.join('<span class="%s"><b>%s</b>%s</span>' % ('on' if k == spark else ('done' if [s[0] for s in SPARK].index(k) < [s[0] for s in SPARK].index(spark) else ''), k, esc(n)) for k, n in SPARK)
-    cue_html = '<span class="cue">%s%s</span>' % (ICON[cue], esc(CUE[cue])) if cue else ''
-    name = dict(SPARK)[spark]
     head = '<h2>%s</h2>' % esc(title) if title else ''
-    return ('<section class="slide sp-%s %s"><div class="top"><span class="chip"><b>%s</b>%s</span>%s<span class="where">Lesson %s &middot; Day %d</span></div>'
-            '<div class="body">%s%s</div><div class="strip">%s</div></section>') % (spark, cls, spark, esc(name), cue_html, L['n'], day, head, body, lit)
+    return ('<section class="slide sp-%s %s"><div class="top"><span class="where">Lesson %s &middot; Day %d</span></div>'
+            '<div class="body">%s%s</div><div class="strip">%s</div></section>') % (spark, cls, L['n'], day, head, body, lit)
 
 def art_slide(L, day, spark, art, inner, cue=None, side='right', cls=''):
     lit = ''.join('<span class="%s"><b>%s</b>%s</span>' % ('on' if k == spark else '', k, esc(n)) for k, n in SPARK)
-    cue_html = '<span class="cue">%s%s</span>' % (ICON[cue], esc(CUE[cue])) if cue else ''
-    return ('<section class="slide art sp-%s %s"><img class="bg" src="%s"><div class="top"><span class="chip"><b>%s</b>%s</span>%s<span class="where">Lesson %s &middot; Day %d</span></div>'
-            '<div class="card card-%s">%s</div><div class="strip">%s</div></section>') % (spark, cls, art, spark, esc(dict(SPARK)[spark]), cue_html, L['n'], day, side, inner, lit)
+    return ('<section class="slide art sp-%s %s"><img class="bg" src="%s"><div class="top"><span class="where">Lesson %s &middot; Day %d</span></div>'
+            '<div class="card card-%s">%s</div><div class="strip">%s</div></section>') % (spark, cls, art, L['n'], day, side, inner, lit)
 
 CSS = r"""
 @font-face{font-family:Andika;src:url(fonts/Andika-Regular.woff2) format('woff2');font-weight:400}
@@ -493,6 +491,7 @@ class Deck:
         self.slides.append(dict(html=html_, notes=notes, fx=fx, reveal=reveal, timer=timer, link=link, meta=meta))
 
 # IR-64: agenda strip, gesture moves and slide titles for the teacher guide (generated from the same slide data).
+SPARKN = {'warm': 'Set Up', 'learn': 'Power-Up', 'together': 'Adventure', 'yourturn': 'Reflect', 'wrap': 'Kudos'}
 AGENDA = [('warm', 'Warm-up'), ('learn', 'Learn'), ('together', 'Practice Together'), ('yourturn', 'Your Turn'), ('wrap', 'Wrap-up')]
 PHASE = {'setup': 'warm', 'agenda': 'warm', 'warm': 'warm', 'quick': 'warm', 'cumul': 'warm',
          'meaning': 'learn', 'anchor': 'learn', 'teach': 'learn', 'model': 'learn', 'rule': 'learn', 'routine': 'learn', 'heart': 'learn',
@@ -504,6 +503,7 @@ PHASE = {'setup': 'warm', 'agenda': 'warm', 'warm': 'warm', 'quick': 'warm', 'cu
 TOKEN_TITLE = {'setup': 'Set Up: mission', 'song': 'Song Stop', 'reflect': 'Reflect: thumbs check', 'kudos': 'Kudos and sticker', 'timer': 'Beat the Timer', 'joke': 'Joke time', 'story': 'Story page'}
 GEST = {'ed': ('&#128079;&#128079;', 'Clap 2 times'), 'd': ('&#128029;', 'Hand on throat: buzz'), 't': ('&#129323;', 'Tap knees: quiet')}
 def agenda_strip(h_, phase):
+    return h_   # IR-81: every deck keeps the SPARK-letter strip (S P A R K) that frame() draws, like Unit 3
     order = [k for k, _ in AGENDA]
     i = order.index(phase)
     lit = ''.join('<span class="%s"><b>%d</b>%s</span>' % ('on' if k == phase else ('done' if order.index(k) < i else ''), n, esc(t)) for n, (k, t) in enumerate(AGENDA, 1))
@@ -1063,7 +1063,7 @@ def build_day_ed(deck, di):
         # ---------- IR-64 (Dec 11, 2026): teacher-led additions for the -ed kit ----------
         elif name == 'agenda':
             ag = D['agenda']
-            cells = ''.join('<div class="ag ag-%s"><i class="num2">%d</i><b>%s</b><span>%s</span></div>' % (k, n, esc(t), esc(ag[k])) for n, (k, t) in enumerate(AGENDA, 1))
+            cells = ''.join('<div class="ag ag-%s"><i class="num2">%d</i><b>%s</b><span>%s</span></div>' % (k, n, esc(SPARKN[k]), esc(ag[k])) for n, (k, t) in enumerate(AGENDA, 1))
             add(frame(L, day, 'S', '<div class="agenda">%s</div><div class="say">Watch the strip at the bottom. It shows where we are.</div>' % cells, cue='eyes', title="Today's map"),
                 ('Agenda. Say: "Here is our map for today. First we warm up with sounds we know. Then I teach you something new. Then we practice together. Then it is your turn. We finish with a song and a sticker." '
                  'Point to each box as you say it. Kids: eyes on the map, then say the five steps with you while you point. '

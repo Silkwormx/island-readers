@@ -3034,7 +3034,7 @@
       if (fullBtn._sync) document.removeEventListener('fullscreenchange', fullBtn._sync);
       if (fsExit._sync) document.removeEventListener('fullscreenchange', fsExit._sync);
     };
-    const slideRoot = /^u[12345789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/' }[sound];
+    const slideRoot = /^u[12345789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/', u111: 'materials/unit11/slides/u111/', u112: 'materials/unit11/slides/u112/', u121: 'materials/unit12/slides/u121/', u122: 'materials/unit12/slides/u122/', u123: 'materials/unit12/slides/u123/' }[sound];
     fetch(slideRoot ? slideRoot + 'manifest.json' : 'teachers/' + sound + '/slides.json').then((r) => r.json()).then((man) => {
       slides = (man.slides || []).map((name) => (slideRoot && name.indexOf('/') < 0) ? slideRoot + name : name);
       extras = (man.extras && typeof man.extras === 'object') ? man.extras : {};
@@ -3456,7 +3456,7 @@
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/find')) findScreen();
-    else if ((m = /^#\/teachers\/slides\/(u101|u102)$/.exec(hash))) slidesViewer(m[1]); /* Unit 10 SPARK kit decks (reveals, notes, timer) */
+    else if ((m = /^#\/teachers\/slides\/(u101|u102|u111|u112|u121|u122|u123)$/.exec(hash))) slidesViewer(m[1]); /* Units 10 to 12 use the same player as every other deck (IR-81) */
     else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
     else if ((m = /^#\/teachers\/slides\/(ng|nk|u5|tricky|u61|u62|u63|u11|u12|u13|u14|u21|u22|u23|u24|u31|u32|u41|u42|u51|u53|u71|u72|u73|u81|u82|u83|u91|u92|u93|u94)$/.exec(hash))) slidesViewer(m[1]);
     else if (hash.startsWith('#/teachers')) { if (IR._slideCleanup) { IR._slideCleanup(); IR._slideCleanup = null; } teachersScreen(); }
