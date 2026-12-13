@@ -73,7 +73,7 @@ test('home remembers the last unit, and the header has Jump to unit', () => {
   assert.match(head, /function lastHomeUnit/);
   assert.match(head, /function setupHomeScroll/);
   assert.match(home, /Jump to unit/);
-  assert.match(home, /Teacher Materials/);
+  assert.match(home, /Materials\\n& Settings/);
   assert.match(home, /home-corner/);
   assert.match(home, /homejump-btn/);
   assert.match(home, /setupHomeScroll\(scr, grid, banner, jumpBtn\)/);

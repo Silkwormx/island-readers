@@ -566,3 +566,10 @@
 @media (min-width:600px) and (max-width:999px){
   .screen.skyhome .homeside .sbnest-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
 }
+
+/* IR-82b: slightly wider Materials and Settings button on phones so "& Settings" stays on one line */
+@media (max-width:700px){
+  .screen.skyhome .home-corner{grid-template-columns:3.45rem 4.3rem}
+  .screen.skyhome .home-corner > .grownwrap,
+  .screen.skyhome.ledges .mwrap > .hbanner .home-corner > .grownwrap{width:4.3rem!important;min-width:4.3rem!important;max-width:4.3rem!important}
+}

@@ -256,7 +256,7 @@
     const label = opts && opts.label;
     const short = opts && opts.short;
     const lines = label ? String(label).split('\n') : [];
-    const plain = label ? String(label).replace(/\n/g, ' ') : 'Parent and Teacher Materials';
+    const plain = label ? String(label).replace(/\n/g, ' ').replace(/&/g, 'and') : 'Materials and Settings';
     const aria = (opts && opts.ariaLabel) || (plain + '. Press and hold to open.');
     let lab = null;
     if (short && label) {
@@ -347,11 +347,9 @@
     const S = IR.S();
     const calm = h('input', { type: 'checkbox', id: 'opt-calm' }); calm.checked = !!S.settings.calm;
     calm.addEventListener('change', () => { S.settings.calm = calm.checked; IR.save(); IR.applySettings(); });
-    const open = h('input', { type: 'checkbox', id: 'opt-open' }); open.checked = !!S.settings.openAll;
-    open.addEventListener('change', () => { S.settings.openAll = open.checked; IR.save(); });
     const timerOff = h('input', { type: 'checkbox', id: 'opt-sort-timer' }); timerOff.checked = !!S.settings.sortTimerOff;
     timerOff.addEventListener('change', () => { S.settings.sortTimerOff = timerOff.checked; IR.save(); });
-    const kidsBtn = h('button', { class: 'btn small', type: 'button' }, 'Student progress');
+    const kidsBtn = h('button', { class: 'btn small', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
     const reset = h('button', { class: 'btn small warn', type: 'button' }, 'Reset this child');
     reset.addEventListener('click', () => {
@@ -360,20 +358,17 @@
     });
     const inst = h('button', { class: 'btn small', type: 'button' }, 'Install on this device');
     inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
-    const hearNg = h('button', { class: 'btn small', type: 'button', hidden: true }, icon('speaker'), 'Play the recorded ng sound');
-    hearNg.addEventListener('click', () => IR.playPhoneme('ng')); IR.hasPhoneme('ng').then((ok) => { if (ok) hearNg.hidden = false; });
-    const sc = S.check;
+    const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
+    if (chestChecks) chestChecks.className = 'guchests';
     openModal(h('div', { class: 'grown' },
-      h('h2', null, 'Parent and Teacher Materials'),
-      h('a', { class: 'btn big primary tmbtn', href: '#/teachers', onclick: () => { modalRoot.innerHTML = ''; } }, 'Teacher materials'),
-      h('p', null, 'This is an early version of Island Readers. Unit 4 (ng and nk) is open now, and more units are on the way. Progress is saved only on this device. Nothing is sent anywhere.'),
-      h('p', null, 'Check best score: ' + (sc.best == null ? 'not taken yet' : sc.best + ' of 10') + (sc.attempts ? ' (' + sc.attempts + ' tries)' : '') + '.'),
-      h('label', { class: 'opt' }, calm, ' Calm motion (fish hold still, no wiggles)'),
-      h('label', { class: 'opt' }, open, ' Open every lesson and the check (for testing)'),
-      h('label', { class: 'opt' }, timerOff, ' Turn off the sorting timer'),
-      h('div', { class: 'row' }, kidsBtn, hearNg, inst, reset),
-      IR.chest && IR.chest.checklist ? IR.chest.checklist() : null,
-      h('p', { class: 'small' }, 'The app cannot listen to a child read. Reading aloud stays with a grown-up. Check the isolated ng sound by ear before sharing.')));
+      h('h2', null, 'Materials and Settings'),
+      h('a', { class: 'btn big primary tmbtn', href: '#/teachers', onclick: () => { modalRoot.innerHTML = ''; } }, 'Teacher Materials'),
+      h('p', { class: 'gunote' }, 'Units 1 to 12 and Foundations are open. Progress is saved only on this device. Nothing is sent anywhere.'),
+      h('h3', { class: 'guhead' }, 'Settings'),
+      h('label', { class: 'opt guset' }, calm, h('span', { class: 'gutext' }, h('span', { class: 'guname' }, 'Less movement on screen'), h('span', { class: 'guhelp' }, 'Stops bouncing and swimming animations for kids who get distracted by movement.'))),
+      h('label', { class: 'opt guset' }, timerOff, h('span', { class: 'gutext' }, h('span', { class: 'guname' }, 'No timer in sorting games'), h('span', { class: 'guhelp' }, 'Lets kids sort words at their own pace.'))),
+      h('div', { class: 'row gurow' }, kidsBtn, inst, reset),
+      chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null));
   }
 
 
@@ -1008,7 +1003,7 @@
     }, icon('map'), h('span', { class: 'homejump-lab' },
       h('span', { class: 'homejump-l1' }, 'Jump to'),
       h('span', { class: 'homejump-l2' }, 'unit')));
-    const teacherBtn = IR.ui.gearButton({ label: 'Teacher\nMaterials', ariaLabel: 'Teacher Materials' });
+    const teacherBtn = IR.ui.gearButton({ label: 'Materials\n& Settings', ariaLabel: 'Materials and Settings. Press and hold to open.' });
     const corner = h('div', { class: 'home-corner' }, jumpBtn, teacherBtn);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
@@ -2651,7 +2646,7 @@
       h('div', { class: 'tmgrid' }, ...unit.sounds.map(lessonCard))));
     app.append(h('div', { class: 'screen tmscreen' }, h('div', { class: 'tmwrap' },
       h('div', { class: 'abtop' }, pageNav('#/home')),
-      h('h1', null, 'Parent and Teacher Materials'),
+      h('h1', null, 'Teacher Materials'),
       h('p', { class: 'tmlead' }, 'In course order. Slideshow opens the deck. Printables opens the files.'),
       ...sections)));
     Snd.hideFallback();

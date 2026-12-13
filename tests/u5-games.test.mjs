@@ -59,7 +59,7 @@ test('the games are inside both Unit 5 lessons and filed under their skills', ()
   const screens = fs.readFileSync(new URL('../js/screens.js', import.meta.url), 'utf8');
   assert.match(u5, /IR\.u5Games\.sort\(ctx, KEY\)/);
   assert.match(u5, /IR\.u5Games\.spell\(ctx, KEY\)/);
-  assert.match(screens, /Turn off the sorting timer/);
+  assert.match(screens, /No timer in sorting games/);
   const IR = loadSkills();
   const skills = IR.collectSkills({
     u5: [

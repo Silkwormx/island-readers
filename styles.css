@@ -4558,3 +4558,22 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 
 /* IR-81 fix: keep the Foundations slide counter apart from the title */
 .fs-slideview .fs-slidetop .fs-slidecount{margin-left:auto;padding-left:.8rem}
+
+/* IR-82: Grown-ups pop-up (Teacher Materials + settings) */
+.modal:has(.grown){max-width:34rem}
+.grown h2{margin:.1rem 0 .6rem}
+.grown .tmbtn{display:flex;justify-content:center;width:100%;margin:.2rem 0 .7rem;box-sizing:border-box}
+.grown .gunote{margin:0 0 .9rem;font-size:.95rem;line-height:1.4;color:var(--ink2)}
+.grown .guhead{margin:.2rem 0 .4rem;font-size:1.15rem;padding-bottom:.25rem;border-bottom:2px solid var(--line)}
+.grown .guset{align-items:flex-start;gap:.7rem;margin:.55rem 0;cursor:pointer}
+.grown .guset input{flex:none;margin-top:.15rem}
+.grown .gutext{display:flex;flex-direction:column;gap:.1rem}
+.grown .guname{font-weight:700;line-height:1.25}
+.grown .guhelp{font-weight:400;font-size:.92rem;line-height:1.35;color:var(--ink2)}
+.grown .gurow{gap:.5rem;margin:.9rem 0 .4rem;flex-wrap:wrap}
+.grown .gucheck{margin-top:.9rem}
+.grown .guchests .rdcheck{margin:.5rem 0;border-width:1px}
+@media (max-width:480px){.modal:has(.grown){padding:1.1rem 1rem}.grown .gurow .btn{flex:1 1 auto}}
+.hbanner .grownlab, .grownlab{white-space:nowrap}
+/* IR-82b: two-line "Materials / & Settings" label */
+.skyhome.ledges .grownwrap .grownlab,.hbanner .grownlab{white-space:normal}
