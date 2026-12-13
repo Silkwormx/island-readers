@@ -4523,3 +4523,22 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 }
 .ir-wordbox.is-on{background:#FFF3C4;border-color:#C95A10;box-shadow:0 0 0 3px #F4B63F}
 .screen.u11trail{max-height:100dvh;max-height:100svh}
+
+/* IR-75: slideshow back button (Unit 6 spot, top left) and full-screen controls. */
+.slide-top .slide-fullbtn{margin-left:auto}
+.slide-top .slide-notesbtn{margin-left:.25rem}
+.slide-fsexit{flex:none;margin-left:.25rem;z-index:60;display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.2rem .85rem;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.62);color:#fff;font:700 .95rem Andika,sans-serif;cursor:pointer}
+.slide-fsexit[hidden]{display:none}
+.slidescreen:fullscreen .slide-fullbtn,.fs-slideview:fullscreen .slide-fullbtn{display:none}
+.slide-fsexit:hover,.slide-fsexit:focus-visible{background:rgba(232,115,28,.92);border-color:#fff}
+.fs-slideview{position:relative}
+.fs-slideview .slide-fullbtn{margin-left:.25rem;border-color:#5c5648;color:#2b2540;background:#fff}
+.fs-slideview .slide-fullbtn[aria-pressed="true"]{background:#F2C21B}
+/* IR-75: phones. The longer "Back to Unit N" pill leaves the title no room, so the title moves to its own line. */
+@media (max-width:700px){
+  .slidescreen .slide-top{flex-wrap:wrap;row-gap:.3rem;column-gap:.5rem}
+  .slidescreen .slide-top .slide-title{order:5;flex:1 1 auto;text-align:center;font-size:1rem}
+  .slidescreen .slide-top .slide-count{order:6;flex:none;margin-left:auto;white-space:nowrap;min-width:0}
+}
+@media (max-width:700px){.fs-slideview .slide-fullbtn{order:3}.fs-slideview .uA-top .slide-fsexit{order:3}.fs-slideview .fs-slidehead{order:2;flex:1 1 5rem}}
+@media (max-width:700px){.fs-slideview .slide-fullbtn{margin-left:auto}.fs-slideview .uA-top .slide-fsexit{margin-left:auto}}

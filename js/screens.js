@@ -2788,11 +2788,65 @@
       { label: 'Day 3', start: 41, end: 67 }
     ]
   };
+  /* IR-75: one clean back button, top left of every slideshow, in place of Home.
+     It always returns to that unit's home page (or the Foundations page). */
+  function slideBackTarget(sound) {
+    if (sound === 'ng' || sound === 'nk') return { href: '#/u4', label: 'Back to Unit 4' };
+    if (sound === 'u5' || sound === 'tricky') return { href: '#/u5', label: 'Back to Unit 5' };
+    if (sound === 'foundation') return { href: '#/foundation', label: 'Back to Foundations' };
+    const m = /^u(\d+)\d$/.exec(sound || '');
+    const n = m ? Number(m[1]) : 0;
+    if (!n) return { href: '#/foundation', label: 'Back to Foundations' };
+    return { href: '#/u' + n, label: 'Back to Unit ' + n };
+  }
+  function slideExit(sound) {
+    /* Same orange pill as the Unit 6 Back button (the .pagenav wrapper carries that style). */
+    return h('div', { class: 'pagenav' }, backButton(slideBackTarget(sound).href, slideBackTarget(sound).label));
+  }
+  /* IR-75: in full-screen mode, a small pill in the top right corner leaves full screen without a keyboard.
+     It only shows while the slideshow is full screen. */
+  function slideFsExit(getRoot) {
+    const b = h('button', { class: 'slide-fsexit', type: 'button', 'aria-label': 'Exit full screen', hidden: '' },
+      h('span', { 'aria-hidden': 'true' }, '\u2715'), h('span', null, 'Exit full screen'));
+    b.addEventListener('click', () => {
+      if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    });
+    const sync = () => { b.hidden = document.fullscreenElement !== getRoot(); };
+    document.addEventListener('fullscreenchange', sync);
+    b._sync = sync;
+    return b;
+  }
+  /* Full screen toggle in the top bar, styled like the Notes button to fit the Unit 6 look. */
+  function slideFullButton(getRoot) {
+    const b = h('button', { class: 'btn slide-notesbtn slide-fullbtn', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Full screen' }, 'Full');
+    const supported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (!supported) b.hidden = true;
+    b.addEventListener('click', () => {
+      const root = getRoot();
+      const on = document.fullscreenElement === root;
+      let p = null;
+      try { p = on ? document.exitFullscreen() : (root.requestFullscreen ? root.requestFullscreen() : null); } catch (e) {}
+      if (p && p.catch) p.catch(() => {});
+    });
+    const sync = () => {
+      const on = document.fullscreenElement === getRoot();
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    };
+    document.addEventListener('fullscreenchange', sync);
+    b._sync = sync;
+    return b;
+  }
+  IR.slideExit = slideExit;
+  IR.slideBackTarget = slideBackTarget;
+  IR.slideFsExit = slideFsExit;
+  IR.slideFullButton = slideFullButton;
+
   /* In-app week-deck slideshow for smartboard (ng / nk / unit 5). Keeps PPTX download on the teachers page. */
   function slidesViewer(sound) {
     IR.newScreen();
-    const calm = /^u[123789]\d$/.test(sound) || /^u10[12]$/.test(sound);
-    const root = h('div', { class: 'screen slidescreen' + (calm ? ' slidecalm' : ''), tabindex: '0', 'data-sound': sound });
+    /* IR-75: every kit deck uses the Unit 6 layout (top bar, side arrows, no bottom bar). */
+    const root = h('div', { class: 'screen slidescreen', tabindex: '0', 'data-sound': sound });
     const stage = h('div', { class: 'slide-stage' });
     const img = h('img', { class: 'slide-img', alt: sound + ' week slide' });
     const videoBox = h('div', { class: 'slide-video', hidden: '' });
@@ -2808,44 +2862,27 @@
     const prev = h('button', { class: 'slide-nav slide-prev', type: 'button', 'aria-label': 'Previous slide' }, '\u25C0');
     const next = h('button', { class: 'slide-nav slide-next', type: 'button', 'aria-label': 'Next slide' }, '\u25B6');
     const jumps = h('div', { class: 'fs-dayjumps slide-days' });
+    const fullBtn = slideFullButton(() => root);
+    const fsExit = slideFsExit(() => root);
     const top = h('div', { class: 'slide-top' },
-      calm ? null : pageNav('#/teachers'),
+      slideExit(sound),
       h('h1', { class: 'slide-title' }, sound + ' week slides'),
       notesBtn,
+      /* Unit 1 full-screen option, styled like the Notes button. */
+      fullBtn,
       counter);
-    if (!calm) stage.append(prev, next);
+    stage.append(prev, next);
     stage.append(img, reveal, videoBox, tools);
+    top.append(fsExit); /* IR-75: exit-full-screen pill sits in the top bar, only while full screen */
     root.append(top, jumps, stage, notesBox);
-    let fullBtn = null;
-    if (calm) {
-      const home = h('button', { class: 'btn big ir-btn', type: 'button', 'aria-label': 'Home' }, icon('home'), 'Home');
-      home.addEventListener('click', () => { Snd.stop(); location.hash = '#/home'; });
-      const back = h('button', { class: 'btn big ir-btn slide-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
-      const forward = h('button', { class: 'btn big ir-btn slide-forward', type: 'button', 'aria-label': 'Forward' }, 'Next', icon('next'));
-      fullBtn = h('button', { class: 'btn big ir-btn slide-full', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Full screen' }, 'Full');
-      back.addEventListener('click', () => { if (i > 0) go(-1); else location.hash = '#/teachers'; });
-      forward.addEventListener('click', () => go(1));
-      fullBtn.addEventListener('click', () => {
-        const on = document.fullscreenElement === root;
-        const p = on ? document.exitFullscreen() : root.requestFullscreen();
-        if (p && p.catch) p.catch(() => {});
-      });
-      root._onFs = () => {
-        const on = document.fullscreenElement === root;
-        fullBtn.textContent = on ? 'Exit' : 'Full';
-        fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
-      };
-      document.addEventListener('fullscreenchange', root._onFs);
-      root.append(h('div', { class: 'lesson-nav ir-controls slide-controls' }, home, back, forward, fullBtn));
-      let startX = 0; let startY = 0;
-      stage.addEventListener('pointerdown', (e) => { startX = e.clientX; startY = e.clientY; });
-      stage.addEventListener('pointerup', (e) => {
-        const dx = e.clientX - startX; const dy = e.clientY - startY;
-        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-        go(dx < 0 ? 1 : -1);
-      });
-    }
+    /* Swipe left or right to change slides (kept from the old bottom-bar player). */
+    let startX = 0; let startY = 0;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; startY = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX; const dy = e.clientY - startY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      go(dx < 0 ? 1 : -1);
+    });
     app.append(root);
     let slides = []; let days = []; let i = 0; let keyHandler = null;
     let videoStop = null;
@@ -2957,7 +2994,7 @@
       if (spec && slides[i] === spec.file) showVideo(spec);
       else { clearVideo(); img.src = slides[i]; }
       paintExtras();
-      counter.textContent = calm ? ((i + 1) + ' of ' + slides.length) : ((i + 1) + ' / ' + slides.length);
+      counter.textContent = (i + 1) + ' / ' + slides.length;
       prev.disabled = i <= 0; next.disabled = i >= slides.length - 1;
       const backBtn = root.querySelector('.slide-back');
       const fwdBtn = root.querySelector('.slide-forward');
@@ -2984,7 +3021,7 @@
       else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
       else if (e.key === 'Home') { e.preventDefault(); i = 0; show(); }
       else if (e.key === 'End') { e.preventDefault(); i = slides.length - 1; show(); }
-      else if (e.key === 'Escape') { location.hash = '#/teachers'; }
+      else if (e.key === 'Escape' && !document.fullscreenElement) { location.hash = slideBackTarget(sound).href; }
       else if ((e.key === 'n' || e.key === 'N') && slideExtra() && slideExtra().notes) { e.preventDefault(); setNotes(!notesOn); }
     };
     window.addEventListener('keydown', keyHandler);
@@ -2994,6 +3031,8 @@
       window.removeEventListener('resize', placeTools);
       window.removeEventListener('keydown', keyHandler);
       if (root._onFs) document.removeEventListener('fullscreenchange', root._onFs);
+      if (fullBtn._sync) document.removeEventListener('fullscreenchange', fullBtn._sync);
+      if (fsExit._sync) document.removeEventListener('fullscreenchange', fsExit._sync);
     };
     const slideRoot = /^u[12345789]\d$/.test(sound) ? 'materials/unit' + sound.charAt(1) + '/slides/' + sound + '/' : { u61: 'materials/unit6/slides/u61/', u62: 'materials/unit6/slides/u62/', u63: 'materials/unit6/slides/u63/', u101: 'materials/unit10/slides/u101/', u102: 'materials/unit10/slides/u102/' }[sound];
     fetch(slideRoot ? slideRoot + 'manifest.json' : 'teachers/' + sound + '/slides.json').then((r) => r.json()).then((man) => {
