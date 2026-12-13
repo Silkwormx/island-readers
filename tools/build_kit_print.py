@@ -96,6 +96,16 @@ def which_label(c): return ('%s part%s' % (c, '' if c == '1' else 's')) if c.isd
 # Existing pictures that do not show their word clearly enough for a child working alone (kept out of picture items).
 UNCLEAR_PICS = {'sat', 'at', 'sip', 'glad', 'grin', 'smell', 'brim', 'prop', 'snap', 'blot', 'plan', 'chin', 'trip', 'flip'}
 
+# The "no" line on the Day 3 yes/no page. It must be false about THIS story (Dec 14, 2026 fix: the old "no" line was often a true
+# paraphrase of the story, so a child who read it right was marked wrong). Each one changes one detail of the story.
+YESNO_FALSE = {
+    'u12': 'Dad is mad.', 'u14': 'The bell fell on the pup.', 'u22': 'A frog ran up from the mud.', 'u24': 'Zip and Frill land on a hill.',
+    'u42': 'A king hops out of the trunk.', 'u51': 'The bell is on the sand.', 'u53': 'Frill spots a snake in the bell.',
+    'u63': 'The stick is lifting the bell.', 'u73': 'The jet lands in a pond.', 'u82': 'Plop! The fudge lands on a rock.',
+    'u92': 'Zip and Frill ran to a barn.', 'u93': 'Fern sent Frill a hat.', 'u94': 'A small bird sat on a rock.',
+    'u101': 'Zip has a pink chair.', 'u102': 'A bear is near the dock.',
+}
+
 def make_kit(key):
     L, LD, P = setup(key); CF = L['CF']; U = L['_U']
     rnd = random.Random(key)
@@ -111,7 +121,7 @@ def make_kit(key):
     builds = LD['build']
     whichs = [(it['word'], [which_label(c) for c in ((LD.get('whichItems') or {}).get(it['word']) or LD['whichChoices'])], which_label(it['part'])) for it in LD['which']]
     st = LD['story']; stext = [p['text'] for p in st]
-    others = [s['text'] for s in LD['sentences'] if s['text'] not in stext] + list(LD.get('sillyNo') or []) + ([CF['noSent']] if CF.get('noSent') else [])
+    others = ([YESNO_FALSE[key]] if YESNO_FALSE.get(key) else []) + [s['text'] for s in LD['sentences'] if s['text'] not in stext] + list(LD.get('sillyNo') or []) + ([CF['noSent']] if CF.get('noSent') else [])
     S0 = bkd.day_sents(LD, 0)
     sh = sorted(range(len(stext)), key=lambda i: len(stext[i]))[:4]
     def cyc(lst, i): return lst[i % len(lst)]
@@ -321,7 +331,9 @@ def build(key, nxt):
     if ck.bad: raise SystemExit('Not decodable yet or dashes:\n  ' + '\n  '.join(sorted(set(ck.bad))))
     out = os.path.join(ROOT, U['out']); n = LD['n']
     res = {}
+    only = os.environ.get('IR_ONLY_PRACTICE')   # IR_ONLY_PRACTICE=1 rebuilds just the practice PDF and leaves the other two PDFs untouched
     for kind, pg in (('Independent_Practice', practice), ('Assessments', tests), ('Teacher_Guide', gp)):
+        if only and kind != 'Independent_Practice': continue
         f = os.path.join(out, 'Lesson%s_%s.pdf' % (n, kind)); render_pdf(pg, f); res[kind] = f
     return res
 
