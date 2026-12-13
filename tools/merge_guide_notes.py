@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Combine the Teacher Guide (lesson plan) and the thumbnail Teacher Notes into one PDF per lesson (Dec 12, 2026, Justine).
+"""SUPERSEDED (Dec 13, 2026): tools/build_guide_from_slides.py now builds the whole Teacher Guide (one plan page + the slideshow with its notes).
+Combine the Teacher Guide (lesson plan) and the thumbnail Teacher Notes into one PDF per lesson (Dec 12, 2026, Justine).
   python3 tools/merge_guide_notes.py
 For every materials/unitN/Lesson*_Teacher_Guide.pdf that has a matching *_Teacher_Notes.pdf:
 the guide pages come first, then the notes pages, written to the Teacher_Guide.pdf path.

@@ -1,0 +1,511 @@
+{
+ "1.1": {
+  "lesson": "1.1",
+  "name": "Short a",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter a says /a/, like apple. Open wide and say /a/. In a word with one vowel and a consonant after it, a is short.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "I"
+  ],
+  "heart_kind": "new",
+  "story": "I Am Sam",
+  "days": [
+   "Short a",
+   "Build and chain",
+   "Mix and read"
+  ]
+ },
+ "1.2": {
+  "lesson": "1.2",
+  "name": "Short i and o",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter i says /i/, like igloo. The letter o says /o/, like octopus. Look at the vowel in the middle to know the sound.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "the"
+  ],
+  "heart_kind": "new",
+  "story": "Dad on the Cot",
+  "days": [
+   "Short i",
+   "Short o",
+   "Mix a, i, o"
+  ]
+ },
+ "1.3": {
+  "lesson": "1.3",
+  "name": "Short u and e",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter u says /u/, like up. The letter e says /e/, like egg. Now we know all five short vowels: a, e, i, o, u.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "to"
+  ],
+  "heart_kind": "new",
+  "story": "Fun in the Sun",
+  "days": [
+   "Short u",
+   "Short e",
+   "All five vowels"
+  ]
+ },
+ "1.4": {
+  "lesson": "1.4",
+  "name": "Floss",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "After one short vowel, f, l, s and z at the end are doubled: puff, bell, kiss, buzz. Two letters, one sound.",
+  "read_steps": "Is there one short vowel?; Does it end in f, l, s or z? Then the end letter is doubled; Read the double letters as one sound.",
+  "hearts": [
+   "what"
+  ],
+  "heart_kind": "new",
+  "story": "The Bell on the Hill",
+  "days": [
+   "ll and ss",
+   "ff and zz",
+   "Floss or not?"
+  ]
+ },
+ "2.1": {
+  "lesson": "2.1",
+  "name": "l-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an l-blend two consonants sit side by side at the start, and we say both sounds fast: c and l make /kl/, like clap.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "we"
+  ],
+  "heart_kind": "new",
+  "story": "The Flag on the Cliff",
+  "days": [
+   "cl, fl, sl",
+   "bl, gl, pl",
+   "Mix l-blends"
+  ]
+ },
+ "2.2": {
+  "lesson": "2.2",
+  "name": "r-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an r-blend a consonant and r sit side by side at the start, and we say both sounds fast: c and r make /kr/, like crab.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "from"
+  ],
+  "heart_kind": "new",
+  "story": "The Crab and the Drum",
+  "days": [
+   "cr, dr, gr, tr",
+   "br, fr, pr",
+   "Mix r-blends"
+  ]
+ },
+ "2.3": {
+  "lesson": "2.3",
+  "name": "s-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an s-blend s comes first, then another consonant, and we say both sounds fast: s and t make /st/, like stop.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "do"
+  ],
+  "heart_kind": "new",
+  "story": "Stop, Zip!",
+  "days": [
+   "st, sp, sn",
+   "sk, sm, sw",
+   "Mix s-blends"
+  ]
+ },
+ "2.4": {
+  "lesson": "2.4",
+  "name": "Ending blends",
+  "unit": "Unit 2 Blends",
+  "goal": "An ending blend is two consonants at the end of a word, and we say both sounds: n and d make /nd/, like hand.",
+  "read_steps": "Find the blend at the end; Read the start, then add the end blend; Blend the whole word.",
+  "hearts": [
+   "they"
+  ],
+  "heart_kind": "new",
+  "story": "The Raft Trip",
+  "days": [
+   "nd, nt, mp",
+   "st, sk",
+   "lt, ft, and blends at both ends"
+  ]
+ },
+ "3.1": {
+  "lesson": "3.1",
+  "name": "sh, ch, th",
+  "unit": "Unit 3 Digraphs",
+  "goal": "Two letters can make one new sound: s and h say /sh/, c and h say /ch/, t and h say /th/. Two letters, one sound.",
+  "read_steps": "Find the two letters that make one sound; Say that one sound; Blend the whole word.",
+  "hearts": [
+   "want"
+  ],
+  "heart_kind": "new",
+  "story": "The Fish and the Chips",
+  "days": [
+   "sh",
+   "ch",
+   "th"
+  ]
+ },
+ "3.2": {
+  "lesson": "3.2",
+  "name": "ck and wh",
+  "unit": "Unit 3 Digraphs",
+  "goal": "c and k together say /k/ at the end of a short word, right after a short vowel: duck, sock. w and h together say /w/ at the start: when, whip.",
+  "read_steps": "Find the two letters that make one sound; Say that one sound; Blend the whole word.",
+  "hearts": [
+   "who"
+  ],
+  "heart_kind": "new",
+  "story": "The Duck and the Sock",
+  "days": [
+   "ck at the end",
+   "wh at the start",
+   "Mix ck, wh, sh, ch, th"
+  ]
+ },
+ "4.1": {
+  "lesson": "4.1",
+  "name": "ng",
+  "unit": "Unit 4 Glued Sounds",
+  "goal": "n and g are glued together. They make one sound, like at the end of king. Read the glued chunk as one: ang, ing, ong, ung.",
+  "read_steps": "Find the glued sound (ang, ing, ong, ung); Say it as one chunk; Add the first sound and read the word.",
+  "hearts": [
+   "orange"
+  ],
+  "heart_kind": "new",
+  "story": "The Twigs in the Bell",
+  "days": [
+   "ang and ing",
+   "ong and ung",
+   "Mix and read"
+  ]
+ },
+ "4.2": {
+  "lesson": "4.2",
+  "name": "nk",
+  "unit": "Unit 4 Glued Sounds",
+  "goal": "n and k are glued together. Hum the n, then pop the k: ank, ink, onk, unk. Read the glued chunk as one.",
+  "read_steps": "Find the glued sound (ank, ink, onk, unk); Hum the n, then pop the k; Add the first sound and read the word.",
+  "hearts": [
+   "says"
+  ],
+  "heart_kind": "new",
+  "story": "The Skunk in the Trunk",
+  "days": [
+   "ank and ink",
+   "onk and unk",
+   "Mix ng and nk"
+  ]
+ },
+ "5.1": {
+  "lesson": "5.1",
+  "name": "Silent e",
+  "unit": "Unit 5 Silent e",
+  "goal": "An e at the end of a word is silent, but it makes the vowel before it say its name: cap, cape. kit, kite. hop, hope. cub, cube.",
+  "read_steps": "Look at the end: vowel, consonant, e; The e is silent; it makes the vowel say its name; Read the word with the long vowel.",
+  "hearts": [
+   "said",
+   "orange"
+  ],
+  "heart_kind": "review",
+  "story": "The Cut Rope",
+  "days": [
+   "a_e and i_e",
+   "o_e, u_e and e_e",
+   "Short or long? e or no e"
+  ]
+ },
+ "5.2": {
+  "lesson": "5.2",
+  "name": "tricky silent e",
+  "unit": "Unit 5 Silent e",
+  "goal": "English words do not end in v, so we add a silent e: have, give, live. In come, some, done and love, the o says /u/ and the e is silent.",
+  "read_steps": "Look at the end: v e; No word ends in v, so the e is silent; In come, some, done and love, o says /u/.",
+  "hearts": [
+   "come",
+   "some",
+   "done"
+  ],
+  "heart_kind": "new",
+  "story": "The Dove in the Bell",
+  "days": [
+   "have, give, live",
+   "come, some, done, love",
+   "Mix tricky e words"
+  ]
+ },
+ "6.1": {
+  "lesson": "6.1",
+  "name": "-s and -es",
+  "unit": "Unit 6 Endings",
+  "goal": "Add s to most words: cat, cats. After s, x, sh, ch or z, add e s: box, boxes. The e s adds a beat.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "from",
+   "are"
+  ],
+  "heart_kind": "new",
+  "story": "The Lunch Crabs",
+  "days": [
+   "-s",
+   "-es",
+   "Mix -s and -es"
+  ]
+ },
+ "6.2": {
+  "lesson": "6.2",
+  "name": "the -ed ending",
+  "unit": "Unit 6 Endings",
+  "goal": "The ending -ed can sound like /ed/, /d/ or /t/, but we always write it the same way: e d.",
+  "read_steps": "Cover the ending. Read the base word. Add e d and read the whole word.",
+  "hearts": [
+   "for"
+  ],
+  "heart_kind": "new",
+  "story": "",
+  "days": [
+   "/ed/ and /d/",
+   "/t/ and sorting all three",
+   "All three sounds, spelling and reading"
+  ]
+ },
+ "6.3": {
+  "lesson": "6.3",
+  "name": "-ing",
+  "unit": "Unit 6 Endings",
+  "goal": "Add i n g to a base word: jump, jumping. The base word stays the same. Read the base word, then add /ing/.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "said",
+   "orange"
+  ],
+  "heart_kind": "new",
+  "story": "The Stick by the Bell",
+  "days": [
+   "-ing",
+   "Base word + ing",
+   "Mix -s, -ed and -ing"
+  ]
+ },
+ "7.1": {
+  "lesson": "7.1",
+  "name": "Compound words",
+  "unit": "Unit 7 Syllables",
+  "goal": "Two small words can make one big word. Read each small word, then say it fast.",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "one",
+   "two"
+  ],
+  "heart_kind": "new",
+  "story": "The Sunset Sandbox",
+  "days": [
+   "Two small words, one big word",
+   "Clap the parts",
+   "Mix and read"
+  ]
+ },
+ "7.2": {
+  "lesson": "7.2",
+  "name": "Two closed syllables",
+  "unit": "Unit 7 Syllables",
+  "goal": "A closed syllable ends with a consonant, so the vowel is short. Split between the two middle consonants.",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "come",
+   "some"
+  ],
+  "heart_kind": "new",
+  "story": "The Muffin Job",
+  "days": [
+   "Split between two consonants",
+   "Same middle letters",
+   "Mix and read"
+  ]
+ },
+ "7.3": {
+  "lesson": "7.3",
+  "name": "Open and closed",
+  "unit": "Unit 7 Syllables",
+  "goal": "Open: the part ends with a vowel, so the vowel says its name (go). Closed: a consonant shuts the door, so the vowel is short (got).",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "many",
+   "any"
+  ],
+  "heart_kind": "new",
+  "story": "Bo the Robot",
+  "days": [
+   "Open, like go",
+   "Open, then closed",
+   "Open or closed?"
+  ]
+ },
+ "8.1": {
+  "lesson": "8.1",
+  "name": "tch",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "After a short vowel, the /ch/ sound at the end is spelled t c h. Three letters, one sound.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "could",
+   "would"
+  ],
+  "heart_kind": "new",
+  "story": "The Itch",
+  "days": [
+   "-atch and -itch",
+   "-etch, -otch, -utch",
+   "tch or ch?"
+  ]
+ },
+ "8.2": {
+  "lesson": "8.2",
+  "name": "dge",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "should",
+   "were"
+  ],
+  "heart_kind": "new",
+  "story": "Fudge on the Ledge",
+  "days": [
+   "-adge, -edge, -idge",
+   "-odge, -udge",
+   "tch or dge?"
+  ]
+ },
+ "8.3": {
+  "lesson": "8.3",
+  "name": "-ild, -old, -ind, -olt, ost",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "In these word families the vowel says its name: o in old, olt, ost; i in ild, ind. They break the closed rule.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "there",
+   "their"
+  ],
+  "heart_kind": "new",
+  "story": "The Gold Colt",
+  "days": [
+   "-old, -olt, -ost",
+   "-ild, -ind",
+   "Mix and read"
+  ]
+ },
+ "9.1": {
+  "lesson": "9.1",
+  "name": "ar",
+  "unit": "Unit 9 Bossy R",
+  "goal": "Bossy r changes the vowel. a and r together make one sound, the sound in car.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "four",
+   "your"
+  ],
+  "heart_kind": "new",
+  "story": "A Jar of Stars",
+  "days": [
+   "ar at the end",
+   "ar in the middle",
+   "ar or short a?"
+  ]
+ },
+ "9.2": {
+  "lesson": "9.2",
+  "name": "or, ore",
+  "unit": "Unit 9 Bossy R",
+  "goal": "o and r together make the sound in corn. At the end of a word, it is often o r e, and the e is silent.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "does",
+   "done"
+  ],
+  "heart_kind": "new",
+  "story": "The Storm at the Shore",
+  "days": [
+   "or",
+   "ore",
+   "ar or or?"
+  ]
+ },
+ "9.3": {
+  "lesson": "9.3",
+  "name": "er",
+  "unit": "Unit 9 Bossy R",
+  "goal": "e and r together make the sound in her. Lots of longer words end with e r.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "other",
+   "mother"
+  ],
+  "heart_kind": "new",
+  "story": "Fern’s Letter",
+  "days": [
+   "er in short words",
+   "er at the end",
+   "ar, or, er"
+  ]
+ },
+ "9.4": {
+  "lesson": "9.4",
+  "name": "ir, ur, and er",
+  "unit": "Unit 9 Bossy R",
+  "goal": "i r and u r make the same sound as e r, the sound in her. After w, o r makes it too (worm).",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "heard",
+   "learn"
+  ],
+  "heart_kind": "new",
+  "story": "The Bird and the Worm",
+  "days": [
+   "ir",
+   "ur and wor",
+   "All bossy r"
+  ]
+ },
+ "10.1": {
+  "lesson": "10.1",
+  "name": "air, are",
+  "unit": "Unit 10 More Bossy R",
+  "goal": "a i r and a r e both make the sound in chair and care.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "wear"
+  ],
+  "heart_kind": "new",
+  "story": "The Fair Chair",
+  "days": [
+   "air",
+   "are",
+   "Mix air and are"
+  ]
+ },
+ "10.2": {
+  "lesson": "10.2",
+  "name": "ear",
+  "unit": "Unit 10 More Bossy R",
+  "goal": "e a r makes the sound in hear and near. Bear and pear are heart words: they say /air/.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "bear",
+   "pear"
+  ],
+  "heart_kind": "new",
+  "story": "Hear the Gear",
+  "days": [
+   "ear",
+   "ear word families",
+   "Review air, are, and ear"
+  ]
+ }
+}
