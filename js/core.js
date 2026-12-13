@@ -344,6 +344,12 @@
      per sound is blocked by Safari when it starts outside a tap, which silenced Story Time, the Check and long chains).
      play() rejections are never swallowed: they show a small "Sound off? Tap to enable" button that unlocks and replays. */
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  /* Slow instruction clips (story pace, ~1.55 s pause) and the speed that brings them to the normal direction pace. */
+  const SLOW_INSTR = {
+    'audio/gt_blend_the_sounds_tap_the_picture.mp3': 1.3,
+    'audio/gt_hear_the_two_parts_tap_the_word_they_make.mp3': 1.25,
+    'audio/gt_hear_the_two_small_words_tap_the_big_word.mp3': 1.25
+  };
   const Snd = {
     el: null, id: 0, unlocked: false, last: null, blocked: false, log: [], pending: null, manual: false,
     init() {
@@ -396,6 +402,13 @@
         a.addEventListener('ended', hs[0]); a.addEventListener('error', hs[1]); a.addEventListener('playing', hs[2]);
         this.playing = true;
         try { a.src = src; a.currentTime = 0; } catch (e) { /* */ }
+        /* Dec 13 stopgap: a few trail instructions were recorded at the slow story pace with a long pause.
+           Play just those a bit faster (pitch kept) so they match the other directions. Remove after the voice swap. */
+        try {
+          const fast = SLOW_INSTR[String(src || '').replace(/^.*?audio\//, 'audio/')];
+          a.preservesPitch = true; a.webkitPreservesPitch = true;
+          a.playbackRate = fast || 1;
+        } catch (e) { /* */ }
         /* Read-along: light up each word as it is spoken (js/wordhl.js). Does nothing without timings. */
         try { if (window.IR && IR.Hl && !opts.noHl) IR.Hl.start(src, a, () => this.id === id && !done); } catch (e) { /* */ }
         if (opts.onTime) { const tick = () => { if (done || this.id !== id) return; opts.onTime(a.currentTime); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
