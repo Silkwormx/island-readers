@@ -8,6 +8,8 @@ Runs only in the Pages build (.github/workflows/pages.yml), on the checked-out c
 3. JPEG pictures and WebP pictures without transparency are saved again at quality 78, only when smaller.
 4. Pictures inside PDFs are saved again as JPEG at quality 78 (this also drops the ASCII85 text wrapper
    some PDFs put around them), only when smaller. Text in the PDFs is not changed.
+5. PDFs are then shrunk by tools/shrink_pdfs.py: transparent pictures are scaled to about 200 dpi and
+   saved as JPEG with their transparency kept, and slide pictures are saved as progressive JPEG.
 Transparent pictures (alpha) are never changed.
 No file in the repository is deleted or changed.
 """
@@ -131,6 +133,10 @@ def shrink_pdf(p):
     os.remove(tmp)
     return size
 
+# Loaded now, because the tools/ folder is removed before the PDFs are processed.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shrink_pdfs import shrink_pdf as shrink_pdf_more
+
 def shrink_pptx(p):
     """PowerPoint files are zip files. Save the JPEG pictures inside again at quality 78 and zip again.
     Pictures with transparency and the slide content itself are not changed."""
@@ -189,7 +195,7 @@ def main():
             elif low.endswith('.pptx'):
                 shrink_pptx(full)
             elif low.endswith('.pdf'):
-                s = os.path.getsize(full); db += s; t = shrink_pdf(full); da += t; dn += t < s
+                s = os.path.getsize(full); db += s; shrink_pdf(full); shrink_pdf_more(full); t = os.path.getsize(full); da += t; dn += t < s
         except Exception as e:
             print('skip', p, e)
     print('pictures made smaller: %d, MB %.1f -> %.1f' % (pn, pb / 1e6, pa / 1e6))
