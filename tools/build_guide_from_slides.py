@@ -45,71 +45,46 @@ li b{color:#0E5F5F}
 .score{display:flex;gap:8px;margin-top:6px}
 .score span{flex:1;text-align:center;border-radius:9px;padding:4px 4px;font-size:12.5px;font-weight:700;background:#fff}
 .s1{color:#1B7A45}.s2{color:#9A6A00}.s3{color:#B03A55}
+.mixes{margin:3px 0 2px 16px;border:1.5px solid #E8D6B8;border-radius:10px;background:#fff;overflow:hidden}
+.mix{display:flex;gap:10px;padding:4px 10px;border-bottom:1px solid #F1E6D2;font-size:12.6px;line-height:1.32}
+.mix:last-child{border-bottom:0}
+.mix .if{flex:1}.mix .fix{flex:1.25}
+.mix b{color:#0E5F5F;margin-right:3px}
+li.sp.head{margin-top:6px}
+li.gen{background:#F4EAD6;border-radius:9px;padding:3px 10px 3px 26px;margin-top:6px}
+li.gen::before{left:11px;background:#C98A2E}
+li.gen b{color:#8A5A12}
+.fits{margin-top:7px;font-size:12.6px;line-height:1.38;color:#3E3658}
 .pn{margin-top:auto;text-align:center;font-size:11pt;color:#7A6650;padding-top:4px}
 """
 
-def lesson_tip(key, sdir):
-    """The lesson's own error-correction tip: the first 'If stuck' line of a core teaching slide in the slideshow's own notes."""
-    man, pg = slide_pdfs.pages_of(sdir)
-    pri = ['wedo', 'echo', 'model', 'dict', 'sort', 'build', 'read', 'sent']
-    best = None
-    for p, a, f, r, ex in pg:
-        if r: continue
-        tok = (ex.get('token') or '').split(':')[0]
-        m = re.search(r'If stuck: (.+)$', ex.get('notes') or '')
-        if not m: m = re.search(r'Error correction[^:]*: (.+?)(?:\. [A-Z]|$)', ex.get('notes') or '')
-        if m and tok in pri and len(m.group(1)) <= 120:
-            rank = (pri.index(tok), a)
-            if best is None or rank < best[0]: best = (rank, m.group(1).strip())
-    return best[1] if best else None
-
-EXTRA_TIPS = [
-    ('Point under each word.', 'Your child slides a finger under the word while reading, left to right.'),
-    ('Reread for smooth reading.', 'Read a sentence twice. The second time sounds smoother and builds confidence.'),
-    ('Mix the order.', 'Ask for words out of order so your child reads them, not memorizes the row.'),
-    ('Make it silly.', 'Stand up for chants, use a funny voice, and let your child be the teacher sometimes.'),
-]
-FALLBACK_TIP = 'Say the word slowly, tap a finger for each sound, then try it again.'
-
 def onepager(lesson, sdir):
-    D = DATA[lesson]
-    hs = D['hearts']
-    hl = hs[0] if len(hs) == 1 else (', '.join(hs[:-1]) + ' and ' + hs[-1])
-    lead = ('Heart words to review' if D['heart_kind'] == 'review' else ('Heart words' if len(hs) > 1 else 'Heart word')) + ' (%s).' % esc(hl)
-    rest = 'They break the usual sound rules, so we do not sound them out. Say it, spell it out loud, say it again.' if len(hs) > 1 else 'It breaks the usual sound rules, so we do not sound it out. Say it, spell it out loud, say it again.'
-    tip = lesson_tip(lesson, sdir) or FALLBACK_TIP
-    if lesson == '6.2': tip = 'Cover the ending, read the base word, then add e d and read the whole word.'
-    idx = [k for k in DATA].index(lesson)
-    ex = [EXTRA_TIPS[idx % 4], EXTRA_TIPS[(idx + 2) % 4]]
+    """Page 1: the big picture and teaching know-how (not the slide-by-slide script, which is on the thumbnail pages)."""
+    D = DATA[lesson]; SP = D['specific']; GEN = DATA['_general_tips']
     days = D['days']
     story = 'the story "%s"' % esc(D['story']) if D['story'] else 'the story'
-    steps = D['read_steps'].replace('; ', '. ').replace('?.', '?').rstrip('.')
-    steps_line = ('<small>To read a new word: %s.</small>' % esc(steps)) if len(steps) <= 110 else ''
     goal = D['goal'].rstrip('.') + '.'
-    tips = [
-        ('', '<b>I do, we do, you do.</b> You show first, then you read together, then your child tries alone. Showing first means no guessing.'),
-        ('', '<b>%s</b> %s' % (lead, rest)),
-        ('', '<b>Fix mistakes kindly.</b> Say the word the right way, your child says it back, then try it once more at the end.'),
-        ('me', '<b>If a word goes wrong in this lesson:</b> %s' % esc(tip)),
-        ('', '<b>Short, daily, fun.</b> About 10 minutes a day. Stop before your child gets tired.'),
-        ('', '<b>Wait, then praise.</b> Count to five before you help. Praise effort fast and often: &ldquo;I love how you kept trying!&rdquo;'),
-    ] + [('', '<b>%s</b> %s' % (a_, esc(b_))) for a_, b_ in ex]
     d_lines = [
         '<p><b>Day 1</b> %s</p>' % esc(days[0]),
         '<p><b>Day 2</b> %s. Midpoint check after the worksheet.</p>' % esc(days[1]),
         '<p><b>Day 3</b> %s. Read %s. End test the next day.</p>' % (esc(days[2]), story),
     ]
-    h = ('<section class="page"><h1>Teacher Guide: Lesson %s %s</h1><div class="sub">Island Readers, %s. Three days, about 10 minutes each.</div>'
-         '<div class="goal"><b>Goal:</b> %s%s</div>'
+    mix = ''.join('<div class="mix"><div class="if"><b>If your child</b> %s</div><div class="fix"><b>Try this</b> %s</div></div>' % (esc(a_), esc(b_)) for a_, b_ in SP['mix'])
+    gen = ''.join('<li class="gen"><b>Teacher move: %s.</b> %s</li>' % (esc(GEN[g][0]), esc(GEN[g][1])) for g in D['general'])
+    spec = ('<li class="sp"><b>What is tricky:</b> %s</li>' % esc(SP['why'])
+            + '<li class="sp head"><b>Common mix-ups and quick fixes</b></li>'
+            + '<div class="mixes">%s</div>' % mix
+            + '<li class="sp"><b>Signs your child has it:</b> %s</li>' % esc(SP['got'])
+            + '<li class="sp"><b>If it is hard:</b> %s <b>If it is easy:</b> %s</li>' % (esc(SP['adj'][0]), esc(SP['adj'][1])))
+    h = ('<section class="page"><h1>Teacher Guide: Lesson %s %s</h1><div class="sub">Island Readers, %s. Three days, about 10 minutes each. The slide-by-slide script is on the pages that follow.</div>'
+         '<div class="goal"><b>Goal:</b> %s</div><p class="fits">%s</p>'
          '<h2>You need</h2><p>The slideshow on a screen and the day&rsquo;s worksheet. A whiteboard is nice, but paper works too.</p>'
-         '<h2>Your 3 days</h2><p style="color:#7A6650">Each day: the slideshow, then that day&rsquo;s worksheet.</p><div class="days">%s</div>'
-         '<p style="margin-top:4px;color:#7A6650">Short on time? Do only the CORE slides (about 10 minutes). Press Notes (or N) to see what to say.</p>'
-         '<h2>Tips that make it work</h2><ul>%s</ul>'
-         '<div class="checks"><h2>The checks</h2><p>Pretest before Day 1. Midpoint check after the Day 2 worksheet. End test the day after Day 3. Each has 10 reading words and 10 spelling words. Score each part out of 10:</p>'
+         '<h2>Your 3 days</h2><p style="color:#7A6650">Each day: the slideshow, then that day&rsquo;s worksheet. Short on time? Do only the CORE slides.</p><div class="days">%s</div>'
+         '<h2>Tips that make it work</h2><ul>%s%s</ul>'
+         '<div class="checks"><h2>The checks</h2><p>Pretest before Day 1 (use it to plan, not to grade). Midpoint check after the Day 2 worksheet. End test the day after Day 3. Each has 10 reading words and 10 spelling words. Score each part out of 10:</p>'
          '<div class="score"><span class="s1">9 to 10: move on</span><span class="s2">7 to 8: review</span><span class="s3">6 or below: re-teach</span></div></div>'
          '<div class="pn">Page 1</div></section>') % (
-        esc(lesson), esc(D['name']), esc(D['unit']), esc(goal), steps_line, ''.join(d_lines),
-        ''.join('<li%s>%s</li>' % (' class="me"' if c else '', t) for c, t in tips))
+        esc(lesson), esc(D['name']), esc(D['unit']), esc(goal), esc(D['fits']), ''.join(d_lines), spec, gen)
     if re.search('[\u2013\u2014]', re.sub('<[^>]+>', '', h)): raise SystemExit('dash in plan page ' + lesson)
     return h
 
