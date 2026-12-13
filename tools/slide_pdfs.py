@@ -7,7 +7,7 @@ Reads manifest.json (slides, extras.notes, extras.reveal, days) and the slide JP
   Slides PDF: one full-size 16:9 page per picture, nothing else on the page (a reveal picture is its own page,
               right after its slide). This is what goes on the projector.
   Teacher Notes PDF: portrait Letter, a small thumbnail of each page beside what to say and the error correction,
-              a grid of thumbnails, 9 per page, grouped by Day, one short cue under each and a red If stuck on a few (Dec 11, 2026, thumbnail style). "Slide N" is always the page number in the Slides PDF.
+              a grid of thumbnails grouped by Day. Under each thumbnail the notes are printed exactly as the slideshow's notes strip shows them (one source: manifest extras.notes; Dec 13, 2026, Justine). "Slide N" is always the page number in the Slides PDF.
 Also returns the page map (app slide number to PDF page) so the Teacher Guide can use the same numbers.
 Free tools only: reportlab (the JPGs are embedded as they are), Pillow, headless Chrome (Playwright). Font: Andika (OFL).
 """
@@ -135,132 +135,125 @@ def short_notes(ex):
         out.append(('If stuck', _sentence(e, 120)))
     return core, out[:3]
 
-GENERIC_CUE = {
-    'setup': 'Boards and markers ready. Read the mission.', 'agenda': 'Point to each step of the map.',
-    'warm': 'Point, everyone reads. Mix the order.', 'anchor': 'Say the big idea. Kids echo.',
-    'model': 'Think aloud. Kids watch, then echo.', 'echo': 'My turn, your turn, row by row.',
-    'heart': 'Say, spell in the air, say again.', 'heartcheck': 'Say, spell in the air, say again.',
-    'ears': 'Say each word twice. Kids show fingers.', 'point': 'Say a word. Kids point and hold.',
-    'build': 'Read the parts, then the whole word.', 'sort': 'Read the word. Kids show the house.',
-    'read': 'Point and read together, then partners.', 'sent': 'Whisper read, then read together.',
-    'timer': 'Start the timer. Read all six.', 'check': 'Kids answer on boards. Show.',
-    'dict': 'Say the word. Kids tap, write, boards up.', 'sdict': 'Read the sentence once. Kids write it.',
-    'story': 'Partners read a line each. Ask one question.', 'chant': 'Chant it together with the beat.',
-    'reflect': 'Thumbs check: how did it go?', 'kudos': 'Name one thing they did well.',
-    'which': 'Read the choices. Kids point to one.', 'beat': 'Beat the timer. Read it fast.',
-    'chain': 'Change one part. Read each new word.', 'wedo': 'You read, kids echo, then together.',
-    'fix': 'Find the mistake. Fix it together.', 'yesno': 'Real word? Kids show thumbs.',
-    'scramble': 'Unscramble the parts. Read the word.', 'quick': 'Read each word. Mark right or not yet.',
-    'mystery': 'Read the clue. Kids write the word.', 'song': 'Sing along and do the moves.',
-    'silly': 'Read it, then laugh together.', 'joke': 'Read the joke together.', 'question': 'Ask one quick story question.',
-    'list': 'Read the word list, row by row.',
-}
-STUCK_CLASSES = (('model',), ('sort', 'build', 'wedo', 'point'), ('dict', 'read', 'chain', 'which'))
+# ---------------- thumbnail pages: the on-screen notes, printed as they are (Dec 13, 2026) ----------------
+# ONE source: manifest.json extras[n].notes is what the slideshow shows in its notes strip, and it is what is printed here,
+# word for word. Nothing is shortened or rewritten for the printout, so the two can never drift apart.
+LABELS = re.compile(r'(?<![A-Za-z])(Say|Do|Kids|If stuck|Error correction[^:]{0,70}):')
+LEAD = re.compile(r'^(CORE \(10-minute lesson\)\.|EXTRA \(add if you have time\)\.)')
 
-def _words(t): return len(re.findall(r"[A-Za-z0-9'\-/]+", t))
+def note_html(n):
+    """The note with the same words in the same order. Only the look changes: the CORE/EXTRA lead-in and the labels
+    (Say, Do, Kids, If stuck, Error correction) are bold, and each label starts a new line."""
+    s = esc(n)
+    s = LEAD.sub(lambda m: '<b class="lead">%s</b>' % m.group(1), s)
+    s = LABELS.sub(lambda m: '<br><b>%s:</b>' % m.group(1), s)
+    s = re.sub(r'(?<![\w>])(-[A-Za-z]+[.,;:]?)', r'<span class="nb">\1</span>', s)   # keep -ing, -olt and friends on one line
+    return s.replace('<br>', '', 1) if s.startswith('<br>') else s
 
-def _clean(t):
-    t = t.replace('"', '').replace('\u201c', '').replace('\u201d', '').strip()
-    return re.sub(r'\s+', ' ', t)
-
-def _fit(t, n=10):
-    """First sentence, or first clause, if it fits in n words; otherwise ''."""
-    ss = _sentences(t) or [t]
-    for cand in (ss[0], re.split(r'[;:]| then | and ', ss[0])[0], re.split(r', ', ss[0])[0]):
-        c = _clean(cand).rstrip(',;:')
-        if c and _words(c) <= n and _words(c) >= 3: return c if c.endswith(('.', '!', '?')) else c + '.'
-    return ''
-
-def cue_for(ex):
-    """One short line (at most 10 words): what to say or do. Falls back to a plain line for the slide type."""
-    core, bl = short_notes(ex)
-    d = dict(bl)
-    for lab in ('Do', 'Say', 'Kids'):
-        if lab in d:
-            c = _fit(d[lab])
-            if c: return c
-    tok = (ex.get('token') or ex.get('phase') or '').split(':')[0]
-    return GENERIC_CUE.get(tok, 'Read it together. Kids echo.')
-
-def stuck_for(ex):
-    core, bl = short_notes(ex)
-    d = dict(bl)
-    if 'If stuck' not in d: return ''
-    t = _clean(d['If stuck'])
-    ss = _sentences(t)
-    out = ss[0] if ss else t
-    if _words(out) > 16: out = re.split(r', ', out)[-1] if _words(re.split(r', ', out)[-1]) >= 4 else ' '.join(out.split()[:14])
-    return out if out.endswith(('.', '!', '?')) else out + '.'
+def _lines(n, per):
+    segs = LABELS.sub(lambda m: '\n' + m.group(0), n).split('\n')
+    return sum(max(1, -(-len(x) // per)) for x in segs)
 
 NCSS = r"""
 .page{padding:.35in .4in .3in}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:.12in .16in;flex:1;min-height:0}
-.cell{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:.1in}
+.grid{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.1in .16in;align-items:start}
+.cell{display:flex;flex-direction:column;min-width:0}
 .cell img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #CDB49A;border-radius:6px;display:block}
 .cell .n{font-size:13px;font-weight:700;margin-top:3px;display:flex;gap:6px;align-items:baseline}
 .cell .n i{font-style:normal;font-weight:400;color:#7A6650;font-size:11px}
 .cell .tag{font-size:9.5px;font-weight:700;border-radius:7px;padding:0 6px;background:#E3F4F1;color:#0E7C7C}
 .cell .tag.x{background:#F1E4CC;color:#7A6650}
-.cell .cue{font-size:12.5px;line-height:1.3;margin-top:2px}
-.cell .stuck{font-size:11.5px;line-height:1.28;margin-top:3px;color:#8E2F4E;padding-left:7px;border-left:3px solid #C2456B}
-.cell .stuck b{font-weight:700}
-.dayline{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#5C4A36;margin:-2px 0 8px}
+.cell .nt{font-size:11.5px;line-height:1.3;margin-top:2px;color:#2B2540}
+.cell .nt b{font-weight:700;color:#0E5F5F}
+.cell .nt b.lead{color:#0E7C7C}
+.cell .nt.ans{color:#7A6650}
+.list{flex:none;display:flex;flex-direction:column;gap:.08in}
+.list .cell{flex-direction:row;gap:14px;border-bottom:1px solid #EFE3CF;padding-bottom:.07in}
+.list .cell .th{flex:none;width:1.9in}
+.list .cell .nt{font-size:12px;line-height:1.35;margin-top:0;flex:1}
+.dayline{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#5C4A36;margin:-2px 0 6px}
 .dayline span{background:#F4EAD6;border-radius:9px;padding:1px 9px}
 .dayline span.on{background:#0E7C7C;color:#fff}
 .hd.day b{color:#0E7C7C}
+.nb{white-space:nowrap}
+.pn{margin-top:auto;text-align:center;font-size:11pt;color:#7A6650;padding-top:4px}
 """
 
-def notes_pdf(sdir, out, title, per_page=9):
+def _cell(p, a, f, r, ex, tmp, dayof):
     from PIL import Image
+    im = Image.open(os.path.join(ROOT, f[0], f[1])).convert('RGB'); im.thumbnail((330, 186))
+    th = os.path.join(tmp, 't%03d.jpg' % p); im.save(th, quality=58, optimize=True)
+    n = ex.get('notes') or ''
+    if r:
+        core = None; tag = ''; body = '<div class="nt ans">Same slide after Next: the answers show.</div>'
+    else:
+        core = ex.get('core') if isinstance(ex.get('core'), bool) else None
+        tag = '' if (core is None or LEAD.match(n)) else ('<span class="tag">Core</span>' if core else '<span class="tag x">Extra</span>')
+        body = '<div class="nt">%s</div>' % note_html(n)
+    return '<div class="cell"><div class="th"><img src="file://%s"><div class="n">%d%s %s</div></div>%s</div>' % (
+        th, a, ' <i>answers</i>' if r else '', tag, body)
+
+def notes_pdf(sdir, out, title, first_page=1, budget=9.25):
+    """Printable notes pages: every slide (and answer slide) of the Slides PDF with its on-screen notes.
+    Short notes: 3 thumbnails across. Long notes (Units 1 to 3 and Lesson 6.2): one row each, thumbnail left, notes right.
+    Page numbers are written as 'Page N' bottom center, counted from first_page (the Teacher Guide puts its plan page first)."""
     from playwright.sync_api import sync_playwright
     man, pg = pages_of(sdir)
     tmp = tempfile.mkdtemp(prefix='notes_')
     dr = day_ranges(sdir)
     dayof = {p: d['day'] for d in dr for p in range(d['start'], d['end'] + 1)}
-    # which slides get a red If stuck tip: first of each class per day (model; sort/build/wedo/point; dict/read/chain/which)
-    keep, seen = set(), set()
+    longest = max(len(ex.get('notes') or '') for p, a, f, r, ex in pg)
+    wide = longest > 290          # long notes need the full page width
+    items = []
     for p, a, f, r, ex in pg:
-        if r: continue
-        base = (ex.get('token') or '').split(':')[0]
-        for ci, cl in enumerate(STUCK_CLASSES):
-            if base in cl and (dayof.get(p), ci) not in seen and stuck_for(ex):
-                seen.add((dayof.get(p), ci)); keep.add(p)
-    cells = []
-    for p, a, f, r, ex in pg:
-        im = Image.open(os.path.join(ROOT, sdir, f)).convert('RGB'); im.thumbnail((330, 186))
-        th = os.path.join(tmp, 't%03d.jpg' % p); im.save(th, quality=62, optimize=True)
-        if r:
-            cue, tag, stuck = 'Tap again to show the answers.', '', ''
-        else:
-            core, _ = short_notes(ex)
-            tag = '' if core is None else ('<span class="tag">Core</span>' if core else '<span class="tag x">Extra</span>')
-            cue = cue_for(ex); stuck = stuck_for(ex) if p in keep else ''
-        cells.append((dayof.get(p), '<div class="cell"><img src="file://%s"><div class="n">%d%s %s</div><div class="cue">%s</div>%s</div>' % (
-            th, p, ' <i>answers</i>' if r else '', tag, esc(cue), '<div class="stuck"><b>If stuck:</b> %s</div>' % esc(stuck) if stuck else '')))
+        items.append([dayof.get(p), _cell(p, a, (sdir, f), r, ex, tmp, dayof), 0.0])
+    # measure each cell at its real width in Chrome, so pages are packed by true height (no guessing)
+    meas = '<div class="page" style="height:auto"><div class="%s" style="width:100%%">%s</div></div>' % ('list' if wide else 'grid', ''.join(it[1] for it in items))
+    mpath = os.path.join(tmp, 'm.html')
+    open(mpath, 'w', encoding='utf-8').write('<!doctype html><html><head><meta charset="utf-8"><base href="file://%s/"><style>%s%s</style></head><body>%s</body></html>' % (ROOT, CSS, NCSS, meas))
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
+        pm = b.new_page(); pm.goto('file://' + mpath); pm.wait_for_load_state('networkidle'); pm.evaluate('document.fonts.ready')
+        hs = pm.evaluate("[...document.querySelectorAll('.cell')].map(c=>c.getBoundingClientRect().height/96)"); b.close()
+    for it, h in zip(items, hs): it[2] = h
     total = len(pg)
-    chunks = []
-    for d in dr:
-        mine = [c for c in cells if c[0] == d['day']]
-        for i in range(0, len(mine), per_page): chunks.append((d, mine[i:i + per_page], i == 0))
-    n = len(chunks)
-    days_line = lambda cur: '<div class="dayline">%s</div>' % ''.join('<span%s>Day %d: slides %d to %d</span>' % (' class="on"' if d['day'] == cur else '', d['day'], d['start'], d['end']) for d in dr)
-    pages = []
-    for k, (d, ch, first) in enumerate(chunks, 1):
-        head = '<div class="hd day"><b>%s: Teacher Notes</b><span>Day %d%s</span></div>' % (esc(title), d['day'], '' if first else ' (continued)')
-        intro = (days_line(d['day']) + '<div class="dayline" style="margin-top:-4px">Slide numbers are the pages of the Slides PDF. Red notes are what to do if a child is stuck. Core is the 10-minute lesson; Extra is for more time.</div>') if k == 1 else ''
-        pages.append('<section class="page">%s%s<div class="grid">%s</div><div class="ft"><span>Island Readers. Slide numbers match the Slides PDF (%d pages).</span><span>page %d of %d</span></div></section>' % (
-            head, intro if k == 1 else days_line(d['day']), ''.join(c[1] for c in ch), total, k, n))
-    doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://%s/"><style>%s%s</style></head><body>%s</body></html>' % (ROOT, CSS, NCSS, ''.join(pages))
-    if re.search('[\u2013\u2014]', re.sub('<[^>]+>', '', doc)): raise SystemExit('dash in ' + out)
-    path = os.path.join(tmp, 'n.html'); open(path, 'w', encoding='utf-8').write(doc)
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
-        pgg = b.new_page(); pgg.goto('file://' + path); pgg.wait_for_load_state('networkidle'); pgg.evaluate('document.fonts.ready')
-        over = pgg.evaluate("""[...document.querySelectorAll('.cell')].filter(c=>c.scrollHeight>c.clientHeight+1).length""")
-        if over: raise SystemExit('%s: %d notes cells are cut off' % (out, over))
-        pgg.pdf(path=os.path.join(ROOT, out), format='Letter', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'})
-        b.close()
-    return n
+    days_line = lambda cur: '<div class="dayline">%s</div>' % ''.join('<span%s>Day %d: slides %d to %d</span>' % (' class="on"' if d['day'] == cur else '', d['day'], d['start'], d['end']) for d in man['days'])
+    while True:
+        # pack: grid mode fills rows of 3, list mode stacks rows; a new Day starts a new page
+        pages = []
+        for d in dr:
+            mine = [it for it in items if it[0] == d['day']]
+            units = [mine[i:i + 1] for i in range(len(mine))] if wide else [mine[i:i + 3] for i in range(0, len(mine), 3)]
+            cur, used = [], 0.0
+            for u in units:
+                h = max(x[2] for x in u) + .1
+                if cur and used + h > budget - (0.4 if not pages else 0): pages.append((d, cur)); cur, used = [], 0.0
+                cur.append(u); used += h
+            if cur: pages.append((d, cur))
+        out_pages = []
+        for k, (d, rows) in enumerate(pages):
+            first = not any(pp[0]['day'] == d['day'] for pp in pages[:k])
+            head = '<div class="hd day"><b>%s: slides and notes</b><span>Day %d%s</span></div>' % (esc(title), d['day'], '' if first else ' (continued)')
+            intro = '<div class="dayline" style="margin-top:-4px">Slide numbers match the slideshow (for example 8 of 66). These are the same notes the slideshow shows when you press Notes (or N). Kids never see them. The Slides PDF has one extra page for each answers slide.</div>' if k == 0 else ''
+            if wide: bodyh = '<div class="list">%s</div>' % ''.join(c[1] for u in rows for c in u)
+            else: bodyh = ''.join('<div class="grid">%s</div>' % ''.join(c[1] for c in u) for u in rows)
+            out_pages.append('<section class="page">%s%s%s<div class="body">%s</div><div class="pn">Page %d</div></section>' % (head, intro, days_line(d['day']), bodyh, first_page + k))
+        doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://%s/"><style>%s%s</style></head><body>%s</body></html>' % (ROOT, CSS, NCSS, ''.join(out_pages))
+        if re.search('[\u2013\u2014]', re.sub('<[^>]+>', '', doc)): raise SystemExit('dash in ' + out)
+        path = os.path.join(tmp, 'n.html'); open(path, 'w', encoding='utf-8').write(doc)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
+            pgg = b.new_page(); pgg.goto('file://' + path); pgg.wait_for_load_state('networkidle'); pgg.evaluate('document.fonts.ready')
+            over = pgg.evaluate("""[...document.querySelectorAll('.page')].filter(c=>c.querySelector('.body').scrollHeight>c.querySelector('.body').clientHeight+1).length""")
+            if not over:
+                pgg.pdf(path=os.path.join(ROOT, out) if not os.path.isabs(out) else out, format='Letter', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'})
+                b.close(); return len(pages)
+            if os.environ.get('IR_DEBUG'): print('overflow at budget', budget, pgg.evaluate("[...document.querySelectorAll('.page')].map(c=>{const bd=c.querySelector('.body');return [bd.scrollHeight,bd.clientHeight,[...c.querySelectorAll('.cell')].filter(x=>x.scrollHeight>x.clientHeight+1).map(x=>[x.scrollHeight,x.clientHeight])]}).slice(0,4)"))
+            b.close()
+        budget -= .25
+        if budget < 4: raise SystemExit('%s: notes pages will not fit' % out)
 
 def build(sdir, slides_out, notes_out, title, notes_only=False):
     n = None if notes_only else slides_pdf(sdir, slides_out)

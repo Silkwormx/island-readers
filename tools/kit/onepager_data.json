@@ -1,0 +1,1372 @@
+{
+ "1.1": {
+  "lesson": "1.1",
+  "name": "Short a",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter a says /a/, like apple. Open wide and say /a/. In a word with one vowel and a consonant after it, a is short.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "I"
+  ],
+  "heart_kind": "new",
+  "story": "I Am Sam",
+  "days": [
+   "Short a",
+   "Build and chain",
+   "Mix and read"
+  ],
+  "specific": {
+   "why": "Short a is often the first vowel kids read. Getting the short sound, not the letter name \"ay\", is the base for every short vowel after it.",
+   "mix": [
+    [
+     "Says \"ay\" for a (\"mate\" for mat)",
+     "Point to the mouth picture: open wide, /a/. Echo, then reread."
+    ],
+    [
+     "Reads the sounds but does not blend (m, a, t)",
+     "Slide your finger under the word faster each time: \"Say it fast: mat.\""
+    ],
+    [
+     "Leaves out the vowel when spelling (mt for mat)",
+     "\"What sound is in the middle?\" Tap the sounds on fingers, then fix it."
+    ]
+   ],
+   "got": "Your child sees a new short a word, like pan, and blends it without help.",
+   "adj": [
+    "Go back to the Watch me slide and blend fan together, sound by sound.",
+    "Skip the extra slides and let your child spell and read the story aloud."
+   ]
+  },
+  "general": [
+   "ido",
+   "model"
+  ],
+  "fits": "Where this fits: early reading starts with letter sounds, then joining them into short words like mat. Blending means saying each sound and sliding them together into a word. This lesson builds on the letter sounds and leads to the other short vowels. We show the sound first and have your child blend, because reading the letters beats guessing from pictures."
+ },
+ "1.2": {
+  "lesson": "1.2",
+  "name": "Short i and o",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter i says /i/, like igloo. The letter o says /o/, like octopus. Look at the vowel in the middle to know the sound.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "the"
+  ],
+  "heart_kind": "new",
+  "story": "Dad on the Cot",
+  "days": [
+   "Short i",
+   "Short o",
+   "Mix a, i, o"
+  ],
+  "specific": {
+   "why": "Now the middle vowel matters. Kids must look at i or o, not guess from the first letter, and the new heart word the cannot be sounded out.",
+   "mix": [
+    [
+     "Mixes up short i and short e (pen for pin)",
+     "Compare the mouth pictures: i is a small smile, e drops the jaw a bit."
+    ],
+    [
+     "Says the letter name \"eye\" or \"oh\"",
+     "\"Short sound, please.\" Model /i/ or /o/ once, echo, reread."
+    ],
+    [
+     "Reads pit for pot",
+     "Point to the vowel: \"What sound?\" Then blend again from the start."
+    ]
+   ],
+   "got": "Your child looks at the middle letter and picks the right vowel in pin and pot.",
+   "adj": [
+    "Sort a few words by their vowel together: pin, pot, sit, cot.",
+    "Ask your child to write short i and short o words you say."
+   ]
+  },
+  "general": [
+   "heart",
+   "tell"
+  ],
+  "fits": "Where this fits: your child already blends short a words and now learns that the middle letter decides the vowel sound. This builds on Lesson 1.1 and leads to short u and e. We point to the vowel and blend, so your child reads every sound instead of guessing from the first letter."
+ },
+ "1.3": {
+  "lesson": "1.3",
+  "name": "Short u and e",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "The letter u says /u/, like up. The letter e says /e/, like egg. Now we know all five short vowels: a, e, i, o, u.",
+  "read_steps": "Look at each letter; Say each sound; Blend the sounds into a word.",
+  "hearts": [
+   "to"
+  ],
+  "heart_kind": "new",
+  "story": "Fun in the Sun",
+  "days": [
+   "Short u",
+   "Short e",
+   "All five vowels"
+  ],
+  "specific": {
+   "why": "Short u and e finish the five short vowels. Short e and i, and short u and o, sound alike, so careful listening matters here.",
+   "mix": [
+    [
+     "Mixes up short e and short i (bid for bed)",
+     "Show both mouth pictures and say /e/ and /i/ side by side."
+    ],
+    [
+     "Mixes up short u and short o (cop for cup)",
+     "\"/u/ is a short grunt, like up.\" Model, echo, reread."
+    ],
+    [
+     "Guesses from the first letter (bus for bug)",
+     "Cover all but the first letter, uncover one sound at a time, then blend."
+    ]
+   ],
+   "got": "Your child reads bed and bid, or cup and cop, correctly by looking at the vowel.",
+   "adj": [
+    "Practice just two vowels at a time before mixing all five.",
+    "Give mixed words from all five vowels and let your child sort them."
+   ]
+  },
+  "general": [
+   "praise",
+   "kind"
+  ],
+  "fits": "Where this fits: with short u and e, your child now knows all five short vowels and can read most short words. It builds on short a, i and o, and leads to the double-letter endings in Lesson 1.4. Sorting words by their vowel trains careful looking at each letter."
+ },
+ "1.4": {
+  "lesson": "1.4",
+  "name": "Floss",
+  "unit": "Unit 1 Short Vowels",
+  "goal": "After one short vowel, f, l, s and z at the end are doubled: puff, bell, kiss, buzz. Two letters, one sound.",
+  "read_steps": "Is there one short vowel?; Does it end in f, l, s or z? Then the end letter is doubled; Read the double letters as one sound.",
+  "hearts": [
+   "what"
+  ],
+  "heart_kind": "new",
+  "story": "The Bell on the Hill",
+  "days": [
+   "ll and ss",
+   "ff and zz",
+   "Floss or not?"
+  ],
+  "specific": {
+   "why": "Floss words end in a double f, l, s or z after one short vowel: bell, kiss. The two letters make only one sound, and the spelling is the new part.",
+   "mix": [
+    [
+     "Says the sound two times (bel-l)",
+     "Cover one letter: \"Two letters, one sound.\" Read it again."
+    ],
+    [
+     "Spells with one letter (bel, puf)",
+     "\"One short vowel, then f, l, s or z? Double it.\" Fix it together."
+    ],
+    [
+     "Doubles other letters (catt)",
+     "\"Only f, l, s and z get the double.\" Check the last letter."
+    ]
+   ],
+   "got": "Your child spells kiss and puff with the double letter, and reads hill as one smooth word.",
+   "adj": [
+    "Say a word and ask: \"One or two at the end?\" before writing.",
+    "Ask your child to find floss words in the story and explain why they double."
+   ]
+  },
+  "general": [
+   "point",
+   "spell"
+  ],
+  "fits": "Where this fits: your child can read short vowel words and now meets a spelling rule: ff, ll, ss and zz at the end. It builds on the short vowels and leads to blends in Unit 2. Teaching the rule plainly, with examples, helps your child spell these words as well as read them."
+ },
+ "2.1": {
+  "lesson": "2.1",
+  "name": "l-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an l-blend two consonants sit side by side at the start, and we say both sounds fast: c and l make /kl/, like clap.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "we"
+  ],
+  "heart_kind": "new",
+  "story": "The Flag on the Cliff",
+  "days": [
+   "cl, fl, sl",
+   "bl, gl, pl",
+   "Mix l-blends"
+  ],
+  "specific": {
+   "why": "In an l-blend both consonants are heard: c and l make /kl/. The trick is saying both without an extra \"uh\" in between.",
+   "mix": [
+    [
+     "Adds an extra uh (kuh-lap)",
+     "\"No uh. Short and smooth: /kl/.\" Model once, repeat."
+    ],
+    [
+     "Drops the l (cap for clap)",
+     "Point to the l: \"What sound is this?\" Say both sounds, then blend."
+    ],
+    [
+     "Spells with one consonant (cap for clap)",
+     "\"How many sounds at the start?\" Hold up two fingers."
+    ]
+   ],
+   "got": "Your child reads clap and flag smoothly, with both blend sounds and no extra uh.",
+   "adj": [
+    "Say the blend slowly, then faster, until the two sounds join.",
+    "Try the longer words: fluff, class, cliff."
+   ]
+  },
+  "general": [
+   "games",
+   "reread"
+  ],
+  "fits": "Where this fits: after short vowels come blends, two consonants side by side where both sounds are heard, like cl in clap. It builds on Unit 1 and leads to the r-blends. We keep each sound short and smooth so the blend joins into one word."
+ },
+ "2.2": {
+  "lesson": "2.2",
+  "name": "r-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an r-blend a consonant and r sit side by side at the start, and we say both sounds fast: c and r make /kr/, like crab.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "from"
+  ],
+  "heart_kind": "new",
+  "story": "The Crab and the Drum",
+  "days": [
+   "cr, dr, gr, tr",
+   "br, fr, pr",
+   "Mix r-blends"
+  ],
+  "specific": {
+   "why": "R-blends work like l-blends, but tr and dr often come out as /ch/ and /j/ (\"chrip\" for trip). Listen for that.",
+   "mix": [
+    [
+     "Adds an extra uh (duh-rum)",
+     "\"No uh. Short and smooth: /dr/.\" Model once, repeat."
+    ],
+    [
+     "Drops the r (dum for drum)",
+     "Point to the r: \"What sound is this?\" Say both sounds, then blend."
+    ],
+    [
+     "Says /ch/ or /j/ for tr or dr (chrip)",
+     "Model /t/ /r/ slowly, then fast. Echo, then read the word."
+    ]
+   ],
+   "got": "Your child reads trip and drum with a clear /t/ or /d/ at the start.",
+   "adj": [
+    "Practice tr and dr alone before mixing in the other r-blends.",
+    "Try press, drill, dress and the crab story."
+   ]
+  },
+  "general": [
+   "books",
+   "wait"
+  ],
+  "fits": "Where this fits: r-blends are the next set of blends, like cr in crab. It builds on the l-blends and leads to the s-blends. We listen for each sound in the blend, because a dropped or changed sound makes a different word."
+ },
+ "2.3": {
+  "lesson": "2.3",
+  "name": "s-blends",
+  "unit": "Unit 2 Blends",
+  "goal": "In an s-blend s comes first, then another consonant, and we say both sounds fast: s and t make /st/, like stop.",
+  "read_steps": "Find the blend; Say both sounds fast, no extra uh; Blend the whole word.",
+  "hearts": [
+   "do"
+  ],
+  "heart_kind": "new",
+  "story": "Stop, Zip!",
+  "days": [
+   "st, sp, sn",
+   "sk, sm, sw",
+   "Mix s-blends"
+  ],
+  "specific": {
+   "why": "In an s-blend the s comes first: /st/, /sp/, /sn/. Kids who rush often drop the s and read top for stop.",
+   "mix": [
+    [
+     "Adds an extra uh (suh-top)",
+     "\"No uh. Hiss right into the next sound: /st/.\" Model once, repeat."
+    ],
+    [
+     "Drops the s (top for stop)",
+     "Point to the s: \"Start with the hiss.\" Say both sounds, then blend."
+    ],
+    [
+     "Swaps the order (tsop)",
+     "Touch each letter left to right, then blend."
+    ]
+   ],
+   "got": "Your child starts stop, spin and snap with a clear /s/.",
+   "adj": [
+    "Stretch the /s/ like a snake: sss-top.",
+    "Try the longer words: still, spill, sniff."
+   ]
+  },
+  "general": [
+   "review",
+   "short"
+  ],
+  "fits": "Where this fits: s-blends start with s, like st in stop. It builds on the l- and r-blends and leads to blends at the end of words. We start with the hiss of /s/ so no sound gets lost."
+ },
+ "2.4": {
+  "lesson": "2.4",
+  "name": "Ending blends",
+  "unit": "Unit 2 Blends",
+  "goal": "An ending blend is two consonants at the end of a word, and we say both sounds: n and d make /nd/, like hand.",
+  "read_steps": "Find the blend at the end; Read the start, then add the end blend; Blend the whole word.",
+  "hearts": [
+   "they"
+  ],
+  "heart_kind": "new",
+  "story": "The Raft Trip",
+  "days": [
+   "nd, nt, mp",
+   "st, sk",
+   "lt, ft, and blends at both ends"
+  ],
+  "specific": {
+   "why": "Now the blend is at the end of the word: hand, tent, lamp. Kids often read the start and drop the last sound.",
+   "mix": [
+    [
+     "Drops a sound at the end (han for hand)",
+     "Cover the end blend, read the start, uncover and finish: \"ha ... nd, hand.\""
+    ],
+    [
+     "Adds an extra uh at the end (hand-uh)",
+     "\"Stop right after the last sound.\" Model once, repeat."
+    ],
+    [
+     "Mixes up nt and nd (tend for tent)",
+     "Hand on throat: /d/ buzzes, /t/ is quiet."
+    ]
+   ],
+   "got": "Your child reads the last two sounds in hand and tent clearly.",
+   "adj": [
+    "Tap the ending blend on the table as you read it.",
+    "Try blends at both ends: stamp, plant, crust."
+   ]
+  },
+  "general": [
+   "teachback",
+   "tired"
+  ],
+  "fits": "Where this fits: blends now move to the end of the word, like nd in hand. It builds on the starting blends and leads to digraphs in Unit 3. We read to the very last sound, because kids often stop early."
+ },
+ "3.1": {
+  "lesson": "3.1",
+  "name": "sh, ch, th",
+  "unit": "Unit 3 Digraphs",
+  "goal": "Two letters can make one new sound: s and h say /sh/, c and h say /ch/, t and h say /th/. Two letters, one sound.",
+  "read_steps": "Find the two letters that make one sound; Say that one sound; Blend the whole word.",
+  "hearts": [
+   "want"
+  ],
+  "heart_kind": "new",
+  "story": "The Fish and the Chips",
+  "days": [
+   "sh",
+   "ch",
+   "th"
+  ],
+  "specific": {
+   "why": "Two letters can make one new sound: sh, ch, th. Kids who know single letters may read s and h separately.",
+   "mix": [
+    [
+     "Says both letters (s-h-ip)",
+     "Sweep one finger under both letters: \"Two letters, one sound: /sh/.\""
+    ],
+    [
+     "Mixes up sh and ch (chip for ship)",
+     "\"/sh/ is quiet air, /ch/ is a sneeze.\" Say both, echo, reread."
+    ],
+    [
+     "Says /f/ or /t/ for th (fin for thin)",
+     "\"Tongue between your teeth, blow: /th/.\" Model once, repeat."
+    ]
+   ],
+   "got": "Your child sees sh, ch or th and says one sound without stopping.",
+   "adj": [
+    "Circle the two letters together before reading the word.",
+    "Ask your child to spell /sh/ words and name the two letters."
+   ]
+  },
+  "general": [
+   "tell",
+   "streak"
+  ],
+  "fits": "Where this fits: digraphs are two letters that make one new sound, like sh. It builds on blends, where both letters keep their sounds, and leads to ck and wh. We teach each pair as one sound, so your child stops sounding out each letter."
+ },
+ "3.2": {
+  "lesson": "3.2",
+  "name": "ck and wh",
+  "unit": "Unit 3 Digraphs",
+  "goal": "c and k together say /k/ at the end of a short word, right after a short vowel: duck, sock. w and h together say /w/ at the start: when, whip.",
+  "read_steps": "Find the two letters that make one sound; Say that one sound; Blend the whole word.",
+  "hearts": [
+   "who"
+  ],
+  "heart_kind": "new",
+  "story": "The Duck and the Sock",
+  "days": [
+   "ck at the end",
+   "wh at the start",
+   "Mix ck, wh, sh, ch, th"
+  ],
+  "specific": {
+   "why": "ck says /k/ at the end of a short word (duck), and wh says /w/ at the start (when). Spelling /k/ with ck is the part kids forget.",
+   "mix": [
+    [
+     "Says /k/ two times (duk-k)",
+     "Sweep under c k: \"Two letters, one sound: /k/.\""
+    ],
+    [
+     "Spells /k/ at the end with only k or c (duk)",
+     "\"Short vowel, then /k/ at the end? Write c k.\" Fix it together."
+    ],
+    [
+     "Says /h/ for wh (hip for whip)",
+     "\"w and h say /w/.\" Model when, echo, reread."
+    ]
+   ],
+   "got": "Your child writes sock and back with ck, and reads when with /w/.",
+   "adj": [
+    "Sort words: ends in ck or not.",
+    "Mix ck, wh, sh, ch and th words and let your child name each team."
+   ]
+  },
+  "general": [
+   "spell",
+   "fun"
+  ],
+  "fits": "Where this fits: ck and wh are more two-letter teams, and ck is mostly a spelling choice at the end of short words. It builds on sh, ch and th and leads to the glued sounds in Unit 4. We teach reading and spelling together, so your child can write what they hear."
+ },
+ "4.1": {
+  "lesson": "4.1",
+  "name": "ng",
+  "unit": "Unit 4 Glued Sounds",
+  "goal": "n and g are glued together. They make one sound, like at the end of king. Read the glued chunk as one: ang, ing, ong, ung.",
+  "read_steps": "Find the glued sound (ang, ing, ong, ung); Say it as one chunk; Add the first sound and read the word.",
+  "hearts": [
+   "orange"
+  ],
+  "heart_kind": "new",
+  "story": "The Twigs in the Bell",
+  "days": [
+   "ang and ing",
+   "ong and ung",
+   "Mix and read"
+  ],
+  "specific": {
+   "why": "n and g are glued together into one sound, as in king. Kids who read letter by letter split it into n and g.",
+   "mix": [
+    [
+     "Reads n and g as two sounds (kin-g)",
+     "\"n and g are glued: one sound.\" Read the chunk ing, then add k."
+    ],
+    [
+     "Drops the g sound and says kin",
+     "Point to the glued chunk: \"Read it as one: ing.\" Then the whole word."
+    ],
+    [
+     "Spells ng as n (kin for king)",
+     "\"Hear the glued sound at the end? Write n g.\""
+    ]
+   ],
+   "got": "Your child reads sing, long and hung as smooth chunks.",
+   "adj": [
+    "Practice the chunks ang, ing, ong, ung alone first.",
+    "Ask your child to sort words by ang, ing, ong and ung."
+   ]
+  },
+  "general": [
+   "games",
+   "choral"
+  ],
+  "fits": "Where this fits: glued sounds are chunks that stay together, like ang, ing, ong and ung. It builds on digraphs and leads to nk. We read the chunk as one piece, which is quicker than sounding out each letter."
+ },
+ "4.2": {
+  "lesson": "4.2",
+  "name": "nk",
+  "unit": "Unit 4 Glued Sounds",
+  "goal": "n and k are glued together. Hum the n, then pop the k: ank, ink, onk, unk. Read the glued chunk as one.",
+  "read_steps": "Find the glued sound (ank, ink, onk, unk); Hum the n, then pop the k; Add the first sound and read the word.",
+  "hearts": [
+   "says"
+  ],
+  "heart_kind": "new",
+  "story": "The Skunk in the Trunk",
+  "days": [
+   "ank and ink",
+   "onk and unk",
+   "Mix ng and nk"
+  ],
+  "specific": {
+   "why": "nk is glued too, but it ends with a pop: hum the n, then pop the k. Kids may drop the k and read sing for sink.",
+   "mix": [
+    [
+     "Drops the k (sing for sink)",
+     "\"Hum the n, then pop the k.\" Model sink, echo, reread."
+    ],
+    [
+     "Reads n and k as two chunks (sin-k)",
+     "Cover the first letter, read the chunk ink, then add the first sound."
+    ],
+    [
+     "Spells nk as ng (sing for sink)",
+     "\"Do you hear the pop at the end? Write n k.\""
+    ]
+   ],
+   "got": "Your child hears the difference between sing and sink, and writes nk with the k.",
+   "adj": [
+    "Put sing and sink side by side and listen for the pop.",
+    "Mix ng and nk words and ask: \"Pop or no pop?\""
+   ]
+  },
+  "general": [
+   "kind",
+   "books"
+  ],
+  "fits": "Where this fits: nk is the next glued sound, as in sink, and it ends with a pop. It builds on ng and leads to silent e in Unit 5. Listening for the pop helps your child tell sing and sink apart, in reading and spelling."
+ },
+ "5.1": {
+  "lesson": "5.1",
+  "name": "Silent e",
+  "unit": "Unit 5 Silent e",
+  "goal": "An e at the end of a word is silent, but it makes the vowel before it say its name: cap, cape. kit, kite. hop, hope. cub, cube.",
+  "read_steps": "Look at the end: vowel, consonant, e; The e is silent; it makes the vowel say its name; Read the word with the long vowel.",
+  "hearts": [
+   "said",
+   "orange"
+  ],
+  "heart_kind": "review",
+  "story": "The Cut Rope",
+  "days": [
+   "a_e and i_e",
+   "o_e, u_e and e_e",
+   "Short or long? e or no e"
+  ],
+  "specific": {
+   "why": "Silent e changes everything: cap becomes cape. Kids must check the end of the word before deciding if the vowel is short or long.",
+   "mix": [
+    [
+     "Reads the vowel short (cap for cape)",
+     "\"Is there an e at the end? Then the vowel says its name.\" Point to the e, then the vowel."
+    ],
+    [
+     "Says the e at the end (cape-ee)",
+     "\"This e is silent. It is a helper.\" Cover the e and read again."
+    ],
+    [
+     "Spells without the e (cak)",
+     "\"Do you hear the vowel say its name? Add the silent e.\""
+    ]
+   ],
+   "got": "Your child reads kit and kite differently, and explains why.",
+   "adj": [
+    "Read word pairs together: cap and cape, hop and hope.",
+    "Ask your child to change short words into silent e words and read both."
+   ]
+  },
+  "general": [
+   "model",
+   "tell"
+  ],
+  "fits": "Where this fits: silent e is the first time a letter changes the sound of another letter: cap becomes cape. It builds on short vowels and leads to the tricky silent e words. We check the end of the word first, so your child chooses the vowel sound from the letters, not from a guess."
+ },
+ "5.2": {
+  "lesson": "5.2",
+  "name": "tricky silent e",
+  "unit": "Unit 5 Silent e",
+  "goal": "English words do not end in v, so we add a silent e: have, give, live. In come, some, done and love, the o says /u/ and the e is silent.",
+  "read_steps": "Look at the end: v e; No word ends in v, so the e is silent; In come, some, done and love, o says /u/.",
+  "hearts": [
+   "come",
+   "some",
+   "done"
+  ],
+  "heart_kind": "new",
+  "story": "The Dove in the Bell",
+  "days": [
+   "have, give, live",
+   "come, some, done, love",
+   "Mix tricky e words"
+  ],
+  "specific": {
+   "why": "Some silent e words are tricky: have, give and live keep a short vowel, and in come, some, done and love the o says /u/.",
+   "mix": [
+    [
+     "Reads have with a long vowel (hive)",
+     "\"This is a tricky e word. The e is just a helper.\" Read have, echo."
+    ],
+    [
+     "Reads come like home",
+     "\"In come, some and done, o says /u/.\" Say it, echo, reread."
+    ],
+    [
+     "Spells love with u (luv)",
+     "\"We hear /u/, but we write o: l o v e.\" Write it twice."
+    ]
+   ],
+   "got": "Your child reads have, come and love correctly without sounding out the e.",
+   "adj": [
+    "Group the tricky words on cards and read them as a family each day.",
+    "Ask your child to use come, some and done in a sentence they write."
+   ]
+  },
+  "general": [
+   "heart",
+   "spell"
+  ],
+  "fits": "Where this fits: some silent e words do not follow the rule, like have and come. It builds on Lesson 5.1 and leads to endings in Unit 6. Words that break a rule are learned by heart, the same way as heart words."
+ },
+ "6.1": {
+  "lesson": "6.1",
+  "name": "-s and -es",
+  "unit": "Unit 6 Endings",
+  "goal": "Add s to most words: cat, cats. After s, x, sh, ch or z, add e s: box, boxes. The e s adds a beat.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "from",
+   "are"
+  ],
+  "heart_kind": "new",
+  "story": "The Lunch Crabs",
+  "days": [
+   "-s",
+   "-es",
+   "Mix -s and -es"
+  ],
+  "specific": {
+   "why": "Endings add meaning: cat becomes cats. Most words just add s, but after s, x, sh, ch or z we add es, which adds a beat: boxes.",
+   "mix": [
+    [
+     "Leaves off the ending (cat for cats)",
+     "\"Look at the end. Is there an s?\" Read the ending, then the whole word."
+    ],
+    [
+     "Adds a beat to every word (cat-es)",
+     "\"Does cat end in s, x, sh, ch or z? No. So just s.\""
+    ],
+    [
+     "Spells box + s as boxs",
+     "\"After x we add e s. Hear the new beat in boxes?\""
+    ]
+   ],
+   "got": "Your child claps one beat for cats and two for boxes.",
+   "adj": [
+    "Clap the beats together: cat, cats, box, boxes.",
+    "Ask your child to explain when to add es."
+   ]
+  },
+  "general": [
+   "games",
+   "praise"
+  ],
+  "fits": "Where this fits: endings are small parts added to a word that change its meaning, like cat to cats. It builds on all the sounds so far and leads to -ed and -ing. We read the base word first, then add the ending, so long words feel manageable."
+ },
+ "6.2": {
+  "lesson": "6.2",
+  "name": "the -ed ending",
+  "unit": "Unit 6 Endings",
+  "goal": "The ending -ed can sound like /ed/, /d/ or /t/, but we always write it the same way: e d.",
+  "read_steps": "Cover the ending. Read the base word. Add e d and read the whole word.",
+  "hearts": [
+   "for"
+  ],
+  "heart_kind": "new",
+  "story": "",
+  "days": [
+   "/ed/ and /d/",
+   "/t/ and sorting all three",
+   "All three sounds, spelling and reading"
+  ],
+  "specific": {
+   "why": "The ending -ed sounds three ways (/ed/, /d/, /t/) but is always written e d. This lesson is about spelling as much as reading.",
+   "mix": [
+    [
+     "Says the ending as its own word (land ... ed)",
+     "Model it smooth once: \"landed, one word.\""
+    ],
+    [
+     "Gives every word the extra beat (jump-ed)",
+     "\"Does jump end in t or d? No. So no extra beat.\""
+    ],
+    [
+     "Spells the ending with t or d (jumpt, filld)",
+     "\"Your ears are working. But the ending is always e d.\" Write the base word, add e d."
+    ]
+   ],
+   "got": "Your child reads jumped with /t/, and still spells it with e d.",
+   "adj": [
+    "Cover the ending, read the base word, then add e d.",
+    "Ask your child to sort words by the ending sound and explain each one."
+   ]
+  },
+  "general": [
+   "spell",
+   "ido"
+  ],
+  "fits": "Where this fits: the ending -ed sounds three ways but is spelled one way, so this lesson is about spelling as much as reading. It builds on -s and -es and leads to -ing. We always write e d, because spelling by sound alone would give jumpt."
+ },
+ "6.3": {
+  "lesson": "6.3",
+  "name": "-ing",
+  "unit": "Unit 6 Endings",
+  "goal": "Add i n g to a base word: jump, jumping. The base word stays the same. Read the base word, then add /ing/.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "said",
+   "orange"
+  ],
+  "heart_kind": "new",
+  "story": "The Stick by the Bell",
+  "days": [
+   "-ing",
+   "Base word + ing",
+   "Mix -s, -ed and -ing"
+  ],
+  "specific": {
+   "why": "Adding -ing keeps the base word the same: jump, jumping. Kids may drop the ending or mix it up with -ed.",
+   "mix": [
+    [
+     "Reads the base word only (jump for jumping)",
+     "\"Look at the end. Is there an ending?\" Read ing, then the whole word."
+    ],
+    [
+     "Mixes up the endings (jumped for jumping)",
+     "Point to the ending: \"Is it e d or i n g?\""
+    ],
+    [
+     "Spells -ing as -in (jumpin)",
+     "\"We say jumpin', but we write i n g.\""
+    ]
+   ],
+   "got": "Your child finds the base word in jumping and reads the whole word smoothly.",
+   "adj": [
+    "Cover ing, read the base word, then uncover it.",
+    "Mix -s, -ed and -ing words and let your child name each ending."
+   ]
+  },
+  "general": [
+   "point",
+   "review"
+  ],
+  "fits": "Where this fits: -ing is the third ending, and the base word stays the same: jumping. It builds on -s and -ed and leads to longer words in Unit 7. Finding the base word first makes longer words easier to read."
+ },
+ "7.1": {
+  "lesson": "7.1",
+  "name": "Compound words",
+  "unit": "Unit 7 Syllables",
+  "goal": "Two small words can make one big word. Read each small word, then say it fast.",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "one",
+   "two"
+  ],
+  "heart_kind": "new",
+  "story": "The Sunset Sandbox",
+  "days": [
+   "Two small words, one big word",
+   "Clap the parts",
+   "Mix and read"
+  ],
+  "specific": {
+   "why": "Compound words join two small words into one big word: sun + set = sunset. Kids often stop after the first part or read the parts with a long gap.",
+   "mix": [
+    [
+     "Reads only the first small word (sun for sunset)",
+     "Cover the second part, read it, uncover it. Then: \"Say it fast.\""
+    ],
+    [
+     "Reads both parts with a long gap (sun ... set)",
+     "Model it smooth once: \"sunset, one word.\""
+    ],
+    [
+     "Guesses a word with the same start (sunfish for sunset)",
+     "Point to the second part: \"Read this part.\" Then put them together."
+    ]
+   ],
+   "got": "Your child reads sunset and bathtub as one smooth word, and can name the two small words inside.",
+   "adj": [
+    "Read each small word alone, then slide them together.",
+    "Ask your child to find compound words in The Sunset Sandbox."
+   ]
+  },
+  "general": [
+   "heart",
+   "books"
+  ],
+  "fits": "Where this fits: your child now moves from short words to longer ones, and compound words are a friendly first step because each part is a word they already know. It builds on Units 1 to 6 and leads to splitting longer words in Lesson 7.2. We read each part, then say it fast, so your child decodes the whole word instead of guessing from the first part."
+ },
+ "7.2": {
+  "lesson": "7.2",
+  "name": "Two closed syllables",
+  "unit": "Unit 7 Syllables",
+  "goal": "A closed syllable ends with a consonant, so the vowel is short. Split between the two middle consonants.",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "come",
+   "some"
+  ],
+  "heart_kind": "new",
+  "story": "The Muffin Job",
+  "days": [
+   "Split between two consonants",
+   "Same middle letters",
+   "Mix and read"
+  ],
+  "specific": {
+   "why": "Longer words split into parts: nap, kin. Each part ends with a consonant, so each vowel is short. Finding where to split is the new skill.",
+   "mix": [
+    [
+     "Splits in the wrong place (na-pkin)",
+     "\"Find the vowels. Split between the two consonants between them.\""
+    ],
+    [
+     "Gives a long vowel in a closed part (nape-kin)",
+     "\"This part ends with a consonant, so the vowel is short.\""
+    ],
+    [
+     "Reads parts but not the whole word",
+     "\"Read part one, read part two, now say it fast.\""
+    ]
+   ],
+   "got": "Your child splits napkin correctly and puts the parts back together smoothly.",
+   "adj": [
+    "Mark the vowels first, then find the split.",
+    "Ask your child to clap the parts and spell each part."
+   ]
+  },
+  "general": [
+   "tell",
+   "wait"
+  ],
+  "fits": "Where this fits: longer words are read in syllables, the beats in a word, like nap-kin. It builds on compound words and leads to open and closed syllables. We find the vowels, split, and read each part, which works for words your child has never seen."
+ },
+ "7.3": {
+  "lesson": "7.3",
+  "name": "Open and closed",
+  "unit": "Unit 7 Syllables",
+  "goal": "Open: the part ends with a vowel, so the vowel says its name (go). Closed: a consonant shuts the door, so the vowel is short (got).",
+  "read_steps": "Find the vowels; Split the word; Read each part, then say it fast.",
+  "hearts": [
+   "many",
+   "any"
+  ],
+  "heart_kind": "new",
+  "story": "Bo the Robot",
+  "days": [
+   "Open, like go",
+   "Open, then closed",
+   "Open or closed?"
+  ],
+  "specific": {
+   "why": "A part that ends in a vowel is open, and the vowel says its name (go). A part closed by a consonant has a short vowel (got).",
+   "mix": [
+    [
+     "Reads an open syllable short (rob-ot)",
+     "\"This part ends with a vowel. The door is open, so o says its name: ro.\""
+    ],
+    [
+     "Reads a closed syllable long (gote for got)",
+     "\"This part ends with t. The door is shut, so o is short.\""
+    ],
+    [
+     "Guesses the long word from the first part",
+     "Cover the second part, read the first, uncover, read the second, say it fast."
+    ]
+   ],
+   "got": "Your child looks at the end of each part and chooses long or short.",
+   "adj": [
+    "Ask for each part: \"Open or closed?\" before reading.",
+    "Let your child sort words into open and closed and explain why."
+   ]
+  },
+  "general": [
+   "games",
+   "teachback"
+  ],
+  "fits": "Where this fits: a syllable can be open (ends in a vowel, long sound) or closed (ends in a consonant, short sound). It builds on Lesson 7.2 and leads to the tricky endings in Unit 8. Looking at the end of each part tells your child which vowel sound to use."
+ },
+ "8.1": {
+  "lesson": "8.1",
+  "name": "tch",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "After a short vowel, the /ch/ sound at the end is spelled t c h. Three letters, one sound.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "could",
+   "would"
+  ],
+  "heart_kind": "new",
+  "story": "The Itch",
+  "days": [
+   "-atch and -itch",
+   "-etch, -otch, -utch",
+   "tch or ch?"
+  ],
+  "specific": {
+   "why": "After a short vowel, /ch/ at the end is spelled tch: match, itch. Three letters, one sound. A few words like much and rich just use ch.",
+   "mix": [
+    [
+     "Reads t and ch as two sounds (cat-ch)",
+     "\"t c h is one sound: /ch/.\" Read the start, add /ch/, blend."
+    ],
+    [
+     "Spells tch words with ch (cach)",
+     "\"Short vowel right before /ch/? Then we write t c h.\""
+    ],
+    [
+     "Says a long vowel (maytch)",
+     "\"tch comes after a short vowel.\" Say the short vowel, then the word."
+    ]
+   ],
+   "got": "Your child spells catch and itch with tch, and knows much and rich are different.",
+   "adj": [
+    "Underline tch as one team before reading.",
+    "Ask your child why much has ch but match has tch."
+   ]
+  },
+  "general": [
+   "spell",
+   "reread"
+  ],
+  "fits": "Where this fits: some sounds have a spelling that depends on where they are in the word, like tch after a short vowel. It builds on ch from Unit 3 and leads to dge. We teach the spelling pattern, so your child can spell as well as read."
+ },
+ "8.2": {
+  "lesson": "8.2",
+  "name": "dge",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "After a short vowel, the /j/ sound at the end is spelled d g e. The e is silent.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "should",
+   "were"
+  ],
+  "heart_kind": "new",
+  "story": "Fudge on the Ledge",
+  "days": [
+   "-adge, -edge, -idge",
+   "-odge, -udge",
+   "tch or dge?"
+  ],
+  "specific": {
+   "why": "After a short vowel, /j/ at the end is spelled dge: badge, bridge. The e is silent, and kids may mix dge up with tch.",
+   "mix": [
+    [
+     "Reads the e as a sound (bad-ge-e)",
+     "\"d g e is one sound: /j/. The e is silent.\""
+    ],
+    [
+     "Spells /j/ with j or ge (baj, brige)",
+     "\"Short vowel, then /j/ at the end? We write d g e.\""
+    ],
+    [
+     "Mixes up tch and dge",
+     "Hand on throat for the last sound. Buzz: /j/, dge. Quiet: /ch/, tch."
+    ]
+   ],
+   "got": "Your child reads bridge and fudge with /j/, and spells them with dge.",
+   "adj": [
+    "Sort a few words: tch or dge, feeling the throat.",
+    "Ask your child to explain the throat trick to you."
+   ]
+  },
+  "general": [
+   "tired",
+   "fun"
+  ],
+  "fits": "Where this fits: dge is the spelling of /j/ after a short vowel, and it pairs with tch. It builds on Lesson 8.1 and leads to the long vowel families in Lesson 8.3. Feeling the buzz in the throat helps your child choose between the two."
+ },
+ "8.3": {
+  "lesson": "8.3",
+  "name": "-ild, -old, -ind, -olt, ost",
+  "unit": "Unit 8 Tricky Sounds",
+  "goal": "In these word families the vowel says its name: o in old, olt, ost; i in ild, ind. They break the closed rule.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "there",
+   "their"
+  ],
+  "heart_kind": "new",
+  "story": "The Gold Colt",
+  "days": [
+   "-old, -olt, -ost",
+   "-ild, -ind",
+   "Mix and read"
+  ],
+  "specific": {
+   "why": "In old, olt, ost, ild and ind, the vowel says its name: cold, find. These families break the usual short vowel rule.",
+   "mix": [
+    [
+     "Reads the vowel short (cold like cod)",
+     "\"This is a word family where o says its name: old.\""
+    ],
+    [
+     "Reads every word with a long vowel",
+     "Show cold and cod: \"Only these families change the vowel.\""
+    ],
+    [
+     "Guesses from the first letter",
+     "Cover the first letter, read the family, uncover and blend."
+    ]
+   ],
+   "got": "Your child reads cold, colt, find and mild with a long vowel.",
+   "adj": [
+    "Read the family ending first, then add the first sound.",
+    "Ask your child to find these families in The Gold Colt."
+   ]
+  },
+  "general": [
+   "books",
+   "streak"
+  ],
+  "fits": "Where this fits: some word families break the short vowel rule, like old and find. It builds on closed syllables and leads to bossy r in Unit 9. We learn each family as a chunk, so your child reads cold as a whole, not letter by letter."
+ },
+ "9.1": {
+  "lesson": "9.1",
+  "name": "ar",
+  "unit": "Unit 9 Bossy R",
+  "goal": "Bossy r changes the vowel. a and r together make one sound, the sound in car.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "four",
+   "your"
+  ],
+  "heart_kind": "new",
+  "story": "A Jar of Stars",
+  "days": [
+   "ar at the end",
+   "ar in the middle",
+   "ar or short a?"
+  ],
+  "specific": {
+   "why": "Bossy r changes the vowel: a and r together make one sound, /ar/, as in car. Kids may read short a instead.",
+   "mix": [
+    [
+     "Reads a and r as two sounds (c-a-r)",
+     "\"a r is one sound: /ar/.\" Touch the team, say /ar/, blend."
+    ],
+    [
+     "Says short a (cat for cart)",
+     "\"Is there an r after the a? Bossy r changes it: /ar/.\""
+    ],
+    [
+     "Mixes up ar and or",
+     "Open wide for /ar/. Round lips for /or/."
+    ]
+   ],
+   "got": "Your child sees ar and says /ar/ as one sound, as in star and farm.",
+   "adj": [
+    "Circle ar as one team before reading.",
+    "Ask your child to find ar words in A Jar of Stars."
+   ]
+  },
+  "general": [
+   "heart",
+   "games"
+  ],
+  "fits": "Where this fits: bossy r changes the vowel before it, so ar is one sound, not a plus r. It builds on short vowels and leads to or, er and the other r sounds. We teach ar as one team, so your child does not read c-a-r."
+ },
+ "9.2": {
+  "lesson": "9.2",
+  "name": "or, ore",
+  "unit": "Unit 9 Bossy R",
+  "goal": "o and r together make the sound in corn. At the end of a word, it is often o r e, and the e is silent.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "does",
+   "done"
+  ],
+  "heart_kind": "new",
+  "story": "The Storm at the Shore",
+  "days": [
+   "or",
+   "ore",
+   "ar or or?"
+  ],
+  "specific": {
+   "why": "o and r make the sound in corn. At the end of a word it is often ore, with a silent e: more, shore.",
+   "mix": [
+    [
+     "Reads o and r as two sounds",
+     "\"o r is one sound: /or/.\" Touch the team, say /or/, blend."
+    ],
+    [
+     "Says /ar/ for /or/ (card for cord)",
+     "\"Round lips: /or/. Open wide: /ar/.\" Look at the vowel, reread."
+    ],
+    [
+     "Reads the e in ore (mor-ee)",
+     "\"The e is silent. o r e says /or/.\""
+    ]
+   ],
+   "got": "Your child reads corn and more with the same /or/ sound.",
+   "adj": [
+    "Compare ar and or words side by side.",
+    "Ask your child to spell more and shore and explain the silent e."
+   ]
+  },
+  "general": [
+   "tell",
+   "point"
+  ],
+  "fits": "Where this fits: or and ore are the next bossy r sounds, as in corn and more. It builds on ar and leads to er. Comparing ar and or side by side trains careful listening and looking."
+ },
+ "9.3": {
+  "lesson": "9.3",
+  "name": "er",
+  "unit": "Unit 9 Bossy R",
+  "goal": "e and r together make the sound in her. Lots of longer words end with e r.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "other",
+   "mother"
+  ],
+  "heart_kind": "new",
+  "story": "Fern’s Letter",
+  "days": [
+   "er in short words",
+   "er at the end",
+   "ar, or, er"
+  ],
+  "specific": {
+   "why": "e and r make the sound in her. Many longer words end in er, like sister, so kids learn to read the parts.",
+   "mix": [
+    [
+     "Reads e and r as two sounds (h-e-r)",
+     "\"e r is one sound: /er/.\" Touch the team, blend."
+    ],
+    [
+     "Drops the er at the end of a long word",
+     "\"Read the first part, then the e r part, then say it fast: sis, ter.\""
+    ],
+    [
+     "Mixes up ar, or, er",
+     "Say the anchor words car, corn, her: \"Which one does it sound like?\""
+    ]
+   ],
+   "got": "Your child reads sister and mother in parts and puts them together.",
+   "adj": [
+    "Clap the parts of longer er words.",
+    "Ask your child to list words that end in er."
+   ]
+  },
+  "general": [
+   "choral",
+   "review"
+  ],
+  "fits": "Where this fits: er is the sound in her, and it ends many longer words like sister. It builds on ar and or and leads to ir and ur. Reading in parts helps your child handle longer words."
+ },
+ "9.4": {
+  "lesson": "9.4",
+  "name": "ir, ur, and er",
+  "unit": "Unit 9 Bossy R",
+  "goal": "i r and u r make the same sound as e r, the sound in her. After w, o r makes it too (worm).",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "heard",
+   "learn"
+  ],
+  "heart_kind": "new",
+  "story": "The Bird and the Worm",
+  "days": [
+   "ir",
+   "ur and wor",
+   "All bossy r"
+  ],
+  "specific": {
+   "why": "ir and ur make the same sound as er: bird, turn. After w, or says /er/ too, as in worm. Three spellings, one sound.",
+   "mix": [
+    [
+     "Reads ir or ur with a short vowel (bid for bird)",
+     "\"Bossy r: i r says /er/.\" Touch the team, blend."
+    ],
+    [
+     "Reads worm like corn",
+     "\"After w, o r says /er/: worm, word, work.\""
+    ],
+    [
+     "Spells with the wrong team (burd)",
+     "\"Three ways to spell /er/. This word uses i r.\" Write it twice."
+    ]
+   ],
+   "got": "Your child reads bird, turn and worm with the same /er/ sound.",
+   "adj": [
+    "Sort words by spelling: er, ir, ur.",
+    "Ask your child which spelling a word uses, and write it twice."
+   ]
+  },
+  "general": [
+   "spell",
+   "short"
+  ],
+  "fits": "Where this fits: one sound, /er/, can be spelled er, ir or ur, and or after w. It builds on er and leads to air, are and ear in Unit 10. For spelling, your child learns which spelling each word uses by seeing and writing it."
+ },
+ "10.1": {
+  "lesson": "10.1",
+  "name": "air, are",
+  "unit": "Unit 10 More Bossy R",
+  "goal": "a i r and a r e both make the sound in chair and care.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "wear"
+  ],
+  "heart_kind": "new",
+  "story": "The Fair Chair",
+  "days": [
+   "air",
+   "are",
+   "Mix air and are"
+  ],
+  "specific": {
+   "why": "air and are both say /air/, as in chair and care. Kids need to learn which spelling each word uses.",
+   "mix": [
+    [
+     "Reads a i r as /a/ plus /r/",
+     "\"a i r is one sound: /air/.\" Touch the team, blend."
+    ],
+    [
+     "Reads are like car (/ar/)",
+     "\"With the silent e, a r e says /air/: care, share.\""
+    ],
+    [
+     "Spells with the other team (chare)",
+     "\"Both say /air/. This word uses a i r.\" Write it twice."
+    ]
+   ],
+   "got": "Your child reads chair and care with the same sound, and knows their spellings.",
+   "adj": [
+    "Sort words into air and are.",
+    "Ask your child to find air and are words in The Fair Chair."
+   ]
+  },
+  "general": [
+   "books",
+   "tired"
+  ],
+  "fits": "Where this fits: air and are both say /air/, so reading is easy but spelling needs memory. It builds on the bossy r sounds and leads to ear. We read the team as one sound and practise each word's spelling."
+ },
+ "10.2": {
+  "lesson": "10.2",
+  "name": "ear",
+  "unit": "Unit 10 More Bossy R",
+  "goal": "e a r makes the sound in hear and near. Bear and pear are heart words: they say /air/.",
+  "read_steps": "Find the team; Say its sound; Read the whole word.",
+  "hearts": [
+   "bear",
+   "pear"
+  ],
+  "heart_kind": "new",
+  "story": "Hear the Gear",
+  "days": [
+   "ear",
+   "ear word families",
+   "Review air, are, and ear"
+  ],
+  "specific": {
+   "why": "ear usually says /ear/, as in hear and near. But bear and pear say /air/, so they are heart words.",
+   "mix": [
+    [
+     "Reads e a r as two sounds",
+     "\"e a r is one sound: /ear/.\" Touch the team, blend."
+    ],
+    [
+     "Reads bear like hear",
+     "\"Bear and pear are heart words. They say /air/.\" Point to the heart."
+    ],
+    [
+     "Mixes up /ear/ and /air/",
+     "Say the anchors hear and chair: \"Which one?\""
+    ]
+   ],
+   "got": "Your child reads near and hear with /ear/, and remembers bear and pear.",
+   "adj": [
+    "Read bear and pear as heart words every day this week.",
+    "Review air, are and ear words together."
+   ]
+  },
+  "general": [
+   "ido",
+   "streak"
+  ],
+  "fits": "Where this fits: ear usually says /ear/, but bear and pear say /air/ and are learned by heart. It builds on air and are and reviews all the r sounds. Knowing which words break the pattern keeps your child from over-applying a rule."
+ },
+ "_general_tips": {
+  "ido": [
+   "I do, we do, you do",
+   "Be the tour guide first: show the way, walk it together, then let your child lead. Showing first means no guessing."
+  ],
+  "model": [
+   "Think out loud",
+   "Say what you notice as you read, like a sports coach talking through a move. Your child hears how a reader works it out."
+  ],
+  "heart": [
+   "Heart words by heart",
+   "Some words break the rules, so we learn them like a friend's name, not by sounding out. That is faster and stops guessing."
+  ],
+  "choral": [
+   "Together, then alone",
+   "Read a line as a duet first, then hand your child the solo. The duet gives a safe first try."
+  ],
+  "praise": [
+   "Praise what they did",
+   "Swap \"Good job!\" for the real thing: \"You sounded out every letter in mat.\" Your child learns what to do again."
+  ],
+  "kind": [
+   "Fix mistakes kindly",
+   "Be a coach, not a referee: say the word the right way, let your child say it back, and move on. Calm fixes keep kids willing to try."
+  ],
+  "point": [
+   "Point under each word",
+   "Make your finger a little train on the tracks, moving left to right. It stops skipping and keeps eyes on the letters."
+  ],
+  "wait": [
+   "Give wait time",
+   "Count to five in your head before you help. That little pause is your child's turn to think."
+  ],
+  "reread": [
+   "Reread for smoother reading",
+   "Read a sentence twice, like practising a song. The second time is smoother, and your child feels the progress."
+  ],
+  "short": [
+   "Keep it short and daily",
+   "Think of it as a daily snack, not a weekly feast. About 10 minutes a day beats one long session."
+  ],
+  "review": [
+   "Mix in old words",
+   "Shuffle a few old words into the warm-up, like revisiting favourite songs. Old skills stay strong."
+  ],
+  "teachback": [
+   "Let your child be the teacher",
+   "Hand over the teacher's hat: ask your child to explain the rule to you or a toy. Teaching it shows they really get it."
+  ],
+  "tired": [
+   "Stop before tired",
+   "Watch for the wiggles. Sighs, wiggling or guessing mean it is time to stop, so end on a word they read well."
+  ],
+  "streak": [
+   "Celebrate showing up",
+   "Mark each day you read together on a calendar. If you miss a day, no worries: just start again tomorrow."
+  ],
+  "fun": [
+   "Make it playful",
+   "Try a silly voice, race a timer, or let your child pick the next word. Fun keeps kids coming back."
+  ],
+  "games": [
+   "Games and the trail",
+   "After the lesson, let your child play that lesson's games or trail stops alone, in short bursts of 5 to 10 minutes. They also make a quick warm-up the next day."
+  ],
+  "books": [
+   "Books at the right level",
+   "Pick books that mostly use sounds already taught. Five-finger check: if your child misses more than about five words on a page, try an easier book. Rereading favorites is great practice."
+  ],
+  "tell": [
+   "It's OK to just tell them",
+   "You do not have to make your child sound out every word. For heart words, or when they are tired, say the word and move on. Save the sounding out for words they can decode."
+  ],
+  "spell": [
+   "Spelling helper",
+   "Say the word, tap the sounds on fingers, write a letter for each sound, then check it. Tapping makes the sounds easy to count."
+  ]
+ }
+}
