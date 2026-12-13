@@ -81,7 +81,7 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(screens.includes('Where to Start. Opens the trail map and the placement test.'));
   assert.ok(screens.includes('function openTrailMap'));
   assert.ok(screens.includes("'Search', TILE.search"));
-  assert.ok(screens.includes("'Grown-ups'"));
+  assert.ok(screens.includes("'Materials and Settings'"));
   assert.ok(screens.includes('Take the Placement Test'));
   assert.ok(screens.includes('img/units/tile'));
   assert.ok(screens.includes('img/trail/trail_map.webp'));

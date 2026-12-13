@@ -256,7 +256,7 @@
     const label = opts && opts.label;
     const short = opts && opts.short;
     const lines = label ? String(label).split('\n') : [];
-    const plain = label ? String(label).replace(/\n/g, ' ') : 'Grown-ups';
+    const plain = label ? String(label).replace(/\n/g, ' ').replace(/&/g, 'and') : 'Materials and Settings';
     const aria = (opts && opts.ariaLabel) || (plain + '. Press and hold to open.');
     let lab = null;
     if (short && label) {
@@ -361,7 +361,7 @@
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
     openModal(h('div', { class: 'grown' },
-      h('h2', null, 'Grown-ups'),
+      h('h2', null, 'Materials and Settings'),
       h('a', { class: 'btn big primary tmbtn', href: '#/teachers', onclick: () => { modalRoot.innerHTML = ''; } }, 'Teacher Materials'),
       h('p', { class: 'gunote' }, 'Units 1 to 12 and Foundations are open. Progress is saved only on this device. Nothing is sent anywhere.'),
       h('h3', { class: 'guhead' }, 'Settings'),
@@ -1003,7 +1003,7 @@
     }, icon('map'), h('span', { class: 'homejump-lab' },
       h('span', { class: 'homejump-l1' }, 'Jump to'),
       h('span', { class: 'homejump-l2' }, 'unit')));
-    const teacherBtn = IR.ui.gearButton({ label: 'Grown-ups', ariaLabel: 'Grown-ups. Press and hold to open.' });
+    const teacherBtn = IR.ui.gearButton({ label: 'Materials\n& Settings', ariaLabel: 'Materials and Settings. Press and hold to open.' });
     const corner = h('div', { class: 'home-corner' }, jumpBtn, teacherBtn);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */

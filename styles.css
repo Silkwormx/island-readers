@@ -4575,3 +4575,5 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 .grown .guchests .rdcheck{margin:.5rem 0;border-width:1px}
 @media (max-width:480px){.modal:has(.grown){padding:1.1rem 1rem}.grown .gurow .btn{flex:1 1 auto}}
 .hbanner .grownlab, .grownlab{white-space:nowrap}
+/* IR-82b: two-line "Materials / & Settings" label */
+.skyhome.ledges .grownwrap .grownlab,.hbanner .grownlab{white-space:normal}
