@@ -835,20 +835,22 @@
   /* In-app slideshow. Home, Back, Forward, and full screen. One deck, Day 1 to Day 3 jumps. */
   IR.slides1012 = function (sound) {
     IR.newScreen();
-    const root = h('div', { class: 'screen slidescreen u1012slides', tabindex: '0', 'data-sound': sound });
+    const root = h('div', { class: 'screen slidescreen', tabindex: '0', 'data-sound': sound }); /* IR-75: Unit 6 layout */
     const stage = h('div', { class: 'slide-stage' });
     const img = h('img', { class: 'slide-img', alt: 'Lesson slide' });
     const counter = h('div', { class: 'slide-count', 'aria-live': 'polite' }, '');
     const jumps = h('div', { class: 'slide-days' });
-    const back = h('button', { class: 'btn big slidebtn', type: 'button' }, 'Back');
-    const fwd = h('button', { class: 'btn big slidebtn', type: 'button' }, 'Forward');
-    const fs = h('button', { class: 'btn big slidebtn', type: 'button', 'aria-pressed': 'false' }, 'Full screen');
-    const home = IR.ui.homeButton();
-    home.classList.add('slidebtn');
-    const bar = h('div', { class: 'slidebar' }, home, back, fwd, fs);
-    const top = h('div', { class: 'slide-top' }, h('h1', { class: 'slide-title' }, 'Slides'), counter);
-    stage.append(img);
-    root.append(top, jumps, stage, bar);
+    /* IR-75: Unit 6 layout. Side arrows move between slides, one small Exit button (top left) returns to the unit page,
+       and a Full button in the top bar gives the full-screen option. No bottom bar and no Home button. */
+    const back = h('button', { class: 'slide-nav slide-prev', type: 'button', 'aria-label': 'Previous slide' }, '\u25C0');
+    const fwd = h('button', { class: 'slide-nav slide-next', type: 'button', 'aria-label': 'Next slide' }, '\u25B6');
+    const fs = IR.slideFullButton(() => root);
+    const exit = IR.slideExit(sound);
+    const fsExit = IR.slideFsExit(() => root);
+    const top = h('div', { class: 'slide-top' }, exit, h('h1', { class: 'slide-title' }, 'Slides'), fs, counter);
+    stage.append(back, fwd, img);
+    top.append(fsExit);
+    root.append(top, jumps, stage);
     app.append(root);
     let slides = []; let days = []; let i = 0; let keyHandler = null;
     function show() {
@@ -867,13 +869,6 @@
     function go(d) { if (!slides.length) return; i = Math.max(0, Math.min(slides.length - 1, i + d)); show(); }
     back.addEventListener('click', () => go(-1));
     fwd.addEventListener('click', () => go(1));
-    fs.addEventListener('click', () => {
-      const on = document.fullscreenElement === root;
-      const p = on ? document.exitFullscreen() : (root.requestFullscreen ? root.requestFullscreen() : Promise.resolve());
-      if (p && p.catch) p.catch(function () {});
-      fs.setAttribute('aria-pressed', on ? 'false' : 'true');
-      fs.textContent = on ? 'Full screen' : 'Exit';
-    });
     let touchX = 0;
     stage.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
     stage.addEventListener('touchend', (e) => {
@@ -885,11 +880,11 @@
       else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
       else if (e.key === 'Home') { e.preventDefault(); i = 0; show(); }
       else if (e.key === 'End') { e.preventDefault(); i = slides.length - 1; show(); }
-      else if (e.key === 'Escape' && !document.fullscreenElement) { location.hash = '#/teachers'; }
+      else if (e.key === 'Escape' && !document.fullscreenElement) { exit.click(); }
     };
     window.addEventListener('keydown', keyHandler);
     const oldCleanup = IR._slideCleanup; if (typeof oldCleanup === 'function') oldCleanup();
-    IR._slideCleanup = () => { window.removeEventListener('keydown', keyHandler); };
+    IR._slideCleanup = () => { window.removeEventListener('keydown', keyHandler); if (fs._sync) document.removeEventListener('fullscreenchange', fs._sync); if (fsExit._sync) document.removeEventListener('fullscreenchange', fsExit._sync); };
     const slideRoot = 'materials/unit' + sound.slice(1, 3) + '/slides/' + sound + '/';
     fetch(slideRoot + 'manifest.json').then((r) => r.json()).then((man) => {
       slides = (man.slides || []).map((name) => slideRoot + name);

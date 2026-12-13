@@ -3643,10 +3643,15 @@
     const next = h('button', { class: 'btn big next', type: 'button' }, 'Next');
     const jumps = h('div', { class: 'fs-dayjumps' });
     const menuHold = h('div', { class: 'fs-slidemenu' });
-    const view = h('div', { class: 'screen fs-slideview' },
+    let view = null;
+    const fsFull = IR.slideFullButton ? IR.slideFullButton(() => view) : null;
+    const fsExit = IR.slideFsExit ? IR.slideFsExit(() => view) : null;
+    view = h('div', { class: 'screen fs-slideview' },
       h('header', { class: 'uA-top' },
-        IR.ui.pageNav('#/foundation/letters/' + team),
-        h('div', { class: 'fs-slidehead' }, h('h1', { class: 'uA-title' }, named), dayEl, counter)),
+        /* IR-75: one back button that returns to the Foundations page. */
+        IR.slideExit ? IR.slideExit('foundation') : IR.ui.pageNav('#/foundation', 'Back to Foundations'),
+        h('div', { class: 'fs-slidehead' }, h('h1', { class: 'uA-title' }, named), dayEl, counter),
+        IR.slideFullButton ? fsFull : null),
       jumps,
       h('div', { class: 'fs-slidestage' }, menuHold, writeHost, img),
       h('div', { class: 'lesson-nav fs-slidenav' }, prev, next));
@@ -3725,7 +3730,12 @@
     window.addEventListener('keydown', onKey);
     const old = IR._slideCleanup;
     if (typeof old === 'function') old();
-    IR._slideCleanup = () => window.removeEventListener('keydown', onKey);
+    if (fsExit) view.querySelector('.uA-top').append(fsExit);
+    IR._slideCleanup = () => {
+      window.removeEventListener('keydown', onKey);
+      if (fsFull && fsFull._sync) document.removeEventListener('fullscreenchange', fsFull._sync);
+      if (fsExit && fsExit._sync) document.removeEventListener('fullscreenchange', fsExit._sync);
+    };
     fetch(deck.images + 'manifest.json').then((res) => res.json()).then((data) => {
       if (data && data.count) total = data.count;
       if (data && data.days && data.days.length) {
