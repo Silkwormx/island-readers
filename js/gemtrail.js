@@ -3900,11 +3900,11 @@
   }
 
   /* ---------- stop flow ---------- */
-  function runStop(app, L, si) {
+  function runStop(app, L, si, startBeat) {
     const stop = stopsOf(L)[si];
     if (!stop) { map(app, L); return; }
     const beats = stop.beats || [stop.id];
-    let b = 0;
+    let b = startBeat > 0 && startBeat < beats.length ? startBeat : 0;
     /* Teacher Back from the gem screen replays the stop's last step. The gem is already saved, so finishing it again
        only shows "Gem safe" (celebrate() adds a gem only when it is not in the pouch yet). */
     const replayLast = () => { b = Math.max(0, beats.length - 1); if (PLAY[beats[b]]) PLAY[beats[b]](ctx); else map(app, L); };
@@ -3921,7 +3921,7 @@
         else location.hash = base(L);
       }
     };
-    if (PLAY[beats[0]]) PLAY[beats[0]](ctx);
+    if (PLAY[beats[b]]) PLAY[beats[b]](ctx);
     else map(app, L);
   }
   function bgVars(T, cheer) {
@@ -4346,7 +4346,8 @@
         /* Slide decks link here (Song Stop slide): the teacher opens the lesson song even when the stop is still locked on this device. */
         let si = stopsOf(L).findIndex((st) => st.id === 'song');
         if (si < 0) si = stopsOf(L).findIndex((st) => (st.beats || []).indexOf('song') >= 0);
-        if (si >= 0) { runStop(app, L, si); return; }
+        /* IR-84: Foundations rides the song with Meet the letters (beats ['fmeet', 'song']), so open the song step, not step 1. */
+        if (si >= 0) { runStop(app, L, si, (stopsOf(L)[si].beats || []).indexOf('song')); return; }
         map(app, L); return;
       }
       const m = /^(\d+)$/.exec(t);
