@@ -2347,7 +2347,7 @@
     books: BOOKS,
     /* Read by js/gemtrail.js: this trail's stops and saved gems. */
     ext: {
-      stops: STOPS.map((x) => ({ id: x.id, name: x.name })),
+      stops: STOPS.map((x) => ({ id: x.id, name: x.name, beats: x.beats || [x.id] })),   /* IR-84: keep beats so the Unit 1 Songs list finds the Lesson 1.1 song */
       gems() { return load().gems; },
       save(g) { const st = load(); st.gems = Array.isArray(g) ? g.slice() : []; save(st); },
       setFrom(v) { const st = load(); st.moveFrom = v; save(st); },
