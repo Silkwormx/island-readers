@@ -1873,6 +1873,13 @@
     if (L.focusKind === 'blend' || L.focusKind === 'prefix') return 'starts with';
     return 'has';
   }
+  /* Yes/no stops name the pattern. A suffix keeps its hyphen on the button and in the direction (-est, -ful),
+     so it reads as an ending, not a word. Speech is unchanged (the clip key drops punctuation). */
+  function ynPat(label) {
+    const raw = String(label || '').trim();
+    const c = cleanPat(raw);
+    return c && /^-/.test(raw) ? '-' + c : c;
+  }
   function patternSpeech(p) {
     const map = {
       '\u0101': 'long a', '\u0113': 'long e', '\u012b': 'long i', '\u014d': 'long o', '\u016b': 'long u',
@@ -1959,6 +1966,7 @@
   function gemLine(name) { return 'You got the ' + name + ' gem!'; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   const FILL_DIR = 'Read the sentence. Tap the missing word.';
+  const PICWORD_DIR = 'Look at the picture. Tap the word that matches.';
   const ASK_DIR = 'Think about the story.';
   function blankOf(L, s) {
     const words = s.text.split(' ');
@@ -2415,6 +2423,36 @@
       }
     }
   };
+  /* "Finish the sentence" (suffix units): a short sentence with a blank and 2 word choices (same base, different ending).
+     The child reads. Only the direction is spoken; the sentence, the choices and the answer are not read aloud. */
+  const FINISH_DIR = 'Read the sentence. Tap the word that fits.';
+  function playFinish(ctx, F) {
+    const L = ctx.L;
+    const items = shuffle(F.items.map((x) => Object.assign({}, x))).slice(0, F.n || 8).map((x) => {
+      const parts = String(x.text).split('___');
+      const aft = parts[1] || ''; const pm = /^([.,!?]+)\s*/.exec(aft);
+      return { answer: x.answer, before: parts[0] || '', after: pm ? aft.slice(pm[0].length) : aft, punct: pm ? pm[1] : '', choices: shuffle([x.answer].concat(x.choices.filter((w) => w !== x.answer))) };
+    });
+    const dir = F.prompt || FINISH_DIR;
+    playRounds(ctx, {
+      title: F.title || 'Finish the sentence', view: 'fill', items: items, cheer: 'small',
+      instr() { return dir; },
+      itemSay() { return Promise.resolve(false); },
+      after() { return null; },
+      hint() { return Promise.resolve(false); },
+      hintText() { return 'Read the sentence again.'; },
+      yesText() { return 'Yes!'; },
+      render(item, status, hit) {
+        const blank = h('span', { class: 'gt-blankwrap' }, h('span', { class: 'gt-blank' }, '\u00a0'), item.punct || '');
+        const line = h('p', { class: 'u11t-line gt-sent gt-finishsent' }, wordNode(item.before.trim(), L, { sentence: true }), blank, wordNode(item.after.trim(), L, { sentence: true }));
+        const row = choiceRow(L, item.choices, (w, b) => {
+          if (w === item.answer) { const bl = line.querySelector('.gt-blank'); if (bl) { bl.textContent = w; bl.classList.add('is-in'); } }
+          hit(w === item.answer, b);
+        });
+        return h('div', { class: 'u11t-card u11t-picsent gt-finish' }, h('p', { class: 'u11t-prompt gt-filldir' }, dir), line, row, status);
+      }
+    });
+  }
   function playSort(ctx, list, title, cap) {
     const L = ctx.L;
     if (!L.bins || !list || !list.length) { ctx.next(); return; }
@@ -3356,7 +3394,7 @@
         }
       });
     },
-    sort(ctx) { playSort(ctx, ctx.L.sort, 'Sort', 8); },
+    sort(ctx) { if (ctx.L.finish && (ctx.L.finish.items || []).length) { playFinish(ctx, ctx.L.finish); return; } playSort(ctx, ctx.L.sort, 'Sort', 8); },
     sortWarm(ctx) { playSort(ctx, ctx.L.sortWarm, 'Sort', 4); },
     sortReview(ctx) { playSort(ctx, ctx.L.sortReview, 'Sort', 4); },
     chain(ctx) {
@@ -3668,7 +3706,7 @@
     }
     if (g.type === 'yesno') {
       const items = shuffle(g.items.map((x) => Object.assign({}, x)));
-      const pat0 = cleanPat(g.label) || patternLabel(L);
+      const pat0 = ynPat(g.label) || patternLabel(L);
       const where0 = /end/.test(g.post || '') ? 'ends in' : (/start/.test(g.pre || '') ? 'starts with' : ynWhere(L));
       const dir0 = 'Press the green button if the word ' + where0 + ' ' + patternSpeech(pat0) + '. Press the red button if it does not.';
       playRounds(ctx, {
@@ -3728,6 +3766,34 @@
             h('div', { class: 'u11t-ask' }, speakerBtn(() => sayText(item.word), 'Hear the word'), prompt ? h('p', { class: 'u11t-prompt' }, prompt) : null),
             g.pics ? paPic(g, item.word) : null,
             word, row);
+        }
+      });
+      return;
+    }
+    /* pick, flipped (suffix units): ONE big picture, the child reads and taps the word that matches it.
+       Only the direction is spoken. The choices and the answer are never read aloud, and choices are not tap-to-hear. */
+    if (g.type === 'pick' && g.answer === 'word') {
+      const rounds = g.rounds.map((r) => Object.assign({}, r, { choices: shuffle(r.choices.slice()) }));
+      const dir = g.prompt || PICWORD_DIR;
+      playRounds(ctx, {
+        title: g.title, view: 'picsent', items: rounds, cheer: 'small',
+        instr() { return dir; },
+        itemSay() { return Promise.resolve(false); },
+        after() { return null; },
+        hint() { return Promise.resolve(false); },
+        hintText() { return 'Look at the picture again.'; },
+        yesText() { return 'Yes!'; },
+        render(item, status, hit, first) {
+          const src = item.pic || (g.pics && g.pics[item.answer]) || ALLPICS[String(item.answer).toLowerCase()];
+          const row = choiceRow(L, item.choices, (w, b) => {
+            item.tapped = w;
+            if (w === item.answer) b.classList.add('is-in');
+            hit(w === item.answer, b);
+          });
+          return h('div', { class: 'u11t-card u11t-picsent gt-picword' },
+            src ? h('img', { class: 'u11t-pic u11t-bigpic', src: src, alt: '' }) : null,
+            h('p', { class: 'u11t-prompt' }, dir),
+            row, status);
         }
       });
       return;
@@ -4165,6 +4231,8 @@
         const where = /end/.test(g.post || '') ? 'ends in' : (/start/.test(g.pre || '') ? 'starts with' : ynWhere(L));
         out.add('Press the green button if the word ' + where + ' ' + patternSpeech(pat) + '. Press the red button if it does not.');
       });
+      if (L.finish && (L.finish.items || []).length) out.add(L.finish.prompt || FINISH_DIR);
+      (L.pa || []).forEach((g) => { if (g && g.type === 'pick' && g.answer === 'word') out.add(g.prompt || PICWORD_DIR); });
       (L.meet || []).forEach((m) => { if (m && m.try && m.try.prompt) out.add(m.try.prompt); });
       out.add(endLineFor(L));
       chainPairs(L).forEach((p) => out.add(chainLine(p.from, p.answer)));

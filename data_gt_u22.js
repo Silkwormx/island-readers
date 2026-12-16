@@ -92,7 +92,7 @@
       {
        "type": "yesno",
        "title": "Does it end with /shun/?",
-       "label": "potion",
+       "label": "-tion",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like potion?",
@@ -133,9 +133,10 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "station": "img/u22pics/station.webp",
         "lotion": "img/u22pics/lotion.webp",
@@ -147,9 +148,6 @@
        "rounds": [
         {
          "answer": "station",
-         "say": [
-          "station"
-         ],
          "choices": [
           "station",
           "lotion",
@@ -158,9 +156,6 @@
         },
         {
          "answer": "lotion",
-         "say": [
-          "lotion"
-         ],
          "choices": [
           "lotion",
           "potion",
@@ -169,9 +164,6 @@
         },
         {
          "answer": "potion",
-         "say": [
-          "potion"
-         ],
          "choices": [
           "potion",
           "vacation",
@@ -180,9 +172,6 @@
         },
         {
          "answer": "vacation",
-         "say": [
-          "vacation"
-         ],
          "choices": [
           "vacation",
           "direction",
@@ -191,9 +180,6 @@
         },
         {
          "answer": "direction",
-         "say": [
-          "direction"
-         ],
          "choices": [
           "direction",
           "invention",
@@ -202,9 +188,6 @@
         },
         {
          "answer": "invention",
-         "say": [
-          "invention"
-         ],
          "choices": [
           "invention",
           "station",
@@ -689,7 +672,7 @@
       {
        "type": "yesno",
        "title": "Does it end with /cher/?",
-       "label": "picture",
+       "label": "-ture",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like picture?",
@@ -730,9 +713,10 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "picture": "img/u22pics/picture.webp",
         "creature": "img/u22pics/creature.webp",
@@ -744,9 +728,6 @@
        "rounds": [
         {
          "answer": "picture",
-         "say": [
-          "picture"
-         ],
          "choices": [
           "picture",
           "creature",
@@ -755,9 +736,6 @@
         },
         {
          "answer": "creature",
-         "say": [
-          "creature"
-         ],
          "choices": [
           "creature",
           "furniture",
@@ -766,9 +744,6 @@
         },
         {
          "answer": "furniture",
-         "say": [
-          "furniture"
-         ],
          "choices": [
           "furniture",
           "vulture",
@@ -777,9 +752,6 @@
         },
         {
          "answer": "vulture",
-         "say": [
-          "vulture"
-         ],
          "choices": [
           "vulture",
           "sculpture",
@@ -788,9 +760,6 @@
         },
         {
          "answer": "sculpture",
-         "say": [
-          "sculpture"
-         ],
          "choices": [
           "sculpture",
           "pasture",
@@ -799,9 +768,6 @@
         },
         {
          "answer": "pasture",
-         "say": [
-          "pasture"
-         ],
          "choices": [
           "pasture",
           "picture",
@@ -1318,7 +1284,7 @@
       {
        "type": "yesno",
        "title": "Does it end with /ment/?",
-       "label": "payment",
+       "label": "-ment",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like payment?",
@@ -1359,9 +1325,10 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "payment": "img/u22pics/payment.webp",
         "pavement": "img/u22pics/pavement.webp",
@@ -1373,9 +1340,6 @@
        "rounds": [
         {
          "answer": "payment",
-         "say": [
-          "payment"
-         ],
          "choices": [
           "payment",
           "pavement",
@@ -1384,9 +1348,6 @@
         },
         {
          "answer": "pavement",
-         "say": [
-          "pavement"
-         ],
          "choices": [
           "pavement",
           "shipment",
@@ -1395,9 +1356,6 @@
         },
         {
          "answer": "shipment",
-         "say": [
-          "shipment"
-         ],
          "choices": [
           "shipment",
           "basement",
@@ -1406,9 +1364,6 @@
         },
         {
          "answer": "basement",
-         "say": [
-          "basement"
-         ],
          "choices": [
           "basement",
           "equipment",
@@ -1417,9 +1372,6 @@
         },
         {
          "answer": "equipment",
-         "say": [
-          "equipment"
-         ],
          "choices": [
           "equipment",
           "treatment",
@@ -1428,9 +1380,6 @@
         },
         {
          "answer": "treatment",
-         "say": [
-          "treatment"
-         ],
          "choices": [
           "treatment",
           "payment",
