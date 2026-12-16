@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261216speed85';
+const CACHE = 'ir-20261216pub5';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -2384,6 +2384,7 @@ const ASSETS = [
  "./img/u192_p05.webp",
  "./img/u192_p06.webp",
  "./img/u19pics/careful.webp",
+ "./img/u19pics/careful_dock.webp",
  "./img/u19pics/cheerful.webp",
  "./img/u19pics/coldest.webp",
  "./img/u19pics/faster.webp",
