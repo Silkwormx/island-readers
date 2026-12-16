@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261216pub5';
+const CACHE = 'ir-20261216est90';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -11059,6 +11059,12 @@ const ASSETS = [
  "./audio/gt_pick_up_the_blank.mp3",
  "./audio/gt_point_to_the_blank.mp3",
  "./audio/gt_read_the_sentence_tap_the_missing_word.mp3",
+ "./audio/gt_look_at_the_picture_tap_the_word_that_matches.mp3",
+ "./audio/gt_press_the_green_button_if_the_word_ends_in_ful_press_the_red.mp3",
+ "./audio/gt_press_the_green_button_if_the_word_ends_in_ment_press_the_re.mp3",
+ "./audio/gt_press_the_green_button_if_the_word_starts_with_re_press_the.mp3",
+ "./audio/gt_press_the_green_button_if_the_word_starts_with_un_press_the.mp3",
+ "./audio/gt_read_the_sentence_tap_the_word_that_fits.mp3",
  "./audio/gt_round_lips_growl_a_little.mp3",
  "./audio/gt_round_lips_little_kiss.mp3",
  "./audio/gt_round_mouth_open_wide.mp3",
