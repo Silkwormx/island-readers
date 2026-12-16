@@ -18,19 +18,13 @@
     const out = [];
     L.fmeet.forEach((m) => {
       out.push({ kind: 'letter', m: m });
-      /* The funny-sentence intro is said only with the first alliteration. Later ones are just the sentence. */
+      /* The silly-sentence intro is said only with the first alliteration. Later ones are just the sentence. */
       m.lines.forEach((ln, i) => out.push({ kind: 'allit', m: m, ln: ln, n: i + 1, intro: i === 0 }));
     });
     return out;
   }
-  function soundOf(id) {
-    if (id === 'c' || id === 'k') return 'k';
-    if (id === 'q') return 'kw';
-    if (id === 'x') return 'ks';
-    return id;
-  }
   function funnyLine(m) {
-    return m.funny || ("Let's read some funny sentences with the /" + soundOf(m.id) + "/ sound.");
+    return m.funny || "Let's practice the sound in silly sentences.";
   }
   /* "Moles make mighty mud mountains." with the first letter of every word colored. */
   function allitLine(text, id) {
@@ -87,10 +81,9 @@
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
           h('p', { class: 'ft-sentence' }, allitLine(pg.ln.text, m.id))));
         const sentence = () => (pg.ln.say ? Snd.play(pg.ln.say) : k.sayText(pg.ln.text));
-        /* Intro, then Justine's sound, then the sentence. Only the first alliteration of each letter. */
+        /* IR-88: the short intro, then straight into the sentence. Only the first alliteration of each letter. */
         play = () => intro
-          ? k.sayText(intro).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
-            .then(() => (view.scr.ok() ? sleep(200) : null))
+          ? k.sayText(intro).then(() => (view.scr.ok() ? sleep(150) : null))
             .then(() => (view.scr.ok() ? sentence() : null))
           : sentence();
       }

@@ -136,7 +136,7 @@ test('Foundations lines are spoken by the shared builder and the engine exposes 
   assert.ok(G.kit && G.kit.playRounds && G.kit.shell);
   assert.ok(!('0' in G.themes), 'unit 0 is not in the numbered Library and Practice pickers');
   const lines = G.spoken();
-  for (const l of ['Change m to s.', 'Does it start with this sound?', 'This is big M and little m. They both say /m/.', "Let's read some funny sentences with the /m/ sound.", 'Foundations. Learn the letters. Tap Start.', 'Who sat at a mat?']) assert.ok(lines.includes(l), 'spoken: ' + l);
+  for (const l of ['Change m to s.', 'Does it start with this sound?', 'This is big M and little m. They both say /m/.', "Let's practice the sound in silly sentences.", 'Foundations. Learn the letters. Tap Start.', 'Who sat at a mat?']) assert.ok(lines.includes(l), 'spoken: ' + l);
   const gl = {};
   vm.runInNewContext(read('js/gtlines.js'), { window: gl });
   const key = (t) => t.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
