@@ -11271,6 +11271,7 @@ const ASSETS = [
  "./audio/gt_big_z.mp3",
  "./audio/gt_cat.mp3",
  "./audio/gt_cot.mp3",
+ "./audio/gt_let_s_practice_the_sound_in_silly_sentences.mp3",
  "./audio/gt_let_s_read_some_funny_sentences_with_the_a_sound.mp3",
  "./audio/gt_let_s_read_some_funny_sentences_with_the_b_sound.mp3",
  "./audio/gt_let_s_read_some_funny_sentences_with_the_d_sound.mp3",
