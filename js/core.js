@@ -350,6 +350,18 @@
     'audio/gt_hear_the_two_parts_tap_the_word_they_make.mp3': 1.25,
     'audio/gt_hear_the_two_small_words_tap_the_big_word.mp3': 1.25
   };
+  /* Trail pace (Dec 16): many direction and teaching clips have a long silent gap (about 0.7 to 1.5 s)
+     between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
+     gap and leave a natural pause of about GAP_KEEP seconds. The voice itself is not changed.
+     Story pages, songs, word clips and isolated sounds are not in the list, so their pacing stays as it is. */
+  const GAP_KEEP = 0.4;
+  function trailGaps(src) {
+    try {
+      if (!window.IR_NARR_GAPS || !/^#\/u\d+\/u\d+(?:\/(?:trail(?:\/.*)?)?)?$/.test(location.hash || '')) return null;
+      const key = String(src || '').replace(/^.*?audio\//, '').replace(/[?#].*$/, '').replace(/\.mp3$/, '');
+      return IR_NARR_GAPS[key] || null;
+    } catch (e) { return null; }
+  }
   const Snd = {
     el: null, id: 0, unlocked: false, last: null, blocked: false, log: [], pending: null, manual: false,
     init() {
@@ -395,8 +407,9 @@
       this._playAt = Date.now();
       const id = this.id; this.log.push(src); this.last = () => this.play(src, opts);
       const wait = new Promise((resolve) => {
-        let done = false, raf = 0, timer = 0, lastT = -1, stuck = 0;
-        const cleanup = () => { done = true; cancelAnimationFrame(raf); clearInterval(timer); ['ended', 'error', 'playing'].forEach((e, i) => a.removeEventListener(e, hs[i])); };
+        let done = false, raf = 0, timer = 0, gapTimer = 0, lastT = -1, stuck = 0;
+        const gaps = trailGaps(src);
+        const cleanup = () => { done = true; cancelAnimationFrame(raf); clearInterval(timer); clearInterval(gapTimer); ['ended', 'error', 'playing'].forEach((e, i) => a.removeEventListener(e, hs[i])); };
         const fin = (ok) => { if (done) return; cleanup(); this.playing = false; resolve(ok); };
         const hs = [() => { if (this.id === id) fin(true); }, () => { if (this.id === id) fin(false); }, () => { this.hideFallback(); }];
         a.addEventListener('ended', hs[0]); a.addEventListener('error', hs[1]); a.addEventListener('playing', hs[2]);
@@ -422,6 +435,16 @@
           if (a.paused && a.currentTime === 0) stuck += 100;
           lastT = a.currentTime; if (stuck > 6000) { this.showFallback(); fin(false); }
         }, 100);
+        if (gaps) {
+          gapTimer = setInterval(() => {
+            if (done || this.id !== id) { clearInterval(gapTimer); return; }
+            const t = a.currentTime;
+            for (let i = 0; i < gaps.length; i++) {
+              const g0 = gaps[i][0], g1 = gaps[i][1];
+              if (t >= g0 && t < g1 - GAP_KEEP - 0.03) { try { a.currentTime = g1 - GAP_KEEP; } catch (e) { /* */ } break; }
+            }
+          }, 30);
+        }
         let p; try { p = a.play(); } catch (e) { p = Promise.reject(e); }
         if (p && p.catch) p.catch((e) => {
           if (this.id !== id) return;
