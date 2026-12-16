@@ -389,6 +389,7 @@
       },
       {
        "text": "Frill built a taller one.",
+       "img": "img/u191_p02.webp",
        "words": [
         "Frill",
         "built",
@@ -399,6 +400,7 @@
       },
       {
        "text": "A crab built the tallest tower of all.",
+       "img": "img/u191_p03.webp",
        "words": [
         "A",
         "crab",
@@ -412,6 +414,7 @@
       },
       {
        "text": "The crab has the loudest laugh.",
+       "img": "img/u191_p06.webp",
        "words": [
         "The",
         "crab",
@@ -981,6 +984,7 @@
      "sentences": [
       {
        "text": "A gull flew slowly over the dock.",
+       "img": "img/u192_p01.webp",
        "words": [
         "A",
         "gull",
@@ -993,6 +997,7 @@
       },
       {
        "text": "It was a helpful gull.",
+       "img": "img/u192_p02.webp",
        "words": [
         "It",
         "was",
@@ -1003,6 +1008,7 @@
       },
       {
        "text": "Zip quickly hid his hat.",
+       "img": "img/u192_p06.webp",
        "words": [
         "Zip",
         "quickly",
@@ -1013,6 +1019,7 @@
       },
       {
        "text": "Frill was careful on the dock.",
+       "img": "img/u19pics/careful_dock.webp",
        "words": [
         "Frill",
         "was",
