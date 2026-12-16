@@ -829,6 +829,7 @@ window.IR_GT_LINES = {
   'lazy lions lounge on logs': 'audio/gt_lazy_lions_lounge_on_logs.mp3',
   'leg': 'audio/gt_leg.mp3',
   'lemon': 'audio/gt_lemon.mp3',
+  'let s practice the sound in silly sentences': 'audio/gt_let_s_practice_the_sound_in_silly_sentences.mp3',
   'let s read some funny sentences with the a sound': 'audio/gt_let_s_read_some_funny_sentences_with_the_a_sound.mp3',
   'let s read some funny sentences with the b sound': 'audio/gt_let_s_read_some_funny_sentences_with_the_b_sound.mp3',
   'let s read some funny sentences with the d sound': 'audio/gt_let_s_read_some_funny_sentences_with_the_d_sound.mp3',

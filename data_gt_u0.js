@@ -16,7 +16,7 @@
     return 'This is big ' + id.toUpperCase() + ' and little ' + id + '. They both say /' + soundOf(id) + '/.';
   }
   function funnySay(id) {
-    return "Let's read some funny sentences with the /" + soundOf(id) + "/ sound.";
+    return "Let's practice the sound in silly sentences.";
   }
   const PICS = {
     sam: 'img/f0pics/sam.webp', tam: 'img/f0pics/tam.webp', sat: 'img/f0pics/sat.webp', at: 'img/f0pics/at.webp',
