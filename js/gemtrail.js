@@ -1293,8 +1293,11 @@
     const k = Object.keys(THEMES).find((u) => THEMES[u] === T);
     return k ? TRAIL_OF[k] : null;
   }
+  /* IR-86: which trail layout the map uses (set while the map is drawn). */
+  let mapWide = null;
+  function trailWide() { return mapWide == null ? wide() : mapWide; }
   function pts(T) {
-    const isWide = wide();
+    const isWide = trailWide();
     const sh = TRAILS[trailName(T)];
     if (sh) return (isWide ? sh.wide : sh.phone).map((p) => ({ x: p[0], y: p[1] }));
     return spread((isWide ? T.wideP : T.phoneP).map((p) => ({ x: p[0], y: p[1] })), T, isWide);
@@ -1426,9 +1429,9 @@
       marker.style.left = p.x + '%';
       marker.style.top = p.y + '%';
     };
-    const place = (idx) => put(standBeside(list, idx, T));
+    const place = (idx) => put(standBeside(list, idx, T, trailWide()));
     if (reduced() || fromI == null || fromI === toI || fromI < 0 || toI == null || toI < 0) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
-    const spots = list.map((_, i) => standBeside(list, i, T));
+    const spots = list.map((_, i) => standBeside(list, i, T, trailWide()));
     if (!spots[fromI] || !spots[toI]) { place(toI); marker.classList.add('is-idle'); if (done) done(); return; }
     const a = Math.min(fromI, toI), b = Math.max(fromI, toI);
     const sg = segs(spots);
@@ -1453,6 +1456,8 @@
     const T = themeOf(L);
     const gems = gemsOf(L);
     const here = hereOf(L);
+    const sceneBg = lessonSceneBg(L);
+    mapWide = wide();
     const list = pts(T);
     const view = shell(app, L, {
       title: L.mapTitle || [h('span', { class: 'gt-lessonnum' }, 'Lesson ' + L.n),
@@ -1469,15 +1474,16 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
-    const sceneBg = lessonSceneBg(L);
-    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : ''), style: 'background-image:' + (sceneBg || 'url("' + (wide() ? T.wide : T.phone) + '")') },
+    const mapSrc = sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
+    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : ''), style: sceneBg ? '--gtScene:url("' + mapSrc + '")' : null },
+      h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
       h('div', { class: 'u11t-path', html: '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.edge + '" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.9rem"/>' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.fill + '" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.2rem"/>' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.dash + '" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke" style="stroke-width:.42rem"/>' +
         '</svg>' }));
     (T.scenery || []).forEach((sc) => {
-      const at = wide() ? sc.wide : sc.phone;
+      const at = trailWide() ? sc.wide : sc.phone;
       board.append(h('img', { class: 'gt-scenery' + (sc.sway ? ' gt-sway' : '') + (sc.idle ? ' gt-idle' : ''), src: sc.src, alt: sc.alt || '', style: 'left:' + at[0] + '%;top:' + at[1] + '%;width:' + at[2] + '%' }));
     });
     list.forEach((p, i) => {

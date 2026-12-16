@@ -1510,3 +1510,57 @@
   flex:1 1 30%;flex-direction:column;overflow:visible;white-space:normal;gap:.12rem;padding:.28rem .2rem .4rem
 }
 .gt-chippic{display:block;height:3rem;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
+
+/* IR-86: trail map and gem celebration pictures show whole, never cropped.
+   The board takes the picture's own shape and fits inside the stage, so the picture fills the board
+   and the trail stops stay on it. On a phone, later lessons put a landscape story picture behind the
+   tall trail: the board keeps its tall shape and the phone trail, the whole picture shows across the
+   middle, and a soft blurred copy of it fills the space above and below. */
+.gtrail[data-view="map"] .u11t-stage{container-type:size;align-items:center}
+.gtrail[data-view="map"] .u11t-mapwrap{justify-content:center}
+.gtrail[data-view="map"] .gt-map.gt-map{
+  flex:0 1 auto;width:auto!important;height:auto!important;max-width:100%;max-height:100%;
+  background-image:none!important;background-color:#FFF8E7
+}
+.gtrail .gt-map > .gt-mapbg{
+  display:block;width:auto;height:auto;max-width:min(100%,100cqw);max-height:calc(100cqh - 2.4rem);
+  position:relative;z-index:0;pointer-events:none;user-select:none
+}
+.gtrail .gt-map.gt-scenebg::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(255,249,236,.42)
+}
+
+/* Gem celebration: the card takes the picture's own shape (9:16 phone art, 16:9 wide art)
+   and fits inside the stage, so the whole scene shows. */
+.gtrail[data-view="gem"] .u11t-stage{container-type:size}
+.gtrail[data-view="gem"] .gt-cheerscene{
+  aspect-ratio:9/16;flex:none;
+  width:min(100cqw - 1rem, calc((100cqh - .6rem) * 9 / 16))!important;
+  height:auto!important;max-height:100%!important;
+  background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+  background-color:#FFF8E7
+}
+@media (min-width:900px){
+  .gtrail[data-view="gem"] .gt-cheerscene{
+    aspect-ratio:16/9;
+    width:min(100cqw - 1.5rem, calc((100cqh - .6rem) * 16 / 9), 64rem)!important
+  }
+}
+
+@media (max-width:899px){
+  .gtrail[data-view="map"] .gt-map.gt-map.gt-scenebg{
+    flex:1 1 auto;align-self:stretch;width:100%!important;
+    background-image:var(--gtScene)!important;background-size:cover!important;background-position:center!important
+  }
+  .gtrail .gt-map.gt-scenebg::before{
+    content:"";position:absolute;inset:-1.5rem;z-index:0;pointer-events:none;
+    background:var(--gtScene) center/cover no-repeat;filter:blur(14px) saturate(1.05) brightness(1.04)
+  }
+  .gtrail .gt-map.gt-scenebg > .gt-mapbg{
+    position:absolute;left:0;right:0;top:50%;bottom:auto;transform:translateY(-50%);
+    width:100%;height:auto;max-width:none;max-height:none;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)
+  }
+  .gtrail .gt-map.gt-scenebg::after{display:none}
+}
