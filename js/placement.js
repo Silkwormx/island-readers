@@ -21,7 +21,7 @@
   function tts(text) {
     return new Promise((resolve) => {
       try {
-        const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85;
+        const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1.0;
         let done = false; const fin = () => { if (!done) { done = true; resolve(true); } };
         u.onend = u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(fin, 2500);
       } catch (e) { resolve(false); }

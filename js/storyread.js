@@ -106,7 +106,7 @@
   IR.storyAfterPage = function (played, alive, advance) {
     return Promise.resolve(played).then(function (ok) {
       if (!alive() || ok === false || !IR.storyAutoOn()) return ok;
-      const wait = IR.sleep ? IR.sleep(700) : new Promise(function (r) { setTimeout(r, 700); });
+      const wait = IR.sleep ? IR.sleep(350) : new Promise(function (r) { setTimeout(r, 350); });
       return wait.then(function () {
         if (!alive() || !IR.storyAutoOn()) return ok;
         advance();

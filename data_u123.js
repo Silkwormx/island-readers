@@ -2757,9 +2757,8 @@ window.IR_DATA_U123 = {
      "words": ["I", "plug", "in", "a", "lamp."]
     },
     {
-     "text": "Plop! The plum is in the glass.",
+     "text": "The plum is in the glass.",
      "words": [
-      "Plop!",
       "The",
       "plum",
       "is",
@@ -3466,11 +3465,11 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "Drip, drip, drip on the drum.",
+     "text": "Tap, tap, tap on the drum.",
      "words": [
-      "Drip,",
-      "drip,",
-      "drip",
+      "Tap,",
+      "tap,",
+      "tap",
       "on",
       "the",
       "drum."
@@ -3911,7 +3910,7 @@ window.IR_DATA_U123 = {
    "daySent": [
     [
      "The crab can grab.",
-     "Drip, drip, drip on the drum."
+     "Tap, tap, tap on the drum."
     ],
     [
      "Frill has a red dress.",
@@ -3929,7 +3928,7 @@ window.IR_DATA_U123 = {
       "drum",
       "crab"
      ],
-     "Drip, drip, drip on the drum."
+     "Tap, tap, tap on the drum."
     ],
     [
      [
@@ -4516,6 +4515,14 @@ window.IR_DATA_U123 = {
     }
    ],
    "newWords": [],
+   "sentencePics": {
+    "Stop on the step!": "img/u2pics/step.webp",
+    "Do not snip the stem.": "img/u2pics/stem.webp",
+    "We swim and swim.": "img/u2pics/swim.webp",
+    "I sniff the plum.": "img/u2pics/sniff.webp",
+    "Do not spill the jam.": "img/u2pics/spill.webp",
+    "I can spell stop.": "img/u2pics/spell_stop.webp"
+   },
    "pics": {
     "spin": "img/u2pics/spin.webp",
     "stem": "img/u2pics/stem.webp",

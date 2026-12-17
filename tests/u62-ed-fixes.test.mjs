@@ -116,7 +116,7 @@ test('the trail engine shows and speaks sort words, and meet words have a pause'
   assert.match(src, /function revealWord|revealWord = /);
   assert.match(read('gemtrail.css'), /\.gt-picpickbtn\{[\s\S]{0,180}position:relative/);
   assert.match(src, /itemSay\(item\) \{ return sayText\(item\.word\); \}/);
-  assert.match(src, /WORD_PAUSE = 380/);
+  assert.match(src, /WORD_PAUSE = 180/);
   assert.match(src, /lightWord\(w\)/);
   assert.match(src, /sayWords/);
   assert.match(src, /shuffleAnswer\(/);

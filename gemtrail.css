@@ -1564,3 +1564,12 @@
   }
   .gtrail .gt-map.gt-scenebg::after{display:none}
 }
+
+/* Stop 6 Change one sound: clear from -> ? visual cue */
+.gt-swappick { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.gt-swapcue { display: inline-flex; align-items: center; justify-content: center; gap: 16px; font-family: 'Andika', sans-serif; font-size: clamp(28px, 4.2vw, 44px); font-weight: 700; margin: 4px 0 6px; }
+.gt-swapfrom { font: inherit; color: #243038; background: #FFFDF7; border: 3px solid #243038; border-radius: 18px; padding: 8px 22px; cursor: pointer; }
+.gt-swaparrow { color: #D96B27; font-size: 1.1em; font-weight: 700; }
+.gt-swapslot { display: inline-flex; align-items: center; justify-content: center; min-width: 110px; min-height: 1.45em; padding: 8px 22px; border: 3px dashed #D96B27; border-radius: 18px; background: #FFF7EB; color: #D96B27; }
+.gt-swapslot.is-in { border-style: solid; border-color: #2F8F5B; background: #EAF8F0; color: #243038; }
+.gt-chant .ft-intro { margin: 0 0 8px; font-family: 'Andika', sans-serif; font-size: clamp(19px, 2.5vw, 24px); font-weight: 700; color: #2A4B5C; text-align: center; }
