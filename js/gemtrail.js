@@ -977,7 +977,10 @@
     setTimeout(() => { if (b.parentNode) b.remove(); }, 1200);
   }
   function smallCheer(screen, n) {
-    if (!screen || reduced()) return;
+    if (!screen) return;
+    /* Same shared Zip or Frill cheer as the other stops, in varied spots around the page. */
+    if (IR.zipShow && IR.zipShow.celebrate) { IR.zipShow.celebrate(screen.querySelector('.u11t-stage') || screen); return; }
+    if (reduced()) return;
     const old = screen.querySelector('.gt-surprise, .gt-minibox');
     if (old) old.remove();
     const spot = SURPRISE_SPOTS[(n || 0) % SURPRISE_SPOTS.length];
