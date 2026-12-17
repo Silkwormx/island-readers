@@ -74,7 +74,7 @@ test('Unit 5, 7, 8 and 4 meet pages split the named word lists', () => {
 test('the trail engine pauses between meet words, and older meet pages use playMeetTeach', () => {
   const gt = read('js/gemtrail.js');
   const core = read('js/core.js');
-  assert.match(gt, /const WORD_PAUSE = 380/);
+  assert.match(gt, /const WORD_PAUSE = 180/);
   assert.match(gt, /sayWords && m\.sayWords\.length/);
   assert.match(gt, /function lightWord\(w\)/);
   assert.match(core, /function playMeetTeach/);
