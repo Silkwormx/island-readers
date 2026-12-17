@@ -94,5 +94,5 @@ test('App-wide speed audit: no slow TTS rates below 1.0 or 460ms chant drag', ()
   assert.doesNotMatch(read('js/foundation/letters.js'), /u.rates*=s*0.82/);
   assert.doesNotMatch(read('js/placement.js'), /u.rates*=s*0.85/);
   assert.doesNotMatch(read('js/gemtrail.js'), /IR.sleep(460)/);
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261218u2fix1'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261218u2fix2'/);
 });

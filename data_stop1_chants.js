@@ -15,7 +15,7 @@ window.IR_STOP1_CHANTS = {
   u14: { lines: ['A bell is on a hill.', 'The doll has a kiss.', 'The cliff is a cuff!'], pics: ['img/u1pics/bell.webp', '', ''] },
   u21: { lines: ['Glad clams clap on a flat cliff!', 'A slim slug slips on a plump plum!', 'Flip the big flag on a flat sled!'], pics: ['img/chants/gt/u21_1.webp', 'img/chants/gt/u21_2.webp', 'img/chants/gt/u21_3.webp'] },
   u22: { lines: ['A frog in a red dress grins on a drum!', 'Crabs trot and drop a trap on the grass!', 'Fran grabs a crisp plum from the grill!'], pics: ['img/chants/gt/u22_1.webp', 'img/chants/gt/u22_2.webp', 'img/chants/gt/u22_3.webp'] },
-  u23: { lines: ['A snug slug spins and skips on a step!', 'Stan snaps, swims, and spins in a big spot!', 'A swift pup sniffs and spills a plum!'], pics: ['img/chants/gt/u23_1.webp', 'img/chants/gt/u23_2.webp', 'img/chants/gt/u23_3.webp'] },
+  u23: { lines: ['A slim slug spins and skips on a step!', 'Stan snaps, swims, and spins in a big spot!', 'A swift pup sniffs and spills a plum!'], pics: ['img/chants/gt/u23_1.webp', 'img/chants/gt/u23_2.webp', 'img/chants/gt/u23_3.webp'] },
   u24: { lines: ['A soft hand lifts a gift in a tent!', 'Frill jumps and stamps on soft damp sand!', 'A fast raft drifts past a lamp on a desk!'], pics: ['img/chants/gt/u24_1.webp', 'img/chants/gt/u24_2.webp', 'img/chants/gt/u24_3.webp'] },
   u31: { lines: ['A ship is in the shed.', 'The fish is in a dish.', 'The moth is in the bath!'], pics: ['img/u3pics/ship.webp', '', ''] },
   u32: { lines: ['A duck is in a sock.', 'When is the clock?', 'The rock did a kick.'], pics: ['img/u3pics/duck.webp', '', ''] },
