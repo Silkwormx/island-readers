@@ -114,7 +114,7 @@
     3: {
       unit: 3, name: 'Digraphs', sounds: 'sh \u00b7 ch \u00b7 th \u00b7 ck \u00b7 wh',
       bell: '#f2765a', bellDark: '#a8432c', bellSoft: '#fde6df', bellName: 'coral', shape: 'shell bell',
-      bellImg: 'img/u3-bell.webp', opening: 'img/u3-opening.webp',
+      bellImg: 'img/u3-bell-home.webp', opening: 'img/u3-opening.webp',
       openingAlt: 'On the beach Zip holds a shell to his ear and Frill points at a little ship, by a coral bell on a driftwood arch.',
       wide: 'img/u3-trail-wide.webp', phone: 'img/u3-trail-phone.webp', cheer: 'img/u3-cheer.webp', cheerPhone: 'img/u3-cheer-phone.webp',
       path: { edge: '#8a5a2b', fill: '#fff3d6', dash: '#f2765a' },
