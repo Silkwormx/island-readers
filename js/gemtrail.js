@@ -1303,12 +1303,12 @@
        for the tall phone board. */
     /* IR-96 rev2: each later Unit 2 lesson trail follows the path painted in its own scene and ends with the
        red bell hanging from the painted wooden bell hanger. Points are [x%, y%] of that scene. */
-    u22banyan: { label: 'banyan dirt path: up from the meadow to the bell hanger', phone: [[75,98.5],[62,88.9],[46.2,80.6],[36.2,69.9],[53.8,62.7],[65,52.3],[40,46],[56.4,38.2],[32.6,26.6],[22,16]],
+    u22banyan: { label: 'banyan dirt path: up from the meadow to the bell hanger', phone: [[69,92.7],[56.2,85.9],[44.4,78.7],[36.2,69.9],[53.8,62.7],[65,52.3],[40,46],[56.4,38.2],[32.6,26.6],[22,16]],
       wide: [[11.4,95.1],[26.7,90.3],[42,86.8],[57.4,84.3],[84.9,70.1],[70.7,59.1],[55.3,57.8],[39.8,56.4],[24.5,51.5],[22.5,24]] },
-    u23stairs: { label: 'stone steps: climbing the sunset hill to the bell hanger arch', phone: [[50,98.5],[42.1,87.1],[45.1,74.9],[60.8,66.4],[78.6,59.3],[81.3,47.1],[60.8,42.8],[39.5,39.8],[27.1,29.8],[26,17.5]],
-      wide: [[29,98],[42.4,91.2],[55.9,84.6],[69.3,77.7],[81.9,64.3],[69.4,53.1],[55.5,51.3],[41.6,50.1],[27.6,46.6],[22.5,23.5]] },
-    u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[50,99],[51,87.6],[51.8,76.3],[58.5,65.7],[90.8,58],[74.6,51.4],[54.8,49.2],[77.8,40.1],[57.9,38.5],[42.6,31.2]],
-      wide: [[55,99],[67.7,85.3],[82.7,71.4],[69,61.1],[54.3,56.7],[40.1,48.9],[54.6,42.5],[69.3,38.6],[50.2,28],[35.5,23.5]] },
+    u23stairs: { label: 'stone steps: climbing the sunset hill to the bell hanger arch', phone: [[47.8,92.7],[43.2,82.8],[48.8,72.9],[62.9,65.6],[78.6,59.3],[81.3,47.1],[60.8,42.8],[39.5,39.8],[27.1,29.8],[26,17.5]],
+      wide: [[36.5,92.7],[48.4,88.3],[60.1,82.5],[71.5,75.4],[81.9,64.3],[69.4,53.1],[55.5,51.3],[41.6,50.1],[27.6,46.6],[22.5,23.5]] },
+    u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[50.5,92.7],[51.5,80.9],[56.1,69.4],[71.4,62.6],[90.8,58],[74.6,51.4],[54.8,49.2],[77.8,40.1],[57.9,38.5],[42.6,31.2]],
+      wide: [[55.6,92.7],[67.7,85.3],[82.7,71.4],[69,61.1],[54.3,56.7],[40.1,48.9],[54.6,42.5],[69.3,38.6],[50.2,28],[35.5,23.5]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
