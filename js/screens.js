@@ -344,30 +344,30 @@
   let deferredInstall = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
   function openGrownups() {
-    const S = IR.S();
-    const calm = h('input', { type: 'checkbox', id: 'opt-calm' }); calm.checked = !!S.settings.calm;
-    calm.addEventListener('change', () => { S.settings.calm = calm.checked; IR.save(); IR.applySettings(); });
-    const timerOff = h('input', { type: 'checkbox', id: 'opt-sort-timer' }); timerOff.checked = !!S.settings.sortTimerOff;
-    timerOff.addEventListener('change', () => { S.settings.sortTimerOff = timerOff.checked; IR.save(); });
-    const kidsBtn = h('button', { class: 'btn small', type: 'button' }, 'Student progress report');
+    /* IR-100: calm Materials and Settings. Teacher materials come first.
+       The movement and timer switches are gone; saved values still apply in the background. */
+    const kidsBtn = h('button', { class: 'gulink', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
-    const reset = h('button', { class: 'btn small warn', type: 'button' }, 'Reset this child');
+    const inst = h('button', { class: 'gulink', type: 'button' }, 'Install on this device');
+    inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
+    const reset = h('button', { class: 'gulink guwarn', type: 'button' }, "Reset this child's progress");
     reset.addEventListener('click', () => {
       if (reset.dataset.sure) { IR.resetAll(); modalRoot.innerHTML = ''; location.hash = '#/home'; route(); toast('Progress cleared.'); }
       else { reset.dataset.sure = 1; reset.textContent = 'Tap again to clear everything'; }
     });
-    const inst = h('button', { class: 'btn small', type: 'button' }, 'Install on this device');
-    inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
-    openModal(h('div', { class: 'grown' },
+    const item = (href, title, sub) => h('a', { class: 'guhub', href: href, onclick: () => { modalRoot.innerHTML = ''; } },
+      h('span', { class: 'guhubtext' }, h('b', null, title), h('small', null, sub)),
+      h('span', { class: 'guhubgo', 'aria-hidden': 'true' }, '\u203A'));
+    openModal(h('div', { class: 'grown grown2' },
       h('h2', null, 'Materials and Settings'),
-      h('a', { class: 'btn big primary tmbtn', href: '#/teachers', onclick: () => { modalRoot.innerHTML = ''; } }, 'Teacher Materials'),
-      h('p', { class: 'gunote' }, 'Units 1 to 12 and Foundations are open. Progress is saved only on this device. Nothing is sent anywhere.'),
-      h('h3', { class: 'guhead' }, 'Settings'),
-      h('label', { class: 'opt guset' }, calm, h('span', { class: 'gutext' }, h('span', { class: 'guname' }, 'Less movement on screen'), h('span', { class: 'guhelp' }, 'Stops bouncing and swimming animations for kids who get distracted by movement.'))),
-      h('label', { class: 'opt guset' }, timerOff, h('span', { class: 'gutext' }, h('span', { class: 'guname' }, 'No timer in sorting games'), h('span', { class: 'guhelp' }, 'Lets kids sort words at their own pace.'))),
-      h('div', { class: 'row gurow' }, kidsBtn, inst, reset),
+      h('p', { class: 'guintro' }, 'For parents and teachers'),
+      h('div', { class: 'guhubs' },
+        item('#/placement', 'Quick Start', 'Find the right starting lesson with a short check.'),
+        item('#/teachers', 'All Teacher Guides and Printables', 'Every unit in course order, from Foundations on.')),
+      h('h3', { class: 'guquiet' }, 'Settings'),
+      h('div', { class: 'gulinks' }, kidsBtn, inst, reset),
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null));
   }
 
