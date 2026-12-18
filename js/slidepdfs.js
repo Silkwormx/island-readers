@@ -306,15 +306,10 @@
     };
     /* One mint button. Hidden when this unit has none of these files.
        The pop-up is picture cards for the lessons that do have files. */
-    IR.materialsButton = function (unit, lessons, wrapClass, focusN, hubFiles) {
+    function materialsParts(unit, lessons, focusN, hubFiles) {
       const decks = IR.slideDecks(unit, lessons, focusN, hubFiles);
       const h = IR.h;
       if (!decks.length || !h) return null;
-      const btn = h('button', {
-        class: 'gt-slideshow ul-slideshow', type: 'button',
-        'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
-      }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
-      const panel = h('div', { class: 'ul-slidepop', hidden: '' });
       /* IR-100: calm, organized layout.
          Lesson view (focusN set): this lesson's three items as clear rows, Slideshow, Teacher Guide, Worksheets,
          each with one short line. Other files and other lessons sit quietly below.
@@ -365,7 +360,6 @@
           const name = f.label === 'Assessments' ? 'Tests and Tracker' : f.label;
           box.append(link('ul-tmextra', f, d, name, name));
         });
-        if (d.pdf) box.append(h('a', { class: 'ul-tmextra', href: d.pdf, target: '_blank', rel: 'noopener', 'aria-label': d.title + '. Print slides, PDF.' }, 'Print slides'));
         return box.childNodes.length ? box : null;
       }
       /* Lesson view: one clear row per item. */
@@ -395,7 +389,6 @@
           const name = f.label === 'Assessments' ? 'Tests and Tracker' : f.label;
           ex.append(link('ul-tmextra', f, d, name, name));
         });
-        if (d.pdf) ex.append(h('a', { class: 'ul-tmextra', href: d.pdf, target: '_blank', rel: 'noopener', 'aria-label': d.title + '. Print slides, PDF.' }, 'Print slides'));
         if (ex.childNodes.length) card.append(ex);
         return card;
       }
@@ -415,19 +408,29 @@
             else btns.append(h('span', { class: 'ul-tmbtn is-empty', 'aria-hidden': 'true' }));
           });
         }
-        if (!kitRow) {
+        const manyLoose = !kitRow && d.files.length > 2 && !!pick(d, 'Slideshow');
+        if (!kitRow && !manyLoose) {
           d.files.forEach(function (f, i) {
             const label = kindOf(f.label) === 'sheets' ? 'Worksheets' : f.label;
             btns.append(link('ul-tmbtn' + (i === 0 ? ' is-main' : ''), f, d, label, f.label));
           });
           btns.classList.add('is-few');
         }
+        if (manyLoose) {
+          btns.append(link('ul-tmbtn is-main', pick(d, 'Slideshow'), d, 'Slideshow', 'Slideshow'));
+          btns.classList.add('is-one');
+        }
         row.append(btns);
         if (kitRow) {
           const ex = extraLinks(d, 'ul-tmextras is-row');
           if (ex) row.append(ex);
-        } else if (d.pdf) {
-          row.append(h('div', { class: 'ul-tmextras is-row' }, h('a', { class: 'ul-tmextra', href: d.pdf, target: '_blank', rel: 'noopener', 'aria-label': d.title + '. Print slides, PDF.' }, 'Print slides')));
+        } else if (manyLoose) {
+          const box = h('div', { class: 'ul-tmextras is-row' });
+          d.files.forEach(function (f) {
+            if (f.label === 'Slideshow' || (d.pdf && f.href === d.pdf)) return;
+            box.append(link('ul-tmextra', f, d, f.label, f.label));
+          });
+          if (box.childNodes.length) row.append(box);
         }
         return row;
       }
@@ -438,6 +441,8 @@
         sec.append(box);
         return sec;
       }
+      const btn = makeButton();
+      const panel = h('div', { class: 'ul-slidepop', hidden: '' });
       const lessonCards = decks.filter(function (d) { return d.n !== '' && d.n != null; });
       const sharedCards = decks.filter(function (d) { return d.n === '' || d.n == null; });
       panel.classList.add('ul-tmcalm');
@@ -466,6 +471,7 @@
         if (listWrap.childNodes.length) panel.append(listWrap);
       }
       sharedCards.forEach(function (d) { panel.append(sharedSection(d)); });
+      function button(wrapClass) {
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);
       /* On the page, not inside the trail, so the map cannot paint over it. */
       document.body.appendChild(panel);
@@ -503,6 +509,32 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
       window.addEventListener('hashchange', function () { panel.remove(); });
       return wrap;
+      }
+      function unitList() {
+        const box = h('div', { class: 'ul-tmcalm tm-unitlist' });
+        const listWrap = h('div', { class: 'ul-tmlist' });
+        lessonCards.forEach(function (d) { listWrap.append(lessonRow(d)); });
+        if (listWrap.childNodes.length) box.append(listWrap);
+        sharedCards.forEach(function (d) { box.append(sharedSection(d)); });
+        return box;
+      }
+      return { button: button, unitList: unitList };
+    }
+    function makeButton() {
+      const h = IR.h;
+      return h('button', {
+        class: 'gt-slideshow ul-slideshow', type: 'button',
+        'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
+      }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
+    }
+    IR.materialsButton = function (unit, lessons, wrapClass, focusN, hubFiles) {
+      const parts = materialsParts(unit, lessons, focusN, hubFiles);
+      return parts ? parts.button(wrapClass) : null;
+    };
+    /* IR-100: the same unit list (lesson rows plus unit-wide files) for the All Teacher Guides and Printables page. */
+    IR.materialsUnitList = function (unit, lessons, hubFiles) {
+      const parts = materialsParts(unit, lessons, '', hubFiles);
+      return parts ? parts.unitList() : null;
     };
     IR.slidePdfList = LIST;
   }

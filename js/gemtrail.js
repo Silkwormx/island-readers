@@ -4239,6 +4239,36 @@
     });
     IR.unitLanding(app, cfg);
   }
+  /* IR-100: the materials list a unit's Slides and Printables menu uses, for the All Teacher Guides and Printables page. */
+  IR.unitMaterialsData = function (u) {
+    const T = THEMES[u] || {};
+    const pk = PACK_UNITS[u];
+    const ls = lessonsIn(u);
+    const extTeach = IR.unitTeach && IR.unitTeach[u];
+    const plan = (key) => {
+      const own = teachOf(u, key);
+      if (own && (own.slides || (own.files && own.files.length))) return own;
+      return extTeach ? (extTeach(key) || own || {}) : (own || {});
+    };
+    const cfg = {
+      unit: u,
+      lessons: ls.map((L) => ({
+        n: L.n, key: L.key,
+        title: u === 4 ? (L.key === 'u41' ? 'ng' : 'nk') : (L.cardTitle || L.name),
+        slides: (plan(L.key) || {}).slides || '',
+        more: ((plan(L.key) || {}).files || []).map((f) => ({ label: f.title, href: f.href }))
+      })),
+      hub: plan('hub')
+    };
+    if (pk && pk.landing) pk.landing(cfg, { gemsOf: gemsOf, lessonOf: lessonOf, total: GEMS.length, soundOff: () => !!(IR.foundationsSoundOff && IR.foundationsSoundOff()) });
+    (cfg.lessons || []).forEach((L) => {
+      const t = plan(L.key) || {};
+      if (!L.slides && t.slides) L.slides = t.slides;
+      if (!L.more || !L.more.length) L.more = (t.files || []).map((f) => ({ label: f.title, href: f.href }));
+    });
+    return { unit: u, name: T.name || '', lessons: cfg.lessons || [], hub: ((cfg.hub || plan('hub') || {}).files) || [] };
+  };
+
   function unit4Hub(app) { unitLandingFor(app, 4); }
 
   /* Unit 4 has no older u-route, so the gem trail answers #/u4 itself (js/screens.js calls this first). */

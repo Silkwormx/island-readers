@@ -613,3 +613,6 @@
   .ul-tmcalm .ul-tmbtns.is-few{grid-template-columns:repeat(2,minmax(0,1fr));width:14.4rem;justify-self:end}
 }
 .ul-tmcalm .ul-tmbtn{min-width:0;overflow-wrap:anywhere}
+@media (min-width:801px){
+  .ul-tmbtns.is-one{grid-template-columns:repeat(3,6.9rem)}
+}
