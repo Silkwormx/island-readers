@@ -306,96 +306,172 @@
     };
     /* One mint button. Hidden when this unit has none of these files.
        The pop-up is picture cards for the lessons that do have files. */
-    IR.materialsButton = function (unit, lessons, wrapClass, focusN, hubFiles) {
+    function materialsParts(unit, lessons, focusN, hubFiles) {
       const decks = IR.slideDecks(unit, lessons, focusN, hubFiles);
       const h = IR.h;
       if (!decks.length || !h) return null;
-      const btn = h('button', {
-        class: 'gt-slideshow ul-slideshow', type: 'button',
-        'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
-      }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
-      const panel = h('div', { class: 'ul-slidepop', hidden: '' });
-      /* One calm card: a short picture, the lesson name, a 2x2 grid of tiles and a small Print slides link. Only the current lesson shows;
-         the other lessons of the unit sit behind one small "Other lessons" toggle. */
-      /* Bold name plus a small second line, so each tile says what it opens. */
-      const SHORT = {
-        'Slideshow': ['Slideshow', 'teach on screen'],
-        'Teacher Guide': ['Teacher Guide', 'lesson plan + slide tips'],
-        'Independent Practice': ['Worksheets', '3 days of pages'],
-        'Assessments': ['Tests & Tracker', 'pretest, midpoint, end']
+      /* IR-100: calm, organized layout.
+         Lesson view (focusN set): this lesson's three items as clear rows, Slideshow, Teacher Guide, Worksheets,
+         each with one short line. Other files and other lessons sit quietly below.
+         Unit view: one row per lesson, with the lesson name and the same three buttons lined up.
+         Unit-wide files sit in their own section at the end. */
+      const focusMode = focusN != null && focusN !== '';
+      const INFO = {
+        'Slideshow': ['Slideshow', 'Teach this lesson on the screen'],
+        'Teacher Guide': ['Teacher Guide', 'The lesson plan and tips for each slide'],
+        'Independent Practice': ['Worksheets', 'Pages your child does on their own'],
+        'Assessments': ['Tests and Tracker', 'Pretest, midpoint check, and end check'],
+        'Teacher Notes': ['Teacher Notes', 'Notes for teaching this lesson'],
+        'Word List': ['Word List', 'Words to practice']
       };
-      const GRID = ['Teacher Guide', 'Independent Practice', 'Assessments'];
-      function openLink(cls, f, d, text) {
+      const MAIN = ['Slideshow', 'Teacher Guide', 'Independent Practice'];
+      const BTN = { 'Slideshow': 'Slideshow', 'Teacher Guide': 'Teacher Guide', 'Independent Practice': 'Worksheets' };
+      function kindOf(label) {
+        if (/practice sheets$/i.test(label)) return 'sheets';
+        return label;
+      }
+      function pick(d, label) { return d.files.filter(function (f) { return f.label === label; })[0] || null; }
+      function link(cls, f, d, text, name) {
         const external = String(f.href).charAt(0) !== '#';
-        const link = h('a', {
+        const a = h('a', {
           class: cls, href: f.href,
           target: external ? '_blank' : null,
           rel: external ? 'noopener' : null,
-          'aria-label': d.title + '. ' + f.label + '.'
+          'aria-label': d.title + '. ' + (name || f.label) + '.'
         }, text);
-        if (!external) link.addEventListener('click', function () {
+        if (!external) a.addEventListener('click', function () {
           const Snd = IR.Snd;
           if (Snd && Snd.stop) Snd.stop();
         });
-        return link;
+        return a;
       }
-      function makeCard(d, compact) {
-        const card = h('div', { class: 'ul-slidecard' + (compact ? ' compact' : '') });
-        if (d.pic && !compact) card.append(h('span', { class: 'ul-slidecard-pic' }, h('img', { src: d.pic, alt: '' })));
-        card.append(h('span', { class: 'ul-slidecard-name' }, d.title));
-        const kit = d.files.some(function (f) { return GRID.indexOf(f.label) >= 0; });
-        const show = d.files.filter(function (f) { return f.label === 'Slideshow'; })[0];
-        if (kit) {
-          /* 2x2 grid of four equal tiles: Slideshow (opens the in-app slideshow), Teacher Guide, Worksheets, Tests and Tracker. */
-          const grid = d.files.filter(function (f) { return GRID.indexOf(f.label) >= 0; });
-          grid.sort(function (x, y) { return GRID.indexOf(x.label) - GRID.indexOf(y.label); });
-          if (show) grid.unshift(show);
-          const g = h('div', { class: 'ul-slidegrid tiles' });
-          grid.forEach(function (f) {
-            const pair = SHORT[f.label];
-            const link = openLink('ul-slidelink' + (f.label === 'Slideshow' ? ' ul-slidetile-main' : ''), f, d, '');
-            if (pair) link.append(h('b', null, pair[0]), h('small', null, pair[1]));
-            else link.textContent = f.label;
-            link.setAttribute('aria-label', d.title + '. ' + (pair ? pair[0] + ', ' + pair[1] : f.label) + '.');
-            g.append(link);
-          });
-          card.append(g);
-        } else {
-          const main = show || d.files[0];
-          if (main) card.append(openLink('ul-slidemain', main, d, main.label === 'Slideshow' ? 'Slideshow' : main.label));
-          const grid = d.files.filter(function (f) { return f !== main; });
-          if (grid.length) {
-            const g = h('div', { class: 'ul-slidegrid' });
-            grid.forEach(function (f) { g.append(openLink('ul-slidelink', f, d, f.label)); });
-            card.append(g);
-          }
-        }
-        if (d.pdf) {
-          card.append(h('a', {
-            class: 'ul-slidepdf', href: d.pdf, target: '_blank', rel: 'noopener',
-            'aria-label': d.title + '. Print slides, PDF.'
-          }, 'Print slides'));
-        }
+      function heading(d) {
+        const n = d.n == null ? '' : String(d.n);
+        if (!n) return d.title;
+        if (Number(unit) === 0 || /^Team\b/.test(d.title || '')) return d.title;
+        return 'Lesson ' + n;
+      }
+      function extrasOf(d) {
+        return d.files.filter(function (f) { return MAIN.indexOf(f.label) < 0 && !(d.pdf && f.href === d.pdf); });
+      }
+      function extraLinks(d, cls) {
+        const box = h('div', { class: cls });
+        extrasOf(d).forEach(function (f) {
+          const name = f.label === 'Assessments' ? 'Tests and Tracker' : f.label;
+          box.append(link('ul-tmextra', f, d, name, name));
+        });
+        return box.childNodes.length ? box : null;
+      }
+      /* Lesson view: one clear row per item. */
+      function lessonPanel(d) {
+        const card = h('section', { class: 'ul-tmfocus' });
+        const head = h('header', { class: 'ul-tmhead' }, h('span', { class: 'ul-tmnum' }, heading(d)));
+        if (heading(d) !== d.title) head.append(h('span', { class: 'ul-tmsub' }, d.title));
+        card.append(head);
+        const list = h('div', { class: 'ul-tmrows' });
+        const mains = MAIN.map(function (k) { return pick(d, k); }).filter(Boolean);
+        if (!mains.length && d.files.length) mains.push(d.files[0]);
+        mains.forEach(function (f, i) {
+          let info = INFO[f.label];
+          if (!info && kindOf(f.label) === 'sheets') info = ['Worksheets', 'Pages to practice at home'];
+          if (!info) info = [f.label === 'Slideshow' ? 'Slideshow' : f.label, ''];
+          const row = link('ul-tmrow' + (f.label === 'Slideshow' || i === 0 ? ' is-main' : ''), f, d, '', info[0]);
+          row.append(h('span', { class: 'ul-tmtext' }, h('b', null, info[0]), info[1] ? h('small', null, info[1]) : null));
+          row.append(h('span', { class: 'ul-tmgo', 'aria-hidden': 'true' }, '\u203A'));
+          list.append(row);
+        });
+        card.append(list);
+        const used = {};
+        mains.forEach(function (f) { used[f.href] = 1; });
+        const rest = d.files.filter(function (f) { return !used[f.href] && MAIN.indexOf(f.label) < 0 && !(d.pdf && f.href === d.pdf); });
+        const ex = h('div', { class: 'ul-tmextras' });
+        rest.forEach(function (f) {
+          const name = f.label === 'Assessments' ? 'Tests and Tracker' : f.label;
+          ex.append(link('ul-tmextra', f, d, name, name));
+        });
+        if (ex.childNodes.length) card.append(ex);
         return card;
       }
+      /* Unit view: one row per lesson. */
+      function lessonRow(d) {
+        const row = h('div', { class: 'ul-tmlesson' });
+        const name = h('div', { class: 'ul-tmname' }, h('span', { class: 'ul-tmnum' }, heading(d)));
+        if (heading(d) !== d.title) name.append(h('span', { class: 'ul-tmsub' }, d.title));
+        row.append(name);
+        const btns = h('div', { class: 'ul-tmbtns' });
+        const mains = MAIN.map(function (k) { return pick(d, k); });
+        const kitRow = !!(mains[1] || mains[2]);
+        if (kitRow) {
+          mains.forEach(function (f, i) {
+            const label = BTN[MAIN[i]];
+            if (f) btns.append(link('ul-tmbtn' + (i === 0 ? ' is-main' : ''), f, d, label, label));
+            else btns.append(h('span', { class: 'ul-tmbtn is-empty', 'aria-hidden': 'true' }));
+          });
+        }
+        const manyLoose = !kitRow && d.files.length > 2 && !!pick(d, 'Slideshow');
+        if (!kitRow && !manyLoose) {
+          d.files.forEach(function (f, i) {
+            const label = kindOf(f.label) === 'sheets' ? 'Worksheets' : f.label;
+            btns.append(link('ul-tmbtn' + (i === 0 ? ' is-main' : ''), f, d, label, f.label));
+          });
+          btns.classList.add('is-few');
+        }
+        if (manyLoose) {
+          btns.append(link('ul-tmbtn is-main', pick(d, 'Slideshow'), d, 'Slideshow', 'Slideshow'));
+          btns.classList.add('is-one');
+        }
+        row.append(btns);
+        if (kitRow) {
+          const ex = extraLinks(d, 'ul-tmextras is-row');
+          if (ex) row.append(ex);
+        } else if (manyLoose) {
+          const box = h('div', { class: 'ul-tmextras is-row' });
+          d.files.forEach(function (f) {
+            if (f.label === 'Slideshow' || (d.pdf && f.href === d.pdf)) return;
+            box.append(link('ul-tmextra', f, d, f.label, f.label));
+          });
+          if (box.childNodes.length) row.append(box);
+        }
+        return row;
+      }
+      function sharedSection(d) {
+        const sec = h('section', { class: 'ul-tmshared' }, h('h3', { class: 'ul-tmsharedhead' }, 'For the whole ' + (Number(unit) === 0 ? 'Foundations' : 'unit')));
+        const box = h('div', { class: 'ul-tmextras' });
+        d.files.forEach(function (f) { box.append(link('ul-tmextra', f, d, f.label)); });
+        sec.append(box);
+        return sec;
+      }
+      const btn = makeButton();
+      const panel = h('div', { class: 'ul-slidepop', hidden: '' });
       const lessonCards = decks.filter(function (d) { return d.n !== '' && d.n != null; });
       const sharedCards = decks.filter(function (d) { return d.n === '' || d.n == null; });
-      const shown = lessonCards.length ? lessonCards : sharedCards;
-      panel.append(makeCard(shown[0], false));
-      const others = shown.slice(1);
-      if (others.length) {
-        const more = h('div', { class: 'ul-slidemore', hidden: '' });
-        others.forEach(function (d) { more.append(makeCard(d, true)); });
-        const tog = h('button', { class: 'ul-slidetoggle', type: 'button', 'aria-expanded': 'false' }, 'Other lessons \u25BE');
-        tog.addEventListener('click', function (e) {
-          e.stopPropagation();
-          const open = more.hidden;
-          more.hidden = !open;
-          tog.setAttribute('aria-expanded', open ? 'true' : 'false');
-          tog.textContent = open ? 'Other lessons \u25B4' : 'Other lessons \u25BE';
-        });
-        panel.append(tog, more);
+      panel.classList.add('ul-tmcalm');
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-label', 'Slides and Printables');
+      const unitName = Number(unit) === 0 ? 'Foundations' : ('Unit ' + unit);
+      if (focusMode && lessonCards.length) {
+        panel.append(lessonPanel(lessonCards[0]));
+        const others = lessonCards.slice(1);
+        if (others.length) {
+          const more = h('div', { class: 'ul-tmmore', hidden: '' });
+          others.slice().sort(function (a, b) { return parseFloat(a.n) - parseFloat(b.n); }).forEach(function (d) { more.append(lessonRow(d)); });
+          const tog = h('button', { class: 'ul-slidetoggle ul-tmtoggle', type: 'button', 'aria-expanded': 'false' }, 'Other lessons in ' + unitName);
+          tog.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const open = more.hidden;
+            more.hidden = !open;
+            tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          panel.append(tog, more);
+        }
+      } else {
+        panel.append(h('header', { class: 'ul-tmhead is-unit' }, h('span', { class: 'ul-tmnum' }, unitName), h('span', { class: 'ul-tmsub' }, 'Slides and Printables')));
+        const listWrap = h('div', { class: 'ul-tmlist' });
+        (lessonCards.length ? lessonCards : []).forEach(function (d) { listWrap.append(lessonRow(d)); });
+        if (listWrap.childNodes.length) panel.append(listWrap);
       }
+      sharedCards.forEach(function (d) { panel.append(sharedSection(d)); });
+      function button(wrapClass) {
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);
       /* On the page, not inside the trail, so the map cannot paint over it. */
       document.body.appendChild(panel);
@@ -433,6 +509,32 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
       window.addEventListener('hashchange', function () { panel.remove(); });
       return wrap;
+      }
+      function unitList() {
+        const box = h('div', { class: 'ul-tmcalm tm-unitlist' });
+        const listWrap = h('div', { class: 'ul-tmlist' });
+        lessonCards.forEach(function (d) { listWrap.append(lessonRow(d)); });
+        if (listWrap.childNodes.length) box.append(listWrap);
+        sharedCards.forEach(function (d) { box.append(sharedSection(d)); });
+        return box;
+      }
+      return { button: button, unitList: unitList };
+    }
+    function makeButton() {
+      const h = IR.h;
+      return h('button', {
+        class: 'gt-slideshow ul-slideshow', type: 'button',
+        'aria-expanded': 'false', 'aria-label': 'Slides and Printables'
+      }, h('span', { class: 'ico', html: ICON }), h('span', null, LABEL));
+    }
+    IR.materialsButton = function (unit, lessons, wrapClass, focusN, hubFiles) {
+      const parts = materialsParts(unit, lessons, focusN, hubFiles);
+      return parts ? parts.button(wrapClass) : null;
+    };
+    /* IR-100: the same unit list (lesson rows plus unit-wide files) for the All Teacher Guides and Printables page. */
+    IR.materialsUnitList = function (unit, lessons, hubFiles) {
+      const parts = materialsParts(unit, lessons, '', hubFiles);
+      return parts ? parts.unitList() : null;
     };
     IR.slidePdfList = LIST;
   }

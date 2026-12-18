@@ -4,31 +4,33 @@ import fs from 'node:fs';
 
 const screens = fs.readFileSync(new URL('../js/screens.js', import.meta.url), 'utf8');
 const teachers = screens.slice(screens.indexOf('function teachersScreen()'), screens.indexOf('function slidesViewer'));
+const slidepdfs = fs.readFileSync(new URL('../js/slidepdfs.js', import.meta.url), 'utf8');
+const gemtrail = fs.readFileSync(new URL('../js/gemtrail.js', import.meta.url), 'utf8');
 
-function count(hay, needle) {
-  return hay.split(needle).length - 1;
-}
-
-test('every Teacher Materials section uses the Unit 4 lesson card', () => {
-  assert.equal(count(teachers, 'function lessonCard'), 1);
-  assert.equal(count(screens, 'Open on smartboard'), 0);
-  assert.equal(count(teachers, "'Slideshow'"), 2);
-  assert.equal(count(teachers, "'Printables'"), 3);
-  assert.match(teachers, /unit\.sounds\.map\(lessonCard\)/);
-  assert.ok(teachers.includes("name: 'Unit 4 \\u00b7 Glued Sounds'"));
-  assert.ok(teachers.includes("name: 'Unit 5 \\u00b7 Silent e'"));
-  assert.ok(teachers.includes("name: 'Meet the Teams'"));
-  assert.ok(teachers.includes("title: 'Team 1: m s a t'"));
-  assert.ok(teachers.includes("class: 'tmunit'"));
-  assert.ok(teachers.includes("class: 'tmgrid'"));
-  assert.ok(teachers.includes("class: 'tmcard'"));
-  assert.ok(teachers.includes("class: 'tmsound'"));
-  assert.ok(teachers.includes("class: 'tmlesson'"));
-  assert.equal(teachers.includes('Download slides'), false);
+test('All Teacher Guides and Printables is the calm unit-by-unit layout', () => {
+  assert.match(teachers, /All Teacher Guides and Printables/);
+  assert.ok(teachers.includes("for (let u = 0; u <= 22; u++)"));
+  assert.match(teachers, /IR\.unitMaterialsData/);
+  assert.match(teachers, /IR\.materialsUnitList/);
+  assert.ok(teachers.includes("class: 'tmsec'"));
+  assert.ok(teachers.includes("class: 'tmjumpbox'"));
+  assert.ok(teachers.includes('Open all units'));
+  assert.equal(teachers.includes('tmcard'), false);
+  assert.equal(teachers.includes('Coming soon'), false);
+  assert.equal(teachers.includes('Print slides'), false);
+  assert.match(gemtrail, /IR\.unitMaterialsData = function/);
+  assert.match(slidepdfs, /IR\.materialsUnitList = function/);
+  assert.equal(slidepdfs.includes('Print slides'), false);
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  assert.match(css, /\.tmfiles\[hidden\]\{display:none!important\}/);
-  assert.match(css, /\.tmsound\{[^}]*white-space:nowrap/);
+  assert.match(css, /\.tmsec\{/);
   assert.match(css, /body:has\(\.tmscreen\) #soundfix/);
-  assert.equal(teachers.includes('rows:'), false);
-  assert.equal(teachers.includes('tmchecks'), false);
+});
+
+test('Materials and Settings keeps one home button and tucks Settings in a closed dropdown', () => {
+  assert.match(screens, /label: 'Materials\\n& Settings'/);
+  assert.match(screens, /h\('details', \{ class: 'gusettings' \}/);
+  assert.match(screens, /'aria-expanded': 'false'/);
+  for (const item of ['Student progress report', 'Install on this device', "Reset this child's progress", 'Treasure chest word checks (optional)']) {
+    assert.ok(screens.includes(item), item);
+  }
 });

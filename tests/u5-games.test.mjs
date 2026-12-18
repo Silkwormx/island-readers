@@ -59,7 +59,11 @@ test('the games are inside both Unit 5 lessons and filed under their skills', ()
   const screens = fs.readFileSync(new URL('../js/screens.js', import.meta.url), 'utf8');
   assert.match(u5, /IR\.u5Games\.sort\(ctx, KEY\)/);
   assert.match(u5, /IR\.u5Games\.spell\(ctx, KEY\)/);
-  assert.match(screens, /No timer in sorting games/);
+  /* IR-100: the 'No timer in sorting games' switch was removed from Materials and Settings.
+     The saved sortTimerOff setting is still honored by the sorting games. */
+  const games5 = fs.readFileSync(new URL('../js/u5games.js', import.meta.url), 'utf8');
+  assert.match(games5, /sortTimerOff/);
+  assert.doesNotMatch(screens, /opt-sort-timer/);
   const IR = loadSkills();
   const skills = IR.collectSkills({
     u5: [
