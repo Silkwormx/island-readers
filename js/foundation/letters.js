@@ -3313,9 +3313,10 @@
       g6: 'foundation/printables/Team6_Quick_Sounds.pdf',
       g7: 'foundation/printables/Team7_Quick_Sounds.pdf'
     };
-    const files = sheets[group.id]
-      ? [{ title: 'Daily practice sheets', href: sheets[group.id] }]
-      : [];
+    const teamNum = /^g([1-7])$/.exec(group.id || '');
+    const files = [];
+    if (teamNum) files.push({ title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/team' + teamNum[1] + '/Team' + teamNum[1] + '_Teacher_Guide.pdf' });
+    if (sheets[group.id]) files.push({ title: 'Daily practice sheets', href: sheets[group.id] });
     if (group.id === 'g2' && deck && deck.pdf) files.push({ title: 'Lesson slides (PDF)', href: deck.pdf });
     return { slides: deck ? '#/foundation/slides/' + group.id : '', files: files, days: (deck && deck.days) || [] };
   }

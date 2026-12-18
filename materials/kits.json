@@ -812,6 +812,546 @@
     }
    ],
    "slideshow": "#/teachers/slides/u102"
+  },
+  {
+   "key": "u111",
+   "lesson": "11.1",
+   "unit": 11,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit11/Lesson11.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit11/Lesson11.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u111"
+  },
+  {
+   "key": "u112",
+   "lesson": "11.2",
+   "unit": 11,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit11/Lesson11.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit11/Lesson11.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u112"
+  },
+  {
+   "key": "u121",
+   "lesson": "12.1",
+   "unit": 12,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit12/Lesson12.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit12/Lesson12.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u121"
+  },
+  {
+   "key": "u122",
+   "lesson": "12.2",
+   "unit": 12,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit12/Lesson12.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit12/Lesson12.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u122"
+  },
+  {
+   "key": "u123",
+   "lesson": "12.3",
+   "unit": 12,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit12/Lesson12.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit12/Lesson12.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u123"
+  },
+  {
+   "key": "u131",
+   "lesson": "13.1",
+   "unit": 13,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit13/Lesson13.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit13/Lesson13.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u131"
+  },
+  {
+   "key": "u132",
+   "lesson": "13.2",
+   "unit": 13,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit13/Lesson13.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit13/Lesson13.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u132"
+  },
+  {
+   "key": "u133",
+   "lesson": "13.3",
+   "unit": 13,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit13/Lesson13.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit13/Lesson13.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u133"
+  },
+  {
+   "key": "u141",
+   "lesson": "14.1",
+   "unit": 14,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit14/Lesson14.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit14/Lesson14.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u141"
+  },
+  {
+   "key": "u142",
+   "lesson": "14.2",
+   "unit": 14,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit14/Lesson14.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit14/Lesson14.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u142"
+  },
+  {
+   "key": "u151",
+   "lesson": "15.1",
+   "unit": 15,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit15/Lesson15.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit15/Lesson15.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u151"
+  },
+  {
+   "key": "u152",
+   "lesson": "15.2",
+   "unit": 15,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit15/Lesson15.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit15/Lesson15.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u152"
+  },
+  {
+   "key": "u153",
+   "lesson": "15.3",
+   "unit": 15,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit15/Lesson15.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit15/Lesson15.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u153"
+  },
+  {
+   "key": "u161",
+   "lesson": "16.1",
+   "unit": 16,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit16/Lesson16.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit16/Lesson16.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u161"
+  },
+  {
+   "key": "u162",
+   "lesson": "16.2",
+   "unit": 16,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit16/Lesson16.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit16/Lesson16.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u162"
+  },
+  {
+   "key": "u163",
+   "lesson": "16.3",
+   "unit": 16,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit16/Lesson16.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit16/Lesson16.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u163"
+  },
+  {
+   "key": "u171",
+   "lesson": "17.1",
+   "unit": 17,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit17/Lesson17.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit17/Lesson17.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u171"
+  },
+  {
+   "key": "u172",
+   "lesson": "17.2",
+   "unit": 17,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit17/Lesson17.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit17/Lesson17.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u172"
+  },
+  {
+   "key": "u181",
+   "lesson": "18.1",
+   "unit": 18,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit18/Lesson18.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit18/Lesson18.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u181"
+  },
+  {
+   "key": "u182",
+   "lesson": "18.2",
+   "unit": 18,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit18/Lesson18.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit18/Lesson18.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u182"
+  },
+  {
+   "key": "u191",
+   "lesson": "19.1",
+   "unit": 19,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit19/Lesson19.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit19/Lesson19.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u191"
+  },
+  {
+   "key": "u192",
+   "lesson": "19.2",
+   "unit": 19,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit19/Lesson19.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit19/Lesson19.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u192"
+  },
+  {
+   "key": "u201",
+   "lesson": "20.1",
+   "unit": 20,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit20/Lesson20.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit20/Lesson20.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u201"
+  },
+  {
+   "key": "u202",
+   "lesson": "20.2",
+   "unit": 20,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit20/Lesson20.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit20/Lesson20.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u202"
+  },
+  {
+   "key": "u203",
+   "lesson": "20.3",
+   "unit": 20,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit20/Lesson20.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit20/Lesson20.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u203"
+  },
+  {
+   "key": "u211",
+   "lesson": "21.1",
+   "unit": 21,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit21/Lesson21.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit21/Lesson21.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u211"
+  },
+  {
+   "key": "u212",
+   "lesson": "21.2",
+   "unit": 21,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit21/Lesson21.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit21/Lesson21.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u212"
+  },
+  {
+   "key": "u221",
+   "lesson": "22.1",
+   "unit": 22,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit22/Lesson22.1_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit22/Lesson22.1_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u221"
+  },
+  {
+   "key": "u222",
+   "lesson": "22.2",
+   "unit": 22,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit22/Lesson22.2_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit22/Lesson22.2_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u222"
+  },
+  {
+   "key": "u223",
+   "lesson": "22.3",
+   "unit": 22,
+   "files": [
+    {
+     "kind": "slides",
+     "title": "Slideshow",
+     "href": "materials/unit22/Lesson22.3_Slides.pdf"
+    },
+    {
+     "kind": "guide",
+     "title": "Teacher Guide (lesson plan and slide tips)",
+     "href": "materials/unit22/Lesson22.3_Teacher_Guide.pdf"
+    }
+   ],
+   "slideshow": "#/teachers/slides/u223"
   }
  ]
 }
