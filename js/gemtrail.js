@@ -380,6 +380,16 @@
     if (!src) return '';
     return 'linear-gradient(rgba(255,249,236,.42),rgba(255,249,236,.42)),url("' + src + '")';
   }
+  /* IR-96: later lessons in a unit get their own trail scene on the unit's island, not a story page.
+     Unit 2 Lessons 2.2 to 2.4 walk through one day on the banyan and sea stack island (afternoon,
+     sunset, lantern twilight) and each uses its own trail shape. Lesson 2.1 keeps the unit trail art
+     and the cliff S path. Each scene is one 1280x720 WebP, fetched only when that trail map opens. */
+  const LESSON_TRAIL_ART = {
+    u22: { src: 'img/trail/u22-afternoon.webp', trail: 'mirrorS' },
+    u23: { src: 'img/trail/u23-sunset.webp', trail: 'hillarch' },
+    u24: { src: 'img/trail/u24-twilight.webp', trail: 'coastloop' }
+  };
+  function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
 
   /* ---------- sound ---------- */
@@ -1286,6 +1296,15 @@
        20 hopstones, 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     infinity: { label: 'figure eight: round one loop, over the crossing, round the other, up to the bells', phone: [[30,64],[11,76],[26,90],[50,93],[75,90],[91,76],[70,64],[26,53],[16,46],[50,35]],
       wide: [[40,80],[24,89],[9,79],[8,60],[38,57],[60,80],[78,89],[93,70],[80,52],[73,40]] },
+    /* IR-96: reusable shapes for later lessons inside a unit. Each keeps stop 1 low and the bell
+       clear of the lesson objects painted near the edges of the scene. Phone lists are laid out
+       for the tall phone board. */
+    mirrorS: { label: 'mirrored cliff S: climbs the left side, then winds right and up to the bell', phone: [[24,93],[12,84],[18,73],[38,66],[60,67],[78,60],[72,48],[52,42],[34,46],[22,33]],
+      wide: [[24,90],[10,78],[14,62],[32,52],[52,56],[68,48],[64,35],[48,30],[32,34],[22,22]] },
+    hillarch: { label: 'gentle hill arch: climbs the right side, over the top and down to the bell', phone: [[60,93],[80,88],[89,76],[86,62],[72,50],[54,42],[36,46],[26,58],[32,72],[50,62]],
+      wide: [[60,90],[76,86],[88,74],[86,58],[74,46],[58,40],[42,42],[32,54],[40,68],[56,62]] },
+    coastloop: { label: 'wide coastal loop: along the bottom, round the right, back across to the bell', phone: [[34,93],[58,92],[80,87],[89,73],[86,58],[72,46],[52,40],[32,46],[24,60],[42,66]],
+      wide: [[40,90],[58,91],[76,86],[88,72],[86,56],[72,44],[54,40],[36,44],[28,58],[44,66]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
@@ -1453,10 +1472,14 @@
     requestAnimationFrame(frame);
   }
   function map(app, L) {
-    const T = themeOf(L);
+    let T = themeOf(L);
     const gems = gemsOf(L);
     const here = hereOf(L);
-    const sceneBg = lessonSceneBg(L);
+    const art = lessonTrailArt(L);
+    /* No Frill or Zip is painted into the lesson art scenes, so their keep-out boxes do not apply. */
+    if (art) T = Object.assign({}, T, { trail: art.trail, frillWide: null, frillPhone: null, zipWide: null, zipPhone: null });
+    const sceneBg = art ? '' : lessonSceneBg(L);
+    /* On a phone the lesson art board is tall, like the Lesson X.1 phone trail, and uses the phone shape. */
     mapWide = wide();
     const list = pts(T);
     const view = shell(app, L, {
@@ -1474,8 +1497,8 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
-    const mapSrc = sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
-    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : ''), style: sceneBg ? '--gtScene:url("' + mapSrc + '")' : null },
+    const mapSrc = art ? art.src : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
+    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : '') + (art ? ' gt-lessonart gt-art-' + L.key : ''), style: sceneBg || art ? '--gtScene:url("' + mapSrc + '")' : null },
       h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
       h('div', { class: 'u11t-path', html: '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.edge + '" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.9rem"/>' +
