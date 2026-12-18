@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u111",
+     "sentencePics": {
+      "It is a gray day with rain.": "img/u111n_p01.webp",
+      "Zip naps in the hay.": "img/u111n_p03.webp",
+      "A train is in the rain.": "img/sentpics/u111_train.webp",
+      "The mail is wet from the rain.": "img/u111n_p05.webp"
+     },
      "n": "11.1",
      "unit": 11,
      "name": "ai, ay",
@@ -574,6 +580,12 @@
     },
     {
      "key": "u112",
+     "sentencePics": {
+      "Zip has the key.": "img/u112n_p01.webp",
+      "A monkey leaps from a tree.": "img/u112n_p02.webp",
+      "We need that key.": "img/u112n_p04.webp",
+      "Frill has a cup of tea.": "img/sentpics/u112_tea.webp"
+     },
      "n": "11.2",
      "unit": 11,
      "name": "ee, ea, ey",

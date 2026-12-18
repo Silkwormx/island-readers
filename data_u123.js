@@ -601,6 +601,10 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u12",
+   "sentencePics": {
+    "I mop the mat.": "img/sentpics/u12_mop.webp",
+    "The pot is on a mat.": "img/sentpics/u12_pot.webp"
+   },
    "n": "1.2",
    "unit": 1,
    "name": "Short i and o",
@@ -1210,6 +1214,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u13",
+   "sentencePics": {
+    "A bug sat on the rug.": "img/u13_p01.webp",
+    "The hen ran to the pen.": "img/u13_p02.webp",
+    "I hug the pup.": "img/sentpics/u13_hug.webp",
+    "The bug is in a cup.": "img/u13_p04.webp"
+   },
    "n": "1.3",
    "unit": 1,
    "name": "Short u and e",
@@ -1876,6 +1886,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u14",
+   "sentencePics": {
+    "The bell is on the hill.": "img/u14_p01.webp",
+    "The doll fell.": "img/u14_p02.webp",
+    "A cat is on the hill.": "img/sentpics/u14_cat.webp",
+    "A pup has a doll.": "img/u14_p05.webp"
+   },
    "n": "1.4",
    "unit": 1,
    "name": "Floss",
@@ -2490,6 +2506,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u21",
+   "sentencePics": {
+    "A flag is on the sled.": "img/sentpics/u21_sled.webp",
+    "I slip on the mat.": "img/sentpics/u21_slip.webp",
+    "The slug is on a plum.": "img/sentpics/u21_slug.webp",
+    "I plug in a lamp.": "img/sentpics/u21_plug.webp"
+   },
    "n": "2.1",
    "unit": 2,
    "name": "l-blends",
@@ -3219,6 +3241,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u22",
+   "sentencePics": {
+    "The crab can grab.": "img/u22_p04.webp",
+    "Drip, drip, drip on the drum.": "img/sentpics/u22_drip.webp",
+    "Frill has a red dress.": "img/sentpics/u22_dress.webp",
+    "A frog is on a log.": "img/sentpics/u22_frog.webp"
+   },
    "n": "2.2",
    "unit": 2,
    "name": "r-blends",
@@ -4681,6 +4709,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u24",
+   "sentencePics": {
+    "A lamp is in the tent.": "img/u24_art5.webp",
+    "The tent is on the sand.": "img/u24_art5.webp",
+    "We jump on the sand.": "img/sentpics/u24_jump.webp",
+    "The mask is on the desk.": "img/sentpics/u24_mask.webp"
+   },
    "n": "2.4",
    "unit": 2,
    "name": "Ending blends",
@@ -5505,6 +5539,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u31",
+   "sentencePics": {
+    "The ship is on the sand.": "img/sentpics/u31_ship.webp",
+    "I put chips in a dish.": "img/u31_p03.webp",
+    "That moth is on the path.": "img/sentpics/u31_moth.webp",
+    "A shell is on the path.": "img/sentpics/u31_shell.webp"
+   },
    "n": "3.1",
    "unit": 3,
    "name": "sh, ch, th",
@@ -6250,6 +6290,12 @@ window.IR_DATA_U123 = {
   },
   {
    "key": "u32",
+   "sentencePics": {
+    "The duck is on the rock.": "img/sentpics/u32_duck.webp",
+    "Pick up the sock.": "img/sentpics/u32_sock.webp",
+    "Where is the clock?": "img/u32_p02.webp",
+    "Which sack is black?": "img/u32_p01.webp"
+   },
    "n": "3.2",
    "unit": 3,
    "name": "ck and wh",

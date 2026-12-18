@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u101",
+     "sentencePics": {
+      "The hare is on a chair.": "img/u101n_p01.webp",
+      "Zip sat on a stair.": "img/sentpics/u101_stair.webp",
+      "Zip has a pair of socks.": "img/sentpics/u101_socks.webp",
+      "A bear has hair.": "img/sentpics/u101_bear.webp"
+     },
      "n": "10.1",
      "unit": 10,
      "name": "air, are",
@@ -555,6 +561,12 @@
     },
     {
      "key": "u102",
+     "sentencePics": {
+      "Zip did not have a beard.": "img/u102n_p01.webp",
+      "A bear has a big ear.": "img/u102n_p03.webp",
+      "Zip has a gear.": "img/sentpics/u102_gear.webp",
+      "It is a new year.": "img/sentpics/u102_year.webp"
+     },
      "n": "10.2",
      "unit": 10,
      "name": "ear",

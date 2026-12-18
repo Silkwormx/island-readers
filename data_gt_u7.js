@@ -16,6 +16,7 @@
   const lessons = [
     {
       key: 'u71', n: '7.1', unit: 7, name: 'Compound words', cardTitle: 'Compound words',
+      sentencePics: {"The catfish is in the pond.": "img/sentpics/u71_catfish.webp", "I got one hotdog.": "img/sentpics/u71_hotdog.webp", "Zip runs uphill to the hilltop.": "img/u71_p05.webp", "Frill has a red backpack.": "img/u71_p06.webp"},
       storyTitle: 'The Sunset Sandbox', blurb: 'UFLI compound words: two small words make one big word.',
       routine: { songName: 'Sing and hear the parts', swap: { chain: 'yesno' }, names: { yesno: 'Two words or one?' } },
       stopNames: { meet: 'Meet compound words' },
@@ -77,6 +78,7 @@
     },
     {
       key: 'u72', n: '7.2', unit: 7, name: 'Two closed syllables', cardTitle: 'Two closed syllables',
+      sentencePics: {"Frill sets a picnic basket on a rug.": "img/u72_p01.webp", "A rabbit in a mask hides by a cactus.": "img/u72_p02.webp", "The muffin drips jam on the sand.": "img/u72_p05.webp", "At the cactus, the rabbit has jam on its chin.": "img/u72_p06.webp"},
       storyTitle: 'The Muffin Job', blurb: 'UFLI closed syllables: chop the word in the middle.',
       routine: { songName: 'Sing and hear the parts', swap: { chain: 'yesno' }, names: { yesno: 'Two parts or one?' } },
       stopNames: { meet: 'Meet closed syllables' },
@@ -139,6 +141,7 @@
     },
     {
       key: 'u73', n: '7.3', unit: 7, name: 'Open and closed', cardTitle: 'Open and closed',
+      sentencePics: {"Zip made a robot.": "img/u73_p01.webp", "The robot is a pilot.": "img/u73_p02.webp", "We had bacon at the hotel.": "img/sentpics/u73_bacon.webp"},
       storyTitle: 'Bo the Robot', blurb: 'UFLI open syllables: the vowel says its name.',
       routine: { songName: 'Sing and hear open and closed', swap: { chain: 'picmatch' }, names: { picmatch: 'Pick the picture' } },
       stopNames: { meet: 'Meet open syllables' },

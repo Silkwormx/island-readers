@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u161",
+     "sentencePics": {
+      "Zip had to weigh the crate.": "img/u161_p01.webp",
+      "The freight sat on the sleigh.": "img/u161_p03.webp",
+      "A horse gave a neigh.": "img/u161_p04.webp",
+      "Frill had a veil in the sun.": "img/u161_p05.webp"
+     },
      "n": "16.1",
      "unit": 16,
      "name": "ei, eigh",
@@ -581,6 +587,12 @@
     },
     {
      "key": "u162",
+     "sentencePics": {
+      "Frill blew on a pot of stew.": "img/u162_p01.webp",
+      "Dew was on the plants.": "img/u162_p03.webp",
+      "A bird flew by.": "img/u162_p04.webp",
+      "This new stew is the best!": "img/u162_p06.webp"
+     },
      "n": "16.2",
      "unit": 16,
      "name": "ew",
@@ -1126,6 +1138,12 @@
     },
     {
      "key": "u163",
+     "sentencePics": {
+      "Zip thought the dough was tough.": "img/u163_p01.webp",
+      "Zip gave a cough.": "img/u163_p04.webp",
+      "A bough hung over the path.": "img/sentpics/u163_bough.webp",
+      "Frill bought more dough.": "img/u163_p06.webp"
+     },
      "n": "16.3",
      "unit": 16,
      "name": "ough",
