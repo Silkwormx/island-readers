@@ -380,6 +380,17 @@
     if (!src) return '';
     return 'linear-gradient(rgba(255,249,236,.42),rgba(255,249,236,.42)),url("' + src + '")';
   }
+  /* Later lessons in a unit get their own trail scene on the unit's island, not a story page.
+     Unit 1 Lessons 1.2 to 1.4 progress across one day on the banyan gong island (afternoon,
+     golden sunset, lantern twilight) and Unit 3 Lesson 3.2 moves to a warm golden sunset on the
+     beach cove. Lesson 1.1 and Lesson 3.1 keep their original morning trail art untouched. */
+  const LESSON_TRAIL_ART = {
+    u12: { src: 'img/trail/u12-afternoon.webp', phone: 'img/trail/u12-afternoon-phone.webp', trail: 'u12banyan' },
+    u13: { src: 'img/trail/u13-sunset.webp', phone: 'img/trail/u13-sunset-phone.webp', trail: 'u13sunset' },
+    u14: { src: 'img/trail/u14-twilight.webp', phone: 'img/trail/u14-twilight-phone.webp', trail: 'u14twilight' },
+    u32: { src: 'img/trail/u32-sunset.webp', phone: 'img/trail/u32-sunset-phone.webp', trail: 'u32beach' }
+  };
+  function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
 
   /* ---------- sound ---------- */
@@ -1286,6 +1297,14 @@
        20 hopstones, 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     infinity: { label: 'figure eight: round one loop, over the crossing, round the other, up to the bells', phone: [[30,64],[11,76],[26,90],[50,93],[75,90],[91,76],[70,64],[26,53],[16,46],[50,35]],
       wide: [[40,80],[24,89],[9,79],[8,60],[38,57],[60,80],[78,89],[93,70],[80,52],[73,40]] },
+    u12banyan: { label: 'afternoon banyan path: round the sunlit meadow to the bronze gong hanger', phone: [[43,91],[67.3,82.1],[68.4,67.6],[41.9,61],[26.3,51.5],[53.7,46.1],[78.4,39.6],[50.5,35.3],[23,30],[19,20.5]],
+      wide: [[76,63],[90.5,77],[77,87],[61.5,89.5],[46,89],[30.5,86],[15,77],[14,57],[22,45],[16.5,25]] },
+    u13sunset: { label: 'sunset hillside trail: up the golden island slope to the bronze gong hanger', phone: [[45,91],[35,78],[55,67],[75,58],[56,49],[31,43],[52,36],[78,29],[36,23],[29,15.5]],
+      wide: [[25,90],[38.3,74.7],[54.6,70.8],[70.9,66.8],[86.1,57.6],[70.5,50.1],[54.2,46.8],[37.8,43.6],[22,36],[29,21]] },
+    u14twilight: { label: 'twilight lantern trail: up the glowing hilltop to the bronze gong hanger', phone: [[81,91],[58,81],[36,71],[34,59],[61,52],[86,44],[66,38],[44,36],[23,33],[30,24.5]],
+      wide: [[26,91],[40.8,84.3],[55.8,78.6],[70.7,72.4],[81,59.4],[66.5,51.6],[51.3,48.6],[36.1,45.6],[24,34],[29.5,24.5]] },
+    u32beach: { label: 'sunset beach path: past the coastal pond to the driftwood coral bell hanger', phone: [[58,91],[71.5,78.5],[69,64.5],[48,55.5],[27,47],[38,37],[61,33],[83,28],[57,25],[33,23.5]],
+      wide: [[62,91],[47.1,84.7],[32.7,75.9],[27.6,56.6],[42.1,48.5],[57.1,43.5],[71.8,37],[58.3,30.7],[43,29],[31.5,24.5]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
@@ -1453,10 +1472,13 @@
     requestAnimationFrame(frame);
   }
   function map(app, L) {
-    const T = themeOf(L);
+    let T = themeOf(L);
     const gems = gemsOf(L);
     const here = hereOf(L);
-    const sceneBg = lessonSceneBg(L);
+    const art = lessonTrailArt(L);
+    /* No Frill or Zip is painted into the lesson art scenes, so their keep-out boxes do not apply. */
+    if (art) T = Object.assign({}, T, { trail: art.trail, frillWide: null, frillPhone: null, zipWide: null, zipPhone: null });
+    const sceneBg = art ? '' : lessonSceneBg(L);
     mapWide = wide();
     const list = pts(T);
     const view = shell(app, L, {
@@ -1474,8 +1496,8 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
-    const mapSrc = sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
-    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : ''), style: sceneBg ? '--gtScene:url("' + mapSrc + '")' : null },
+    const mapSrc = art ? (wide() ? art.src : (art.phone || art.src)) : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
+    const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : '') + (art ? ' gt-lessonart gt-art-' + L.key : ''), style: sceneBg || art ? '--gtScene:url("' + mapSrc + '")' : null },
       h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
       h('div', { class: 'u11t-path', html: '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '" fill="none" stroke="' + T.path.edge + '" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.9rem"/>' +
