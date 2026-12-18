@@ -1565,26 +1565,6 @@
   .gtrail .gt-map.gt-scenebg::after{display:none}
 }
 
-/* IR-96: lesson trail art (Unit 2 Lessons 2.2 to 2.4). Desktop shows the 16:9 scene whole, crisp, with no wash.
-   On a phone the board is tall like the Lesson X.1 phone trail. The whole scene shows sharp across the top and
-   fades into a calm grassy ground below (tinted per lesson for afternoon, sunset and twilight), so the trail
-   keeps the tall phone layout with big stops. */
-@media (max-width:899px){
-  .gtrail[data-view="map"] .gt-map.gt-map.gt-lessonart{
-    flex:1 1 auto;align-self:stretch;width:100%!important;
-    background-image:linear-gradient(to bottom,#7f9a45 0%,#6d8a3a 45%,#506c2a 100%)!important
-  }
-  .gtrail[data-view="map"] .gt-map.gt-map.gt-lessonart.gt-art-u23{
-    background-image:linear-gradient(to bottom,#9a8a3e 0%,#7d7536 45%,#565628 100%)!important
-  }
-  .gtrail[data-view="map"] .gt-map.gt-map.gt-lessonart.gt-art-u24{
-    background-image:linear-gradient(to bottom,#5f6e3c 0%,#4d5c32 45%,#354226 100%)!important
-  }
-  .gtrail .gt-map.gt-lessonart > .gt-mapbg{
-    position:absolute;left:0;right:0;top:0;bottom:auto;transform:none;
-    width:100%;height:auto;max-width:none;max-height:none;z-index:1;
-    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 86%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 0,#000 86%,transparent 100%)
-  }
-  .gtrail .gt-map.gt-lessonart > .u11t-path{z-index:2}
-}
+/* IR-96 rev2: lesson trail art (Unit 2 Lessons 2.2 to 2.4). Each lesson has a 16:9 scene for desktop and a tall
+   9:16 scene for phones, both with a painted path and a wooden bell hanger. The board takes the picture's own
+   shape (the shared IR-86 rule), so the whole scene shows and the stops sit on the painted path. */

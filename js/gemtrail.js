@@ -383,11 +383,13 @@
   /* IR-96: later lessons in a unit get their own trail scene on the unit's island, not a story page.
      Unit 2 Lessons 2.2 to 2.4 walk through one day on the banyan and sea stack island (afternoon,
      sunset, lantern twilight) and each uses its own trail shape. Lesson 2.1 keeps the unit trail art
-     and the cliff S path. Each scene is one 1280x720 WebP, fetched only when that trail map opens. */
+     and the cliff S path. Each scene is a 1280x720 WebP on desktop and a tall 720x1280 WebP on a phone, fetched only when
+     that trail map opens. Every scene paints a real path (dirt path, stone steps, shore path) and a wooden
+     bell hanger, and the stops and the red finish bell are placed on them. */
   const LESSON_TRAIL_ART = {
-    u22: { src: 'img/trail/u22-afternoon.webp', trail: 'mirrorS' },
-    u23: { src: 'img/trail/u23-sunset.webp', trail: 'hillarch' },
-    u24: { src: 'img/trail/u24-twilight.webp', trail: 'coastloop' }
+    u22: { src: 'img/trail/u22-afternoon.webp', phone: 'img/trail/u22-afternoon-phone.webp', trail: 'u22banyan' },
+    u23: { src: 'img/trail/u23-sunset.webp', phone: 'img/trail/u23-sunset-phone.webp', trail: 'u23stairs' },
+    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1299,12 +1301,14 @@
     /* IR-96: reusable shapes for later lessons inside a unit. Each keeps stop 1 low and the bell
        clear of the lesson objects painted near the edges of the scene. Phone lists are laid out
        for the tall phone board. */
-    mirrorS: { label: 'mirrored cliff S: climbs the left side, then winds right and up to the bell', phone: [[24,93],[12,84],[18,73],[38,66],[60,67],[78,60],[72,48],[52,42],[34,46],[22,33]],
-      wide: [[24,90],[10,78],[14,62],[32,52],[52,56],[68,48],[64,35],[48,30],[32,34],[22,22]] },
-    hillarch: { label: 'gentle hill arch: climbs the right side, over the top and down to the bell', phone: [[60,93],[80,88],[89,76],[86,62],[72,50],[54,42],[36,46],[26,58],[32,72],[50,62]],
-      wide: [[60,90],[76,86],[88,74],[86,58],[74,46],[58,40],[42,42],[32,54],[40,68],[56,62]] },
-    coastloop: { label: 'wide coastal loop: along the bottom, round the right, back across to the bell', phone: [[34,93],[58,92],[80,87],[89,73],[86,58],[72,46],[52,40],[32,46],[24,60],[42,66]],
-      wide: [[40,90],[58,91],[76,86],[88,72],[86,56],[72,44],[54,40],[36,44],[28,58],[44,66]] },
+    /* IR-96 rev2: each later Unit 2 lesson trail follows the path painted in its own scene and ends with the
+       red bell hanging from the painted wooden bell hanger. Points are [x%, y%] of that scene. */
+    u22banyan: { label: 'banyan dirt path: up from the meadow to the bell hanger', phone: [[56,95],[53,86],[48,77],[53,68],[52,60],[44,53],[50,45],[52,37],[48,29],[24,17]],
+      wide: [[54,96],[51,92],[47,88],[44,84],[41,81],[37,77],[34,72],[31,67],[30,61],[25,40]] },
+    u23stairs: { label: 'stone steps: climbing the sunset hill to the bell hanger arch', phone: [[51,95],[48,86],[53,77],[62,68],[66,59],[68,50],[72,42],[74,34],[75,26],[76,17]],
+      wide: [[64,95],[66,86],[69,77],[72,68],[72,60],[73,52],[73,45],[73,38],[73,31],[73,22]] },
+    u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[61,96],[58,87],[55,78],[56,69],[62,61],[60,53],[66,45],[70,37],[71,30],[61,21]],
+      wide: [[66,96],[69,88],[73,80],[70,72],[66,64],[68,57],[71,51],[74,46],[71,41],[61,45]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
@@ -1497,7 +1501,7 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const d = pathD(list);
-    const mapSrc = art ? art.src : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
+    const mapSrc = art ? (wide() ? art.src : (art.phone || art.src)) : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
     const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : '') + (art ? ' gt-lessonart gt-art-' + L.key : ''), style: sceneBg || art ? '--gtScene:url("' + mapSrc + '")' : null },
       h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
       h('div', { class: 'u11t-path', html: '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
