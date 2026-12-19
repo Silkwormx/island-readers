@@ -114,7 +114,7 @@
     3: {
       unit: 3, name: 'Digraphs', sounds: 'sh \u00b7 ch \u00b7 th \u00b7 ck \u00b7 wh',
       bell: '#f2765a', bellDark: '#a8432c', bellSoft: '#fde6df', bellName: 'coral', shape: 'shell bell',
-      bellImg: 'img/u3-bell.webp', opening: 'img/u3-opening.webp',
+      bellImg: 'img/u3-bell-home.webp', opening: 'img/u3-opening.webp',
       openingAlt: 'On the beach Zip holds a shell to his ear and Frill points at a little ship, by a coral bell on a driftwood arch.',
       wide: 'img/u3-trail-wide.webp', phone: 'img/u3-trail-phone.webp', cheer: 'img/u3-cheer.webp', cheerPhone: 'img/u3-cheer-phone.webp',
       path: { edge: '#8a5a2b', fill: '#fff3d6', dash: '#f2765a' },
@@ -386,10 +386,27 @@
      and the cliff S path. Each scene is a 1280x720 WebP on desktop and a tall 720x1280 WebP on a phone, fetched only when
      that trail map opens. Every scene paints a real path (dirt path, stone steps, shore path) and a wooden
      bell hanger, and the stops and the red finish bell are placed on them. */
+  /* Later lessons in a unit get their own trail scene on the unit's island, not a story page.
+     Unit 1 Lessons 1.2 to 1.4 progress across one day on the banyan gong island (afternoon,
+     golden sunset, lantern twilight) and Unit 3 Lesson 3.2 moves to a warm golden sunset on the
+     beach cove. Lesson 1.1 and Lesson 3.1 keep their original morning trail art untouched. */
   const LESSON_TRAIL_ART = {
     u22: { src: 'img/trail/u22-afternoon.webp', phone: 'img/trail/u22-afternoon-phone.webp', trail: 'u22banyan' },
     u23: { src: 'img/trail/u23-sunset.webp', phone: 'img/trail/u23-sunset-phone.webp', trail: 'u23stairs' },
-    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' }
+    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' },
+    u12: { src: 'img/trail/u12-afternoon.webp', phone: 'img/trail/u12-afternoon-phone.webp', trail: 'u12banyan' },
+    u13: { src: 'img/trail/u13-sunset.webp', phone: 'img/trail/u13-sunset-phone.webp', trail: 'u13sunset' },
+    u14: { src: 'img/trail/u14-twilight.webp', phone: 'img/trail/u14-twilight-phone.webp', trail: 'u14twilight' },
+    u32: { src: 'img/trail/u32-sunset.webp', phone: 'img/trail/u32-sunset-phone.webp', trail: 'u32beach' },
+  /* Later lessons in a unit get their own trail scene on the unit's island, not a story page.
+     Unit 4 Lesson 4.2 moves to a golden sunset riverbank, Unit 5 Lesson 5.2 moves to a golden
+     sunset hilltop meadow, and Unit 6 Lessons 6.2 and 6.3 progress from sunny afternoon to
+     golden sunset twilight on the beach cove. Lessons 4.1, 5.1, and 6.1 keep their original
+     morning trail art untouched. */
+    u42: { src: 'img/trail/u42-sunset.webp', phone: 'img/trail/u42-sunset-phone.webp', trail: 'u42sunset' },
+    u53: { src: 'img/trail/u53-sunset.webp', phone: 'img/trail/u53-sunset-phone.webp', trail: 'u53sunset' },
+    u62: { src: 'img/trail/u62-afternoon.webp', phone: 'img/trail/u62-afternoon-phone.webp', trail: 'u62afternoon' },
+    u63: { src: 'img/trail/u63-sunset.webp', phone: 'img/trail/u63-sunset-phone.webp', trail: 'u63sunset' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1309,6 +1326,22 @@
       wide: [[36.5,92.7],[48.4,88.3],[60.1,82.5],[71.5,75.4],[81.9,64.3],[69.4,53.1],[55.5,51.3],[41.6,50.1],[27.6,46.6],[22.5,23.5]] },
     u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[50.5,92.7],[51.5,80.9],[56.1,69.4],[71.4,62.6],[90.8,58],[74.6,51.4],[54.8,49.2],[77.8,40.1],[57.9,38.5],[42.6,31.2]],
       wide: [[55.6,92.7],[67.7,85.3],[82.7,71.4],[69,61.1],[54.3,56.7],[40.1,48.9],[54.6,42.5],[69.3,38.6],[50.2,28],[35.5,23.5]] },
+    u12banyan: { label: 'afternoon banyan path: round the sunlit meadow to the bronze gong hanger', phone: [[43,91],[67.3,82.1],[68.4,67.6],[41.9,61],[26.3,51.5],[53.7,46.1],[78.4,39.6],[50.5,35.3],[23,30],[19,20.5]],
+      wide: [[76,63],[90.5,77],[77,87],[61.5,89.5],[46,89],[30.5,86],[15,77],[14,57],[22,45],[16.5,25]] },
+    u13sunset: { label: 'sunset hillside trail: up the golden island slope to the bronze gong hanger', phone: [[45,91],[35,78],[55,67],[75,58],[56,49],[31,43],[52,36],[78,29],[36,23],[29,15.5]],
+      wide: [[25,90],[38.3,74.7],[54.6,70.8],[70.9,66.8],[86.1,57.6],[70.5,50.1],[54.2,46.8],[37.8,43.6],[22,36],[29,21]] },
+    u14twilight: { label: 'twilight lantern trail: up the glowing hilltop to the bronze gong hanger', phone: [[81,91],[58,81],[36,71],[34,59],[61,52],[86,44],[66,38],[44,36],[23,33],[30,24.5]],
+      wide: [[26,91],[40.8,84.3],[55.8,78.6],[70.7,72.4],[81,59.4],[66.5,51.6],[51.3,48.6],[36.1,45.6],[24,34],[29.5,24.5]] },
+    u32beach: { label: 'sunset beach path: past the coastal pond to the driftwood coral bell hanger', phone: [[58,91],[71.5,78.5],[69,64.5],[48,55.5],[27,47],[38,37],[61,33],[83,28],[57,25],[33,23.5]],
+      wide: [[62,91],[47.1,84.7],[32.7,75.9],[27.6,56.6],[42.1,48.5],[57.1,43.5],[71.8,37],[58.3,30.7],[43,29],[31.5,24.5]] },
+    u42sunset: { label: 'sunset riverbank path: round the golden banyan bends to the orange bell hanger', phone: [[48,91],[43,81.5],[51,72.5],[67,67.5],[81,61],[74,54],[56,51],[38,48],[25,42],[25.5,28]],
+      wide: [[54,91],[15,81.5],[38,76.5],[75,79.5],[89,68.5],[63,57],[27,56.5],[16,44.5],[38,35],[24,15]] },
+    u53sunset: { label: 'sunset meadow ridge path: up the golden hillside to the yellow bell hanger', phone: [[66,91],[56,82],[43,73.5],[30,65],[25,55.5],[36,48.5],[54,45.5],[72,43],[81,37.5],[73,25]],
+      wide: [[76,91],[53,84],[30,79.5],[14,68],[24,54],[46,50],[69,48.5],[87,38.5],[81,27],[73,14.5]] },
+    u62afternoon: { label: 'afternoon beach cove path: across the sunlit sand bends to the green bell hanger', phone: [[68,91.5],[48.6,85.5],[31,77.9],[29.9,65.5],[49,59.2],[69.8,55.3],[82,45],[60.7,41.7],[39.6,37.9],[26.5,23.5]],
+      wide: [[30,91],[14,78],[38,68],[69,68.5],[90,54],[73,39],[43,43],[20,39],[39,25.5],[30.5,13]] },
+    u63sunset: { label: 'twilight lantern beach path: up the glowing coastal headland to the green bell hanger', phone: [[58,91],[47,81],[33,72],[23,61.5],[29,52],[48,47.5],[68,44.5],[80,38.5],[62,34.5],[70.5,23.5]],
+      wide: [[86,91],[69.1,87.2],[52.2,85.2],[35.2,84.1],[19.2,73.7],[34,58.9],[51,55.7],[68,55.1],[82,38],[75.5,15.5]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
