@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261218u4u6trails1';
+const CACHE = 'ir-20261219trails1to6';
 const ASSETS = [
   "./img/trail/u42-sunset.webp",
   "./img/trail/u42-sunset-phone.webp",
@@ -4842,6 +4842,14 @@ const ASSETS = [
  "./img/u1-opening.webp",
  "./img/u1-trail-phone.webp",
  "./img/u1-trail-wide.webp",
+ "./img/trail/u12-afternoon.webp",
+ "./img/trail/u12-afternoon-phone.webp",
+ "./img/trail/u13-sunset.webp",
+ "./img/trail/u13-sunset-phone.webp",
+ "./img/trail/u14-twilight.webp",
+ "./img/trail/u14-twilight-phone.webp",
+ "./img/trail/u32-sunset.webp",
+ "./img/trail/u32-sunset-phone.webp",
  "./img/u1pics/bell.webp",
  "./img/u1pics/cap.webp",
  "./img/u1pics/cat.webp",
@@ -4857,6 +4865,12 @@ const ASSETS = [
  "./img/u2-opening.webp",
  "./img/u2-trail-phone.webp",
  "./img/u2-trail-wide.webp",
+ "./img/trail/u22-afternoon.webp",
+ "./img/trail/u23-sunset.webp",
+ "./img/trail/u24-twilight.webp",
+ "./img/trail/u22-afternoon-phone.webp",
+ "./img/trail/u23-sunset-phone.webp",
+ "./img/trail/u24-twilight-phone.webp",
  "./img/u2pics/belt.webp",
  "./img/u2pics/cliff.webp",
  "./img/u2pics/clip.webp",
@@ -4890,6 +4904,7 @@ const ASSETS = [
  "./img/u2pics/step.webp",
  "./img/u2pics/swim.webp",
  "./img/u2pics/tent.webp",
+ "./img/u3-bell-home.webp",
  "./img/u3-bell.webp",
  "./img/u3-cheer-phone.webp",
  "./img/u3-cheer.webp",
