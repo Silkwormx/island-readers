@@ -380,11 +380,20 @@
     if (!src) return '';
     return 'linear-gradient(rgba(255,249,236,.42),rgba(255,249,236,.42)),url("' + src + '")';
   }
+  /* IR-96: later lessons in a unit get their own trail scene on the unit's island, not a story page.
+     Unit 2 Lessons 2.2 to 2.4 walk through one day on the banyan and sea stack island (afternoon,
+     sunset, lantern twilight) and each uses its own trail shape. Lesson 2.1 keeps the unit trail art
+     and the cliff S path. Each scene is a 1280x720 WebP on desktop and a tall 720x1280 WebP on a phone, fetched only when
+     that trail map opens. Every scene paints a real path (dirt path, stone steps, shore path) and a wooden
+     bell hanger, and the stops and the red finish bell are placed on them. */
   /* Later lessons in a unit get their own trail scene on the unit's island, not a story page.
      Unit 1 Lessons 1.2 to 1.4 progress across one day on the banyan gong island (afternoon,
      golden sunset, lantern twilight) and Unit 3 Lesson 3.2 moves to a warm golden sunset on the
      beach cove. Lesson 1.1 and Lesson 3.1 keep their original morning trail art untouched. */
   const LESSON_TRAIL_ART = {
+    u22: { src: 'img/trail/u22-afternoon.webp', phone: 'img/trail/u22-afternoon-phone.webp', trail: 'u22banyan' },
+    u23: { src: 'img/trail/u23-sunset.webp', phone: 'img/trail/u23-sunset-phone.webp', trail: 'u23stairs' },
+    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' },
     u12: { src: 'img/trail/u12-afternoon.webp', phone: 'img/trail/u12-afternoon-phone.webp', trail: 'u12banyan' },
     u13: { src: 'img/trail/u13-sunset.webp', phone: 'img/trail/u13-sunset-phone.webp', trail: 'u13sunset' },
     u14: { src: 'img/trail/u14-twilight.webp', phone: 'img/trail/u14-twilight-phone.webp', trail: 'u14twilight' },
@@ -1297,6 +1306,17 @@
        20 hopstones, 19 stairs, 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     infinity: { label: 'figure eight: round one loop, over the crossing, round the other, up to the bells', phone: [[30,64],[11,76],[26,90],[50,93],[75,90],[91,76],[70,64],[26,53],[16,46],[50,35]],
       wide: [[40,80],[24,89],[9,79],[8,60],[38,57],[60,80],[78,89],[93,70],[80,52],[73,40]] },
+    /* IR-96: reusable shapes for later lessons inside a unit. Each keeps stop 1 low and the bell
+       clear of the lesson objects painted near the edges of the scene. Phone lists are laid out
+       for the tall phone board. */
+    /* IR-96 rev2: each later Unit 2 lesson trail follows the path painted in its own scene and ends with the
+       red bell hanging from the painted wooden bell hanger. Points are [x%, y%] of that scene. */
+    u22banyan: { label: 'banyan dirt path: up from the meadow to the bell hanger', phone: [[69,92.7],[56.2,85.9],[44.4,78.7],[36.2,69.9],[53.8,62.7],[65,52.3],[40,46],[56.4,38.2],[32.6,26.6],[22,16]],
+      wide: [[11.4,95.1],[26.7,90.3],[42,86.8],[57.4,84.3],[84.9,70.1],[70.7,59.1],[55.3,57.8],[39.8,56.4],[24.5,51.5],[22.5,24]] },
+    u23stairs: { label: 'stone steps: climbing the sunset hill to the bell hanger arch', phone: [[47.8,92.7],[43.2,82.8],[48.8,72.9],[62.9,65.6],[78.6,59.3],[81.3,47.1],[60.8,42.8],[39.5,39.8],[27.1,29.8],[26,17.5]],
+      wide: [[36.5,92.7],[48.4,88.3],[60.1,82.5],[71.5,75.4],[81.9,64.3],[69.4,53.1],[55.5,51.3],[41.6,50.1],[27.6,46.6],[22.5,23.5]] },
+    u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[50.5,92.7],[51.5,80.9],[56.1,69.4],[71.4,62.6],[90.8,58],[74.6,51.4],[54.8,49.2],[77.8,40.1],[57.9,38.5],[42.6,31.2]],
+      wide: [[55.6,92.7],[67.7,85.3],[82.7,71.4],[69,61.1],[54.3,56.7],[40.1,48.9],[54.6,42.5],[69.3,38.6],[50.2,28],[35.5,23.5]] },
     u12banyan: { label: 'afternoon banyan path: round the sunlit meadow to the bronze gong hanger', phone: [[43,91],[67.3,82.1],[68.4,67.6],[41.9,61],[26.3,51.5],[53.7,46.1],[78.4,39.6],[50.5,35.3],[23,30],[19,20.5]],
       wide: [[76,63],[90.5,77],[77,87],[61.5,89.5],[46,89],[30.5,86],[15,77],[14,57],[22,45],[16.5,25]] },
     u13sunset: { label: 'sunset hillside trail: up the golden island slope to the bronze gong hanger', phone: [[45,91],[35,78],[55,67],[75,58],[56,49],[31,43],[52,36],[78,29],[36,23],[29,15.5]],
@@ -1479,6 +1499,7 @@
     /* No Frill or Zip is painted into the lesson art scenes, so their keep-out boxes do not apply. */
     if (art) T = Object.assign({}, T, { trail: art.trail, frillWide: null, frillPhone: null, zipWide: null, zipPhone: null });
     const sceneBg = art ? '' : lessonSceneBg(L);
+    /* On a phone the lesson art board is tall, like the Lesson X.1 phone trail, and uses the phone shape. */
     mapWide = wide();
     const list = pts(T);
     const view = shell(app, L, {

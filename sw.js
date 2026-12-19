@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261218u1u3trails3';
+const CACHE = 'ir-20261219trails1to6merge1';
 const ASSETS = [
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
@@ -4857,6 +4857,12 @@ const ASSETS = [
  "./img/u2-opening.webp",
  "./img/u2-trail-phone.webp",
  "./img/u2-trail-wide.webp",
+ "./img/trail/u22-afternoon.webp",
+ "./img/trail/u23-sunset.webp",
+ "./img/trail/u24-twilight.webp",
+ "./img/trail/u22-afternoon-phone.webp",
+ "./img/trail/u23-sunset-phone.webp",
+ "./img/trail/u24-twilight-phone.webp",
  "./img/u2pics/belt.webp",
  "./img/u2pics/cliff.webp",
  "./img/u2pics/clip.webp",
