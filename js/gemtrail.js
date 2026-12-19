@@ -389,7 +389,15 @@
   const LESSON_TRAIL_ART = {
     u22: { src: 'img/trail/u22-afternoon.webp', phone: 'img/trail/u22-afternoon-phone.webp', trail: 'u22banyan' },
     u23: { src: 'img/trail/u23-sunset.webp', phone: 'img/trail/u23-sunset-phone.webp', trail: 'u23stairs' },
-    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' }
+    u24: { src: 'img/trail/u24-twilight.webp', phone: 'img/trail/u24-twilight-phone.webp', trail: 'u24shore' },
+    u72: { src: 'img/trail/u72-afternoon.webp', phone: 'img/trail/u72-afternoon-phone.webp', trail: 'u72afternoon' },
+    u73: { src: 'img/trail/u73-sunset.webp', phone: 'img/trail/u73-sunset-phone.webp', trail: 'u73sunset' },
+    u82: { src: 'img/trail/u82-sunset.webp', phone: 'img/trail/u82-sunset-phone.webp', trail: 'u82sunset' },
+    u83: { src: 'img/trail/u83-twilight.webp', phone: 'img/trail/u83-twilight-phone.webp', trail: 'u83twilight' },
+    u92: { src: 'img/trail/u92-afternoon.webp', phone: 'img/trail/u92-afternoon-phone.webp', trail: 'u92afternoon' },
+    u93: { src: 'img/trail/u93-sunset.webp', phone: 'img/trail/u93-sunset-phone.webp', trail: 'u93sunset' },
+    u94: { src: 'img/trail/u94-twilight.webp', phone: 'img/trail/u94-twilight-phone.webp', trail: 'u94twilight' },
+    u102: { src: 'img/trail/u102-sunset.webp', phone: 'img/trail/u102-sunset-phone.webp', trail: 'u102sunset' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1309,6 +1317,23 @@
       wide: [[36.5,92.7],[48.4,88.3],[60.1,82.5],[71.5,75.4],[81.9,64.3],[69.4,53.1],[55.5,51.3],[41.6,50.1],[27.6,46.6],[22.5,23.5]] },
     u24shore: { label: 'shore path: along the twilight cove to the bell hanger post', phone: [[50.5,92.7],[51.5,80.9],[56.1,69.4],[71.4,62.6],[90.8,58],[74.6,51.4],[54.8,49.2],[77.8,40.1],[57.9,38.5],[42.6,31.2]],
       wide: [[55.6,92.7],[67.7,85.3],[82.7,71.4],[69,61.1],[54.3,56.7],[40.1,48.9],[54.6,42.5],[69.3,38.6],[50.2,28],[35.5,23.5]] },
+    /* Units 7 to 10 later-lesson trails: wide sweeping S-curves along painted paths to wooden bell hangers. */
+    u72afternoon: { label: 'afternoon tulip garden path: sweeping bends past the banyan tree to the indigo bell', phone: [[70,91],[55,81],[42,71],[32,61],[18,52],[42,46],[22,40],[45,35],[25,29],[22.5,19.5]],
+      wide: [[52,91],[17,74],[43,69],[75,73],[92,65],[66,57],[32,54],[8,48],[48,41],[22.5,14]] },
+    u73sunset: { label: 'sunset tulip garden path: lantern-lit switchbacks up to the indigo bell', phone: [[16,91],[42,84],[66,76],[82,67],[62,59],[42,52],[68,47],[83,40],[56,37],[65,28.5]],
+      wide: [[88,91],[64,79],[32,79],[8,69],[30,59],[66,58],[93,48],[62,41],[87,36],[72,12.5]] },
+    u82sunset: { label: 'sunset bridge trail: winding past the mossy stone bridge to the blue bell', phone: [[72,91],[50,83],[28,75],[12,66],[22,56],[44,50],[36,41],[16,37],[26,29],[21.5,19.5]],
+      wide: [[52,91],[26,77],[56,78],[86,70],[68,59],[36,56],[11,48],[27,39],[43,33],[22.2,10.5]] },
+    u83twilight: { label: 'twilight firefly trail: lantern-lit bends past the moonlit bridge to the blue bell', phone: [[26,91],[42,82],[56,72],[72,64],[84,55],[58,49],[72,41],[86,34],[66,28],[79,20]],
+      wide: [[86,91],[56,82],[24,78],[9,68],[32,58],[68,57],[91,48],[53,33],[81,22],[75.5,9.5]] },
+    u92afternoon: { label: 'afternoon lavender farm road: wide bends past the red barn and windmill to the violet bell', phone: [[68,91],[64,80],[58,70],[44,61],[24,54],[36,46],[52,40],[34,35],[20,29],[23.8,18]],
+      wide: [[51,91],[76,80],[91,68],[74,56],[52,52],[26,58],[10,51],[26,41],[38,30],[28,14.5]] },
+    u93sunset: { label: 'sunset lavender farm road: golden switchbacks past the barn to the violet bell', phone: [[46,91],[38,80],[26,70],[24,59],[46,52],[70,46],[86,38],[64,32],[75,24],[77.5,15]],
+      wide: [[76,91],[52,79],[24,72],[8,60],[34,53],[68,52],[93,52],[54,35],[85,23],[78.5,9.5]] },
+    u94twilight: { label: 'twilight lavender farm road: lantern-lit bends past the glowing barn to the violet bell', phone: [[68,91],[64,81],[60,71],[46,62],[28,55],[50,48],[48,40],[22,35],[42,29],[27,18]],
+      wide: [[52,91],[46,78],[70,68],[91,56],[72,43],[46,54],[11,41],[20,31],[33,24],[26,11.5]] },
+    u102sunset: { label: 'sunset fairground trail: wide bends past the striped tent and Ferris wheel to the lavender bell', phone: [[24,91],[44,82],[60,73],[74,64],[84,55],[64,48],[62,40],[84,36],[64,30],[79.5,21.5]],
+      wide: [[76,91],[46,80],[17,72],[8,63],[34,60],[68,63],[94,54],[56,46],[82,35],[77.5,13.5]] },
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
