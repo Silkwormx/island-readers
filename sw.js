@@ -1,8 +1,16 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261219trails1to6merge1';
+const CACHE = 'ir-20261219trails1to6';
 const ASSETS = [
+  "./img/trail/u42-sunset.webp",
+  "./img/trail/u42-sunset-phone.webp",
+  "./img/trail/u53-sunset.webp",
+  "./img/trail/u53-sunset-phone.webp",
+  "./img/trail/u62-afternoon.webp",
+  "./img/trail/u62-afternoon-phone.webp",
+  "./img/trail/u63-sunset.webp",
+  "./img/trail/u63-sunset-phone.webp",
   "./audio/ask_they_made_it_from_a_broom_and_a_big_tin_can.mp3",
   "./audio/u201_s_6a.mp3",
   "./audio/u201_s_6b.mp3",
