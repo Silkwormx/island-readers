@@ -100,7 +100,7 @@ UNCLEAR_PICS = {'sat', 'at', 'sip', 'glad', 'grin', 'smell', 'brim', 'prop', 'sn
 # paraphrase of the story, so a child who read it right was marked wrong). Each one changes one detail of the story.
 YESNO_FALSE = {
     'u12': 'Dad is mad.', 'u14': 'The bell fell on the pup.', 'u22': 'A frog ran up from the mud.', 'u24': 'Zip and Frill land on a hill.',
-    'u42': 'A king hops out of the trunk.', 'u51': 'The bell is on the sand.', 'u53': 'Frill spots a snake in the bell.',
+    'u42': 'A king hops up from the trunk.', 'u51': 'The bell is on the sand.', 'u53': 'Frill spots a snake in the bell.',
     'u63': 'The stick is lifting the bell.', 'u73': 'The jet lands in a pond.', 'u82': 'Plop! The fudge lands on a rock.',
     'u92': 'Zip and Frill ran to a barn.', 'u93': 'Fern sent Frill a hat.', 'u94': 'A small bird sat on a rock.',
     'u101': 'Zip has a pink chair.', 'u102': 'A bear is near the dock.',
@@ -109,14 +109,45 @@ YESNO_FALSE = {
 def make_kit(key):
     L, LD, P = setup(key); CF = L['CF']; U = L['_U']
     rnd = random.Random(key)
-    pw = [w for w in LD.get('pics', {}) if w in P]
-    circ = [c for c in LD['check'] if c['word'] in P] or [c for c in LD['hear'] if c['word'] in P]
-    circ = [(c['word'], c['choices']) for c in circ]
-    if LD['unit'] <= 5:   # Units 1 to 5: picture items use real-word choices (the hear lists), more lesson pictures for matching
-        circ = [(h['word'], list(h['choices'])) for h in LD['hear'] if h['word'] in P and h['word'] not in UNCLEAR_PICS] or circ
-        lw = bkd.lesson_words(LD)
-        pw = [w for w in pw if w in lw] + [w for w in lw if w in P and w not in pw and w not in UNCLEAR_PICS]
+    ck_pre = Checker(L)
+    _ok = lambda w: not w.startswith('story') and w not in UNCLEAR_PICS and bss.decodable(w, ck_pre.on, ck_pre.en, ck_pre.he)
+    pw = [w for w in LD.get('pics', {}) if w in P and _ok(w)]
+    lw = bkd.lesson_words(LD)
+    for w in lw:
+        if w in P and w not in pw and _ok(w):
+            pw.append(w)
+    for w in P:
+        if w not in pw and _ok(w):
+            pw.append(w)
+    circ_raw = [c for c in LD['check'] if c['word'] in P and c['word'] not in UNCLEAR_PICS] or [c for c in LD['hear'] if c['word'] in P and c['word'] not in UNCLEAR_PICS]
+    circ = [(c['word'], list(c['choices'])) for c in circ_raw]
+    if LD['unit'] <= 5:   # Units 1 to 5: picture items use real-word choices (the hear lists)
+        hear_circ = [(h['word'], list(h['choices'])) for h in LD['hear'] if h['word'] in P and h['word'] not in UNCLEAR_PICS]
+        if hear_circ: circ = hear_circ
     if CF.get('circle'): circ = [(w, list(ch)) for w, ch in CF['circle'] if w in P]
+    # Deduplicate circ by word and ensure at least 8 distinct picture-circle items so Day 1 and Day 2 never repeat rows
+    seen_c = set(); dedup_c = []
+    for w, ch in circ:
+        if w not in seen_c:
+            seen_c.add(w); dedup_c.append((w, ch))
+    circ = dedup_c
+    word_bank = [x for x in dict.fromkeys(list(LD.get('words') or []) + list(LD.get('bellWords') or []) + lw) if isinstance(x, str) and x.islower() and len(x) >= 3]
+    def _mk_choices(w):
+        cands = [x for x in word_bank if x != w and (x[0] == w[0] or x[-2:] == w[-2:])]
+        rest = [x for x in word_bank if x != w and x not in cands]
+        r = random.Random('circ_' + key + '_' + w); r.shuffle(cands); r.shuffle(rest)
+        ch = [w] + (cands + rest)[:2]; r.shuffle(ch); return ch
+    for w in pw:
+        if len(circ) >= 10: break
+        if w not in seen_c and not w.startswith('story'):
+            seen_c.add(w); circ.append((w, _mk_choices(w)))
+    # Order circ so Day 1 (indices 0..2) and Day 2 (indices 3..5) use distinct pictures, and Day 2 avoids Day 1 match pictures when possible
+    d1_match = set(pw[:4])
+    circ_d1 = circ[:3]
+    used_d1 = d1_match | {w for w, _ in circ_d1}
+    circ_d2_fresh = [c for c in circ[3:] if c[0] not in used_d1]
+    circ_d2_rest = [c for c in circ[3:] if c[0] in used_d1]
+    circ = circ_d1 + circ_d2_fresh + circ_d2_rest
     bins = bkd.bins_of(L); srt = [(s['word'], s['bin']) for s in LD['sort']]
     builds = LD['build']
     whichs = [(it['word'], [which_label(c) for c in ((LD.get('whichItems') or {}).get(it['word']) or LD['whichChoices'])], which_label(it['part'])) for it in LD['which']]
@@ -234,6 +265,13 @@ def build(key, nxt):
     UU = dict(key=key, lesson=LD['n'], unit=LD['unit'], name=LD['name'], title='Lesson %s: %s' % (LD['n'], LD['name']))
     K = type('K', (), dict(UNIT=UU, P=P, PRACTICE=PR))
     practice = buk.build_practice(K, ck)
+    if os.environ.get('IR_ONLY_PRACTICE'):
+        if ck.bad: raise SystemExit('Not decodable yet or dashes:\n  ' + '\n  '.join(sorted(set(ck.bad))))
+        out = os.path.join(ROOT, U['out']); n = LD['n']
+        f = os.path.join(out, 'Lesson%s_Independent_Practice.pdf' % n)
+        render_pdf(practice, f)
+        print('wrote', os.path.relpath(f, ROOT))
+        return {'Independent_Practice': f}
     # tests
     pages = []; exs = {'listen': dict(type='listen', say=END[0]['choices'][1], choices=END[0]['choices'])}
     if LD['unit'] <= 5:   # example row with real words (Zip's Check in Units 1 to 5 can have made-up choices)

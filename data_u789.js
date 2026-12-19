@@ -484,7 +484,11 @@ window.IR_DATA_U789 = {
       "set",
       "sunset"
      ],
-       "sayWords": ["sun", "set", "sunset"],
+     "sayWords": [
+      "sun",
+      "set",
+      "sunset"
+     ],
      "cap": "sun + set = sunset",
      "text": "Put the two small words together. A big word can have parts."
     },
@@ -497,7 +501,11 @@ window.IR_DATA_U789 = {
       "tub",
       "bathtub"
      ],
-       "sayWords": ["bath", "tub", "bathtub"],
+     "sayWords": [
+      "bath",
+      "tub",
+      "bathtub"
+     ],
      "cap": "Read each part, then say it fast.",
      "text": "Read the first part, read the next part, then say it fast."
     },
@@ -510,7 +518,11 @@ window.IR_DATA_U789 = {
       "sandbox",
       "backpack"
      ],
-       "sayWords": ["hotdog", "sandbox", "backpack"],
+     "sayWords": [
+      "hotdog",
+      "sandbox",
+      "backpack"
+     ],
      "cap": "Clap the parts.",
      "text": "Clap each part with me. Two claps, two parts."
     }
@@ -695,7 +707,14 @@ window.IR_DATA_U789 = {
    "sentences": [
     {
      "text": "The catfish is in the pond.",
-     "words": ["The", "catfish", "is", "in", "the", "pond."]
+     "words": [
+      "The",
+      "catfish",
+      "is",
+      "in",
+      "the",
+      "pond."
+     ]
     },
     {
      "text": "I got one hotdog.",
@@ -1249,7 +1268,11 @@ window.IR_DATA_U789 = {
       "kin",
       "napkin"
      ],
-       "sayWords": ["nap", "kin", "napkin"],
+     "sayWords": [
+      "nap",
+      "kin",
+      "napkin"
+     ],
      "cap": "nap + kin. Each part is closed.",
      "text": "Each part ends with a consonant. That closes the door, so the vowel is short.",
      "snd": "a"
@@ -1263,7 +1286,11 @@ window.IR_DATA_U789 = {
       "bit",
       "rabbit"
      ],
-       "sayWords": ["rab", "bit", "rabbit"],
+     "sayWords": [
+      "rab",
+      "bit",
+      "rabbit"
+     ],
      "cap": "Split between the two middle letters.",
      "text": "Find the two consonants in the middle. Split between them."
     },
@@ -1276,7 +1303,11 @@ window.IR_DATA_U789 = {
       "basket",
       "helmet"
      ],
-       "sayWords": ["muffin", "basket", "helmet"],
+     "sayWords": [
+      "muffin",
+      "basket",
+      "helmet"
+     ],
      "cap": "Read part 1, read part 2, say it fast.",
      "text": "Read part one, read part two, then say it fast."
     }
@@ -2100,7 +2131,12 @@ window.IR_DATA_U789 = {
       "so",
       "got"
      ],
-       "sayWords": ["go", "no", "so", "got"],
+     "sayWords": [
+      "go",
+      "no",
+      "so",
+      "got"
+     ],
      "cap": "Open: the vowel says its name.",
      "text": "The door is open, so o says its name. Now the door is closed, so o is short.",
      "snd": "oh"
@@ -2115,7 +2151,12 @@ window.IR_DATA_U789 = {
       "we",
       "she"
      ],
-       "sayWords": ["me", "he", "we", "she"],
+     "sayWords": [
+      "me",
+      "he",
+      "we",
+      "she"
+     ],
      "cap": "e at the end says its name too.",
      "text": "The syllable ends with e, so it is open. e says its name.",
      "snd": "ee"
@@ -2130,7 +2171,12 @@ window.IR_DATA_U789 = {
       "tulip",
       "bacon"
      ],
-       "sayWords": ["robot", "pilot", "tulip", "bacon"],
+     "sayWords": [
+      "robot",
+      "pilot",
+      "tulip",
+      "bacon"
+     ],
      "cap": "ro + bot. Open, then closed.",
      "text": "Ro. Bot. The first part is open, so o says its name."
     }
@@ -2893,7 +2939,12 @@ window.IR_DATA_U789 = {
       "patch",
       "hatch"
      ],
-       "sayWords": ["match", "catch", "patch", "hatch"],
+     "sayWords": [
+      "match",
+      "catch",
+      "patch",
+      "hatch"
+     ],
      "cap": "t, c, h make one sound.",
      "text": "Three letters, t c h, make one sound at the end."
     },
@@ -2907,7 +2958,12 @@ window.IR_DATA_U789 = {
       "switch",
       "stitch"
      ],
-       "sayWords": ["itch", "ditch", "switch", "stitch"],
+     "sayWords": [
+      "itch",
+      "ditch",
+      "switch",
+      "stitch"
+     ],
      "cap": "Short vowel, then tch.",
      "text": "Right after a short vowel, we spell that sound t c h."
     },
@@ -2921,7 +2977,12 @@ window.IR_DATA_U789 = {
       "rich",
       "which"
      ],
-       "sayWords": ["much", "such", "rich", "which"],
+     "sayWords": [
+      "much",
+      "such",
+      "rich",
+      "which"
+     ],
      "cap": "A few words use ch. Learn them.",
      "text": "These few words end with just c h. We know them by heart."
     }
@@ -3109,7 +3170,14 @@ window.IR_DATA_U789 = {
    "sentences": [
     {
      "text": "The witch is in the kitchen.",
-     "words": ["The", "witch", "is", "in", "the", "kitchen."]
+     "words": [
+      "The",
+      "witch",
+      "is",
+      "in",
+      "the",
+      "kitchen."
+     ]
     },
     {
      "text": "Zip has an itch on his leg.",
@@ -3669,7 +3737,12 @@ window.IR_DATA_U789 = {
       "ledge",
       "wedge"
      ],
-       "sayWords": ["badge", "edge", "ledge", "wedge"],
+     "sayWords": [
+      "badge",
+      "edge",
+      "ledge",
+      "wedge"
+     ],
      "cap": "d, g, e make one sound.",
      "text": "Three letters, d g e, make one sound at the end."
     },
@@ -3683,7 +3756,12 @@ window.IR_DATA_U789 = {
       "fudge",
       "judge"
      ],
-       "sayWords": ["bridge", "fridge", "fudge", "judge"],
+     "sayWords": [
+      "bridge",
+      "fridge",
+      "fudge",
+      "judge"
+     ],
      "cap": "Short vowel, then dge.",
      "text": "Right after a short vowel, we spell that sound d g e."
     },
@@ -3697,7 +3775,12 @@ window.IR_DATA_U789 = {
       "ridge",
       "ditch"
      ],
-       "sayWords": ["hedge", "hatch", "ridge", "ditch"],
+     "sayWords": [
+      "hedge",
+      "hatch",
+      "ridge",
+      "ditch"
+     ],
      "cap": "tch or dge? Listen to the end.",
      "text": "Listen to the very last sound. Is it t c h, or d g e?"
     }
@@ -3904,7 +3987,15 @@ window.IR_DATA_U789 = {
     },
     {
      "text": "Zip has a badge on his hat.",
-     "words": ["Zip", "has", "a", "badge", "on", "his", "hat."]
+     "words": [
+      "Zip",
+      "has",
+      "a",
+      "badge",
+      "on",
+      "his",
+      "hat."
+     ]
     },
     {
      "text": "Do not budge the wedge.",
@@ -4453,7 +4544,12 @@ window.IR_DATA_U789 = {
       "hold",
       "told"
      ],
-       "sayWords": ["gold", "cold", "hold", "told"],
+     "sayWords": [
+      "gold",
+      "cold",
+      "hold",
+      "told"
+     ],
      "cap": "o says its name in -old.",
      "text": "In o l d, the o says its name. Listen.",
      "snd": "oh"
@@ -4469,7 +4565,13 @@ window.IR_DATA_U789 = {
       "kind",
       "find"
      ],
-       "sayWords": ["child", "wild", "mild", "kind", "find"],
+     "sayWords": [
+      "child",
+      "wild",
+      "mild",
+      "kind",
+      "find"
+     ],
      "cap": "i says its name in -ild and -ind.",
      "text": "In i l d and i n d, the i says its name."
     },
@@ -4483,7 +4585,12 @@ window.IR_DATA_U789 = {
       "most",
       "post"
      ],
-       "sayWords": ["bolt", "colt", "most", "post"],
+     "sayWords": [
+      "bolt",
+      "colt",
+      "most",
+      "post"
+     ],
      "cap": "o says its name in -olt and -ost.",
      "text": "In o l t and o s t, the o says its name too.",
      "snd": "oh"
@@ -5084,7 +5191,7 @@ window.IR_DATA_U789 = {
      "img": "img/u83_p02.webp"
     },
     {
-     "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+     "text": "Zip and Frill find it. Frill digs up the mud, and Zip helps the colt up.",
      "words": [
       "Zip",
       "and",
@@ -5093,7 +5200,7 @@ window.IR_DATA_U789 = {
       "it.",
       "Frill",
       "digs",
-      "out",
+      "up",
       "the",
       "mud,",
       "and",
@@ -5263,7 +5370,12 @@ window.IR_DATA_U789 = {
       "star",
       "far"
      ],
-       "sayWords": ["car", "jar", "star", "far"],
+     "sayWords": [
+      "car",
+      "jar",
+      "star",
+      "far"
+     ],
      "cap": "a + r say ar.",
      "text": "The r is bossy. It changes the a. Together they make the sound you hear in car."
     },
@@ -5277,7 +5389,12 @@ window.IR_DATA_U789 = {
       "shark",
       "bark"
      ],
-       "sayWords": ["park", "dark", "shark", "bark"],
+     "sayWords": [
+      "park",
+      "dark",
+      "shark",
+      "bark"
+     ],
      "cap": "ar can be in the middle.",
      "text": "Here a r is in the middle of the word."
     },
@@ -5291,7 +5408,12 @@ window.IR_DATA_U789 = {
       "yarn",
       "cart"
      ],
-       "sayWords": ["farm", "barn", "yarn", "cart"],
+     "sayWords": [
+      "farm",
+      "barn",
+      "yarn",
+      "cart"
+     ],
      "cap": "Touch f, ar, m. Say it fast.",
      "text": "Touch each sound. The a and r make one sound. Then say it fast."
     }
@@ -5366,7 +5488,7 @@ window.IR_DATA_U789 = {
      "word": "star",
      "choices": [
       "star",
-      "stab",
+      "step",
       "stack"
      ]
     }
@@ -5819,7 +5941,7 @@ window.IR_DATA_U789 = {
      "word": "star",
      "choices": [
       "star",
-      "stab",
+      "step",
       "stack"
      ]
     },
@@ -6086,7 +6208,12 @@ window.IR_DATA_U789 = {
       "horn",
       "storm"
      ],
-       "sayWords": ["corn", "fork", "horn", "storm"],
+     "sayWords": [
+      "corn",
+      "fork",
+      "horn",
+      "storm"
+     ],
      "cap": "o + r say or.",
      "text": "The bossy r changes the o. Together they make the sound you hear in corn."
     },
@@ -6100,7 +6227,12 @@ window.IR_DATA_U789 = {
       "shore",
       "snore"
      ],
-       "sayWords": ["more", "store", "shore", "snore"],
+     "sayWords": [
+      "more",
+      "store",
+      "shore",
+      "snore"
+     ],
      "cap": "o, r, e at the end says or too.",
      "text": "At the end of a word, o r e makes the sound you hear in more. The e is silent."
     },
@@ -6114,7 +6246,12 @@ window.IR_DATA_U789 = {
       "farm",
       "form"
      ],
-       "sayWords": ["card", "cord", "farm", "form"],
+     "sayWords": [
+      "card",
+      "cord",
+      "farm",
+      "form"
+     ],
      "cap": "ar or or? Listen.",
      "text": "Listen to the middle. Is it the sound in car, or the sound in corn?"
     }
@@ -6893,9 +7030,14 @@ window.IR_DATA_U789 = {
       "her",
       "fern",
       "herd",
-      "jerk"
+      "perk"
      ],
-       "sayWords": ["her", "fern", "herd", "jerk"],
+     "sayWords": [
+      "her",
+      "fern",
+      "herd",
+      "perk"
+     ],
      "cap": "e + r say er.",
      "text": "The bossy r changes the e. Together they make the sound you hear in her."
     },
@@ -6909,7 +7051,12 @@ window.IR_DATA_U789 = {
       "butter",
       "winter"
      ],
-       "sayWords": ["sister", "letter", "butter", "winter"],
+     "sayWords": [
+      "sister",
+      "letter",
+      "butter",
+      "winter"
+     ],
      "cap": "er at the end of a longer word.",
      "text": "Lots of longer words end with e r."
     },
@@ -6923,7 +7070,12 @@ window.IR_DATA_U789 = {
       "dinner",
       "summer"
      ],
-       "sayWords": ["hammer", "ladder", "dinner", "summer"],
+     "sayWords": [
+      "hammer",
+      "ladder",
+      "dinner",
+      "summer"
+     ],
      "cap": "Read part 1, then the er part.",
      "text": "Ham. Mer. Read the first part, then the e r part, then say it fast."
     }
@@ -7010,7 +7162,7 @@ window.IR_DATA_U789 = {
     "term",
     "perch",
     "clerk",
-    "jerk",
+    "perk",
     "sister",
     "letter",
     "better",
@@ -7220,7 +7372,7 @@ window.IR_DATA_U789 = {
     "perch",
     "clerk",
     "stern",
-    "jerk",
+    "perk",
     "verb",
     "sister",
     "letter",
@@ -7599,7 +7751,7 @@ window.IR_DATA_U789 = {
      "perch",
      "clerk",
      "stern",
-     "jerk",
+     "perk",
      "verb"
     ],
     [
@@ -7694,7 +7846,12 @@ window.IR_DATA_U789 = {
       "shirt",
       "first"
      ],
-       "sayWords": ["bird", "girl", "shirt", "first"],
+     "sayWords": [
+      "bird",
+      "girl",
+      "shirt",
+      "first"
+     ],
      "cap": "i + r say er.",
      "text": "The bossy r changes the i. Together they make the sound you hear in her."
     },
@@ -7708,7 +7865,12 @@ window.IR_DATA_U789 = {
       "hurt",
       "church"
      ],
-       "sayWords": ["fur", "burn", "hurt", "church"],
+     "sayWords": [
+      "fur",
+      "burn",
+      "hurt",
+      "church"
+     ],
      "cap": "u + r say er too.",
      "text": "u r makes the sound in her too. Three ways to spell one sound: e r, i r, u r."
     },
@@ -7722,7 +7884,12 @@ window.IR_DATA_U789 = {
       "work",
       "worst"
      ],
-       "sayWords": ["worm", "word", "work", "worst"],
+     "sayWords": [
+      "worm",
+      "word",
+      "work",
+      "worst"
+     ],
      "cap": "After w, or says er.",
      "text": "After w, o r makes the sound in her. That is a sneaky one!"
     }

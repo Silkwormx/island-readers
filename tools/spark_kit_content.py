@@ -186,7 +186,7 @@ LESSONS = {
            ('Spells with the other team (chare)', '"Both say /air/. This word uses a i r." Show it, write it twice.'),
            ('Mixes up /air/ and /ar/', 'Say the anchors: chair, car. "Which one?"')]),
  'u102': dict(kind='pat', chips=['ear'], prev='u101', say={'ear': '/ear/'},
-   rule='e a r makes the sound in hear and near. Bear and pear are heart words: they say /air/.',
+   rule='e a r usually says /ear/ as in hear and near. In a few heart words, ear says /air/ (bear, pear, wear) or /er/ (learn, heard, earth).',
    learn=['ear', 'ear word families', 'Review air, are, and ear'],
    mission=['Can you hear it? Meet ear.',
             'Build ear word families: hear, near, year, clear.',

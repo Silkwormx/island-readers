@@ -26,8 +26,8 @@
  },
  "audio/nk_s_11.mp3": {
   "parts": [
-   "The skunk hops up and bonks the bell with a thunk.",
-   "Bong! Clang!"
+   "The skunk hops up and taps the bell with a thunk.",
+   "Ding! Clang!"
   ],
   "audio": [
    "audio/nk_s_11a.mp3",
@@ -93,7 +93,7 @@
  "audio/u102_s_6.mp3": {
   "parts": [
    "Zip and Frill hear the bell.",
-   "A pear sits by the dock. A bear is not near."
+   "A pear sits on the dock. A bear is not near."
   ],
   "audio": [
    "audio/u102_s_6a.mp3",
@@ -536,7 +536,7 @@
  "audio/u83_s_3.mp3": {
   "parts": [
    "Zip and Frill find it.",
-   "Frill digs out the mud, and Zip helps the colt up."
+   "Frill digs up the mud, and Zip helps the colt up."
   ],
   "audio": [
    "audio/u83_s_3a.mp3",
