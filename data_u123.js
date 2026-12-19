@@ -21,7 +21,7 @@ window.IR_DATA_U123 = {
    "n": "1.1",
    "unit": 1,
    "name": "Short a",
-   "storyTitle": "I Am Sam",
+   "storyTitle": "I Am Zip",
    "blurb": "UFLI lessons 1 to 11. Short a, then m, s, t, p, f, and n.",
    "focus": [
     "a"
@@ -38,7 +38,9 @@ window.IR_DATA_U123 = {
      "chips": [
       "apple"
      ],
-       "sayWords": ["apple"],
+     "sayWords": [
+      "apple"
+     ],
      "cap": "Short a, as in apple. Open wide.",
      "text": "This is short a. Open your mouth wide, like you will bite an apple. Listen.",
      "snd": "a"
@@ -52,7 +54,11 @@ window.IR_DATA_U123 = {
       "map",
       "man"
      ],
-       "sayWords": ["mat", "map", "man"],
+     "sayWords": [
+      "mat",
+      "map",
+      "man"
+     ],
      "cap": "Short a is in the middle.",
      "text": "Short a is in the middle of these words."
     },
@@ -65,7 +71,11 @@ window.IR_DATA_U123 = {
       "fan",
       "nap"
      ],
-       "sayWords": ["sat", "fan", "nap"],
+     "sayWords": [
+      "sat",
+      "fan",
+      "nap"
+     ],
      "cap": "Say each sound. Then say it fast.",
      "text": "Touch each sound, then say the word fast."
     }
@@ -236,7 +246,7 @@ window.IR_DATA_U123 = {
    ],
    "sentences": [
     {
-     "text": "I am Sam.",
+     "text": "I am Zip.",
      "words": [
       "I",
       "am",
@@ -252,7 +262,12 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "I tap a pan.",
-     "words": ["I", "tap", "a", "pan."]
+     "words": [
+      "I",
+      "tap",
+      "a",
+      "pan."
+     ]
     },
     {
      "text": "Pam sat at a mat.",
@@ -264,7 +279,10 @@ window.IR_DATA_U123 = {
       "mat."
      ],
      "blank": "mat",
-     "distractors": ["map", "fan"]
+     "distractors": [
+      "map",
+      "fan"
+     ]
     }
    ],
    "rhyme": [
@@ -522,6 +540,11 @@ window.IR_DATA_U123 = {
     },
     {
      "w": "a"
+    },
+    {
+     "w": "Zip",
+     "say": "Zip",
+     "part": "i"
     }
    ],
    "newWords": [
@@ -537,11 +560,11 @@ window.IR_DATA_U123 = {
    },
    "story": [
     {
-     "text": "I am Sam.",
+     "text": "I am Zip.",
      "words": [
       "I",
       "am",
-      "Sam."
+      "Zip."
      ],
      "img": "img/u11_p01.webp"
     },
@@ -563,9 +586,9 @@ window.IR_DATA_U123 = {
      "img": "img/u11_p03.webp"
     },
     {
-     "text": "Mat sat.",
+     "text": "Pat sat.",
      "words": [
-      "Mat",
+      "Pat",
       "sat."
      ],
      "img": "img/u11_p04.webp"
@@ -622,7 +645,9 @@ window.IR_DATA_U123 = {
      "chips": [
       "insect"
      ],
-       "sayWords": ["insect"],
+     "sayWords": [
+      "insect"
+     ],
      "cap": "Short i, as in insect. A small smile.",
      "text": "This is short i. Make a small smile. Listen.",
      "snd": "i"
@@ -636,7 +661,11 @@ window.IR_DATA_U123 = {
       "mop",
       "pot"
      ],
-       "sayWords": ["octopus", "mop", "pot"],
+     "sayWords": [
+      "octopus",
+      "mop",
+      "pot"
+     ],
      "cap": "Short o, as in octopus. Open round.",
      "text": "This is short o, as in octopus. Open your mouth round."
     },
@@ -650,7 +679,12 @@ window.IR_DATA_U123 = {
       "mop",
       "map"
      ],
-       "sayWords": ["sit", "sat", "mop", "map"],
+     "sayWords": [
+      "sit",
+      "sat",
+      "mop",
+      "map"
+     ],
      "cap": "Change the vowel, change the word.",
      "text": "Listen to the middle. The vowel changes the word."
     }
@@ -857,7 +891,14 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "The pot is on a mat.",
-     "words": ["The", "pot", "is", "on", "a", "mat."]
+     "words": [
+      "The",
+      "pot",
+      "is",
+      "on",
+      "a",
+      "mat."
+     ]
     }
    ],
    "rhyme": [
@@ -1231,7 +1272,9 @@ window.IR_DATA_U123 = {
      "chips": [
       "umbrella"
      ],
-       "sayWords": ["umbrella"],
+     "sayWords": [
+      "umbrella"
+     ],
      "cap": "Short u, as in umbrella.",
      "text": "This is short u, as in umbrella. Relax your mouth. Listen.",
      "snd": "u"
@@ -1243,7 +1286,9 @@ window.IR_DATA_U123 = {
      "chips": [
       "egg"
      ],
-       "sayWords": ["egg"],
+     "sayWords": [
+      "egg"
+     ],
      "cap": "Short e, as in egg. A little smile.",
      "text": "This is short e, as in egg. Smile a little. Listen.",
      "snd": "e"
@@ -1259,7 +1304,13 @@ window.IR_DATA_U123 = {
       "pen",
       "sun"
      ],
-       "sayWords": ["cup", "bug", "bed", "pen", "sun"],
+     "sayWords": [
+      "cup",
+      "bug",
+      "bed",
+      "pen",
+      "sun"
+     ],
      "cap": "Now we know all five short vowels.",
      "text": "Now we know all five short vowels!"
     }
@@ -1285,7 +1336,7 @@ window.IR_DATA_U123 = {
      "word": "sun",
      "choices": [
       "sun",
-      "sin",
+      "sub",
       "set"
      ]
     },
@@ -1692,7 +1743,7 @@ window.IR_DATA_U123 = {
      "word": "sun",
      "choices": [
       "sun",
-      "sin",
+      "sub",
       "san"
      ]
     },
@@ -1902,7 +1953,12 @@ window.IR_DATA_U123 = {
       "puff",
       "buzz"
      ],
-       "sayWords": ["hill", "miss", "puff", "buzz"],
+     "sayWords": [
+      "hill",
+      "miss",
+      "puff",
+      "buzz"
+     ],
      "cap": "One short vowel, then f, l, s, or z doubles.",
      "text": "A short word with one short vowel doubles the last letter."
     },
@@ -1916,7 +1972,12 @@ window.IR_DATA_U123 = {
       "fell",
       "will"
      ],
-       "sayWords": ["bell", "doll", "fell", "will"],
+     "sayWords": [
+      "bell",
+      "doll",
+      "fell",
+      "will"
+     ],
      "cap": "Two letters, one sound.",
      "text": "Two letters at the end, but we hear one sound."
     },
@@ -1929,7 +1990,11 @@ window.IR_DATA_U123 = {
       "kiss",
       "fuzz"
      ],
-       "sayWords": ["off", "kiss", "fuzz"],
+     "sayWords": [
+      "off",
+      "kiss",
+      "fuzz"
+     ],
      "cap": "Floss words: ff, ll, ss, zz.",
      "text": "We call these floss words. Floss has two s letters too!"
     }
@@ -2106,7 +2171,14 @@ window.IR_DATA_U123 = {
    "sentences": [
     {
      "text": "The bell is on the hill.",
-     "words": ["The", "bell", "is", "on", "the", "hill."]
+     "words": [
+      "The",
+      "bell",
+      "is",
+      "on",
+      "the",
+      "hill."
+     ]
     },
     {
      "text": "The doll fell.",
@@ -2118,11 +2190,24 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "A cat is on the hill.",
-     "words": ["A", "cat", "is", "on", "the", "hill."]
+     "words": [
+      "A",
+      "cat",
+      "is",
+      "on",
+      "the",
+      "hill."
+     ]
     },
     {
      "text": "A pup has a doll.",
-     "words": ["A", "pup", "has", "a", "doll."]
+     "words": [
+      "A",
+      "pup",
+      "has",
+      "a",
+      "doll."
+     ]
     }
    ],
    "rhyme": [
@@ -2407,7 +2492,10 @@ window.IR_DATA_U123 = {
     "hill": "img/u1pics/hill.webp",
     "bell": "img/u1pics/bell.webp",
     "doll": "img/u1pics/doll.webp",
-    "cliff": "img/u2pics/cliff.webp"
+    "cliff": "img/u2pics/cliff.webp",
+    "pup": "foundation/img/objects/pup.jpg",
+    "cup": "foundation/img/objects/cup.jpg",
+    "hen": "foundation/img/objects/hen.jpg"
    },
    "story": [
     {
@@ -2517,7 +2605,11 @@ window.IR_DATA_U123 = {
       "flap",
       "flip"
      ],
-       "sayWords": ["flag", "flap", "flip"],
+     "sayWords": [
+      "flag",
+      "flap",
+      "flip"
+     ],
      "cap": "Two sounds blend at the start.",
      "text": "Two sounds at the start blend together. The second sound is l."
     },
@@ -2531,7 +2623,12 @@ window.IR_DATA_U123 = {
       "slip",
       "slap"
      ],
-       "sayWords": ["clap", "clip", "slip", "slap"],
+     "sayWords": [
+      "clap",
+      "clip",
+      "slip",
+      "slap"
+     ],
      "cap": "Slide from the first sound right into l.",
      "text": "Slide right into the l sound. Do not stop between."
     },
@@ -2545,7 +2642,12 @@ window.IR_DATA_U123 = {
       "glad",
       "blot"
      ],
-       "sayWords": ["plum", "plug", "glad", "blot"],
+     "sayWords": [
+      "plum",
+      "plug",
+      "glad",
+      "blot"
+     ],
      "cap": "bl, cl, fl, gl, pl, sl.",
      "text": "These are l-blends."
     }
@@ -2729,7 +2831,14 @@ window.IR_DATA_U123 = {
    "sentences": [
     {
      "text": "A flag is on the sled.",
-     "words": ["A", "flag", "is", "on", "the", "sled."]
+     "words": [
+      "A",
+      "flag",
+      "is",
+      "on",
+      "the",
+      "sled."
+     ]
     },
     {
      "text": "I slip on the mat.",
@@ -2753,8 +2862,14 @@ window.IR_DATA_U123 = {
      ]
     },
     {
-     "text": "I plug in a lamp.",
-     "words": ["I", "plug", "in", "a", "lamp."]
+     "text": "I plug in a fan.",
+     "words": [
+      "I",
+      "plug",
+      "in",
+      "a",
+      "lamp."
+     ]
     },
     {
      "text": "Plop! The plum is in the glass.",
@@ -2770,7 +2885,13 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "We sled on a hill.",
-     "words": ["We", "sled", "on", "a", "hill."]
+     "words": [
+      "We",
+      "sled",
+      "on",
+      "a",
+      "hill."
+     ]
     }
    ],
    "rhyme": [
@@ -3247,7 +3368,11 @@ window.IR_DATA_U123 = {
       "grab",
       "trap"
      ],
-       "sayWords": ["crab", "grab", "trap"],
+     "sayWords": [
+      "crab",
+      "grab",
+      "trap"
+     ],
      "cap": "The second sound is r.",
      "text": "The second sound is r."
     },
@@ -3260,7 +3385,11 @@ window.IR_DATA_U123 = {
       "drip",
       "trip"
      ],
-       "sayWords": ["drum", "drip", "trip"],
+     "sayWords": [
+      "drum",
+      "drip",
+      "trip"
+     ],
      "cap": "Keep the first sound short. Slide into r.",
      "text": "Keep the first sound short and slide right into the r."
     },
@@ -3274,7 +3403,12 @@ window.IR_DATA_U123 = {
       "press",
       "Frill"
      ],
-       "sayWords": ["frog", "brim", "press", "Frill"],
+     "sayWords": [
+      "frog",
+      "brim",
+      "press",
+      "Frill"
+     ],
      "cap": "br, cr, dr, fr, gr, pr, tr.",
      "text": "These are r-blends."
     }
@@ -3293,7 +3427,7 @@ window.IR_DATA_U123 = {
      "choices": [
       "drum",
       "dum",
-      "rum"
+      "drip"
      ]
     },
     {
@@ -3316,7 +3450,7 @@ window.IR_DATA_U123 = {
      "word": "grin",
      "choices": [
       "grin",
-      "gin",
+      "grip",
       "grim"
      ]
     },
@@ -3488,7 +3622,14 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "A frog is on a log.",
-     "words": ["A", "frog", "is", "on", "a", "log."]
+     "words": [
+      "A",
+      "frog",
+      "is",
+      "on",
+      "a",
+      "log."
+     ]
     },
     {
      "text": "Fran can grin at the frog.",
@@ -3503,7 +3644,13 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "Fran can grab the drum.",
-     "words": ["Fran", "can", "grab", "the", "drum."]
+     "words": [
+      "Fran",
+      "can",
+      "grab",
+      "the",
+      "drum."
+     ]
     }
    ],
    "rhyme": [
@@ -3576,7 +3723,7 @@ window.IR_DATA_U123 = {
     "dug",
     "fog",
     "tip",
-    "gin",
+    "grip",
     "pop"
    ],
    "bins": [
@@ -3699,7 +3846,7 @@ window.IR_DATA_U123 = {
      "choices": [
       "drum",
       "dum",
-      "rum"
+      "drip"
      ]
     },
     {
@@ -3725,7 +3872,7 @@ window.IR_DATA_U123 = {
      "word": "grin",
      "choices": [
       "grin",
-      "gin",
+      "grip",
       "grim"
      ]
     },
@@ -3979,7 +4126,11 @@ window.IR_DATA_U123 = {
       "spot",
       "step"
      ],
-       "sayWords": ["stop", "spot", "step"],
+     "sayWords": [
+      "stop",
+      "spot",
+      "step"
+     ],
      "cap": "Start with a long hiss.",
      "text": "These start with a long hiss. Listen to the hiss.",
      "snd": "s"
@@ -3994,7 +4145,12 @@ window.IR_DATA_U123 = {
       "snip",
       "sniff"
      ],
-       "sayWords": ["spin", "snap", "snip", "sniff"],
+     "sayWords": [
+      "spin",
+      "snap",
+      "snip",
+      "sniff"
+     ],
      "cap": "Hiss, then slide to the next sound.",
      "text": "Hiss, then slide right to the next sound."
     },
@@ -4008,7 +4164,12 @@ window.IR_DATA_U123 = {
       "smell",
       "scab"
      ],
-       "sayWords": ["swim", "skip", "smell", "scab"],
+     "sayWords": [
+      "swim",
+      "skip",
+      "smell",
+      "scab"
+     ],
      "cap": "sc, sk, sm, sn, sp, st, sw.",
      "text": "These are s-blends."
     }
@@ -4098,7 +4259,7 @@ window.IR_DATA_U123 = {
     "pot",
     "pin",
     "nap",
-    "nip",
+    "sip",
     "kin",
     "kid",
     "win",
@@ -4219,7 +4380,12 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "I sniff the plum.",
-     "words": ["I", "sniff", "the", "plum."]
+     "words": [
+      "I",
+      "sniff",
+      "the",
+      "plum."
+     ]
     },
     {
      "text": "Do not spill the jam.",
@@ -4497,7 +4663,7 @@ window.IR_DATA_U123 = {
      "choices": [
       "scab",
       "cab",
-      "stab"
+      "slab"
      ]
     },
     {
@@ -4709,7 +4875,11 @@ window.IR_DATA_U123 = {
       "sand",
       "land"
      ],
-       "sayWords": ["hand", "sand", "land"],
+     "sayWords": [
+      "hand",
+      "sand",
+      "land"
+     ],
      "cap": "Two sounds at the end.",
      "text": "Now the blend is at the end. Say both sounds."
     },
@@ -4723,7 +4893,12 @@ window.IR_DATA_U123 = {
       "lamp",
       "jump"
      ],
-       "sayWords": ["tent", "went", "lamp", "jump"],
+     "sayWords": [
+      "tent",
+      "went",
+      "lamp",
+      "jump"
+     ],
      "cap": "Do not drop the last sound.",
      "text": "Do not drop the last sound!"
     },
@@ -4738,7 +4913,13 @@ window.IR_DATA_U123 = {
       "nest",
       "desk"
      ],
-       "sayWords": ["raft", "gift", "belt", "nest", "desk"],
+     "sayWords": [
+      "raft",
+      "gift",
+      "belt",
+      "nest",
+      "desk"
+     ],
      "cap": "-nd, -nt, -mp, -st, -sk, -lt, -ft.",
      "text": "These end with a blend."
     }
@@ -4927,7 +5108,14 @@ window.IR_DATA_U123 = {
    "sentences": [
     {
      "text": "A lamp is in the tent.",
-     "words": ["A", "lamp", "is", "in", "the", "tent."]
+     "words": [
+      "A",
+      "lamp",
+      "is",
+      "in",
+      "the",
+      "tent."
+     ]
     },
     {
      "text": "The tent is on the sand.",
@@ -4972,7 +5160,12 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "I lift the gift.",
-     "words": ["I", "lift", "the", "gift."]
+     "words": [
+      "I",
+      "lift",
+      "the",
+      "gift."
+     ]
     }
    ],
    "rhyme": [
@@ -5530,7 +5723,12 @@ window.IR_DATA_U123 = {
       "fish",
       "dish"
      ],
-       "sayWords": ["ship", "shop", "fish", "dish"],
+     "sayWords": [
+      "ship",
+      "shop",
+      "fish",
+      "dish"
+     ],
      "cap": "s and h make one new sound.",
      "text": "Two letters, s and h, make one new sound. Finger on your lips: quiet!"
     },
@@ -5544,7 +5742,12 @@ window.IR_DATA_U123 = {
       "chin",
       "much"
      ],
-       "sayWords": ["chip", "chop", "chin", "much"],
+     "sayWords": [
+      "chip",
+      "chop",
+      "chin",
+      "much"
+     ],
      "cap": "c and h make one new sound.",
      "text": "c and h make one quick sound, like a sneeze."
     },
@@ -5558,7 +5761,12 @@ window.IR_DATA_U123 = {
       "this",
       "that"
      ],
-       "sayWords": ["thin", "math", "this", "that"],
+     "sayWords": [
+      "thin",
+      "math",
+      "this",
+      "that"
+     ],
      "cap": "Tongue out a little for th.",
      "text": "Put your tongue out a little. Th can be quiet or buzzy."
     }
@@ -5747,7 +5955,14 @@ window.IR_DATA_U123 = {
    "sentences": [
     {
      "text": "The ship is on the sand.",
-     "words": ["The", "ship", "is", "on", "the", "sand."]
+     "words": [
+      "The",
+      "ship",
+      "is",
+      "on",
+      "the",
+      "sand."
+     ]
     },
     {
      "text": "I put chips in a dish.",
@@ -5773,7 +5988,14 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "A shell is on the path.",
-     "words": ["A", "shell", "is", "on", "the", "path."]
+     "words": [
+      "A",
+      "shell",
+      "is",
+      "on",
+      "the",
+      "path."
+     ]
     },
     {
      "text": "I wish I had a fish.",
@@ -6274,7 +6496,12 @@ window.IR_DATA_U123 = {
       "back",
       "kick"
      ],
-       "sayWords": ["duck", "sock", "back", "kick"],
+     "sayWords": [
+      "duck",
+      "sock",
+      "back",
+      "kick"
+     ],
      "cap": "c and k together say one sound.",
      "text": "c and k together make one sound, right after a short vowel. Listen.",
      "snd": "k"
@@ -6289,7 +6516,12 @@ window.IR_DATA_U123 = {
       "which",
       "whiz"
      ],
-       "sayWords": ["whip", "when", "which", "whiz"],
+     "sayWords": [
+      "whip",
+      "when",
+      "which",
+      "whiz"
+     ],
      "cap": "wh at the start says the w sound.",
      "text": "w and h at the start make the w sound, with a puff of air."
     },
@@ -6303,7 +6535,12 @@ window.IR_DATA_U123 = {
       "stuck",
       "quack"
      ],
-       "sayWords": ["black", "clock", "stuck", "quack"],
+     "sayWords": [
+      "black",
+      "clock",
+      "stuck",
+      "quack"
+     ],
      "cap": "Mix it all.",
      "text": "Now we can read blends and digraphs together."
     }
@@ -6509,7 +6746,12 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "Where is the clock?",
-     "words": ["Where", "is", "the", "clock?"]
+     "words": [
+      "Where",
+      "is",
+      "the",
+      "clock?"
+     ]
     },
     {
      "text": "Which sack is black?",
@@ -6522,7 +6764,14 @@ window.IR_DATA_U123 = {
     },
     {
      "text": "When can we get a snack?",
-     "words": ["When", "can", "we", "get", "a", "snack?"]
+     "words": [
+      "When",
+      "can",
+      "we",
+      "get",
+      "a",
+      "snack?"
+     ]
     },
     {
      "text": "Who is stuck in the mud?",

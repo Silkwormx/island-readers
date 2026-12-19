@@ -35,7 +35,12 @@ window.IR_DATA_U4 = {
       "sing",
       "long"
      ],
-       "sayWords": ["king", "ring", "sing", "long"],
+     "sayWords": [
+      "king",
+      "ring",
+      "sing",
+      "long"
+     ],
      "cap": "n and g are glued. Together they say one sound.",
      "text": "Look at king. The letters n and g are glued together. Together they say this sound.",
      "sounds": [
@@ -53,7 +58,12 @@ window.IR_DATA_U4 = {
       "bang",
       "hung"
      ],
-       "sayWords": ["wing", "song", "bang", "hung"],
+     "sayWords": [
+      "wing",
+      "song",
+      "bang",
+      "hung"
+     ],
      "cap": "Hum it in your nose. Say it with me.",
      "text": "Put a finger on your nose and hum the sound with me.",
      "sounds": [
@@ -70,7 +80,12 @@ window.IR_DATA_U4 = {
       "song",
       "sung"
      ],
-       "sayWords": ["sang", "sing", "song", "sung"],
+     "sayWords": [
+      "sang",
+      "sing",
+      "song",
+      "sung"
+     ],
      "cap": "ang, ing, ong, ung. Then add s.",
      "text": "A vowel goes in front of ng. Say each chunk with me. Then add s.",
      "sounds": [
@@ -595,7 +610,12 @@ window.IR_DATA_U4 = {
       "pink",
       "wink"
      ],
-       "sayWords": ["ink", "sink", "pink", "wink"],
+     "sayWords": [
+      "ink",
+      "sink",
+      "pink",
+      "wink"
+     ],
      "cap": "n and k are glued. Hum, then pop the k.",
      "text": "Look at ink. The letters n and k are glued together. Together they say this sound.",
      "sounds": [
@@ -614,7 +634,12 @@ window.IR_DATA_U4 = {
       "junk",
       "tank"
      ],
-       "sayWords": ["bank", "honk", "junk", "tank"],
+     "sayWords": [
+      "bank",
+      "honk",
+      "junk",
+      "tank"
+     ],
      "cap": "Hum in your nose, then pop a little k.",
      "text": "Hum in your nose, then pop a little k. Say it with me.",
      "sounds": [
@@ -632,7 +657,12 @@ window.IR_DATA_U4 = {
       "sunk",
       "honk"
      ],
-       "sayWords": ["sank", "sink", "sunk", "honk"],
+     "sayWords": [
+      "sank",
+      "sink",
+      "sunk",
+      "honk"
+     ],
      "cap": "Read the whole word.",
      "text": "Now read the whole word. Sound out the start, then say the glued sound.",
      "sounds": []
@@ -698,7 +728,7 @@ window.IR_DATA_U4 = {
     "bank",
     "tank",
     "honk",
-    "bonk",
+    "clonk",
     "junk",
     "bunk",
     "dunk",
@@ -799,15 +829,36 @@ window.IR_DATA_U4 = {
     },
     {
      "text": "I fill a pen with pink ink.",
-     "words": ["I", "fill", "a", "pen", "with", "pink", "ink."]
+     "words": [
+      "I",
+      "fill",
+      "a",
+      "pen",
+      "with",
+      "pink",
+      "ink."
+     ]
     },
     {
      "text": "The sock is in the sink.",
-     "words": ["The", "sock", "is", "in", "the", "sink."]
+     "words": [
+      "The",
+      "sock",
+      "is",
+      "in",
+      "the",
+      "sink."
+     ]
     },
     {
      "text": "Frill winks at the skunk.",
-     "words": ["Frill", "winks", "at", "the", "skunk."]
+     "words": [
+      "Frill",
+      "winks",
+      "at",
+      "the",
+      "skunk."
+     ]
     }
    ],
    "rhyme": [],
@@ -872,7 +923,7 @@ window.IR_DATA_U4 = {
      "bin": "ink"
     },
     {
-     "word": "bonk",
+     "word": "clonk",
      "bin": "onk"
     },
     {
@@ -930,7 +981,7 @@ window.IR_DATA_U4 = {
     "junk",
     "skunk",
     "thunk",
-    "bonks",
+    "taps",
     "rings",
     "grins"
    ],
@@ -974,14 +1025,14 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_1.mp3"
     },
     {
-     "text": "Zip yanks the lid. Clunk! Pew, the trunk stinks!",
+     "text": "Zip yanks the lid. Clunk! Yuck, the trunk stinks!",
      "words": [
       "Zip",
       "yanks",
       "the",
       "lid.",
       "Clunk!",
-      "Pew,",
+      "Yuck,",
       "the",
       "trunk",
       "stinks!"
@@ -1003,11 +1054,11 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_3.mp3"
     },
     {
-     "text": "Zip digs out a pen with no ink. Junk!",
+     "text": "Zip digs up a pen with no ink. Junk!",
      "words": [
       "Zip",
       "digs",
-      "out",
+      "up",
       "a",
       "pen",
       "with",
@@ -1019,11 +1070,11 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_4.mp3"
     },
     {
-     "text": "Frill digs out a duck. Honk, honk! Junk!",
+     "text": "Frill digs up a duck. Honk, honk! Junk!",
      "words": [
       "Frill",
       "digs",
-      "out",
+      "up",
       "a",
       "duck.",
       "Honk,",
@@ -1050,11 +1101,12 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_6.mp3"
     },
     {
-     "text": "Then eyes blink in the trunk. Gulp!",
+     "text": "Then a thing blinks in the trunk. Gulp!",
      "words": [
       "Then",
-      "eyes",
-      "blink",
+      "a",
+      "thing",
+      "blinks",
       "in",
       "the",
       "trunk.",
@@ -1064,9 +1116,9 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_7.mp3"
     },
     {
-     "text": "Out hops a skunk! Zip and Frill jump back.",
+     "text": "Up hops a skunk! Zip and Frill jump back.",
      "words": [
-      "Out",
+      "Up",
       "hops",
       "a",
       "skunk!",
@@ -1124,20 +1176,20 @@ window.IR_DATA_U4 = {
      "audio": "audio/nk_s_10.mp3"
     },
     {
-     "text": "The skunk hops up and bonks the bell with a thunk. Bong! Clang!",
+     "text": "The skunk hops up and taps the bell with a thunk. Ding! Clang!",
      "words": [
       "The",
       "skunk",
       "hops",
       "up",
       "and",
-      "bonks",
+      "taps",
       "the",
       "bell",
       "with",
       "a",
       "thunk.",
-      "Bong!",
+      "Ding!",
       "Clang!"
      ],
      "img": "img/nk_p11.webp",

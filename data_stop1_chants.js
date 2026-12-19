@@ -20,7 +20,7 @@ window.IR_STOP1_CHANTS = {
   u31: { lines: ['A ship is in the shed.', 'The fish is in a dish.', 'Chop the path. The moth is in the bath!'], pics: ['img/u3pics/ship.webp', '', ''] },
   u32: { lines: ['A duck is in a sock.', 'When is the clock?', 'The rock did a kick. Who has the whip?'], pics: ['img/u3pics/duck.webp', '', ''] },
   u41: { lines: ['The king sang a song.', 'A ring is on a wing.', 'Bang, gong, long. The lung sang a song!'], pics: ['img/u4pics/king.webp', '', ''] },
-  u42: { lines: ['The sink is pink.', 'A skunk is in the tank.', 'Honk, bonk, wink. The junk is in the bank!'], pics: ['img/u4pics/sink.webp', '', ''] },
+  u42: { lines: ['The sink is pink.', 'A skunk is in the tank.', 'Honk, clonk, wink. The junk is in the bank!'], pics: ['img/u4pics/sink.webp', '', ''] },
   u51: { lines: ['The cake is a cape.', 'I said the kite is home.', 'The snake has a cube. The cube is a bone!'], pics: ['img/u5_c_cake.webp', '', ''] },
   u53: { lines: ['I have a cake.', 'Give the kite a bone.', 'Come, the cube is done. I love the cake!'], pics: ['img/u5_c_cake.webp', '', ''] },
   u61: { lines: ['The cats sat in hats.', 'The foxes hid in boxes.', 'The pigs wish. The dishes are cups!'], pics: ['foundation/img/story/three-hat.jpg', '', ''] },
