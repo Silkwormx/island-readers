@@ -1564,3 +1564,7 @@
   }
   .gtrail .gt-map.gt-scenebg::after{display:none}
 }
+
+/* IR-96 rev2: lesson trail art (Unit 2 Lessons 2.2 to 2.4). Each lesson has a 16:9 scene for desktop and a tall
+   9:16 scene for phones, both with a painted path and a wooden bell hanger. The board takes the picture's own
+   shape (the shared IR-86 rule), so the whole scene shows and the stops sit on the painted path. */
