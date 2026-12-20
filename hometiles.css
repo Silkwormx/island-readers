@@ -633,7 +633,9 @@
 .homedrop-reset{margin-top:.5rem;padding-top:.3rem;border-top:1px solid #EADFC4}
 
 @media (max-width:700px){
-  .screen.skyhome .home-corner{grid-template-columns:2.7rem 3.9rem 2.9rem;gap:.2rem}
+  /* The Jump to unit button keeps its 3.45rem phone width, so its column matches it and never overlaps Slideshows and Printables. */
+  .screen.skyhome .home-corner{grid-template-columns:3.45rem 3.9rem 2.9rem;gap:.28rem}
+  .screen.skyhome .home-corner > .homejump-btn{width:100%!important;min-width:0!important;max-width:100%!important}
   .screen.skyhome .mwrap > .hbanner h1,
   .screen.skyhome.ledges .mwrap > .hbanner h1{font-size:1.32rem!important;letter-spacing:0}
   .screen.skyhome .home-corner > .homedrop-btn{

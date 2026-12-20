@@ -454,7 +454,6 @@
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
-      whereToStartRow(),
       h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));

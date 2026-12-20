@@ -35,6 +35,12 @@ test('Home has two grown-up dropdowns, Slideshows and Printables and Settings, w
   assert.match(screens, /IR\.materialsUnitList/);
   assert.ok(screens.includes("h('b', null, 'Where to Start'), h('small', null, 'Find the right starting lesson with a short check')"));
   assert.equal(screens.includes('Quick Start'), false);
+  const slidesPanel = screens.slice(screens.indexOf('function slidesDropPanel('), screens.indexOf('function settingsDropPanel('));
+  const settingsPanel = screens.slice(screens.indexOf('function settingsDropPanel('), screens.indexOf('function homeGrownMenus('));
+  assert.ok(slidesPanel.includes('whereToStartRow()'), 'Where to Start is at the top of Slideshows and Printables');
+  assert.equal(settingsPanel.includes('whereToStartRow'), false, 'Where to Start is not repeated in Settings');
+  assert.equal(settingsPanel.includes('Where to Start'), false);
+  assert.equal((screens.match(/whereToStartRow\(\)/g) || []).length, 2, 'one definition and one use');
   for (const item of ['Student progress report', 'Install on this device', "Reset this child's progress", 'Treasure chest word checks (optional)']) {
     assert.ok(screens.includes(item), item);
   }
