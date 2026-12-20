@@ -116,8 +116,8 @@
       ],
       story: story('u61', [
         'Zip and Frill pack lunches in boxes.', 'Zip sets the boxes on a rock and naps.', 'Six crabs pop up from the sand!', 'The crabs grab the boxes and run.',
-        'Zip wakes up. The lunches are gone!', 'Zip and Frill dash past the shells and rocks.', 'Frill spots six red claws in a log.', 'Zip pokes the log. The crabs pinch Zip! Zip yelps.',
-        'Frill has a plan. Frill sets out snacks for the crabs.', 'The crabs and the pals munch lunch on the rocks.'
+        'Zip wakes up. The lunches are gone!', 'Zip and Frill dash past the shells and rocks.', 'Frill spots six red crabs in a log.', 'Zip pokes the log. The crabs pinch Zip! Zip yelps.',
+        'Frill has a plan. Frill sets up snacks for the crabs.', 'The crabs and the pals munch lunch on the rocks.'
       ])
     },
     {
@@ -187,8 +187,8 @@
         { id: 'sort', title: 'Sort the endings', href: '#/u6/u62/practice/sort' }
       ],
       story: story('u62', [
-        'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the green bell.', 'Snap! The string popped.',
-        'The kite drifted and landed on the sand.', 'A crab grabbed the kite and hid in a hole.', 'Zip and Frill hunted and hunted.', 'Frill spotted a red tip by a rock. The crab had it!',
+        'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the big bell.', 'Snap! The string popped.',
+        'The kite drifted and landed on the sand.', 'A crab grabbed the kite and hid in a hole.', 'Zip and Frill hunted and hunted.', 'Frill spotted a red tip at a rock. The crab had it!',
         'Frill swapped the crab a snack for the kite. Zip fixed the string, and the pals yelled as it lifted up!'
       ])
     },

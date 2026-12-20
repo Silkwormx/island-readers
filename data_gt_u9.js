@@ -1427,7 +1427,7 @@
       "term",
       "perch",
       "clerk",
-      "jerk",
+      "perk",
       "sister",
       "letter",
       "better",

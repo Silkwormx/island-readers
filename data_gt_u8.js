@@ -1608,7 +1608,7 @@
        "audio": "audio/u83_s_2.mp3"
       },
       {
-       "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+       "text": "Zip and Frill find it. Frill digs up the mud, and Zip helps the colt up.",
        "words": [
         "Zip",
         "and",
@@ -1862,7 +1862,7 @@
        ]
       },
       {
-       "text": "She reached for a match and she hit the hutch, (Bonk!)",
+       "text": "She reached for a match and she hit the hutch, (Clunk!)",
        "at": 12,
        "pics": [
         "match",

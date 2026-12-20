@@ -64,6 +64,12 @@ GEST = {'ed': '&#128079;&#128079;', 'd': '&#128029;', 't': '&#129323;'}
 SAY = {'ed': '/ed/', 'd': '/d/', 't': '/t/'}
 
 CSS = r"""
+.ak-grid{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ak-day{border:1.5px solid #E8D6B8;border-radius:10px;background:#fff;padding:8px 12px}
+.ak-day h3{font-size:15px;color:#0E7C7C;margin-bottom:4px;border-bottom:1px solid #EFE3CF;padding-bottom:2px}
+.ak-row{font-size:12.5px;line-height:1.42;margin:2px 0;color:#2B2540}
+.ak-row b{color:#7A6650;margin-right:4px}
+
 @font-face{font-family:Andika;src:url(fonts/Andika-Regular.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Andika;src:url(fonts/Andika-Bold.woff2) format('woff2');font-weight:700}
 @page{size:Letter;margin:0}
@@ -269,6 +275,67 @@ SECTIONS = dict(match=sec_match, circle=sec_circle, ending=sec_ending, draw=sec_
 
 STICKER = {'kite': 'img/u5_c_kite.webp', 'crab': 'img/u6pics/crab.webp', 'badge': 'img/zf/frill-cheer.webp'}
 
+
+def _answer_summary(S):
+    t = S['type']
+    if t == 'match':
+        return 'Match each picture to its word: ' + ', '.join(w for w, _ in S['items'])
+    if t == 'circle':
+        return 'Circle: ' + ', '.join(w for w, _ in S['items'])
+    if t == 'sort2':
+        bins = S['bins']
+        parts = []
+        for b, lab in bins:
+            ws = [w for w, x in S['items'] if x == b]
+            parts.append('%s: %s' % (lab, ', '.join(ws) if ws else '(none)'))
+        return ' | '.join(parts)
+    if t == 'sort':
+        parts = []
+        for k in ('ed', 'd', 't'):
+            ws = [w for w in S['items'] if ed_sound(w) == k]
+            parts.append('%s: %s' % (SAY[k], ', '.join(ws) if ws else '(none)'))
+        return ' | '.join(parts)
+    if t == 'build2':
+        return ', '.join('%s + %s = %s' % (b['a'], b['b'], b['word']) for b in S['items'])
+    if t == 'build':
+        return ', '.join('%s + ed = %sed' % (b, b) for b in S['items'])
+    if t == 'ending':
+        return ', '.join('%sed (%d %s)' % (b, 2 if ed_sound(b + 'ed') == 'ed' else 1, 'claps' if ed_sound(b + 'ed') == 'ed' else 'clap') for b in S['items'])
+    if t == 'which':
+        return ', '.join('%s: %s' % (w, a) for w, _, a in S['items'])
+    if t == 'pick':
+        return ' | '.join('"%s"' % a for _, a, _ in S['items'])
+    if t == 'yesno':
+        return ' | '.join('%s (%s)' % (a.upper(), tx) for tx, a in S['items'])
+    if t in ('spell', 'spell2'):
+        return ', '.join(S['items'])
+    if t == 'draw':
+        return 'Child draws a picture matching each sentence.'
+    if t == 'read':
+        return 'Child reads "%s" aloud 2 times and colors both stars.' % S.get('title', 'the story')
+    if t == 'question':
+        return 'Circle: %s' % S.get('answer', '')
+    return ''
+
+def build_answer_key(K):
+    U = K.UNIT
+    blocks = []
+    for D in K.PRACTICE:
+        rows = []
+        n = 0
+        for sections in D['pages']:
+            for S in sections:
+                n += 1
+                ans = _answer_summary(S)
+                if ans:
+                    rows.append('<div class="ak-row"><b>%d.</b> %s</div>' % (n, esc(ans)))
+        blocks.append('<div class="ak-day"><h3>Practice Day %d</h3>%s</div>' % (D['day'], ''.join(rows)))
+    note = '<div style="font-size:12px;color:#7A6650;margin-bottom:4px">Tear off or keep this last page to check your child\'s practice pages quickly.</div>'
+    return '<section class="page">%s%s<div class="ak-grid">%s</div>%s</section>' % (
+        header(U, 'Answer Key', 'For Parents and Teachers  |  Island Readers %s %s' % (U['lesson'], U['name'])),
+        note, ''.join(blocks),
+        footer(U, 'Answer Key  |  keep separate from student pages', ''))
+
 def build_practice(K, ck):
     U, P = K.UNIT, K.P
     rnd = random.Random(U['key'] + 'practice')
@@ -286,6 +353,7 @@ def build_practice(K, ck):
             pages.append('<section class="page">%s%s%s</section>' % (
                 header(U, 'Practice Day %d' % D['day'], 'Island Readers %s %s' % (U['lesson'], U['name'])), body,
                 footer(U, '', st)))
+    pages.append(build_answer_key(K))
     return pages
 
 # ---------------- assessments ----------------

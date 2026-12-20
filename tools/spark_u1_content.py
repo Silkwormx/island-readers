@@ -82,8 +82,8 @@ LESSONS = [
   dict(key='u14', n='1.4', unit=1, name='Floss', kind='grapheme', pos='end', heart='what', heartSentence='What fell off the hill?',
        setupArt='u14_setup', setupSide='right', jokeArt='u14_joke',
        song=dict(title='Double it up', cover='img/u14-song-cover.jpg', href='#/u1/u14/trail/song'), workbook=WB(14),
-       focus={'ll': dict(g='ll', say='l', mouths=['l'], kw='bell', bank=['hill', 'bell', 'doll', 'fill', 'tell', 'well']),
-              'ss': dict(g='ss', say='s', mouths=['s'], kw='kiss', bank=['miss', 'mess', 'kiss', 'less', 'fuss', 'moss']),
+       focus={'ll': dict(g='ll', say='l', mouths=['l'], kw='hill', bank=['hill', 'bell', 'doll', 'fill', 'tell', 'well']),
+              'ss': dict(g='ss', say='s', mouths=['s'], kw='miss', bank=['miss', 'mess', 'kiss', 'less', 'fuss', 'moss']),
               'ff': dict(g='ff', say='f', mouths=['f'], kw='puff', bank=['off', 'puff', 'huff', 'cuff']),
               'zz': dict(g='zz', say='z', mouths=['z'], kw='buzz', bank=['buzz', 'fuzz'])},
        days=[
