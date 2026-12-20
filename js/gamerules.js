@@ -148,6 +148,8 @@
     const img = book.querySelector('.u11t-scene');
     const text = book.querySelector('.u11t-line');
     if (!img || !text) return;
+    /* Story Books end card: IR.storyLibraryEnd sizes the picture around its buttons. */
+    if (book.classList.contains('ir-libend-book')) return;
     const MIN_IMG = 90, MIN_FONT = 22;
     let busy = false;
     const fit = () => {

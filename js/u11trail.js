@@ -1992,13 +1992,18 @@
     let i = 0;
     let pageTok = 0;
     const pages = mode === 'ask' ? [] : book.pages;
-    const ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
+    let ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
     function len() { return pages.length + ask.length; }
+    /* Story Books (library) stories: end card with Next Story, and Back returns to Story Books. */
+    const libMode = !onDone && !!(IR.storyLibraryMode && IR.storyLibraryMode());
+    if (libMode) backHash = IR.storyLibraryBack(1);
+    function libNext() { return libMode && IR.storyLibraryNext ? IR.storyLibraryNext(book.id) : null; }
+    function libTop(view) { if (libMode && IR.storyLibraryTopBack) IR.storyLibraryTopBack(view.screen, 1); }
     function pageSpec() {
       return {
-        lane: 'u11book', id: book.id, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: !onDone,
+        lane: 'u11book', id: book.id, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: libMode ? false : !onDone,
         goPage() { i++; show(); },
-        finish() { markRead(book.id); if (onDone) onDone(); else location.hash = backHash; },
+        finish() { markRead(book.id); if (libMode) { i = len(); show(); return; } if (onDone) onDone(); else location.hash = backHash; },
         mark() { markRead(book.id); }
       };
     }
@@ -2013,10 +2018,12 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         last.art ? h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: last.art, alt: '' })) : null,
         h('p', { class: 'u11t-line' }, 'The end.')));
+      if (libMode && IR.storyLibraryEnd) IR.storyLibraryEnd(view, { id: book.id, unit: 1, again() { ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q)); i = 0; show(); } });
       if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
     }
     function afterBook(auto) {
       markRead(book.id);
+      if (libMode) { showEnd(libNext()); return; }
       const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
       if (nextStory && auto) { IR.storyLeave(nextStory, true); return; }
       if (nextStory) { showEnd(nextStory); return; }
@@ -2033,10 +2040,12 @@
       const view = shell(app, {
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
         home: backHash, alwaysNext: true,
-        onNext() { pageTok++; if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
+        onNext() { pageTok++; if (libMode && i >= pages.length - 1 && !ask.length) { i++; show(); return; } if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
         onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       if (view.setForward && IR.storyLabel) view.setForward(IR.storyLabel(pageSpec()));
+      if (libMode && i >= pages.length - 1 && !ask.length && view.setForward) view.setForward('Next');
+      libTop(view);
       const scene = h('div', { class: 'u11t-page' + (page.hello ? ' is-hello' : '') },
         h('img', { class: 'u11t-scene', src: page.art, alt: page.alt || '' }));
       if (page.hello) scene.append(h('p', { class: 'u11t-bubble', 'aria-hidden': 'true' }, page.line));
@@ -2067,13 +2076,16 @@
         onNext() {
           pageTok++;
           if (!lastQ) { i++; show(); return; }
+          if (libMode) { i++; show(); return; }
           const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
           if (nextStory) { markRead(book.id); IR.storyLeave(nextStory, false); return; }
           afterBook(false);
         },
         onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
-      if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'u11book', id: book.id, lastPage: true, more: false, chain: !onDone }));
+      libTop(view);
+      if (libMode && lastQ && view.setForward) view.setForward('Next');
+      else if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'u11book', id: book.id, lastPage: true, more: false, chain: !onDone }));
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
       const choices = shuffle(q.choices.slice());

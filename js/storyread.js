@@ -73,6 +73,111 @@
     return null;
   };
 
+  /* Dec 20 2026: a story opened from the home page Story Books (the library routes) gets its own end card.
+     Order is the Story Books order: Foundations, the Lesson 1.1 books, then Units 1 to 22.
+     Lesson trail stories pass onDone and never use this. */
+  IR.storyLibraryMode = function () {
+    const hsh = String(location.hash || '');
+    if (/^#\/library\/(?!u\d+\/?$)[^/]+\/?$/.test(hsh)) return true;
+    return /^#\/u\d+\/[^/]+\/story\/?$/.test(hsh);
+  };
+
+  IR.storyLibraryList = function () {
+    const gt = (IR.gemTrail && IR.gemTrail.books) ? (IR.gemTrail.books() || []) : [];
+    const u11 = ((IR.u11Trail && IR.u11Trail.books) || []).map(function (b) {
+      return { id: b.id, unit: 1, title: b.title, href: '#/library/' + b.id };
+    });
+    const pick = function (b) { return { id: b.id, unit: b.unit, title: b.title, href: b.href }; };
+    return gt.filter(function (b) { return b.unit === 0; }).map(pick)
+      .concat(u11)
+      .concat(gt.filter(function (b) { return b.unit !== 0; }).map(pick));
+  };
+
+  IR.storyLibraryNext = function (id) {
+    const list = IR.storyLibraryList();
+    const i = list.findIndex(function (x) { return x.id === id; });
+    if (i < 0) return null;
+    for (let k = i + 1; k < list.length; k++) if (list[k] && list[k].href) return list[k];
+    return null;
+  };
+
+  IR.storyLibraryBack = function (unit) {
+    return '#/library/u' + (unit == null ? 1 : unit);
+  };
+
+  /* The top pill on a Story Books story says Back to Story Books and goes to that unit's Story Books list. */
+  IR.storyLibraryTopBack = function (screen, unit) {
+    if (!screen) return;
+    const old = screen.querySelector('.u11t-unit');
+    if (!old) return;
+    const btn = old.cloneNode(true);
+    btn.classList.add('ir-lib-back');
+    btn.setAttribute('aria-label', 'Back to Story Books');
+    if (btn.lastChild) btn.lastChild.textContent = 'Back to Story Books';
+    old.replaceWith(btn);
+    btn.addEventListener('click', function () {
+      if (IR.Snd) IR.Snd.stop();
+      location.hash = IR.storyLibraryBack(unit);
+    });
+  };
+
+  /* End card for a Story Books story: Next Story (with its title), Read Again, Back to Story Books. */
+  IR.storyLibraryEnd = function (view, o) {
+    if (!view || !view.stage) return;
+    const h = IR.h;
+    const next = IR.storyLibraryNext(o.id);
+    const lib = IR.storyLibraryBack(o.unit);
+    const leave = function (href) { if (IR.Snd) IR.Snd.stop(); location.hash = href; };
+    const acts = h('div', { class: 'ir-libend' });
+    if (next) {
+      const nb = h('button', { class: 'btn big primary ir-libnext', type: 'button', 'aria-label': 'Next Story: ' + next.title },
+        h('span', { class: 'ir-libnext-lab' }, 'Next Story'),
+        h('span', { class: 'ir-libnext-title' }, next.title));
+      nb.addEventListener('click', function () {
+        if (IR.Snd) IR.Snd.stop();
+        try { window.scrollTo(0, 0); } catch (e) { /* no scroll */ }
+        if (location.hash !== next.href) location.hash = next.href;
+        else if (o.again) o.again();
+      });
+      acts.append(nb);
+    }
+    const row = h('div', { class: 'ir-libend-row' });
+    const again = h('button', { class: 'btn ir-libagain', type: 'button' }, 'Read Again');
+    again.addEventListener('click', function () { if (IR.Snd) IR.Snd.stop(); if (o.again) o.again(); });
+    const back = h('button', { class: 'btn ir-libstories', type: 'button' }, 'Back to Story Books');
+    back.addEventListener('click', function () { leave(lib); });
+    row.append(again, back);
+    acts.append(row);
+    const book = view.stage.querySelector('.u11t-book') || view.stage;
+    book.classList.add('ir-libend-book');
+    book.append(acts);
+    /* Keep the new buttons above the bottom bar: shrink the picture until they fit. */
+    const fitEnd = function () {
+      const img = book.querySelector('.u11t-scene');
+      if (!img || !book.clientHeight) return;
+      img.style.maxHeight = '';
+      let guard = 0;
+      while (book.scrollHeight > book.clientHeight + 1 && img.offsetHeight > 56 && guard++ < 40) {
+        img.style.maxHeight = Math.max(56, img.offsetHeight - 14) + 'px';
+      }
+    };
+    fitEnd();
+    const pic = book.querySelector('.u11t-scene');
+    if (pic && !pic.complete) pic.addEventListener('load', fitEnd, { once: true });
+    setTimeout(fitEnd, 60);
+    setTimeout(fitEnd, 400);
+    if (!view.stage._irLibEndResize) {
+      view.stage._irLibEndResize = true;
+      window.addEventListener('resize', function () { if (book.isConnected) fitEnd(); });
+    }
+    IR.storyLibraryTopBack(view.screen, o.unit);
+    if (view.setForward) view.setForward(next ? 'Next story' : 'Next');
+    if (!next && view.screen) {
+      const fwd = view.screen.querySelector('.ir-forward');
+      if (fwd) fwd.style.display = 'none';
+    }
+  };
+
   IR.storyLabel = function (o) {
     o = o || {};
     if (!o.lastPage || o.more || o.chain === false) return 'Next';

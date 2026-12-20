@@ -4663,3 +4663,30 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 .tmtools{align-items:center}
 .tmtools .tmjumpbox{margin:0;flex:1 1 auto}
 .tmtools .tmjumpbox[open]{flex-basis:100%}
+
+/* Dec 20 2026: Story Books end card. Next Story, Read Again, Back to Story Books. */
+.ir-libend-book{overflow:hidden}
+.ir-libend{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:.4rem auto .2rem;font-family:Andika,sans-serif;max-width:100%}
+.ir-libend .btn{font-family:Andika,sans-serif;font-weight:700;border-radius:1rem;cursor:pointer}
+.ir-libend .ir-libnext{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;min-height:3.6rem;padding:.45rem 1.6rem;border:3px solid #B5510D;background:#F28C00;color:#fff;box-shadow:0 4px 0 #B5510D;max-width:min(92vw,34rem)}
+.ir-libend .ir-libnext-lab{font-size:1.45rem;line-height:1.15}
+.ir-libend .ir-libnext-lab::after{content:' \2192'}
+.ir-libend .ir-libnext-title{font-size:1.1rem;line-height:1.2;font-weight:700;opacity:.96}
+.ir-libend .ir-libnext:focus-visible,.ir-libend .btn:focus-visible{outline:4px solid #1FA6A6;outline-offset:3px}
+.ir-libend-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.ir-libend-row .btn{min-height:2.8rem;padding:.35rem 1.2rem;font-size:1.15rem;border:2px solid #2B2546;background:#fff;color:#2B2546;box-shadow:0 3px 0 #cfc6b4}
+@media (max-width:480px){
+  .ir-libend{gap:.45rem;margin-top:.25rem}
+  .ir-libend .ir-libnext{min-height:3.2rem;padding:.35rem 1.1rem}
+  .ir-libend .ir-libnext-lab{font-size:1.3rem}
+  .ir-libend .ir-libnext-title{font-size:1rem}
+  .ir-libend-row .btn{min-height:2.6rem;font-size:1.05rem;padding:.3rem .9rem}
+}
+@media (max-height:480px){
+  .ir-libend{gap:.3rem;margin:.15rem auto 0}
+  .ir-libend .ir-libnext{min-height:2.7rem;padding:.25rem 1.1rem}
+  .ir-libend .ir-libnext-lab{font-size:1.2rem}
+  .ir-libend .ir-libnext-title{font-size:.95rem}
+  .ir-libend-row .btn{min-height:2.3rem;font-size:1rem;padding:.2rem .8rem}
+  .ir-libend-book .u11t-line{margin-top:.1rem;margin-bottom:.1rem}
+}
