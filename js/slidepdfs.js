@@ -350,7 +350,7 @@
         'Slideshow': ['Slideshow', 'Teach this lesson on the screen'],
         'Teacher Guide': ['Teacher Guide', 'The lesson plan and tips for each slide'],
         'Independent Practice': ['Worksheets', 'Pages your child does on their own'],
-        'Assessments': ['Tests and Tracker', 'Pretest, midpoint check, and end check'],
+        'Assessments': ['Tests and Tracker', 'Pretest and end check'],
         'Teacher Notes': ['Teacher Notes', 'Notes for teaching this lesson'],
         'Word List': ['Word List', 'Words to practice']
       };

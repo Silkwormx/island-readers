@@ -10,7 +10,7 @@ plus the slide folder (materials/unitN/slides/u<NM>/manifest.json) the in-app sl
 import glob, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = [('slides', 'Slideshow', r'_Slides\.pdf$'), ('guide', 'Teacher Guide (lesson plan and slide tips)', r'_Teacher_Guide\.pdf$'),
-         ('practice', 'Worksheets (3 days)', r'_Independent_Practice\.pdf$'), ('tests', 'Assessments: pretest, midpoint, end of unit', r'_Assessments\.pdf$')]
+         ('practice', 'Worksheets (3 days)', r'_Independent_Practice\.pdf$'), ('tests', 'Assessments: pretest and end of unit', r'_Assessments\.pdf$')]
 KEY_FIX = {'u52': 'u53'}   # Lesson 5.2 keeps the app key u53 (its audio and saved stars use it)
 def main():
     lessons = {}

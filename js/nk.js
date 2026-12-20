@@ -84,7 +84,7 @@
         files: [
           { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.2_Teacher_Guide.pdf' },
           { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.2_Independent_Practice.pdf' },
-          { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
+          { title: 'Tests: pretest and end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
         ]
       })),
       IR.modeBar({
@@ -113,7 +113,7 @@
         files: [
           { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.2_Teacher_Guide.pdf' },
           { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.2_Independent_Practice.pdf' },
-          { title: 'Tests: pretest, midpoint, end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
+          { title: 'Tests: pretest and end of unit', href: 'materials/unit4/Lesson4.2_Assessments.pdf' }
         ]
       })));
   }

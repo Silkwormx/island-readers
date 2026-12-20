@@ -45,6 +45,14 @@ class Checker:
         if re.search('[\u2013\u2014]', t): self.bad.append('%s: dash in "%s"' % (where, t))
         return t
 
+def story_pics(st):
+    """Every story thumbnail, in story order (one per different picture), for Practice Day 3."""
+    out, seen = [], set()
+    for i, pg in enumerate(st):
+        if pg['img'] in seen: continue
+        seen.add(pg['img']); out.append('story%d' % (i + 1))
+    return out
+
 def setup(key):
     L = bkd.lesson_obj(key); LD = L['LD']
     P = {}
@@ -168,7 +176,7 @@ def make_kit(key):
         [dict(type='which', dir=LD['whichLabel'].replace('Tap the', 'Find the').replace('Listen to the end.', 'Look at the end.') + ' Circle it.', example=whichs[0], items=whichs[1:3]),
          dict(type='pick', dir='Circle the sentence that matches the picture.', example=('story%d' % (sh[0] + 1), stext[sh[0]], stext[sh[1]]), items=[('story%d' % (sh[2] + 1), stext[sh[2]], stext[sh[3]])])]]),
       dict(day=3, focus=CF['learn'][2], pages=[
-        [dict(type='read', dir='Read the story two times.', title=LD['storyTitle'], pics=['story1', 'story6'], text=stext)],
+        [dict(type='read', dir='Read the story two times.', title=LD['storyTitle'], pics=story_pics(st), text=stext)],
         [dict(type='yesno', dir='Read it. Circle yes or no.', about=LD['storyTitle'], example=(stext[0], 'yes'), items=[(stext[2], 'yes'), (others[0], 'no')]),
          dict(type='spell2', dir='Say the picture word. Write it.', example=pw[4 % len(pw)], items=[cyc(pw, 5), cyc(pw, 6)])]]),
     ]
