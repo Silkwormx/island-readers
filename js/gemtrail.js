@@ -426,7 +426,19 @@
     u123: { src: 'img/trail/u123-night.webp', phone: 'img/trail/u123-night-phone.webp', trail: 'u123night' },
     u132: { src: 'img/trail/u132-moonrise.webp', phone: 'img/trail/u132-moonrise-phone.webp', trail: 'u132moonrise' },
     u133: { src: 'img/trail/u133-night.webp', phone: 'img/trail/u133-night-phone.webp', trail: 'u133night' },
-    u142: { src: 'img/trail/u142-twilight.webp', phone: 'img/trail/u142-twilight-phone.webp', trail: 'u142twilight' }
+    u142: { src: 'img/trail/u142-twilight.webp', phone: 'img/trail/u142-twilight-phone.webp', trail: 'u142twilight' },
+  /* Units 15 to 18 later-lesson trails: each unit's island from a new spot, later in the day.
+     Unit 15 Lessons 15.2 and 15.3 move from warm afternoon to sunset by the playground slide hill.
+     Unit 16 Lessons 16.2 and 16.3 move from golden afternoon to starry dusk below the zigzag mountain.
+     Unit 17 Lesson 17.2 is a lantern-lit twilight by the turquoise wave arch (Lesson 17.1 is sunset).
+     Unit 18 Lesson 18.2 is a lantern-lit twilight by the turquoise wave hook (Lesson 18.1 is sunset).
+     Lessons 15.1, 16.1, 17.1, and 18.1 keep their original trail art untouched. */
+    u152: { src: 'img/trail/u152-afternoon.webp', phone: 'img/trail/u152-afternoon-phone.webp', trail: 'u152afternoon' },
+    u153: { src: 'img/trail/u153-sunset.webp', phone: 'img/trail/u153-sunset-phone.webp', trail: 'u153sunset' },
+    u162: { src: 'img/trail/u162-afternoon.webp', phone: 'img/trail/u162-afternoon-phone.webp', trail: 'u162afternoon' },
+    u163: { src: 'img/trail/u163-dusk.webp', phone: 'img/trail/u163-dusk-phone.webp', trail: 'u163dusk' },
+    u172: { src: 'img/trail/u172-twilight.webp', phone: 'img/trail/u172-twilight-phone.webp', trail: 'u172twilight' },
+    u182: { src: 'img/trail/u182-twilight.webp', phone: 'img/trail/u182-twilight-phone.webp', trail: 'u182twilight' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1403,7 +1415,20 @@
     u133night: { label: 'starry night shore path: firefly-lit bends past the banyan and the boat to the teal bell', phone: [[52,93],[45,75],[20,65],[15,57],[42,52],[50,47],[17,41],[30,35],[43,31],[28,25]],
       wide: [[49,93],[33,82],[17,84],[40,73],[59,71],[28,58],[7,56],[43,46],[14,36],[29.5,16]] },
     u142twilight: { label: 'lantern-lit twilight daisy hill path: sweeping bends past the banyan and lighthouse to the orange bell', phone: [[52,93],[47,80],[30,68],[52,60],[75,55],[50,48],[30,43],[62,37],[46,34],[52,24]],
-      wide: [[56,94],[40,82],[24,76],[50,69],[76,68],[45,60],[36,50],[66,45],[55,32],[52,17]] }
+      wide: [[56,94],[40,82],[24,76],[50,69],[76,68],[45,60],[36,50],[66,45],[55,32],[52,17]] },
+    /* Units 15 to 18 later-lesson trails: wide sweeping S-curves along the painted paths to wooden bell hangers. */
+    u152afternoon: { label: 'afternoon playground hill path: sweeping bends past the slide hill and pond to the yellow bell', phone: [[56,93],[61,81],[52,69],[42,58],[38,50],[23,41],[30,34],[42,31.5],[56,29],[53.5,18.5]],
+      wide: [[64,93],[58,77],[45,66],[30,54],[22,46],[38,39],[53,36],[58,28],[63,22],[57.5,14]] },
+    u153sunset: { label: 'sunset playground hill path: lantern-lit bends past the slide hill and pond to the yellow bell', phone: [[48,93],[56,79],[67,66],[79,55],[68,45],[48,43],[24,43],[40,36],[72,33],[63.5,20]],
+      wide: [[72,94],[64,80],[48,76],[28,60],[17,52],[35,45],[55,45],[70,37],[64,30],[65,16.5]] },
+    u162afternoon: { label: 'golden afternoon ridge path: sweeping bends below the zigzag mountain to the green bell', phone: [[62,93],[58,79],[50,67],[37,56],[29,47],[44,42],[61,40],[73,34],[59.5,32.5],[65,19]],
+      wide: [[51,94],[55,80],[50,68],[42,60],[60,53],[67,46],[57,37],[70,29],[62.5,28.8],[64,15]] },
+    u163dusk: { label: 'starry dusk ridge path: lantern-lit bends below the zigzag mountain to the green bell', phone: [[50,93],[44,79],[31,67],[20,55],[30,47],[52,44],[68,39],[48,33],[31,29],[32,17]],
+      wide: [[40,93],[60,81],[72,72],[45,64],[20,59],[17,50],[45,45],[30,35],[41,25],[34.5,13]] },
+    u172twilight: { label: 'lantern-lit twilight beach path: sweeping bends past the turquoise wave arch to the light-blue bell', phone: [[55,93],[52,80],[38,69],[62,60],[76,52],[56,47],[35,41],[50,38],[67,38],[60,27]],
+      wide: [[40,94],[60,82],[78,73],[62,65],[45,55],[65,50],[78,46],[62,39],[72,32],[63.5,16.5]] },
+    u182twilight: { label: 'lantern-lit twilight cove path: sweeping bends past the turquoise wave hook to the dark-blue bell', phone: [[57,93],[50,80],[35,69],[50,61],[68,54],[50,49],[27,45],[24,37],[39.5,34.8],[35.5,22.5]],
+      wide: [[45,94],[30,81],[45,74],[65,66],[50,60],[32,52],[37,43],[50,39],[38,29],[37,15.5]] }
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
