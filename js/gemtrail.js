@@ -1570,6 +1570,20 @@
     put(samples[0]);
     requestAnimationFrame(frame);
   }
+  /* IR-113: Kokoro voice clips for the trail map prompts, and the bell-chime celebrations. */
+  const FIRST_STOP_CLIP = 'audio/gt_tap_the_first_stop_on_the_trail.mp3';
+  const RING_BELL_CLIP = 'audio/gt_ring_the_bell_kokoro.mp3';
+  const RING_GONG_CLIP = 'audio/gt_ring_the_gong_kokoro.mp3';
+  const LESSON_FANFARE = 'audio/sfx_lesson_fanfare.mp3';
+  const UNIT_FLOURISH = 'audio/sfx_unit_flourish.mp3';
+  function mapSaidThisVisit(L, tag) { try { return sessionStorage.getItem('ir_gt_' + L.key + '_mapsaid') === tag; } catch (e) { return false; } }
+  function markMapSaid(L, tag) { try { sessionStorage.setItem('ir_gt_' + L.key + '_mapsaid', tag); } catch (e) { /* ignore */ } }
+  /* A unit is complete when every lesson trail in it has its finish bell gold gem. */
+  function unitAllRung(L) {
+    const ls = lessonsIn(L.unit);
+    return ls.length > 0 && ls.every((x) => hasStop(x, gemsOf(x), BELL_GEM));
+  }
+
   function map(app, L) {
     let T = themeOf(L);
     const gems = gemsOf(L);
@@ -1651,9 +1665,25 @@
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr, null, T);
-    const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
+    /* IR-113 trail voice: a fresh trail (no stops done yet) says "Tap the first stop on the trail." once per visit.
+       While stops are in progress (1 to 8 gems) the map stays quiet, so the glowing next stop guides the child.
+       When all 9 stops are done and the finish bell is not rung yet, it says "Ring the bell!" once per visit.
+       After the bell is won the map is quiet. */
+    const stopsDone = (() => { let n = 0; for (let i = 0; i < stopCount(L); i++) if (hasStop(L, gems, i)) n++; return n; })();
+    const bellWon = hasStop(L, gems, BELL_GEM);
+    let mapLine = null;
+    if (stopsDone === 0 && here < STOPS.length) mapLine = 'first';
+    else if (here >= STOPS.length && !bellWon) mapLine = 'ring';
+    const say = () => {
+      if (mapLine === 'first') return Snd.play(FIRST_STOP_CLIP);
+      if (mapLine === 'ring') return Snd.play(bellOne(T) === 'gong' ? RING_GONG_CLIP : RING_BELL_CLIP);
+      return Promise.resolve(false);
+    };
     view.setReplay(say);
-    setTimeout(() => { if (view.scr.ok()) say(); }, from != null ? 1500 : 300);
+    if (mapLine && !mapSaidThisVisit(L, mapLine)) {
+      markMapSaid(L, mapLine);
+      setTimeout(() => { if (view.scr.ok()) say(); }, from != null ? 1500 : 300);
+    }
   }
 
   /* ---------- rounds: one tap per item, missed items come back ---------- */
@@ -4303,7 +4333,13 @@
             if (cheerBg.parentNode) cheerBg.parentNode.classList.add('is-allrung');
             bells.classList.add('gt-allrung');
             confetti(view.screen, T);
-            Snd.seq([JINGLE, SFX.ding], 180).then(() => sayText(endLine));
+            /* Cheerful bell-chime melody after the finish line is read; a longer flourish when the whole unit is done.
+               Plays through Snd, so the sound setting and leaving the screen both stop it. Never blocks navigation. */
+            const wholeUnit = unitAllRung(L);
+            Snd.seq([JINGLE, SFX.ding], 180).then(() => sayText(endLine)).then((ok) => {
+              if (ok === false || !view.scr.ok()) return null;
+              return Snd.seq(wholeUnit ? [LESSON_FANFARE, UNIT_FLOURISH] : [LESSON_FANFARE], 120);
+            });
             view.glowNext();
           }, 900);
         }
