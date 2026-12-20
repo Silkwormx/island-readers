@@ -26,6 +26,12 @@
    "lessons": [
     {
      "key": "u201",
+     "sentencePics": {
+      "Zip and Frill had a hopping contest.": "img/u201_p01.webp",
+      "Frill was clapping and grinning.": "img/u201_p03.webp",
+      "Hop to the biggest stone.": "img/u201_p04.webp",
+      "Now Zip is sitting in the sun.": "img/u201_p06.webp"
+     },
      "n": "20.1",
      "unit": 20,
      "name": "Double the last letter",
@@ -629,6 +635,12 @@
     },
     {
      "key": "u202",
+     "sentencePics": {
+      "Frill was baking a cake.": "img/u202_p01.webp",
+      "Zip came riding by.": "img/u202_p03.webp",
+      "He was smiling and waving.": "img/u202_p03.webp",
+      "The cake went sliding.": "img/u202_p05.webp"
+     },
      "n": "20.2",
      "unit": 20,
      "name": "Drop the e",
@@ -1214,6 +1226,12 @@
     },
     {
      "key": "u203",
+     "sentencePics": {
+      "Two puppies ran to the dock.": "img/u203_p01.webp",
+      "Frill carried the berries.": "img/sentpics/u203_berries.webp",
+      "They are the happiest puppies.": "img/u203_p04.webp",
+      "Zip got muddier than the puppies.": "img/u203_p05.webp"
+     },
      "n": "20.3",
      "unit": 20,
      "name": "Change y to i",

@@ -28,6 +28,12 @@
    "lessons": [
     {
      "key": "u211",
+     "sentencePics": {
+      "Zip unzipped his satchel.": "img/u211_p01.webp",
+      "The snack had disappeared!": "img/u211_p02.webp",
+      "A crab unwrapped the snack.": "img/u211_p05.webp",
+      "Now Zip can unlock his snack box.": "img/u211_p06.webp"
+     },
      "n": "21.1",
      "unit": 21,
      "name": "un- and dis-",
@@ -619,6 +625,11 @@
     },
     {
      "key": "u212",
+     "sentencePics": {
+      "We will rebuild it, said Frill.": "img/u212_p03.webp",
+      "They refilled the buckets.": "img/u212_p04.webp",
+      "Zip repainted the flags.": "img/u212_p04.webp"
+     },
      "n": "21.2",
      "unit": 21,
      "name": "re- and pre-",

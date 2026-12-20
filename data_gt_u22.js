@@ -28,6 +28,12 @@
    "lessons": [
     {
      "key": "u221",
+     "sentencePics": {
+      "Frill set up a potion station.": "img/u221_p01.webp",
+      "Try the motion potion!": "img/u221_p02.webp",
+      "Frill has a lotion.": "img/sentpics/u221_lotion.webp",
+      "He spun in every direction.": "img/u221_p04.webp"
+     },
      "n": "22.1",
      "unit": 22,
      "name": "-tion",
@@ -607,6 +613,12 @@
     },
     {
      "key": "u222",
+     "sentencePics": {
+      "Zip wanted a picture of a sea creature.": "img/u222_p01.webp",
+      "He set off on an adventure.": "img/u222_p02.webp",
+      "Frill had a mixture of fruit and nuts.": "img/u222_p04.webp",
+      "Zip got his picture after all.": "img/u222_p06.webp"
+     },
      "n": "22.2",
      "unit": 22,
      "name": "-ture",
@@ -1216,6 +1228,12 @@
     },
     {
      "key": "u223",
+     "sentencePics": {
+      "Zip and Frill found band equipment.": "img/u223_p01.webp",
+      "It was in the basement.": "img/u223_p01.webp",
+      "The house shook with excitement.": "img/u223_p03.webp",
+      "The crabs dance on the pavement.": "img/u223_p06.webp"
+     },
      "n": "22.3",
      "unit": 22,
      "name": "-ment",

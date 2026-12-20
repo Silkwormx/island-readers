@@ -1366,7 +1366,8 @@
         render(item, status, hit) {
           /* The picture stays hidden (a ? card) until the right word is tapped. */
           const pn = picNode(item.pic, 'u11t-pic u11t-bigpic');
-          const frame = pn ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, pn) : null;
+          /* IR-97: show the sentence picture from the start, like the other lessons' Read and choose. */
+          const frame = pn ? h('div', { class: 'gt-fillframe' }, pn) : null;
           const row = choiceRow(item.choices, (w, b) => {
             if (w === item.answer && frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
             hit(w === item.answer, b);
