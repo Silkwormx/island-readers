@@ -125,11 +125,40 @@
 .gt-end{width:auto;padding:0}
 .gt-end > img{width:3.6rem;height:auto;display:block;transform-origin:50% 6%;filter:drop-shadow(0 3px 2px rgba(43,37,64,.35))}
 .gt-end.is-locked > img{opacity:.8;filter:saturate(.7) drop-shadow(0 3px 2px rgba(43,37,64,.3))}
-.gt-end.is-open > img{animation:gt-ring 2.4s ease-in-out infinite}
-.gt-endgem{position:absolute;left:78%;top:62%;width:1.55rem;height:1.55rem;pointer-events:none;z-index:2;box-shadow:0 2px 0 rgba(43,37,64,.25)}
+.gt-end{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gt-end.is-locked{cursor:not-allowed}
+/* Finish bell: no empty white gem-slot dot beside it. The gold gem badge only shows once the bell is won. */
+.gt-endgem{position:absolute;left:78%;top:62%;pointer-events:none;z-index:2}
+.gt-endgem:not(.got){display:none}
 .gt-endgem.got{width:1.9rem;height:1.9rem;border:0;background:transparent;box-shadow:none}
 .gt-endgem.got img{width:1.9rem;height:1.9rem;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(43,37,64,.4))}
-.gt-end.is-locked .gt-endgem{opacity:.75;filter:saturate(.7)}
+/* Ready to ring (.is-open, not yet won): the bell itself is the button, with a soft warm glow halo
+   and a gentle pendulum sway from the top ring where it hangs on the post. */
+.gt-end.is-open:not(.is-won)::before{content:'';position:absolute;left:50%;top:54%;width:150%;height:118%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,rgba(255,236,160,.9) 0%,rgba(255,206,96,.62) 45%,rgba(255,184,70,0) 100%)}
+.gt-end.is-open:not(.is-won) > img{transform-origin:50% 4%;animation:gt-bell-ready 3.2s ease-in-out infinite;
+  filter:drop-shadow(0 0 6px rgba(255,240,180,1)) drop-shadow(0 0 14px rgba(255,200,84,.85)) drop-shadow(0 3px 2px rgba(43,37,64,.35));
+  transition:filter .15s ease}
+@keyframes gt-bell-ready{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* Hover and press feedback so the bell unmistakably feels like a button. */
+@media (hover:hover){
+  .gt-end.is-open:hover > img{filter:drop-shadow(0 0 7px rgba(255,240,180,1)) drop-shadow(0 0 16px rgba(255,196,80,.9)) drop-shadow(0 3px 2px rgba(43,37,64,.35));scale:1.06}
+  .gt-end.is-open:not(.is-won):hover::before{background:radial-gradient(closest-side,rgba(255,232,150,.92) 0%,rgba(255,200,90,.58) 50%,rgba(255,184,70,0) 100%)}
+}
+.gt-end.is-open:active > img{scale:.93;translate:0 2px}
+.gt-end.is-open:focus-visible{outline:4px solid #1F6FEB;outline-offset:4px;border-radius:1rem}
+/* Won: the bell rests, looking earned, with the gold gem badge tucked at its lower corner. */
+.gt-end.is-won > img{animation:none;filter:drop-shadow(0 0 4px rgba(255,222,130,.7)) drop-shadow(0 3px 2px rgba(43,37,64,.35))}
+/* Unit 21's clickable bell marker is invisible over the painted arch bells, so it gets no halo. */
+.gt-u21 .gt-end.is-open::before{display:none}
+.gt-u21 .gt-end.is-open > img,.gt-u21 .gt-end.is-won > img{filter:none}
+/* Calm motion: keep the soft glow, stop the sway. */
+body.calm .gt-end.is-open > img{animation:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .gt-end.is-open > img{animation:none!important;transform:none!important}
+  .gt-end.is-open > img{transition:none}
+}
 @media (max-width: 430px){
   .gt-pouch{gap:.16rem;padding:.12rem .3rem}
   .gt-pouch .u11t-gemslot{width:1.05rem;height:1.05rem}

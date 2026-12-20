@@ -1628,8 +1628,10 @@
     const endP = list[STOPS.length];
     const endWon = hasStop(L, gems, BELL_GEM);
     const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L) && !endWon;
-    const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
-      endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
+    /* The gold gem badge by the bell only appears once the bell is won. Before that the bell itself is the button
+       (soft glow and gentle sway), with no empty white gem-slot circle beside it. */
+    const endGem = endWon ? h('span', { class: 'u11t-gemslot gt-endgem got', 'aria-hidden': 'true' },
+      h('img', { src: GEMS[BELL_GEM][1], alt: '' })) : null;
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',

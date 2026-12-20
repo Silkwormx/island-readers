@@ -712,7 +712,7 @@
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
       'aria-label': endLocked ? 'Bells. Locked until the gems are in.' : (endWon ? 'Gold gem earned. Bells' : 'Bells. Earn a gold gem.')
     }, h('span', { class: 'u11t-stop-face' }, endLocked ? h('span', { class: 'u11t-lock', html: SVG.lock }) : h('img', { src: 'img/bell_lit.png', alt: '' })),
-      h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : '') }, endWon ? h('img', { src: 'img/gem_10_gold.webp', alt: '' }) : null));
+      endWon ? h('span', { class: 'u11t-gemslot gt-endgem got' }, h('img', { src: 'img/gem_10_gold.webp', alt: '' })) : null);
     if (!endLocked) end.addEventListener('click', () => { location.hash = '#/u1/u11/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
