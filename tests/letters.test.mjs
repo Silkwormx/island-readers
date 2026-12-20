@@ -116,7 +116,7 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   const homeEnd = screens.indexOf('function gemScreen()');
   const home = screens.slice(homeStart, homeEnd);
   assert.equal(home.includes("tab('#/foundation'"), false);
-  assert.ok(home.indexOf('Where to Start') < home.indexOf("tab('#/find'"));
+  assert.ok(home.indexOf('My Progress') < home.indexOf("tab('#/find'"));
   assert.ok(home.indexOf('Heart Words') < home.indexOf("short: 'Word Games'"));
   assert.ok(home.indexOf("short: 'Word Games'") < home.indexOf("tab('#/find'"));
   assert.ok(home.indexOf("'Foundations'") < home.indexOf('for (let n = 1; n <= 22; n++)'));

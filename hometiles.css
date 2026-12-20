@@ -573,3 +573,107 @@
   .screen.skyhome .home-corner > .grownwrap,
   .screen.skyhome.ledges .mwrap > .hbanner .home-corner > .grownwrap{width:4.3rem!important;min-width:4.3rem!important;max-width:4.3rem!important}
 }
+
+/* IR-100 v3: two grown-up dropdowns on the home screen, Slideshows and Printables, and Settings. */
+.screen.skyhome .home-corner{grid-template-columns:4.55rem 5.6rem 4.55rem}
+.screen.skyhome .home-corner > .homedrop-btn{
+  box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;
+  width:100%;min-width:0;height:3.9rem;
+  padding:.18rem .12rem .14rem;margin:0;
+  border:3px solid #7A5430;border-radius:.8rem;
+  background:#FFF8E7;color:#2B2540;box-shadow:0 3px 0 #7A5430;
+  font:700 .7rem/1.05 Andika,sans-serif;text-align:center;cursor:pointer;
+}
+.screen.skyhome .home-corner > .homedrop-btn .ico{order:-1;width:1rem;height:1rem;flex:none;display:block}
+.screen.skyhome .home-corner > .homedrop-btn .ico svg{width:100%;height:100%;display:block}
+.screen.skyhome .home-corner > .homedrop-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5430}
+.screen.skyhome .home-corner > .homedrop-btn:focus-visible{outline:3px solid #0E7C7C;outline-offset:2px}
+.screen.skyhome .home-corner > .homedrop-btn[aria-expanded="true"]{border-color:#0E7C7C;background:#DFF6F3}
+.homedrop-lab{display:block}
+
+.homedrop-panel{
+  position:fixed;right:.6rem;z-index:80;box-sizing:border-box;
+  width:min(620px,calc(100vw - 1.2rem));
+  overflow:auto;overscroll-behavior:contain;
+  padding:.9rem 1rem 1rem;
+  background:#FFF9EC;border:2px solid #E3D3AE;border-radius:1.1rem;
+  box-shadow:0 14px 34px rgba(43,37,64,.22);
+  font-family:Andika,sans-serif;color:#2B2540;
+}
+.homedrop-panel[hidden]{display:none}
+.homedrop-settings-panel{width:min(340px,calc(100vw - 1.2rem))}
+.homedrop-title{margin:0 0 .6rem;font:700 1.35rem/1.2 Andika,sans-serif;color:#2B2540}
+.homedrop-start{
+  display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;margin:0 0 .8rem;min-height:56px;box-sizing:border-box;
+  border:1.5px solid #2F6B5E;border-radius:.9rem;background:#2F6B5E;color:#FFFDF8;text-decoration:none;
+}
+.homedrop-starttext{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.homedrop-starttext b{font:700 1.1rem/1.25 Andika,sans-serif}
+.homedrop-starttext small{font:400 .92rem/1.3 Andika,sans-serif;color:#E6F2ED}
+.homedrop-go{flex:none;font-size:1.6rem;line-height:1;color:#FFFDF8;opacity:.85}
+.homedrop-units{display:flex;flex-direction:column;gap:.45rem}
+.homedrop-unit{border:1.5px solid #E6D9BA;border-radius:.85rem;background:#FFFDF8;overflow:hidden}
+.homedrop-unit > .tmsechead{display:flex;align-items:center;gap:.6rem;list-style:none;cursor:pointer;padding:.6rem .9rem;min-height:48px;box-sizing:border-box}
+.homedrop-unit > .tmsechead::-webkit-details-marker{display:none}
+.homedrop-unit > .tmsechead:hover,.homedrop-unit > .tmsechead:focus-visible{background:#FBF3DF}
+.homedrop-unit .tmsecname{display:flex;align-items:baseline;gap:.55rem;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.homedrop-unit .tmsecname b{font:700 1.15rem/1.2 Andika,sans-serif;color:#2B2540}
+.homedrop-unit .tmsectitle{font:400 .98rem/1.25 Andika,sans-serif;color:#5C5648}
+.homedrop-unit .tmseccount{flex:none;font:400 .88rem/1.2 Andika,sans-serif;color:#7A705E}
+.homedrop-unit .tmsecchev{flex:none;width:.6rem;height:.6rem;margin:0 .2rem .25rem;border-right:2.5px solid #2F6B5E;border-bottom:2.5px solid #2F6B5E;transform:rotate(45deg);transition:transform .15s}
+.homedrop-unit[open] > .tmsechead .tmsecchev{transform:rotate(-135deg);margin-bottom:-.2rem}
+.homedrop-unitbody{padding:.1rem .9rem .7rem;border-top:1px solid #EFE5CC}
+.homedrop-unitbody .tmnone{margin:.6rem .2rem;color:#7A705E}
+
+.homedrop-settings-panel .gulinks{display:flex;flex-direction:column;align-items:stretch;gap:.1rem}
+.homedrop-settings-panel .gulink{background:none;border:0;box-shadow:none;padding:.5rem .2rem;min-height:44px;text-align:left;font:400 1.02rem/1.3 Andika,sans-serif;color:#2F6B5E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.homedrop-settings-panel .gulink.guwarn{color:#9A4A3A}
+.homedrop-settings-panel .gucheck{margin:.5rem 0 0;padding:.4rem .2rem 0;border-top:1px solid #EADFC4}
+.homedrop-reset{margin-top:.5rem;padding-top:.3rem;border-top:1px solid #EADFC4}
+
+@media (max-width:700px){
+  /* The Jump to unit button keeps its 3.45rem phone width, so its column matches it and never overlaps Slideshows and Printables. */
+  .screen.skyhome .home-corner{grid-template-columns:3.45rem 3.9rem 2.9rem;gap:.28rem}
+  .screen.skyhome .home-corner > .homejump-btn{width:100%!important;min-width:0!important;max-width:100%!important}
+  .screen.skyhome .mwrap > .hbanner h1,
+  .screen.skyhome.ledges .mwrap > .hbanner h1{font-size:1.32rem!important;letter-spacing:0}
+  .screen.skyhome .home-corner > .homedrop-btn{
+    height:3.25rem;padding:.1rem .08rem .08rem;font-size:.56rem;
+    border-width:2.5px;border-radius:.7rem;
+  }
+  .screen.skyhome .home-corner > .homedrop-btn .ico{width:.85rem;height:.85rem}
+  .homedrop-panel{left:.5rem;right:.5rem;width:auto;padding:.8rem .7rem .9rem;border-radius:1rem}
+  .homedrop-title{font-size:1.2rem}
+  .homedrop-unit > .tmsechead{padding:.55rem .7rem}
+  .homedrop-unit .tmsecname b{font-size:1.08rem}
+  .homedrop-unitbody{padding:.1rem .55rem .6rem}
+}
+
+/* Phone: keep lesson buttons on one line inside the home dropdown. */
+@media (max-width:700px){
+  .homedrop-unitbody .ul-tmcalm .ul-tmbtn{overflow-wrap:normal;word-break:normal;font-size:.84rem;padding:.3rem .1rem}
+  .homedrop-unitbody .ul-tmlesson{gap:.4rem}
+}
+
+/* IR-100 v3: sticky header with a clear Close button on the home dropdowns. */
+.homedrop-panel{padding-top:0}
+.homedrop-head{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  margin:0 -1rem .7rem;padding:.7rem 1rem .55rem;background:#FFF9EC;border-bottom:1px solid #EFE5CC;border-radius:1.1rem 1.1rem 0 0;
+}
+.homedrop-head .homedrop-title{margin:0}
+.homedrop-x{
+  flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;
+  border:2px solid #D8CBAA;border-radius:50%;background:#FFFDF8;color:#2B2540;cursor:pointer;box-shadow:none;
+}
+.homedrop-x .ico{width:1.25rem;height:1.25rem;display:block}
+.homedrop-x .ico svg{width:100%;height:100%;display:block}
+.homedrop-x:hover,.homedrop-x:focus-visible{border-color:#2F6B5E;outline:none}
+@media (max-width:800px){
+  .homedrop-panel{
+    top:calc(72px + env(safe-area-inset-top, 0px))!important;
+    max-height:calc(100dvh - 88px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))!important;
+  }
+  .homedrop-head{margin-left:-.7rem;margin-right:-.7rem;padding-left:.7rem;padding-right:.7rem}
+}

@@ -78,11 +78,11 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(screens.includes("'Continue'"));
   assert.ok(screens.includes("sub: 'Pick up where you left off'"));
   assert.equal(screens.includes('Find your first bell'), false);
-  assert.ok(screens.includes('Where to Start. Opens the trail map and the placement test.'));
+  assert.ok(screens.includes('My Progress. Opens the trail map of your bells.'));
   assert.ok(screens.includes('function openTrailMap'));
   assert.ok(screens.includes("'Search', TILE.search"));
-  assert.ok(screens.includes("'Materials and Settings'"));
-  assert.ok(screens.includes('Take the Placement Test'));
+  assert.ok(screens.includes("'Slideshows and Printables'"));
+  assert.equal(screens.includes('Take the Placement Test'), false);
   assert.ok(screens.includes('img/units/tile'));
   assert.ok(screens.includes('img/trail/trail_map.webp'));
   assert.ok(screens.includes('Golden Bell'));
