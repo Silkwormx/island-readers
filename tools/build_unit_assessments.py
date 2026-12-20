@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Unit-level Assessment Packs for Units 1 to 10 (5 pages each, 10/10/10 = 30 pts).
+"""Unit-level Assessment Packs for Units 1 to 22 (5 pages each, 10/10/10 = 30 pts).
 
-  python3 tools/build_unit_assessments.py           (all Units 1 to 10)
+  python3 tools/build_unit_assessments.py           (all Units 1 to 22)
+
+Units 11 to 22 data lives in tools/unit_assessments_u11_u22.py (same format).
   python3 tools/build_unit_assessments.py 1 5 10    (selected units)
 
 Writes materials/unitN/UnitN_Assessment_Pack.pdf:
@@ -633,6 +635,11 @@ UNITS = {
   },
 }
 
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from unit_assessments_u11_u22 import U as _U11_22
+UNITS.update(_U11_22)
+
 CSS = r"""
 @font-face{font-family:Andika;src:url(fonts/Andika-Regular.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Andika;src:url(fonts/Andika-Bold.woff2) format('woff2');font-weight:700}
@@ -705,6 +712,9 @@ td.l{text-align:left}
 .bands span{flex:1;text-align:center;border-radius:7px;padding:3px 4px;font-weight:700;line-height:1.2}
 .b1{background:#CDEBD3}.b2{background:#FBE9B7}.b3{background:#F6CFCF}
 """
+
+# Units 11 to 22: longer words must not push the Page 5 oral reading tables past the page edge.
+CSS_U11_FIT = '.two>div{min-width:0}.or th,.or td{padding:0 1px}.or td.kw{font-size:10px;letter-spacing:0}'
 
 def optimize_img(rel_path, cache_dir, size=300):
     src = os.path.join(ROOT, rel_path)
@@ -828,7 +838,8 @@ def build_html(u, d, cache_dir):
         p23_page('End-of-Unit Test', d['end_p3'], 4) +
         key_page()
     )
-    doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://%s/"><style>%s</style></head><body>%s</body></html>' % (ROOT, CSS, pages)
+    css = CSS if u < 11 else CSS + CSS_U11_FIT
+    doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://%s/"><style>%s</style></head><body>%s</body></html>' % (ROOT, css, pages)
     if re.search('[\u2013\u2014]', doc):
         raise ValueError(f'Unit {u}: em/en dash found in HTML!')
     return doc
