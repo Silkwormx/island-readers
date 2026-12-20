@@ -139,7 +139,7 @@ def check_layout(pg, where, last=False):
         check(max(x['t'] + x['h'] for x in r) <= L['navTop'] and min(x['l'] for x in r) >= 0 and max(x['right'] for x in r) <= L['w'], where + ': end card buttons fit above the bottom bar (%s)' % L)
 
 NAV = r"""() => { const g = sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
-  return {w: r.width, h: r.height, pad: c.paddingTop + ' ' + c.paddingRight + ' ' + c.paddingBottom + ' ' + c.paddingLeft, font: c.fontSize, border: c.borderTopWidth + ' ' + c.borderRightWidth, text: e.innerText.trim(), shown: !!e.offsetParent}; };
+  return {w: r.width, h: r.height, pad: c.paddingTop + ' ' + c.paddingRight + ' ' + c.paddingBottom + ' ' + c.paddingLeft, font: c.fontSize, border: c.borderTopWidth + ' ' + c.borderRightWidth, bg: c.backgroundColor, bc: c.borderTopColor, color: c.color, text: e.innerText.trim(), shown: !!e.offsetParent}; };
   return {back: g('.u11t-nav .ir-back'), next: g('.u11t-nav .ir-forward')}; }"""
 
 def check_nav_same(pg, where):
@@ -149,6 +149,10 @@ def check_nav_same(pg, where):
     ok = bool(b and f and b['shown'] and f['shown'] and abs(b['w'] - f['w']) < 1 and abs(b['h'] - f['h']) < 1
               and b['pad'] == f['pad'] and b['font'] == f['font'] and b['border'] == f['border'])
     check(ok, where + ': bottom bar Back and Next are the same size (%s vs %s)' % (b, f))
+    orange = bool(b and f and b['bg'] == 'rgb(242, 140, 0)' and f['bg'] == 'rgb(242, 140, 0)'
+                  and b['bc'] == 'rgb(201, 90, 16)' and f['bc'] == 'rgb(201, 90, 16)'
+                  and b['color'] == 'rgb(255, 255, 255)' and f['color'] == 'rgb(255, 255, 255)')
+    check(orange, where + ': bottom bar Back and Next use the big orange pill style (%s vs %s)' % (b, f))
 
 def auto_to_end(pg, url, where):
     """Turn Auto on, open the story, and let it turn pages by itself (questions are answered when they appear)."""

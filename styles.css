@@ -4698,19 +4698,103 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
   .ir-libend-book .u11t-line{margin-top:.1rem;margin-bottom:.1rem}
 }
 
-/* Dec 20 2026: story bottom bar. Back and Next are exactly the same size (Back used to be bigger than Next). */
+/* Dec 21 2026: unified story bottom bar across all units (Story Books + lesson trails).
+   Laid out like Pam and a fan (< Back · Repeat · Auto · Next >), with the big orange Back and Next
+   buttons from the other stories, both the exact same size on desktop and phone. */
+.u11trail[data-view="book"] .u11t-nav,
+.gtrail[data-view="book"] .u11t-nav,
+.u11trail[data-view="book-ask"] .u11t-nav,
+.gtrail[data-view="book-ask"] .u11t-nav{
+  gap:.45rem;
+  padding:.18rem .4rem calc(.32rem + env(safe-area-inset-bottom,0px))
+}
 html.ir-can-back .gtrail[data-view="book"] .u11t-nav .ir-back,
 html.ir-can-back .u11trail[data-view="book"] .u11t-nav .ir-back,
 html.ir-can-back .gtrail[data-view="book-ask"] .u11t-nav .ir-back,
 html.ir-can-back .u11trail[data-view="book-ask"] .u11t-nav .ir-back,
+.gtrail[data-view="book"] .u11t-nav .ir-back,
+.u11trail[data-view="book"] .u11t-nav .ir-back,
+.gtrail[data-view="book-ask"] .u11t-nav .ir-back,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-back,
 .gtrail[data-view="book"] .u11t-nav .ir-forward,
 .u11trail[data-view="book"] .u11t-nav .ir-forward,
 .gtrail[data-view="book-ask"] .u11t-nav .ir-forward,
-.u11trail[data-view="book-ask"] .u11t-nav .ir-forward{
-  box-sizing:border-box;height:44px;min-height:44px;width:5.6rem;min-width:5.6rem;max-width:none;
-  padding:.05rem .9rem;border-width:2px;font-size:.95rem;line-height:1
+.u11trail[data-view="book-ask"] .u11t-nav .ir-forward,
+.gtrail[data-view="book"] .u11t-nav .ir-forward.u11t-ready,
+.u11trail[data-view="book"] .u11t-nav .ir-forward.u11t-ready,
+.gtrail[data-view="book-ask"] .u11t-nav .ir-forward.u11t-ready,
+.u11trail[data-view="book-ask"] .u11t-nav .ir-forward.u11t-ready{
+  box-sizing:border-box;
+  height:48px;min-height:48px;
+  width:6.4rem;min-width:6.4rem;max-width:none;
+  padding:.1rem .95rem;
+  border:3px solid #C95A10;border-radius:999px;
+  background:#F28C00;color:#fff;
+  box-shadow:0 3px 0 #C95A10;
+  font-family:Andika,sans-serif;font-weight:700;font-size:1.08rem;line-height:1;
+  gap:.3rem
 }
+html.ir-can-back .gtrail[data-view="book"] .u11t-nav .ir-back .ico,
+html.ir-can-back .u11trail[data-view="book"] .u11t-nav .ir-back .ico,
+html.ir-can-back .gtrail[data-view="book-ask"] .u11t-nav .ir-back .ico,
+html.ir-can-back .u11trail[data-view="book-ask"] .u11t-nav .ir-back .ico,
 .gtrail[data-view="book"] .u11t-nav .ir-forward .ico,
 .u11trail[data-view="book"] .u11t-nav .ir-forward .ico,
 .gtrail[data-view="book-ask"] .u11t-nav .ir-forward .ico,
-.u11trail[data-view="book-ask"] .u11t-nav .ir-forward .ico{width:1rem;height:1rem}
+.u11trail[data-view="book-ask"] .u11t-nav .ir-forward .ico{
+  width:1.1rem;height:1.1rem;color:#fff
+}
+html.ir-can-back .gtrail[data-view="book"] .u11t-nav .ir-back:active,
+html.ir-can-back .u11trail[data-view="book"] .u11t-nav .ir-back:active,
+.gtrail[data-view="book"] .u11t-nav .ir-forward:active,
+.u11trail[data-view="book"] .u11t-nav .ir-forward:active{
+  transform:translateY(2px);box-shadow:0 1px 0 #C95A10
+}
+html.ir-can-back .gtrail[data-view="book"] .u11t-nav .ir-back:focus-visible,
+html.ir-can-back .u11trail[data-view="book"] .u11t-nav .ir-back:focus-visible,
+.gtrail[data-view="book"] .u11t-nav .ir-forward:focus-visible,
+.u11trail[data-view="book"] .u11t-nav .ir-forward:focus-visible{
+  outline:4px solid #1FA6A6;outline-offset:3px
+}
+/* Also keep Foundations Read It and legacy story Back buttons matching the big orange Next button. */
+.llstory .lesson-nav .stepback,
+.lessonscreen:has(.llstoryact) .lesson-nav .stepback,
+.lessonscreen:has(.listenmode) .lesson-nav .stepback,
+.lessonscreen:has(.listenmode) .lesson-nav .storyback{
+  background:#F28C00;border:3px solid #C95A10;color:#fff;box-shadow:0 3px 0 #C95A10;border-radius:999px
+}
+@media (max-width:480px){
+  .u11trail[data-view="book"] .u11t-nav,
+  .gtrail[data-view="book"] .u11t-nav,
+  .u11trail[data-view="book-ask"] .u11t-nav,
+  .gtrail[data-view="book-ask"] .u11t-nav{
+    gap:.3rem;padding:.14rem .25rem calc(.28rem + env(safe-area-inset-bottom,0px))
+  }
+  html.ir-can-back .gtrail[data-view="book"] .u11t-nav .ir-back,
+  html.ir-can-back .u11trail[data-view="book"] .u11t-nav .ir-back,
+  html.ir-can-back .gtrail[data-view="book-ask"] .u11t-nav .ir-back,
+  html.ir-can-back .u11trail[data-view="book-ask"] .u11t-nav .ir-back,
+  .gtrail[data-view="book"] .u11t-nav .ir-back,
+  .u11trail[data-view="book"] .u11t-nav .ir-back,
+  .gtrail[data-view="book-ask"] .u11t-nav .ir-back,
+  .u11trail[data-view="book-ask"] .u11t-nav .ir-back,
+  .gtrail[data-view="book"] .u11t-nav .ir-forward,
+  .u11trail[data-view="book"] .u11t-nav .ir-forward,
+  .gtrail[data-view="book-ask"] .u11t-nav .ir-forward,
+  .u11trail[data-view="book-ask"] .u11t-nav .ir-forward,
+  .gtrail[data-view="book"] .u11t-nav .ir-forward.u11t-ready,
+  .u11trail[data-view="book"] .u11t-nav .ir-forward.u11t-ready,
+  .gtrail[data-view="book-ask"] .u11t-nav .ir-forward.u11t-ready,
+  .u11trail[data-view="book-ask"] .u11t-nav .ir-forward.u11t-ready{
+    height:44px;min-height:44px;
+    width:5.7rem;min-width:5.7rem;
+    padding:.08rem .5rem;
+    font-size:.96rem;gap:.2rem
+  }
+  .u11trail[data-view="book"] .u11t-nav .ir-repeat,
+  .gtrail[data-view="book"] .u11t-nav .ir-repeat,
+  .u11trail[data-view="book"] .u11t-nav .ir-story-auto,
+  .gtrail[data-view="book"] .u11t-nav .ir-story-auto{
+    padding:.05rem .45rem;font-size:.72rem
+  }
+}
