@@ -1651,7 +1651,7 @@
     view.stage.append(h('div', { class: 'u11t-mapwrap' }, board, h('p', { class: 'gt-nowline' }, nowText)));
     const from = walkFrom(L);
     walk(marker, list, from, Math.min(here, STOPS.length), view.scr, null, T);
-    const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.');
+    const say = () => sayText(here >= STOPS.length ? 'Ring the ' + bellOne(T) + '!' : 'Tap the next stop on the trail.', "Let's say a silly sentence!", "Let's do some rhymes that use the sound!", "Here's a joke that uses the sound!", "Let's read some funny sentences!");
     view.setReplay(say);
     setTimeout(() => { if (view.scr.ok()) say(); }, from != null ? 1500 : 300);
   }
@@ -3369,7 +3369,7 @@
         const line = chant[i];
         const words = String(line).split(/\s+/).filter(Boolean);
         const picSrc = (chantPics && chantPics[i]) || (chantPics ? sentPic(L, line, '') : ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp')) || sentPic(L, line, '');
-        const intro = (L.unit === 2 && i === 0) ? "Let's practice the sound in silly sentences." : '';
+        const intro = (i === 0) ? (pack.intro || "Let's do some rhymes that use the sound!") : '';
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
           onNext() { k++; show(); },
@@ -4387,7 +4387,7 @@
         out.add(changeHintLine(d));
       }
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
-      chantOf(L).forEach((ln) => out.add(ln));
+      const cp = chantPack(L); (cp.lines || []).forEach((ln) => out.add(ln)); if (cp.intro) out.add(cp.intro);
       out.add(FILL_DIR); out.add(ASK_DIR);
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => {
@@ -4400,6 +4400,7 @@
     });
     /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
     PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));
+    Object.values(window.IR_STOP1_CHANTS || {}).forEach((cp) => { if (cp.intro) out.add(cp.intro); (cp.lines || []).forEach((ln) => out.add(ln)); });
     return Array.from(out);
   }
 
