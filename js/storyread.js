@@ -121,17 +121,24 @@
     });
   };
 
-  /* End card for a Story Books story: Next Story (with its title), Read Again, Back to Story Books. */
+  /* End card for a Story Books story: two equal buttons side by side, Read Again (replay icon) and Next Story.
+     The last story shows only Read Again, centered. Back to Story Books stays on the top-left pill only.
+     The bottom-bar Next story pill is hidden on the end card, since the card has its own Next Story button. */
+  const REPLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.6v5.2h-5.2"/></svg>';
   IR.storyLibraryEnd = function (view, o) {
     if (!view || !view.stage) return;
     const h = IR.h;
     const next = IR.storyLibraryNext(o.id);
-    const lib = IR.storyLibraryBack(o.unit);
-    const leave = function (href) { if (IR.Snd) IR.Snd.stop(); location.hash = href; };
-    const acts = h('div', { class: 'ir-libend' });
+    const acts = h('div', { class: 'ir-libend' + (next ? '' : ' is-last') });
+    const row = h('div', { class: 'ir-libend-row' });
+    const again = h('button', { class: 'btn ir-libagain', type: 'button', 'aria-label': 'Read Again' },
+      h('span', { class: 'ir-libreplay', html: REPLAY_SVG }),
+      h('span', { class: 'ir-libagain-lab' }, 'Read Again'));
+    again.addEventListener('click', function () { if (IR.Snd) IR.Snd.stop(); if (o.again) o.again(); });
+    row.append(again);
     if (next) {
-      const nb = h('button', { class: 'btn big primary ir-libnext', type: 'button', 'aria-label': 'Next Story: ' + next.title },
-        h('span', { class: 'ir-libnext-lab' }, 'Next Story'),
+      const nb = h('button', { class: 'btn primary ir-libnext', type: 'button', 'aria-label': 'Next Story: ' + next.title },
+        h('span', { class: 'ir-libnext-lab' }, 'Next Story', h('span', { class: 'ir-libnext-arrow', 'aria-hidden': 'true' }, ' →')),
         h('span', { class: 'ir-libnext-title' }, next.title));
       nb.addEventListener('click', function () {
         if (IR.Snd) IR.Snd.stop();
@@ -139,14 +146,8 @@
         if (location.hash !== next.href) location.hash = next.href;
         else if (o.again) o.again();
       });
-      acts.append(nb);
+      row.append(nb);
     }
-    const row = h('div', { class: 'ir-libend-row' });
-    const again = h('button', { class: 'btn ir-libagain', type: 'button' }, 'Read Again');
-    again.addEventListener('click', function () { if (IR.Snd) IR.Snd.stop(); if (o.again) o.again(); });
-    const back = h('button', { class: 'btn ir-libstories', type: 'button' }, 'Back to Story Books');
-    back.addEventListener('click', function () { leave(lib); });
-    row.append(again, back);
     acts.append(row);
     const book = view.stage.querySelector('.u11t-book') || view.stage;
     book.classList.add('ir-libend-book');
@@ -171,10 +172,9 @@
       window.addEventListener('resize', function () { if (book.isConnected) fitEnd(); });
     }
     IR.storyLibraryTopBack(view.screen, o.unit);
-    if (view.setForward) view.setForward(next ? 'Next story' : 'Next');
-    if (!next && view.screen) {
+    if (view.screen) {
       const fwd = view.screen.querySelector('.ir-forward');
-      if (fwd) fwd.style.display = 'none';
+      if (fwd) { fwd.classList.add('ir-libend-hidefwd'); fwd.style.display = 'none'; fwd.setAttribute('aria-hidden', 'true'); fwd.tabIndex = -1; }
     }
   };
 
@@ -189,6 +189,16 @@
     o = o || {};
     const nextStory = o.chain === false ? null : IR.storyNext(o.lane, o.id);
     if (!o.lastPage) { if (o.goPage) o.goPage(); return Promise.resolve(false); }
+    /* Story Books stories: Auto never jumps into the next story. It stops on "The end." card,
+       and the reader taps Next Story to go on. */
+    const libStory = !!(IR.storyLibraryMode && IR.storyLibraryMode());
+    /* Story Books stories with questions after the last page: Auto turns on to the first question and waits there. */
+    if (auto && o.lastPage && o.more && libStory) { if (o.goPage) o.goPage(); return Promise.resolve(false); }
+    if (auto && o.lastPage && !o.more && libStory) {
+      if (o.mark) o.mark();
+      if (o.finish) o.finish();
+      return Promise.resolve(false);
+    }
     if (auto && nextStory) { if (o.mark) o.mark(); return IR.storyLeave(nextStory, true); }
     if (auto && !o.more && o.finish) { o.finish(); return Promise.resolve(false); }
     if (auto) return Promise.resolve(false);

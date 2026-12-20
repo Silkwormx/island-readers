@@ -6,8 +6,15 @@ Serves the repo, then checks:
      clicking it opens page 1 of Story 2, and Story 2 ends with Next Story: Pat and a map.
   b) The last story in Story Books (The Basement Band) has no Next Story button.
   c) A story opened from a lesson trail keeps lesson flow (no end card, ends on the gem, Back to the trail).
-  d) Back (top pill, bottom Back on page 1, end card button) from a Story Books story, including after
+  d) Back (top pill, bottom Back on page 1) from a Story Books story, including after
      Next Story, returns to Story Books, never the trail map.
+  e) End card layout: exactly 2 buttons (Read Again, Next Story) of equal size side by side, Read Again has a
+     replay (circular arrow) icon, no bottom Back to Story Books button, and the bottom-bar Next story pill is
+     hidden. The last story shows only Read Again, centered.
+  f) The story bottom bar Back and Next buttons are exactly the same size (width, height, padding, font size,
+     border weight) on desktop and phone.
+  g) With Auto on, a Story Books story turns its pages by itself and stops on the "The end." card instead of
+     jumping into the next story.
 
 Run: IR_BASE=http://127.0.0.1:8110 python3 tests/story_library_next.py
 Set IR_SHOTS to a folder to save previews.
@@ -32,7 +39,7 @@ STATE = r"""() => ({h: location.hash, t: (document.querySelector('h1,h2')||{}).i
   end: document.body.innerText.includes('The end.'),
   q: !!document.querySelector('.u11t-askcard'),
   prompt: (document.querySelector('.u11t-prompt')||{}).innerText || '',
-  libend: [...document.querySelectorAll('.ir-libend button')].map(e=>e.innerText.replace(/\n/g, ': ')),
+  libend: [...document.querySelectorAll('.ir-libend button')].map(e=>e.innerText.replace(/\s*\u2192\s*/g, ' ').replace(/\s*\n\s*/g, ': ').trim()),
   trail: !!document.querySelector('.u11t-stop, .gt-stop'),
   lib: !!document.querySelector('.gt-library'),
   text: document.body.innerText})"""
@@ -97,6 +104,77 @@ def shot(pg, name):
         pg.wait_for_timeout(700)
         pg.screenshot(path=os.path.join(SHOTS, name))
 
+LAYOUT = r"""() => {
+  const bs = [...document.querySelectorAll('.ir-libend button')].filter(e=>e.offsetParent);
+  const r = bs.map(e=>{const b=e.getBoundingClientRect(); return {cls:e.className, l:b.left, t:b.top, w:b.width, h:b.height, right:b.right};});
+  const ag = document.querySelector('.ir-libagain');
+  const fwd = document.querySelector('.u11t-nav .ir-forward');
+  const nav = document.querySelector('.u11t-nav');
+  return {n: bs.length, labels: bs.map(e=>e.innerText.replace(/\s+/g,' ').trim()), r,
+    replay: !!(ag && ag.querySelector('.ir-libreplay svg path')),
+    stories: [...document.querySelectorAll('.ir-libend .ir-libstories, .ir-libend button')].filter(e=>/Back to Story Books/i.test(e.innerText)).length,
+    fwdVisible: !!(fwd && fwd.offsetParent && getComputedStyle(fwd).display !== 'none' && getComputedStyle(fwd).visibility !== 'hidden'),
+    navTop: nav ? nav.getBoundingClientRect().top : null, w: innerWidth};
+}"""
+
+def check_layout(pg, where, last=False):
+    pg.wait_for_timeout(700)
+    L = pg.evaluate(LAYOUT)
+    check(L['stories'] == 0, where + ': no bottom Back to Story Books button on the end card (got %s)' % L['labels'])
+    check(L['replay'], where + ': Read Again has the circular replay arrow icon')
+    check(not L['fwdVisible'], where + ': greyed-out bottom-bar Next story pill is hidden on the end card')
+    r = L['r']
+    if last:
+        check(L['n'] == 1 and L['labels'] == ['Read Again'], where + ': last story end card shows only Read Again (got %s)' % L['labels'])
+        if r:
+            mid = (r[0]['l'] + r[0]['right']) / 2
+            check(abs(mid - L['w'] / 2) < 6, where + ': Read Again is centered (mid %.1f, screen %.1f)' % (mid, L['w'] / 2))
+    else:
+        check(L['n'] == 2 and L['labels'][0] == 'Read Again' and L['labels'][1].startswith('Next Story'), where + ': end card has exactly Read Again and Next Story (got %s)' % L['labels'])
+        if len(r) == 2:
+            a, b = r
+            check(abs(a['w'] - b['w']) < 1.5 and abs(a['h'] - b['h']) < 1.5, where + ': Read Again and Next Story are equal size (%.1fx%.1f vs %.1fx%.1f)' % (a['w'], a['h'], b['w'], b['h']))
+            check(b['l'] >= a['right'] and abs(a['t'] - b['t']) < 1.5, where + ': the two buttons sit side by side (%s)' % r)
+    if r and L['navTop'] is not None:
+        check(max(x['t'] + x['h'] for x in r) <= L['navTop'] and min(x['l'] for x in r) >= 0 and max(x['right'] for x in r) <= L['w'], where + ': end card buttons fit above the bottom bar (%s)' % L)
+
+NAV = r"""() => { const g = sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
+  return {w: r.width, h: r.height, pad: c.paddingTop + ' ' + c.paddingRight + ' ' + c.paddingBottom + ' ' + c.paddingLeft, font: c.fontSize, border: c.borderTopWidth + ' ' + c.borderRightWidth, text: e.innerText.trim(), shown: !!e.offsetParent}; };
+  return {back: g('.u11t-nav .ir-back'), next: g('.u11t-nav .ir-forward')}; }"""
+
+def check_nav_same(pg, where):
+    pg.wait_for_timeout(500)
+    n = pg.evaluate(NAV)
+    b, f = n['back'], n['next']
+    ok = bool(b and f and b['shown'] and f['shown'] and abs(b['w'] - f['w']) < 1 and abs(b['h'] - f['h']) < 1
+              and b['pad'] == f['pad'] and b['font'] == f['font'] and b['border'] == f['border'])
+    check(ok, where + ': bottom bar Back and Next are the same size (%s vs %s)' % (b, f))
+
+def auto_to_end(pg, url, where):
+    """Turn Auto on, open the story, and let it turn pages by itself (questions are answered when they appear)."""
+    pg.goto(BASE + '/#/home')
+    pg.wait_for_timeout(500)
+    pg.evaluate("() => IR.storyAutoSet(true)")
+    pg.evaluate("h => { location.hash = h; }", url)
+    pg.wait_for_timeout(1500)
+    seen = set()
+    for _ in range(80):
+        s = st(pg)
+        seen.add(s['count'])
+        if s['end'] or s['h'] != url:
+            break
+        if s['q']:
+            answer(pg)
+            continue
+        pg.wait_for_timeout(1000)
+    pg.wait_for_timeout(8000)
+    s = st(pg)
+    check(len([c for c in seen if c]) >= 3, where + ': Auto turned the pages by itself (saw %s)' % sorted(seen))
+    check(s['h'] == url and s['end'] and pg.locator('.ir-libend').count() == 1,
+          where + ': Auto stops on the "The end." card and does not jump to the next story (got %s, end=%s)' % (s['h'], s['end']))
+    pg.evaluate("() => IR.storyAutoSet(false)")
+    return s
+
 def run(browser):
     # a) Story 1 from Home > Story Books, Next Story to Story 2, then Story 3
     pg = browser.new_page(viewport={'width': 1280, 'height': 800})
@@ -108,14 +186,16 @@ def run(browser):
     check(s['top'] == ['Back to Story Books'], 'Story Books story top pill says Back to Story Books (got %s)' % s['top'])
     url = s['h']
     s = to_end(pg, url)
-    check(s['end'] and any(x.startswith('Next Story: Pam and a fan') for x in s['libend']), 'Story 1 end card shows Next Story: Pam and a fan (got %s)' % s['libend'])
-    check('Read Again' in s['libend'] and 'Back to Story Books' in s['libend'], 'End card keeps Read Again and Back to Story Books')
+    check(s['end'] and any(x.startswith('Next Story') and 'Pam and a fan' in x for x in s['libend']), 'Story 1 end card shows Next Story: Pam and a fan (got %s)' % s['libend'])
+    check('Read Again' in s['libend'], 'End card keeps Read Again')
+    check_layout(pg, 'Desktop')
     shot(pg, 'end-story-desktop.png')
     pg.locator('.ir-libnext').click()
     pg.wait_for_timeout(1500)
     s = st(pg)
     check(s['h'] == '#/library/fat-fan' and s['t'] == 'Pam and a fan' and s['count'].startswith('1 of'), 'Next Story opens Story 2 (Pam and a fan) on page 1 (got %s %s)' % (s['h'], s['count']))
     shot(pg, 'next-story-loaded-desktop.png')
+    check_nav_same(pg, 'Desktop Story 2 page 1')
     # d) Back after Next Story returns to Story Books
     pg.locator('.u11t-unit').click()
     pg.wait_for_timeout(1200)
@@ -134,7 +214,7 @@ def run(browser):
     # chain Story 2 -> Story 3
     go(pg, '#/library/fat-fan')
     s = to_end(pg, '#/library/fat-fan')
-    check(s['end'] and any(x.startswith('Next Story: Pat and a map') for x in s['libend']), 'Story 2 end card shows Next Story: Pat and a map (got %s)' % s['libend'])
+    check(s['end'] and any(x.startswith('Next Story') and 'Pat and a map' in x for x in s['libend']), 'Story 2 end card shows Next Story: Pat and a map (got %s)' % s['libend'])
     pg.locator('.ir-libnext').click()
     pg.wait_for_timeout(1500)
     s = st(pg)
@@ -148,10 +228,10 @@ def run(browser):
     s = st(pg)
     check(s['count'] == first and not s['end'], 'Read Again starts the story over on page 1 (%s vs %s)' % (s['count'], first))
     to_end(pg, '#/library/map-pan')
-    pg.locator('.ir-libstories').click()
+    pg.locator('.u11t-unit').click()
     pg.wait_for_timeout(1000)
     s = st(pg)
-    check(s['h'] == '#/library/u1' and s['lib'], 'End card Back to Story Books returns to Story Books (got %s)' % s['h'])
+    check(s['h'] == '#/library/u1' and s['lib'] and not s['trail'], 'Top-left Back to Story Books from the end card returns to Story Books (got %s)' % s['h'])
     # top Back from the first story opened from Home
     open_from_home(pg, 'Unit 2', 'The Flag on the Cliff')
     pg.locator('.u11t-unit').click()
@@ -178,7 +258,22 @@ def run(browser):
     pg.wait_for_timeout(700)
     box = pg.evaluate("""() => { const b=[...document.querySelectorAll('.ir-libend button')].map(e=>e.getBoundingClientRect()); const nav=document.querySelector('.u11t-nav').getBoundingClientRect(); return {bottom: Math.max(...b.map(r=>r.bottom)), navTop: nav.top, left: Math.min(...b.map(r=>r.left)), right: Math.max(...b.map(r=>r.right)), w: innerWidth}; }""")
     check(box['bottom'] <= box['navTop'] and box['left'] >= 0 and box['right'] <= box['w'], 'Phone end card buttons fit above the bottom bar without overlap (%s)' % box)
+    check_layout(pg, 'Phone')
     shot(pg, 'end-story-phone.png')
+    pg.locator('.ir-libnext').click()
+    pg.wait_for_timeout(1500)
+    s = st(pg)
+    check(s['h'] == '#/library/fat-fan' and s['count'].startswith('1 of'), 'Phone: Next Story opens Story 2 on page 1 (got %s)' % s['h'])
+    check_nav_same(pg, 'Phone Story 2 page 1')
+    shot(pg, 'next-story-loaded-phone.png')
+    pg.close()
+
+    # g) Auto on: Story Books story stops on The end. card
+    pg = browser.new_page(viewport={'width': 1280, 'height': 800})
+    auto_to_end(pg, '#/library/map-pan', 'Desktop Auto')
+    pg.close()
+    pg = browser.new_page(viewport={'width': 390, 'height': 844})
+    auto_to_end(pg, '#/u1/u11/story', 'Phone Auto (Lesson 1.1 book)')
     pg.close()
 
     # b) last story in Story Books
@@ -186,8 +281,14 @@ def run(browser):
     go(pg, '#/u22/u223/story')
     s = to_end(pg, '#/u22/u223/story')
     check(s['end'] and not any(x.startswith('Next Story') for x in s['libend']), 'Last Story Books story has no Next Story button (got %s)' % s['libend'])
-    check('Read Again' in s['libend'] and 'Back to Story Books' in s['libend'], 'Last story still offers Read Again and Back to Story Books')
+    check('Read Again' in s['libend'], 'Last story still offers Read Again')
     check(pg.locator('.ir-forward:visible').count() == 0, 'Last story hides the bottom Next story button')
+    check_layout(pg, 'Last story desktop', last=True)
+    shot(pg, 'last-story-end-desktop.png')
+    pg.set_viewport_size({'width': 390, 'height': 844})
+    pg.wait_for_timeout(900)
+    check_layout(pg, 'Last story phone', last=True)
+    shot(pg, 'last-story-end-phone.png')
     pg.close()
 
     # c) lesson trail story keeps lesson flow
