@@ -496,7 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
-    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, unitName: 'Short Vowels' }, stopInfo) : '';
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {

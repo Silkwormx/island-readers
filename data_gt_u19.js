@@ -36,7 +36,8 @@
       "songName": "Sing and hear -er and -est"
      },
      "stopNames": {
-      "meet": "Meet -er and -est"
+      "meet": "Meet -er and -est",
+      "sort": "Finish the sentence"
      },
      "focus": [
       "est",
@@ -90,7 +91,7 @@
       {
        "type": "yesno",
        "title": "Does it end with -est?",
-       "label": "tallest",
+       "label": "-est",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like tallest?",
@@ -123,82 +124,68 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "taller": "img/u19pics/taller.webp",
-        "fastest": "img/u19pics/fastest.webp",
+        "tallest": "img/u19pics/tallest.webp",
         "longer": "img/u19pics/longer.webp",
+        "longest": "img/u19pics/longest.webp",
+        "smaller": "img/u19pics/smaller.webp",
         "smallest": "img/u19pics/smallest.webp",
-        "louder": "img/u19pics/louder.webp",
-        "coldest": "img/u19pics/coldest.webp"
+        "tall": "img/u19pics/taller.webp",
+        "long": "img/u19pics/longer.webp",
+        "small": "img/u19pics/smaller.webp"
        },
        "rounds": [
         {
          "answer": "taller",
-         "say": [
-          "taller"
-         ],
          "choices": [
+          "tall",
           "taller",
-          "fastest",
-          "longer"
+          "tallest"
          ]
         },
         {
-         "answer": "fastest",
-         "say": [
-          "fastest"
-         ],
+         "answer": "tallest",
          "choices": [
-          "fastest",
-          "longer",
-          "smallest"
+          "tall",
+          "taller",
+          "tallest"
          ]
         },
         {
          "answer": "longer",
-         "say": [
-          "longer"
-         ],
          "choices": [
+          "long",
           "longer",
-          "smallest",
-          "louder"
+          "longest"
+         ]
+        },
+        {
+         "answer": "longest",
+         "choices": [
+          "long",
+          "longer",
+          "longest"
+         ]
+        },
+        {
+         "answer": "smaller",
+         "choices": [
+          "small",
+          "smaller",
+          "smallest"
          ]
         },
         {
          "answer": "smallest",
-         "say": [
+         "choices": [
+          "small",
+          "smaller",
           "smallest"
-         ],
-         "choices": [
-          "smallest",
-          "louder",
-          "coldest"
-         ]
-        },
-        {
-         "answer": "louder",
-         "say": [
-          "louder"
-         ],
-         "choices": [
-          "louder",
-          "coldest",
-          "taller"
-         ]
-        },
-        {
-         "answer": "coldest",
-         "say": [
-          "coldest"
-         ],
-         "choices": [
-          "coldest",
-          "taller",
-          "fastest"
          ]
         }
        ]
@@ -309,6 +296,76 @@
        "fastest"
       ]
      ],
+     "finish": {
+      "title": "Finish the sentence",
+      "prompt": "Read the sentence. Tap the word that fits.",
+      "items": [
+       {
+        "text": "The dog is ___ than the cat.",
+        "answer": "faster",
+        "choices": [
+         "faster",
+         "fastest"
+        ]
+       },
+       {
+        "text": "Frill is the ___ of the three crabs.",
+        "answer": "fastest",
+        "choices": [
+         "faster",
+         "fastest"
+        ]
+       },
+       {
+        "text": "My tower is ___ than yours.",
+        "answer": "taller",
+        "choices": [
+         "taller",
+         "tallest"
+        ]
+       },
+       {
+        "text": "That is the ___ tower of all.",
+        "answer": "tallest",
+        "choices": [
+         "taller",
+         "tallest"
+        ]
+       },
+       {
+        "text": "This scarf is ___ than that scarf.",
+        "answer": "longer",
+        "choices": [
+         "longer",
+         "longest"
+        ]
+       },
+       {
+        "text": "This is the ___ scarf of the three.",
+        "answer": "longest",
+        "choices": [
+         "longer",
+         "longest"
+        ]
+       },
+       {
+        "text": "This shell is ___ than that shell.",
+        "answer": "smaller",
+        "choices": [
+         "smaller",
+         "smallest"
+        ]
+       },
+       {
+        "text": "This is the ___ shell of all.",
+        "answer": "smallest",
+        "choices": [
+         "smaller",
+         "smallest"
+        ]
+       }
+      ]
+     },
      "bins": [
       {
        "id": "er",
@@ -640,7 +697,8 @@
       "songName": "Sing and hear -ly and -ful"
      },
      "stopNames": {
-      "meet": "Meet -ly and -ful"
+      "meet": "Meet -ly and -ful",
+      "sort": "Finish the sentence"
      },
      "focus": [
       "ful",
@@ -696,7 +754,7 @@
       {
        "type": "yesno",
        "title": "Does it end with -ful?",
-       "label": "helpful",
+       "label": "-ful",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like helpful?",
@@ -729,81 +787,64 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "slowly": "img/u19pics/slowly.webp",
-        "helpful": "img/u19pics/helpful.webp",
         "quickly": "img/u19pics/quickly.webp",
-        "careful": "img/u19pics/careful.webp",
         "softly": "img/u19pics/softly.webp",
-        "playful": "img/u19pics/playful.webp"
+        "loudly": "img/u19pics/loudly.webp",
+        "sadly": "img/u19pics/sadly.webp",
+        "helpful": "img/u19pics/helpful.webp",
+        "slow": "img/u19pics/slowly.webp",
+        "quick": "img/u19pics/quickly.webp",
+        "soft": "img/u19pics/softly.webp",
+        "loud": "img/u19pics/loudly.webp",
+        "sad": "img/u19pics/sadly.webp",
+        "help": "img/u19pics/helpful.webp"
        },
        "rounds": [
         {
          "answer": "slowly",
-         "say": [
+         "choices": [
+          "slow",
           "slowly"
-         ],
-         "choices": [
-          "slowly",
-          "helpful",
-          "quickly"
-         ]
-        },
-        {
-         "answer": "helpful",
-         "say": [
-          "helpful"
-         ],
-         "choices": [
-          "helpful",
-          "quickly",
-          "careful"
          ]
         },
         {
          "answer": "quickly",
-         "say": [
+         "choices": [
+          "quick",
           "quickly"
-         ],
-         "choices": [
-          "quickly",
-          "careful",
-          "softly"
-         ]
-        },
-        {
-         "answer": "careful",
-         "say": [
-          "careful"
-         ],
-         "choices": [
-          "careful",
-          "softly",
-          "playful"
          ]
         },
         {
          "answer": "softly",
-         "say": [
-          "softly"
-         ],
          "choices": [
-          "softly",
-          "playful",
-          "slowly"
+          "soft",
+          "softly"
          ]
         },
         {
-         "answer": "playful",
-         "say": [
-          "playful"
-         ],
+         "answer": "loudly",
          "choices": [
-          "playful",
-          "slowly",
+          "loud",
+          "loudly"
+         ]
+        },
+        {
+         "answer": "sadly",
+         "choices": [
+          "sad",
+          "sadly"
+         ]
+        },
+        {
+         "answer": "helpful",
+         "choices": [
+          "help",
           "helpful"
          ]
         }
@@ -915,6 +956,76 @@
        "careful"
       ]
      ],
+     "finish": {
+      "title": "Finish the sentence",
+      "prompt": "Read the sentence. Tap the word that fits.",
+      "items": [
+       {
+        "text": "The turtle walks ___.",
+        "answer": "slowly",
+        "choices": [
+         "slow",
+         "slowly"
+        ]
+       },
+       {
+        "text": "The boy runs ___.",
+        "answer": "quickly",
+        "choices": [
+         "quick",
+         "quickly"
+        ]
+       },
+       {
+        "text": "The mom sings ___ to the baby.",
+        "answer": "softly",
+        "choices": [
+         "soft",
+         "softly"
+        ]
+       },
+       {
+        "text": "The boy yells ___.",
+        "answer": "loudly",
+        "choices": [
+         "loud",
+         "loudly"
+        ]
+       },
+       {
+        "text": "The boy is sad, so he walks ___.",
+        "answer": "sadly",
+        "choices": [
+         "sad",
+         "sadly"
+        ]
+       },
+       {
+        "text": "The boy is ___ to the man.",
+        "answer": "helpful",
+        "choices": [
+         "help",
+         "helpful"
+        ]
+       },
+       {
+        "text": "The boy is ___ with the cups.",
+        "answer": "careful",
+        "choices": [
+         "care",
+         "careful"
+        ]
+       },
+       {
+        "text": "The dog is ___.",
+        "answer": "playful",
+        "choices": [
+         "play",
+         "playful"
+        ]
+       }
+      ]
+     },
      "bins": [
       {
        "id": "ly",

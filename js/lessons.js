@@ -93,7 +93,7 @@
             Snd.stop(); const id = Snd.id; const tiles = $$('.vtile', row);
             for (let k = 0; k < ORDER.length; k++) {      /* slow chant: one clear sound at a time, 480 ms gap, the matching tile lights up */
               if (Snd.id !== id) return; tiles.forEach((t) => t.classList.remove('lit')); tiles[k].classList.add('lit', 'seen');
-              await Snd.play(play(ORDER[k]), { keep: true }); if (Snd.id !== id) return; await sleep(480);
+              await Snd.play(play(ORDER[k]), { keep: true }); if (Snd.id !== id) return; await sleep(200);
             }
             tiles.forEach((t) => t.classList.remove('lit'));
           } }, icon('speaker'), sw ? 'Hear them in a row' : 'Hear them slowly');
