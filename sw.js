@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261220u5picfix';
+const CACHE = 'ir-20261220u22packsv2';
 const ASSETS = [
   "./materials/unit1/Unit1_Assessment_Pack.pdf",
   "./materials/unit2/Unit2_Assessment_Pack.pdf",
@@ -14,6 +14,19 @@ const ASSETS = [
   "./materials/unit9/Unit9_Assessment_Pack.pdf",
   "./materials/unit10/Unit10_Assessment_Pack.pdf",
   "./materials/Units1-10_Student_Phonics_Skill_Map.pdf",
+  "./materials/unit11/Unit11_Assessment_Pack.pdf",
+  "./materials/unit12/Unit12_Assessment_Pack.pdf",
+  "./materials/unit13/Unit13_Assessment_Pack.pdf",
+  "./materials/unit14/Unit14_Assessment_Pack.pdf",
+  "./materials/unit15/Unit15_Assessment_Pack.pdf",
+  "./materials/unit16/Unit16_Assessment_Pack.pdf",
+  "./materials/unit17/Unit17_Assessment_Pack.pdf",
+  "./materials/unit18/Unit18_Assessment_Pack.pdf",
+  "./materials/unit19/Unit19_Assessment_Pack.pdf",
+  "./materials/unit20/Unit20_Assessment_Pack.pdf",
+  "./materials/unit21/Unit21_Assessment_Pack.pdf",
+  "./materials/unit22/Unit22_Assessment_Pack.pdf",
+  "./materials/Units11-22_Student_Phonics_Skill_Map.pdf",
   "./img/trail/u42-sunset.webp",
   "./img/trail/u42-sunset-phone.webp",
   "./img/trail/u53-sunset.webp",
