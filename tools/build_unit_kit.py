@@ -127,6 +127,7 @@ body{font-family:Andika,sans-serif;font-variant-ligatures:none;font-feature-sett
 .trace.done{color:#3A6DB5;-webkit-text-stroke:0}
 .story{display:flex;gap:16px;align-items:flex-start}
 .story .pics{display:flex;flex-direction:column;gap:8px}.story .pics img{width:100px;height:100px}
+.story.all{flex-direction:column;gap:8px}.story.all .pics{display:flex;flex-direction:row;flex-wrap:wrap;gap:7px}.story.all .pics img{width:78px;height:78px;object-fit:cover;border-radius:10px}.story.all h3{margin-bottom:2px}
 .story ol{list-style:none;flex:1}.story li{font-size:27px;letter-spacing:.03em;word-spacing:.1em;line-height:1.45}
 .story h3{font-size:26px;margin-bottom:4px}
 .story.long li{font-size:23px;line-height:1.36}
@@ -255,8 +256,11 @@ def sec_spell(S, K, P, ck, rnd):
 def sec_read(S, K, P, ck, rnd):
     for t in S['text'] + [S['title']]: ck.text(t, 'read')
     long_ = sum(len(t) for t in S['text']) > 560   # long stories (Lesson 4.2): slightly smaller lines so the story fits one page
-    return '<div class="story%s"><div class="pics">%s</div><div style="flex:1"><h3>%s</h3><ol>%s</ol></div></div><div class="sticker" style="margin-top:6px"><span>Read it 2 times:</span><span style="font-size:30px;color:#F2A65A">&#9734; &#9734;</span><span style="font-weight:400">(color a star each time)</span></div>' % (
-        ' long' if long_ else '', ''.join(pic(P, k) for k in S['pics']), esc(S['title']), ''.join('<li>%s</li>' % esc(t) for t in S['text']))
+    allp = ' all' if len(S['pics']) > 2 else ''   # Practice Day 3: all story thumbnails, in a strip under the story
+    pics_html = '<div class="pics">%s</div>' % ''.join(pic(P, k) for k in S['pics'])
+    text_html = '<div style="flex:1"><h3>%s</h3><ol>%s</ol></div>' % (esc(S['title']), ''.join('<li>%s</li>' % esc(t) for t in S['text']))
+    return '<div class="story%s">%s</div><div class="sticker" style="margin-top:6px"><span>Read it 2 times:</span><span style="font-size:30px;color:#F2A65A">&#9734; &#9734;</span><span style="font-weight:400">(color a star each time)</span></div>' % (
+        (' long' if long_ else '') + allp, (text_html + pics_html) if allp else (pics_html + text_html))
 
 def sec_yesno(S, K, P, ck, rnd):
     def row(t, a, done):
@@ -332,7 +336,7 @@ def build_answer_key(K):
         blocks.append('<div class="ak-day"><h3>Practice Day %d</h3>%s</div>' % (D['day'], ''.join(rows)))
     note = '<div style="font-size:12px;color:#7A6650;margin-bottom:4px">Tear off or keep this last page to check your child\'s practice pages quickly.</div>'
     return '<section class="page">%s%s<div class="ak-grid">%s</div>%s</section>' % (
-        header(U, 'Answer Key', 'For Parents and Teachers  |  Island Readers %s %s' % (U['lesson'], U['name'])),
+        header(U, 'Answer Key', 'For Parents and Teachers  |  Island Readers %s %s' % (U['lesson'], U['name']), name=False),
         note, ''.join(blocks),
         footer(U, 'Answer Key  |  keep separate from student pages', ''))
 

@@ -38,7 +38,7 @@
       files: [
         { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
         { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
-        { title: 'Tests: pretest, midpoint, end of unit', href: kit + 'Assessments.pdf' }
+        { title: 'Tests', href: 'materials/unit5/Unit5_Assessment_Pack.pdf' }
       ]
     };
   }

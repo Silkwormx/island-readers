@@ -21,7 +21,7 @@ window.IR_DATA_U123 = {
    "n": "1.1",
    "unit": 1,
    "name": "Short a",
-   "storyTitle": "I Am Zip",
+   "storyTitle": "Zip and Sam",
    "blurb": "UFLI lessons 1 to 11. Short a, then m, s, t, p, f, and n.",
    "focus": [
     "a"
