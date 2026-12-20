@@ -438,7 +438,19 @@
     u162: { src: 'img/trail/u162-afternoon.webp', phone: 'img/trail/u162-afternoon-phone.webp', trail: 'u162afternoon' },
     u163: { src: 'img/trail/u163-dusk.webp', phone: 'img/trail/u163-dusk-phone.webp', trail: 'u163dusk' },
     u172: { src: 'img/trail/u172-twilight.webp', phone: 'img/trail/u172-twilight-phone.webp', trail: 'u172twilight' },
-    u182: { src: 'img/trail/u182-twilight.webp', phone: 'img/trail/u182-twilight-phone.webp', trail: 'u182twilight' }
+    u182: { src: 'img/trail/u182-twilight.webp', phone: 'img/trail/u182-twilight-phone.webp', trail: 'u182twilight' },
+  /* Units 19 to 22 later-lesson trails: each unit's island from a new spot, later in the day.
+     Unit 19 Lesson 19.2 is a golden sunset overlooking Kite Bay and the cliff stairs (Lesson 19.1 is morning).
+     Unit 20 Lessons 20.2 and 20.3 move from golden afternoon to starry twilight above Stepping-Stone Lagoon.
+     Unit 21 Lesson 21.2 is a golden sunset rainbow overlooking Rainbow Lagoon (Lesson 21.1 is morning).
+     Unit 22 Lessons 22.2 and 22.3 move from golden afternoon to starry sunset dusk on Seaside Meadow.
+     Lessons 19.1, 20.1, 21.1, and 22.1 keep their original trail art untouched. */
+    u192: { src: 'img/trail/u192-sunset.webp', phone: 'img/trail/u192-sunset-phone.webp', trail: 'u192sunset' },
+    u202: { src: 'img/trail/u202-afternoon.webp', phone: 'img/trail/u202-afternoon-phone.webp', trail: 'u202afternoon' },
+    u203: { src: 'img/trail/u203-twilight.webp', phone: 'img/trail/u203-twilight-phone.webp', trail: 'u203twilight' },
+    u212: { src: 'img/trail/u212-sunset.webp', phone: 'img/trail/u212-sunset-phone.webp', trail: 'u212sunset' },
+    u222: { src: 'img/trail/u222-afternoon.webp', phone: 'img/trail/u222-afternoon-phone.webp', trail: 'u222afternoon' },
+    u223: { src: 'img/trail/u223-sunset.webp', phone: 'img/trail/u223-sunset-phone.webp', trail: 'u223sunset' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1428,7 +1440,20 @@
     u172twilight: { label: 'lantern-lit twilight beach path: sweeping bends past the turquoise wave arch to the light-blue bell', phone: [[55,93],[53.4,82.8],[43.3,74.3],[48,64.4],[63.8,59.2],[74.1,50.8],[56.9,47.3],[48.8,38.1],[67,38],[60,27]],
       wide: [[40,94],[48.1,89],[56.2,84.2],[64.4,80],[62.3,65.2],[54.1,61.1],[60.4,50.9],[63.9,37],[72,32],[63.5,16.5]] },
     u182twilight: { label: 'lantern-lit twilight cove path: sweeping bends past the turquoise wave hook to the dark-blue bell', phone: [[57,93],[52.4,83.2],[42.4,74.9],[40.2,64.9],[55,59.2],[51.3,49.3],[34,46.7],[23,38.7],[39.5,34.8],[35.5,22.5]],
-      wide: [[45,94],[37.7,88.8],[40.4,75.6],[48.1,72.8],[47.3,58.9],[39.6,56.1],[38.5,42.2],[45.2,34.7],[38,29],[37,15.5]] }
+      wide: [[45,94],[37.7,88.8],[40.4,75.6],[48.1,72.8],[47.3,58.9],[39.6,56.1],[38.5,42.2],[45.2,34.7],[38,29],[37,15.5]] },
+    /* Units 19 to 22 later-lesson trails: wide sweeping S-curves along the painted paths to wooden bell hangers. */
+    u192sunset: { label: 'sunset kite bay path: lantern-lit bends past the cliff stairs and kites to the purple bell', phone: [[58.0,93.0],[50.0,83.5],[53.0,73.2],[68.0,67.0],[66.8,56.6],[52.5,50.0],[62.9,41.4],[78.8,36.1],[63.4,30.2],[68.5,20]],
+      wide: [[48.0,93.0],[52.2,78.2],[61.2,72.9],[70.0,67.7],[65.6,53.2],[57.1,46.1],[66.0,40.5],[75.0,36.0],[66.3,29.9],[69,17]] },
+    u202afternoon: { label: 'golden afternoon lagoon path: sweeping bends above the stepping stones to the pink bell', phone: [[51.0,93.0],[53.6,84.2],[61.8,76.5],[70.8,69.1],[71.2,60.2],[60.8,53.4],[63.0,44.6],[75.8,39.3],[64.9,32.8],[70.5,17]],
+      wide: [[56.0,93.0],[62.5,87.8],[69.0,82.8],[75.6,77.8],[80.8,69.3],[74.7,62.7],[68.0,58.5],[70.8,46.8],[66.9,36.1],[68.5,16]] },
+    u203twilight: { label: 'starry twilight lagoon path: lantern-lit bends above the stepping stones to the pink bell', phone: [[55.0,93.0],[46.8,83.8],[54.5,74.5],[69.6,68.6],[80.5,60.5],[66.2,54.1],[65.2,43.9],[80.0,38.0],[63.6,33.6],[70.5,23.5]],
+      wide: [[51.0,93.0],[59.5,84.5],[69.0,79.2],[77.7,71.3],[69.7,61.3],[60.4,56.3],[66.8,43.5],[76.0,38.0],[66.8,31.7],[64,16]] },
+    u212sunset: { label: 'golden sunset rainbow path: lantern-lit bends over the lagoon to the rainbow bells', phone: [[59.0,93.0],[44.5,86.2],[36.9,76.5],[50.2,69.0],[66.7,63.9],[76.6,54.8],[59.7,49.9],[45.1,43.1],[62.4,38.6],[65.5,22.5]],
+      wide: [[42.0,93.0],[50.4,80.6],[61.2,76.7],[72.0,73.7],[82.0,66.0],[71.4,59.8],[60.7,56.7],[68.2,42.3],[59.0,31.9],[64.5,17]] },
+    u222afternoon: { label: 'golden afternoon meadow path: sweeping bends past the lily pond and wildflowers to the gold bell', phone: [[53,93],[50.8,82.2],[65.5,75.1],[76.9,66.3],[63.1,58.7],[46.5,53.1],[54.3,43.1],[63.9,33.7],[48,27.5],[50.5,15.5]],
+      wide: [[45.0,93.0],[56.9,79.7],[70.6,73.5],[59.0,59.0],[45.1,55.4],[32.0,47.0],[45.9,42.7],[59.9,38.5],[46.8,28.8],[50.5,15.5]] },
+    u223sunset: { label: 'starry sunset meadow path: firefly and lantern-lit bends past the lily pond to the gold bell', phone: [[47.0,93.0],[62.2,85.9],[74.3,77.0],[59.6,69.5],[43.1,63.3],[56.9,55.2],[72.0,48.0],[54.0,43.2],[60.9,32.8],[52.5,21.5]],
+      wide: [[48.0,93.0],[59.6,84.6],[71.1,76.1],[61.0,63.0],[48.5,58.5],[37.0,50.0],[49.4,45.6],[61.6,40.6],[50.1,31.3],[52,17]] }
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
