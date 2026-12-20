@@ -3356,10 +3356,15 @@
         const picEl = m.mouth
           ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') })
           : (m.pic ? h('img', { class: 'u11t-pic gt-meetpic', src: m.pic, alt: m.picAlt || '' }) : pic(m.word, 'u11t-pic gt-meetpic'));
-        const bigEl = m.big ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big)) : null;
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
+        /* Several written sounds (ei eigh, ai ay, ild ind...): each team is its own span with clear space between. */
+        const bigParts = m.big ? String(m.big).trim().split(/\s+/).filter(Boolean) : [];
+        const bigEl = bigParts.length ? h('p', { class: 'u11t-letter gt-big' + (bigParts.length > 1 ? ' gt-bigmulti' : '') },
+          ...bigParts.map((t) => h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, t))) : null;
+        /* Mouth-shape sound demo: only the mouth picture, centered above the written sound(s). No Zip or Frill portrait. */
+        const mouthDemo = !!m.mouth;
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (mouthDemo ? ' gt-mouthdemo' : '') },
           h('div', { class: 'u11t-conceptrow' },
-            h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
+            mouthDemo ? null : h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
             h('div', { class: 'gt-meetword' }, picEl, bigEl)),
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
@@ -3449,7 +3454,7 @@
         const line = chant[i];
         const words = String(line).split(/\s+/).filter(Boolean);
         const picSrc = (chantPics && chantPics[i]) || (chantPics ? sentPic(L, line, '') : ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp')) || sentPic(L, line, '');
-        const intro = (L.unit === 2 && i === 0) ? "Let's practice the sound in silly sentences." : '';
+        const intro = (i === 0) ? (pack.intro || "Let's do some rhymes that use the sound!") : '';
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
           onNext() { k++; show(); },
@@ -4076,15 +4081,20 @@
   function readStory(app, L, backHash, onDone, onBack, mode) {
     mode = mode || 'all';
     const pages = mode === 'ask' ? [] : L.story;
-    const ask = mode === 'pages' ? [] : (ASK[L.key] || []).map((q) => Object.assign({}, q));
+    let ask = mode === 'pages' ? [] : (ASK[L.key] || []).map((q) => Object.assign({}, q));
     let i = 0;
     let pageTok = 0;
     const len = () => pages.length + ask.length;
+    /* Story Books (library) stories: end card with Next Story, and Back returns to Story Books. */
+    const libMode = !onDone && !!(IR.storyLibraryMode && IR.storyLibraryMode());
+    if (libMode) backHash = IR.storyLibraryBack(L.unit);
+    function libNext() { return libMode && IR.storyLibraryNext ? IR.storyLibraryNext(L.key) : null; }
+    function libTop(view) { if (libMode && IR.storyLibraryTopBack) IR.storyLibraryTopBack(view.screen, L.unit); }
     function pageSpec() {
       return {
-        lane: 'gt', id: L.key, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: !onDone,
+        lane: 'gt', id: L.key, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: libMode ? false : !onDone,
         goPage() { i++; show(); },
-        finish() { markRead(L.key); if (onDone) onDone(); else location.hash = backHash; },
+        finish() { markRead(L.key); if (libMode) { i = len(); show(); return; } if (onDone) onDone(); else location.hash = backHash; },
         mark() { markRead(L.key); }
       };
     }
@@ -4100,10 +4110,12 @@
       if (last.img) bits.push(h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: last.img, alt: '' })));
       bits.push(h('p', { class: 'u11t-line u11t-storyline' }, 'The end.'));
       view.stage.append(h('div', { class: 'u11t-book' }, ...bits));
+      if (libMode && IR.storyLibraryEnd) IR.storyLibraryEnd(view, { id: L.key, unit: L.unit, again() { ask = mode === 'pages' ? [] : (ASK[L.key] || []).map((q) => Object.assign({}, q)); i = 0; show(); } });
       if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
     }
     function afterBook(auto) {
       markRead(L.key);
+      if (libMode) { showEnd(libNext()); return; }
       const nextStory = !onDone && IR.storyNext ? IR.storyNext('gt', L.key) : null;
       if (nextStory && auto) { IR.storyLeave(nextStory, true); return; }
       if (nextStory) { showEnd(nextStory); return; }
@@ -4118,10 +4130,12 @@
       const p = pages[i];
       const view = shell(app, L, {
         title: L.storyTitle, view: 'book', count: (i + 1) + ' of ' + len(), alwaysNext: true,
-        onNext() { pageTok++; if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
+        onNext() { pageTok++; if (libMode && i >= pages.length - 1 && !ask.length) { i++; show(); return; } if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
         onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       if (view.setForward && IR.storyLabel) view.setForward(IR.storyLabel(pageSpec()));
+      if (libMode && i >= pages.length - 1 && !ask.length && view.setForward) view.setForward('Next');
+      libTop(view);
       view.stage.append(h('div', { class: 'u11t-book' },
         h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: p.img, alt: p.text })),
         h('p', { class: 'u11t-line u11t-storyline' }, wordNode(p.text, L, { sentence: true }))));
@@ -4150,13 +4164,16 @@
         onNext() {
           pageTok++;
           if (!lastQ) { i++; show(); return; }
+          if (libMode) { i++; show(); return; }
           const nextStory = !onDone && IR.storyNext ? IR.storyNext('gt', L.key) : null;
           if (nextStory) { markRead(L.key); IR.storyLeave(nextStory, false); return; }
           afterBook(false);
         },
-        onBack() { pageTok++; if (i > 0) { i--; show(); } }
+        onBack() { pageTok++; if (i > 0) { i--; show(); } else if (libMode) location.hash = backHash; }
       });
-      if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'gt', id: L.key, lastPage: true, more: false, chain: !onDone }));
+      libTop(view);
+      if (libMode && lastQ && view.setForward) view.setForward('Next');
+      else if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'gt', id: L.key, lastPage: true, more: false, chain: !onDone }));
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
       const row = choiceRow(L, shuffle(q.choices.slice()), (w, b) => {
@@ -4473,7 +4490,7 @@
         out.add(changeHintLine(d));
       }
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
-      chantOf(L).forEach((ln) => out.add(ln));
+      const cp = chantPack(L); (cp.lines || []).forEach((ln) => out.add(ln)); if (cp.intro) out.add(cp.intro);
       out.add(FILL_DIR); out.add(ASK_DIR);
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => {
@@ -4486,6 +4503,7 @@
     });
     /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
     PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));
+    Object.values(window.IR_STOP1_CHANTS || {}).forEach((cp) => { if (cp.intro) out.add(cp.intro); (cp.lines || []).forEach((ln) => out.add(ln)); });
     return Array.from(out);
   }
 
@@ -4655,7 +4673,7 @@
     open(app, L, sub) {
       const rest = sub || '';
       if (!rest) { map(app, L); return; }
-      if (rest === 'story') { readStory(app, L, L.unit === 0 ? '#/u0' : '#/library/u' + L.unit); return; }
+      if (rest === 'story') { readStory(app, L, '#/library/u' + L.unit); return; }
       if (rest === 'practice') { practice(app, L); return; }
       const pm = /^practice\/([a-z]+)$/.exec(rest);
       const unitHome = '#/u' + L.unit;

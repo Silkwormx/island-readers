@@ -1620,7 +1620,9 @@
           onNext() { i++; show(); },
           onBack() { if (i > 0) { i--; show(); } else ctx.prev(); }
         });
+        const intro = (i === 0) ? ((pack && pack.intro) || "Let's do some rhymes that use the sound!") : '';
         const bits = [];
+        if (intro) bits.push(h('p', { class: 'ft-intro' }, intro));
         if (pics[i]) {
           const img = h('img', { class: 'gt-chantpic', src: pics[i], alt: line });
           img.addEventListener('error', () => { img.hidden = true; });
@@ -1648,7 +1650,7 @@
         });
         const turn = h('p', { class: 'gt-turn' }, '\u00a0');
         bits.push(lineEl, turn);
-        view.stage.append(h('div', { class: 'u11t-card gt-chant' }, ...bits));
+        view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') }, ...bits));
         let tok = 0;
         const play = () => {
           const mine = ++tok;
@@ -1656,14 +1658,26 @@
           lineEl.classList.remove('is-read');
           turn.textContent = '\u00a0';
           Snd.stop();
+          const gtKey = (t) => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
           return (async () => {
-            for (const btn of buttons) {
+            if (intro && window.IR_GT_LINES && IR_GT_LINES[gtKey(intro)]) {
+              await Snd.play(IR_GT_LINES[gtKey(intro)]);
               if (mine !== tok || !view.scr.ok()) return false;
-              buttons.forEach((b) => b.classList.remove('is-on'));
-              btn.classList.add('is-on');
-              const word = (btn.textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
-              if (word) await Snd.play(W(word));
-              await new Promise((r) => setTimeout(r, 460));
+              await new Promise((r) => setTimeout(r, 140));
+            }
+            const fullClip = window.IR_GT_LINES && IR_GT_LINES[gtKey(line)];
+            if (fullClip) {
+              await Snd.play(fullClip);
+              if (mine !== tok || !view.scr.ok()) return false;
+            } else {
+              for (const btn of buttons) {
+                if (mine !== tok || !view.scr.ok()) return false;
+                buttons.forEach((b) => b.classList.remove('is-on'));
+                btn.classList.add('is-on');
+                const word = (btn.textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
+                if (word) await Snd.play(W(word));
+                await new Promise((r) => setTimeout(r, 180));
+              }
             }
             if (mine !== tok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
@@ -1992,13 +2006,18 @@
     let i = 0;
     let pageTok = 0;
     const pages = mode === 'ask' ? [] : book.pages;
-    const ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
+    let ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q));
     function len() { return pages.length + ask.length; }
+    /* Story Books (library) stories: end card with Next Story, and Back returns to Story Books. */
+    const libMode = !onDone && !!(IR.storyLibraryMode && IR.storyLibraryMode());
+    if (libMode) backHash = IR.storyLibraryBack(1);
+    function libNext() { return libMode && IR.storyLibraryNext ? IR.storyLibraryNext(book.id) : null; }
+    function libTop(view) { if (libMode && IR.storyLibraryTopBack) IR.storyLibraryTopBack(view.screen, 1); }
     function pageSpec() {
       return {
-        lane: 'u11book', id: book.id, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: !onDone,
+        lane: 'u11book', id: book.id, lastPage: i >= pages.length - 1, more: ask.length > 0, chain: libMode ? false : !onDone,
         goPage() { i++; show(); },
-        finish() { markRead(book.id); if (onDone) onDone(); else location.hash = backHash; },
+        finish() { markRead(book.id); if (libMode) { i = len(); show(); return; } if (onDone) onDone(); else location.hash = backHash; },
         mark() { markRead(book.id); }
       };
     }
@@ -2013,10 +2032,12 @@
       view.stage.append(h('div', { class: 'u11t-book' },
         last.art ? h('div', { class: 'u11t-page' }, h('img', { class: 'u11t-scene', src: last.art, alt: '' })) : null,
         h('p', { class: 'u11t-line' }, 'The end.')));
+      if (libMode && IR.storyLibraryEnd) IR.storyLibraryEnd(view, { id: book.id, unit: 1, again() { ask = mode === 'pages' ? [] : book.ask.map((q) => Object.assign({}, q)); i = 0; show(); } });
       if (IR.fitStoryPage) IR.fitStoryPage(view.stage);
     }
     function afterBook(auto) {
       markRead(book.id);
+      if (libMode) { showEnd(libNext()); return; }
       const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
       if (nextStory && auto) { IR.storyLeave(nextStory, true); return; }
       if (nextStory) { showEnd(nextStory); return; }
@@ -2033,10 +2054,12 @@
       const view = shell(app, {
         title: book.title, view: 'book', count: (i + 1) + ' of ' + len(),
         home: backHash, alwaysNext: true,
-        onNext() { pageTok++; if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
+        onNext() { pageTok++; if (libMode && i >= pages.length - 1 && !ask.length) { i++; show(); return; } if (IR.storyTurn) IR.storyTurn(pageSpec(), false); else { i++; show(); } },
         onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
       if (view.setForward && IR.storyLabel) view.setForward(IR.storyLabel(pageSpec()));
+      if (libMode && i >= pages.length - 1 && !ask.length && view.setForward) view.setForward('Next');
+      libTop(view);
       const scene = h('div', { class: 'u11t-page' + (page.hello ? ' is-hello' : '') },
         h('img', { class: 'u11t-scene', src: page.art, alt: page.alt || '' }));
       if (page.hello) scene.append(h('p', { class: 'u11t-bubble', 'aria-hidden': 'true' }, page.line));
@@ -2067,13 +2090,16 @@
         onNext() {
           pageTok++;
           if (!lastQ) { i++; show(); return; }
+          if (libMode) { i++; show(); return; }
           const nextStory = !onDone && IR.storyNext ? IR.storyNext('u11book', book.id) : null;
           if (nextStory) { markRead(book.id); IR.storyLeave(nextStory, false); return; }
           afterBook(false);
         },
         onBack() { pageTok++; if (i > 0) { i--; show(); } else if (onBack) onBack(); else location.hash = backHash; }
       });
-      if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'u11book', id: book.id, lastPage: true, more: false, chain: !onDone }));
+      libTop(view);
+      if (libMode && lastQ && view.setForward) view.setForward('Next');
+      else if (lastQ && view.setForward && IR.storyLabel) view.setForward(IR.storyLabel({ lane: 'u11book', id: book.id, lastPage: true, more: false, chain: !onDone }));
       let locked = false;
       const status = h('p', { class: 'u11t-status' }, '\u00a0');
       const choices = shuffle(q.choices.slice());
