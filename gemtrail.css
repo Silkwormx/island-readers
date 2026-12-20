@@ -1678,3 +1678,14 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gtrail[data-view="chant"] .gt-chantline .gt-chantw{
   display:inline-block;vertical-align:baseline;margin:0 .17em
 }
+
+/* Stop 1 mouth-shape sound demo: the mouth picture alone, centered above the written sound(s); no Zip or Frill portrait.
+   Several written sounds (ei eigh, ai ay, ild ind, old olt ost...) sit as separate teams with clear space between them. */
+.gt-meet.gt-mouthdemo .u11t-conceptrow{justify-content:center}
+.gt-meet.gt-mouthdemo .gt-meetword{align-items:center;margin-left:auto;margin-right:auto}
+.gt-meet .gt-big.gt-bigmulti{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+  column-gap:clamp(1.6rem,5vw,3.2rem);row-gap:.35rem;white-space:normal;overflow-wrap:normal}
+.gt-meet .gt-big.gt-bigmulti .gt-chunk{white-space:nowrap}
+@media (max-width:540px){
+  .gt-meet .gt-big.gt-bigmulti{column-gap:clamp(1.3rem,8vw,2.2rem)}
+}
