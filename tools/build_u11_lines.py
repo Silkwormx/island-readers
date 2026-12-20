@@ -58,7 +58,7 @@ def spoken(t):
             return cap(before) + ' ...'
         if not before:
             return '... ' + after + '.'
-        return cap(before) + ' ... hmm ... ' + after + '.'
+        return cap(before) + ', ' + after + '.'
     # Short a in lyrics and directions is written "aa"; speak it as "ah" like apple.
     t = re.sub(r'\baa\b', 'ah', t, flags=re.I)
     return t
