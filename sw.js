@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261220stop1v3';
+const CACHE = 'ir-20261220stop1v4';
 const ASSETS = [
   "./materials/unit1/Unit1_Assessment_Pack.pdf",
   "./materials/unit2/Unit2_Assessment_Pack.pdf",
