@@ -101,7 +101,7 @@
       {
        "type": "yesno",
        "title": "Does it start with un?",
-       "label": "unlock",
+       "label": "un-",
        "pre": "Does it start like ",
        "post": "?",
        "line": "Does it start like unlock?",
@@ -697,7 +697,7 @@
       {
        "type": "yesno",
        "title": "Does it start with re?",
-       "label": "refill",
+       "label": "re-",
        "pre": "Does it start like ",
        "post": "?",
        "line": "Does it start like refill?",
