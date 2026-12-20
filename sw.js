@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261220stop1v2';
+const CACHE = 'ir-20261220stop1v3';
 const ASSETS = [
   "./materials/unit1/Unit1_Assessment_Pack.pdf",
   "./materials/unit2/Unit2_Assessment_Pack.pdf",
@@ -1774,7 +1774,6 @@ const ASSETS = [
   "./img/u16pics/flew.webp",
   "./img/u16pics/thought.webp",
   "./img/u16pics/sleigh.webp",
-  "./img/u16pics/eight_reindeer_sleigh.webp",
   "./img/u16pics/dough.webp",
   "./img/u16pics/stew.webp",
   "./img/u16pics/new.webp",
@@ -4758,6 +4757,11 @@ const ASSETS = [
   "./audio/gt_tack_change_one_sound_make_sack.mp3",
   "./audio/gt_tap_change_one_sound_make_map.mp3",
   "./audio/gt_tap_the_next_stop_on_the_trail.mp3",
+  "./audio/gt_tap_the_first_stop_on_the_trail.mp3",
+  "./audio/gt_ring_the_bell_kokoro.mp3",
+  "./audio/gt_ring_the_gong_kokoro.mp3",
+  "./audio/sfx_lesson_fanfare.mp3",
+  "./audio/sfx_unit_flourish.mp3",
   "./audio/gt_tap_the_word_that_names_the_picture.mp3",
   "./audio/gt_hear_the_word_is_the_vowel_long_or_short.mp3",
   "./audio/gt_hear_the_word_tap_long_a_or_short_a.mp3",
@@ -11951,7 +11955,19 @@ const ASSETS = [
   "./img/trail/u133-night.webp",
   "./img/trail/u133-night-phone.webp",
   "./img/trail/u142-twilight.webp",
-  "./img/trail/u142-twilight-phone.webp"
+  "./img/trail/u142-twilight-phone.webp",
+  "./img/trail/u152-afternoon.webp",
+  "./img/trail/u152-afternoon-phone.webp",
+  "./img/trail/u153-sunset.webp",
+  "./img/trail/u153-sunset-phone.webp",
+  "./img/trail/u162-afternoon.webp",
+  "./img/trail/u162-afternoon-phone.webp",
+  "./img/trail/u163-dusk.webp",
+  "./img/trail/u163-dusk-phone.webp",
+  "./img/trail/u172-twilight.webp",
+  "./img/trail/u172-twilight-phone.webp",
+  "./img/trail/u182-twilight.webp",
+  "./img/trail/u182-twilight-phone.webp"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
