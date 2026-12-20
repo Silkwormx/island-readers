@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u151",
+     "sentencePics": {
+      "Zip has a coin.": "img/u151_p01.webp",
+      "A boy has a toy.": "img/sentpics/u151_boy.webp",
+      "The toy boat is in the pond.": "img/u151_p02.webp",
+      "Point to the soil.": "img/u151_p04.webp"
+     },
      "n": "15.1",
      "unit": 15,
      "name": "oi, oy",
@@ -625,6 +631,12 @@
     },
     {
      "key": "u152",
+     "sentencePics": {
+      "A big cloud hung in the south.": "img/u152_p01.webp",
+      "Zip found a round pot.": "img/u152_p02.webp",
+      "The mouse ran in the house.": "img/u152_p04.webp",
+      "Frill sits on a couch.": "img/u152_p05.webp"
+     },
      "n": "15.2",
      "unit": 15,
      "name": "ou (out)",
@@ -1222,6 +1234,12 @@
     },
     {
      "key": "u153",
+     "sentencePics": {
+      "A brown cow came to town.": "img/u153_p01.webp",
+      "An owl sat in a big oak.": "img/u153_p01.webp",
+      "A clown in a crown ran down the street.": "img/u153_p03.webp",
+      "Frill put a flower on the cow.": "img/u153_p04.webp"
+     },
      "n": "15.3",
      "unit": 15,
      "name": "ow (cow)",

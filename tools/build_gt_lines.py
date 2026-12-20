@@ -37,9 +37,9 @@ def spoken(t):
     k = key(t)
     if 'blank' in k.split():
         before, after = [x.strip() for x in t.split('blank', 1)]
-        if not after: return before + ' ...'
-        if not before: return '... ' + after
-        return before + ' ... hmm ... ' + after
+        if not after: return before
+        if not before: return after
+        return before + ' ' + after
     # The suffix -ly on its own is said "lee", not spelled L Y (Unit 19).
     t = re.sub(r'(?<![A-Za-z])-?ly\b', 'lee', t)
     # Prefixes on their own (Unit 21): un-, re-, pre- are said as sounds, not spelled or read as "Re".
@@ -76,12 +76,46 @@ async def one(t, sem):
                 # Dec 6: no rubberband stretch (it sounded like an echo). The slow read-aloud pace comes from the voice rate.
                 raw = SAYAS.get(k) or spoken(t)
                 # Kid-friendly pace: directions stay close to a natural read, stories a little slower so sounds stay clear.
-                rate, tempo = (('-8%' if len(k.split()) == 1 else '-18%'), None) if story else ('-8%', None)
-                await edge_tts.Communicate(replace_read_present(respell(pause_to(raw))), VOICE, rate=rate).save(tmp)
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
-                                ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',
-                                '-ac', '1', '-b:a', '64k', out], check=True)
-                os.remove(tmp)
+                rate, tempo = (('-2%' if len(k.split()) == 1 else '-6%'), None) if story else ('-2%', None)
+                if 'blank' in k.split():
+                    before, after = [x.strip() for x in re.split(r'\bblank\b', t, maxsplit=1, flags=re.I)]
+                    parts = []
+                    if before:
+                        b_raw = out + '.b.raw.mp3'
+                        b_wav = out + '.b.wav'
+                        await edge_tts.Communicate(replace_read_present(respell(before)), VOICE, rate='-2%').save(b_raw)
+                        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', b_raw, '-af',
+                                        'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.05,areverse',
+                                        '-ar', '24000', '-ac', '1', b_wav], check=True)
+                        os.remove(b_raw)
+                        parts.append(b_wav)
+                    sil_wav = out + '.sil.wav'
+                    sil_dur = '0.45' if (before and after) else '0.35'
+                    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono',
+                                    '-t', sil_dur, sil_wav], check=True)
+                    parts.append(sil_wav)
+                    if after:
+                        a_raw = out + '.a.raw.mp3'
+                        a_wav = out + '.a.wav'
+                        await edge_tts.Communicate(replace_read_present(respell(after)), VOICE, rate='-2%').save(a_raw)
+                        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a_raw, '-af',
+                                        'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.12,areverse',
+                                        '-ar', '24000', '-ac', '1', a_wav], check=True)
+                        os.remove(a_raw)
+                        parts.append(a_wav)
+                    cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+                    for pt in parts: cmd += ['-i', pt]
+                    fc = ''.join('[%d:a]' % i for i in range(len(parts))) + 'concat=n=%d:v=0:a=1[a]' % len(parts)
+                    cmd += ['-filter_complex', fc, '-map', '[a]', '-ac', '1', '-b:a', '64k', out]
+                    subprocess.run(cmd, check=True)
+                    for pt in parts:
+                        if os.path.exists(pt): os.remove(pt)
+                else:
+                    await edge_tts.Communicate(replace_read_present(respell(pause_to(raw))), VOICE, rate=rate).save(tmp)
+                    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af',
+                                    ('rubberband=tempo=%s,' % tempo if tempo else '') + 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.2,areverse',
+                                    '-ac', '1', '-b:a', '64k', out], check=True)
+                    os.remove(tmp)
                 return k, fname(k)
             except Exception:
                 await asyncio.sleep(1.5)

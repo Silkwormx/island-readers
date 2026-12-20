@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u121",
+     "sentencePics": {
+      "Zip and Frill load a boat.": "img/u121n_p01.webp",
+      "Zip gets his coat back.": "img/u121n_p06.webp",
+      "The boat floats away from the dock.": "img/u121n_p04.webp",
+      "An oak log is in the way!": "img/u121n_p05.webp"
+     },
      "n": "12.1",
      "unit": 12,
      "name": "oa, oe",
@@ -594,6 +600,12 @@
     },
     {
      "key": "u122",
+     "sentencePics": {
+      "Zip and Frill have a yellow rowboat.": "img/u122n_p01.webp",
+      "Frill has a pillow.": "img/sentpics/u122_pillow.webp",
+      "The rowboat glides past a crow.": "img/u122n_p04.webp",
+      "The crow sits in the bowl.": "img/u122n_p06.webp"
+     },
      "n": "12.2",
      "unit": 12,
      "name": "ow",
@@ -1136,6 +1148,12 @@
     },
     {
      "key": "u123",
+     "sentencePics": {
+      "The pie is on a high shelf.": "img/u123n_p01.webp",
+      "That night, Zip tried to sneak a bite.": "img/u123n_p02.webp",
+      "Frill has a tie.": "img/sentpics/u123_tie.webp",
+      "They split the pie.": "img/u123n_p06.webp"
+     },
      "n": "12.3",
      "unit": 12,
      "name": "ie, igh",

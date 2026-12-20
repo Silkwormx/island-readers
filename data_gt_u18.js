@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u181",
+     "sentencePics": {
+      "Zip had a crate to wrap.": "img/u181_p01.webp",
+      "He tied a knot, but the knot was wrong!": "img/u181_p02.webp",
+      "Frill has a watch on her wrist.": "img/sentpics/u181_wrist.webp",
+      "A wren wrecked the wrap.": "img/u181_p05.webp"
+     },
      "n": "18.1",
      "unit": 18,
      "name": "kn, wr",
@@ -595,6 +601,12 @@
     },
     {
      "key": "u182",
+     "sentencePics": {
+      "A lamb had to climb to the sign.": "img/u182_p01.webp",
+      "A gnome left a crumb and a comb by the sign.": "img/u182_p02.webp",
+      "Zip saw a ghost by the gate.": "img/u182_p03.webp",
+      "Frill held up her thumb.": "img/u182_p04.webp"
+     },
      "n": "18.2",
      "unit": 18,
      "name": "mb, gn, gh",

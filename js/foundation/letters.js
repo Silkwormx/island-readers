@@ -595,7 +595,7 @@
         if (!window.speechSynthesis || !text) { resolve(false); return; }
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'en-US';
-        u.rate = 0.82;
+        u.rate = 1.0;
         let done = false;
         const fin = () => { if (done) return; done = true; resolve(true); };
         u.onend = fin;
@@ -645,7 +645,7 @@
       if (!said) { resolve(false); return; }
       const u = new SpeechSynthesisUtterance(said);
       u.lang = 'en-US';
-      u.rate = 0.82;
+      u.rate = 1.0;
       let at = 0;
       let edged = false;
       u.onboundary = (ev) => {
