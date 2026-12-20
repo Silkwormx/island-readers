@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u141",
+     "sentencePics": {
+      "Zip has a saw.": "img/sentpics/u141_saw.webp",
+      "The fawn sat on the lawn.": "img/sentpics/u141_fawn.webp",
+      "The hawk has big claws.": "img/u141_p02.webp",
+      "Frill sips with a straw.": "img/sentpics/u141_straw.webp"
+     },
      "n": "14.1",
      "unit": 14,
      "name": "aw, au, augh",
@@ -664,6 +670,12 @@
     },
     {
      "key": "u142",
+     "sentencePics": {
+      "Frill has a red sweater.": "img/u142_p01.webp",
+      "Zip has bread and jam.": "img/sentpics/u142_bread.webp",
+      "A feather fell on his head.": "img/sentpics/u142_feather.webp",
+      "Frill has a spool of thread.": "img/u142_p05.webp"
+     },
      "n": "14.2",
      "unit": 14,
      "name": "ea (bread)",

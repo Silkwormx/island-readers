@@ -496,7 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
-    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, unitName: 'Short Vowels' }, stopInfo) : '';
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
     const unitBtn = h('button', {
@@ -1366,7 +1366,8 @@
         render(item, status, hit) {
           /* The picture stays hidden (a ? card) until the right word is tapped. */
           const pn = picNode(item.pic, 'u11t-pic u11t-bigpic');
-          const frame = pn ? h('div', { class: 'gt-fillframe is-hidden', 'aria-hidden': 'true' }, pn) : null;
+          /* IR-97: show the sentence picture from the start, like the other lessons' Read and choose. */
+          const frame = pn ? h('div', { class: 'gt-fillframe' }, pn) : null;
           const row = choiceRow(item.choices, (w, b) => {
             if (w === item.answer && frame) { frame.classList.remove('is-hidden'); frame.removeAttribute('aria-hidden'); }
             hit(w === item.answer, b);

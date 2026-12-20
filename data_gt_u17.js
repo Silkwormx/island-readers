@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u171",
+     "sentencePics": {
+      "Zip and Frill slid on the ice.": "img/u171_p04.webp",
+      "We can dance on this ice!": "img/u171_p02.webp",
+      "A prince had a nice face.": "img/u171_p03.webp",
+      "This is a nice place!": "img/u171_p06.webp"
+     },
      "n": "17.1",
      "unit": 17,
      "name": "soft c",
@@ -583,6 +589,12 @@
     },
     {
      "key": "u172",
+     "sentencePics": {
+      "A giant kept a gem in a cage.": "img/u172_p01.webp",
+      "That gem is huge!": "img/u172_p02.webp",
+      "Frill had a page on magic.": "img/u172_p03.webp",
+      "A giant is on a stage.": "img/sentpics/u172_stage.webp"
+     },
      "n": "17.2",
      "unit": 17,
      "name": "soft g",
