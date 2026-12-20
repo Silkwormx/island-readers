@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261220p210';
+const CACHE = 'ir-20261220p214';
 const ASSETS = [
   "./img/trail/u42-sunset.webp",
   "./img/trail/u42-sunset-phone.webp",
@@ -11924,7 +11924,44 @@ const ASSETS = [
   "./img/sentpics/u91_shark.webp",
   "./img/sentpics/u93_hammer.webp",
   "./img/sentpics/u93_hen.webp",
-  "./img/sentpics/u94_girl.webp"
+  "./img/sentpics/u94_girl.webp",
+  "./materials/team1/Team1_Teacher_Guide.pdf",
+  "./materials/team2/Team2_Teacher_Guide.pdf",
+  "./materials/team3/Team3_Teacher_Guide.pdf",
+  "./materials/team4/Team4_Teacher_Guide.pdf",
+  "./materials/team5/Team5_Teacher_Guide.pdf",
+  "./materials/team6/Team6_Teacher_Guide.pdf",
+  "./materials/team7/Team7_Teacher_Guide.pdf",
+  "./materials/unit11/Lesson11.1_Teacher_Guide.pdf",
+  "./materials/unit11/Lesson11.2_Teacher_Guide.pdf",
+  "./materials/unit12/Lesson12.1_Teacher_Guide.pdf",
+  "./materials/unit12/Lesson12.2_Teacher_Guide.pdf",
+  "./materials/unit12/Lesson12.3_Teacher_Guide.pdf",
+  "./materials/unit13/Lesson13.1_Teacher_Guide.pdf",
+  "./materials/unit13/Lesson13.2_Teacher_Guide.pdf",
+  "./materials/unit13/Lesson13.3_Teacher_Guide.pdf",
+  "./materials/unit14/Lesson14.1_Teacher_Guide.pdf",
+  "./materials/unit14/Lesson14.2_Teacher_Guide.pdf",
+  "./materials/unit15/Lesson15.1_Teacher_Guide.pdf",
+  "./materials/unit15/Lesson15.2_Teacher_Guide.pdf",
+  "./materials/unit15/Lesson15.3_Teacher_Guide.pdf",
+  "./materials/unit16/Lesson16.1_Teacher_Guide.pdf",
+  "./materials/unit16/Lesson16.2_Teacher_Guide.pdf",
+  "./materials/unit16/Lesson16.3_Teacher_Guide.pdf",
+  "./materials/unit17/Lesson17.1_Teacher_Guide.pdf",
+  "./materials/unit17/Lesson17.2_Teacher_Guide.pdf",
+  "./materials/unit18/Lesson18.1_Teacher_Guide.pdf",
+  "./materials/unit18/Lesson18.2_Teacher_Guide.pdf",
+  "./materials/unit19/Lesson19.1_Teacher_Guide.pdf",
+  "./materials/unit19/Lesson19.2_Teacher_Guide.pdf",
+  "./materials/unit20/Lesson20.1_Teacher_Guide.pdf",
+  "./materials/unit20/Lesson20.2_Teacher_Guide.pdf",
+  "./materials/unit20/Lesson20.3_Teacher_Guide.pdf",
+  "./materials/unit21/Lesson21.1_Teacher_Guide.pdf",
+  "./materials/unit21/Lesson21.2_Teacher_Guide.pdf",
+  "./materials/unit22/Lesson22.1_Teacher_Guide.pdf",
+  "./materials/unit22/Lesson22.2_Teacher_Guide.pdf",
+  "./materials/unit22/Lesson22.3_Teacher_Guide.pdf"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
