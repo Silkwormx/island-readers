@@ -1527,9 +1527,9 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
     justify-content:center
   }
   .gtrail[data-view="chant"] .gt-chantpic{
-    flex:1 1 auto;width:100%;max-width:100%;min-height:0;
-    height:auto;max-height:min(100%,96vw);
-    object-fit:cover;object-position:center
+    flex:0 1 auto;width:auto;max-width:min(100%,92vw);min-height:0;
+    height:auto;max-height:min(46vh,88vw);
+    object-fit:contain;object-position:center
   }
   .gtrail[data-view="chant"] .gt-chantline{flex:none;font-size:clamp(1.25rem,5vw,1.8rem)}
   .gtrail[data-view="chant"] .gt-turn{flex:none}
@@ -1601,31 +1601,31 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-swaparrow { color: #D96B27; font-size: 1.1em; font-weight: 700; }
 .gt-swapslot { display: inline-flex; align-items: center; justify-content: center; min-width: 110px; min-height: 1.45em; padding: 8px 22px; border: 3px dashed #D96B27; border-radius: 18px; background: #FFF7EB; color: #D96B27; }
 .gt-swapslot.is-in { border-style: solid; border-color: #2F8F5B; background: #EAF8F0; color: #243038; }
-.gt-chant .ft-intro { margin: 0 0 8px; font-family: 'Andika', sans-serif; font-size: clamp(19px, 2.5vw, 24px); font-weight: 700; color: #2A4B5C; text-align: center; }
+.gt-chant .ft-intro { margin: 0 0 .25rem; font-family: 'Andika', sans-serif; font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 700; color: #2A4B5C; text-align: center; line-height: 1.25; }
 
 /* IR-91: trail stop pictures show big and whole.
    Wide screens: a stop with one picture puts the picture beside the words and buttons, so the picture
    can use the full height of the card. Swap a letter (chain) stops keep their stacked layout.
    Phones: the small case picture and the yes/no picture grow into the free space. */
 @media (min-width:900px){
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard){
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant){
   display:grid!important; width:min(100% - 1.5rem, 76rem)!important; max-width:none!important;
   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
   grid-template-rows:repeat(8,auto); align-content:center; justify-items:center; column-gap:1.5rem; row-gap:.5rem;
 }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > img{
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > img{
   grid-column:1; grid-row:1 / span 8; align-self:stretch; justify-self:center;
   width:auto!important; height:100%!important; max-width:100%!important; max-height:100%!important;
   min-height:0!important; object-fit:contain!important;
 }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :not(img){ grid-column:2; max-width:100%; align-self:start; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > img{ box-sizing:border-box; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(2){ grid-row:1; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(3){ grid-row:2; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(4){ grid-row:3; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(5){ grid-row:4; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(6){ grid-row:5; }
-:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard) > :nth-child(7){ grid-row:6; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :not(img){ grid-column:2; max-width:100%; align-self:start; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > img{ box-sizing:border-box; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(2){ grid-row:1; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(3){ grid-row:2; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(4){ grid-row:3; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(5){ grid-row:4; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(6){ grid-row:5; }
+:is(.gtrail,.u11trail) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :nth-child(7){ grid-row:6; }
 
 }
 @media (min-width:900px){
@@ -1654,3 +1654,38 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-art-u32 .gt-endgem{left:100%;top:60%}
 /* Lesson trail art (Units 4, 5, and 6 later lessons). Each lesson has a 16:9 desktop scene and a tall
    9:16 phone scene, both with a painted path and an empty wooden bell hanger. */
+
+/* Stop 1 example words: four picture word boxes make a balanced 2 x 2 grid, never 3 + 1 with one
+   stray box alone (and stretched) on a second row, and never a clipped second row. */
+.gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child){
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:min(100%,40rem)!important;margin-left:auto;margin-right:auto;gap:.45rem .8rem
+}
+.gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child) > .ir-wordbox{
+  flex:none!important;width:auto!important;max-width:none!important
+}
+@media (max-width:520px){
+  .gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child){
+    width:min(100%,22rem)!important;gap:.4rem .5rem
+  }
+}
+
+/* Stop 1 silly sentences: words flow as inline text so lines wrap evenly (text-wrap: balance),
+   never leaving one stray word alone on the last line. Every word sits on the same baseline. */
+.gtrail[data-view="chant"] .gt-chantline{
+  display:block;text-align:center;text-wrap:balance
+}
+.gtrail[data-view="chant"] .gt-chantline .gt-chantw{
+  display:inline-block;vertical-align:baseline;margin:0 .17em
+}
+
+/* Stop 1 mouth-shape sound demo: the mouth picture alone, centered above the written sound(s); no Zip or Frill portrait.
+   Several written sounds (ei eigh, ai ay, ild ind, old olt ost...) sit as separate teams with clear space between them. */
+.gt-meet.gt-mouthdemo .u11t-conceptrow{justify-content:center}
+.gt-meet.gt-mouthdemo .gt-meetword{align-items:center;margin-left:auto;margin-right:auto}
+.gt-meet .gt-big.gt-bigmulti{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+  column-gap:clamp(1.6rem,5vw,3.2rem);row-gap:.35rem;white-space:normal;overflow-wrap:normal}
+.gt-meet .gt-big.gt-bigmulti .gt-chunk{white-space:nowrap}
+@media (max-width:540px){
+  .gt-meet .gt-big.gt-bigmulti{column-gap:clamp(1.3rem,8vw,2.2rem)}
+}

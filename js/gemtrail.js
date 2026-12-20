@@ -3331,10 +3331,15 @@
         const picEl = m.mouth
           ? h('img', { class: 'u11t-pic gt-meetpic gt-mouthpic', src: m.mouth, alt: 'A mouth saying ' + (m.big || '') })
           : (m.pic ? h('img', { class: 'u11t-pic gt-meetpic', src: m.pic, alt: m.picAlt || '' }) : pic(m.word, 'u11t-pic gt-meetpic'));
-        const bigEl = m.big ? h('p', { class: 'u11t-letter gt-big' }, h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, m.big)) : null;
-        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' },
+        /* Several written sounds (ei eigh, ai ay, ild ind...): each team is its own span with clear space between. */
+        const bigParts = m.big ? String(m.big).trim().split(/\s+/).filter(Boolean) : [];
+        const bigEl = bigParts.length ? h('p', { class: 'u11t-letter gt-big' + (bigParts.length > 1 ? ' gt-bigmulti' : '') },
+          ...bigParts.map((t) => h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, t))) : null;
+        /* Mouth-shape sound demo: only the mouth picture, centered above the written sound(s). No Zip or Frill portrait. */
+        const mouthDemo = !!m.mouth;
+        view.stage.append(h('div', { class: 'u11t-card u11t-concept gt-meet' + (mouthDemo ? ' gt-mouthdemo' : '') },
           h('div', { class: 'u11t-conceptrow' },
-            h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
+            mouthDemo ? null : h('img', { class: 'u11t-pose gt-who' + (m.who === 'frill' ? ' is-frill' : ''), src: who, alt: m.who === 'frill' ? 'Frill' : 'Zip' }),
             h('div', { class: 'gt-meetword' }, picEl, bigEl)),
           h('p', { class: 'u11t-prompt' }, m.cap),
           chips));
@@ -3424,7 +3429,7 @@
         const line = chant[i];
         const words = String(line).split(/\s+/).filter(Boolean);
         const picSrc = (chantPics && chantPics[i]) || (chantPics ? sentPic(L, line, '') : ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp')) || sentPic(L, line, '');
-        const intro = (L.unit === 2 && i === 0) ? "Let's practice the sound in silly sentences." : '';
+        const intro = (i === 0) ? (pack.intro || "Let's do some rhymes that use the sound!") : '';
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
           onNext() { k++; show(); },
@@ -4460,7 +4465,7 @@
         out.add(changeHintLine(d));
       }
       L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, 4).forEach((x) => { out.add(x.say); out.add(x.text); });
-      chantOf(L).forEach((ln) => out.add(ln));
+      const cp = chantPack(L); (cp.lines || []).forEach((ln) => out.add(ln)); if (cp.intro) out.add(cp.intro);
       out.add(FILL_DIR); out.add(ASK_DIR);
       (ASK[L.key] || []).forEach((q) => { out.add(q.q); out.add(q.line); });
       (L.pa || []).forEach((g) => {
@@ -4473,6 +4478,7 @@
     });
     /* IR-35: a data pack can list extra lines it says itself (Foundations meet pages, letter games). */
     PACKS.forEach((p) => (p.spoken || []).forEach((t) => out.add(t)));
+    Object.values(window.IR_STOP1_CHANTS || {}).forEach((cp) => { if (cp.intro) out.add(cp.intro); (cp.lines || []).forEach((ln) => out.add(ln)); });
     return Array.from(out);
   }
 

@@ -1620,7 +1620,9 @@
           onNext() { i++; show(); },
           onBack() { if (i > 0) { i--; show(); } else ctx.prev(); }
         });
+        const intro = (i === 0) ? ((pack && pack.intro) || "Let's do some rhymes that use the sound!") : '';
         const bits = [];
+        if (intro) bits.push(h('p', { class: 'ft-intro' }, intro));
         if (pics[i]) {
           const img = h('img', { class: 'gt-chantpic', src: pics[i], alt: line });
           img.addEventListener('error', () => { img.hidden = true; });
@@ -1648,7 +1650,7 @@
         });
         const turn = h('p', { class: 'gt-turn' }, '\u00a0');
         bits.push(lineEl, turn);
-        view.stage.append(h('div', { class: 'u11t-card gt-chant' }, ...bits));
+        view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') }, ...bits));
         let tok = 0;
         const play = () => {
           const mine = ++tok;
@@ -1656,14 +1658,26 @@
           lineEl.classList.remove('is-read');
           turn.textContent = '\u00a0';
           Snd.stop();
+          const gtKey = (t) => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
           return (async () => {
-            for (const btn of buttons) {
+            if (intro && window.IR_GT_LINES && IR_GT_LINES[gtKey(intro)]) {
+              await Snd.play(IR_GT_LINES[gtKey(intro)]);
               if (mine !== tok || !view.scr.ok()) return false;
-              buttons.forEach((b) => b.classList.remove('is-on'));
-              btn.classList.add('is-on');
-              const word = (btn.textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
-              if (word) await Snd.play(W(word));
-              await new Promise((r) => setTimeout(r, 460));
+              await new Promise((r) => setTimeout(r, 140));
+            }
+            const fullClip = window.IR_GT_LINES && IR_GT_LINES[gtKey(line)];
+            if (fullClip) {
+              await Snd.play(fullClip);
+              if (mine !== tok || !view.scr.ok()) return false;
+            } else {
+              for (const btn of buttons) {
+                if (mine !== tok || !view.scr.ok()) return false;
+                buttons.forEach((b) => b.classList.remove('is-on'));
+                btn.classList.add('is-on');
+                const word = (btn.textContent || '').replace(/[^A-Za-z]/g, '').toLowerCase();
+                if (word) await Snd.play(W(word));
+                await new Promise((r) => setTimeout(r, 180));
+              }
             }
             if (mine !== tok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
