@@ -1540,6 +1540,7 @@ window.IR_GT_LINES = {
   'tap the little letter': 'audio/gt_tap_the_little_letter.mp3',
   'tap the missing letters': 'audio/gt_tap_the_missing_letters.mp3',
   'tap the next stop on the trail': 'audio/gt_tap_the_next_stop_on_the_trail.mp3',
+  'tap the first stop on the trail': 'audio/gt_tap_the_first_stop_on_the_trail.mp3',
   'tap the picture that rhymes': 'audio/gt_tap_the_picture_that_rhymes.mp3',
   'tap the picture that starts with this sound': 'audio/gt_tap_the_picture_that_starts_with_this_sound.mp3',
   'tap the picture with this sound': 'audio/gt_tap_the_picture_with_this_sound.mp3',
