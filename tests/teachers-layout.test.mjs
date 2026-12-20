@@ -26,11 +26,19 @@ test('All Teacher Guides and Printables is the calm unit-by-unit layout', () => 
   assert.match(css, /body:has\(\.tmscreen\) #soundfix/);
 });
 
-test('Materials and Settings keeps one home button and tucks Settings in a closed dropdown', () => {
-  assert.match(screens, /label: 'Materials\\n& Settings'/);
-  assert.match(screens, /h\('details', \{ class: 'gusettings' \}/);
-  assert.match(screens, /'aria-expanded': 'false'/);
+
+
+test('Home has two grown-up dropdowns, Slideshows and Printables and Settings, with no Print slides', () => {
+  assert.equal(screens.includes("label: 'Materials\\n& Settings'"), false);
+  assert.match(screens, /homeDropButton\('slides', \['Slideshows', '& Printables'\]/);
+  assert.match(screens, /homeDropButton\('settings', \['Settings'\]/);
+  assert.match(screens, /IR\.materialsUnitList/);
+  assert.ok(screens.includes("h('b', null, 'Where to Start'), h('small', null, 'Find the right starting lesson with a short check')"));
+  assert.equal(screens.includes('Quick Start'), false);
   for (const item of ['Student progress report', 'Install on this device', "Reset this child's progress", 'Treasure chest word checks (optional)']) {
     assert.ok(screens.includes(item), item);
   }
+  assert.ok(screens.includes("'My Progress'"));
+  const tiles = fs.readFileSync(new URL('../hometiles.css', import.meta.url), 'utf8');
+  assert.match(tiles, /\.homedrop-panel\{/);
 });

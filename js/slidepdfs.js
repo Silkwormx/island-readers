@@ -471,8 +471,14 @@
         if (listWrap.childNodes.length) panel.append(listWrap);
       }
       sharedCards.forEach(function (d) { panel.append(sharedSection(d)); });
+      /* IR-100 v3: a clear Close button in a sticky header at the top of the menu. */
+      const closeBtn = h('button', { class: 'ul-tmclose', type: 'button', 'aria-label': 'Close' },
+        h('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' }));
+      const closeBar = h('div', { class: 'ul-tmclosebar' }, closeBtn);
+      panel.prepend(closeBar);
       function button(wrapClass) {
       const wrap = h('div', { class: wrapClass || 'ul-slidewrap' }, btn);
+      closeBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); btn.focus(); });
       /* On the page, not inside the trail, so the map cannot paint over it. */
       document.body.appendChild(panel);
       function setOpen(open) {

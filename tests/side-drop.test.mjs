@@ -57,7 +57,7 @@ test('home and Foundation sidebars use the dropdown and keep Continue', () => {
   assert.match(drop, /'aria-label': 'Close'/);
   assert.match(screens, /resetSideGroup\('home'\)/);
   assert.match(screens, /label: 'About Island Readers'/);
-  assert.match(screens, /'Where to Start. Opens the trail map and the placement test.'/);
+  assert.match(screens, /'My Progress. Opens the trail map of your bells.'/);
   assert.match(screens, /function openTrailMap/);
   assert.match(screens, /label: 'Heart Words'/);
   assert.match(screens, /tab\('#\/find', 'Search'/);

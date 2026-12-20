@@ -20,8 +20,8 @@ test('home has an About bar above the picture and square tiles under it', () => 
   assert.match(home, /tab\('#\/find', 'Search', TILE.search\)/);
   assert.match(home, /short: 'About'/);
   assert.match(home, /short: 'Heart Words'/);
-  assert.match(home, /'Where to Start'\)/);
-  assert.match(home, /Where to Start\. Opens the trail map and the placement test/);
+  assert.match(home, /'My Progress'\)/);
+  assert.match(home, /My Progress\. Opens the trail map of your bells/);
   assert.match(home, /homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.equal(home.includes('aboutDrop, trailBtn'), false);
   assert.match(tiles, /aspect-ratio:1 \/ 1/);
@@ -73,7 +73,7 @@ test('home remembers the last unit, and the header has Jump to unit', () => {
   assert.match(head, /function lastHomeUnit/);
   assert.match(head, /function setupHomeScroll/);
   assert.match(home, /Jump to unit/);
-  assert.match(home, /Materials\\n& Settings/);
+  assert.match(home, /homeGrownMenus/);
   assert.match(home, /home-corner/);
   assert.match(home, /homejump-btn/);
   assert.match(home, /setupHomeScroll\(scr, grid, banner, jumpBtn\)/);

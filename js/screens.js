@@ -266,11 +266,11 @@
     }
     const b = h('button', { class: label ? 'grownwrap' : 'gear', type: 'button', 'aria-label': aria }, lab, icon('gear'));
     let t = null;
-    const start = () => { b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openGrownups(); }, 800); };
+    const start = () => { b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openHomeSettingsFallback(); }, 800); };
     const stop = () => { b.classList.remove('holding'); clearTimeout(t); };
     b.addEventListener('pointerdown', start); b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
     b.addEventListener('click', () => toast('Press and hold for ' + plain + '.'));
-    b.addEventListener('keydown', (e) => { if (e.key === 'Enter') openGrownups(); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter') openHomeSettingsFallback(); });
     return b;
   }
   function openModal(content, cls) {
@@ -343,42 +343,133 @@
   };
   let deferredInstall = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
-  function openGrownups() {
-    /* IR-100: calm Materials and Settings. Teacher materials come first.
-       The movement and timer switches are gone; saved values still apply in the background. */
+  /* IR-100 v3: the home screen has two separate dropdowns for grown-ups, Slideshows and Printables, and Settings. */
+  const TM_UNIT_NAMES = {
+    0: 'Learn the letters', 1: 'Short Vowels and Floss', 2: 'Blends', 3: 'Digraphs', 4: 'Glued Sounds',
+    5: 'Silent e', 6: 'Endings', 7: 'Syllables', 8: 'Tricky Sounds', 9: 'Bossy R', 10: 'More Bossy R',
+    11: 'Long A and E Teams', 12: 'Long O and I Teams'
+  };
+  const homeDrops = [];
+  function closeHomeDrops(except) {
+    homeDrops.forEach((d) => { if (d !== except) d.close(false); });
+  }
+  function homeDropButton(kind, lines, ico, aria) {
+    const b = h('button', { class: 'homedrop-btn homedrop-' + kind, type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-label': aria },
+      icon(ico), h('span', { class: 'homedrop-lab' }, ...lines.flatMap((line, i) => i ? [h('br'), line] : [line])));
+    const panel = h('div', { class: 'homedrop-panel homedrop-' + kind + '-panel', role: 'dialog', 'aria-label': aria, hidden: '' });
+    let isOpen = false;
+    const place = () => {
+      const r = b.getBoundingClientRect();
+      panel.style.top = Math.round(r.bottom + 8) + 'px';
+      panel.style.maxHeight = Math.max(240, window.innerHeight - r.bottom - 20) + 'px';
+    };
+    const api = {
+      btn: b, panel,
+      close(refocus) {
+        if (!isOpen) return;
+        isOpen = false; panel.hidden = true; b.setAttribute('aria-expanded', 'false');
+        if (refocus) b.focus();
+      },
+      open() {
+        closeHomeDrops(api);
+        isOpen = true; panel.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
+      }
+    };
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (isOpen) api.close(false); else api.open(); });
+    panel.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a) setTimeout(() => api.close(false), 0);
+    });
+    window.addEventListener('resize', () => { if (isOpen) place(); });
+    window.addEventListener('hashchange', () => api.close(false));
+    homeDrops.push(api);
+    return api;
+  }
+  function openHomeSettingsFallback() {
+    const d = homeDrops.filter((x) => x.btn.classList.contains('homedrop-settings'))[0];
+    if (d) d.open();
+  }
+  let homeDropDocReady = false;
+  function homeDropDocHandlers() {
+    if (homeDropDocReady) return;
+    homeDropDocReady = true;
+    document.addEventListener('click', (e) => {
+      homeDrops.forEach((d) => { if (!d.panel.contains(e.target) && !d.btn.contains(e.target)) d.close(false); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') homeDrops.forEach((d) => { if (!d.panel.hidden) d.close(true); });
+    });
+  }
+  function dropHead(panel, title) {
+    const x = h('button', { class: 'homedrop-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
+    x.addEventListener('click', (e) => { e.stopPropagation(); const d = homeDrops.filter((q) => q.panel === panel)[0]; if (d) d.close(true); });
+    return h('div', { class: 'homedrop-head' }, h('h2', { class: 'homedrop-title' }, title), x);
+  }
+  function whereToStartRow() {
+    return h('a', { class: 'homedrop-start', href: '#/placement' },
+      h('span', { class: 'homedrop-starttext' }, h('b', null, 'Where to Start'), h('small', null, 'Find the right starting lesson with a short check')),
+      h('span', { class: 'homedrop-go', 'aria-hidden': 'true' }, '\u203A'));
+  }
+  function slidesDropPanel(panel) {
+    panel.append(dropHead(panel, 'Slideshows and Printables'));
+    panel.append(whereToStartRow());
+    const list = h('div', { class: 'homedrop-units' });
+    for (let u = 0; u <= 22; u++) {
+      const label = u === 0 ? 'Foundations' : 'Unit ' + u;
+      const data = IR.unitMaterialsData ? IR.unitMaterialsData(u) : null;
+      const name = TM_UNIT_NAMES[u] || (data && data.name) || '';
+      const count = data ? (data.lessons || []).length : 0;
+      const body = h('div', { class: 'tmsecbody homedrop-unitbody' });
+      const sec = h('details', { class: 'tmsec homedrop-unit', id: 'homedrop-unit-' + u },
+        h('summary', { class: 'tmsechead' },
+          h('span', { class: 'tmsecname' }, h('b', null, label), name ? h('span', { class: 'tmsectitle' }, name) : null),
+          count ? h('span', { class: 'tmseccount' }, u === 0 ? count + ' teams' : count + (count === 1 ? ' lesson' : ' lessons')) : null,
+          h('span', { class: 'tmsecchev', 'aria-hidden': 'true' })),
+        body);
+      let filled = false;
+      sec.addEventListener('toggle', () => {
+        if (!sec.open) return;
+        if (!filled) {
+          filled = true;
+          const fresh = IR.unitMaterialsData ? IR.unitMaterialsData(u) : null;
+          const rows = fresh && IR.materialsUnitList ? IR.materialsUnitList(u, fresh.lessons, fresh.hub) : null;
+          body.append(rows || h('p', { class: 'tmnone' }, 'Materials for this unit are on the way.'));
+        }
+        list.querySelectorAll('details.homedrop-unit[open]').forEach((o) => { if (o !== sec) o.open = false; });
+      });
+      list.append(sec);
+    }
+    panel.append(list);
+  }
+  function settingsDropPanel(panel) {
     const kidsBtn = h('button', { class: 'gulink', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
     const inst = h('button', { class: 'gulink', type: 'button' }, 'Install on this device');
     inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
     const reset = h('button', { class: 'gulink guwarn', type: 'button' }, "Reset this child's progress");
     reset.addEventListener('click', () => {
-      if (reset.dataset.sure) { IR.resetAll(); modalRoot.innerHTML = ''; location.hash = '#/home'; route(); toast('Progress cleared.'); }
+      if (reset.dataset.sure) { IR.resetAll(); location.hash = '#/home'; route(); toast('Progress cleared.'); }
       else { reset.dataset.sure = 1; reset.textContent = 'Tap again to clear everything'; }
     });
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
-    const item = (href, title, sub) => h('a', { class: 'guhub', href: href, onclick: () => { modalRoot.innerHTML = ''; } },
-      h('span', { class: 'guhubtext' }, h('b', null, title), h('small', null, sub)),
-      h('span', { class: 'guhubgo', 'aria-hidden': 'true' }, '\u203A'));
-    /* Settings sit in one dropdown, closed until tapped. */
-    const settingsBox = h('details', { class: 'gusettings' },
-      h('summary', { class: 'gusettingsbtn', 'aria-expanded': 'false' }, h('span', null, 'Settings'), h('span', { class: 'gusettingschev', 'aria-hidden': 'true' })),
-      h('div', { class: 'gusettingsbody' },
-        h('div', { class: 'gulinks' }, kidsBtn, inst, reset),
-        chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null));
-    settingsBox.addEventListener('toggle', () => {
-      settingsBox.querySelector('summary').setAttribute('aria-expanded', settingsBox.open ? 'true' : 'false');
-    });
-    openModal(h('div', { class: 'grown grown2' },
-      h('h2', null, 'Materials and Settings'),
-      h('p', { class: 'guintro' }, 'For parents and teachers'),
-      h('div', { class: 'guhubs' },
-        item('#/placement', 'Quick Start', 'Find the right starting lesson with a short check.'),
-        item('#/teachers', 'All Teacher Guides and Printables', 'Every unit in course order, from Foundations on.')),
-      settingsBox,
-    ));
+    panel.append(dropHead(panel, 'Settings'),
+      whereToStartRow(),
+      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
+      chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
+      h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
   }
-
+  function homeGrownMenus() {
+    document.querySelectorAll('.homedrop-panel').forEach((p) => p.remove());
+    homeDrops.length = 0;
+    homeDropDocHandlers();
+    const slides = homeDropButton('slides', ['Slideshows', '& Printables'], 'book', 'Slideshows and Printables');
+    const settings = homeDropButton('settings', ['Settings'], 'gear', 'Settings');
+    slidesDropPanel(slides.panel);
+    settingsDropPanel(settings.panel);
+    document.body.append(slides.panel, settings.panel);
+    return [slides.btn, settings.btn];
+  }
 
   /* ---------- ISLAND PICKER (panel over the map): the island's units + Island Review, all from D.islands (data.js) ----------
      Rules: unit 1 is open; the next unit opens when the previous unit has all its stars; Island Review opens when every unit is done;
@@ -821,9 +912,9 @@
     const trailBtn = h('button', {
       class: 'hometab trailtab',
       type: 'button',
-      'aria-label': 'Where to Start. Opens the trail map and the placement test.',
+      'aria-label': 'My Progress. Opens the trail map of your bells.',
       onclick: () => openTrailMap()
-    }, tilePic(TILE.start), h('span', { class: 'hometab-name' }, 'Where to Start'));
+    }, tilePic(TILE.start), h('span', { class: 'hometab-name' }, 'My Progress'));
     const sightDrop = IR.sideDrop({
       group: 'home',
       label: 'Heart Words',
@@ -1011,8 +1102,8 @@
     }, icon('map'), h('span', { class: 'homejump-lab' },
       h('span', { class: 'homejump-l1' }, 'Jump to'),
       h('span', { class: 'homejump-l2' }, 'unit')));
-    const teacherBtn = IR.ui.gearButton({ label: 'Materials\n& Settings', ariaLabel: 'Materials and Settings. Press and hold to open.' });
-    const corner = h('div', { class: 'home-corner' }, jumpBtn, teacherBtn);
+    const grownMenus = homeGrownMenus();
+    const corner = h('div', { class: 'home-corner' }, jumpBtn, ...grownMenus);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
     /* Read-aloud for the hero text: HOME_INTRO_AUDIO recording if set, else speechSynthesis. Tap again to stop. */
     function readAloudBtn() {
@@ -3112,7 +3203,6 @@
     const place = trailPlace();
     const here = place.here;
     let pointer = 'mouse';
-    const test = h('a', { class: 'btn big primary trailgo', href: '#/placement' }, 'Take the Placement Test');
     const art = h('img', { class: 'trailmap-art', src: TRAIL_MAP.src, alt: '', width: TRAIL_MAP.width, height: TRAIL_MAP.height });
     const frame = h('div', { class: 'trailmap', style: 'aspect-ratio:' + TRAIL_MAP.width + ' / ' + TRAIL_MAP.height }, art);
     art.addEventListener('error', () => { frame.classList.add('is-missing'); art.remove(); });
@@ -3167,8 +3257,7 @@
     document.addEventListener('pointerdown', IR._trailPointer, true);
     app.append(h('div', { class: 'screen home simplepage trailpage' }, h('div', { class: 'mwrap trailwrap' },
       h('div', { class: 'gtop' }, pageNav('#/home')),
-      h('h1', null, 'Where to Start'),
-      test,
+      h('h1', null, 'My Progress'),
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...TRAIL_MAP.marks.map(pin))),
       h('h2', null, 'Every bell'),
       h('ol', { class: 'traillist' }, ...TRAIL_MAP.marks.map(listItem)))));
@@ -3183,7 +3272,6 @@
     document.addEventListener('keydown', onKey);
     const x = h('button', { class: 'trail-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
     x.addEventListener('click', close);
-    const test = h('a', { class: 'btn big primary trailgo', href: '#/placement', onclick: () => close() }, 'Take the Placement Test');
     const art = h('img', { class: 'trailmap-art', src: TRAIL_MAP.src, alt: '', width: TRAIL_MAP.width, height: TRAIL_MAP.height });
     const frame = h('div', { class: 'trailmap', style: 'aspect-ratio:' + TRAIL_MAP.width + ' / ' + TRAIL_MAP.height }, art);
     art.addEventListener('error', () => { frame.classList.add('is-missing'); art.remove(); });
@@ -3230,11 +3318,10 @@
     IR._trailPointer = (e) => { pointer = e.pointerType || 'mouse'; if (!e.target.closest('.trailpinwrap')) closeTips(); };
     document.addEventListener('pointerdown', IR._trailPointer, true);
     const pins = TRAIL_MAP.marks.map(pin);
-    const box = h('div', { class: 'modal trailpop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Where to Start' },
+    const box = h('div', { class: 'modal trailpop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'My Progress' },
       x,
-      h('h2', null, 'Where to Start'),
+      h('h2', null, 'My Progress'),
       h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
-      test,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
     const scrim = h('div', { class: 'scrim' }, box);
     scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
