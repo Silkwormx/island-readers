@@ -1,0 +1,1697 @@
+{
+  "_general_tips": {
+    "ido": [
+      "I do, we do, you do",
+      "Be the tour guide first: show the way, walk it together, then let your child lead. Showing first means no guessing."
+    ],
+    "model": [
+      "Think out loud",
+      "Say what you notice as you read, like a sports coach talking through a move. Your child hears how a reader works it out."
+    ],
+    "heart": [
+      "Heart words by heart",
+      "Some words break the rules, so we learn them like a friend's name, not by sounding out. That is faster and stops guessing."
+    ],
+    "choral": [
+      "Together, then alone",
+      "Read a line as a duet first, then hand your child the solo. The duet gives a safe first try."
+    ],
+    "praise": [
+      "Praise what they did",
+      "Swap \"Good job!\" for the real thing: \"You sounded out every letter in mat.\" Your child learns what to do again."
+    ],
+    "kind": [
+      "Fix mistakes kindly",
+      "Be a coach, not a referee: say the word the right way, let your child say it back, and move on. Calm fixes keep kids willing to try."
+    ],
+    "point": [
+      "Point under each word",
+      "Make your finger a little train on the tracks, moving left to right. It stops skipping and keeps eyes on the letters."
+    ],
+    "wait": [
+      "Give wait time",
+      "Count to five in your head before you help. That little pause is your child's turn to think."
+    ],
+    "reread": [
+      "Reread for smoother reading",
+      "Read a sentence twice, like practising a song. The second time is smoother, and your child feels the progress."
+    ],
+    "short": [
+      "Keep it short and daily",
+      "Think of it as a daily snack, not a weekly feast. About 10 minutes a day beats one long session."
+    ],
+    "review": [
+      "Mix in old words",
+      "Shuffle a few old words into the warm-up, like revisiting favourite songs. Old skills stay strong."
+    ],
+    "teachback": [
+      "Let your child be the teacher",
+      "Hand over the teacher's hat: ask your child to explain the rule to you or a toy. Teaching it shows they really get it."
+    ],
+    "tired": [
+      "Stop before tired",
+      "Watch for the wiggles. Sighs, wiggling or guessing mean it is time to stop, so end on a word they read well."
+    ],
+    "streak": [
+      "Celebrate showing up",
+      "Mark each day you read together on a calendar. If you miss a day, no worries: just start again tomorrow."
+    ],
+    "fun": [
+      "Make it playful",
+      "Try a silly voice, race a timer, or let your child pick the next word. Fun keeps kids coming back."
+    ],
+    "games": [
+      "Games and the trail",
+      "After the lesson, let your child play that lesson's games or trail stops alone, in short bursts of 5 to 10 minutes. They also make a quick warm-up the next day."
+    ],
+    "books": [
+      "Books at the right level",
+      "Pick books that mostly use sounds already taught. Five-finger check: if your child misses more than about five words on a page, try an easier book. Rereading favorites is great practice."
+    ],
+    "tell": [
+      "It's OK to just tell them",
+      "You do not have to make your child sound out every word. For heart words, or when they are tired, say the word and move on. Save the sounding out for words they can decode."
+    ],
+    "spell": [
+      "Spelling helper",
+      "Say the word, tap the sounds on fingers, write a letter for each sound, then check it. Tapping makes the sounds easy to count."
+    ]
+  },
+  "team1": {
+    "id": "team1",
+    "lesson": "Team 1",
+    "name": "m, s, a, t",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the crisp sounds for m, s, a, and t (/m/, /s/, /a/, /t/), write each letter, and blend first words like mat, sat, and Sam.",
+    "read_steps": "Touch each letter from left to right; Say each sound cleanly without adding 'uh'; Slide the sounds together and say the word fast.",
+    "hearts": [
+      "a"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet m, s, a, t sounds and mouths",
+      "Blend first words and heart word 'a'",
+      "Big and little partners, sentences, check"
+    ],
+    "fits": "Early reading begins with a tiny set of high-utility letters so kids can blend real words right away instead of waiting for all 26 letters. Continuous sounds like m, s, and a are easy to stretch into words. Teaching sounds before letter names keeps kids focused on what letters say when reading.",
+    "specific": {
+      "got": "Your child says /m/, /s/, /a/, /t/ quickly on sight and blends mat or sat without guessing.",
+      "why": "Keep consonant sounds crisp (/t/, not 'tuh') and stretch m, s, and a so blending feels smooth.",
+      "mix": [
+        [
+          "Adds 'uh' after consonants ('muh-a-tuh')",
+          "Whisper /t/ and hum /m/ with lips closed, then blend again."
+        ],
+        [
+          "Says letter name 'ay' instead of /a/",
+          "Open wide like biting an apple: /a/. Echo and reread the word."
+        ],
+        [
+          "Pauses between sounds and cannot hear the word",
+          "Stretch /mmmm-aaaa-t/ with no gap, then ask 'Say it fast!'"
+        ]
+      ],
+      "adj": [
+        "Practice just two sounds at a time (m and a, then s and t) before blending 3-letter words.",
+        "Have your child spell mat, sat, am, and at from dictation and invent silly sentences."
+      ]
+    },
+    "general": [
+      "ido",
+      "model"
+    ]
+  },
+  "team2": {
+    "id": "team2",
+    "lesson": "Team 2",
+    "name": "p, f, i, n",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the sounds for p, f, i, and n (/p/, /f/, /i/, /n/) and blend words with short i and Team 1 letters, like pin, fin, sit, and nap.",
+    "read_steps": "Point to each letter; Say the crisp sound (/i/ as in igloo); Slide the sounds together and read the word.",
+    "hearts": [
+      "the",
+      "is"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet p, f, i, n sounds and words",
+      "Heart words 'the', 'is' and blending",
+      "Big and little partners, sentences, check"
+    ],
+    "fits": "Adding a second vowel (short i) doubles the words your child can read and builds careful vowel listening. Pairing p with f and n with m from Team 1 lets kids compare mouth shapes early so similar sounds stay clear.",
+    "specific": {
+      "got": "Your child tells short a and short i apart in pairs like pan/pin and sat/sit.",
+      "why": "Short i is a small, tight smile (/i/ as in itch), very different from wide-open short a.",
+      "mix": [
+        [
+          "Says /a/ for short i ('pan' for pin)",
+          "Show the two mouths: wide /a/ vs tight smile /i/. Contrast pat and pit."
+        ],
+        [
+          "Mixes up m and n sounds or shapes",
+          "Feel the mouth: m closes both lips; n taps the tongue behind top teeth."
+        ],
+        [
+          "Puffs too hard on p ('puh')",
+          "Hold a hand near the mouth for a tiny quick pop of air: /p/."
+        ]
+      ],
+      "adj": [
+        "Sort picture cards or spoken words into short a and short i before reading mixed lists.",
+        "Build word chains aloud: pin, pit, sit, sat, sap, nap."
+      ]
+    },
+    "general": [
+      "heart",
+      "choral"
+    ]
+  },
+  "team3": {
+    "id": "team3",
+    "lesson": "Team 3",
+    "name": "o, d, c, u",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the sounds for o, d, c, and u (/o/, /d/, /k/, /u/) and blend words like dog, cup, cod, mud, and sun.",
+    "read_steps": "Check the vowel in the middle (o or u); Say each sound cleanly; Blend left to right into the word.",
+    "hearts": [
+      "I"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet o, d, c, u sounds and words",
+      "Heart word 'I' and blending practice",
+      "Big and little partners, sentences, check"
+    ],
+    "fits": "Now your child knows four vowels (a, i, o, u), which opens up hundreds of everyday words. Introducing c for /k/ before k lets kids practice the most common spelling first, and d sets up clear letter-shape habits before b arrives in Team 4.",
+    "specific": {
+      "got": "Your child hears the difference between /o/ (cot) and /u/ (cut) and reads new words smoothly.",
+      "why": "Round open mouth for /o/ (octopus) vs relaxed short /u/ (up) prevents the most common vowel mix-up.",
+      "mix": [
+        [
+          "Swaps short o and short u (cot/cut)",
+          "Contrast mouth shapes: tall open O for /o/, relaxed 'uh' for /u/."
+        ],
+        [
+          "Calls c /s/ in words like cat or cup",
+          "Remind them: right now c says /k/, like a quick cough in the back."
+        ],
+        [
+          "Writes d facing the wrong way",
+          "Teach the stroke: start with a 'c' first, then go up tall and back down."
+        ]
+      ],
+      "adj": [
+        "Keep o words and u words in separate mini-lists for a day before mixing them together.",
+        "Have your child read and write short sentences using 'I', 'the', and 'is'."
+      ]
+    },
+    "general": [
+      "praise",
+      "kind"
+    ]
+  },
+  "team4": {
+    "id": "team4",
+    "lesson": "Team 4",
+    "name": "g, b, e, k",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the sounds for g, b, e, and k (/g/, /b/, /e/, /k/) and blend words like bed, bug, kid, get, and ten.",
+    "read_steps": "Look closely at b vs d and e vs i; Say each sound cleanly; Blend fast and check if it makes a real word.",
+    "hearts": [
+      "to"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet g, b, e, k sounds and words",
+      "Heart word 'to' and blending practice",
+      "Big and little partners, sentences, check"
+    ],
+    "fits": "Short e completes all five short vowels! Separating b (Team 4) from d (Team 3) gives kids time to lock in d first so b/d confusion is much smaller. Adding k shows that two letters (c and k) can share the /k/ sound.",
+    "specific": {
+      "got": "Your child reads short e words (bed, ten, peg) without slipping into short i or short a.",
+      "why": "Short e (/e/ as in edge) sits right between /a/ and /i/ in the mouth, so kids need extra listening practice.",
+      "mix": [
+        [
+          "Mixes up short e and short i (pen/pin)",
+          "Say 'eh' with a relaxed jaw for e, tight smile 'ih' for i. Contrast ten/tin."
+        ],
+        [
+          "Confuses b and d when reading",
+          "Use the 'bed' hand trick: thumbs up, left hand is b, right hand is d."
+        ],
+        [
+          "Unsure when to spell with c or k",
+          "Just tell them for now: 'k takes i and e (kid, keg); c takes the other three.'"
+        ]
+      ],
+      "adj": [
+        "Review short e words with pictures (bed, net, web) before mixing all five vowels.",
+        "Play a quick vowel-swap chain: big, beg, bag, bug, bog."
+      ]
+    },
+    "general": [
+      "point",
+      "wait"
+    ]
+  },
+  "team5": {
+    "id": "team5",
+    "lesson": "Team 5",
+    "name": "h, r, l, w",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the sounds for h, r, l, and w (/h/, /r/, /l/, /w/) and read words like hat, rug, log, wet, and win.",
+    "read_steps": "Check the first letter carefully (r, l, w, h); Say each sound cleanly; Slide into the vowel and finish the word.",
+    "hearts": [
+      "his",
+      "has",
+      "of"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet h, r, l, w sounds and words",
+      "Heart words 'his', 'has', 'of' and blending",
+      "Big and little partners, sentences, check"
+    ],
+    "fits": "Letters r, l, and w are glide and liquid sounds that bilingual and young readers often blur together. Teaching them as one focused team gives your child clear mouth cues for each sound before moving into consonant blends later.",
+    "specific": {
+      "got": "Your child starts words cleanly with /h/, /r/, /l/, and /w/ and reads simple sentences smoothly.",
+      "why": "Keep /r/ tight ('rrr', not 'er') and /l/ with the tongue tip up behind the top teeth, especially for bilingual kids.",
+      "mix": [
+        [
+          "Swaps /r/ and /l/ (rip/lip, rug/lug)",
+          "Show tongue placement: tongue tip touches top ridge for /l/; curls back for /r/."
+        ],
+        [
+          "Says /w/ for /r/ ('wug' for rug)",
+          "Keep lips slightly relaxed for /r/ instead of rounding them into a tight /w/."
+        ],
+        [
+          "Reads 'of' as /o/-/f/ instead of /uv/",
+          "Point to the heart: 'of' is a heart word with a tricky f that says /v/."
+        ]
+      ],
+      "adj": [
+        "Practice listening pairs aloud (rip/lip, red/wed) before reading them on screen.",
+        "Have your child reread a full sentence smoothly like talking, not robot-style."
+      ]
+    },
+    "general": [
+      "reread",
+      "short"
+    ]
+  },
+  "team6": {
+    "id": "team6",
+    "lesson": "Team 6",
+    "name": "j, y, x, q",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the sounds for j, y, x, and qu (/j/, /y/, /ks/, /kw/) and read words like jam, yes, fox, six, and quit.",
+    "read_steps": "Spot special pairs like qu and ending x; Say each sound (/kw/ for qu, /ks/ for x); Blend into the word.",
+    "hearts": [
+      "you"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet j, y, x, q sounds",
+      "Blend words and heart word 'you'",
+      "Practice, sentences, and team check"
+    ],
+    "fits": "These four letters appear less often than early teams, so saving them for Team 6 lets kids master common words first. Two of them carry double sounds (x says /ks/, qu says /kw/), which builds strong ear-to-letter awareness.",
+    "specific": {
+      "got": "Your child reads qu as /kw/ (quit, quiz) and ending x as /ks/ (box, fox) without stalling.",
+      "why": "Always teach q with its buddy u (qu = /kw/) so kids never try to read u as a separate vowel.",
+      "mix": [
+        [
+          "Sounds out u separately in quit ('kw-u-it')",
+          "Cover qu with one finger: 'q and u are a team that says /kw/.'"
+        ],
+        [
+          "Says /z/ or /s/ for x in box or six",
+          "Tap two quick sounds together: '/k/ + /s/ = /ks/, like box and fox.'"
+        ],
+        [
+          "Confuses j and g or y and w",
+          "Give a quick keyword cue: j as in jam, y as in yellow."
+        ]
+      ],
+      "adj": [
+        "Spend an extra minute on box, fox, six, and wax so ending /ks/ feels automatic.",
+        "Have your child write and illustrate 3 silly words from this team (fox, jam, quiz)."
+      ]
+    },
+    "general": [
+      "review",
+      "teachback"
+    ]
+  },
+  "team7": {
+    "id": "team7",
+    "lesson": "Team 7",
+    "name": "v, z",
+    "unit": "Foundations: Meet the Teams",
+    "goal": "Say the buzzing sounds for v and z (/v/, /z/), finish all 26 alphabet sounds, and read words like van, vet, zip, and buzz.",
+    "read_steps": "Feel your throat buzz for /v/ and /z/; Say each sound in the word; Blend fast and read smoothly.",
+    "hearts": [
+      "was",
+      "said"
+    ],
+    "heart_kind": "new",
+    "story": "",
+    "days": [
+      "Meet v and z buzzing sounds",
+      "Heart words 'was', 'said' and blending",
+      "Full alphabet review and team check"
+    ],
+    "fits": "Team 7 completes the entire alphabet! Both v and z are voiced partners of earlier quiet sounds (f/v and s/z). Feeling the voice box buzz helps kids hear and spell these sounds accurately before starting Unit 1 short-vowel mastery.",
+    "specific": {
+      "got": "Your child tells /f/ from /v/ and /s/ from /z/, and reads mixed CVC words from all 7 teams.",
+      "why": "Put fingers gently on the throat: /f/ and /s/ are quiet; /v/ and /z/ make the throat buzz!",
+      "mix": [
+        [
+          "Says /f/ for v ('fan' for van) or /b/ for v",
+          "Top teeth gently touch bottom lip and turn on the voice buzz: /vvvv/."
+        ],
+        [
+          "Says /s/ for z ('sip' for zip)",
+          "Make a buzzing bee sound /zzzz/ with fingers on the throat, then blend zip."
+        ],
+        [
+          "Sounds out 'said' as 'say-d' or 'was' as 'wass'",
+          "Heart words! Point out the tricky middle vowel, say it together, and reread."
+        ]
+      ],
+      "adj": [
+        "Play a quick 'buzz or quiet?' ear game with pairs: fan/van, sip/zip, fast/vast.",
+        "Celebrate finishing all 26 sounds! Let your child read a full mixed word list aloud."
+      ]
+    },
+    "general": [
+      "tired",
+      "streak"
+    ]
+  },
+  "11.1": {
+    "id": "11.1",
+    "lesson": "11.1",
+    "name": "ai, ay",
+    "unit": "Unit 11 Long A and E Teams",
+    "goal": "Read and spell words with vowel teams ai and ay, which both say long a (/A/) as in rain and play.",
+    "read_steps": "Spot the vowel team ai or ay; Say long a (/A/) for the whole team; Blend the consonants around it.",
+    "hearts": [
+      "says"
+    ],
+    "heart_kind": "new",
+    "story": "Rain on the Trail",
+    "days": [
+      "ai as in rain",
+      "ay as in play",
+      "Mix ai and ay"
+    ],
+    "fits": "After silent e and bossy r, vowel teams show kids that two vowels side by side can work together to make one long sound. Starting with ai/ay is friendly because their spelling rule is super reliable: ai in the middle, ay at the end.",
+    "specific": {
+      "got": "Your child reads rain, trail, stay, and play smoothly and picks ay at the end when spelling.",
+      "why": "English words almost never end in i, so ai stays inside a syllable (rain, wait) and ay goes at the end (day, play).",
+      "mix": [
+        [
+          "Reads both vowels separately ('ra-in')",
+          "Underline ai with one stroke: 'Two vowels, one sound: long a. Rain.'"
+        ],
+        [
+          "Spells 'plai' or 'rayn'",
+          "Ask: 'Is long a in the middle or at the end? Middle uses ai; end uses ay.'"
+        ],
+        [
+          "Sounds out heart word 'says' as 'saze'",
+          "Point to the heart over ay: in 'says', ay says short /e/, /sez/."
+        ]
+      ],
+      "adj": [
+        "Highlight ai and ay in color on 5 words first so your child's eyes lock onto the team.",
+        "Challenge your child to spell 2-syllable words like rainbow, subway, and mailbox."
+      ]
+    },
+    "general": [
+      "fun",
+      "games"
+    ]
+  },
+  "11.2": {
+    "id": "11.2",
+    "lesson": "11.2",
+    "name": "ee, ea, ey",
+    "unit": "Unit 11 Long A and E Teams",
+    "goal": "Read and spell words with ee, ea, and ey making the long e sound (/E/), as in bee, beach, and key.",
+    "read_steps": "Find the vowel team (ee, ea, or ey); Say long e (/E/) as one sound; Read the whole word smoothly.",
+    "hearts": [
+      "break"
+    ],
+    "heart_kind": "new",
+    "story": "The Key and the Bee",
+    "days": [
+      "ee as in bee",
+      "ea as in beach",
+      "ey and review"
+    ],
+    "fits": "Long e has three common vowel teams. Teaching ee and ea together with ey at the end of words lets kids read a huge jump in real books while learning that spelling takes visual practice when more than one team makes the same sound.",
+    "specific": {
+      "got": "Your child spots ee, ea, and ey as long e without pausing to guess short e.",
+      "why": "Reading all three is quick; spelling ee vs ea takes practice with word families (keep/deep, eat/seat).",
+      "mix": [
+        [
+          "Says short e for ea ('set' for seat)",
+          "Tap ea together: 'e and a team up to say long e: seat.'"
+        ],
+        [
+          "Reads ey as long a ('kay' for key)",
+          "Cue the keyword: 'ey says long e, like key and donkey.'"
+        ],
+        [
+          "Mixes up ee and ea when spelling",
+          "Tell them which team cleanly ('beach uses ea') and write it once to remember."
+        ]
+      ],
+      "adj": [
+        "Sort word cards into three columns (ee, ea, ey) and read each column down fast.",
+        "Spot ee/ea homophones together (see/sea, meet/meat, week/weak) and talk about meaning."
+      ]
+    },
+    "general": [
+      "books",
+      "tell"
+    ]
+  },
+  "12.1": {
+    "id": "12.1",
+    "lesson": "12.1",
+    "name": "oa, oe",
+    "unit": "Unit 12 Long O and I Teams",
+    "goal": "Read and spell words with oa and oe saying long o (/O/), as in boat, toast, and toe.",
+    "read_steps": "Spot oa (middle) or oe (end); Say long o (/O/) for the team; Blend the rest of the word.",
+    "hearts": [
+      "shoe"
+    ],
+    "heart_kind": "new",
+    "story": "Toast on the Boat",
+    "days": [
+      "oa as in boat",
+      "oe as in toe",
+      "Mix oa and oe"
+    ],
+    "fits": "Just like ai/ay for long a, oa and oe follow a position pattern for long o: oa sits in the middle of words (boat, road, soap) while oe sits at the end of a small group of words (toe, hoe, doe). That pattern makes decoding fast.",
+    "specific": {
+      "got": "Your child reads boat, coat, road, and toe accurately and knows oa goes in the middle.",
+      "why": "Only a handful of common words end in oe (toe, foe, doe, hoe, goes), so oa does most of the work.",
+      "mix": [
+        [
+          "Says /o/-/a/ separately ('bo-at')",
+          "Pinch oa with two fingers: 'oa works as one team: long o. Boat.'"
+        ],
+        [
+          "Spells 'bote' or 'toat' for coat",
+          "Say: 'Good ear for long o! This word uses the oa team. Let's write it.'"
+        ],
+        [
+          "Reads heart word 'shoe' as 'show'",
+          "Point to the heart over oe: in 'shoe', oe says /oo/."
+        ]
+      ],
+      "adj": [
+        "Practice oa word families first (boat, coat, goat, float) before adding oe words.",
+        "Have your child write a silly 2-sentence story using at least four oa/oe words."
+      ]
+    },
+    "general": [
+      "spell",
+      "ido"
+    ]
+  },
+  "12.2": {
+    "id": "12.2",
+    "lesson": "12.2",
+    "name": "ow",
+    "unit": "Unit 12 Long O and I Teams",
+    "goal": "Read and spell words where ow says long o (/O/), as in snow, grow, low, and rowboat.",
+    "read_steps": "Find ow (usually at the end or before n/l); Say long o (/O/); Blend and check that it makes a real word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Low Rowboat",
+    "days": [
+      "ow as in snow",
+      "ow word families",
+      "Long o and short o"
+    ],
+    "fits": "Most long-o words that end in the /O/ sound use ow (snow, show, grow, yellow). We teach ow as long o first here and save its second sound (/ow/ as in cow) for Unit 15 so kids master one sound solidly before flexing.",
+    "specific": {
+      "got": "Your child reads snow, blow, grow, and bowl with long o without saying /ow/ as in cow.",
+      "why": "Tell kids directly: 'Today every ow says long o, like snow!' (We add the cow sound later in Unit 15.)",
+      "mix": [
+        [
+          "Reads snow as 's-now' (rhyming with cow)",
+          "Cue the keyword: 'Try long o as in snow: sn-ow. Snow!'"
+        ],
+        [
+          "Pronounces the w as /w/ ('sno-wuh')",
+          "Remind them: o and w are one vowel team making a single /O/ sound."
+        ],
+        [
+          "Confuses short o and ow (not/know, cot/coat)",
+          "Contrast pairs aloud: 'Short o in lot; long o team in low.'"
+        ]
+      ],
+      "adj": [
+        "Build rhyming ladders with -ow (low, row, tow, slow, glow, snow) to build fluency.",
+        "Try two-syllable -ow words: yellow, pillow, window, shadow, follow."
+      ]
+    },
+    "general": [
+      "model",
+      "heart"
+    ]
+  },
+  "12.3": {
+    "id": "12.3",
+    "lesson": "12.3",
+    "name": "ie, igh",
+    "unit": "Unit 12 Long O and I Teams",
+    "goal": "Read and spell words with ie and igh saying long i (/I/), as in pie, tie, night, and bright.",
+    "read_steps": "Spot the whole team (ie or all three letters igh); Say long i (/I/); Blend the sounds into the word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Bright Night Pie",
+    "days": [
+      "igh as in night",
+      "ie as in pie",
+      "Review long i and the unit"
+    ],
+    "fits": "The team igh is a child's first 3-letter vowel team, and its g and h are completely silent! Teaching igh alongside ie wraps up the main long vowel teams and prepares kids for high-frequency words like light, right, high, and night.",
+    "specific": {
+      "got": "Your child sees igh as one chunk (/I/) and reads light, night, high, and pie smoothly.",
+      "why": "Kids often try to pronounce g or h in igh. Boxing all three letters as one unit makes it click fast.",
+      "mix": [
+        [
+          "Tries to say /g/ or /h/ in night",
+          "Box igh together: 'All three letters say one sound: long i. N-igh-t, night!'"
+        ],
+        [
+          "Reads ie as long e ('pee' for pie)",
+          "Cue the keyword: 'In short words at the end, ie says long i: pie, tie, lie.'"
+        ],
+        [
+          "Forgets the t after igh when spelling (nigh for night)",
+          "Tap the ending sound: 'n - igh - t. Don't forget the final /t/!'"
+        ]
+      ],
+      "adj": [
+        "Practice the -ight family together (light, night, right, sight, bright) so the chunk sticks.",
+        "Mix in Unit 11 and 12 teams (rain, bee, boat, snow, night) for a quick vowel-team review."
+      ]
+    },
+    "general": [
+      "choral",
+      "praise"
+    ]
+  },
+  "13.1": {
+    "id": "13.1",
+    "lesson": "13.1",
+    "name": "oo, u (book)",
+    "unit": "Unit 13 The oo Sounds",
+    "goal": "Read and spell words where oo or u makes the short /oo/ sound as in book, good, foot, put, and push.",
+    "read_steps": "Spot oo or u in the word; Round your lips a little for the book sound; Blend and read the word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "Zip Cooks by the Book",
+    "days": [
+      "oo as in book",
+      "u as in put",
+      "Mix oo and u"
+    ],
+    "fits": "Now we move into vowel teams that make brand-new sounds beyond the five long and short vowels. Teaching the 'book' sound of oo (and u in put/push/pull) first sets up a clear contrast when the 'moon' sound arrives in Lesson 13.2.",
+    "specific": {
+      "got": "Your child reads book, cook, good, foot, put, and full with the short /oo/ sound.",
+      "why": "This sound is short and quick with slightly rounded lips, not stretched like 'moon' and not 'uh' like 'buck'.",
+      "mix": [
+        [
+          "Says the moon sound ('b-ooon' for book)",
+          "Cue: 'Try the short book sound! Book, look, cook.'"
+        ],
+        [
+          "Reads put or full with short u ('puht', 'fuhl')",
+          "Show the small group: 'In put, push, pull, full, u says the book sound.'"
+        ],
+        [
+          "Mixes up book and buck when listening",
+          "Contrast mouths: relaxed open jaw for buck; slightly rounded lips for book."
+        ]
+      ],
+      "adj": [
+        "Keep -ook words (book, look, cook, hook, took) in one rhythm chant before mixing -ood and u.",
+        "Have your child sort words into 'oo as in book' vs 'u as in put' from dictation."
+      ]
+    },
+    "general": [
+      "kind",
+      "point"
+    ]
+  },
+  "13.2": {
+    "id": "13.2",
+    "lesson": "13.2",
+    "name": "oo (moon)",
+    "unit": "Unit 13 The oo Sounds",
+    "goal": "Read and spell words where oo says the long /oo/ sound as in moon, zoom, spoon, and school.",
+    "read_steps": "Spot oo; Try the long moon sound (tight rounded lips); If it sounds weird, flex to the book sound.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "Zoom to the Moon",
+    "days": [
+      "oo as in moon",
+      "More oo as in moon",
+      "Two sounds of oo"
+    ],
+    "fits": "Lesson 13.2 teaches the more common sound of oo (moon) and introduces an essential flexible-reader skill: when a spelling has two sounds, try one, listen, and flip to the other if it does not make a real word!",
+    "specific": {
+      "got": "Your child reads moon, broom, food, and spoon cleanly and flips between book/moon when needed.",
+      "why": "Teaching kids to 'flip the sound' builds independent problem-solving for the rest of English phonics.",
+      "mix": [
+        [
+          "Uses the book sound on moon or food",
+          "Say: 'Does f-oo-d (like book) sound like a real word? Flip it to moon: food!'"
+        ],
+        [
+          "Stalls when seeing both oo sounds in one list",
+          "Sort a quick 6-word list into Book pile and Moon pile before reading mixed sentences."
+        ],
+        [
+          "Spells moon with single o ('mon')",
+          "Remind them: 'Long moon sound uses double o: m-o-o-n.'"
+        ]
+      ],
+      "adj": [
+        "Practice the moon sound alone on Day 1 and 2 before mixing book and moon on Day 3.",
+        "Play 'Flip It!': give real oo words (good, food, wood, mood) and see how fast they pick the right sound."
+      ]
+    },
+    "general": [
+      "wait",
+      "reread"
+    ]
+  },
+  "13.3": {
+    "id": "13.3",
+    "lesson": "13.3",
+    "name": "ew, ui, ue",
+    "unit": "Unit 13 The oo Sounds",
+    "goal": "Read and spell words where ew, ui, and ue make the /oo/ sound as in new, chew, fruit, suit, and blue.",
+    "read_steps": "Spot the vowel team (ew, ui, or ue); Say the /oo/ sound as in moon; Blend the whole word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Case of the Missing Fruit",
+    "days": [
+      "ew as in new",
+      "ui and ue as in fruit, blue",
+      "Mix ew, ui, ue"
+    ],
+    "fits": "Three more teams share the /oo/ sound: ew and ue usually sit at the end of a word (chew, blue, glue), while ui sits in the middle of a small set of words (fruit, suit, juice). Grouping them right after oo helps kids connect sound to spelling.",
+    "specific": {
+      "got": "Your child reads new, stew, fruit, juice, blue, and true smoothly without sounding out each vowel.",
+      "why": "Position clue helps spelling: ui is always in the middle (fruit, suit); ew and ue are usually at the end.",
+      "mix": [
+        [
+          "Sounds out u and i separately ('froo-it')",
+          "Underline ui: 'u and i team up to say /oo/: fruit, suit, cruise.'"
+        ],
+        [
+          "Says /w/ at the end of chew or blew",
+          "Remind them: e and w make one sound together, /oo/, just like blue."
+        ],
+        [
+          "Unsure whether to spell with oo, ew, or ue",
+          "Give the spelling kindly ('blue uses ue; flew uses ew') and reread it."
+        ]
+      ],
+      "adj": [
+        "Practice just 4 high-use words per team first (new/flew, fruit/suit, blue/glue).",
+        "Have your child write a clue about a 'blue fruit' or 'new stew' using at least 3 target words."
+      ]
+    },
+    "general": [
+      "short",
+      "review"
+    ]
+  },
+  "14.1": {
+    "id": "14.1",
+    "lesson": "14.1",
+    "name": "aw, au, augh",
+    "unit": "Unit 14 The au Sounds",
+    "goal": "Read and spell words with aw, au, and augh saying /aw/ as in saw, hawk, launch, and caught.",
+    "read_steps": "Spot the team (aw, au, or all four letters augh); Say /aw/ as in saw; Blend the word smoothly.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Hawk and the Straw Hat",
+    "days": [
+      "aw as in saw",
+      "au and augh as in launch, caught",
+      "Mix aw, au, augh"
+    ],
+    "fits": "These teams represent the /aw/ sound (which in many American accents sounds very close to short o, and that is totally fine!). Position clues help: au sits at the start or middle (auto, launch), aw sits at the end or before n/l/k (saw, dawn, hawk), and augh is a small high-frequency family (caught, taught).",
+    "specific": {
+      "got": "Your child reads saw, draw, hawk, launch, pause, and caught without trying to sound out g and h.",
+      "why": "Do not worry if your regional accent makes cot and caught sound the same; focus on recognizing the spelling teams.",
+      "mix": [
+        [
+          "Tries to pronounce g and h in caught/taught",
+          "Box all 4 letters augh: 'a-u-g-h makes one sound, /aw/. C-augh-t, caught!'"
+        ],
+        [
+          "Reads aw as /a/-/w/ ('sa-wuh')",
+          "Slide under aw: 'a and w are a team saying /aw/: saw, paw, straw.'"
+        ],
+        [
+          "Spells 'sau' at the end of a word",
+          "Rule of thumb: English words do not end in u, so use aw at the end (saw, draw)."
+        ]
+      ],
+      "adj": [
+        "Group words by spelling pattern on Day 1 and 2 before mixing all three on Day 3.",
+        "Have your child spot the 4-letter team augh in caught, taught, daughter, and naughty."
+      ]
+    },
+    "general": [
+      "teachback",
+      "tired"
+    ]
+  },
+  "14.2": {
+    "id": "14.2",
+    "lesson": "14.2",
+    "name": "ea (bread)",
+    "unit": "Unit 14 The au Sounds",
+    "goal": "Read and spell words where ea makes the short e sound (/e/), as in bread, head, feather, and weather.",
+    "read_steps": "Spot ea; Try long e first, and if it is not a real word, flip to short /e/ as in bread; Read the whole word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "Too Much Bread",
+    "days": [
+      "ea as in bread",
+      "ea in longer words",
+      "Two sounds of ea"
+    ],
+    "fits": "Kids already learned ea as long e (beach, read) in Unit 11. Now they learn its common second job: short /e/ in everyday words like bread, head, ready, and heavy. Practicing both sounds side by side strengthens flexible decoding.",
+    "specific": {
+      "got": "Your child reads bread, head, spread, and weather with short /e/ and flips ea cleanly in mixed lists.",
+      "why": "Flipping the vowel sound (try long e, then short e) is a superpower for real chapter books.",
+      "mix": [
+        [
+          "Reads bread as 'breed' or head as 'heed'",
+          "Ask: 'Is breed something you eat? Flip ea to short e: bread!'"
+        ],
+        [
+          "Forgets the a when spelling ('bred', 'hed')",
+          "Remind them: 'These are ea-as-in-bread words. Keep the sneaky a inside!'"
+        ],
+        [
+          "Confuses read (present) and read (past)",
+          "Show a sentence: 'Context tells us which one: I read a book yesterday.'"
+        ]
+      ],
+      "adj": [
+        "Practice the -ead family first (bread, head, dead, spread, thread) so the pattern sticks.",
+        "Sort mixed ea cards into 'Beach (long e)' and 'Bread (short e)' piles."
+      ]
+    },
+    "general": [
+      "streak",
+      "fun"
+    ]
+  },
+  "15.1": {
+    "id": "15.1",
+    "lesson": "15.1",
+    "name": "oi, oy",
+    "unit": "Unit 15 Sliding Vowels",
+    "goal": "Read and spell words with oi and oy saying /oi/, as in coin, boil, boy, and toy.",
+    "read_steps": "Spot oi (middle) or oy (end); Slide your mouth from /o/ to /E/ to say /oi/; Blend the whole word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Coin and the Toy Boat",
+    "days": [
+      "oi as in coin",
+      "oy as in boy",
+      "Mix oi and oy"
+    ],
+    "fits": "Diphthongs ('sliding vowels') are vowel teams where your mouth glides from one position to another inside a single sound. oi and oy follow the same friendly spelling rule as ai/ay: oi in the middle (coin, soil), oy at the end (boy, joy).",
+    "specific": {
+      "got": "Your child reads coin, point, toy, and enjoy smoothly and spells ending /oi/ with oy.",
+      "why": "Have your child watch their mouth glide from rounded to smiling as they say /oi/.",
+      "mix": [
+        [
+          "Reads o and i separately ('co-in')",
+          "Glide your finger under oi: 'One sliding sound: /oi/. Coin!'"
+        ],
+        [
+          "Spells 'toi' or 'coyn'",
+          "Ask: 'Is /oi/ in the middle or at the end? Middle uses oi; end uses oy.'"
+        ],
+        [
+          "Drops a final consonant blend (poin for point)",
+          "Tap all sounds: p, oi, n, t. Check the ending letters."
+        ]
+      ],
+      "adj": [
+        "Sort oi and oy words into two columns to make the middle/end rule visual.",
+        "Try two-syllable words: enjoy, destroy, royal, poison, noisy."
+      ]
+    },
+    "general": [
+      "games",
+      "books"
+    ]
+  },
+  "15.2": {
+    "id": "15.2",
+    "lesson": "15.2",
+    "name": "ou (out)",
+    "unit": "Unit 15 Sliding Vowels",
+    "goal": "Read and spell words where ou says /ow/, as in out, loud, cloud, house, and sound.",
+    "read_steps": "Spot ou; Slide your mouth wide to round for /ow/ (like 'ouch!'); Blend the word smoothly.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Loud Cloud",
+    "days": [
+      "ou as in out",
+      "ou in more words",
+      "Mix ou words"
+    ],
+    "fits": "The sliding sound /ow/ has two main spellings: ou (this lesson) and ow (next lesson). Teaching ou first lets kids lock in high-frequency words like out, our, house, cloud, and around before comparing ou and ow.",
+    "specific": {
+      "got": "Your child reads out, loud, cloud, round, and mouth cleanly with the /ow/ sound.",
+      "why": "ou almost always sits at the beginning or middle of a word, never at the very end.",
+      "mix": [
+        [
+          "Says long o or /oo/ for ou ('lood' for loud)",
+          "Give the keyword: 'ou says /ow/, like ouch! L-ou-d, loud.'"
+        ],
+        [
+          "Leaves out the u when spelling ('clod' for cloud)",
+          "Tap the vowel team: '/ow/ in the middle is usually o-u.'"
+        ],
+        [
+          "Struggles with final blends (nd, nt, st)",
+          "Cover the ending, read clou-, then add /d/ for cloud; r-ou-nd for round."
+        ]
+      ],
+      "adj": [
+        "Practice -ound and -oud families (round, sound, found, loud, cloud) for quick wins.",
+        "Have your child read and spell 2-syllable words like around, outside, and playground."
+      ]
+    },
+    "general": [
+      "tell",
+      "spell"
+    ]
+  },
+  "15.3": {
+    "id": "15.3",
+    "lesson": "15.3",
+    "name": "ow (cow)",
+    "unit": "Unit 15 Sliding Vowels",
+    "goal": "Read and spell words where ow says /ow/ as in cow, town, brown, and clown, and flex between the two sounds of ow.",
+    "read_steps": "Spot ow; Try /ow/ as in cow (or flip to long o as in snow if needed); Check that it is a real word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Cow in Town",
+    "days": [
+      "ow as in cow",
+      "ow in more words",
+      "Two sounds of ow, and ou"
+    ],
+    "fits": "In Unit 12, kids learned ow as long o (snow). Now they add its second sound (/ow/ as in cow) and compare it with ou: use ow at the end of a word (cow, now) or right before a single n or l (town, brown, owl), and ou in most other middles.",
+    "specific": {
+      "got": "Your child reads cow, down, brown, and flower with /ow/, and flips between snow/cow in mixed text.",
+      "why": "Flexing ow (cow vs snow) is one of the highest-payoff skills in early chapter books.",
+      "mix": [
+        [
+          "Reads town as 'tone' or down as 'doan'",
+          "Ask: 'Does tone fit? Flip ow to the cow sound: town!'"
+        ],
+        [
+          "Unsure whether to spell with ou or ow",
+          "Share the clue: 'End of a word or before single n/l? Try ow (cow, town, owl).'"
+        ],
+        [
+          "Mixes up homographs like bow or row",
+          "Read the whole sentence so meaning picks the sound ('take a bow' vs 'tie a bow')."
+        ]
+      ],
+      "adj": [
+        "Sort ow words into 'Snow (long o)' and 'Cow (/ow/)' piles before reading sentences.",
+        "Dictate a mix of ou and ow words (cloud, clown, house, how, shout, town) to test the rule."
+      ]
+    },
+    "general": [
+      "ido",
+      "model"
+    ]
+  },
+  "16.1": {
+    "id": "16.1",
+    "lesson": "16.1",
+    "name": "ei, eigh",
+    "unit": "Unit 16 Tricky Teams",
+    "goal": "Read and spell words where ei and eigh say long a (/A/), as in eight, sleigh, weigh, and vein.",
+    "read_steps": "Spot ei or the 4-letter team eigh; Say long a (/A/) for the whole team; Blend the rest of the word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Freight on the Sleigh",
+    "days": [
+      "eigh as in eight",
+      "ei as in vein",
+      "Mix ei and eigh"
+    ],
+    "fits": "Unit 16 tackles less common vowel teams that still pop up constantly in real reading (eight, sleigh, neighbor, weigh). Just like igh and augh earlier, seeing eigh as one silent-gh chunk turns scary-looking words into easy reads.",
+    "specific": {
+      "got": "Your child recognizes eigh as long a and reads eight, weigh, sleigh, and neighbor without stalling.",
+      "why": "The gh in eigh is completely silent; boxing all four letters as one sound (/A/) prevents over-sounding.",
+      "mix": [
+        [
+          "Tries to say /g/ or /h/ in weigh or sleigh",
+          "Box eigh: 'All four letters work together to say long a. Sl-eigh, sleigh!'"
+        ],
+        [
+          "Reads ei as long e ('veen' for vein)",
+          "Cue: 'In this lesson, ei and eigh say long a, like eight and reindeer.'"
+        ],
+        [
+          "Forgets the g or h when spelling eight/weight",
+          "Trace e-i-g-h while saying the letter names aloud once, then write from memory."
+        ]
+      ],
+      "adj": [
+        "Focus on the 5 most useful words first: eight, weigh, weight, sleigh, neighbor.",
+        "Spot fun homophones together: eight/ate, weigh/way, sleigh/slay, rein/rain."
+      ]
+    },
+    "general": [
+      "heart",
+      "choral"
+    ]
+  },
+  "16.2": {
+    "id": "16.2",
+    "lesson": "16.2",
+    "name": "ew",
+    "unit": "Unit 16 Tricky Teams",
+    "goal": "Read and spell words where ew says /oo/ (new, stew) or /yoo/ (few, pew, nephew).",
+    "read_steps": "Spot ew; Try /oo/ as in stew or /yoo/ as in few; Listen for which one sounds like a real word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The New Stew",
+    "days": [
+      "ew as in new and stew",
+      "ew as in few",
+      "Mix ew words"
+    ],
+    "fits": "Kids met ew briefly in Unit 13. Here they get deeper practice with both of its slight variations (/oo/ after l, r, ch, sh as in blew, grew, chew; and /yoo/ after f, m, p as in few, mew, pew) so reading and spelling ew feels effortless.",
+    "specific": {
+      "got": "Your child reads stew, grew, drew, few, and nephew smoothly and spells past-tense ew words.",
+      "why": "Many irregular past-tense verbs use ew (blew, flew, grew, drew, threw, knew), which is a great spelling hook!",
+      "mix": [
+        [
+          "Pronounces w at the end ('ste-wuh')",
+          "Remind them: e and w are one vowel team with no /w/ at the end."
+        ],
+        [
+          "Reads few as 'foo'",
+          "Cue: 'After f, m, or p, add a tiny /y/ glide: f-yoo, few!'"
+        ],
+        [
+          "Spells 'bloo' for blew or 'groo' for grew",
+          "Share the verb trick: 'Action words in the past (blew, grew, flew) use ew!'"
+        ]
+      ],
+      "adj": [
+        "Pair present and past verbs aloud: blow/blew, grow/grew, fly/flew, draw/drew.",
+        "Have your child write 3 sentences using past-tense ew verbs."
+      ]
+    },
+    "general": [
+      "praise",
+      "kind"
+    ]
+  },
+  "16.3": {
+    "id": "16.3",
+    "lesson": "16.3",
+    "name": "ough",
+    "unit": "Unit 16 Tricky Teams",
+    "goal": "Read common words with the 4-letter team ough, including though/dough (/O/), thought (/aw/), tough (/uf/), and cough (/of/).",
+    "read_steps": "Box all four letters ough as one team; Try the sound that fits the word family; Check that it makes sense in the sentence.",
+    "hearts": [
+      "through"
+    ],
+    "heart_kind": "new",
+    "story": "The Tough Dough",
+    "days": [
+      "ough as in though and dough",
+      "ough as in thought, tough, cough",
+      "Mix ough words"
+    ],
+    "fits": "ough is famous for being the trickiest spelling team in English, yet only about a dozen everyday words use it! Grouping them into mini-families (though/dough, thought/bought/brought, tough/rough/enough) turns a headache into a quick, fun puzzle.",
+    "specific": {
+      "got": "Your child recognizes high-frequency ough words (though, thought, tough, enough, through) on sight.",
+      "why": "Do not ask kids to memorize rules for ough; teach the tiny word families and celebrate when they spot them!",
+      "mix": [
+        [
+          "Tries to sound out g and h separately",
+          "Box ough together: 'These four letters are one chunk. Never say /g/!'"
+        ],
+        [
+          "Mixes up though, thought, and through",
+          "Look at the letters around ough: 'th-ough (though), th-ough-t (thought), thr-ough (through).'"
+        ],
+        [
+          "Stalls on tough/rough/enough",
+          "Cue the -ough = /uf/ trio: 'Tough, rough, enough all end with an /f/ sound!'"
+        ]
+      ],
+      "adj": [
+        "Make 4 mini-family sticky notes (though/dough, thought/bought, tough/rough, cough) to sort.",
+        "Read 'The Tough Dough' aloud twice and laugh at how many ough sounds pack into one story!"
+      ]
+    },
+    "general": [
+      "point",
+      "wait"
+    ]
+  },
+  "17.1": {
+    "id": "17.1",
+    "lesson": "17.1",
+    "name": "soft c",
+    "unit": "Unit 17 Soft c and g",
+    "goal": "Read and spell words where c says its soft sound /s/ before e, i, or y, as in ice, city, cent, and fancy.",
+    "read_steps": "Look at the letter right after c; If it is e, i, or y, say soft /s/ (otherwise /k/); Blend the whole word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Nice Ice",
+    "days": [
+      "ce as in ice and nice",
+      "cents, cell, and more soft c",
+      "Mix hard and soft c"
+    ],
+    "fits": "Until now, c has always said /k/. Learning the 'e, i, y' signal unlocks hundreds of common words (nice, place, city, pencil, circle) and teaches kids to look one letter ahead while decoding.",
+    "specific": {
+      "got": "Your child checks the letter after c and reads ice, race, city, and cent with /s/ automatically.",
+      "why": "Simple memory hook: 'When c sees e, i, or y, it gets shy and whispers /s/.'",
+      "mix": [
+        [
+          "Reads ice as 'ike' or cent as 'kent'",
+          "Point to the letter right after c: 'c sees e! What does c say before e, i, y? /s/.'"
+        ],
+        [
+          "Uses soft /s/ before a, o, u ('sat' for cat)",
+          "Check the next letter: 'a is not e, i, or y, so c stays hard /k/.'"
+        ],
+        [
+          "Spells 'nise' for nice or 'rase' for race",
+          "Point out: 'After a long vowel at the end, /s/ is very often spelled ce.'"
+        ]
+      ],
+      "adj": [
+        "Have your child circle the e, i, or y right after c in 6 words before reading them.",
+        "Try words with BOTH hard and soft c: circus, concert, circle, cancel, cycle!"
+      ]
+    },
+    "general": [
+      "reread",
+      "short"
+    ]
+  },
+  "17.2": {
+    "id": "17.2",
+    "lesson": "17.2",
+    "name": "soft g",
+    "unit": "Unit 17 Soft c and g",
+    "goal": "Read and spell words where g says its soft sound /j/ before e, i, or y, as in gem, cage, giant, and magic.",
+    "read_steps": "Look at the letter right after g; If it is e, i, or y, try soft /j/; If it sounds odd (like get or girl), flip back to /g/.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Giant's Gem",
+    "days": [
+      "ge as in gem and cage",
+      "gi as in giant and magic",
+      "Mix hard and soft g"
+    ],
+    "fits": "Soft g follows the same e, i, y signal as soft c, with one honest caveat: a few very common old words (get, give, girl, gift) stay hard /g/. Teaching the rule plus the flip-back habit keeps kids confident and accurate.",
+    "specific": {
+      "got": "Your child reads gem, page, stage, giant, and giraffe with /j/, and still reads get/girl with /g/.",
+      "why": "Soft g is super reliable at the end of a word (ge / dge always says /j/: cage, huge, bridge)!",
+      "mix": [
+        [
+          "Reads cage as 'kag' or gem as 'guhm'",
+          "Point to the e after g: 'g sees e, so it says /j/: cage, gem.'"
+        ],
+        [
+          "Reads girl or gift with /j/ ('jirl')",
+          "Smile and say: 'Good rule-spotting! Girl and gift are rule-breakers, so flip to /g/.'"
+        ],
+        [
+          "Spells 'caj' or 'paj'",
+          "Share the rule: 'English words never end in j. Use ge (or dge) at the end!'"
+        ]
+      ],
+      "adj": [
+        "Start with -age/-uge ending words (cage, page, stage, huge) where ge ALWAYS says /j/.",
+        "Sort a mixed list of soft c and soft g words (ice, gem, city, giant, space, magic)."
+      ]
+    },
+    "general": [
+      "review",
+      "teachback"
+    ]
+  },
+  "18.1": {
+    "id": "18.1",
+    "lesson": "18.1",
+    "name": "kn, wr",
+    "unit": "Unit 18 Silent Letters",
+    "goal": "Read and spell words with silent-letter teams kn (/n/) and wr (/r/), as in knot, knee, wrap, and write.",
+    "read_steps": "Spot kn or wr at the start of the word; Skip the silent first letter and say /n/ or /r/; Read the rest of the word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Wrong Knot",
+    "days": [
+      "kn as in knot and knee",
+      "wr as in wrap and write",
+      "Mix kn and wr"
+    ],
+    "fits": "Silent letters in kn and wr are leftovers from how English used to be spoken centuries ago! Kids love knowing that secret. Grouping kn and wr together helps them spot both start-of-word teams fast and avoid trying to pronounce k or w.",
+    "specific": {
+      "got": "Your child reads knot, know, knee, wrap, wrist, and wrong smoothly with silent k and w.",
+      "why": "Fun meaning clue: many wr words involve twisting or turning (wrap, wring, wrist, wrench, wrinkle, write).",
+      "mix": [
+        [
+          "Pronounces the k ('kuh-not') or w ('wuh-rap')",
+          "Cover the silent letter with a finger: 'k is silent in kn; w is silent in wr.'"
+        ],
+        [
+          "Forgets silent k or w when spelling",
+          "Pair homophones to build meaning: 'knot on a rope has a k; not is plain n.'"
+        ],
+        [
+          "Confuses know/now or write/right",
+          "Use each in a quick sentence so meaning links to the spelling."
+        ]
+      ],
+      "adj": [
+        "Let your child draw a tiny 'shhh' or X lightly over the silent k/w on practice words.",
+        "Play a homophone match: knot/not, know/no, knight/night, write/right, wrap/rap."
+      ]
+    },
+    "general": [
+      "tired",
+      "streak"
+    ]
+  },
+  "18.2": {
+    "id": "18.2",
+    "lesson": "18.2",
+    "name": "mb, gn, gh",
+    "unit": "Unit 18 Silent Letters",
+    "goal": "Read and spell words with silent-letter teams mb (/m/), gn (/n/), and gh (/g/), as in lamb, climb, sign, and ghost.",
+    "read_steps": "Spot mb at the end, gn, or gh at the start; Drop the silent letter (b, g, or h); Read the whole word.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Climbing Lamb",
+    "days": [
+      "mb as in lamb and climb",
+      "gn and gh as in sign and ghost",
+      "Mix mb, gn, and gh"
+    ],
+    "fits": "This lesson finishes the common silent-letter pairs: silent b after m at the end of words (lamb, thumb, climb), silent g before n (gnat, sign, design), and silent h after g (ghost). Seeing them in small families makes them stick.",
+    "specific": {
+      "got": "Your child reads lamb, thumb, comb, sign, gnat, and ghost without pronouncing the silent letter.",
+      "why": "In mb, the b stays silent even when you add an ending like -ing or -ed (climbing, combed)!",
+      "mix": [
+        [
+          "Says /b/ at the end of lamb or climb",
+          "Tap mb: 'When m and b are at the end, b is quiet: lamb, climb, thumb.'"
+        ],
+        [
+          "Says /g/ in sign or gnat",
+          "Cue: 'g is silent next to n: sign, gnat.' (Bonus: sign has long i!)"
+        ],
+        [
+          "Reads ghost as 'guh-host'",
+          "Point to gh at the start: 'h is quiet after g, so gh just says /g/: ghost.'"
+        ]
+      ],
+      "adj": [
+        "Focus on the most common everyday words first: lamb, thumb, comb, climb, sign, ghost.",
+        "Spot how sign connects to signal (where you CAN hear the g!). Kids love that clue."
+      ]
+    },
+    "general": [
+      "fun",
+      "games"
+    ]
+  },
+  "19.1": {
+    "id": "19.1",
+    "lesson": "19.1",
+    "name": "-er, -est",
+    "unit": "Unit 19 Suffixes",
+    "goal": "Read, spell, and understand words with the comparing suffixes -er (more) and -est (most), as in taller and tallest.",
+    "read_steps": "Find and read the base word first; Read the ending (-er or -est); Blend them and think of what it means.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Tallest Tower",
+    "days": [
+      "-er as in taller and faster",
+      "-est as in tallest and fastest",
+      "Mix -er and -est"
+    ],
+    "fits": "Units 19 to 22 shift from phonics into morphology: reading and understanding meaningful word parts! Starting with -er and -est is super concrete because kids already use 'bigger' and 'biggest' in everyday speech.",
+    "specific": {
+      "got": "Your child breaks taller into tall + er, reads both cleanly, and knows -er compares two while -est means the most.",
+      "why": "Reading the base word first stops kids from guessing long words from the first two letters.",
+      "mix": [
+        [
+          "Guesses the whole word or drops the ending",
+          "Cover -er/-est with a finger: read the base word first, then uncover the ending."
+        ],
+        [
+          "Confuses -er (more) and -est (most) in meaning",
+          "Hold up 2 fingers for -er (comparing two) and 3+ fingers for -est (the most of all)."
+        ],
+        [
+          "Spells -er as 'r' or -est as 'ist'",
+          "Say the suffix spelling aloud: 'e-r for more, e-s-t for most.'"
+        ]
+      ],
+      "adj": [
+        "Act out pairs around the room: fast/faster/fastest, tall/taller/tallest, loud/louder/loudest.",
+        "Notice the second job of -er ('a person who'): teach/teacher, help/helper, sing/singer."
+      ]
+    },
+    "general": [
+      "books",
+      "tell"
+    ]
+  },
+  "19.2": {
+    "id": "19.2",
+    "lesson": "19.2",
+    "name": "-ly, -ful",
+    "unit": "Unit 19 Suffixes",
+    "goal": "Read, spell, and understand words with -ly (in that way) and -ful (full of), as in slowly, softly, helpful, and careful.",
+    "read_steps": "Read the base word first; Add -ly (/lE/) or -ful (/ful/); Put the two parts together and check the meaning.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Helpful Gull",
+    "days": [
+      "-ly as in slowly and softly",
+      "-ful as in helpful and careful",
+      "Mix -ly and -ful"
+    ],
+    "fits": "Suffixes -ly and -ful add rich describing words to your child's reading and writing. Notice a classic spelling trap right away: the suffix -ful ALWAYS has just ONE l, even though the standalone word 'full' has two!",
+    "specific": {
+      "got": "Your child reads slowly, gladly, helpful, and playful smoothly and spells -ful with one l.",
+      "why": "Remember: the word 'full' is full of l's (two), but the suffix -ful only has room for ONE l!",
+      "mix": [
+        [
+          "Spells -ful with two l's ('helpfull')",
+          "Use the trick: 'Suffix -ful only takes one l: h-e-l-p-f-u-l.'"
+        ],
+        [
+          "Reads -ly as 'lie' instead of /lE/",
+          "Remind them: 'At the end of a multi-syllable word, y says long e: slow-ly.'"
+        ],
+        [
+          "Drops the silent e before -ly or -ful ('carful')",
+          "Show: 'Keep the e when the suffix starts with a consonant: care + ful = careful.'"
+        ]
+      ],
+      "adj": [
+        "Have your child act out -ly words (walk slowly, clap softly, wave gladly) to lock in meaning.",
+        "Combine suffixes for fun: help + ful + ly = helpfully, care + ful + ly = carefully!"
+      ]
+    },
+    "general": [
+      "spell",
+      "ido"
+    ]
+  },
+  "20.1": {
+    "id": "20.1",
+    "lesson": "20.1",
+    "name": "Double the last letter",
+    "unit": "Unit 20 Suffix Spelling Rules",
+    "goal": "Know when to double the final consonant before -ing, -ed, -er, or -est (hop to hopping, big to bigger) and read doubled words accurately.",
+    "read_steps": "Check the base word (1 syllable, 1 short vowel, 1 ending consonant); Double it before a vowel suffix; When reading, twin letters signal a short vowel.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Hopping Contest",
+    "days": [
+      "Double before -ing and -ed",
+      "Double before -er and -est",
+      "Double or just add"
+    ],
+    "fits": "Why does 'hopping' have two p's while 'hoping' has one? Doubling protects the short vowel! Teaching the 1-1-1 rule (1 syllable, 1 short vowel, 1 final consonant) helps both reading (spot the short vowel fast!) and spelling.",
+    "specific": {
+      "got": "Your child reads hopping vs hoping accurately and doubles the final letter in 1-1-1 words like run to running.",
+      "why": "Check 3 quick questions: 1 syllable? 1 short vowel? 1 ending consonant? If yes + vowel suffix, DOUBLE it!",
+      "mix": [
+        [
+          "Reads hopping as 'hoping' (long vowel)",
+          "Point to the twin letters: 'Two p's protect the short o: hop-ping!'"
+        ],
+        [
+          "Doubles when there are 2 consonants (jump to jumpping)",
+          "Count the ending consonants: 'm-p is two letters, so just add -ing: jumping.'"
+        ],
+        [
+          "Doubles when there is a vowel team (rain to rainning)",
+          "Check the vowel: 'ai is a vowel team, not one short vowel, so just add -ing.'"
+        ]
+      ],
+      "adj": [
+        "Use a 3-finger checklist (1 beat, 1 short vowel, 1 last letter) before writing each word.",
+        "Contrast twin pairs aloud: hopping/hoping, tapping/taping, dinner/diner."
+      ]
+    },
+    "general": [
+      "model",
+      "heart"
+    ]
+  },
+  "20.2": {
+    "id": "20.2",
+    "lesson": "20.2",
+    "name": "Drop the e",
+    "unit": "Unit 20 Suffix Spelling Rules",
+    "goal": "Drop silent e before adding a vowel suffix (-ing, -ed, -er, -est), as in make to making and cute to cutest, and keep e before consonant suffixes.",
+    "read_steps": "Check if the base word ends in silent e; Drop the e before a vowel suffix (keep it before a consonant suffix); When reading, one consonant before -ing usually signals a long vowel.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Cutest Cake",
+    "days": [
+      "Drop the e before -ing",
+      "Drop the e before -ed, -er, -est",
+      "Drop the e or keep it"
+    ],
+    "fits": "After learning to double for short vowels, kids now learn the partner rule for silent-e words: drop the e when the suffix starts with a vowel (bake + ing = baking), but keep the e when the suffix starts with a consonant (safe + ly = safely).",
+    "specific": {
+      "got": "Your child writes making, baking, smiled, and cutest without leaving the extra e inside.",
+      "why": "Simple chant: 'Vowel suffix? Drop the e! Consonant suffix? Keep the e!'",
+      "mix": [
+        [
+          "Keeps the e before -ing ('makeing', 'bakeing')",
+          "Ask: 'Does -ing start with a vowel? Yes! Wave goodbye to silent e: making.'"
+        ],
+        [
+          "Reads baking with short a ('backing')",
+          "Compare: 'Only ONE k before -ing means silent e was here: long a, baking!'"
+        ],
+        [
+          "Drops the e before -ly or -ful ('safly')",
+          "Check the suffix starter: 'l and f are consonants, so keep the e: safely, hopeful.'"
+        ]
+      ],
+      "adj": [
+        "Physically cross out the final e with a pencil before writing the new word.",
+        "Mix Lesson 20.1 and 20.2: hop/hopping vs hope/hoping, tap/tapped vs tape/taped."
+      ]
+    },
+    "general": [
+      "choral",
+      "praise"
+    ]
+  },
+  "20.3": {
+    "id": "20.3",
+    "lesson": "20.3",
+    "name": "Change y to i",
+    "unit": "Unit 20 Suffix Spelling Rules",
+    "goal": "Change final y to i after a consonant before adding -es, -ed, -er, -est, or -ly (puppy to puppies, happy to happier), and keep y before -ing or after a vowel.",
+    "read_steps": "Look at the letter right before final y; Consonant + y changes y to i (except before -ing); Vowel + y keeps the y.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Funniest Puppies",
+    "days": [
+      "y to i before -er and -est",
+      "y to i before -es, -ed, -ly",
+      "y to i, or keep the y"
+    ],
+    "fits": "This is the third and final major English suffix spelling rule! Knowing 'consonant + y changes y to i' unlocks hundreds of plurals, past tenses, and comparatives (babies, tried, funnier, happily) while explaining why 'crying' and 'played' keep their y.",
+    "specific": {
+      "got": "Your child changes y to i in happier, funniest, and puppies, and keeps y in playing and crying.",
+      "why": "Two easy guardrails: keep y after a vowel (play/played) and keep y before -ing (no double i like 'criing'!).",
+      "mix": [
+        [
+          "Forgets to change y ('happyer', 'puppys')",
+          "Check the letter before y: 'p is a consonant, so y changes to i: happier, puppies.'"
+        ],
+        [
+          "Changes y after a vowel ('plaied', 'boies')",
+          "Look left of y: 'a and o are vowels. Vowel + y stays! Played, boys.'"
+        ],
+        [
+          "Writes 'criing' or 'fliing'",
+          "Laugh together: 'English hates twin i's! Keep the y before -ing: crying, flying.'"
+        ]
+      ],
+      "adj": [
+        "Practice just -er/-est on Day 1 (funny, funnier, funniest) before adding -es/-ed/-ly.",
+        "Do a 6-word 'Rule Detective' quiz mixing all three Unit 20 rules (double, drop e, y to i)."
+      ]
+    },
+    "general": [
+      "kind",
+      "point"
+    ]
+  },
+  "21.1": {
+    "id": "21.1",
+    "lesson": "21.1",
+    "name": "un- and dis-",
+    "unit": "Unit 21 Prefixes",
+    "goal": "Read, spell, and understand words with prefixes un- and dis- (both meaning 'not' or 'opposite of'), as in unhappy, unlock, disagree, and disappear.",
+    "read_steps": "Spot the prefix at the front (un- or dis-); Read the base word after it; Put them together and flip the meaning to 'not' or 'opposite'.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Snack That Disappeared",
+    "days": [
+      "un- means not",
+      "dis- means not",
+      "Prefix or not?"
+    ],
+    "fits": "Prefixes sit at the front of a base word and change its meaning without changing the base word's spelling! Learning to peel off un- and dis- instantly helps kids tackle long 3- and 4-syllable words in chapter books and science texts.",
+    "specific": {
+      "got": "Your child peels off un- or dis- cleanly, reads the base word, and explains what the new word means.",
+      "why": "Watch out for 'impostors' like under, uncle, or dish. If what is left is not a base word, it is not a prefix!",
+      "mix": [
+        [
+          "Stalls on a long word like disappear or unfriendly",
+          "Cover the prefix: read 'appear', then uncover 'dis-' for disappear!"
+        ],
+        [
+          "Thinks 'uncle' or 'dish' has a prefix",
+          "Test it: 'If we take off un-, is cle a real word? Nope! Not a prefix.'"
+        ],
+        [
+          "Drops a double letter when spelling (unatural)",
+          "Remind them: 'Never change the base word! dis + satisfy = dissatisfy; un + pack = unpack.'"
+        ]
+      ],
+      "adj": [
+        "Use paper strips: write a base word (lock, happy, agree) and slide un- or dis- in front of it.",
+        "Ask your child to define unfamiliar words using the prefix: 'What would untidy or dishonest mean?'"
+      ]
+    },
+    "general": [
+      "wait",
+      "reread"
+    ]
+  },
+  "21.2": {
+    "id": "21.2",
+    "lesson": "21.2",
+    "name": "re- and pre-",
+    "unit": "Unit 21 Prefixes",
+    "goal": "Read, spell, and understand words with prefixes re- (again) and pre- (before), as in redo, rebuild, preview, and preschool.",
+    "read_steps": "Spot re- or pre- at the front (say long e: /rE/, /prE/); Read the base word; Connect the meaning ('again' or 'before').",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Sandcastle Redo",
+    "days": [
+      "re- means again",
+      "pre- means before",
+      "Prefix or not?"
+    ],
+    "fits": "Prefixes re- and pre- appear everywhere in school directions (reread, retell, rewrite, preview, pretest). Knowing that re- means 'again' and pre- means 'before' boosts both decoding speed and reading comprehension at once.",
+    "specific": {
+      "got": "Your child reads rebuild, reread, preview, and preheat smoothly and explains their meanings.",
+      "why": "Both prefixes are open syllables, so the e says long e (/rE/, /prE/) when it is a true prefix.",
+      "mix": [
+        [
+          "Reads re- with short e ('reh-do')",
+          "Cue: 'Prefix re- is an open syllable, so e says its name: re-do, re-build.'"
+        ],
+        [
+          "Thinks 'rest' or 'pretty' has a prefix",
+          "Check the leftover part: 'Is st or tty a base word? No, just a regular word!'"
+        ],
+        [
+          "Mixes up re- and pre- meanings",
+          "Quick motion: loop a finger backward for re- (again); point ahead for pre- (before)."
+        ]
+      ],
+      "adj": [
+        "Build a fun word chart: take 'read', 'play', 'heat', 'view' and test which prefixes fit.",
+        "Challenge your child to spot re- and pre- words on signs, packages, or book blurbs today."
+      ]
+    },
+    "general": [
+      "short",
+      "review"
+    ]
+  },
+  "22.1": {
+    "id": "22.1",
+    "lesson": "22.1",
+    "name": "-tion",
+    "unit": "Unit 22 Big Endings",
+    "goal": "Read and spell words ending in the stable chunk -tion (pronounced /shun/), as in action, station, potion, and celebration.",
+    "read_steps": "Spot -tion at the end and say /shun/ as one chunk; Read the syllables before it; Blend smoothly with stress right before -tion.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Potion Station",
+    "days": [
+      "-tion says /shun/",
+      "Longer -tion words",
+      "-tion or not?"
+    ],
+    "fits": "Unit 22 unlocks three 'big endings' (-tion, -ture, -ment) that turn 2nd- and 3rd-grade words into grown-up vocabulary! Seeing -tion as a single automatic chunk (/shun/) removes the guesswork from hundreds of nonfiction and story words.",
+    "specific": {
+      "got": "Your child spots -tion immediately as /shun/ and reads station, motion, action, and vacation smoothly.",
+      "why": "Never sound out t-i-o-n letter by letter; train the eyes to grab all four letters as one chunk: /shun/.",
+      "mix": [
+        [
+          "Tries to sound out t-i-o-n ('tee-on')",
+          "Box -tion: 'All four letters are one big ending that says /shun/. Sta-tion!'"
+        ],
+        [
+          "Spells /shun/ as 'shun' ('stashun')",
+          "Remind them: 'When you hear /shun/ at the end of a big word, try t-i-o-n.'"
+        ],
+        [
+          "Gets overwhelmed by 3- or 4-syllable words",
+          "Cover -tion first, scoop the earlier syllables (va-ca-), then add -tion for vacation."
+        ]
+      ],
+      "adj": [
+        "Start with 2-syllable words (nation, station, lotion, action) before trying 3-syllable words.",
+        "Connect verb to noun: act/action, invent/invention, celebrate/celebration!"
+      ]
+    },
+    "general": [
+      "teachback",
+      "tired"
+    ]
+  },
+  "22.2": {
+    "id": "22.2",
+    "lesson": "22.2",
+    "name": "-ture",
+    "unit": "Unit 22 Big Endings",
+    "goal": "Read and spell words ending in the stable chunk -ture (pronounced /cher/), as in picture, nature, future, and adventure.",
+    "read_steps": "Spot -ture at the end and say /cher/ as one chunk; Read the first part of the word; Blend smoothly together.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Picture Adventure",
+    "days": [
+      "-ture says /cher/",
+      "Longer -ture words",
+      "-ture or not?"
+    ],
+    "fits": "Like -tion, the ending -ture looks tricky if sounded out letter by letter, yet it is remarkably consistent: it almost always says /cher/ at the end of a multi-syllable word (picture, creature, mixture, adventure).",
+    "specific": {
+      "got": "Your child sees -ture as /cher/ and reads picture, nature, creature, and adventure with ease.",
+      "why": "Teach -ture as one 4-letter chunk (/cher/), and remind kids it does not use 'ch' even though it sounds like it!",
+      "mix": [
+        [
+          "Reads -ture as 'toor' ('pic-toor')",
+          "Box -ture: 'At the end of big words, t-u-r-e says /cher/: pic-ture, na-ture.'"
+        ],
+        [
+          "Spells picture as 'pikcher' or 'picher'",
+          "Say the spelling rhythm: 't-u-r-e spells /cher/ in picture, nature, and adventure.'"
+        ],
+        [
+          "Mixes up teacher (-er) and picture (-ture)",
+          "Share the clue: 'A person who does something (teacher, catcher) uses -er; things/ideas often use -ture.'"
+        ]
+      ],
+      "adj": [
+        "Highlight -ture in 6 favorite words (picture, nature, future, creature, mixture, adventure).",
+        "Have your child draw and label a 'creature adventure' using at least 3 -ture words."
+      ]
+    },
+    "general": [
+      "streak",
+      "fun"
+    ]
+  },
+  "22.3": {
+    "id": "22.3",
+    "lesson": "22.3",
+    "name": "-ment",
+    "unit": "Unit 22 Big Endings",
+    "goal": "Read, spell, and understand words with the suffix -ment (a state, action, or result), as in basement, payment, excitement, and agreement.",
+    "read_steps": "Read the base word first (keep any silent e!); Add the ending -ment; Blend and notice how it turns a verb into a noun.",
+    "hearts": [],
+    "heart_kind": "new",
+    "story": "The Basement Band",
+    "days": [
+      "-ment on a base word",
+      "Keep the e before -ment",
+      "-ment or not?"
+    ],
+    "fits": "Congratulations! Lesson 22.3 is the final lesson of Island Readers. The suffix -ment is clean, decodable, and reinforces the Unit 20 consonant-suffix rule: keep the silent e (excite + ment = excitement, amaze + ment = amazement).",
+    "specific": {
+      "got": "Your child reads movement, payment, agreement, and excitement smoothly and keeps the silent e when spelling.",
+      "why": "Since -ment starts with a consonant (m), silent-e base words keep their e (move/movement, excite/excitement).",
+      "mix": [
+        [
+          "Drops the silent e ('movment', 'excitment')",
+          "Check the suffix starter: 'm is a consonant, so keep the e: move + ment = movement.'"
+        ],
+        [
+          "Rushes and skips a middle syllable (ex-cite-ment)",
+          "Scoop each syllable with a finger: ex, cite, ment, then read it smoothly."
+        ],
+        [
+          "Unsure what a -ment word means",
+          "Find the base word: 'Excitement is the feeling of being excited; agreement means you agree.'"
+        ]
+      ],
+      "adj": [
+        "Build words with a 2-column chart: base word + ment = new word (pay, move, treat, agree, amaze).",
+        "Celebrate finishing Unit 22! Let your child pick a favorite Island Readers story to read aloud."
+      ]
+    },
+    "general": [
+      "games",
+      "books"
+    ]
+  }
+}

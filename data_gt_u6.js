@@ -44,6 +44,7 @@
   const lessons = [
     {
       key: 'u61', n: '6.1', unit: 6, name: '-s and -es', cardTitle: '-s and -es',
+      sentencePics: {"Zip packs the cups.": "img/u61_p01.webp", "The bugs hop in the boxes.": "img/sentpics/u61_bugs.webp", "Frill shifts the dishes.": "img/sentpics/u61_dishes.webp", "Six crabs pop up!": "img/u61_p03.webp"},
       storyTitle: 'The Lunch Crabs', blurb: 'UFLI endings -s and -es: more than one.',
       routine: { songName: 'Sing and hear endings' },
       stopNames: { meet: 'Meet the endings' },
@@ -121,6 +122,7 @@
     },
     {
       key: 'u62', n: '6.2', unit: 6, name: '-ed', cardTitle: '-ed',
+      sentencePics: {"Zip jumped up and down.": "img/sentpics/u62_jumped.webp", "The kite landed on the sand.": "img/u62_p06.webp", "The crab grabbed the kite.": "img/u62_p07.webp", "Frill helped Zip.": "img/u62_p10a.webp"},
       storyTitle: 'The Kite That Zipped', blurb: 'UFLI ending -ed: it already happened.',
       routine: { songName: 'Sing and hear -ed', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet -ed' },
@@ -192,6 +194,7 @@
     },
     {
       key: 'u63', n: '6.3', unit: 6, name: '-ing', cardTitle: '-ing',
+      sentencePics: {"The green bell is hanging by the path.": "img/u63n_p01.webp", "Zip is jumping and Frill is yelling.": "img/u63n_p02.webp", "Frill is lifting a hot bun.": "img/u63n_p07.webp", "Zip is ringing the bell.": "img/u63n_p10.webp"},
       storyTitle: 'The Crab in the Green Bell', blurb: 'UFLI ending -ing: it is happening now.',
       routine: { songName: 'Sing and hear -ing', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet -ing' },

@@ -9,6 +9,12 @@ window.IR_DATA_U4 = {
  "lessons": [
   {
    "key": "u41",
+   "sentencePics": {
+    "The king has a ring.": "img/sentpics/u41_king.webp",
+    "Ring the gong!": "img/sentpics/u41_gong.webp",
+    "The swing is long.": "img/ng_p03.webp",
+    "I can sing a long song.": "img/ng_p08.webp"
+   },
    "n": "4.1",
    "unit": 4,
    "name": "ng",
@@ -584,6 +590,11 @@ window.IR_DATA_U4 = {
   },
   {
    "key": "u42",
+   "sentencePics": {
+    "I fill a pen with pink ink.": "img/sentpics/u42_ink.webp",
+    "The sock is in the sink.": "img/sentpics/u42_sink.webp",
+    "Frill winks at the skunk.": "img/nk_p10.webp"
+   },
    "n": "4.2",
    "unit": 4,
    "name": "nk",
