@@ -43,7 +43,7 @@
     const b = h('button', { class: 'speaker zfread', type: 'button', 'aria-label': 'Read aloud', 'aria-pressed': 'false' }, icon('speaker'));
     let on = false, au = null;
     const set = (v) => { on = v; b.classList.toggle('playing', v); b.setAttribute('aria-pressed', String(v)); b.textContent = ''; b.append(icon(v ? 'pause' : 'speaker')); };
-    const speak = () => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; u.onend = u.onerror = () => set(false); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { set(false); } };
+    const speak = () => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1.0; u.onend = u.onerror = () => set(false); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { set(false); } };
     b.addEventListener('click', () => {
       if (on) { if (au) { au.pause(); au.currentTime = 0; } try { speechSynthesis.cancel(); } catch (e) {} set(false); return; }
       try { Snd.stop(); } catch (e) {}

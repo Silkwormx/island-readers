@@ -20,6 +20,11 @@
    "lessons": [
     {
      "key": "u81",
+     "sentencePics": {
+      "The witch is in the kitchen.": "img/sentpics/u81_witch.webp",
+      "Zip has an itch on his leg.": "img/sentpics/u81_itch.webp",
+      "Would you fetch the stick?": "img/u81_p03.webp"
+     },
      "n": "8.1",
      "unit": 8,
      "name": "tch",
@@ -559,6 +564,12 @@
     },
     {
      "key": "u82",
+     "sentencePics": {
+      "The fudge is on the ledge.": "img/u82_p02.webp",
+      "We should run on the bridge.": "img/u82_p06.webp",
+      "Zip has a badge on his hat.": "img/sentpics/u82_badge.webp",
+      "Do not budge the wedge.": "img/sentpics/u82_wedge.webp"
+     },
      "n": "8.2",
      "unit": 8,
      "name": "dge",
@@ -1107,6 +1118,12 @@
     },
     {
      "key": "u83",
+     "sentencePics": {
+      "It is a gold colt.": "img/u83_p01.webp",
+      "Its leg is stuck by an old post.": "img/u83_p02.webp",
+      "The colt is wet and cold.": "img/u83_p04.webp",
+      "Frill holds a bolt.": "img/sentpics/u83_bolt.webp"
+     },
      "n": "8.3",
      "unit": 8,
      "name": "-ild, -old, -ind, -olt, -ost",
@@ -1591,7 +1608,7 @@
        "audio": "audio/u83_s_2.mp3"
       },
       {
-       "text": "Zip and Frill find it. Frill digs out the mud, and Zip helps the colt up.",
+       "text": "Zip and Frill find it. Frill digs up the mud, and Zip helps the colt up.",
        "words": [
         "Zip",
         "and",
@@ -1845,7 +1862,7 @@
        ]
       },
       {
-       "text": "She reached for a match and she hit the hutch, (Bonk!)",
+       "text": "She reached for a match and she hit the hutch, (Clunk!)",
        "at": 12,
        "pics": [
         "match",

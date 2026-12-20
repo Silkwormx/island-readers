@@ -1113,7 +1113,7 @@
       let au = null, on = false;
       const set = (v) => { on = v; b.classList.toggle('playing', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.textContent = ''; b.append(icon(v ? 'pause' : 'speaker')); };
       const stop = () => { if (au) { au.pause(); au.currentTime = 0; } try { speechSynthesis.cancel(); } catch (e) {} set(false); };
-      const speak = () => { try { const u = new SpeechSynthesisUtterance(TEXT); u.lang = 'en-US'; u.rate = 0.9; const v = speechSynthesis.getVoices().find((x) => x.lang === 'en-US'); if (v) u.voice = v; u.onend = u.onerror = () => set(false); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { set(false); } };
+      const speak = () => { try { const u = new SpeechSynthesisUtterance(TEXT); u.lang = 'en-US'; u.rate = 1.0; const v = speechSynthesis.getVoices().find((x) => x.lang === 'en-US'); if (v) u.voice = v; u.onend = u.onerror = () => set(false); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { set(false); } };
       b.addEventListener('click', async () => {
         if (on) { stop(); return; }
         try { Snd.stop(); } catch (e) {}

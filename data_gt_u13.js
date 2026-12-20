@@ -20,6 +20,12 @@
    "lessons": [
     {
      "key": "u131",
+     "sentencePics": {
+      "Frill has a big red book.": "img/u131_p01.webp",
+      "The pot hangs on a hook.": "img/u131_p04.webp",
+      "A bull stood by the gate.": "img/u131_p05.webp",
+      "Zip has a wool hat.": "img/sentpics/u131_hat.webp"
+     },
      "n": "13.1",
      "unit": 13,
      "name": "oo, u (book)",
@@ -660,6 +666,12 @@
     },
     {
      "key": "u132",
+     "sentencePics": {
+      "Frill sweeps the room with a broom.": "img/sentpics/u132_broom.webp",
+      "The goose sat by the pool.": "img/u132_p04.webp",
+      "Frill has a rock from the moon.": "img/u132_p06.webp",
+      "Zip eats jam with a spoon.": "img/sentpics/u132_spoon.webp"
+     },
      "n": "13.2",
      "unit": 13,
      "name": "oo (moon)",
@@ -1287,6 +1299,12 @@
     },
     {
      "key": "u133",
+     "sentencePics": {
+      "Frill made a pot of stew.": "img/u133_p01.webp",
+      "Zip has a suit and a hat.": "img/u133_p02.webp",
+      "Zip spots fruit on the path.": "img/u133_p04.webp",
+      "A newt sat in the tree.": "img/u133_p05.webp"
+     },
      "n": "13.3",
      "unit": 13,
      "name": "ew, ui, ue",

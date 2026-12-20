@@ -20,6 +20,11 @@
    "lessons": [
     {
      "key": "u91",
+     "sentencePics": {
+      "The car is in the yard.": "img/sentpics/u91_car.webp",
+      "A shark swims in the dark.": "img/sentpics/u91_shark.webp",
+      "Four stars are far.": "img/u91_p03.webp"
+     },
      "n": "9.1",
      "unit": 9,
      "name": "ar",
@@ -595,6 +600,12 @@
     },
     {
      "key": "u92",
+     "sentencePics": {
+      "Frill put a torch on the porch.": "img/u92n_p01.webp",
+      "At sunset, a storm hit the shore.": "img/u92n_p02.webp",
+      "But a snort came from the fort!": "img/u92n_p03.webp",
+      "Mort is the boss of the fort.": "img/u92n_p06.webp"
+     },
      "n": "9.2",
      "unit": 9,
      "name": "or, ore",
@@ -1175,6 +1186,12 @@
     },
     {
      "key": "u93",
+     "sentencePics": {
+      "Her sister sent a letter.": "img/u93_p02.webp",
+      "The other hen can perch on the fern.": "img/sentpics/u93_hen.webp",
+      "Her mother has a red hammer.": "img/sentpics/u93_hammer.webp",
+      "We had butter at dinner.": "img/u93_p05.webp"
+     },
      "n": "9.3",
      "unit": 9,
      "name": "er",
@@ -1410,7 +1427,7 @@
       "term",
       "perch",
       "clerk",
-      "jerk",
+      "perk",
       "sister",
       "letter",
       "better",
@@ -1724,6 +1741,12 @@
     },
     {
      "key": "u94",
+     "sentencePics": {
+      "The bird sat on a birch.": "img/u94n_p01.webp",
+      "The worm hopped on a bit of bark.": "img/u94n_p03.webp",
+      "A girl surfed on a wave.": "img/sentpics/u94_girl.webp",
+      "Zip wants to learn from the worm.": "img/u94n_p06.webp"
+     },
      "n": "9.4",
      "unit": 9,
      "name": "ir, ur, and er",

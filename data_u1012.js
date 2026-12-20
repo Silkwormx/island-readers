@@ -46,7 +46,12 @@ window.IR_DATA_U1012 = {
       "hair",
       "chair"
      ],
-       "sayWords": ["air", "fair", "hair", "chair"],
+     "sayWords": [
+      "air",
+      "fair",
+      "hair",
+      "chair"
+     ],
      "cap": "air as in chair.",
      "text": "This team says the sound in chair."
     },
@@ -60,7 +65,12 @@ window.IR_DATA_U1012 = {
       "scare",
       "spare"
      ],
-       "sayWords": ["care", "share", "scare", "spare"],
+     "sayWords": [
+      "care",
+      "share",
+      "scare",
+      "spare"
+     ],
      "cap": "are says the same sound.",
      "text": "This spelling says the same sound as air."
     },
@@ -74,7 +84,12 @@ window.IR_DATA_U1012 = {
       "share",
       "spare"
      ],
-       "sayWords": ["pair", "chair", "share", "spare"],
+     "sayWords": [
+      "pair",
+      "chair",
+      "share",
+      "spare"
+     ],
      "cap": "Look at the team. Then say the word.",
      "text": "Find the team, then say the word."
     }
@@ -730,7 +745,7 @@ window.IR_DATA_U1012 = {
    "unit": 10,
    "name": "ear",
    "storyTitle": "Hear the Gear",
-   "blurb": "ear says the sound in hear, near, and year. A few words that look like ear say the air sound. Learn those by heart.",
+   "blurb": "ear usually says the sound in hear, near, and year. In a few heart words, ear says the air sound (bear, pear, wear) or the er sound (learn, heard, earth).",
    "focus": [
     "ear"
    ],
@@ -752,7 +767,12 @@ window.IR_DATA_U1012 = {
       "near",
       "year"
      ],
-       "sayWords": ["ear", "hear", "near", "year"],
+     "sayWords": [
+      "ear",
+      "hear",
+      "near",
+      "year"
+     ],
      "cap": "ear as in hear.",
      "text": "This team says the sound in hear."
     },
@@ -766,7 +786,12 @@ window.IR_DATA_U1012 = {
       "gear",
       "beard"
      ],
-       "sayWords": ["clear", "fear", "gear", "beard"],
+     "sayWords": [
+      "clear",
+      "fear",
+      "gear",
+      "beard"
+     ],
      "cap": "Read the team, then the rest.",
      "text": "The team ear sits in each word."
     },
@@ -780,9 +805,14 @@ window.IR_DATA_U1012 = {
       "hear",
       "near"
      ],
-       "sayWords": ["bear", "wear", "hear", "near"],
-     "cap": "Bear and wear look like ear. They say the air sound.",
-     "text": "These two look like ear, but they say the sound in care. Learn them by heart."
+     "sayWords": [
+      "bear",
+      "wear",
+      "hear",
+      "near"
+     ],
+     "cap": "Some ear words say /air/ (bear, pear, wear) or /er/ (learn, heard, earth).",
+     "text": "Most ear words say the sound in hear. A few heart words say /air/ (bear, pear, wear) or /er/ (learn, heard, earth)."
     }
    ],
    "chant": [
@@ -1354,7 +1384,7 @@ window.IR_DATA_U1012 = {
      "img": "img/u102_p01.webp"
     },
     {
-     "text": "Zip and Frill fear a big storm. The year is wet.",
+     "text": "Zip and Frill fear a big storm. The dock is wet.",
      "words": [
       "Zip",
       "and",
@@ -1364,7 +1394,7 @@ window.IR_DATA_U1012 = {
       "big",
       "storm.",
       "The",
-      "year",
+      "dock",
       "is",
       "wet."
      ],
@@ -1404,12 +1434,12 @@ window.IR_DATA_U1012 = {
      "img": "img/u102_p04.webp"
     },
     {
-     "text": "The gear pops out. The bell is clear.",
+     "text": "The gear pops off. The bell is clear.",
      "words": [
       "The",
       "gear",
       "pops",
-      "out.",
+      "off.",
       "The",
       "bell",
       "is",
@@ -1418,7 +1448,7 @@ window.IR_DATA_U1012 = {
      "img": "img/u102_p05.webp"
     },
     {
-     "text": "Zip and Frill hear the bell. A pear sits by the dock. A bear is not near.",
+     "text": "Zip and Frill hear the bell. A pear sits on the dock. A bear is not near.",
      "words": [
       "Zip",
       "and",
@@ -1429,7 +1459,7 @@ window.IR_DATA_U1012 = {
       "A",
       "pear",
       "sits",
-      "by",
+      "on",
       "the",
       "dock.",
       "A",
@@ -1471,7 +1501,12 @@ window.IR_DATA_U1012 = {
       "trail",
       "paint"
      ],
-       "sayWords": ["rain", "wait", "trail", "paint"],
+     "sayWords": [
+      "rain",
+      "wait",
+      "trail",
+      "paint"
+     ],
      "cap": "ai says the long a sound.",
      "text": "The team ai says the long a sound."
     },
@@ -1485,7 +1520,12 @@ window.IR_DATA_U1012 = {
       "stay",
       "way"
      ],
-       "sayWords": ["day", "play", "stay", "way"],
+     "sayWords": [
+      "day",
+      "play",
+      "stay",
+      "way"
+     ],
      "cap": "ay says the long a sound at the end.",
      "text": "At the end of a word, ay says the long a sound."
     },
@@ -1499,7 +1539,12 @@ window.IR_DATA_U1012 = {
       "hay",
       "bay"
      ],
-       "sayWords": ["paint", "train", "hay", "bay"],
+     "sayWords": [
+      "paint",
+      "train",
+      "hay",
+      "bay"
+     ],
      "cap": "Middle or end. Same sound.",
      "text": "Find ai or ay, then say the long a sound."
     }
@@ -2193,7 +2238,12 @@ window.IR_DATA_U1012 = {
       "tree",
       "seed"
      ],
-       "sayWords": ["bee", "see", "tree", "seed"],
+     "sayWords": [
+      "bee",
+      "see",
+      "tree",
+      "seed"
+     ],
      "cap": "ee says the long e sound.",
      "text": "The team ee says the long e sound."
     },
@@ -2207,7 +2257,12 @@ window.IR_DATA_U1012 = {
       "tea",
       "cream"
      ],
-       "sayWords": ["beach", "leaf", "tea", "cream"],
+     "sayWords": [
+      "beach",
+      "leaf",
+      "tea",
+      "cream"
+     ],
      "cap": "ea can say the long e sound too.",
      "text": "The team ea can say the long e sound."
     },
@@ -2221,7 +2276,12 @@ window.IR_DATA_U1012 = {
       "honey",
       "money"
      ],
-       "sayWords": ["key", "donkey", "honey", "money"],
+     "sayWords": [
+      "key",
+      "donkey",
+      "honey",
+      "money"
+     ],
      "cap": "ey can say the long e sound at the end.",
      "text": "At the end, ey can say the long e sound."
     }
@@ -2934,7 +2994,12 @@ window.IR_DATA_U1012 = {
       "coat",
       "soap"
      ],
-       "sayWords": ["boat", "toad", "coat", "soap"],
+     "sayWords": [
+      "boat",
+      "toad",
+      "coat",
+      "soap"
+     ],
      "cap": "oa says the long o sound.",
      "text": "The team oa says the long o sound."
     },
@@ -2948,7 +3013,12 @@ window.IR_DATA_U1012 = {
       "float",
       "road"
      ],
-       "sayWords": ["toast", "soap", "float", "road"],
+     "sayWords": [
+      "toast",
+      "soap",
+      "float",
+      "road"
+     ],
      "cap": "Keep the long o sound in the middle.",
      "text": "oa sits in the middle and says the long o sound."
     },
@@ -2962,7 +3032,12 @@ window.IR_DATA_U1012 = {
       "boat",
       "coat"
      ],
-       "sayWords": ["toe", "hoe", "boat", "coat"],
+     "sayWords": [
+      "toe",
+      "hoe",
+      "boat",
+      "coat"
+     ],
      "cap": "oe says the long o sound at the end.",
      "text": "At the end, oe says the long o sound, the same sound as oa."
     }
@@ -3667,7 +3742,12 @@ window.IR_DATA_U1012 = {
       "low",
       "glow"
      ],
-       "sayWords": ["snow", "row", "low", "glow"],
+     "sayWords": [
+      "snow",
+      "row",
+      "low",
+      "glow"
+     ],
      "cap": "ow says the long o sound.",
      "text": "This ow says the long o sound, as in snow."
     },
@@ -3681,7 +3761,12 @@ window.IR_DATA_U1012 = {
       "show",
       "grow"
      ],
-       "sayWords": ["glow", "slow", "show", "grow"],
+     "sayWords": [
+      "glow",
+      "slow",
+      "show",
+      "grow"
+     ],
      "cap": "The long o sound stays.",
      "text": "ow says the long o sound in each word."
     },
@@ -3695,7 +3780,12 @@ window.IR_DATA_U1012 = {
       "toe",
       "row"
      ],
-       "sayWords": ["boat", "snow", "toe", "row"],
+     "sayWords": [
+      "boat",
+      "snow",
+      "toe",
+      "row"
+     ],
      "cap": "oa, oe, and this ow all say the long o sound.",
      "text": "Three spellings can say the long o sound."
     }
@@ -4402,7 +4492,12 @@ window.IR_DATA_U1012 = {
       "right",
       "high"
      ],
-       "sayWords": ["night", "light", "right", "high"],
+     "sayWords": [
+      "night",
+      "light",
+      "right",
+      "high"
+     ],
      "cap": "igh says the long i sound.",
      "text": "The team igh says the long i sound."
     },
@@ -4416,7 +4511,12 @@ window.IR_DATA_U1012 = {
       "lie",
       "night"
      ],
-       "sayWords": ["pie", "tie", "lie", "night"],
+     "sayWords": [
+      "pie",
+      "tie",
+      "lie",
+      "night"
+     ],
      "cap": "ie says the long i sound at the end.",
      "text": "At the end, ie says the long i sound."
     },
@@ -4430,7 +4530,12 @@ window.IR_DATA_U1012 = {
       "sight",
       "pie"
      ],
-       "sayWords": ["bright", "high", "sight", "pie"],
+     "sayWords": [
+      "bright",
+      "high",
+      "sight",
+      "pie"
+     ],
      "cap": "Same long i sound. Two teams.",
      "text": "igh and ie say the long i sound."
     }

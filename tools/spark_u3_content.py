@@ -11,8 +11,8 @@ LESSONS = [
        setupArt='u31_setup', setupSide='right', jokeArt='u31_joke',
        song=dict(title='The Chef on the Ship', cover='img/u31-song-cover.jpg', href='#/u3/u31/trail/song'), workbook=WB(2),
        focus={'sh': dict(g='sh', say='sh', mouths=['sh'], kw='ship', bank=['shop', 'fish', 'shed', 'dish', 'wish', 'shut']),
-              'ch': dict(g='ch', say='ch', mouths=['ch'], kw='chin', bank=['chip', 'much', 'chop', 'rich', 'chat', 'chin']),
-              'th': dict(g='th', say='th', mouths=['th'], kw='bath', bank=['thin', 'path', 'math', 'moth', 'bath'])},
+              'ch': dict(g='ch', say='ch', mouths=['ch'], kw='chick', bank=['chip', 'much', 'chop', 'rich', 'chat', 'chick']),
+              'th': dict(g='th', say='th', mouths=['th'], kw='thumb', bank=['thin', 'path', 'math', 'moth', 'thumb'])},
        days=[
          dict(focus=['sh'], mission='Get on the ship. Find the fish dish.', review=BLENDS[:6], reviewWords=['flag', 'crab', 'stop', 'hand', 'drum', 'clap'],
               mixed=['wish', 'shop', 'cash', 'fish', 'shut', 'mash', 'ship', 'dish'], timer=['shed', 'fish', 'shop', 'wish', 'ship', 'cash'],

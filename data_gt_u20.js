@@ -26,6 +26,12 @@
    "lessons": [
     {
      "key": "u201",
+     "sentencePics": {
+      "Zip and Frill had a hopping contest.": "img/u201_p01.webp",
+      "Frill was clapping and grinning.": "img/u201_p03.webp",
+      "Hop to the biggest stone.": "img/u201_p04.webp",
+      "Now Zip is sitting in the sun.": "img/u201_p06.webp"
+     },
      "n": "20.1",
      "unit": 20,
      "name": "Double the last letter",
@@ -104,7 +110,7 @@
       {
        "type": "yesno",
        "title": "Does it end with -ing?",
-       "label": "hopping",
+       "label": "-ing",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like hopping?",
@@ -137,82 +143,65 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "hopping": "img/u20pics/hopping.webp",
         "running": "img/u20pics/running.webp",
         "swimming": "img/u20pics/swimming.webp",
         "digging": "img/u20pics/digging.webp",
-        "bigger": "img/u20pics/bigger.webp",
-        "hottest": "img/u20pics/hottest.webp"
+        "clapping": "img/u20pics/clapping.webp",
+        "skipping": "img/u20pics/skipping.webp",
+        "hop": "img/u20pics/hopping.webp",
+        "run": "img/u20pics/running.webp",
+        "swim": "img/u20pics/swimming.webp",
+        "dig": "img/u20pics/digging.webp",
+        "clap": "img/u20pics/clapping.webp",
+        "skip": "img/u20pics/skipping.webp"
        },
        "rounds": [
         {
          "answer": "hopping",
-         "say": [
-          "hopping"
-         ],
          "choices": [
-          "hopping",
-          "running",
-          "swimming"
+          "hop",
+          "hopping"
          ]
         },
         {
          "answer": "running",
-         "say": [
-          "running"
-         ],
          "choices": [
-          "running",
-          "swimming",
-          "digging"
+          "run",
+          "running"
          ]
         },
         {
          "answer": "swimming",
-         "say": [
-          "swimming"
-         ],
          "choices": [
-          "swimming",
-          "digging",
-          "bigger"
+          "swim",
+          "swimming"
          ]
         },
         {
          "answer": "digging",
-         "say": [
+         "choices": [
+          "dig",
           "digging"
-         ],
-         "choices": [
-          "digging",
-          "bigger",
-          "hottest"
          ]
         },
         {
-         "answer": "bigger",
-         "say": [
-          "bigger"
-         ],
+         "answer": "clapping",
          "choices": [
-          "bigger",
-          "hottest",
-          "hopping"
+          "clap",
+          "clapping"
          ]
         },
         {
-         "answer": "hottest",
-         "say": [
-          "hottest"
-         ],
+         "answer": "skipping",
          "choices": [
-          "hottest",
-          "hopping",
-          "running"
+          "skip",
+          "skipping"
          ]
         }
        ]
@@ -646,6 +635,12 @@
     },
     {
      "key": "u202",
+     "sentencePics": {
+      "Frill was baking a cake.": "img/u202_p01.webp",
+      "Zip came riding by.": "img/u202_p03.webp",
+      "He was smiling and waving.": "img/u202_p03.webp",
+      "The cake went sliding.": "img/u202_p05.webp"
+     },
      "n": "20.2",
      "unit": 20,
      "name": "Drop the e",
@@ -714,7 +709,7 @@
       {
        "type": "yesno",
        "title": "Does it end with -ing?",
-       "label": "baking",
+       "label": "-ing",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like baking?",
@@ -747,82 +742,65 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
         "baking": "img/u20pics/baking.webp",
         "smiling": "img/u20pics/smiling.webp",
         "riding": "img/u20pics/riding.webp",
         "skating": "img/u20pics/skating.webp",
         "diving": "img/u20pics/diving.webp",
-        "waving": "img/u20pics/waving.webp"
+        "waving": "img/u20pics/waving.webp",
+        "bake": "img/u20pics/baking.webp",
+        "smile": "img/u20pics/smiling.webp",
+        "ride": "img/u20pics/riding.webp",
+        "skate": "img/u20pics/skating.webp",
+        "dive": "img/u20pics/diving.webp",
+        "wave": "img/u20pics/waving.webp"
        },
        "rounds": [
         {
          "answer": "baking",
-         "say": [
-          "baking"
-         ],
          "choices": [
-          "baking",
-          "smiling",
-          "riding"
+          "bake",
+          "baking"
          ]
         },
         {
          "answer": "smiling",
-         "say": [
-          "smiling"
-         ],
          "choices": [
-          "smiling",
-          "riding",
-          "skating"
+          "smile",
+          "smiling"
          ]
         },
         {
          "answer": "riding",
-         "say": [
-          "riding"
-         ],
          "choices": [
-          "riding",
-          "skating",
-          "diving"
+          "ride",
+          "riding"
          ]
         },
         {
          "answer": "skating",
-         "say": [
-          "skating"
-         ],
          "choices": [
-          "skating",
-          "diving",
-          "waving"
+          "skate",
+          "skating"
          ]
         },
         {
          "answer": "diving",
-         "say": [
-          "diving"
-         ],
          "choices": [
-          "diving",
-          "waving",
-          "baking"
+          "dive",
+          "diving"
          ]
         },
         {
          "answer": "waving",
-         "say": [
-          "waving"
-         ],
          "choices": [
-          "waving",
-          "baking",
-          "smiling"
+          "wave",
+          "waving"
          ]
         }
        ]
@@ -1248,6 +1226,12 @@
     },
     {
      "key": "u203",
+     "sentencePics": {
+      "Two puppies ran to the dock.": "img/u203_p01.webp",
+      "Frill carried the berries.": "img/sentpics/u203_berries.webp",
+      "They are the happiest puppies.": "img/u203_p04.webp",
+      "Zip got muddier than the puppies.": "img/u203_p05.webp"
+     },
      "n": "20.3",
      "unit": 20,
      "name": "Change y to i",
@@ -1317,7 +1301,7 @@
       {
        "type": "yesno",
        "title": "Does it end with -est?",
-       "label": "happiest",
+       "label": "-est",
        "pre": "Does it end like ",
        "post": "?",
        "line": "Does it end like happiest?",
@@ -1350,82 +1334,65 @@
       },
       {
        "type": "pick",
-       "title": "Find the picture",
-       "prompt": "Tap the picture you hear.",
-       "line": "Tap the picture you hear.",
+       "answer": "word",
+       "title": "Pick the word",
+       "prompt": "Look at the picture. Tap the word that matches.",
+       "line": "Look at the picture. Tap the word that matches.",
        "pics": {
-        "happiest": "img/u20pics/happiest.webp",
+        "carried": "img/u20pics/carried.webp",
         "babies": "img/u20pics/babies.webp",
         "puppies": "img/u20pics/puppies.webp",
         "cried": "img/u20pics/cried.webp",
         "berries": "img/u20pics/berries.webp",
-        "flies": "img/u20pics/flies.webp"
+        "flies": "img/u20pics/flies.webp",
+        "carry": "img/u20pics/carried.webp",
+        "baby": "img/u20pics/babies.webp",
+        "puppy": "img/u20pics/puppies.webp",
+        "cry": "img/u20pics/cried.webp",
+        "berry": "img/u20pics/berries.webp",
+        "fly": "img/u20pics/flies.webp"
        },
        "rounds": [
         {
-         "answer": "happiest",
-         "say": [
-          "happiest"
-         ],
+         "answer": "carried",
          "choices": [
-          "happiest",
-          "babies",
-          "puppies"
+          "carry",
+          "carried"
          ]
         },
         {
          "answer": "babies",
-         "say": [
-          "babies"
-         ],
          "choices": [
-          "babies",
-          "puppies",
-          "cried"
+          "baby",
+          "babies"
          ]
         },
         {
          "answer": "puppies",
-         "say": [
-          "puppies"
-         ],
          "choices": [
-          "puppies",
-          "cried",
-          "berries"
+          "puppy",
+          "puppies"
          ]
         },
         {
          "answer": "cried",
-         "say": [
-          "cried"
-         ],
          "choices": [
-          "cried",
-          "berries",
-          "flies"
+          "cry",
+          "cried"
          ]
         },
         {
          "answer": "berries",
-         "say": [
-          "berries"
-         ],
          "choices": [
-          "berries",
-          "flies",
-          "happiest"
+          "berry",
+          "berries"
          ]
         },
         {
          "answer": "flies",
-         "say": [
-          "flies"
-         ],
          "choices": [
-          "flies",
-          "happiest",
-          "babies"
+          "fly",
+          "flies"
          ]
         }
        ]

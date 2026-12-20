@@ -29,6 +29,7 @@
   const lessons = [
     {
       key: 'u51', n: '5.1', unit: 5, name: 'Silent e', cardTitle: 'Silent e',
+      sentencePics: {"The cape is red.": "img/u51g_p1.webp", "Zip lands on the cake.": "img/u51g_p4.webp", "The pup has a bone.": "img/sentpics/u51_bone.webp", "Frill has a kite.": "img/sentpics/u51_kite.webp"},
       storyTitle: 'Zip and the Cape', blurb: 'UFLI silent e: a_e, i_e, o_e, u_e, e_e.',
       routine: { songName: 'Sing and hear silent e' },
       stopNames: { meet: 'Meet silent e' },
@@ -95,6 +96,7 @@
     },
     {
       key: 'u53', n: '5.2', unit: 5, name: 'Tricky e', cardTitle: 'Tricky silent e',
+      sentencePics: {"Frill has a glove on.": "img/u53g_p1.webp", "The dove grabs the glove.": "img/u53g_p3.webp", "Zip has a dove.": "img/u53g_p8.webp", "I love this dove!": "img/u53g_p8.webp"},
       storyTitle: 'The Dove and the Glove', blurb: 'UFLI tricky silent e: have, give, come, some, love, done.',
       routine: { songName: 'Sing and hear tricky e', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet tricky e' },

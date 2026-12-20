@@ -44,6 +44,7 @@
   const lessons = [
     {
       key: 'u61', n: '6.1', unit: 6, name: '-s and -es', cardTitle: '-s and -es',
+      sentencePics: {"Zip packs the cups.": "img/u61_p01.webp", "The bugs hop in the boxes.": "img/sentpics/u61_bugs.webp", "Frill shifts the dishes.": "img/sentpics/u61_dishes.webp", "Six crabs pop up!": "img/u61_p03.webp"},
       storyTitle: 'The Lunch Crabs', blurb: 'UFLI endings -s and -es: more than one.',
       routine: { songName: 'Sing and hear endings' },
       stopNames: { meet: 'Meet the endings' },
@@ -115,12 +116,13 @@
       ],
       story: story('u61', [
         'Zip and Frill pack lunches in boxes.', 'Zip sets the boxes on a rock and naps.', 'Six crabs pop up from the sand!', 'The crabs grab the boxes and run.',
-        'Zip wakes up. The lunches are gone!', 'Zip and Frill dash past the shells and rocks.', 'Frill spots six red claws in a log.', 'Zip pokes the log. The crabs pinch Zip! Zip yelps.',
-        'Frill has a plan. Frill sets out snacks for the crabs.', 'The crabs and the pals munch lunch on the rocks.'
+        'Zip wakes up. The lunches are gone!', 'Zip and Frill dash past the shells and rocks.', 'Frill spots six red crabs in a log.', 'Zip pokes the log. The crabs pinch Zip! Zip yelps.',
+        'Frill has a plan. Frill sets up snacks for the crabs.', 'The crabs and the pals munch lunch on the rocks.'
       ])
     },
     {
       key: 'u62', n: '6.2', unit: 6, name: '-ed', cardTitle: '-ed',
+      sentencePics: {"Zip jumped up and down.": "img/sentpics/u62_jumped.webp", "The kite landed on the sand.": "img/u62_p06.webp", "The crab grabbed the kite.": "img/u62_p07.webp", "Frill helped Zip.": "img/u62_p10a.webp"},
       storyTitle: 'The Kite That Zipped', blurb: 'UFLI ending -ed: it already happened.',
       routine: { songName: 'Sing and hear -ed', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet -ed' },
@@ -185,13 +187,14 @@
         { id: 'sort', title: 'Sort the endings', href: '#/u6/u62/practice/sort' }
       ],
       story: story('u62', [
-        'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the green bell.', 'Snap! The string popped.',
-        'The kite drifted and landed on the sand.', 'A crab grabbed the kite and hid in a hole.', 'Zip and Frill hunted and hunted.', 'Frill spotted a red tip by a rock. The crab had it!',
+        'Zip and Frill made a red kite.', 'Zip tugged the string. The kite lifted up!', 'The wind huffed and puffed.', 'The kite zipped and flipped past the big bell.', 'Snap! The string popped.',
+        'The kite drifted and landed on the sand.', 'A crab grabbed the kite and hid in a hole.', 'Zip and Frill hunted and hunted.', 'Frill spotted a red tip at a rock. The crab had it!',
         'Frill swapped the crab a snack for the kite. Zip fixed the string, and the pals yelled as it lifted up!'
       ])
     },
     {
       key: 'u63', n: '6.3', unit: 6, name: '-ing', cardTitle: '-ing',
+      sentencePics: {"The green bell is hanging by the path.": "img/u63n_p01.webp", "Zip is jumping and Frill is yelling.": "img/u63n_p02.webp", "Frill is lifting a hot bun.": "img/u63n_p07.webp", "Zip is ringing the bell.": "img/u63n_p10.webp"},
       storyTitle: 'The Crab in the Green Bell', blurb: 'UFLI ending -ing: it is happening now.',
       routine: { songName: 'Sing and hear -ing', swap: { pics: 'hear' }, names: { hear: 'Hear and tap' } },
       stopNames: { meet: 'Meet -ing' },

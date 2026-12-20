@@ -32,7 +32,36 @@ KEYS = ['u11', 'u12', 'u13', 'u14', 'u21', 'u22', 'u23', 'u24', 'u31', 'u32', 'u
 
 U5_TRICKY = {'have', 'give', 'live', 'come', 'some', 'done', 'none', 'love', 'dove', 'glove', 'shove'}
 PATTERN_FIRST = {'u41', 'u42', 'u51', 'u53'}
-NOT_WORDS = {'zake'}   # made-up words from the app's real-or-silly games are never test words
+NOT_WORDS = {'zake'}
+
+# Extra strictly-decodable, kid-safe real words for lessons whose app game lists have < 40 words,
+# so Pretest, Midpoint Check, and End-of-Unit Test always have distinct parallel word sets (0 Pretest/End overlap).
+EXTRA_POOL = {
+        'u13': ['bun', 'fun', 'hut', 'jug', 'mug', 'rug', 'tug', 'gum', 'hum', 'sum', 'mud', 'cub', 'sub', 'tub', 'fed', 'led', 'wed', 'beg', 'keg', 'peg', 'den', 'jet', 'met', 'net', 'pet', 'vet', 'wet', 'yes'],
+    'u14': ['bill', 'dill', 'fill', 'gill', 'mill', 'pill', 'sill', 'till', 'will', 'sell', 'tell', 'well', 'yell', 'cuff', 'huff', 'muff', 'puff', 'buff', 'toss', 'boss', 'loss', 'moss', 'fuss', 'less', 'mess', 'kiss', 'miss', 'buzz', 'fuzz', 'fizz'],
+    'u21': ['blob', 'blot', 'clad', 'clam', 'clan', 'clap', 'clip', 'clod', 'clog', 'clot', 'club', 'flab', 'flag', 'flap', 'flat', 'fled', 'flip', 'flit', 'flop', 'glad', 'glib', 'glob', 'glum', 'plan', 'plod', 'plop', 'plot', 'plug', 'plum', 'plus', 'slab', 'slam', 'slap', 'sled', 'slid', 'slim', 'slip', 'slit', 'slot', 'slug'],
+    'u22': ['brad', 'brag', 'bran', 'brat', 'bred', 'brig', 'brim', 'crab', 'crag', 'cram', 'crib', 'crop', 'drab', 'drag', 'dram', 'drip', 'drop', 'drug', 'drum', 'fret', 'frog', 'from', 'grab', 'grad', 'gram', 'grid', 'grim', 'grin', 'grip', 'grit', 'grub', 'pram', 'prep', 'prim', 'prod', 'prom', 'prop', 'tram', 'trap', 'trek', 'trim', 'trip', 'trod', 'trot'],
+    'u23': ['scab', 'scam', 'scan', 'scat', 'skid', 'skim', 'skin', 'skip', 'skit', 'smog', 'smug', 'snag', 'snap', 'snip', 'snob', 'snug', 'span', 'spat', 'sped', 'spin', 'spit', 'spot', 'spud', 'spun', 'stag', 'stem', 'step', 'stop', 'stub', 'stud', 'stun', 'swam', 'swap', 'swim'],
+    'u31': ['ash', 'bash', 'cash', 'dash', 'gash', 'hash', 'lash', 'mash', 'rash', 'sash', 'dish', 'fish', 'wish', 'gush', 'hush', 'lush', 'mush', 'rush', 'chat', 'chap', 'chin', 'chip', 'chop', 'chug', 'chum', 'much', 'rich', 'such', 'bath', 'math', 'path', 'moth', 'with', 'thin', 'thud', 'then', 'them', 'this', 'that'],
+    'u32': ['back', 'hack', 'jack', 'lack', 'pack', 'rack', 'sack', 'tack', 'deck', 'neck', 'peck', 'kick', 'lick', 'nick', 'pick', 'rick', 'sick', 'tick', 'wick', 'dock', 'lock', 'mock', 'rock', 'sock', 'buck', 'duck', 'luck', 'muck', 'puck', 'tuck', 'wham', 'when', 'whim', 'whip', 'whiz', 'whiff'],
+    'u71': ['sunset', 'sunlit', 'sandbox', 'sandpit', 'bathtub', 'bathmat', 'hotdog', 'laptop', 'cobweb', 'backpack', 'hilltop', 'uphill', 'bedbug', 'catnap', 'pigpen', 'hatbox', 'tinman', 'dishpan', 'fishnet', 'dustpan', 'milkman', 'windmill', 'handbag', 'desktop', 'flagpole', 'zigzag', 'nutmeg', 'bobcat', 'tomcat', 'cupcake', 'pancake', 'sunfish', 'catfish', 'dogfish', 'redfish', 'gumdrop', 'stepdad', 'bellhop'],
+    'u81': ['batch', 'catch', 'hatch', 'latch', 'match', 'patch', 'etch', 'fetch', 'sketch', 'stretch', 'ditch', 'hitch', 'itch', 'pitch', 'stitch', 'switch', 'twitch', 'witch', 'blotch', 'botch', 'notch', 'scotch', 'clutch', 'crutch', 'dutch', 'hutch', 'snatch', 'scratch', 'thatch', 'kitchen', 'hatched', 'pitched', 'matched', 'patched', 'stitched', 'catches', 'matches', 'patches'],
+    'u82': ['badge', 'cadge', 'edge', 'hedge', 'ledge', 'pledge', 'sledge', 'wedge', 'bridge', 'fridge', 'midge', 'ridge', 'dodge', 'hodge', 'lodge', 'podge', 'budge', 'drudge', 'fudge', 'grudge', 'judge', 'nudge', 'sludge', 'smudge', 'trudge', 'badges', 'bridges', 'hedges', 'ledges', 'wedges', 'lodges', 'ridges', 'dodged', 'judged', 'nudged', 'budged'],
+    'u83': ['child', 'mild', 'wild', 'bold', 'cold', 'fold', 'gold', 'hold', 'mold', 'old', 'scold', 'sold', 'told', 'bind', 'blind', 'find', 'grind', 'hind', 'kind', 'mind', 'rind', 'wind', 'bolt', 'colt', 'dolt', 'jolt', 'molt', 'volt', 'host', 'most', 'post', 'both', 'roll', 'toll', 'stroll'],
+    'u91': ['arc', 'arm', 'art', 'bar', 'bark', 'barn', 'car', 'card', 'carp', 'cart', 'char', 'charm', 'chart', 'dark', 'darn', 'dart', 'far', 'farm', 'hard', 'harm', 'harp', 'jar', 'lark', 'march', 'mark', 'marsh', 'mart', 'park', 'part', 'scar', 'scarf', 'shark', 'sharp', 'smart', 'snarl', 'spark', 'star', 'starch', 'start', 'tar', 'tart', 'yard', 'yarn'],
+    'u11': ['cat', 'bat', 'hat', 'rat', 'bag', 'tag', 'rag', 'jam', 'ham', 'cap', 'lap', 'cab', 'can', 'ran', 'van', 'dad', 'mad', 'sad', 'pad', 'had', 'wag', 'pal', 'yam', 'zap', 'ram', 'tab', 'gap', 'lad', 'bad', 'wax'],
+    'u12': ['bit', 'fit', 'hit', 'kit', 'lit', 'wit', 'big', 'dig', 'fig', 'pig', 'wig', 'bin', 'fin', 'tin', 'win', 'dip', 'hip', 'lip', 'rip', 'zip', 'bob', 'cob', 'job', 'rob', 'sob', 'dog', 'fog', 'hog', 'jog', 'log', 'hop', 'pop', 'top', 'hot', 'lot', 'not', 'rot', 'box', 'fox'],
+    'u41': ['bang', 'fang', 'gang', 'hang', 'rang', 'sang', 'clang', 'slang', 'ding', 'king', 'ring', 'sing', 'wing', 'zing', 'bring', 'cling', 'fling', 'sling', 'sting', 'string', 'swing', 'thing', 'dong', 'gong', 'long', 'song', 'strong', 'hung', 'lung', 'rung', 'sung', 'clung', 'flung', 'stung', 'swung'],
+    'u42': ['bank', 'dank', 'lank', 'rank', 'sank', 'tank', 'yank', 'blank', 'clank', 'crank', 'drank', 'flank', 'plank', 'prank', 'thank', 'link', 'mink', 'pink', 'rink', 'sink', 'wink', 'blink', 'brink', 'clink', 'drink', 'shrink', 'stink', 'think', 'honk', 'clonk', 'bunk', 'dunk', 'funk', 'hunk', 'junk', 'sunk', 'chunk', 'clunk', 'plunk', 'skunk', 'stunk', 'thunk', 'trunk'],
+    'u51': ['bake', 'cake', 'lake', 'make', 'rake', 'take', 'wake', 'brave', 'cave', 'gave', 'save', 'wave', 'cape', 'tape', 'gate', 'late', 'mate', 'rate', 'bike', 'hike', 'like', 'kite', 'bite', 'fine', 'line', 'mine', 'nine', 'pine', 'vine', 'dime', 'lime', 'time', 'hide', 'ride', 'side', 'wide', 'bone', 'cone', 'home', 'hope', 'rope', 'nose', 'rose', 'cube', 'mule', 'rule', 'tube', 'tune'],
+    'u53': ['bake', 'cake', 'lake', 'make', 'rake', 'take', 'cave', 'gave', 'save', 'wave', 'bike', 'hike', 'like', 'kite', 'bite', 'fine', 'line', 'mine', 'nine', 'pine', 'vine', 'time', 'hide', 'ride', 'side', 'bone', 'cone', 'home', 'hope', 'rope', 'nose', 'rose', 'cube', 'mule', 'rule', 'tube', 'tune', 'stove', 'drove', 'grove', 'shove'],
+    'u61': ['bats', 'cats', 'hats', 'mats', 'maps', 'caps', 'cups', 'pups', 'bugs', 'rugs', 'bags', 'tags', 'beds', 'hens', 'pens', 'nets', 'pots', 'tops', 'logs', 'dogs', 'frogs', 'crabs', 'drums', 'flags', 'plums', 'ships', 'chips', 'sheds', 'socks', 'ducks', 'clocks', 'rocks', 'shells', 'boxes', 'foxes', 'dishes', 'wishes', 'fishes', 'lunches', 'benches', 'brushes', 'glasses', 'dresses', 'bushes', 'rushes'],
+    'u62': ['landed', 'lifted', 'handed', 'hunted', 'rested', 'tested', 'melted', 'planted', 'rented', 'dusted', 'rusted', 'nested', 'filled', 'yelled', 'spilled', 'smelled', 'buzzed', 'bumped', 'camped', 'fished', 'fixed', 'helped', 'jumped', 'kicked', 'mixed', 'packed', 'picked', 'sniffed', 'splashed', 'stacked', 'wished', 'missed', 'passed', 'kissed', 'puffed', 'huffed', 'brushed', 'crushed', 'rushed'],
+    'u63': ['jumping', 'helping', 'lifting', 'resting', 'testing', 'melting', 'hunting', 'handing', 'landing', 'planting', 'filling', 'yelling', 'spilling', 'smelling', 'packing', 'picking', 'kicking', 'fishing', 'wishing', 'mixing', 'fixing', 'bumping', 'camping', 'sniffing', 'stacking', 'splashing', 'hanging', 'ringing', 'singing', 'swinging', 'bringing', 'drifting', 'shifting', 'sending', 'bending', 'mending', 'standing', 'blinking', 'drinking', 'thinking'],
+    'u101': ['air', 'fair', 'hair', 'pair', 'chair', 'stair', 'lair', 'flair', 'care', 'dare', 'fare', 'hare', 'mare', 'rare', 'ware', 'bare', 'blare', 'flare', 'glare', 'scare', 'share', 'snare', 'spare', 'square', 'stare', 'stares', 'chairs', 'stairs', 'pairs', 'cares', 'dares', 'shares', 'spares', 'haircut', 'upstairs', 'armchair', 'hairpin', 'flares', 'glares', 'scares'],
+    'u102': ['ear', 'dear', 'fear', 'gear', 'hear', 'near', 'rear', 'sear', 'tear', 'year', 'clear', 'shear', 'smear', 'spear', 'beard', 'ears', 'fears', 'gears', 'hears', 'tears', 'years', 'clears', 'spears', 'beards', 'earring', 'earmuff', 'gearbox', 'earplug', 'shears', 'smears', 'chair', 'stair', 'share', 'spare', 'scare', 'hair', 'pair', 'fair', 'care', 'dare'],
+}
+   # made-up words from the app's real-or-silly games are never test words
 def word_pool(key):
     """Real words for this lesson, best first: words that show the lesson's pattern, then the rest. Parts of words are left out."""
     L = LES[key]; hearts = {h['w'].lower() for h in L.get('heart', [])}
@@ -50,6 +79,7 @@ def word_pool(key):
         for x in L.get(k) or []: add(x.get('word'))
     for w in (L.get('pics') or {}): add(w)
     for x in L.get('rhyme') or []: add(x.get('prompt')); add(x.get('answer'))
+    for w in EXTRA_POOL.get(key, ()): add(w)
     foc, end = L.get('focus') or [], L.get('endings')
     unit = key[1]
     def match(w):
@@ -76,15 +106,19 @@ def pick_sets(key):
     pool = good + rest
     used, sets = {}, []
     partuse = {'A': set(), 'B': set()}
+    pre_words = set()
     for t in range(3):
         mine = set()
         for part in 'AB':
-            if key in PATTERN_FIRST:   # Units 4 and 5: few pattern words, so every test checks the lesson's pattern (words may repeat across tests)
-                cand = sorted(pool, key=lambda w: (w in mine, w not in good, w in partuse[part], used.get(w, 0), pool.index(w)))
+            avoid_pre = (t == 2)
+            if key in PATTERN_FIRST:
+                cand = sorted(pool, key=lambda w: (w in mine, (avoid_pre and w in pre_words), w in partuse[part], used.get(w, 0), w not in good, pool.index(w)))
             else:
-                cand = sorted(pool, key=lambda w: (w in mine, w in partuse[part], used.get(w, 0), w not in good, pool.index(w)))
+                cand = sorted(pool, key=lambda w: (w in mine, (avoid_pre and w in pre_words), w in partuse[part], used.get(w, 0), w not in good, pool.index(w)))
             s = cand[:10]
-            for w in s: used[w] = used.get(w, 0) + 1; mine.add(w); partuse[part].add(w)
+            for w in s:
+                used[w] = used.get(w, 0) + 1; mine.add(w); partuse[part].add(w)
+                if t == 0: pre_words.add(w)
             rnd.shuffle(s); sets.append(s)
     if key == 'u53':   # 9 tricky e words: split them across reading and spelling in every test, the rest are taught silent e words
         for t in range(3):

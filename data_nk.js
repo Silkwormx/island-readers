@@ -125,14 +125,14 @@ window.IR_DATA_NK = {
   {
    "n": 2,
    "img": "img/nk_p2.webp",
-   "text": "Zip yanks the lid. Clunk! Pew, the trunk stinks!",
+   "text": "Zip yanks the lid. Clunk! Yuck, the trunk stinks!",
    "words": [
     "Zip",
     "yanks",
     "the",
     "lid.",
     "Clunk!",
-    "Pew,",
+    "Yuck,",
     "the",
     "trunk",
     "stinks!"
@@ -220,11 +220,11 @@ window.IR_DATA_NK = {
   {
    "n": 4,
    "img": "img/nk_p4.webp",
-   "text": "Zip digs out a pen with no ink. Junk!",
+   "text": "Zip digs up a pen with no ink. Junk!",
    "words": [
     "Zip",
     "digs",
-    "out",
+    "up",
     "a",
     "pen",
     "with",
@@ -275,11 +275,11 @@ window.IR_DATA_NK = {
   {
    "n": 5,
    "img": "img/nk_p5.webp",
-   "text": "Frill digs out a duck. Honk, honk! Junk!",
+   "text": "Frill digs up a duck. Honk, honk! Junk!",
    "words": [
     "Frill",
     "digs",
-    "out",
+    "up",
     "a",
     "duck.",
     "Honk,",
@@ -380,11 +380,12 @@ window.IR_DATA_NK = {
   {
    "n": 7,
    "img": "img/nk_p7.webp",
-   "text": "Then eyes blink in the trunk. Gulp!",
+   "text": "Then a thing blinks in the trunk. Gulp!",
    "words": [
     "Then",
-    "eyes",
-    "blink",
+    "a",
+    "thing",
+    "blinks",
     "in",
     "the",
     "trunk.",
@@ -425,9 +426,9 @@ window.IR_DATA_NK = {
   {
    "n": 8,
    "img": "img/nk_p8.webp",
-   "text": "Out hops a skunk! Zip and Frill jump back.",
+   "text": "Up hops a skunk! Zip and Frill jump back.",
    "words": [
-    "Out",
+    "Up",
     "hops",
     "a",
     "skunk!",
@@ -650,20 +651,20 @@ window.IR_DATA_NK = {
   {
    "n": 11,
    "img": "img/nk_p11.webp",
-   "text": "The skunk hops up and bonks the bell with a thunk. Bong! Clang!",
+   "text": "The skunk hops up and taps the bell with a thunk. Ding! Clang!",
    "words": [
     "The",
     "skunk",
     "hops",
     "up",
     "and",
-    "bonks",
+    "taps",
     "the",
     "bell",
     "with",
     "a",
     "thunk.",
-    "Bong!",
+    "Ding!",
     "Clang!"
    ],
    "t": [
@@ -1382,7 +1383,7 @@ window.IR_DATA_NK = {
    "choices": [
     "bank",
     "bunk",
-    "bonk"
+    "clonk"
    ]
   },
   {
@@ -1514,7 +1515,7 @@ window.IR_DATA_NK = {
   "junk",
   "skunk",
   "thunk",
-  "bonks",
+  "taps",
   "rings",
   "grins"
  ]

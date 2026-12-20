@@ -25,66 +25,95 @@ CSS = r"""
 @page{size:Letter;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Andika,sans-serif;font-variant-ligatures:none;color:#2B2540}
-.page{width:8.5in;height:11in;padding:.45in .55in .3in;background:#FFFCF5;display:flex;flex-direction:column;overflow:hidden}
-h1{font-size:25px;line-height:1.15;color:#0E5F5F}
-.sub{font-size:13px;color:#7A6650;margin:3px 0 12px;padding-bottom:8px;border-bottom:2px solid #E8D6B8}
-h2{font-size:14.5px;color:#0E7C7C;margin:12px 0 5px}
-p,li{font-size:13.2px;line-height:1.42}
-.goal{background:#fff;border:2px solid #E8D6B8;border-radius:12px;padding:9px 13px;font-size:14.5px;line-height:1.4}
-.goal small{display:block;font-size:12.5px;color:#7A6650;margin-top:3px}
-.days{display:flex;flex-direction:column;gap:3px}
-.days p{padding-left:58px;text-indent:-58px}
-.days b{display:inline-block;width:52px;text-indent:0;color:#0E5F5F}
+/* Print and binding safe: 0.8in on the binding (left) side, 0.62in elsewhere. Light fills and dark text print well in color or black and white. */
+.page{width:8.5in;height:11in;padding:.5in .6in .45in .78in;background:#FFFCF5;display:flex;flex-direction:column;overflow:hidden}
+h1{font-size:24px;line-height:1.15;color:#0B5252}
+.sub{font-size:12.5px;color:#4A3F33;margin:2px 0 7px;padding-bottom:5px;border-bottom:2px solid #C9AE84}
+.goal{background:#fff;border:2px solid #C9AE84;border-radius:10px;padding:6px 12px;font-size:14px;line-height:1.38}
+.goal b,.hw b{color:#0B5252}
+.hw{font-size:13px;margin-top:6px}
+.cols{display:flex;gap:12px;margin-top:8px;align-items:stretch}
+.card{flex:1;border:1.5px solid #C9AE84;border-radius:10px;background:#fff;padding:6px 11px 7px}
+.card.warm{background:#FBF3E3}
+h2{font-size:14.5px;color:#0B5252;margin:8px 0 3px;padding-left:9px;border-left:4px solid #C98A2E;line-height:1.2}
+.card h2{margin:0 0 4px}
+p,li{font-size:12.8px;line-height:1.34}
 ul{list-style:none}
-li{position:relative;padding-left:16px;margin-top:4px}
-li::before{content:"";position:absolute;left:2px;top:.58em;width:7px;height:7px;border-radius:50%;background:#0E7C7C}
-li.me::before{background:#C2456B}
-li b{color:#0E5F5F}
-.checks{background:#E3F4F1;border-radius:12px;padding:9px 13px;margin-top:12px}
-.checks h2{margin:0 0 3px}
-.score{display:flex;gap:8px;margin-top:6px}
-.score span{flex:1;text-align:center;border-radius:9px;padding:4px 4px;font-size:12.5px;font-weight:700;background:#fff}
-.s1{color:#1B7A45}.s2{color:#9A6A00}.s3{color:#B03A55}
-.mixes{margin:3px 0 2px 16px;border:1.5px solid #E8D6B8;border-radius:10px;background:#fff;overflow:hidden}
-.mix{display:flex;gap:10px;padding:4px 10px;border-bottom:1px solid #F1E6D2;font-size:12.6px;line-height:1.32}
+li{position:relative;padding-left:15px;margin-top:3px}
+li::before{content:"";position:absolute;left:1px;top:.55em;width:7px;height:7px;border-radius:50%;border:1.6px solid #0B6B6B;background:#fff}
+li b{color:#0B5252}
+.mixes{border:1.5px solid #C9AE84;border-radius:10px;background:#fff;overflow:hidden}
+.mix{display:flex;gap:12px;padding:4px 10px;border-bottom:1px solid #DCCBAE;font-size:12.5px;line-height:1.32}
 .mix:last-child{border-bottom:0}
-.mix .if{flex:1}.mix .fix{flex:1.25}
-.mix b{color:#0E5F5F;margin-right:3px}
-li.sp.head{margin-top:6px}
-li.gen{background:#F4EAD6;border-radius:9px;padding:3px 10px 3px 26px;margin-top:6px}
-li.gen::before{left:11px;background:#C98A2E}
-li.gen b{color:#8A5A12}
-.fits{margin-top:7px;font-size:12.6px;line-height:1.38;color:#3E3658}
-.pn{margin-top:auto;text-align:center;font-size:11pt;color:#7A6650;padding-top:4px}
+.mix.hd{background:#F4EAD6;font-weight:700;color:#0B5252;padding:3px 10px}
+.mix .if{flex:1}.mix .fix{flex:1.3}
+.mix b{color:#0B5252;margin-right:3px}
+.adj{display:flex;gap:12px}
+.adj .card{padding:6px 11px 7px}
+.adj h3{font-size:13px;color:#0B5252;margin-bottom:2px}
+.tips{margin-top:8px;border:1.5px dashed #A8741F;border-radius:10px;padding:6px 11px 7px;background:#fff}
+.tips h2{margin:0 0 3px;border-left:0;padding-left:0;color:#7A4E0C}
+.tip{font-size:12.5px;line-height:1.34;margin-top:2px}
+.tip b{color:#7A4E0C}
+.plan{margin-top:7px;font-size:12.2px;line-height:1.36;color:#2B2540}
+.plan b{color:#0B5252}
+.checks{margin-top:6px;border-top:1.5px solid #C9AE84;padding-top:4px;font-size:12.2px;line-height:1.35}
+.checks b{color:#0B5252}
+.score{display:flex;gap:8px;margin-top:3px}
+.score span{flex:1;text-align:center;border-radius:8px;padding:2px 4px;font-size:12.2px;font-weight:700;background:#fff;border:1.5px solid #8C8C8C}
+.s1{color:#14603A;border-color:#14603A!important}.s2{color:#7A5400;border-color:#7A5400!important}.s3{color:#9A2E48;border-color:#9A2E48!important}
+.page>*{flex-shrink:0}
+ol.steps{padding-left:20px}ol.steps li{padding-left:2px}ol.steps li::before{display:none}ol.steps li{font-size:12.8px;line-height:1.38;margin-top:3px}
+.pn{margin-top:auto;text-align:center;font-size:11pt;color:#3E3658;padding-top:2px}
 """
 
+def _lc(s):
+    return s[:1].lower() + s[1:] if s and not s[:2].isupper() else s
+
+STEPS_FIX = {'6.1': 'Read the base word; Look at the end: add s, or e s after s, x, sh, ch or z; Read the whole word.', '6.3': 'Read the base word; Add ing and keep the /ing/ sound; Read the whole word.', '8.3': 'Find the vowel and the letters after it; Try the long vowel sound in old, ind, olt and ost; Read the whole word.'}
+
+def steps_html(D):
+    st = STEPS_FIX.get(D['lesson'], D.get('read_steps') or '')
+    parts = [x.strip().rstrip('.') for x in re.split(r'[;.]\s+', st) if x.strip()]
+    return '<ol class="steps">%s</ol>' % ''.join('<li>%s.</li>' % esc(x) for x in parts)
+
 def onepager(lesson, sdir):
-    """Page 1: the big picture and teaching know-how (not the slide-by-slide script, which is on the thumbnail pages)."""
+    """Page 1: a standalone, print-ready reference for teaching this skill (not the slide-by-slide script, which is on the thumbnail pages)."""
     D = DATA[lesson]; SP = D['specific']; GEN = DATA['_general_tips']
     days = D['days']
-    story = 'the story "%s"' % esc(D['story']) if D['story'] else 'the story'
     goal = D['goal'].rstrip('.') + '.'
-    d_lines = [
-        '<p><b>Day 1</b> %s</p>' % esc(days[0]),
-        '<p><b>Day 2</b> %s. Midpoint check after the worksheet.</p>' % esc(days[1]),
-        '<p><b>Day 3</b> %s. Read %s. End test the next day.</p>' % (esc(days[2]), story),
-    ]
-    mix = ''.join('<div class="mix"><div class="if"><b>If your child</b> %s</div><div class="fix"><b>Try this</b> %s</div></div>' % (esc(a_), esc(b_)) for a_, b_ in SP['mix'])
-    gen = ''.join('<li class="gen"><b>Teacher move: %s.</b> %s</li>' % (esc(GEN[g][0]), esc(GEN[g][1])) for g in D['general'])
-    spec = ('<li class="sp"><b>What is tricky:</b> %s</li>' % esc(SP['why'])
-            + '<li class="sp head"><b>Common mix-ups and quick fixes</b></li>'
-            + '<div class="mixes">%s</div>' % mix
-            + '<li class="sp"><b>Signs your child has it:</b> %s</li>' % esc(SP['got'])
-            + '<li class="sp"><b>If it is hard:</b> %s <b>If it is easy:</b> %s</li>' % (esc(SP['adj'][0]), esc(SP['adj'][1])))
-    h = ('<section class="page"><h1>Teacher Guide: Lesson %s %s</h1><div class="sub">Island Readers, %s. Three days, about 10 minutes each. The slide-by-slide script is on the pages that follow.</div>'
-         '<div class="goal"><b>Goal:</b> %s</div><p class="fits">%s</p>'
-         '<h2>You need</h2><p>The slideshow on a screen and the day&rsquo;s worksheet. A whiteboard is nice, but paper works too.</p>'
-         '<h2>Your 3 days</h2><p style="color:#7A6650">Each day: the slideshow, then that day&rsquo;s worksheet. Short on time? Do only the CORE slides.</p><div class="days">%s</div>'
-         '<h2>Tips that make it work</h2><ul>%s%s</ul>'
-         '<div class="checks"><h2>The checks</h2><p>Pretest before Day 1 (use it to plan, not to grade). Midpoint check after the Day 2 worksheet. End test the day after Day 3. Each has 10 reading words and 10 spelling words. Score each part out of 10:</p>'
-         '<div class="score"><span class="s1">9 to 10: move on</span><span class="s2">7 to 8: review</span><span class="s3">6 or below: re-teach</span></div></div>'
+    fits = re.sub(r'^Where this fits:\s*', '', D['fits']); fits = fits[:1].upper() + fits[1:]
+    hearts = D.get('hearts') or []
+    if hearts:
+        hl = ', '.join(hearts)
+        kind = 'review' if D.get('heart_kind') == 'review' else 'new'
+        hw = '<div class="hw"><b>Heart word%s (%s):</b> %s. Heart words have a tricky part, so we learn them by heart.</div>' % ('s' if len(hearts) > 1 else '', kind, esc(hl))
+    else:
+        hw = ''
+    hand = 'Your child %s, or %s.' % (_lc(SP['mix'][0][0]), _lc(SP['mix'][1][0]))
+    mix = '<div class="mix hd"><div class="if">If your child...</div><div class="fix">Try this</div></div>' + ''.join(
+        '<div class="mix"><div class="if">%s</div><div class="fix">%s</div></div>' % (esc(a_), esc(b_)) for a_, b_ in SP['mix'])
+    gen = ''.join('<div class="tip"><b>%s.</b> %s</div>' % (esc(GEN[g][0]), esc(GEN[g][1])) for g in D['general'])
+    story = ' Read the story "%s".' % esc(D['story']) if D['story'] else ''
+    plan = ('<div class="plan"><b>The 3 days (about 10 minutes each):</b> Day 1: %s. Day 2: %s. Day 3: %s.%s '
+            'Each day: the slideshow, then that day\'s worksheet (CORE slides only if time is short).</div>') % (tuple(esc(x) for x in days)[:3] + (story,))
+    h = ('<section class="page"><h1>Teacher Guide: Lesson %s %s</h1>'
+         '<div class="sub">Island Readers, %s. A one-page reference for teaching this skill, at home or in class. Slide-by-slide tips start on the next page.</div>'
+         '<div class="goal"><b>Goal:</b> %s%s</div>'
+         '<h2>Where this fits and why we teach it this way</h2><p>%s</p>'
+         '<div class="cols"><div class="card"><h2>What to watch for</h2><ul>'
+         '<li><b>Getting it:</b> %s</li><li><b>Needs a hand:</b> %s</li><li><b>Listen closely:</b> %s</li></ul></div>'
+         '<div class="card warm"><h2>How we read these words</h2><p>%s</p></div></div>'
+         '<h2>Common mix-ups and quick fixes</h2><div class="mixes">%s</div>'
+         '<h2>How to adjust</h2><div class="adj"><div class="card"><h3>Need more support?</h3><p>%s</p></div>'
+         '<div class="card"><h3>Ready for a stretch?</h3><p>%s</p></div></div>'
+         '<div class="tips"><h2>Teaching tips to try (these change each lesson)</h2>%s</div>'
+         '%s'
+         '<div class="checks"><b>The checks:</b> Pretest before Day 1 (to plan, not to grade). Midpoint check after the Day 2 worksheet. End test the day after Day 3. Each has 10 reading words and 10 spelling words, scored out of 10: <b class="s1">9 to 10: move on</b> &nbsp;&middot;&nbsp; <b class="s2">7 to 8: review</b> &nbsp;&middot;&nbsp; <b class="s3">6 or below: re-teach</b></div>'
          '<div class="pn">Page 1</div></section>') % (
-        esc(lesson), esc(D['name']), esc(D['unit']), esc(goal), esc(D['fits']), ''.join(d_lines), spec, gen)
+        esc(lesson), esc(D['name']), esc(D['unit']), esc(goal), hw, esc(fits),
+        esc(SP['got']), esc(hand), esc(SP['why']), steps_html(D),
+        mix, esc(SP['adj'][0]), esc(SP['adj'][1]), gen, plan)
     if re.search('[\u2013\u2014]', re.sub('<[^>]+>', '', h)): raise SystemExit('dash in plan page ' + lesson)
     return h
 
