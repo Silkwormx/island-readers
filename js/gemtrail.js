@@ -414,7 +414,19 @@
     u92: { src: 'img/trail/u92-afternoon.webp', phone: 'img/trail/u92-afternoon-phone.webp', trail: 'u92afternoon' },
     u93: { src: 'img/trail/u93-sunset.webp', phone: 'img/trail/u93-sunset-phone.webp', trail: 'u93sunset' },
     u94: { src: 'img/trail/u94-twilight.webp', phone: 'img/trail/u94-twilight-phone.webp', trail: 'u94twilight' },
-    u102: { src: 'img/trail/u102-sunset.webp', phone: 'img/trail/u102-sunset-phone.webp', trail: 'u102sunset' }
+    u102: { src: 'img/trail/u102-sunset.webp', phone: 'img/trail/u102-sunset-phone.webp', trail: 'u102sunset' },
+  /* Units 11 to 14 later-lesson trails: each unit's island from a new spot, later in the day.
+     Unit 11 Lesson 11.2 is a warm afternoon on the banyan hill (Lesson 11.1 is morning).
+     Unit 12 Lessons 12.2 and 12.3 move from twilight to lantern-lit night by the lake.
+     Unit 13 Lessons 13.2 and 13.3 move from moonrise to a starry night by the shore.
+     Unit 14 Lesson 14.2 is a lantern-lit twilight on the daisy hill (Lesson 14.1 is golden sunset).
+     Lessons 11.1, 12.1, 13.1, and 14.1 keep their original trail art untouched. */
+    u112: { src: 'img/trail/u112-afternoon.webp', phone: 'img/trail/u112-afternoon-phone.webp', trail: 'u112afternoon' },
+    u122: { src: 'img/trail/u122-twilight.webp', phone: 'img/trail/u122-twilight-phone.webp', trail: 'u122twilight' },
+    u123: { src: 'img/trail/u123-night.webp', phone: 'img/trail/u123-night-phone.webp', trail: 'u123night' },
+    u132: { src: 'img/trail/u132-moonrise.webp', phone: 'img/trail/u132-moonrise-phone.webp', trail: 'u132moonrise' },
+    u133: { src: 'img/trail/u133-night.webp', phone: 'img/trail/u133-night-phone.webp', trail: 'u133night' },
+    u142: { src: 'img/trail/u142-twilight.webp', phone: 'img/trail/u142-twilight-phone.webp', trail: 'u142twilight' }
   };
   function lessonTrailArt(L) { return (L && LESSON_TRAIL_ART[L.key]) || null; }
   function base(L) { return '#/u' + L.unit + '/' + L.key; }
@@ -1379,6 +1391,19 @@
       wide: [[52,91],[46,78],[70,68],[91,56],[72,43],[46,54],[11,41],[20,31],[33,24],[26,11.5]] },
     u102sunset: { label: 'sunset fairground trail: wide bends past the striped tent and Ferris wheel to the lavender bell', phone: [[24,91],[44,82],[60,73],[74,64],[84,55],[64,48],[62,40],[84,36],[64,30],[79.5,21.5]],
       wide: [[76,91],[46,80],[17,72],[8,63],[34,60],[68,63],[94,54],[56,46],[82,35],[77.5,13.5]] },
+    /* Units 11 to 14 later-lesson trails: wide sweeping S-curves along the painted paths to wooden bell hangers. */
+    u112afternoon: { label: 'afternoon banyan hill path: stepping stones and sweeping bends past the banyan to the silver bell', phone: [[55,91],[49,78],[37,66],[25,56],[50,47],[75,48],[48,40],[30,36],[40,28],[27,15.5]],
+      wide: [[49,93],[33,83],[62,71],[88,66],[55,56],[30,49],[15,48],[40,37],[50,32],[30.5,13.5]] },
+    u122twilight: { label: 'twilight lavender lake path: sweeping bends past the lighthouse and banyan to the red bell', phone: [[50,90],[42,73],[25,62],[45,55],[82,55],[72,48],[42,43],[58,37],[70,31],[55,26]],
+      wide: [[55,95],[38,80],[20,68],[45,58],[78,58],[60,45],[44,40],[61,33],[56,25],[53,13]] },
+    u123night: { label: 'lantern-lit night lake path: glowing bends past the lighthouse and banyan to the red bell', phone: [[50,91],[47,76],[32,62],[55,55],[74,50],[56,44],[38,41],[56,35],[69,30],[53,24]],
+      wide: [[51,94],[37,85],[24,77],[46,69],[77,67],[53,58],[45,49],[56,40],[49,37.5],[50,25]] },
+    u132moonrise: { label: 'moonrise banyan shore path: moonlit bends past the great banyan to the teal bell', phone: [[53,93],[58,73],[85,64],[60,57],[25,54],[13,50],[42,43],[60,40],[75,37],[62,27]],
+      wide: [[52,95],[65,84],[80,80],[45,66],[15,61],[40,56],[82,52],[60,41],[72,33],[69,16]] },
+    u133night: { label: 'starry night shore path: firefly-lit bends past the banyan and the boat to the teal bell', phone: [[52,93],[45,75],[20,65],[15,57],[42,52],[50,47],[17,41],[30,35],[43,31],[28,25]],
+      wide: [[49,93],[33,82],[17,84],[40,73],[59,71],[28,58],[7,56],[43,46],[14,36],[29.5,16]] },
+    u142twilight: { label: 'lantern-lit twilight daisy hill path: sweeping bends past the banyan and lighthouse to the orange bell', phone: [[52,93],[47,80],[30,68],[52,60],[75,55],[50,48],[30,43],[62,37],[46,34],[52,24]],
+      wide: [[56,94],[40,82],[24,76],[50,69],[76,68],[45,60],[36,50],[66,45],[55,32],[52,17]] }
   };
   const TRAIL_OF = { 1: 'roots', 2: 'cliff', 3: 'loop', 4: 'wave', 5: 'hill', 6: 'pond', 7: 'esse', 8: 'spiral', 9: 'organic', 10: 'arch', 11: 'meander', 12: 'lake', 13: 'zed', 14: 'saw', 15: 'swoop', 16: 'ridge', 17: 'crescent', 18: 'hook', 19: 'stairs', 20: 'hopstones', 21: 'horseshoe', 22: 'infinity' };
   function trailName(T) {
@@ -1603,8 +1628,10 @@
     const endP = list[STOPS.length];
     const endWon = hasStop(L, gems, BELL_GEM);
     const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L) && !endWon;
-    const endGem = h('span', { class: 'u11t-gemslot gt-endgem' + (endWon ? ' got' : ''), 'aria-hidden': 'true' },
-      endWon ? h('img', { src: GEMS[BELL_GEM][1], alt: '' }) : null);
+    /* The gold gem badge by the bell only appears once the bell is won. Before that the bell itself is the button
+       (soft glow and gentle sway), with no empty white gem-slot circle beside it. */
+    const endGem = endWon ? h('span', { class: 'u11t-gemslot gt-endgem got', 'aria-hidden': 'true' },
+      h('img', { src: GEMS[BELL_GEM][1], alt: '' })) : null;
     const end = h('button', {
       class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
