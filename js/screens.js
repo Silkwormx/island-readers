@@ -410,9 +410,15 @@
       h('span', { class: 'homedrop-starttext' }, h('b', null, 'Where to Start'), h('small', null, 'Find the right starting lesson with a short check')),
       h('span', { class: 'homedrop-go', 'aria-hidden': 'true' }, '\u203A'));
   }
+  function skillMapRow() {
+    return h('a', { class: 'homedrop-start', href: 'materials/Units1-10_Student_Phonics_Skill_Map.pdf', target: '_blank', rel: 'noopener' },
+      h('span', { class: 'homedrop-starttext' }, h('b', null, 'Student Phonics Skill Map'), h('small', null, 'One-page tracker for Units 1 to 10 (scores and skills to work on)')),
+      h('span', { class: 'homedrop-go', 'aria-hidden': 'true' }, '\u203A'));
+  }
   function slidesDropPanel(panel) {
     panel.append(dropHead(panel, 'Slideshows and Printables'));
     panel.append(whereToStartRow());
+    panel.append(skillMapRow());
     const list = h('div', { class: 'homedrop-units' });
     for (let u = 0; u <= 22; u++) {
       const label = u === 0 ? 'Foundations' : 'Unit ' + u;
@@ -2241,7 +2247,7 @@
         files: [
           { title: 'Teacher guide (lesson plan and slide tips)', href: 'materials/unit4/Lesson4.1_Teacher_Guide.pdf' },
           { title: 'Worksheets (3 days)', href: 'materials/unit4/Lesson4.1_Independent_Practice.pdf' },
-          { title: 'Tests: pretest and end of unit', href: 'materials/unit4/Lesson4.1_Assessments.pdf' }
+          { title: 'Tests', href: 'materials/unit4/Unit4_Assessment_Pack.pdf' }
         ]
       })),
       modeBar({

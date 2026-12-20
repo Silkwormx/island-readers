@@ -540,7 +540,7 @@
       { title: 'Slides (print)', href: 'materials/unit6/Lesson' + n + '_Slides.pdf' },
       { title: 'Teacher guide (lesson plan and slide tips)', href: kit + '_Teacher_Guide.pdf' },
       { title: 'Worksheets (3 days)', href: kit + '_Independent_Practice.pdf' },
-      { title: 'Tests', href: kit + '_Assessments.pdf' }
+      { title: 'Tests', href: 'materials/unit6/Unit6_Assessment_Pack.pdf' }
     );
     return {
       slides: spec.slides,

@@ -6,30 +6,27 @@
    The button is "Slides & Printables" on the unit page, the lesson map, and the trail stops. */
 (function () {
   const LIST = [
-    'materials/unit1/Lesson1.1_Assessments.pdf',
+    'materials/Units1-10_Student_Phonics_Skill_Map.pdf',
     'materials/unit1/Lesson1.1_Independent_Practice.pdf',
     'materials/unit1/Lesson1.1_Slides.pdf',
     'materials/unit1/Lesson1.1_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.2_Assessments.pdf',
     'materials/unit1/Lesson1.2_Independent_Practice.pdf',
     'materials/unit1/Lesson1.2_Slides.pdf',
     'materials/unit1/Lesson1.2_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.3_Assessments.pdf',
     'materials/unit1/Lesson1.3_Independent_Practice.pdf',
     'materials/unit1/Lesson1.3_Slides.pdf',
     'materials/unit1/Lesson1.3_Teacher_Guide.pdf',
-    'materials/unit1/Lesson1.4_Assessments.pdf',
     'materials/unit1/Lesson1.4_Independent_Practice.pdf',
     'materials/unit1/Lesson1.4_Slides.pdf',
     'materials/unit1/Lesson1.4_Teacher_Guide.pdf',
-    'materials/unit10/Lesson10.1_Assessments.pdf',
+    'materials/unit1/Unit1_Assessment_Pack.pdf',
     'materials/unit10/Lesson10.1_Independent_Practice.pdf',
     'materials/unit10/Lesson10.1_Slides.pdf',
     'materials/unit10/Lesson10.1_Teacher_Guide.pdf',
-    'materials/unit10/Lesson10.2_Assessments.pdf',
     'materials/unit10/Lesson10.2_Independent_Practice.pdf',
     'materials/unit10/Lesson10.2_Slides.pdf',
     'materials/unit10/Lesson10.2_Teacher_Guide.pdf',
+    'materials/unit10/Unit10_Assessment_Pack.pdf',
     'materials/unit11/Lesson11.1_Slides.pdf',
     'materials/unit11/Lesson11.1_Teacher_Guide.pdf',
     'materials/unit11/Lesson11.2_Slides.pdf',
@@ -74,22 +71,19 @@
     'materials/unit19/Lesson19.1_Teacher_Guide.pdf',
     'materials/unit19/Lesson19.2_Slides.pdf',
     'materials/unit19/Lesson19.2_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.1_Assessments.pdf',
     'materials/unit2/Lesson2.1_Independent_Practice.pdf',
     'materials/unit2/Lesson2.1_Slides.pdf',
     'materials/unit2/Lesson2.1_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.2_Assessments.pdf',
     'materials/unit2/Lesson2.2_Independent_Practice.pdf',
     'materials/unit2/Lesson2.2_Slides.pdf',
     'materials/unit2/Lesson2.2_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.3_Assessments.pdf',
     'materials/unit2/Lesson2.3_Independent_Practice.pdf',
     'materials/unit2/Lesson2.3_Slides.pdf',
     'materials/unit2/Lesson2.3_Teacher_Guide.pdf',
-    'materials/unit2/Lesson2.4_Assessments.pdf',
     'materials/unit2/Lesson2.4_Independent_Practice.pdf',
     'materials/unit2/Lesson2.4_Slides.pdf',
     'materials/unit2/Lesson2.4_Teacher_Guide.pdf',
+    'materials/unit2/Unit2_Assessment_Pack.pdf',
     'materials/unit20/Lesson20.1_Slides.pdf',
     'materials/unit20/Lesson20.1_Teacher_Guide.pdf',
     'materials/unit20/Lesson20.2_Slides.pdf',
@@ -106,82 +100,70 @@
     'materials/unit22/Lesson22.2_Teacher_Guide.pdf',
     'materials/unit22/Lesson22.3_Slides.pdf',
     'materials/unit22/Lesson22.3_Teacher_Guide.pdf',
-    'materials/unit3/Lesson3.1_Assessments.pdf',
     'materials/unit3/Lesson3.1_Independent_Practice.pdf',
     'materials/unit3/Lesson3.1_Slides.pdf',
     'materials/unit3/Lesson3.1_Teacher_Guide.pdf',
-    'materials/unit3/Lesson3.2_Assessments.pdf',
     'materials/unit3/Lesson3.2_Independent_Practice.pdf',
     'materials/unit3/Lesson3.2_Slides.pdf',
     'materials/unit3/Lesson3.2_Teacher_Guide.pdf',
-    'materials/unit4/Lesson4.1_Assessments.pdf',
+    'materials/unit3/Unit3_Assessment_Pack.pdf',
     'materials/unit4/Lesson4.1_Independent_Practice.pdf',
     'materials/unit4/Lesson4.1_Slides.pdf',
     'materials/unit4/Lesson4.1_Teacher_Guide.pdf',
-    'materials/unit4/Lesson4.2_Assessments.pdf',
     'materials/unit4/Lesson4.2_Independent_Practice.pdf',
     'materials/unit4/Lesson4.2_Slides.pdf',
     'materials/unit4/Lesson4.2_Teacher_Guide.pdf',
-    'materials/unit5/Lesson5.1_Assessments.pdf',
+    'materials/unit4/Unit4_Assessment_Pack.pdf',
     'materials/unit5/Lesson5.1_Independent_Practice.pdf',
     'materials/unit5/Lesson5.1_Slides.pdf',
     'materials/unit5/Lesson5.1_Teacher_Guide.pdf',
-    'materials/unit5/Lesson5.2_Assessments.pdf',
     'materials/unit5/Lesson5.2_Independent_Practice.pdf',
     'materials/unit5/Lesson5.2_Slides.pdf',
     'materials/unit5/Lesson5.2_Teacher_Guide.pdf',
-    'materials/unit6/Lesson6.1_Assessments.pdf',
+    'materials/unit5/Unit5_Assessment_Pack.pdf',
     'materials/unit6/Lesson6.1_Independent_Practice.pdf',
     'materials/unit6/Lesson6.1_Slides.pdf',
     'materials/unit6/Lesson6.1_Teacher_Guide.pdf',
     'materials/unit6/Lesson6.2_Slides.pdf',
-    'materials/unit6/Lesson6.2_ed_Assessments.pdf',
     'materials/unit6/Lesson6.2_ed_Independent_Practice.pdf',
     'materials/unit6/Lesson6.2_ed_Teacher_Guide.pdf',
-    'materials/unit6/Lesson6.3_Assessments.pdf',
     'materials/unit6/Lesson6.3_Independent_Practice.pdf',
     'materials/unit6/Lesson6.3_Slides.pdf',
     'materials/unit6/Lesson6.3_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.1_Assessments.pdf',
+    'materials/unit6/Unit6_Assessment_Pack.pdf',
     'materials/unit7/Lesson7.1_Independent_Practice.pdf',
     'materials/unit7/Lesson7.1_Slides.pdf',
     'materials/unit7/Lesson7.1_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.2_Assessments.pdf',
     'materials/unit7/Lesson7.2_Independent_Practice.pdf',
     'materials/unit7/Lesson7.2_Slides.pdf',
     'materials/unit7/Lesson7.2_Teacher_Guide.pdf',
-    'materials/unit7/Lesson7.3_Assessments.pdf',
     'materials/unit7/Lesson7.3_Independent_Practice.pdf',
     'materials/unit7/Lesson7.3_Slides.pdf',
     'materials/unit7/Lesson7.3_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.1_Assessments.pdf',
+    'materials/unit7/Unit7_Assessment_Pack.pdf',
     'materials/unit8/Lesson8.1_Independent_Practice.pdf',
     'materials/unit8/Lesson8.1_Slides.pdf',
     'materials/unit8/Lesson8.1_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.2_Assessments.pdf',
     'materials/unit8/Lesson8.2_Independent_Practice.pdf',
     'materials/unit8/Lesson8.2_Slides.pdf',
     'materials/unit8/Lesson8.2_Teacher_Guide.pdf',
-    'materials/unit8/Lesson8.3_Assessments.pdf',
     'materials/unit8/Lesson8.3_Independent_Practice.pdf',
     'materials/unit8/Lesson8.3_Slides.pdf',
     'materials/unit8/Lesson8.3_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.1_Assessments.pdf',
+    'materials/unit8/Unit8_Assessment_Pack.pdf',
     'materials/unit9/Lesson9.1_Independent_Practice.pdf',
     'materials/unit9/Lesson9.1_Slides.pdf',
     'materials/unit9/Lesson9.1_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.2_Assessments.pdf',
     'materials/unit9/Lesson9.2_Independent_Practice.pdf',
     'materials/unit9/Lesson9.2_Slides.pdf',
     'materials/unit9/Lesson9.2_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.3_Assessments.pdf',
     'materials/unit9/Lesson9.3_Independent_Practice.pdf',
     'materials/unit9/Lesson9.3_Slides.pdf',
     'materials/unit9/Lesson9.3_Teacher_Guide.pdf',
-    'materials/unit9/Lesson9.4_Assessments.pdf',
     'materials/unit9/Lesson9.4_Independent_Practice.pdf',
     'materials/unit9/Lesson9.4_Slides.pdf',
-    'materials/unit9/Lesson9.4_Teacher_Guide.pdf'
+    'materials/unit9/Lesson9.4_Teacher_Guide.pdf',
+    'materials/unit9/Unit9_Assessment_Pack.pdf'
   ];
   const HAVE = {};
   LIST.forEach(function (p) { HAVE[p] = 1; });
@@ -230,11 +212,13 @@
         files: files
       };
     };
-    const FILE_ORDER = ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Word List', 'Teacher-led checks', 'All teacher-led checks', 'Daily practice sheets', 'Independent worksheets'];
+    const FILE_ORDER = ['Slideshow', 'Teacher Notes', 'Independent Practice', 'Teacher Guide', 'Assessments', 'Tests', 'Skill Tracker', 'Word List', 'Teacher-led checks', 'All teacher-led checks', 'Daily practice sheets', 'Independent worksheets'];
     function clearName(label, href) {
       const path = String(href || '');
       if (/Teacher_Led_Checks_Combined/.test(path)) return 'All teacher-led checks';
       if (/Teacher_Led_Checks/.test(path)) return 'Teacher-led checks';
+      if (/Unit\d+_Assessment_Pack\.pdf$/.test(path)) return 'Tests';
+      if (/Student_Phonics_Skill_Map\.pdf$/.test(path)) return 'Skill Tracker';
       if (/WordList/.test(path)) return 'Word List';
       if (label === 'Teacher pack' || label === 'Teacher Slides') return '';
       return label || '';
@@ -243,7 +227,7 @@
        They are left out of the panel only where the new kit exists. The files stay on disk. */
     const OLD_KINDS = ['Teacher-led checks', 'All teacher-led checks', 'Daily practice sheets', 'Independent worksheets'];
     function hasKit(files) {
-      return files.some(function (f) { return f.label === 'Assessments'; }) &&
+      return (files.some(function (f) { return f.label === 'Assessments' || f.label === 'Teacher Guide'; })) &&
         files.some(function (f) { return f.label === 'Independent Practice'; });
     }
     function byKind(files) {
@@ -316,6 +300,10 @@
         const key = String(focusN);
         out.sort(function (a, b) { return (String(a.n) === key ? 0 : 1) - (String(b.n) === key ? 0 : 1); });
       }
+      const unitPack = 'materials/unit' + unit + '/Unit' + unit + '_Assessment_Pack.pdf';
+      if (HAVE[unitPack]) keepShared({ label: 'Tests', href: unitPack });
+      const skillMap = 'materials/Units1-10_Student_Phonics_Skill_Map.pdf';
+      if (Number(unit) >= 1 && Number(unit) <= 10 && HAVE[skillMap]) keepShared({ label: 'Skill Tracker', href: skillMap });
       (hubFiles || []).forEach(function (f) {
         if (!f || !f.href) return;
         const href = f.href;

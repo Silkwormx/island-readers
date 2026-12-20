@@ -694,7 +694,7 @@
         { title: 'Slides (print)', href: dir + 'Lesson' + L.n + '_Slides.pdf' },
         { title: 'Teacher guide (lesson plan and slide tips)', href: dir + 'Lesson' + L.n + '_Teacher_Guide.pdf' },
         { title: 'Worksheets (3 days)', href: dir + 'Lesson' + L.n + '_Independent_Practice.pdf' },
-        { title: 'Tests', href: dir + 'Lesson' + L.n + '_Assessments.pdf' }
+        { title: 'Tests', href: dir + 'Unit' + u + '_Assessment_Pack.pdf' }
       ])
     };
   }

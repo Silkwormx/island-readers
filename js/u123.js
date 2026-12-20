@@ -574,7 +574,7 @@
     files.unshift(
       { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
       { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
-      { title: 'Tests: pretest and end of unit', href: kit + 'Assessments.pdf' });
+      { title: 'Tests', href: dir + 'Unit' + u + '_Assessment_Pack.pdf' });
     files.push({ title: 'Word List', href: dir + 'Lesson' + L.n + '_WordList.pdf' });
     return {
       slides: '#/teachers/slides/' + key,

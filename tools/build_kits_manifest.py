@@ -24,6 +24,11 @@ def main():
                 key = KEY_FIX.get(key, key)
                 L = lessons.setdefault(key, {'lesson': '%s.%s' % (m.group(1), m.group(2)), 'unit': int(m.group(1)), 'files': []})
                 L['files'].append({'kind': k, 'title': title, 'href': rel})
+    for key, L in lessons.items():
+        u = L['unit']
+        up = 'materials/unit%d/Unit%d_Assessment_Pack.pdf' % (u, u)
+        if os.path.exists(os.path.join(ROOT, up)) and not any(x['kind'] == 'tests' for x in L['files']):
+            L['files'].append({'kind': 'tests', 'title': 'Unit %d Tests (pretest and end of unit)' % u, 'href': up})
     out = []
     for key, L in sorted(lessons.items(), key=lambda kv: (kv[1]['unit'], int(kv[1]['lesson'].split('.')[1]))):
         kinds = {x['kind'] for x in L['files']}

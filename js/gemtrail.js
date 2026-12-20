@@ -1065,7 +1065,7 @@
     return [
       { title: 'Teacher guide (lesson plan and slide tips)', href: kit + 'Teacher_Guide.pdf' },
       { title: 'Worksheets (3 days)', href: kit + 'Independent_Practice.pdf' },
-      { title: 'Tests: pretest and end of unit', href: kit + 'Assessments.pdf' }];
+      { title: 'Tests', href: 'materials/unit4/Unit4_Assessment_Pack.pdf' }];
   }
   const U4_TEACH = {
     u41: { slides: '#/teachers/slides/u41', days: [1, 2, 3].map((n) => ({ label: 'Day ' + n })), files: u4Kit('4.1') },
