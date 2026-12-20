@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261220p214';
+const CACHE = 'ir-20261220p215';
 const ASSETS = [
   "./img/trail/u42-sunset.webp",
   "./img/trail/u42-sunset-phone.webp",
@@ -11961,7 +11961,23 @@ const ASSETS = [
   "./materials/unit21/Lesson21.2_Teacher_Guide.pdf",
   "./materials/unit22/Lesson22.1_Teacher_Guide.pdf",
   "./materials/unit22/Lesson22.2_Teacher_Guide.pdf",
-  "./materials/unit22/Lesson22.3_Teacher_Guide.pdf"
+  "./materials/unit22/Lesson22.3_Teacher_Guide.pdf",
+  "./img/trail/u72-afternoon.webp",
+  "./img/trail/u72-afternoon-phone.webp",
+  "./img/trail/u73-sunset.webp",
+  "./img/trail/u73-sunset-phone.webp",
+  "./img/trail/u82-sunset.webp",
+  "./img/trail/u82-sunset-phone.webp",
+  "./img/trail/u83-twilight.webp",
+  "./img/trail/u83-twilight-phone.webp",
+  "./img/trail/u92-afternoon.webp",
+  "./img/trail/u92-afternoon-phone.webp",
+  "./img/trail/u93-sunset.webp",
+  "./img/trail/u93-sunset-phone.webp",
+  "./img/trail/u94-twilight.webp",
+  "./img/trail/u94-twilight-phone.webp",
+  "./img/trail/u102-sunset.webp",
+  "./img/trail/u102-sunset-phone.webp"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
