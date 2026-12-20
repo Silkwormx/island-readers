@@ -822,13 +822,13 @@ def build_html(u, d, cache_dir):
             '<div><h2>End-of-Unit Test: Part 3 oral reading record</h2>%s<p class="totline">P1 ___/10 &nbsp; P2 ___/10 &nbsp; P3 ___/10 &nbsp; <b>Total ___/30</b></p></div></div>'
             '<h2>Mastery guide (30 points total; 10 points per section)</h2>'
             '<div class="bands">'
-            '<span class="b1">27 to 30 (90%%+): Move on to %s<br>(9 to 10 per section)</span>'
+            '<span class="b1">27 to 30 (90%%+): %s<br>(9 to 10 per section)</span>'
             '<span class="b2">21 to 26 (70 to 89%%): Review missed skills<br>(7 to 8 per section)</span>'
             '<span class="b3">20 or below: Re-teach, then retest<br>(6 or below per section)</span>'
             '</div>'
             '<p style="margin-top:3px;color:#5A4A3A">%s</p>%s</section>'
         ) % (frill_ico, esc(title), u, ak(d['pre_p1']), ak(d['end_p1']), dl(d['pre_p2']), dl(d['end_p2']),
-             oral(d['pre_p3']), oral(d['end_p3']), esc(d['next']), esc(d['legend']),
+             oral(d['pre_p3']), oral(d['end_p3']), esc('Program complete!' if u == 22 else 'Move on to ' + d['next']), esc(d['legend']),
              ft('Island Readers. %s. Teacher Scoring Key.' % title, 'Page 5 of 5'))
 
     pages = (
