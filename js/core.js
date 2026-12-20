@@ -354,7 +354,7 @@
      between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
      gap and leave a natural pause of about GAP_KEEP seconds. The voice itself is not changed.
      Story pages, songs, word clips and isolated sounds are not in the list, so their pacing stays as it is. */
-  const GAP_KEEP = 0.4;
+  const GAP_KEEP = 0.25;
   function trailGaps(src) {
     try {
       if (!window.IR_NARR_GAPS || !/^#\/u\d+\/u\d+(?:\/(?:trail(?:\/.*)?)?)?$/.test(location.hash || '')) return null;
@@ -680,6 +680,9 @@
       team = team.replace(/^Team\s+\d+\s*:\s*/i, 'Team ');
       if (!/^Team\b/i.test(team)) team = team ? 'Team ' + team : 'Team';
       return 'Foundations: ' + team + ', ' + tail;
+    }
+    if (place.lesson != null && place.lesson !== '') {
+      return 'Unit ' + place.unit + ', Lesson ' + place.lesson + ', ' + tail;
     }
     const uname = place.unitName || place.name || '';
     return 'Unit ' + place.unit + ': ' + uname + ', ' + tail;
