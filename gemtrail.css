@@ -1654,3 +1654,27 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-art-u32 .gt-endgem{left:100%;top:60%}
 /* Lesson trail art (Units 4, 5, and 6 later lessons). Each lesson has a 16:9 desktop scene and a tall
    9:16 phone scene, both with a painted path and an empty wooden bell hanger. */
+
+/* Stop 1 example words: four picture word boxes make a balanced 2 x 2 grid, never 3 + 1 with one
+   stray box alone (and stretched) on a second row, and never a clipped second row. */
+.gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child){
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:min(100%,40rem)!important;margin-left:auto;margin-right:auto;gap:.45rem .8rem
+}
+.gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child) > .ir-wordbox{
+  flex:none!important;width:auto!important;max-width:none!important
+}
+@media (max-width:520px){
+  .gtrail[data-view="concept"] .gt-saywords.haspics:has(> .ir-wordbox:nth-child(4):last-child){
+    width:min(100%,22rem)!important;gap:.4rem .5rem
+  }
+}
+
+/* Stop 1 silly sentences: words flow as inline text so lines wrap evenly (text-wrap: balance),
+   never leaving one stray word alone on the last line. Every word sits on the same baseline. */
+.gtrail[data-view="chant"] .gt-chantline{
+  display:block;text-align:center;text-wrap:balance
+}
+.gtrail[data-view="chant"] .gt-chantline .gt-chantw{
+  display:inline-block;vertical-align:baseline;margin:0 .17em
+}

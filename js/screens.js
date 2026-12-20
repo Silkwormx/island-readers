@@ -412,13 +412,19 @@
   }
   function skillMapRow() {
     return h('a', { class: 'homedrop-start', href: 'materials/Units1-10_Student_Phonics_Skill_Map.pdf', target: '_blank', rel: 'noopener' },
-      h('span', { class: 'homedrop-starttext' }, h('b', null, 'Student Phonics Skill Map'), h('small', null, 'One-page tracker for Units 1 to 10 (scores and skills to work on)')),
+      h('span', { class: 'homedrop-starttext' }, h('b', null, 'Student Phonics Skill Map (Units 1 to 10)'), h('small', null, 'One-page tracker for Units 1 to 10 (scores and skills to work on)')),
       h('span', { class: 'homedrop-go', 'aria-hidden': 'true' }, '\u203A'));
+  }
+  function skillMapRow1122() {
+    return h('a', { class: 'homedrop-start', href: 'materials/Units11-22_Student_Phonics_Skill_Map.pdf', target: '_blank', rel: 'noopener' },
+      h('span', { class: 'homedrop-starttext' }, h('b', null, 'Student Phonics Skill Map (Units 11 to 22)'), h('small', null, 'One-page tracker for Units 11 to 22 (scores and skills to work on)')),
+      h('span', { class: 'homedrop-go', 'aria-hidden': 'true' }, '›'));
   }
   function slidesDropPanel(panel) {
     panel.append(dropHead(panel, 'Slideshows and Printables'));
     panel.append(whereToStartRow());
     panel.append(skillMapRow());
+    panel.append(skillMapRow1122());
     const list = h('div', { class: 'homedrop-units' });
     for (let u = 0; u <= 22; u++) {
       const label = u === 0 ? 'Foundations' : 'Unit ' + u;
