@@ -1689,6 +1689,9 @@
       else btn.addEventListener('click', () => IR.stillLocked(btn));
       board.append(btn);
     });
+    /* Lessons 19.2, 20.2, 20.3, 21.2, 22.2 and 22.3: the finish bell is painted into the trail scene,
+       so the end button is only a transparent hit target over it (no separate bell sticker image). */
+    const PAINTED_BELL = { u192: 1, u202: 1, u203: 1, u212: 1, u222: 1, u223: 1 };
     const endP = list[STOPS.length];
     const endWon = hasStop(L, gems, BELL_GEM);
     const endLocked = !OPEN_ALL && IR.studentLocks() && !allGemsIn(L) && !endWon;
@@ -1702,7 +1705,7 @@
       'aria-label': endLocked
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
-    }, h('img', { src: T.bellImg, alt: '' }), endGem);
+    }, PAINTED_BELL[L.key] ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
     if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
