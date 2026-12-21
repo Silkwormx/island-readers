@@ -789,14 +789,23 @@
   /* IR-83: the Foundations overview Games button lists only mixed review games that cover all seven teams.
      Each team's own games stay on that team's trail. Each mixed game reuses the teams' own trail games
      and takes rounds from every team, one team after another. */
+  /* Painted 3D storybook card art for the eight Foundations games (Justine, Dec 21). */
+  const FG_CARD = 'foundation/img/games/cards/';
+  const FG_GAME_ICON = {
+    meet: FG_CARD + 'meet-letters.webp', fmeet: FG_CARD + 'meet-letters.webp',
+    case: FG_CARD + 'big-little.webp', ears: FG_CARD + 'first-sound.webp',
+    pics: FG_CARD + 'picture-match.webp', sort: FG_CARD + 'first-letter-sort.webp', fsort: FG_CARD + 'first-letter-sort.webp',
+    build: FG_CARD + 'build-word.webp', chain: FG_CARD + 'swap-letter.webp', fchain: FG_CARD + 'swap-letter.webp',
+    fill: FG_CARD + 'read-choose.webp'
+  };
   const FMIX = [
-    { id: 'case', beat: 'fcase', title: 'Big and little', icon: 'foundation/img/games/icons/case.svg' },
-    { id: 'sound', beat: 'pa2', title: 'First sound', icon: 'foundation/img/games/icons/first.svg' },
-    { id: 'pics', beat: 'pics', title: 'Picture match', icon: 'foundation/img/games/icons/matchword.svg' },
-    { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: 'foundation/img/games/icons/sort.svg' },
-    { id: 'build', beat: 'build', title: 'Build a word', icon: 'foundation/img/games/icons/build.svg' },
-    { id: 'chain', beat: 'fchain', title: 'Swap a letter', icon: 'foundation/img/games/icons/chain.svg' },
-    { id: 'fill', beat: 'fill', title: 'Read and choose', icon: 'foundation/img/games/icons/read.svg' }
+    { id: 'case', beat: 'fcase', title: 'Big and little', icon: FG_CARD + 'big-little.webp' },
+    { id: 'sound', beat: 'pa2', title: 'First sound', icon: FG_CARD + 'first-sound.webp' },
+    { id: 'pics', beat: 'pics', title: 'Picture match', icon: FG_CARD + 'picture-match.webp' },
+    { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: FG_CARD + 'first-letter-sort.webp' },
+    { id: 'build', beat: 'build', title: 'Build a word', icon: FG_CARD + 'build-word.webp' },
+    { id: 'chain', beat: 'fchain', title: 'Swap a letter', icon: FG_CARD + 'swap-letter.webp' },
+    { id: 'fill', beat: 'fill', title: 'Read and choose', icon: FG_CARD + 'read-choose.webp' }
   ];
   function foundationsMixedGames() {
     return FMIX.map((g) => ({
@@ -861,7 +870,7 @@
         out.push({
           title: title,
           sub: lessonBit(L),
-          pic: GAME_ICON[st.id] || thumb,
+          pic: (u === 0 && FG_GAME_ICON[st.id]) || GAME_ICON[st.id] || thumb,
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
