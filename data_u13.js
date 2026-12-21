@@ -1533,7 +1533,7 @@ window.IR_DATA_U13 = {
      ],
        "sayWords": ["fruit", "suit", "glue", "blue"],
      "cap": "ui and ue say it too.",
-     "text": "The teams u i and u e say the same sound."
+     "text": "The teams u i and u e say the same sound as in moon."
     },
     {
      "who": "zip",

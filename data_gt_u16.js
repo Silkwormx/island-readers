@@ -72,7 +72,7 @@
        ],
        "sayWords": ["vein", "veil", "weigh", "sleigh"],
        "cap": "Make a long A. Your mouth is a little smile.",
-       "text": "Make a long A. Your mouth is a little smile. The team e i can say the same sound as e i g h. Say the words with me."
+       "text": "Make a long A. Your mouth is a little smile. The letter teams e i and e i g h can both say the long A sound. Say the words with me."
       },
       {
        "who": "zip",

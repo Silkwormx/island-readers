@@ -53,7 +53,7 @@ window.IR_DATA_U16 = {
      ],
        "sayWords": ["vein", "veil", "eight"],
      "cap": "ei can say it too.",
-     "text": "The team e i can say the same long A sound as eigh."
+     "text": "The letter teams e i and e i g h can both say the long A sound."
     },
     {
      "who": "zip",

@@ -72,7 +72,7 @@
        ],
        "sayWords": ["boy", "toy", "joy", "join"],
        "cap": "Drop your jaw, then smile a little.",
-       "text": "Drop your jaw, then smile a little. The team o y says the same sound. Say the words with me."
+       "text": "Drop your jaw, then smile a little. The team o y says the same sound as in coin. Say the words with me."
       },
       {
        "who": "zip",

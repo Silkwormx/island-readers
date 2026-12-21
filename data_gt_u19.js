@@ -71,7 +71,7 @@
        ],
        "sayWords": ["tall", "taller", "tallest"],
        "cap": "-est compares three or more.",
-       "text": "Add the suffix -est to compare three or more things. Say the words with me."
+       "text": "Add the suffix -est, as in tallest, to compare three or more things. Say the words with me."
       },
       {
        "who": "zip",
