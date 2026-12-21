@@ -786,6 +786,77 @@
     });
     return out;
   }
+  /* IR-83: the Foundations overview Games button lists only mixed review games that cover all seven teams.
+     Each team's own games stay on that team's trail. Each mixed game reuses the teams' own trail games
+     and takes rounds from every team, one team after another. */
+  /* Painted 3D storybook card art for the eight Foundations games (Justine, Dec 21). */
+  const FG_CARD = 'foundation/img/games/cards/';
+  const FG_GAME_ICON = {
+    meet: FG_CARD + 'meet-letters.webp', fmeet: FG_CARD + 'meet-letters.webp',
+    case: FG_CARD + 'big-little.webp', ears: FG_CARD + 'first-sound.webp',
+    pics: FG_CARD + 'picture-match.webp', sort: FG_CARD + 'first-letter-sort.webp', fsort: FG_CARD + 'first-letter-sort.webp',
+    build: FG_CARD + 'build-word.webp', chain: FG_CARD + 'swap-letter.webp', fchain: FG_CARD + 'swap-letter.webp',
+    fill: FG_CARD + 'read-choose.webp'
+  };
+  const FMIX = [
+    { id: 'case', beat: 'fcase', title: 'Big and little', icon: FG_CARD + 'big-little.webp' },
+    { id: 'sound', beat: 'pa2', title: 'First sound', icon: FG_CARD + 'first-sound.webp' },
+    { id: 'pics', beat: 'pics', title: 'Picture match', icon: FG_CARD + 'picture-match.webp' },
+    { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: FG_CARD + 'first-letter-sort.webp' },
+    { id: 'build', beat: 'build', title: 'Build a word', icon: FG_CARD + 'build-word.webp' },
+    { id: 'chain', beat: 'fchain', title: 'Swap a letter', icon: FG_CARD + 'swap-letter.webp' },
+    { id: 'fill', beat: 'fill', title: 'Read and choose', icon: FG_CARD + 'read-choose.webp' }
+  ];
+  function foundationsMixedGames() {
+    return FMIX.map((g) => ({
+      title: g.title, sub: 'All teams',
+      pic: g.icon, href: '#/u0/review/' + g.id,
+      label: g.title + '. Mixed review of all teams. Open the game.'
+    }));
+  }
+  function roundRobin(lists, n) {
+    const out = [];
+    for (let i = 0; i < n; i++) lists.forEach((list) => { if (list && list[i] != null) out.push(list[i]); });
+    return out;
+  }
+  let FMIX_LESSON = null;
+  function foundationsMixedLesson() {
+    if (FMIX_LESSON) return FMIX_LESSON;
+    const teams = lessonsIn(0);
+    const pics = {};
+    teams.forEach((L) => Object.keys(L.pics || {}).forEach((k) => { if (!pics[k]) pics[k] = L.pics[k]; }));
+    const letters = [];
+    teams.forEach((L) => (L.fmeet || []).forEach((m) => { if (!letters.some((x) => x.id === m.id)) letters.push(m); }));
+    const uniq = (arr) => { const seen = {}; return arr.filter((w) => { const k = String(w).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); };
+    const pickRounds = teams.map((L) => ((L.pa || []).filter((g) => g && g.type === 'pick' && g.answer !== 'word')[0] || {}).rounds || []);
+    const sentences = roundRobin(teams.map((L) => (L.sentences || []).filter((x) => x && typeof x === 'object' && x.blank && x.img)), 1);
+    const M = {
+      key: 'review', n: '0', unit: 0, name: 'Mixed review', focus: [], focusKind: 'letters', vowels: 'aeiou',
+      stops: (teams[0] && teams[0].stops) || undefined,
+      fmeet: letters, mixCase: true, mixCaseLetters: roundRobin(teams.map((L) => (L.fmeet || []).map((m) => m.id)), 2),
+      pa: [null, { type: 'pick', title: 'Find the first sound', prompt: 'Tap the picture that starts like that.', line: 'Tap the picture that starts with this sound.', rounds: roundRobin(pickRounds, 2) }],
+      picsList: roundRobin(teams.map((L) => L.picsList || []), 1), picsN: 7,
+      build: roundRobin(teams.map((L) => L.build || []), 1), buildN: 7,
+      swaps: roundRobin(teams.map((L) => L.swaps || []), 1),
+      fsort: roundRobin(teams.map((L) => L.fsort || []), 2), mixSort: true,
+      bins: letters.map((m) => ({ id: m.id, label: m.id })),
+      sortPrompt: 'Tap the letter it starts with.',
+      sentences: sentences, fillN: sentences.length,
+      bellWords: uniq([].concat.apply([], teams.map((L) => L.bellWords || []))),
+      heart: [].concat.apply([], teams.map((L) => L.heart || [])),
+      story: [], chains: [], sort: [], pics: pics
+    };
+    FMIX_LESSON = M;
+    return M;
+  }
+  function playFoundationsMixed(app, id) {
+    const g = FMIX.filter((x) => x.id === id)[0];
+    if (!g || !PLAY[g.beat]) { location.replace('#/u0'); return; }
+    const L = foundationsMixedLesson();
+    const back = () => { Snd.stop(); clearTimeout(timer); location.hash = '#/u0'; };
+    PLAY[g.beat]({ app: app, L: L, si: -1, next: back, prev: back });
+  }
+
   /* Every playable stop in the unit, story and song excluded (those have their own tiles). */
   function unitGameList(u) {
     const out = [];
@@ -799,7 +870,7 @@
         out.push({
           title: title,
           sub: lessonBit(L),
-          pic: GAME_ICON[st.id] || thumb,
+          pic: (u === 0 && FG_GAME_ICON[st.id]) || GAME_ICON[st.id] || thumb,
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
@@ -941,11 +1012,37 @@
         body.append(cardGrid(cards, empty || 'Songs for this unit will be here.'));
       });
     }
-    function gamesDrop(label, cards) {
+    function gamesDrop(label, cards, note, fill) {
       return tileDrop('games', label, TILE.games, (body) => {
         body.append(h('p', { class: 'sidecards-head' }, label));
+        if (note) body.append(h('p', { class: 'sidecards-note' }, note));
+        if (fill) { fill(body); return; }
         body.append(cardGrid(cards, 'Games for this unit will be here.'));
       });
+    }
+    /* IR-83 (updated): Foundations Games shows Individual Team Games first, grouped by team in
+       collapsible sections, then Mixed Review (All Teams) below. */
+    function foundationsGamesBody(body) {
+      body.classList.add('fg-body');
+      body.append(h('h3', { class: 'fg-sect' }, 'Individual Team Games'));
+      body.append(h('p', { class: 'sidecards-note fg-note' }, 'Pick a team to see its own games.'));
+      lessonsIn(0).forEach((L) => {
+        const games = lessonGameList(L).map((g) => Object.assign({}, g, { sub: '' }));
+        const letters = String(L.label || '').split(' ').join(' ');
+        const team = 'Team ' + L.n;
+        const det = h('details', { class: 'fg-team', 'data-team': L.key },
+          h('summary', { class: 'fg-teamhead', 'aria-label': team + ', ' + letters.split('').join(' ') + '. Show or hide the games for this team.' },
+            h('span', { class: 'fg-teamname' }, team),
+            h('span', { class: 'fg-teamlets' }, ...String(L.label || '').split(' ').map((ch) => h('span', null, ch))),
+            h('span', { class: 'fg-chev', 'aria-hidden': 'true' })),
+          cardGrid(games, 'Games for this team will be here.'));
+        body.append(det);
+      });
+      body.append(h('h3', { class: 'fg-sect fg-sect-mix' }, 'Mixed Review (All Teams)'));
+      body.append(h('p', { class: 'sidecards-note fg-note' }, 'Play with letters and words from all seven teams together.'));
+      const mix = cardGrid(foundationsMixedGames(), 'Mixed review games will be here.');
+      mix.classList.add('fg-mix');
+      body.append(mix);
     }
     function storyDrop(label, books, seeAll) {
       return tileDrop('story', label, TILE.books, (body) => {
@@ -980,7 +1077,8 @@
     } else {
       nav.append(songsDrop(songsLabel, unitSongCards(u)).wrap);
       nav.append(storyDrop(storiesLabel, unitStoryList(u, null), 'See all ' + word + ' stories').wrap);
-      nav.append(gamesDrop(gamesLabel, unitGameList(u)).wrap);
+      if (u === 0) nav.append(gamesDrop(gamesLabel, null, null, foundationsGamesBody).wrap);
+      else nav.append(gamesDrop(gamesLabel, unitGameList(u)).wrap);
     }
     return nav;
   }
@@ -4569,6 +4667,9 @@
     if (u !== 4 && !PACK_UNITS[u]) return false;
     const rest = (m[2] || '').replace(/\/$/, '');
     if (!rest) { unitLandingFor(app, u); return true; }
+    if (u === 0 && rest === 'review') { location.replace('#/u0'); return true; }
+    const fm = u === 0 ? /^review\/([a-z]+)$/.exec(rest) : null;
+    if (fm) { playFoundationsMixed(app, fm[1]); return true; }
     if (rest === 'review') { if (u === 4) { location.replace('#/review3'); return true; } return false; }
     const lm = new RegExp('^(u' + u + '\\d)(?:/(.*))?$').exec(rest);
     const L = lm ? lessonOf(lm[1]) : null;
