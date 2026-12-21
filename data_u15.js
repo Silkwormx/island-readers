@@ -1458,7 +1458,7 @@ window.IR_DATA_U15 = {
      ],
        "sayWords": ["owl", "howl", "clown", "crown"],
      "cap": "The same sound as out, with o w.",
-     "text": "The team o w can say the same sound as the team o u."
+     "text": "The team o w can make the same sound as o u, like in out."
     },
     {
      "who": "zip",

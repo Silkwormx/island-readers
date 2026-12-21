@@ -1285,7 +1285,7 @@
        ],
        "sayWords": ["how", "down", "owl", "clown"],
        "cap": "The same sound as out, with o w.",
-       "text": "The team o w can say the same sound as the team o u. Say the words with me."
+       "text": "The team o w can make the same sound as o u, like in out. Say these words with me."
       },
       {
        "who": "zip",

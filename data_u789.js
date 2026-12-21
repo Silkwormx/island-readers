@@ -7860,16 +7860,16 @@ window.IR_DATA_U789 = {
      "audio": "u94_m2",
      "word": "fur",
      "chips": [
+      "her",
+      "girl",
       "fur",
-      "burn",
-      "hurt",
-      "church"
+      "burn"
      ],
      "sayWords": [
+      "her",
+      "girl",
       "fur",
-      "burn",
-      "hurt",
-      "church"
+      "burn"
      ],
      "cap": "u + r say er too.",
      "text": "u r makes the sound in her too. Three ways to spell one sound: e r, i r, u r."
