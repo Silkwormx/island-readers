@@ -1,8 +1,20 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261221belltail';
+const CACHE = 'ir-20261221allbells';
 const ASSETS = [
+  "./img/trail/u192-sunset.webp",
+  "./img/trail/u192-sunset-phone.webp",
+  "./img/trail/u202-afternoon.webp",
+  "./img/trail/u202-afternoon-phone.webp",
+  "./img/trail/u203-twilight.webp",
+  "./img/trail/u203-twilight-phone.webp",
+  "./img/trail/u212-sunset.webp",
+  "./img/trail/u212-sunset-phone.webp",
+  "./img/trail/u222-afternoon.webp",
+  "./img/trail/u222-afternoon-phone.webp",
+  "./img/trail/u223-sunset.webp",
+  "./img/trail/u223-sunset-phone.webp",
   "./materials/unit1/Unit1_Assessment_Pack.pdf",
   "./materials/unit2/Unit2_Assessment_Pack.pdf",
   "./materials/unit3/Unit3_Assessment_Pack.pdf",

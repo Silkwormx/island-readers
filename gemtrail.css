@@ -1709,6 +1709,71 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   .gt-meet .gt-big.gt-bigmulti{column-gap:clamp(1.3rem,8vw,2.2rem)}
 }
 
+/* Lessons 19.2, 20.2, 20.3, 21.2, 22.2 and 22.3: the finish bell is painted into the trail scene,
+   tied to the wooden hanger with twisted rope. The clickable .gt-end is a transparent hit target
+   sized and centered on the painted bell (desktop and phone scenes differ), with no bell sticker image.
+   Ready to ring (.is-open, not yet won): a soft warm glow halo over the painted bell, stronger on hover,
+   gentle press feedback. The gold gem badge only appears once the bell is won. */
+.gt-art-u192 .gt-end,.gt-art-u202 .gt-end,.gt-art-u203 .gt-end,.gt-art-u212 .gt-end,.gt-art-u222 .gt-end,.gt-art-u223 .gt-end,
+.gt-u21 .gt-art-u212 .gt-end{width:9.5%;height:24%;border-radius:1.2rem;background:transparent}
+.gt-art-u192 .gt-end > img,.gt-art-u202 .gt-end > img,.gt-art-u203 .gt-end > img,.gt-art-u212 .gt-end > img,.gt-art-u222 .gt-end > img,.gt-art-u223 .gt-end > img,
+.gt-u21 .gt-art-u212 .gt-end > img{display:none}
+.gt-art-u192 .gt-end{left:69.1%!important;top:18.75%!important}
+.gt-art-u202 .gt-end{left:68.8%!important;top:18.7%!important}
+.gt-art-u203 .gt-end{left:64.2%!important;top:18.05%!important}
+.gt-art-u212 .gt-end{left:64.65%!important;top:19.1%!important}
+.gt-art-u222 .gt-end{left:50.5%!important;top:16.95%!important}
+.gt-art-u223 .gt-end{left:52.05%!important;top:19.15%!important}
+@media (max-width:899px){
+  .gt-art-u192 .gt-end,.gt-art-u202 .gt-end,.gt-art-u203 .gt-end,.gt-art-u212 .gt-end,.gt-art-u222 .gt-end,.gt-art-u223 .gt-end,
+  .gt-u21 .gt-art-u212 .gt-end{width:16%;height:15.5%}
+  .gt-art-u192 .gt-end{left:67.7%!important;top:19.35%!important}
+  .gt-art-u202 .gt-end{left:70.35%!important;top:17.2%!important}
+  .gt-art-u203 .gt-end{left:70.75%!important;top:24.5%!important}
+  .gt-art-u212 .gt-end{left:66.2%!important;top:21.5%!important}
+  .gt-art-u222 .gt-end{left:50.75%!important;top:15.45%!important}
+  .gt-art-u223 .gt-end{left:52.9%!important;top:23.05%!important}
+}
+.gt-art-u192 .gt-end.is-open::before,.gt-art-u202 .gt-end.is-open::before,.gt-art-u203 .gt-end.is-open::before,.gt-art-u212 .gt-end.is-open::before,.gt-art-u222 .gt-end.is-open::before,.gt-art-u223 .gt-end.is-open::before,
+.gt-u21 .gt-art-u212 .gt-end.is-open::before{display:none}
+.gt-art-u192 .gt-end.is-open:not(.is-won)::before,.gt-art-u202 .gt-end.is-open:not(.is-won)::before,.gt-art-u203 .gt-end.is-open:not(.is-won)::before,.gt-art-u212 .gt-end.is-open:not(.is-won)::before,.gt-art-u222 .gt-end.is-open:not(.is-won)::before,.gt-art-u223 .gt-end.is-open:not(.is-won)::before,
+.gt-u21 .gt-art-u212 .gt-end.is-open:not(.is-won)::before{display:block;left:50%;top:62%;width:190%;height:135%;
+  background:radial-gradient(closest-side,rgba(255,226,130,0) 0%,rgba(255,226,130,0) 46%,rgba(255,214,110,.62) 62%,rgba(255,196,80,.34) 80%,rgba(255,184,70,0) 100%);
+  mix-blend-mode:screen;
+  animation:gt-painted-glow 3.2s ease-in-out infinite;transition:opacity .15s ease,scale .15s ease}
+@keyframes gt-painted-glow{0%,100%{opacity:.78;scale:.96}50%{opacity:1;scale:1.04}}
+@media (hover:hover){
+  .gt-art-u192 .gt-end.is-open:not(.is-won):hover::before,.gt-art-u202 .gt-end.is-open:not(.is-won):hover::before,.gt-art-u203 .gt-end.is-open:not(.is-won):hover::before,.gt-art-u212 .gt-end.is-open:not(.is-won):hover::before,.gt-art-u222 .gt-end.is-open:not(.is-won):hover::before,.gt-art-u223 .gt-end.is-open:not(.is-won):hover::before,
+  .gt-u21 .gt-art-u212 .gt-end.is-open:not(.is-won):hover::before{background:radial-gradient(closest-side,rgba(255,232,140,0) 0%,rgba(255,232,140,0) 44%,rgba(255,222,120,.85) 62%,rgba(255,196,80,.48) 80%,rgba(255,184,70,0) 100%);scale:1.08}
+}
+.gt-art-u192 .gt-end.is-open:active::before,.gt-art-u202 .gt-end.is-open:active::before,.gt-art-u203 .gt-end.is-open:active::before,.gt-art-u212 .gt-end.is-open:active::before,.gt-art-u222 .gt-end.is-open:active::before,.gt-art-u223 .gt-end.is-open:active::before,
+.gt-u21 .gt-art-u212 .gt-end.is-open:active::before{scale:.92}
+.gt-art-u192 .gt-endgem,.gt-art-u202 .gt-endgem,.gt-art-u203 .gt-endgem,.gt-art-u212 .gt-endgem,.gt-art-u222 .gt-endgem,.gt-art-u223 .gt-endgem,
+.gt-u21 .gt-art-u212 .gt-endgem{left:80%;top:72%}
+body.calm .gt-end.is-open::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gt-end.is-open::before{animation:none!important}}
+/* The trail's drawn cream path ends at the bell and its round cap used to run under the bell sticker.
+   With the bell painted into the scene, clip the drawn path along a clean horizontal line just below the painted
+   clapper/base, so the path leads up toward the bell (marking it as the finish) but never draws on top of it. */
+.gt-art-u192 .u11t-path,.gt-art-u202 .u11t-path,.gt-art-u203 .u11t-path,.gt-art-u212 .u11t-path,.gt-art-u222 .u11t-path,.gt-art-u223 .u11t-path{
+  --cut:27.4%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0 var(--cut),#000 var(--cut));
+  mask-image:linear-gradient(to bottom,transparent 0 var(--cut),#000 var(--cut))}
+.gt-art-u192 .u11t-path{--cut:27.2%}
+.gt-art-u202 .u11t-path{--cut:28%}
+.gt-art-u203 .u11t-path{--cut:27.4%}
+.gt-art-u212 .u11t-path{--cut:29%}
+.gt-art-u222 .u11t-path{--cut:28.3%}
+.gt-art-u223 .u11t-path{--cut:26.4%}
+@media (max-width:899px){
+  .gt-art-u192 .u11t-path{--cut:25.8%}
+  .gt-art-u202 .u11t-path{--cut:23.8%}
+  .gt-art-u203 .u11t-path{--cut:31.2%}
+  .gt-art-u212 .u11t-path{--cut:28.3%}
+  .gt-art-u222 .u11t-path{--cut:22.4%}
+  .gt-art-u223 .u11t-path{--cut:29.8%}
+}
+
 /* IR-83: Foundations Games, team groups first, then mixed review */
 .unitside-body .fg-sect{margin:.35rem 0 .15rem;text-align:center;font:700 1rem/1.2 Andika,sans-serif;color:#2F6B5E}
 .unitside-body .fg-sect-mix{margin-top:.9rem;padding-top:.6rem;border-top:2px dashed #E2CFA6}
