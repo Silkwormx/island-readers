@@ -101,9 +101,15 @@
     const L = ctx.L;
     const k = K();
     const bins = L.bins.slice(0, 4);
+    /* Mixed review (all teams): each round shows the right letter plus three letters from other teams. */
+    const binsFor = (item) => {
+      if (!L.mixSort) return bins;
+      const all = L.bins.map((b) => b.id).filter((id) => id !== item.answer);
+      return shuffle([item.answer].concat(shuffle(all).slice(0, 3))).map((id) => ({ id: id, label: id }));
+    };
     const items = shuffle(L.fsort.slice()).map((s) => ({ answer: s.bin, word: s.word }));
     k.playRounds(ctx, {
-      title: k.stopName(L, 4), view: 'fsort', items: items,
+      title: L.mixSort ? 'First letter sort' : k.stopName(L, 4), view: 'fsort', items: items,
       instr() { return L.sortPrompt; },
       itemSay(item) { return k.sayText(item.word); },
       after(item) { return k.sayText(item.word); },
@@ -112,7 +118,7 @@
       yesText(item) { return item.word; },
       render(item, status, hit) {
         const row = h('div', { class: 'gt-bins ft-bins' });
-        bins.forEach((bn, i) => {
+        binsFor(item).forEach((bn, i) => {
           const b = h('button', { class: 'u11t-choice gt-bin', type: 'button', 'data-w': bn.id, 'aria-label': (i + 1) + '. ' + bn.label }, k.badge(i + 1), h('span', { class: 'gt-chunk' }, bn.label));
           b.addEventListener('click', () => { if (bn.id === item.answer && wordEl) wordEl.replaceChildren(k.wordNode(item.word, L)); hit(bn.id === item.answer, b); });
           row.append(b);
@@ -159,7 +165,9 @@
     const L = ctx.L;
     const k = K();
     const letters = (L.fmeet || []).map((m) => m.id);
-    const items = shuffle(letters.map((id) => {
+    /* Mixed review (all teams): two letters from each team, so the game stays a short review. */
+    const ask = L.mixCase ? (L.mixCaseLetters || letters) : letters;
+    const items = shuffle(ask.map((id) => {
       const meta = L.fmeet.filter((m) => m.id === id)[0] || {};
       const wrong = shuffle(letters.filter((x) => x !== id)).slice(0, 2);
       return { id: id, prompt: id.toUpperCase(), answer: id, art: meta.art || '', choices: shuffle([id].concat(wrong)) };
