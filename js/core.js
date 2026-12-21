@@ -345,11 +345,8 @@
      play() rejections are never swallowed: they show a small "Sound off? Tap to enable" button that unlocks and replays. */
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   /* Slow instruction clips (story pace, ~1.55 s pause) and the speed that brings them to the normal direction pace. */
-  const SLOW_INSTR = {
-    'audio/gt_blend_the_sounds_tap_the_picture.mp3': 1.3,
-    'audio/gt_hear_the_two_parts_tap_the_word_they_make.mp3': 1.25,
-    'audio/gt_hear_the_two_small_words_tap_the_big_word.mp3': 1.25
-  };
+  /* Dec 21 voice swap: the new voice clips are already at the normal direction pace, so no speed-up. */
+  const SLOW_INSTR = {};
   /* Trail pace (Dec 16): many direction and teaching clips have a long silent gap (about 0.7 to 1.5 s)
      between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
      gap and leave a natural pause of about GAP_KEEP seconds. The voice itself is not changed.

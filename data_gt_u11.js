@@ -71,8 +71,8 @@
         "play"
        ],
        "sayWords": ["rain", "wait", "day", "play"],
-       "cap": "ai in the middle, ay at the end.",
-       "text": "A i is in the middle of a word. A y is at the end. They say the same sound. Say the words with me."
+       "cap": "ai in the middle, ay at the end. Both say long a, like rain.",
+       "text": "A i is in the middle of a word. A y is at the end. They both make the long a sound, like rain. Say these words with me."
       },
       {
        "who": "zip",
@@ -632,8 +632,8 @@
         "leaf"
        ],
        "sayWords": ["bee", "tree", "beach", "leaf"],
-       "cap": "Smile wide, like for a photo.",
-       "text": "Smile wide, like for a photo. E e and e a often say the same sound. Say the words with me."
+       "cap": "Smile wide, like for a photo. ee and ea often say long e, like bee.",
+       "text": "Smile wide, like for a photo. E e and e a often make the long e sound, like bee. Say these words with me."
       },
       {
        "who": "zip",

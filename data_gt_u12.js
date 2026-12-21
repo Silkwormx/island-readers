@@ -66,11 +66,11 @@
        "mouth": "foundation/img/mouths/mouth_o.jpg",
        "chips": [
         "boat",
-        "toad",
         "coat",
-        "soap"
+        "toe",
+        "hoe"
        ],
-       "sayWords": ["boat", "toad", "coat", "soap"],
+       "sayWords": ["boat", "coat", "toe", "hoe"],
        "cap": "Make your mouth round, like an o.",
        "text": "Make your mouth round, like an o. Say the words with me."
       },

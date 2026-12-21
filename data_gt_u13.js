@@ -1346,13 +1346,13 @@
        "mouth": "foundation/img/mouths/mouth_u.jpg",
        "chips": [
         "chew",
-        "stew",
         "fruit",
-        "suit"
+        "suit",
+        "glue"
        ],
-       "sayWords": ["chew", "stew", "fruit", "suit"],
-       "cap": "Lips small and round.",
-       "text": "Make your lips small and round. Say the words with me."
+       "sayWords": ["chew", "fruit", "suit", "glue"],
+       "cap": "Lips small and round. ew, ui, and ue all make the sound in moon.",
+       "text": "Make your lips small and round. E w, u i, and u e all make the sound in moon. Say these words with me."
       },
       {
        "who": "zip",

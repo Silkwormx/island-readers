@@ -73,7 +73,7 @@
        ],
        "sayWords": ["paw", "claw", "haul", "fault"],
        "cap": "Drop your jaw. Round your lips a little.",
-       "text": "Drop your jaw and round your lips a little. The team a u says the same sound. Say the words with me."
+       "text": "Drop your jaw and round your lips a little. The team a u says the same sound as in saw. Say the words with me."
       },
       {
        "who": "zip",

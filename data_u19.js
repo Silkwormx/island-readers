@@ -54,7 +54,7 @@ window.IR_DATA_U19 = {
      ],
        "sayWords": ["tall", "taller", "tallest"],
      "cap": "-est compares three or more, as in tallest.",
-     "text": "Add -est to compare three or more things. The tallest one wins."
+     "text": "Add the ending -est, as in tallest, to compare three or more things. The tallest one wins."
     },
     {
      "who": "zip",
@@ -745,7 +745,7 @@ window.IR_DATA_U19 = {
      ],
        "sayWords": ["help", "helpful", "care", "careful"],
      "cap": "-ful means full of, as in helpful.",
-     "text": "-ful means full of. A helpful friend is full of help."
+     "text": "The ending -ful means full of. A helpful friend is full of help."
     },
     {
      "who": "zip",

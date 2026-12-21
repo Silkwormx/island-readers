@@ -72,7 +72,7 @@ window.IR_DATA_U1012 = {
       "spare"
      ],
      "cap": "are says the same sound.",
-     "text": "This spelling says the same sound as air."
+     "text": "The spelling a r e says the same sound as air."
     },
     {
      "who": "zip",

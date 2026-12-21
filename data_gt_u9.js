@@ -1786,17 +1786,16 @@
       {
        "who": "frill",
        "audio": "u9g_p_u94_m2",
-       "big": "ir ur",
+       "big": "ir ur er",
        "mouth": "foundation/img/mouths/mouth_r.jpg",
        "chips": [
         "girl",
-        "shirt",
         "fur",
-        "burn"
+        "her"
        ],
-       "sayWords": ["girl", "shirt", "fur", "burn"],
-       "cap": "ir, ur, and er all say the same sound.",
-       "text": "I r, u r, and e r all say the same sound. Say the words with me."
+       "sayWords": ["girl", "fur", "her"],
+       "cap": "ir, ur, and er all make the sound er, like her.",
+       "text": "I r, u r, and e r all make the sound er, like her. Say these words with me."
       },
       {
        "who": "zip",

@@ -72,7 +72,7 @@
        ],
        "sayWords": ["boy", "toy", "joy", "join"],
        "cap": "Drop your jaw, then smile a little.",
-       "text": "Drop your jaw, then smile a little. The team o y says the same sound. Say the words with me."
+       "text": "Drop your jaw, then smile a little. The team o y says the same sound as in coin. Say the words with me."
       },
       {
        "who": "zip",
@@ -1285,7 +1285,7 @@
        ],
        "sayWords": ["how", "down", "owl", "clown"],
        "cap": "The same sound as out, with o w.",
-       "text": "The team o w can say the same sound as the team o u. Say the words with me."
+       "text": "The team o w can make the same sound as o u, like in out. Say these words with me."
       },
       {
        "who": "zip",

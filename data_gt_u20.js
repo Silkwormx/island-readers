@@ -89,7 +89,7 @@
        ],
        "sayWords": ["big", "bigger", "biggest"],
        "cap": "Big, bigger, biggest. Double the g.",
-       "text": "The same rule works for -er and -est. Double the g, then add the ending."
+       "text": "The same rule works for the endings -er and -est. Double the g, then add the ending."
       },
       {
        "who": "zip",
@@ -688,7 +688,7 @@
        ],
        "sayWords": ["cute", "cuter", "cutest"],
        "cap": "Cute, cuter, cutest. The e drops again.",
-       "text": "Drop the e before -er and -est too. The u still says its name."
+       "text": "Drop the e before the endings -er and -est too. The u still says its name."
       },
       {
        "who": "zip",
@@ -1294,7 +1294,7 @@
        ],
        "sayWords": ["cry", "crying", "play", "played"],
        "cap": "Keep the y before -ing.",
-       "text": "Two times we keep the y. Before -ing: cry, crying. And after a vowel: play, played. Otherwise, y turns to i."
+       "text": "Two times we keep the y. Before the ending -ing: cry, crying. And after a vowel: play, played. Otherwise, y turns to i."
       }
      ],
      "pa": [
