@@ -345,7 +345,7 @@
      play() rejections are never swallowed: they show a small "Sound off? Tap to enable" button that unlocks and replays. */
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   /* Slow instruction clips (story pace, ~1.55 s pause) and the speed that brings them to the normal direction pace. */
-  /* Dec 21 voice swap: the Kokoro clips are already at the normal direction pace, so no speed-up. */
+  /* Dec 21 voice swap: the new voice clips are already at the normal direction pace, so no speed-up. */
   const SLOW_INSTR = {};
   /* Trail pace (Dec 16): many direction and teaching clips have a long silent gap (about 0.7 to 1.5 s)
      between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
