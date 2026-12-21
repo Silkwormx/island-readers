@@ -1394,10 +1394,10 @@
      own shapes too (roots W, cliff S, beach loop), stretched sideways from their old lists.
      Tune a shape here: each point is [x%, y%] of the painted scene. IR.gtTrails exposes them for checking. */
   const TRAILS = {
-    roots: { label: 'banyan roots W, with the big gong at the top', phone: [[10,92],[50,93],[90,90],[47.5,82],[16.6,77],[16.6,63],[43.1,58],[20.7,49],[48,45],[68,38]],
-      wide: [[8,86],[15.1,62],[23.9,86],[33.7,62],[43.4,86],[53.1,64],[62,88],[65.5,66],[54.9,50],[40.9,40]] },
-    cliff: { label: 'cliff-top winding S', phone: [[10,90],[48.7,87],[90,83],[77.1,72],[38.4,70],[10,61],[22.2,50],[43.5,50],[26.8,38],[38.8,18]],
-      wide: [[8,90],[24,91],[40,90],[56,91],[66,80],[52,66],[34,62],[16,54],[28,44],[44,37]] },
+    roots: { label: 'banyan roots W, with the big gong at the top', phone: [[10,92],[50,93],[90,90],[47.5,82],[16.6,77],[16.6,63],[43.1,58],[20.7,49],[48,45],[59,40]],
+      wide: [[8,86],[15.1,62],[23.9,86],[33.7,62],[43.4,86],[53.1,64],[62,88],[65.5,66],[54.9,50],[46.5,41.5]] },
+    cliff: { label: 'cliff-top winding S', phone: [[10,90],[48.7,87],[90,83],[77.1,72],[38.4,70],[10,61],[22.2,50],[43.5,50],[26.8,38],[53,14]],
+      wide: [[8,90],[24,91],[40,90],[56,91],[66,80],[52,66],[34,62],[16,54],[28,44],[55,29]] },
     loop: { label: 'beach loop that curls round the driftwood bell', phone: [[10,92],[44.3,94],[80.9,88],[90,70],[78.6,52],[51.1,42],[21.4,48],[16.9,66],[42,72],[49,54]],
       wide: [[8,88],[31.1,92],[57.4,92],[81.5,86],[92,64],[65.5,44],[48.6,36],[30,42],[31.1,64],[51.1,58]] },
     wave: { label: 'river wave (two rolling bands)', phone: [[12,90],[34,83],[56,91],[80,85],[86,68],[62,62],[38,70],[16,60],[26,49],[46,44]],
@@ -1419,15 +1419,15 @@
     lake: { label: 'lakeside bay with a curl', phone: [[90,90],[70,92],[48,86],[28,90],[12,78],[22,64],[44,68],[64,60],[78,50],[54,42]],
       wide: [[8,88],[22,92],[38,86],[54,92],[68,80],[58,64],[42,56],[26,64],[12,52],[30,42]] },
     /* IR-39 Unit 15: a long playground-slide swoop, dip then rise to the yellow bells. Not the Unit 14 saw or Unit 13 Z. */
-    swoop: { label: 'playground slide swoop, dip then rise to the bells', phone: [[10,93],[28,90],[48,92],[70,88],[86,78],[78,62],[58,54],[36,58],[22,46],[48,32]],
-      wide: [[7,91],[20,84],[34,91],[50,82],[62,88],[70,74],[60,58],[46,52],[36,46],[54,32]] },
+    swoop: { label: 'playground slide swoop, dip then rise to the bells', phone: [[10,93],[28,90],[48,92],[70,88],[86,78],[78,62],[58,54],[36,58],[22,46],[73,11]],
+      wide: [[7,91],[20,84],[34,91],[50,82],[62,88],[70,74],[60,58],[46,52],[36,46],[74,15.5]] },
     /* IR-39 Unit 16: a mountain-ridge switchback that zigzags up to the green bells. Not the Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
     ridge: { label: 'mountain ridge switchback, zigzags up to the bells', phone: [[12,94],[34,90],[58,92],[80,84],[60,74],[32,68],[50,60],[74,52],[48,40],[58,28]],
       wide: [[12,90],[40,86],[68,90],[82,76],[60,64],[32,68],[18,54],[42,46],[70,42],[56,28]] },
     /* IR-39 Unit 17: a big letter-C crescent opening to the right, up to the light-blue bells.
        Not the Unit 16 ridge, Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
-    crescent: { label: 'letter-C crescent opening to the right, up to the bells', phone: [[78,90],[56,94],[32,90],[16,78],[12,62],[16,46],[32,34],[54,28],[74,32],[88,22]],
-      wide: [[78,88],[58,92],[36,88],[18,76],[14,60],[20,44],[38,34],[58,30],[76,36],[88,24]] },
+    crescent: { label: 'letter-C crescent opening to the right, up to the bells', phone: [[78,90],[56,94],[32,90],[16,78],[12,62],[16,46],[32,34],[54,28],[74,32],[69.5,31]],
+      wide: [[78,88],[58,92],[36,88],[18,76],[14,60],[20,44],[38,34],[58,30],[76,36],[58.5,20]] },
     /* IR-34 Unit 13: a big Z across the moonlit beach: along the sand, one long diagonal back, then across the top to the bells. */
     /* IR-35 Foundations (unit 0): a lowercase e drawn on the sand: along the crossbar, up and round the top, down the left side and out along the bottom to the sprout bell. */
     eloop: { label: 'lowercase e: crossbar, loop over the top, tail along the bottom', phone: [[24,72],[50,73],[78,71],[84,58],[60,49],[32,50],[12,62],[16,82],[46,91],[80,89]],
@@ -1439,8 +1439,8 @@
       wide: [[5,90],[12,72],[19,90],[27,70],[34,88],[42,66],[49,84],[57,62],[64,78],[70,52]] },
     /* Unit 18: a fishhook / shepherd's crook: up the painted shaft, then over the curl to the dark-blue bells.
        Not the Unit 17 crescent, Unit 16 ridge, Unit 15 swoop, Unit 14 saw, or Unit 13 Z. */
-    hook: { label: 'fishhook / shepherd\'s crook: up the shaft and over the curl to the bells', phone: [[44,90],[60,84],[74,74],[78,62],[66,50],[55,41],[48,30],[54,19],[68,14],[84,19]],
-      wide: [[50,90],[63,88],[74,80],[77,66],[72,52],[65,40],[61,28],[63,15],[72,9],[82,14]] },
+    hook: { label: 'fishhook / shepherd\'s crook: up the shaft and over the curl to the bells', phone: [[44,90],[60,84],[74,74],[78,62],[66,50],[55,41],[48,30],[54,19],[68,14],[74,27]],
+      wide: [[50,90],[63,88],[74,80],[77,66],[72,52],[65,40],[61,28],[63,15],[72,9],[75,22]] },
     /* Unit 19: a wide staircase, one gem per step, from the sand at bottom left up to the purple bells at top right
        (tall, taller, tallest). Not the Unit 18 hook, 17 crescent, 16 ridge, 15 swoop, 14 saw, or 13 Z. */
     stairs: { label: 'staircase: along the bottom step, then up step by step to the bells', phone: [[18,84],[25,75],[30,66],[48,57],[60,50],[68,43],[62,35],[64,28],[72,22],[78,15]],
@@ -1555,6 +1555,56 @@
   function pathD(list) {
     let d = 'M ' + list[0].x + ' ' + list[0].y;
     segs(list).forEach((s) => { d += ' C ' + s.c1.x + ' ' + s.c1.y + ' ' + s.c2.x + ' ' + s.c2.y + ' ' + s.b.x + ' ' + s.b.y; });
+    return d;
+  }
+  /* De Casteljau prefix of cubic Bezier segment s on [0, t]. */
+  function subBez(s, t) {
+    const lx = (a, b) => a + (b - a) * t;
+    const m0 = { x: lx(s.a.x, s.c1.x), y: lx(s.a.y, s.c1.y) };
+    const m1 = { x: lx(s.c1.x, s.c2.x), y: lx(s.c1.y, s.c2.y) };
+    const m2 = { x: lx(s.c2.x, s.b.x), y: lx(s.c2.y, s.b.y) };
+    const n0 = { x: lx(m0.x, m1.x), y: lx(m0.y, m1.y) };
+    const n1 = { x: lx(m1.x, m2.x), y: lx(m1.y, m2.y) };
+    return { a: s.a, c1: m0, c2: n0, b: { x: lx(n0.x, n1.x), y: lx(n0.y, n1.y) } };
+  }
+  /* Painted-bell trails (Units 1-18): extend the dotted cream trail smoothly from Stop 9 toward the
+     finish bell (so kids clearly see the bell is Stop 10), stopping cleanly outside an elliptical
+     keep-out around the painted bell, clapper, and wooden frame (accounting for the ribbon's round cap). */
+  function paintedBellPathD(list, isWide) {
+    if (list.length <= STOPS.length) return pathD(list);
+    const allSegs = segs(list);
+    const baseSegs = allSegs.slice(0, STOPS.length - 1);
+    const tailSeg = allSegs[STOPS.length - 1];
+    const bell = list[STOPS.length];
+    /* Elliptical keep-out radii in % of board (accounts for painted bell/gong + frame/clapper + 1.45rem round cap). */
+    const rx = isWide ? 8.2 : 14.8;
+    const ry = isWide ? 12.0 : 10.8;
+    const outside = (p) => {
+      const dx = (p.x - bell.x) / rx, dy = (p.y - bell.y) / ry;
+      return dx * dx + dy * dy > 1;
+    };
+    let tStop = 0;
+    if (outside(tailSeg.a)) {
+      const STEPS = 120;
+      let lo = 0, hi = 1;
+      for (let k = 1; k <= STEPS; k++) {
+        const tk = k / STEPS;
+        if (!outside(bez(tailSeg, tk))) { hi = tk; lo = (k - 1) / STEPS; break; }
+        lo = tk;
+      }
+      for (let it = 0; it < 12; it++) {
+        const mid = (lo + hi) / 2;
+        if (outside(bez(tailSeg, mid))) lo = mid; else hi = mid;
+      }
+      tStop = lo;
+    }
+    let d = 'M ' + list[0].x + ' ' + list[0].y;
+    baseSegs.forEach((s) => { d += ' C ' + s.c1.x + ' ' + s.c1.y + ' ' + s.c2.x + ' ' + s.c2.y + ' ' + s.b.x + ' ' + s.b.y; });
+    if (tStop >= 0.06) {
+      const ts = subBez(tailSeg, tStop);
+      const r = (v) => Math.round(v * 100) / 100;
+      d += ' C ' + r(ts.c1.x) + ' ' + r(ts.c1.y) + ' ' + r(ts.c2.x) + ' ' + r(ts.c2.y) + ' ' + r(ts.b.x) + ' ' + r(ts.b.y);
+    }
     return d;
   }
   function bez(s, t) {
@@ -1732,7 +1782,9 @@
       const got = hasStop(L, gems, i);
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
-    const d = pathD(list);
+    const paintedBell = L.unit >= 1 && L.unit <= 18;
+    /* Painted-bell trails extend a clean dotted cream tail from Stop 9 toward the finish bell, stopping outside the bell/frame. */
+    const d = paintedBell ? paintedBellPathD(list, trailWide()) : pathD(list);
     const mapSrc = art ? (wide() ? art.src : (art.phone || art.src)) : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
     const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : '') + (art ? ' gt-lessonart gt-art-' + L.key : ''), style: sceneBg || art ? '--gtScene:url("' + mapSrc + '")' : null },
       h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
@@ -1769,13 +1821,15 @@
        (soft glow and gentle sway), with no empty white gem-slot circle beside it. */
     const endGem = endWon ? h('span', { class: 'u11t-gemslot gt-endgem got', 'aria-hidden': 'true' },
       h('img', { src: GEMS[BELL_GEM][1], alt: '' })) : null;
+    /* Units 1-18 paint the finish bell/gong directly into the trail background scene (natural rope & metal clapper);
+       use a transparent clickable hit target right over the painted bell with a soft warm glow when ready to ring. */
     const end = h('button', {
-      class: 'u11t-end gt-end' + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
+      class: 'u11t-end gt-end' + (paintedBell ? ' is-painted' : '') + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
       'aria-label': endLocked
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
-    }, h('img', { src: T.bellImg, alt: '' }), endGem);
+    }, paintedBell ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
     if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);

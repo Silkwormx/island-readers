@@ -151,6 +151,24 @@
 .gt-end.is-open:focus-visible{outline:4px solid #1F6FEB;outline-offset:4px;border-radius:1rem}
 /* Won: the bell rests, looking earned, with the gold gem badge tucked at its lower corner. */
 .gt-end.is-won > img{animation:none;filter:drop-shadow(0 0 4px rgba(255,222,130,.7)) drop-shadow(0 3px 2px rgba(43,37,64,.35))}
+/* Painted-into-scene trail finish bells (Units 1-18): transparent clickable hit target right over the painted bell,
+   soft warm glow halo when ready to ring (.is-open:not(.is-won)), zero empty gem-slot dot before ringing, gold gem badge only when won. */
+.gt-end.is-painted{width:clamp(3.6rem,11vw,4.8rem);height:clamp(4rem,12vw,5.2rem);border:0;border-radius:50%;background:transparent;padding:0;transform:translate(-50%,-50%)}
+.gt-end.is-painted.is-open:not(.is-won)::before{content:'';position:absolute;left:50%;top:50%;width:138%;height:132%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,rgba(255,240,175,.72) 0%,rgba(255,208,98,.44) 48%,rgba(255,184,70,0) 100%);
+  animation:gt-painted-glow 2.8s ease-in-out infinite}
+@keyframes gt-painted-glow{0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media (hover:hover){
+  .gt-end.is-painted.is-open:hover::before{background:radial-gradient(closest-side,rgba(255,244,185,.92) 0%,rgba(255,206,96,.58) 52%,rgba(255,184,70,0) 100%);opacity:1}
+}
+.gt-end.is-painted.is-open:active::before{transform:translate(-50%,-50%) scale(.92);opacity:.95}
+.gt-end.is-painted.is-won::before{display:none}
+.gt-end.is-painted .gt-endgem.got{left:72%;top:66%}
+body.calm .gt-end.is-painted.is-open:not(.is-won)::before{animation:none!important;opacity:.88;transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){
+  .gt-end.is-painted.is-open:not(.is-won)::before{animation:none!important;opacity:.88;transform:translate(-50%,-50%)}
+}
 /* Unit 21's clickable bell marker is invisible over the painted arch bells, so it gets no halo. */
 .gt-u21 .gt-end.is-open::before{display:none}
 .gt-u21 .gt-end.is-open > img,.gt-u21 .gt-end.is-won > img{filter:none}
