@@ -1557,6 +1557,56 @@
     segs(list).forEach((s) => { d += ' C ' + s.c1.x + ' ' + s.c1.y + ' ' + s.c2.x + ' ' + s.c2.y + ' ' + s.b.x + ' ' + s.b.y; });
     return d;
   }
+  /* De Casteljau prefix of cubic Bezier segment s on [0, t]. */
+  function subBez(s, t) {
+    const lx = (a, b) => a + (b - a) * t;
+    const m0 = { x: lx(s.a.x, s.c1.x), y: lx(s.a.y, s.c1.y) };
+    const m1 = { x: lx(s.c1.x, s.c2.x), y: lx(s.c1.y, s.c2.y) };
+    const m2 = { x: lx(s.c2.x, s.b.x), y: lx(s.c2.y, s.b.y) };
+    const n0 = { x: lx(m0.x, m1.x), y: lx(m0.y, m1.y) };
+    const n1 = { x: lx(m1.x, m2.x), y: lx(m1.y, m2.y) };
+    return { a: s.a, c1: m0, c2: n0, b: { x: lx(n0.x, n1.x), y: lx(n0.y, n1.y) } };
+  }
+  /* Painted-bell trails (Units 1-18): extend the dotted cream trail smoothly from Stop 9 toward the
+     finish bell (so kids clearly see the bell is Stop 10), stopping cleanly outside an elliptical
+     keep-out around the painted bell, clapper, and wooden frame (accounting for the ribbon's round cap). */
+  function paintedBellPathD(list, isWide) {
+    if (list.length <= STOPS.length) return pathD(list);
+    const allSegs = segs(list);
+    const baseSegs = allSegs.slice(0, STOPS.length - 1);
+    const tailSeg = allSegs[STOPS.length - 1];
+    const bell = list[STOPS.length];
+    /* Elliptical keep-out radii in % of board (accounts for painted bell/gong + frame/clapper + 1.45rem round cap). */
+    const rx = isWide ? 8.2 : 14.8;
+    const ry = isWide ? 12.0 : 10.8;
+    const outside = (p) => {
+      const dx = (p.x - bell.x) / rx, dy = (p.y - bell.y) / ry;
+      return dx * dx + dy * dy > 1;
+    };
+    let tStop = 0;
+    if (outside(tailSeg.a)) {
+      const STEPS = 120;
+      let lo = 0, hi = 1;
+      for (let k = 1; k <= STEPS; k++) {
+        const tk = k / STEPS;
+        if (!outside(bez(tailSeg, tk))) { hi = tk; lo = (k - 1) / STEPS; break; }
+        lo = tk;
+      }
+      for (let it = 0; it < 12; it++) {
+        const mid = (lo + hi) / 2;
+        if (outside(bez(tailSeg, mid))) lo = mid; else hi = mid;
+      }
+      tStop = lo;
+    }
+    let d = 'M ' + list[0].x + ' ' + list[0].y;
+    baseSegs.forEach((s) => { d += ' C ' + s.c1.x + ' ' + s.c1.y + ' ' + s.c2.x + ' ' + s.c2.y + ' ' + s.b.x + ' ' + s.b.y; });
+    if (tStop >= 0.06) {
+      const ts = subBez(tailSeg, tStop);
+      const r = (v) => Math.round(v * 100) / 100;
+      d += ' C ' + r(ts.c1.x) + ' ' + r(ts.c1.y) + ' ' + r(ts.c2.x) + ' ' + r(ts.c2.y) + ' ' + r(ts.b.x) + ' ' + r(ts.b.y);
+    }
+    return d;
+  }
   function bez(s, t) {
     const u = 1 - t;
     return { x: u * u * u * s.a.x + 3 * u * u * t * s.c1.x + 3 * u * t * t * s.c2.x + t * t * t * s.b.x, y: u * u * u * s.a.y + 3 * u * u * t * s.c1.y + 3 * u * t * t * s.c2.y + t * t * t * s.b.y };
@@ -1733,8 +1783,8 @@
       pouch.append(h('span', { class: 'u11t-gemslot' + (got ? ' got' : '') }, got ? h('img', { src: g[1], alt: '' }) : null));
     });
     const paintedBell = L.unit >= 1 && L.unit <= 18;
-    /* Painted-bell trails stop the cream SVG ribbon at Stop 9 so it never covers the painted bell, rope, or clapper. */
-    const d = pathD(paintedBell ? list.slice(0, STOPS.length) : list);
+    /* Painted-bell trails extend a clean dotted cream tail from Stop 9 toward the finish bell, stopping outside the bell/frame. */
+    const d = paintedBell ? paintedBellPathD(list, trailWide()) : pathD(list);
     const mapSrc = art ? (wide() ? art.src : (art.phone || art.src)) : sceneBg ? (sceneBg.match(/url\("([^"]+)"\)/) || [])[1] : (wide() ? T.wide : T.phone);
     const board = h('div', { class: 'u11t-map gt-map' + (sceneBg ? ' gt-scenebg' : '') + (art ? ' gt-lessonart gt-art-' + L.key : ''), style: sceneBg || art ? '--gtScene:url("' + mapSrc + '")' : null },
       h('img', { class: 'gt-mapbg', src: mapSrc, alt: '', 'aria-hidden': 'true', draggable: 'false' }),
