@@ -3468,6 +3468,20 @@
   }
   /* ---------- router ---------- */
   let lastRouted = '';
+  /* Opens the unit or Foundations team a placement result recommends. Shared by the student test, the grown-up island hop. */
+  function placementOpenStart(start) {
+      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
+      if (start.href) { location.hash = start.href; return; }
+      const n = start.unit;
+      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
+      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
+      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
+      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
+      if (n === 5) { location.hash = '#/u5'; return; }
+      if (n === 6) { location.hash = '#/u6'; return; }
+      location.hash = '#/home';
+      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
+  }
   function route() {
     const hash = location.hash || '#/home';
     if (document.body && document.body.classList) {
@@ -3516,19 +3530,9 @@
       location.hash = '#/home';
       setTimeout(() => toast(bell.name + ' is coming soon in the full app. Try Glued Sounds for now.'), 50);
     });
-    else if (hash.startsWith('#/placement')) IR.placement.render(app, (start) => {
-      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
-      if (start.href) { location.hash = start.href; return; }
-      const n = start.unit;
-      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
-      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
-      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
-      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
-      if (n === 5) { location.hash = '#/u5'; return; }
-      if (n === 6) { location.hash = '#/u6'; return; }
-      location.hash = '#/home';
-      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
-    });
+    else if (hash.startsWith('#/placement/grownup')) IR.placement.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement') && IR.placementStudent) IR.placementStudent.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement')) IR.placement.render(app, placementOpenStart);
     else if (hash.startsWith('#/library') && IR.u11Trail) IR.u11Trail.library(app, hash);
     else if (hash.startsWith('#/songs') && IR.songsScreen) IR.songsScreen(app, hash);
     else if (hash.startsWith('#/island3')) trailScreen();
