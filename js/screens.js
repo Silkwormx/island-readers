@@ -456,6 +456,8 @@
   function settingsDropPanel(panel) {
     const kidsBtn = h('button', { class: 'gulink', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
+    const growthBtn = h('button', { class: 'gulink', type: 'button' }, 'Growth Report (teacher / parent)');
+    growthBtn.addEventListener('click', () => { closeHomeDrops(); location.hash = '#/tracker'; });
     const inst = h('button', { class: 'gulink', type: 'button' }, 'Install on this device');
     inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
     const reset = h('button', { class: 'gulink guwarn', type: 'button' }, "Reset this child's progress");
@@ -467,7 +469,8 @@
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
       IR.teacherMode ? IR.teacherMode.settingsRow() : null,
-      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
+      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, growthBtn, inst),
+      IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
   }
@@ -3270,6 +3273,7 @@
     app.append(h('div', { class: 'screen home simplepage trailpage' }, h('div', { class: 'mwrap trailwrap' },
       h('div', { class: 'gtop' }, pageNav('#/home')),
       h('h1', null, 'My Progress'),
+      IR.progressTabs ? IR.progressTabs('map') : null,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...TRAIL_MAP.marks.map(pin))),
       h('h2', null, 'Every bell'),
       h('ol', { class: 'traillist' }, ...TRAIL_MAP.marks.map(listItem)))));
@@ -3334,6 +3338,7 @@
       x,
       h('h2', null, 'My Progress'),
       h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
+      IR.progressTabs ? IR.progressTabs('map') : null,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
     const scrim = h('div', { class: 'scrim' }, box);
     scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
@@ -3469,6 +3474,20 @@
   }
   /* ---------- router ---------- */
   let lastRouted = '';
+  /* Opens the unit or Foundations team a placement result recommends. Shared by the student test, the grown-up island hop. */
+  function placementOpenStart(start) {
+      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
+      if (start.href) { location.hash = start.href; return; }
+      const n = start.unit;
+      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
+      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
+      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
+      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
+      if (n === 5) { location.hash = '#/u5'; return; }
+      if (n === 6) { location.hash = '#/u6'; return; }
+      location.hash = '#/home';
+      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
+  }
   function route() {
     const hash = location.hash || '#/home';
     if (document.body && document.body.classList) {
@@ -3483,7 +3502,10 @@
     modalRoot.innerHTML = '';
     app.innerHTML = ''; window.scrollTo(0, 0);
     let m;
-    if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
+    if (IR.soundBoardRoute && IR.soundBoardRoute(hash, app)) { /* IR-143 Island Sound Board / Sound Wall */ }
+    else if (IR.fadedTraceRoute && IR.fadedTraceRoute(hash, app)) { /* IR-143 Trace and Spell sound boxes */ }
+    else if (IR.sponsorRoute && IR.sponsorRoute(hash, app)) { /* IR-143 Sponsor Impact Summary */ }
+    else if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
     else if (IR.foundationRoute && IR.foundationRoute(hash, app)) { /* Foundation Skills */ }
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
     else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 and the Unit 5+ gem trails (js/gemtrail.js, data_u4.js, data_gt_u*.js) */ }
@@ -3501,6 +3523,7 @@
     else if (hash.startsWith('#/gems')) gemScreen();
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
+    else if (hash.startsWith('#/tracker') && IR.tracker) IR.tracker.render(app);
     else if (hash.startsWith('#/find')) findScreen();
     else if ((m = /^#\/teachers\/slides\/(u101|u102|u111|u112|u121|u122|u123)$/.exec(hash))) slidesViewer(m[1]); /* Units 10 to 12 use the same player as every other deck (IR-81) */
     else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
@@ -3517,19 +3540,9 @@
       location.hash = '#/home';
       setTimeout(() => toast(bell.name + ' is coming soon in the full app. Try Glued Sounds for now.'), 50);
     });
-    else if (hash.startsWith('#/placement')) IR.placement.render(app, (start) => {
-      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
-      if (start.href) { location.hash = start.href; return; }
-      const n = start.unit;
-      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
-      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
-      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
-      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
-      if (n === 5) { location.hash = '#/u5'; return; }
-      if (n === 6) { location.hash = '#/u6'; return; }
-      location.hash = '#/home';
-      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
-    });
+    else if (hash.startsWith('#/placement/grownup')) IR.placement.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement') && IR.placementStudent) IR.placementStudent.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement')) IR.placement.render(app, placementOpenStart);
     else if (hash.startsWith('#/library') && IR.u11Trail) IR.u11Trail.library(app, hash);
     else if (hash.startsWith('#/songs') && IR.songsScreen) IR.songsScreen(app, hash);
     else if (hash.startsWith('#/island3')) trailScreen();

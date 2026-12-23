@@ -1503,55 +1503,61 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   .gtrail[data-view="fill"] .gt-fillframe img{max-height:clamp(7.5rem,26vh,13rem)}
 }
 
-/* Stop 1 chant: one line, picture above it, still inside the stop. */
+/* Stop 1 chant: calm, uncluttered picture + sentence with rock-solid baselines and aligned hearts. */
 .gtrail[data-view="chant"] .u11t-stage{
-  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center
+  overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.25rem 1rem
 }
 .gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card.gt-chant{
-  width:min(100%,52rem);height:auto;max-height:100%;flex:0 1 auto;margin:auto;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem
+  width:min(100%,48rem);height:auto;max-height:100%;flex:0 1 auto;margin:auto;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+  background:transparent;border:0;box-shadow:none;padding:.25rem 0
 }
 .gtrail[data-view="chant"] .gt-chantpic{
-  display:block;width:auto;max-width:min(100%,46rem);max-height:min(48vh,24rem);
-  object-fit:contain;margin:0 auto;border-radius:1rem;background:#FFF8E7
+  display:block;width:auto;max-width:min(100%,42rem);max-height:min(46vh,23rem);
+  object-fit:contain;margin:0 auto;border-radius:1.15rem;background:#FFF8E7
 }
 .gtrail[data-view="chant"] .gt-chantline{
-  margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.15rem .35rem;
-  max-width:100%;padding-top:.7em;
-  font:700 clamp(1.55rem,min(5vw,5.5vh),2.7rem)/1.2 Andika,sans-serif;color:#2B2540;text-align:center
+  margin:0;display:block;max-width:min(100%,44rem);padding:.55em .25rem 0;
+  font:700 clamp(1.6rem,min(4.8vw,5.2vh),2.6rem)/1.9 Andika,sans-serif;color:#2B2540;
+  text-align:center;text-wrap:balance;word-spacing:.12em
 }
 .gtrail[data-view="chant"] .gt-chantw{
-  display:inline-block;background:none;border:0;padding:0 .12rem;margin:0;line-height:1.2;
-  font:inherit;color:inherit;cursor:pointer;border-radius:.4rem;vertical-align:baseline
+  display:inline-block;background:none;border:0;padding:0 .06em;margin:0;line-height:1.15;
+  font:inherit;color:inherit;cursor:pointer;border-radius:.35rem;vertical-align:baseline
 }
 .gtrail[data-view="chant"] .gt-chantw .u11t-wd,
 .gtrail[data-view="chant"] .gt-chantw .u11t-sentline,
-.gtrail[data-view="chant"] .gt-chantw .u11t-w,
+.gtrail[data-view="chant"] .gt-chantw .u11t-w{
+  display:inline;padding:0;margin:0;line-height:1.15;vertical-align:baseline
+}
 .gtrail[data-view="chant"] .gt-chantw .u11t-hw{
-  display:inline;padding:0;margin:0;line-height:inherit;vertical-align:baseline
+  position:relative;display:inline-block;padding:0;margin:0;line-height:1.15;vertical-align:baseline
+}
+.gtrail[data-view="chant"] .gt-chantw .u11t-hwmark{
+  position:absolute;left:50%;bottom:calc(100% - .08em);transform:translateX(-50%);
+  color:#E0476B;font-size:.46em;line-height:1;font-weight:700;pointer-events:none
 }
 .gtrail[data-view="chant"] .gt-chantw.is-on{background:#FFE3B0}
 .gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk{
-  background:#FFE08A;box-shadow:0 0 0 2px #F28C00;border-radius:.15rem
+  background:#FFE7A8;border-radius:.2rem;padding:0 .05em
 }
-.gtrail[data-view="chant"] .gt-turn{
-  margin:0;min-height:1.35rem;font:700 1.15rem/1.2 Andika,sans-serif;color:#2B2540;text-align:center
-}
+.gtrail[data-view="chant"] .gt-turn{display:none}
 @media (max-width:520px){
   .gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage{
-    justify-content:stretch;align-items:stretch;padding:.15rem .45rem 0
+    justify-content:center;align-items:center;padding:.2rem .75rem 0
   }
   .gtrail[data-view="chant"]:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-card.gt-chant{
-    flex:1 1 auto;width:100%;height:100%;max-height:100%;min-height:0;margin:0;
-    justify-content:center
+    flex:0 1 auto;width:100%;height:auto;max-height:100%;min-height:0;margin:auto;
+    justify-content:center;gap:.9rem
   }
   .gtrail[data-view="chant"] .gt-chantpic{
-    flex:0 1 auto;width:auto;max-width:min(100%,92vw);min-height:0;
-    height:auto;max-height:min(46vh,88vw);
+    flex:0 1 auto;width:auto;max-width:min(100%,88vw);min-height:0;
+    height:auto;max-height:min(42vh,82vw);
     object-fit:contain;object-position:center
   }
-  .gtrail[data-view="chant"] .gt-chantline{flex:none;font-size:clamp(1.25rem,5vw,1.8rem)}
-  .gtrail[data-view="chant"] .gt-turn{flex:none}
+  .gtrail[data-view="chant"] .gt-chantline{
+    flex:none;max-width:100%;font-size:clamp(1.35rem,5.4vw,1.9rem);line-height:1.95;padding-top:.55em
+  }
 }
 .gt-saywords.haspics{flex-wrap:wrap}
 .gt-saywords.haspics .ir-wordbox.haspic{
@@ -1689,13 +1695,12 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   }
 }
 
-/* Stop 1 silly sentences: words flow as inline text so lines wrap evenly (text-wrap: balance),
-   never leaving one stray word alone on the last line. Every word sits on the same baseline. */
+/* Stop 1 silly sentences: words flow with real spaces and text-wrap: balance; every word shares one baseline. */
 .gtrail[data-view="chant"] .gt-chantline{
   display:block;text-align:center;text-wrap:balance
 }
 .gtrail[data-view="chant"] .gt-chantline .gt-chantw{
-  display:inline-block;vertical-align:baseline;margin:0 .17em
+  display:inline-block;vertical-align:baseline;margin:0
 }
 
 /* Stop 1 mouth-shape sound demo: the mouth picture alone, centered above the written sound(s); no Zip or Frill portrait.
@@ -1790,3 +1795,59 @@ body.calm .gt-end.is-open::before{animation:none!important}
 .unitside-body .fg-team[open] .fg-teamhead{border-bottom:2px solid #E2CFA6}
 .unitside-body .fg-team .sidecards{padding:.4rem}
 .unitside-body .fg-team .sidecard{background:#FFFDF8}
+
+/* IR-140: picture-and-choice trail stops use one centered top-to-bottom layout on every screen size.
+   The IR-91 wide-screen rule put the picture beside the words and choices on screens 900px and wider.
+   Keep the picture centered on top and the choice row centered directly underneath, like phones and tablets. */
+@media (min-width:900px){
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant){
+  display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important;
+  width:min(100%,56rem)!important; gap:.55rem;
+}
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > img{
+  grid-column:auto; grid-row:auto; align-self:center; justify-self:center; flex:0 1 auto!important;
+  width:auto!important; height:auto!important; max-width:min(100%,30rem)!important; max-height:min(36dvh,17rem)!important;
+  min-height:0!important; object-fit:contain!important;
+}
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :not(img){
+  grid-column:auto; grid-row:auto; align-self:center; max-width:100%;
+}
+:is(.gtrail,.u11trail)[data-view="picsent"] .u11t-card.u11t-picsent .u11t-choices{ width:min(100%,48rem); }
+}
+
+/* IR-140 v3: the sound focus now lives inside the top stop pill, so the separate focus line
+   above the activity title stays hidden on trail activity screens. Only the clean title shows. */
+:is(.gtrail,.u11trail):has(.u11t-bar .gt-stopmark):not([data-view="map"]) .u11t-top .gt-where{ display:none!important; }
+/* IR-140: First letter sort, stacked on wide screens. Keep the letter bins full height (teacher number badges too)
+   and let the picture give up height first. */
+@media (min-width:900px){
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard > img.ft-sortpic{ max-height:min(24dvh,11.5rem)!important; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard{ gap:.4rem; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins{ flex:0 0 auto!important; overflow:visible!important; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins > .gt-bin{ min-height:4.6rem!important; }
+body.teacher-mode .gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins > .gt-bin{ min-height:6.2rem!important; }
+}
+/* IR-140: Where is the sound? (Unit 1.1) stacked: picture on top, word, speaker, question, then Beginning / Middle / End. */
+@media (min-width:900px){
+.u11trail[data-view="where"] .u11t-stage > .u11t-card.u11t-where > img.u11t-wherepic{ max-height:min(34dvh,16rem)!important; }
+}
+
+/* IR-140 v4: the pill now reads "Unit X · Lesson Y · <lesson sound> · Stop Z of N".
+   On phones it may wrap onto a second line instead of running past the pill edge. */
+@media (max-width:700px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ max-width:100%!important; flex-wrap:wrap; }
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark .gt-stoptext{ flex:0 1 auto!important; min-width:0; white-space:normal!important; overflow-wrap:break-word; }
+}
+@media (max-width:400px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ font-size:.74rem; padding:.24rem .5rem; }
+
+/* Stop 1 chant -ment highlight: Andika's glyph box is much taller than the 1.2 line height, so the inline
+   highlight spilled into the line above. Paint it on a shorter band behind the letters instead. */
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk{
+  background:none;box-shadow:none;position:relative;isolation:isolate;display:inline-block
+}
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-.06em;right:-.06em;top:50%;height:1.3em;transform:translateY(-42%);
+  background:#FFE08A;border:2px solid #F28C00;border-radius:.15rem;box-sizing:border-box
+}

@@ -45,8 +45,22 @@
     const k = K();
     const pages = pagesOf(L);
     let n = 0;
+    let raDone = false;
     function show() {
-      if (n >= pages.length) { ctx.next(); return; }
+      if (n >= pages.length) {
+        /* IR-132: Kid Mode read-aloud mic check on this team's words (Foundations Stop 1 teaches letters). */
+        const raWords = (L.bellWords || []).filter((w) => /^[A-Za-z]+$/.test(String(w))).slice(0, 4);
+        if (!raDone && raWords.length && IR.readAloud && IR.readAloud.enabled()) {
+          raDone = true;
+          const view = k.shell(ctx.app, L, {
+            title: k.stopName(L, 0), view: 'readaloud', count: '',
+            onNext() { ctx.next(); }, onBack() { n = Math.max(0, pages.length - 1); show(); }
+          });
+          IR.readAloud.step(view, raWords, () => ctx.next());
+          return;
+        }
+        ctx.next(); return;
+      }
       const pg = pages[n];
       const m = pg.m;
       const view = k.shell(ctx.app, L, {
@@ -75,7 +89,6 @@
       } else {
         const intro = pg.intro ? funnyLine(m) : '';
         view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' + (intro ? ' ft-allit-first' : '') },
-          intro ? h('p', { class: 'ft-intro' }, intro) : null,
           h('div', { class: 'ft-allit-pic' },
             h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),
