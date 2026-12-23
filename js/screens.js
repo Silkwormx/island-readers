@@ -468,6 +468,7 @@
     panel.append(dropHead(panel, 'Settings'),
       IR.teacherMode ? IR.teacherMode.settingsRow() : null,
       h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
+      IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
   }

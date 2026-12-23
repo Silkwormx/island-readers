@@ -3503,8 +3503,22 @@
       const chant = pack.lines || [];
       const chantPics = pack.pics || null;
       let k = 0;
+      let raDone = false;
       function show() {
-        if (k >= L.meet.length + chant.length) { ctx.next(); return; }
+        if (k >= L.meet.length + chant.length) {
+          /* IR-132: Kid Mode read-aloud mic check on the Stop 1 example words. */
+          const raWords = readAloudWords(L);
+          if (!raDone && raWords.length && IR.readAloud && IR.readAloud.enabled()) {
+            raDone = true;
+            const view = shell(ctx.app, L, {
+              title: stopName(L, 0), view: 'readaloud', count: '',
+              onNext() { ctx.next(); }, onBack() { k = Math.max(0, L.meet.length + chant.length - 1); show(); }
+            });
+            IR.readAloud.step(view, raWords, () => ctx.next());
+            return;
+          }
+          ctx.next(); return;
+        }
         if (k >= L.meet.length) { showChant(k - L.meet.length); return; }
         const m = L.meet[k];
         const view = shell(ctx.app, L, {
@@ -4475,6 +4489,19 @@
     });
     return out;
   }
+  /* IR-132: up to 4 Stop 1 example words (real words only) for the read-aloud check. */
+  function readAloudWords(L) {
+    const out = [], seen = {};
+    (L.meet || []).forEach((m) => {
+      ((m.sayWords && m.sayWords.length) ? m.sayWords : (m.chips || [])).concat(m.word || []).forEach((c) => {
+        const w = String(c || '').trim();
+        if (!/^[A-Za-z]+$/.test(w) || seen[w.toLowerCase()]) return;
+        seen[w.toLowerCase()] = 1;
+        out.push(w);
+      });
+    });
+    return out.slice(0, 4);
+  }
   function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
   function celebrate(app, L, si, xo, goBack) {
@@ -4556,6 +4583,17 @@
       const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
       b.addEventListener('click', () => {
+        /* IR-132: in Kid Mode the child reads the bell word out loud first; the mic check chimes, then the bell rings. */
+        if (IR.readAloud && IR.readAloud.enabled() && !b.classList.contains('is-checked') && !b.dataset.raOk && !b.dataset.raOpen) {
+          b.dataset.raOpen = '1';
+          IR.readAloud.overlay(w, () => {
+            delete b.dataset.raOpen;
+            if (!view.scr.ok()) return;
+            b.dataset.raOk = '1';
+            b.click();
+          });
+          return;
+        }
         b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
         if (!reduced()) sparkle(b, 6);
         Snd.play(ringSfx(T)).then(() => sayText(w));
