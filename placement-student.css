@@ -104,3 +104,8 @@
   .noprint{display:none!important}
   .ipt-band details,.ipt-band{break-inside:avoid}
 }
+/* Voice-first item screens: big round speaker button, no written instruction line. */
+.ipt-ask.voicefirst{margin:.2rem 0}
+.ipt-ask.voicefirst .ipt-hear{width:clamp(5rem,13vmin,6.6rem);height:clamp(5rem,13vmin,6.6rem);padding:0;border-radius:50%;justify-content:center}
+.ipt-ask.voicefirst .ipt-hear .ico{width:52%;height:52%}
+.ipt-ask.voicefirst .ipt-hearlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

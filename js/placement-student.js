@@ -198,9 +198,8 @@
       const praise = h('div', { class: 'ipt-praise', 'aria-live': 'polite' });
       st.praiseEl = praise;
       show({ backLabel: 'Home', back: home, trail: trail(), cls: 'item' },
-        h('div', { class: 'ipt-ask' },
-          h('p', { class: 'ipt-prompt' }, D.promptShown(it)),
-          speaker(play)),
+        /* Voice-first: no written instruction line. Jenny's voice and the big speaker button carry the prompt. */
+        h('div', { class: 'ipt-ask voicefirst' }, speaker(play)),
         stage,
         h('div', { class: 'ipt-tiles n' + choices.length }, ...tiles),
         praise);
