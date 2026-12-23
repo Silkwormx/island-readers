@@ -12193,7 +12193,9 @@ const ASSETS = [
   "./img/comics/u141/p4.webp",
   "./img/comics/u141/p5.webp",
   "./img/comics/u141/p6.webp",
-  "./js/comic_u141.js"
+  "./js/comic_u141.js",
+  "./js/spellgames.js",
+  "./spellgames.css"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
