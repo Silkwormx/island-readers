@@ -1006,3 +1006,8 @@ html .u11trail .u11t-nav .ir-story-auto.is-on{
     font-size:.78rem;
   }
 }
+
+/* Phone unit pages: give the last lesson card breathing room above the Songs / Stories / Games bar when scrolled to the bottom. */
+@media (max-width:700px){
+  .unitlanding .ul-main{padding-bottom:calc(2.5rem + env(safe-area-inset-bottom, 0px))}
+}
