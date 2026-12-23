@@ -981,6 +981,7 @@ const ASSETS = [
   "./js/placement.js",
   "./audio/home_intro.mp3",
   "./audio/place_kid.mp3",
+  "./js/teachermode.js",
   "./js/screens.js",
   "./js/side-drop.js",
   "./js/skills.js",
@@ -11991,12 +11992,6 @@ const ASSETS = [
   "./img/comics/u141/p4.webp",
   "./img/comics/u141/p5.webp",
   "./img/comics/u141/p6.webp",
-  "./img/chants/gt/u223_2.webp",
-  "./img/chants/gt/u152_3.webp",
-  "./img/chants/gt/u61_1.webp",
-  "./img/chants/gt/u61_2.webp",
-  "./img/chants/gt/u61_3.webp",
-  "./img/chants/gt/u163_2.webp",
   "./audio/comics/u141/p1.mp3",
   "./audio/comics/u141/p2.mp3",
   "./audio/comics/u141/p3.mp3",
@@ -12008,6 +12003,12 @@ const ASSETS = [
   "./audio/comics/u141/w_claw.mp3",
   "./audio/comics/u141/w_haul.mp3",
   "./audio/comics/u141/w_paw.mp3",
+  "./img/chants/gt/u223_2.webp",
+  "./img/chants/gt/u152_3.webp",
+  "./img/chants/gt/u61_1.webp",
+  "./img/chants/gt/u61_2.webp",
+  "./img/chants/gt/u61_3.webp",
+  "./img/chants/gt/u163_2.webp",
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
