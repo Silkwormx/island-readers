@@ -1826,3 +1826,13 @@ body.teacher-mode .gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcar
 @media (min-width:900px){
 .u11trail[data-view="where"] .u11t-stage > .u11t-card.u11t-where > img.u11t-wherepic{ max-height:min(34dvh,16rem)!important; }
 }
+
+/* IR-140 v4: the pill now reads "Unit X · Lesson Y · <lesson sound> · Stop Z of N".
+   On phones it may wrap onto a second line instead of running past the pill edge. */
+@media (max-width:700px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ max-width:100%!important; flex-wrap:wrap; }
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark .gt-stoptext{ flex:0 1 auto!important; min-width:0; white-space:normal!important; overflow-wrap:break-word; }
+}
+@media (max-width:400px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ font-size:.74rem; padding:.24rem .5rem; }
+}

@@ -24,8 +24,8 @@ function loadCore() {
 test('Unit + Lesson labels appear on trail games', () => {
   const core = loadCore();
   const info = core.trailStopInfo('#/u2/u23/trail/5');
-  assert.equal(core.trailStopLabel({ unit: 2, lesson: 3, unitName: 'Blends', lessonName: 's-blends' }, info), 'Unit 2 · Blends · Stop 6 of 10');
-  assert.equal(core.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, info), 'Unit 1 · Short Vowels · Stop 6 of 10');
+  assert.equal(core.trailStopLabel({ unit: 2, lesson: 3, unitName: 'Blends', lessonName: 's-blends' }, info), 'Unit 2 · Lesson 3 · s-blends · Stop 6 of 10');
+  assert.equal(core.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, info), 'Unit 1 · Lesson 1 · Short Vowels · Stop 6 of 10');
   assert.equal(core.trailStopLabel({ unit: 6, unitName: 'Endings' }, core.trailStopInfo('#/u6/u63/trail/3')), 'Unit 6 · Endings · Stop 4 of 10');
 });
 
