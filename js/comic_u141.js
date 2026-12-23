@@ -201,11 +201,30 @@
       }
 
       if (n === 5) {
-        const startBtn = h('button', { class: 'mc-start', type: 'button' }, 'Start Mission!');
-        const again = h('button', { class: 'mc-again', type: 'button' }, 'Read Comic Again');
-        startBtn.addEventListener('click', start);
-        again.addEventListener('click', () => { Snd.stop(); panel = 0; show(); });
-        body.append(h('div', { class: 'mc-launch' }, again, startBtn));
+        /* v4: one bottom bar on Panel 6: < Back | Read Again | Start Mission! (no separate button row). */
+        const nav = screen && screen.querySelector('.u11t-nav');
+        if (nav) {
+          nav.classList.add('mc-nav6');
+          const rep = nav.querySelector('.ir-repeat');
+          if (rep) {
+            const again = rep.cloneNode(true); /* drop the shell's audio-repeat handler */
+            again.classList.add('mc-again6');
+            again.setAttribute('aria-label', 'Read Again');
+            const lab = [...again.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
+            if (lab) lab.textContent = 'Read Again'; else again.append('Read Again');
+            again.addEventListener('click', () => { Snd.stop(); panel = 0; show(); });
+            rep.replaceWith(again);
+          }
+          const f6 = nav.querySelector('.ir-forward');
+          if (f6) {
+            f6.classList.remove('mc-hide');
+            f6.classList.add('mc-start6');
+            f6.disabled = false;
+            f6.setAttribute('aria-label', 'Start Mission!');
+            [...f6.childNodes].forEach((c) => { if (c.nodeType === 3) c.textContent = ''; });
+            f6.prepend(document.createTextNode('Start Mission!'));
+          }
+        }
       }
 
       function chantPlay() {
@@ -223,8 +242,6 @@
       if (n === 2) setNext(allCharged());
       else if (n === 4) setNext(allRead());
       else setNext(true);
-      const f = fwd();
-      if (f && n === 5) f.classList.add('mc-hide');
 
       if (n === 3) setTimeout(() => { if (view.scr.ok()) chantPlay(); }, 50);
       else Snd.play(A + 'p' + (n + 1) + '.mp3');

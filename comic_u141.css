@@ -144,3 +144,32 @@
 @media (max-width:600px){
   .b1a{white-space:nowrap;max-width:none;font-size:.98rem}
 }
+/* v4: Panel 6 single bottom bar: < Back | Read Again | Start Mission! */
+.u11trail .u11t-nav.mc-nav6{gap:clamp(.5rem,1.6vw,1rem);padding:.3rem .5rem calc(.35rem + env(safe-area-inset-bottom,0px))}
+.u11trail .u11t-nav.mc-nav6 .ir-btn{height:clamp(44px,6vh,54px);min-height:44px;padding:.1rem 1.1rem;font-size:clamp(1rem,1.6vw,1.2rem);border-width:3px}
+.u11trail .u11t-nav.mc-nav6 .ir-btn .ico{width:1rem;height:1rem}
+.u11trail .u11t-nav.mc-nav6 .ir-forward.mc-start6{color:#fff;background:#e8823a;border-color:#fff;box-shadow:0 4px 0 #b85c1e,0 0 18px 3px rgba(255,196,60,.55);font-size:clamp(1.15rem,2vw,1.5rem);padding:.1rem 1.5rem;opacity:1}
+.u11trail .u11t-nav.mc-nav6 .ir-forward.mc-start6 .ico{display:none}
+@media (max-width:600px){
+  .u11trail .u11t-nav.mc-nav6{gap:.4rem;padding:.25rem .35rem calc(.3rem + env(safe-area-inset-bottom,0px))}
+  .u11trail .u11t-nav.mc-nav6 .ir-btn{height:46px;padding:.1rem .6rem;font-size:.95rem;border-width:2px}
+  .u11trail .u11t-nav.mc-nav6 .ir-forward.mc-start6{font-size:1.1rem;padding:.1rem .8rem}
+}
+@media (max-width:600px){
+  .u11trail .u11t-nav.mc-nav6{gap:.35rem;padding-left:.4rem;padding-right:.4rem}
+  .u11trail .u11t-nav.mc-nav6 .ir-btn{padding:.1rem .5rem;font-size:.9rem;min-width:0}
+  .u11trail .u11t-nav.mc-nav6 .ir-forward.mc-start6{font-size:1.02rem;padding:.1rem .7rem}
+}
+@media (max-width:480px){
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.ir-back,
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.ir-forward.mc-start6{min-width:0;width:auto;height:46px;min-height:46px;padding:.1rem .55rem;font-size:.95rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.ir-forward.mc-start6{padding:.1rem .8rem;font-size:1.05rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.mc-again6{height:46px;min-height:46px;padding:.1rem .6rem;font-size:.95rem}
+}
+@media (max-width:480px){
+  html .u11trail .u11t-nav.mc-nav6{gap:.3rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.ir-back{padding:.1rem .45rem;font-size:.9rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.mc-again6{padding:.1rem .5rem;font-size:.9rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn.ir-forward.mc-start6{padding:.1rem .65rem;font-size:1rem}
+  html .u11trail .u11t-nav.mc-nav6 .ir-btn .ico{width:.9rem;height:.9rem}
+}
