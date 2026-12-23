@@ -2342,7 +2342,7 @@ window.IR_GT_LINES = {
   'we will rebuild it said frill': 'audio/gt_we_will_rebuild_it_said_frill.mp3',
   'web': 'audio/gt_web.mp3',
   'what a blank age': 'audio/gt_what_a_blank_age.mp3',
-  'what a funny moment the crab danced on the pavement': 'audio/gt_what_a_funny_moment_the_crab_danced_on_the_pavement.mp3',
+  'what a funny moment zip danced on the pavement': 'audio/gt_what_a_funny_moment_zip_danced_on_the_pavement.mp3',
   'what a strange age': 'audio/gt_what_a_strange_age.mp3',
   'what did bo hand to zip and frill': 'audio/gt_what_did_bo_hand_to_zip_and_frill.mp3',
   'what did dad sit on': 'audio/gt_what_did_dad_sit_on.mp3',
