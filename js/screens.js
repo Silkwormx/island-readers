@@ -466,6 +466,7 @@
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
+      IR.teacherMode ? IR.teacherMode.settingsRow() : null,
       h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
       IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
@@ -2622,7 +2623,7 @@
         p('Word chains help readers notice how changing one sound changes a word and its spelling. Mnemonics provide memorable clues for recalling sounds, while colors help readers recognize and organize spelling patterns. Puzzles encourage them to apply what they know and work through words step by step. Rhyming stories provide repeated practice with each unit\u2019s sounds in a story that makes readers want to keep going.'),
         p('Visuals, short instructions and positive feedback keep practice manageable and help build confidence. These supports draw on approaches used with learners with dyslexia, ADHD and language-processing difficulties, but can benefit many different readers.')),
       sec('How to use it',
-        p('Island Readers is a phonics app that teaches reading skills directly and in order. Readers join Zip, a gecko inventor, and Frill, an axolotl, on an adventure across the islands. Each island has a bell, and readers ring it by learning that unit\u2019s sounds. It is made for older kids, so it looks like an adventure, not a baby book. English learners can use it too.'),
+        p('Island Readers is a phonics app that teaches reading skills directly and in order. Readers join Zip, a gecko inventor, and Frill, a nudibranch, on an adventure across the islands. Each island has a bell, and readers ring it by learning that unit\u2019s sounds. It is made for older kids, so it looks like an adventure, not a baby book. English learners can use it too.'),
         p('It is a web app that can be added to the home screen. It runs on the phones, tablets and Chromebooks families and schools already have, with no app store needed.'),
         ul('Plan about 20\u201330 minutes a session. Steps are short, and it is fine to take breaks.',
           'Each unit starts with a lesson: I do (Zip shows the skill), we do (you try it together), you do (you try it on your own).',
@@ -3469,6 +3470,20 @@
   }
   /* ---------- router ---------- */
   let lastRouted = '';
+  /* Opens the unit or Foundations team a placement result recommends. Shared by the student test, the grown-up island hop. */
+  function placementOpenStart(start) {
+      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
+      if (start.href) { location.hash = start.href; return; }
+      const n = start.unit;
+      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
+      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
+      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
+      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
+      if (n === 5) { location.hash = '#/u5'; return; }
+      if (n === 6) { location.hash = '#/u6'; return; }
+      location.hash = '#/home';
+      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
+  }
   function route() {
     const hash = location.hash || '#/home';
     if (document.body && document.body.classList) {
@@ -3483,7 +3498,10 @@
     modalRoot.innerHTML = '';
     app.innerHTML = ''; window.scrollTo(0, 0);
     let m;
-    if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
+    if (IR.soundBoardRoute && IR.soundBoardRoute(hash, app)) { /* IR-143 Island Sound Board / Sound Wall */ }
+    else if (IR.fadedTraceRoute && IR.fadedTraceRoute(hash, app)) { /* IR-143 Trace and Spell sound boxes */ }
+    else if (IR.sponsorRoute && IR.sponsorRoute(hash, app)) { /* IR-143 Sponsor Impact Summary */ }
+    else if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
     else if (IR.foundationRoute && IR.foundationRoute(hash, app)) { /* Foundation Skills */ }
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
     else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 and the Unit 5+ gem trails (js/gemtrail.js, data_u4.js, data_gt_u*.js) */ }
@@ -3517,19 +3535,9 @@
       location.hash = '#/home';
       setTimeout(() => toast(bell.name + ' is coming soon in the full app. Try Glued Sounds for now.'), 50);
     });
-    else if (hash.startsWith('#/placement')) IR.placement.render(app, (start) => {
-      if (start.team) { location.hash = '#/foundation/letters/g' + start.team; return; }
-      if (start.href) { location.hash = start.href; return; }
-      const n = start.unit;
-      if (n <= 3 && IR.u123Route) { location.hash = '#/u' + n; return; }
-      if (builtUnitHref(n)) { location.hash = builtUnitHref(n); return; }
-      if (n >= 7 && n <= 9 && IR.u789Route) { location.hash = '#/u' + n; return; }
-      if (n === 4) { location.hash = '#/home'; setTimeout(() => openIsland('i3'), 0); return; }
-      if (n === 5) { location.hash = '#/u5'; return; }
-      if (n === 6) { location.hash = '#/u6'; return; }
-      location.hash = '#/home';
-      setTimeout(() => toast('Unit ' + n + ' is coming soon. Your starting point is saved for this reader.'), 50);
-    });
+    else if (hash.startsWith('#/placement/grownup')) IR.placement.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement') && IR.placementStudent) IR.placementStudent.render(app, placementOpenStart);
+    else if (hash.startsWith('#/placement')) IR.placement.render(app, placementOpenStart);
     else if (hash.startsWith('#/library') && IR.u11Trail) IR.u11Trail.library(app, hash);
     else if (hash.startsWith('#/songs') && IR.songsScreen) IR.songsScreen(app, hash);
     else if (hash.startsWith('#/island3')) trailScreen();

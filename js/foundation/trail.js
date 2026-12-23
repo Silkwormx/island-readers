@@ -89,7 +89,6 @@
       } else {
         const intro = pg.intro ? funnyLine(m) : '';
         view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' + (intro ? ' ft-allit-first' : '') },
-          intro ? h('p', { class: 'ft-intro' }, intro) : null,
           h('div', { class: 'ft-allit-pic' },
             h('img', { class: 'ft-allit-img', src: pg.ln.img, alt: pg.ln.text }),
             h('span', { class: 'ft-chip', 'aria-hidden': 'true' }, m.big)),

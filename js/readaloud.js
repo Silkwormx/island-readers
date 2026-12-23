@@ -1,8 +1,8 @@
-/* IR-132: Kid Mode "Say It Out Loud!" read-aloud microphone check.
+/* IR-132: Student Mode "Say It Out Loud!" read-aloud microphone check.
    Free and private to the device: uses the browser's built-in speech recognition
    (SpeechRecognition / webkitSpeechRecognition) and a Web Audio chime. No paid APIs.
-   Appears in Kid Mode on Stop 1 example words and on the finish-bell words.
-   Setting: Settings > "Read-Aloud Mic Check (Kid Mode)". Default ON in Kid Mode, OFF in Teacher Mode. */
+   Appears in Student Mode on Stop 1 example words and on the finish-bell words.
+   Setting: Settings > "Read-Aloud Mic Check (Student Mode)". Default ON in Student Mode, OFF in Teacher Mode. */
 (function () {
   'use strict';
   const IR = window.IR;
@@ -10,11 +10,16 @@
   const h = IR.h;
 
   /* ---------- setting ---------- */
-  function kidMode() { return IR.MODE === 'student' || IR.MODE === 'kid'; }
+  function studentMode() {
+    if (IR.teacherMode && typeof IR.teacherMode.isOn === 'function') return !IR.teacherMode.isOn();
+    return IR.MODE !== 'teacher';
+  }
+  const kidMode = studentMode;
   function enabled() {
+    if (!studentMode()) return false;
     const s = (IR.S() && IR.S().settings) || {};
     if (typeof s.readAloudMic === 'boolean') return s.readAloudMic;
-    return kidMode();
+    return true;
   }
   function setEnabled(on) {
     const S = IR.S();
@@ -240,7 +245,7 @@
   function settingsToggle() {
     const on = enabled();
     const b = h('button', { class: 'gulink ra-setting' + (on ? ' is-on' : ''), type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false' },
-      h('span', null, 'Read-Aloud Mic Check (Kid Mode)'), h('span', { class: 'ra-switch', 'aria-hidden': 'true' }, on ? 'On' : 'Off'));
+      h('span', null, 'Read-Aloud Mic Check (Student Mode)'), h('span', { class: 'ra-switch', 'aria-hidden': 'true' }, on ? 'On' : 'Off'));
     b.addEventListener('click', () => {
       const next = !enabled();
       setEnabled(next);
@@ -267,5 +272,5 @@
     return back;
   }
 
-  IR.readAloud = { overlay, enabled, setEnabled, kidMode, matches, round, step, settingsToggle, chime, supported: () => !!SR() };
+  IR.readAloud = { overlay, enabled, setEnabled, studentMode, kidMode, matches, round, step, settingsToggle, chime, supported: () => !!SR() };
 })();
