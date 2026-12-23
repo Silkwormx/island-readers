@@ -3586,7 +3586,7 @@
           if (promptEl) promptEl.textContent = t.prompt;
           const choices = shuffle((t.choices || sayWords).slice());
           const row = IR.wordBoxes(choices, {
-            extra: 'gt-saywords',
+            extra: 'gt-saywords gt-trypick',
             node: (w) => wordNode(w, L),
             onTap: (w, b) => {
               if (!trying) return;
