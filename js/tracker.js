@@ -90,6 +90,7 @@
     return Object.keys(seen).length;
   }
   function logEvent(ev) {
+    if (IR.teacherMode && IR.teacherMode.isOn && IR.teacherMode.isOn()) return;
     try {
       const b = loadLog(); const kid = activeKid().id; const now = Date.now();
       const list = b.kids[kid] || (b.kids[kid] = []);
@@ -143,6 +144,7 @@
     });
   }
   function onAccWrite(after) {
+    if (IR.teacherMode && IR.teacherMode.isOn && IR.teacherMode.isOn()) return;
     /* Unit 1 short a stores first-try accuracy per stop; attach it to the matching recent stop event. */
     try {
       const b = loadLog(); const kid = activeKid().id; const list = b.kids[kid] || [];
