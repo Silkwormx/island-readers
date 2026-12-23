@@ -3497,6 +3497,8 @@
 
     meet(ctx) {
       const L = ctx.L;
+      /* IR-139 prototype: Unit 14 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/comic_u141.js). */
+      if (L.key === 'u141' && IR.u141Comic) { IR.u141Comic(ctx); return; }
       /* IR-142: Units 2 to 5 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/mission_comics.js). */
       if (IR.missionComics && IR.missionComics.has(L.key) && /^u[2-5]1$/.test(L.key)) { IR.missionComics.open(ctx, L.key); return; }
       const pack = chantPack(L);

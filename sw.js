@@ -12173,7 +12173,27 @@ const ASSETS = [
   "./placement-student.css",
   "./js/readaloud.js",
   "./readaloud.css",
-  "./js/tracker.js"
+  "./js/tracker.js",
+  "./audio/comics/u141/p1.mp3",
+  "./audio/comics/u141/p2.mp3",
+  "./audio/comics/u141/p3.mp3",
+  "./audio/comics/u141/p3_charged.mp3",
+  "./audio/comics/u141/p4.mp3",
+  "./audio/comics/u141/p5.mp3",
+  "./audio/comics/u141/p5_done.mp3",
+  "./audio/comics/u141/p6.mp3",
+  "./audio/comics/u141/w_claw.mp3",
+  "./audio/comics/u141/w_haul.mp3",
+  "./audio/comics/u141/w_paul.mp3",
+  "./audio/comics/u141/w_paw.mp3",
+  "./comic_u141.css",
+  "./img/comics/u141/p1.webp",
+  "./img/comics/u141/p2.webp",
+  "./img/comics/u141/p3.webp",
+  "./img/comics/u141/p4.webp",
+  "./img/comics/u141/p5.webp",
+  "./img/comics/u141/p6.webp",
+  "./js/comic_u141.js"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
