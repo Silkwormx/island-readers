@@ -205,7 +205,7 @@
         const again = h('button', { class: 'mc-again', type: 'button' }, 'Read Comic Again');
         startBtn.addEventListener('click', start);
         again.addEventListener('click', () => { Snd.stop(); panel = 0; show(); });
-        body.append(h('div', { class: 'mc-launch' }, startBtn, again));
+        body.append(h('div', { class: 'mc-launch' }, again, startBtn));
       }
 
       function chantPlay() {
