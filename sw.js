@@ -12172,7 +12172,8 @@ const ASSETS = [
   "./js/placement-student.js",
   "./placement-student.css",
   "./js/readaloud.js",
-  "./readaloud.css"
+  "./readaloud.css",
+  "./js/tracker.js"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);

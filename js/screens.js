@@ -456,6 +456,8 @@
   function settingsDropPanel(panel) {
     const kidsBtn = h('button', { class: 'gulink', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
+    const growthBtn = h('button', { class: 'gulink', type: 'button' }, 'Growth Report (teacher / parent)');
+    growthBtn.addEventListener('click', () => { closeHomeDrops(); location.hash = '#/tracker'; });
     const inst = h('button', { class: 'gulink', type: 'button' }, 'Install on this device');
     inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
     const reset = h('button', { class: 'gulink guwarn', type: 'button' }, "Reset this child's progress");
@@ -467,7 +469,7 @@
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
       IR.teacherMode ? IR.teacherMode.settingsRow() : null,
-      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
+      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, growthBtn, inst),
       IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
@@ -3271,6 +3273,7 @@
     app.append(h('div', { class: 'screen home simplepage trailpage' }, h('div', { class: 'mwrap trailwrap' },
       h('div', { class: 'gtop' }, pageNav('#/home')),
       h('h1', null, 'My Progress'),
+      IR.progressTabs ? IR.progressTabs('map') : null,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...TRAIL_MAP.marks.map(pin))),
       h('h2', null, 'Every bell'),
       h('ol', { class: 'traillist' }, ...TRAIL_MAP.marks.map(listItem)))));
@@ -3335,6 +3338,7 @@
       x,
       h('h2', null, 'My Progress'),
       h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
+      IR.progressTabs ? IR.progressTabs('map') : null,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
     const scrim = h('div', { class: 'scrim' }, box);
     scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
@@ -3519,6 +3523,7 @@
     else if (hash.startsWith('#/gems')) gemScreen();
     else if (hash.startsWith('#/about')) aboutScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
+    else if (hash.startsWith('#/tracker') && IR.tracker) IR.tracker.render(app);
     else if (hash.startsWith('#/find')) findScreen();
     else if ((m = /^#\/teachers\/slides\/(u101|u102|u111|u112|u121|u122|u123)$/.exec(hash))) slidesViewer(m[1]); /* Units 10 to 12 use the same player as every other deck (IR-81) */
     else if ((m = /^#\/teachers\/slides\/(u1\d\d|u2[0-2]\d)$/.exec(hash)) && IR.slides1012) IR.slides1012(m[1]);
