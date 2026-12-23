@@ -232,9 +232,45 @@
     app.append(h('div', { class: 'screen sb-screen ' + cls }, h('div', { class: 'sb-wrap' }, ...kids)));
   }
 
-  /* ======================= Teacher Mode: Blending Board ======================= */
+
+  /* Dec 23 2026: shrink the grapheme tiles just enough that every column fits in the space left on screen. */
+  function fitBoardTiles(cols) {
+    if (!cols || !cols.isConnected) return;
+    const tiles = Array.from(cols.querySelectorAll('.sb-tile'));
+    tiles.forEach((t) => { t.style.height = ''; t.style.fontSize = ''; t.style.minWidth = ''; });
+    const phone = window.innerWidth <= 760;
+    let hgt = phone ? 42 : 56;
+    const fits = () => Array.from(cols.querySelectorAll('.sb-col')).every((c) => {
+      const box = c.querySelector('.sb-tiles');
+      return !box || box.scrollHeight <= box.clientHeight + 1;
+    }) && cols.scrollHeight <= cols.clientHeight + 1;
+    let guard = 0;
+    while (!fits() && hgt > 18 && guard++ < 40) {
+      hgt -= 2;
+      tiles.forEach((t) => {
+        t.style.height = hgt + 'px';
+        t.style.fontSize = Math.max(15, Math.round(hgt * 0.56)) + 'px';
+        t.style.minWidth = Math.round(hgt * 0.92) + 'px';
+      });
+    }
+  }
+
+  /* Student Mode: the highest unit the child has started or finished sets the starting word level (at least Unit 1). */
+  function studentLevel() {
+    const st = unitState();
+    let top = 1;
+    for (let u = 2; u <= 15; u++) if (st[u] && (st[u].started || st[u].done)) top = u;
+    return top;
+  }
+  function learnedSound(u) {
+    const st = unitState();
+    return u <= 1 || !!(st[u] && (st[u].started || st[u].done));
+  }
+
+  /* ======================= Blending Board (Teacher Mode and Student Mode) ======================= */
   function blendingBoard() {
-    const state = { level: 5, b: null, v: null, e: null, silent: false, showE: false, lastWord: '' };
+    const student = !isTeacher();
+    const state = { level: student ? studentLevel() : 5, b: null, v: null, e: null, silent: false, showE: false, lastWord: '' };
     const stage = h('div', { class: 'sb-stage', 'aria-live': 'polite', 'aria-label': 'Word stage' });
     const note = h('p', { class: 'sb-note', 'aria-live': 'polite' }, 'Tap tiles to build a word.');
     const cols = h('div', { class: 'sb-cols' });
@@ -256,7 +292,8 @@
 
     function tile(item, col) {
       const on = state[col] === item.g;
-      const b = h('button', { class: 'sb-tile' + (on ? ' is-on' : ''), type: 'button', 'data-g': item.g, 'data-col': col,
+      const learned = student && learnedSound(item.u);
+      const b = h('button', { class: 'sb-tile' + (on ? ' is-on' : '') + (learned ? ' is-learned' : ''), 'data-learned': student ? (learned ? '1' : '0') : null, type: 'button', 'data-g': item.g, 'data-col': col,
         'aria-pressed': on ? 'true' : 'false', 'aria-label': item.g + ', as in ' + item.w }, item.g);
       b.addEventListener('click', () => {
         state[col] = on ? null : item.g;
@@ -282,6 +319,7 @@
         eb.addEventListener('click', () => { state.silent = !state.silent; drawCols(); drawStage(); });
         cols.append(h('section', { class: 'sb-col sb-col-e', 'aria-label': 'Silent e' }, h('h2', { class: 'sb-col-title' }, 'Silent e'), h('div', { class: 'sb-tiles' }, eb)));
       }
+      fitBoardTiles(cols);
     }
     function parts() {
       const p = [];
@@ -367,10 +405,10 @@
       h('button', { class: 'sb-btn', type: 'button', 'data-act': 'random', onclick: randomWord }, 'Random Real Word'),
       h('button', { class: 'sb-btn sb-clear', type: 'button', 'data-act': 'clear', onclick: clear }, 'Clear'));
 
-    page('sb-teacher',
+    page('sb-board ' + (student ? 'sb-student-board' : 'sb-teacher'),
       topBar('#/home', 'Home'),
       h('header', { class: 'sb-head' },
-        h('p', { class: 'sb-kicker' }, 'Teacher Mode'),
+        h('p', { class: 'sb-kicker' }, student ? 'Build, swap and blend words' : 'Teacher Mode'),
         h('h1', null, 'Island Blending Board'),
         h('img', { class: 'sb-mascot', src: 'img/zipA.webp', alt: '' })),
       h('div', { class: 'sb-tools' }, h('label', { class: 'sb-level-lab' }, h('span', null, 'Word level'), levelSel), eToggle),
@@ -379,6 +417,10 @@
       actions,
       cols);
     drawCols(); drawStage();
+    requestAnimationFrame(() => fitBoardTiles(cols));
+    const onResize = () => { if (cols.isConnected) fitBoardTiles(cols); else window.removeEventListener('resize', onResize); };
+    window.addEventListener('resize', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitBoardTiles(cols));
   }
 
   /* ======================= Student Mode: Island Sound Wall ======================= */
@@ -450,8 +492,9 @@
     cardMsg('Tap a glowing shell to hear its sound.');
   }
 
+  /* Dec 23 2026: Student Mode and Teacher Mode share the same Island Blending Board. */
   function render() {
-    if (isTeacher()) blendingBoard(); else soundWall();
+    blendingBoard();
   }
   function route(hash) {
     if (/^#\/soundboard\/?$/.test(hash)) { render(); return true; }
@@ -466,7 +509,7 @@
   }, true);
 
   /* ---------- entry points: Home Word Games menu and the Word Games page ---------- */
-  function entryLabel() { return isTeacher() ? 'Sound Board' : 'Sound Wall'; }
+  function entryLabel() { return 'Sound Board'; }
   function addMenuCard() {
     document.querySelectorAll('.sidecards.sidecards-units:not(.sbunits)').forEach((grid) => {
       const lab = entryLabel();
@@ -479,7 +522,7 @@
         grid.insertBefore(card, grid.firstChild);
       }
       card.querySelector('.sb-entry-name').textContent = lab;
-      card.querySelector('.sb-entry-sub').textContent = isTeacher() ? 'Live blending board' : 'Your island sounds';
+      card.querySelector('.sb-entry-sub').textContent = 'Build and blend words';
       card.setAttribute('aria-label', lab + '. Open the ' + lab + '.');
     });
   }
@@ -495,7 +538,7 @@
       host.insertBefore(card, host.firstChild);
     }
     card.querySelector('b').textContent = lab;
-    card.querySelector('.sb-entry-picktext span').textContent = isTeacher() ? 'Build and blend words live on the smart board' : 'Tap shells to hear the sounds you have learned';
+    card.querySelector('.sb-entry-picktext span').textContent = 'Build, swap and blend words on the island sand bar';
   }
   let queued = false;
   function scan() { queued = false; addMenuCard(); addPickerCard(); }

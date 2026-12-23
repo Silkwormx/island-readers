@@ -154,3 +154,90 @@
   .ft-ghost,.ft-letter{font-size:2.5rem}
   .ft-tile{min-width:3.5rem;height:3.7rem;font-size:1.9rem}
 }
+
+/* Dec 23 2026 v2: everything fits inside the viewport, with no bottom cutoff. */
+.sb-tile.is-learned{background:radial-gradient(90% 80% at 50% 25%,#FFF6DF 0%,#FFE3A0 70%,#FFD27A 100%);box-shadow:0 4px 0 #7A5428,0 0 0 3px rgba(232,163,58,.55)}
+.sb-tile.is-learned.is-on{background:#FFD978;border-color:#B8740A;box-shadow:0 4px 0 #B8740A,0 0 0 4px rgba(255,196,61,.45)}
+
+/* Blending Board: one screen, columns share the height that is left */
+.sb-board{overflow:hidden}
+.sb-board .sb-wrap{height:100%;padding:.5rem 1rem .7rem;gap:.45rem;overflow:hidden}
+.sb-board .sb-back{min-height:2.5rem}
+.sb-board .sb-head h1{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.sb-board .sb-mascot{height:3.8rem}
+.sb-board .sb-sandbar{min-height:6.2rem;padding:.5rem 1.4rem}
+.sb-board .sb-stage{min-height:4.8rem}
+.sb-board .sb-gbar{height:4.8rem;font-size:2.9rem}
+.sb-board .sb-btn{min-height:3rem}
+.sb-board .sb-cols{flex:1 1 auto;min-height:0;align-items:stretch;grid-auto-rows:minmax(0,1fr)}
+.sb-board .sb-col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sb-board .sb-col-title{margin:0 0 .35rem}
+.sb-board .sb-tiles{flex:1 1 auto;min-height:0;align-content:flex-start;gap:.4rem}
+
+/* Trace and Spell: compact vertical rhythm */
+.ft-screen .sb-wrap{padding:.5rem 1rem 1rem;gap:.45rem}
+.ft-screen .sb-head h1{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.ft-game .ft-picwrap{width:7.6rem;height:7.6rem}
+.ft-game .ft-prompt{flex-direction:row;gap:1rem}
+.ft-game .speaker{width:3.4rem;height:3.4rem;min-width:3.4rem}
+.ft-game .ft-box{height:4.6rem}
+.ft-game .ft-tile{height:3.9rem}
+
+/* Sponsor Impact: tighter padding */
+.sp-screen .sb-wrap{padding:.5rem 1rem 1rem;gap:.5rem}
+.sp-screen .sb-head h1{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.sp-group{padding:.45rem .8rem .6rem}
+.sp-group h2{margin:.05rem 0 .4rem}
+.sp-stat{padding:.45rem .5rem}
+.sp-stat-v{font-size:1.9rem}
+
+@media (max-width:760px){
+  .sb-board .sb-wrap{padding:.4rem .5rem .5rem;gap:.35rem}
+  .sb-board .sb-tools{gap:.4rem}
+  .sb-board .sb-head h1{font-size:1.6rem}
+  .sb-board .sb-sandbar{min-height:5rem;border-radius:2.2rem}
+  .sb-board .sb-stage{min-height:3.9rem}
+  .sb-board .sb-gbar{height:3.9rem;min-width:3.2rem;font-size:2.4rem}
+  .sb-board .sb-note{font-size:1rem;min-height:1.3em}
+  .sb-board .sb-btn{min-height:2.7rem;font-size:1rem;padding:.35rem .8rem}
+  .sb-board .sb-blend{font-size:1.1rem}
+  .sb-board .sb-cols,.sb-board .sb-cols.has-e{grid-template-columns:1.35fr 1fr 1.1fr;gap:.4rem}
+  .sb-board .sb-cols.has-e{grid-template-columns:1.3fr .9fr 1fr .5fr}
+  .sb-board .sb-col-wood:first-child{grid-column:auto}
+  .sb-board .sb-col{padding:.35rem .3rem .45rem;border-radius:1rem}
+  .sb-board .sb-col-title{font-size:.95rem;margin-bottom:.25rem}
+  .sb-board .sb-tiles{gap:.3rem}
+  .sb-board .sb-tile{min-width:2.5rem;height:2.6rem;font-size:1.45rem;padding:0 .3rem;border-radius:.6rem}
+  .ft-screen .sb-wrap{gap:.4rem;padding:.4rem .6rem .8rem}
+  .ft-game .ft-picwrap{width:6.6rem;height:6.6rem}
+  .ft-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .ft-level{padding:.5rem .4rem}
+}
+.sb-board .sb-tiles{overflow:hidden;align-content:center}
+.sb-board .sb-tile{transition:none}
+@media (max-width:760px){
+  .sb-board .sb-tools{flex-wrap:nowrap}
+  .sb-board .sb-level{max-width:52vw;font-size:.95rem;padding:.35rem .4rem}
+  .sb-board .sb-toggle{font-size:.95rem;padding:.35rem .6rem;min-height:2.4rem;white-space:nowrap}
+  .sb-board .sb-level-lab{font-size:.95rem;gap:.3rem}
+  .sp-stats{grid-template-columns:1fr 1fr;gap:.45rem}
+  .sp-screen .sb-wrap{gap:.35rem;padding:.4rem .6rem .4rem}
+  .sp-screen .sp-status{display:none}
+  .sp-screen .sp-status:not(:empty){display:block}
+  .sp-stat small{font-size:.75rem}
+  .sp-group h2{font-size:1.15rem}
+  .sp-stat{padding:.35rem .3rem}
+  .sp-stat-v{font-size:1.6rem}
+  .sp-stat-l{font-size:.95rem}
+  .sp-group{padding:.35rem .5rem .45rem}
+  .sp-privacy{font-size:.9rem}
+  .sp-cohort{font-size:1.05rem}
+}
+@media (max-width:760px){
+  .ft-pick .sb-wrap{gap:.35rem}
+  .ft-pick .sb-note{font-size:1rem}
+  .ft-levels{gap:.4rem}
+  .ft-level{padding:.3rem .4rem;min-height:0;box-shadow:0 3px 0 #EBD3A6}
+  .ft-level b{font-size:1.15rem}
+  .ft-level span{font-size:.85rem}
+}
