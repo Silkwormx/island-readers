@@ -762,6 +762,9 @@
     }
     return 'Unit ' + T.unit + ': ' + (T.name || '');
   }
+  function focusOnly(text) {
+    return String(text || '').replace(/^\s*(?:Unit\s+\d+|Foundations)\s*[:\u00b7\-]\s*/i, '').trim();
+  }
   function focusLesson(u) {
     const ls = lessonsIn(u);
     if (!ls.length) return null;
@@ -1300,7 +1303,9 @@
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
-    const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereLabel(T, L)), titleEl);
+    /* IR-140 v2: on trail activity screens the focus line shows only the sound focus, never "Unit X" again. */
+    const whereText = isMap ? whereLabel(T, L) : focusOnly(whereLabel(T, L));
+    const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereText), titleEl);
     if (isMap) {
       const lab = IR.backToLabel(T);
       const mapBack = h('button', {
@@ -3494,12 +3499,28 @@
       const L = ctx.L;
       /* IR-139 prototype: Unit 14 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/comic_u141.js). */
       if (L.key === 'u141' && IR.u141Comic) { IR.u141Comic(ctx); return; }
+      /* IR-142: Units 2 to 5 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/mission_comics.js). */
+      if (IR.missionComics && IR.missionComics.has(L.key) && /^u[2-5]1$/.test(L.key)) { IR.missionComics.open(ctx, L.key); return; }
       const pack = chantPack(L);
       const chant = pack.lines || [];
       const chantPics = pack.pics || null;
       let k = 0;
+      let raDone = false;
       function show() {
-        if (k >= L.meet.length + chant.length) { ctx.next(); return; }
+        if (k >= L.meet.length + chant.length) {
+          /* IR-132: Kid Mode read-aloud mic check on the Stop 1 example words. */
+          const raWords = readAloudWords(L);
+          if (!raDone && raWords.length && IR.readAloud && IR.readAloud.enabled()) {
+            raDone = true;
+            const view = shell(ctx.app, L, {
+              title: stopName(L, 0), view: 'readaloud', count: '',
+              onNext() { ctx.next(); }, onBack() { k = Math.max(0, L.meet.length + chant.length - 1); show(); }
+            });
+            IR.readAloud.step(view, raWords, () => ctx.next());
+            return;
+          }
+          ctx.next(); return;
+        }
         if (k >= L.meet.length) { showChant(k - L.meet.length); return; }
         const m = L.meet[k];
         const view = shell(ctx.app, L, {
@@ -3637,24 +3658,22 @@
           img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
         }
         const lineEl = h('p', { class: 'gt-chantline' });
-        const buttons = words.map((tok) => {
+        const buttons = words.map((tok, wi) => {
           const bare = tok.replace(/[^A-Za-z']/g, '');
           const btn = h('button', { class: 'gt-chantw', type: 'button', 'data-w': bare.toLowerCase() }, wordNode(tok, L, { sentence: true }));
           btn.addEventListener('click', () => { Snd.stop(); if (bare) sayText(bare); });
+          if (wi > 0) lineEl.append(' ');
           lineEl.append(btn);
           return btn;
         });
-        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
         view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') },
-          intro ? h('p', { class: 'ft-intro' }, intro) : null,
-          img, lineEl, turn));
+          img, lineEl));
         if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
         let readTok = 0;
         const play = () => {
           const mine = ++readTok;
           buttons.forEach((b) => b.classList.remove('is-on'));
           lineEl.classList.remove('is-read');
-          turn.textContent = '\u00a0';
           Snd.stop();
           let token = Snd.id;
           return (async () => {
@@ -3685,7 +3704,6 @@
             }
             if (mine !== readTok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
-            turn.textContent = 'Your turn. Read the line.';
             lineEl.classList.add('is-read');
             return true;
           })();
@@ -4473,6 +4491,19 @@
     });
     return out;
   }
+  /* IR-132: up to 4 Stop 1 example words (real words only) for the read-aloud check. */
+  function readAloudWords(L) {
+    const out = [], seen = {};
+    (L.meet || []).forEach((m) => {
+      ((m.sayWords && m.sayWords.length) ? m.sayWords : (m.chips || [])).concat(m.word || []).forEach((c) => {
+        const w = String(c || '').trim();
+        if (!/^[A-Za-z]+$/.test(w) || seen[w.toLowerCase()]) return;
+        seen[w.toLowerCase()] = 1;
+        out.push(w);
+      });
+    });
+    return out.slice(0, 4);
+  }
   function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
   function celebrate(app, L, si, xo, goBack) {
@@ -4554,6 +4585,17 @@
       const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
       b.addEventListener('click', () => {
+        /* IR-132: in Kid Mode the child reads the bell word out loud first; the mic check chimes, then the bell rings. */
+        if (IR.readAloud && IR.readAloud.enabled() && !b.classList.contains('is-checked') && !b.dataset.raOk && !b.dataset.raOpen) {
+          b.dataset.raOpen = '1';
+          IR.readAloud.overlay(w, () => {
+            delete b.dataset.raOpen;
+            if (!view.scr.ok()) return;
+            b.dataset.raOk = '1';
+            b.click();
+          });
+          return;
+        }
         b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
         if (!reduced()) sparkle(b, 6);
         Snd.play(ringSfx(T)).then(() => sayText(w));
