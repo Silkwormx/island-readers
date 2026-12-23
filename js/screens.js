@@ -3483,7 +3483,10 @@
     modalRoot.innerHTML = '';
     app.innerHTML = ''; window.scrollTo(0, 0);
     let m;
-    if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
+    if (IR.soundBoardRoute && IR.soundBoardRoute(hash, app)) { /* IR-143 Island Sound Board / Sound Wall */ }
+    else if (IR.fadedTraceRoute && IR.fadedTraceRoute(hash, app)) { /* IR-143 Trace and Spell sound boxes */ }
+    else if (IR.sponsorRoute && IR.sponsorRoute(hash, app)) { /* IR-143 Sponsor Impact Summary */ }
+    else if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
     else if (IR.foundationRoute && IR.foundationRoute(hash, app)) { /* Foundation Skills */ }
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
     else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 and the Unit 5+ gem trails (js/gemtrail.js, data_u4.js, data_gt_u*.js) */ }

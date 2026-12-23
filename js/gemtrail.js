@@ -762,6 +762,9 @@
     }
     return 'Unit ' + T.unit + ': ' + (T.name || '');
   }
+  function focusOnly(text) {
+    return String(text || '').replace(/^\s*(?:Unit\s+\d+|Foundations)\s*[:\u00b7\-]\s*/i, '').trim();
+  }
   function focusLesson(u) {
     const ls = lessonsIn(u);
     if (!ls.length) return null;
@@ -1300,7 +1303,9 @@
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
-    const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereLabel(T, L)), titleEl);
+    /* IR-140 v2: on trail activity screens the focus line shows only the sound focus, never "Unit X" again. */
+    const whereText = isMap ? whereLabel(T, L) : focusOnly(whereLabel(T, L));
+    const top = h('div', { class: 'u11t-top' }, h('p', { class: 'gt-where' }, whereText), titleEl);
     if (isMap) {
       const lab = IR.backToLabel(T);
       const mapBack = h('button', {
