@@ -496,7 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
-    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels', lessonName: 'Short a' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const onStop = o.view !== 'map' && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1)));
@@ -649,6 +649,7 @@
   }
 
   function map(app) {
+    comicDone = false; /* IR-142: Stop 1 shows the Mission Comic again next time it opens from the trail. */
     /* The gem trail engine draws the Unit 1 map now (sidebar, bronze gong, walk and gem animations). */
     if (IR.gemTrail && IR.gemTrail.mapExt) { IR.gemTrail.mapExt(app, 'u11'); return; }
     const st = load();
@@ -722,6 +723,7 @@
     view.setReplay(() => sayText('Tap the next stop on the trail.'));
   }
 
+  let comicDone = false;
   function runStop(app, si, beat, startStep, warmed, stats) {
     const stop = STOPS[si];
     if (!stop) { map(app); return; }
@@ -733,6 +735,17 @@
     }
     if (beat >= stop.beats.length) { finishStop(app, si, stats); return; }
     const kind = stop.beats[beat];
+    /* IR-142: Unit 1 Lesson 1 Stop 1 opens with the Frill and Zip Mission Comic, then the song and the rest of the stop. */
+    if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.missionComics && IR.missionComics.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
+      IR.missionComics.open({
+        app: app,
+        L: { key: 'u11', unit: 1, n: '1.1', name: 'Short a' },
+        next() { comicDone = true; runStop(app, 0, 0, startStep, warmed, stats); },
+        prev() { map(app); }
+      }, 'u11');
+      return;
+    }
+    if (si === 0) comicDone = true;
     const ctx = {
       app: app,
       stop: stop,

@@ -466,6 +466,7 @@
     const chestChecks = IR.chest && IR.chest.checklist ? IR.chest.checklist() : null;
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
+      IR.teacherMode ? IR.teacherMode.settingsRow() : null,
       h('div', { class: 'gulinks homedrop-links' }, kidsBtn, inst),
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
@@ -2621,7 +2622,7 @@
         p('Word chains help readers notice how changing one sound changes a word and its spelling. Mnemonics provide memorable clues for recalling sounds, while colors help readers recognize and organize spelling patterns. Puzzles encourage them to apply what they know and work through words step by step. Rhyming stories provide repeated practice with each unit\u2019s sounds in a story that makes readers want to keep going.'),
         p('Visuals, short instructions and positive feedback keep practice manageable and help build confidence. These supports draw on approaches used with learners with dyslexia, ADHD and language-processing difficulties, but can benefit many different readers.')),
       sec('How to use it',
-        p('Island Readers is a phonics app that teaches reading skills directly and in order. Readers join Zip, a gecko inventor, and Frill, an axolotl, on an adventure across the islands. Each island has a bell, and readers ring it by learning that unit\u2019s sounds. It is made for older kids, so it looks like an adventure, not a baby book. English learners can use it too.'),
+        p('Island Readers is a phonics app that teaches reading skills directly and in order. Readers join Zip, a gecko inventor, and Frill, a nudibranch, on an adventure across the islands. Each island has a bell, and readers ring it by learning that unit\u2019s sounds. It is made for older kids, so it looks like an adventure, not a baby book. English learners can use it too.'),
         p('It is a web app that can be added to the home screen. It runs on the phones, tablets and Chromebooks families and schools already have, with no app store needed.'),
         ul('Plan about 20\u201330 minutes a session. Steps are short, and it is fine to take breaks.',
           'Each unit starts with a lesson: I do (Zip shows the skill), we do (you try it together), you do (you try it on your own).',
@@ -3482,7 +3483,10 @@
     modalRoot.innerHTML = '';
     app.innerHTML = ''; window.scrollTo(0, 0);
     let m;
-    if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
+    if (IR.soundBoardRoute && IR.soundBoardRoute(hash, app)) { /* IR-143 Island Sound Board / Sound Wall */ }
+    else if (IR.fadedTraceRoute && IR.fadedTraceRoute(hash, app)) { /* IR-143 Trace and Spell sound boxes */ }
+    else if (IR.sponsorRoute && IR.sponsorRoute(hash, app)) { /* IR-143 Sponsor Impact Summary */ }
+    else if (IR.spellRoute && IR.spellRoute(hash, app)) { /* spelling for every lesson */ }
     else if (IR.foundationRoute && IR.foundationRoute(hash, app)) { /* Foundation Skills */ }
     else if (IR.nkRoute && IR.nkRoute(hash, app)) { /* nk unit + Island Review (js/nk.js) */ }
     else if (IR.gemTrail && IR.gemTrail.route4 && IR.gemTrail.route4(hash, app)) { /* Unit 4 and the Unit 5+ gem trails (js/gemtrail.js, data_u4.js, data_gt_u*.js) */ }

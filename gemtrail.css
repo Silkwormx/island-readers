@@ -1795,3 +1795,59 @@ body.calm .gt-end.is-open::before{animation:none!important}
 .unitside-body .fg-team[open] .fg-teamhead{border-bottom:2px solid #E2CFA6}
 .unitside-body .fg-team .sidecards{padding:.4rem}
 .unitside-body .fg-team .sidecard{background:#FFFDF8}
+
+/* IR-140: picture-and-choice trail stops use one centered top-to-bottom layout on every screen size.
+   The IR-91 wide-screen rule put the picture beside the words and choices on screens 900px and wider.
+   Keep the picture centered on top and the choice row centered directly underneath, like phones and tablets. */
+@media (min-width:900px){
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant){
+  display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important;
+  width:min(100%,56rem)!important; gap:.55rem;
+}
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > img{
+  grid-column:auto; grid-row:auto; align-self:center; justify-self:center; flex:0 1 auto!important;
+  width:auto!important; height:auto!important; max-width:min(100%,30rem)!important; max-height:min(36dvh,17rem)!important;
+  min-height:0!important; object-fit:contain!important;
+}
+:is(.gtrail,.u11trail):is([data-view="picsent"],[data-view="fcase"],[data-view="pa-yesno"],[data-view="fsort"],[data-view="buildword"],[data-view="where"]) .u11t-stage > .u11t-card:has(> img):not(:has(> img ~ img)):not(.ft-chaincard):not(.gt-chaincard):not(.gt-chant) > :not(img){
+  grid-column:auto; grid-row:auto; align-self:center; max-width:100%;
+}
+:is(.gtrail,.u11trail)[data-view="picsent"] .u11t-card.u11t-picsent .u11t-choices{ width:min(100%,48rem); }
+}
+
+/* IR-140 v3: the sound focus now lives inside the top stop pill, so the separate focus line
+   above the activity title stays hidden on trail activity screens. Only the clean title shows. */
+:is(.gtrail,.u11trail):has(.u11t-bar .gt-stopmark):not([data-view="map"]) .u11t-top .gt-where{ display:none!important; }
+/* IR-140: First letter sort, stacked on wide screens. Keep the letter bins full height (teacher number badges too)
+   and let the picture give up height first. */
+@media (min-width:900px){
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard > img.ft-sortpic{ max-height:min(24dvh,11.5rem)!important; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard{ gap:.4rem; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins{ flex:0 0 auto!important; overflow:visible!important; }
+.gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins > .gt-bin{ min-height:4.6rem!important; }
+body.teacher-mode .gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcard .ft-bins > .gt-bin{ min-height:6.2rem!important; }
+}
+/* IR-140: Where is the sound? (Unit 1.1) stacked: picture on top, word, speaker, question, then Beginning / Middle / End. */
+@media (min-width:900px){
+.u11trail[data-view="where"] .u11t-stage > .u11t-card.u11t-where > img.u11t-wherepic{ max-height:min(34dvh,16rem)!important; }
+}
+
+/* IR-140 v4: the pill now reads "Unit X · Lesson Y · <lesson sound> · Stop Z of N".
+   On phones it may wrap onto a second line instead of running past the pill edge. */
+@media (max-width:700px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ max-width:100%!important; flex-wrap:wrap; }
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark .gt-stoptext{ flex:0 1 auto!important; min-width:0; white-space:normal!important; overflow-wrap:break-word; }
+}
+@media (max-width:400px){
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ font-size:.74rem; padding:.24rem .5rem; }
+
+/* Stop 1 chant -ment highlight: Andika's glyph box is much taller than the 1.2 line height, so the inline
+   highlight spilled into the line above. Paint it on a shorter band behind the letters instead. */
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk{
+  background:none;box-shadow:none;position:relative;isolation:isolate;display:inline-block
+}
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-.06em;right:-.06em;top:50%;height:1.3em;transform:translateY(-42%);
+  background:#FFE08A;border:2px solid #F28C00;border-radius:.15rem;box-sizing:border-box
+}
