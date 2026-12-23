@@ -11,7 +11,18 @@
   const AW = 'audio/snd/aw.mp3';
   const SFX = (IR.A && IR.A.sfx) || {};
   const TILES = ['aw', 'au', 'augh'];
-  const WORDS = ['paw', 'claw', 'haul'];
+  const WORDS = ['paw', 'claw', 'haul', 'Paul'];
+  /* Panel 3 visual position demo: each tile lights its column, and the spelling pops into its spot in each word. */
+  const POS = [
+    { tile: 'aw', label: 'End', words: [['p', 'aw', ''], ['cl', 'aw', ''], ['cr', 'aw', 'l']] },
+    { tile: 'au', label: 'Middle', words: [['h', 'au', 'l'], ['P', 'au', 'l']] },
+    { tile: 'augh', label: 'Special', words: [['c', 'augh', 't'], ['t', 'augh', 't']] }
+  ];
+  function teamWord(w) {
+    const i = w.toLowerCase().indexOf('a');
+    const len = w.toLowerCase().slice(i, i + 4) === 'augh' ? 4 : 2;
+    return [w.slice(0, i), w.slice(i, i + len), w.slice(i + len)];
+  }
   const CHANT = 'A bear with a big paw saw a crab with a claw!';
 
   function progKey(L) { return 'ir_gt_' + L.key + '_prog'; }
@@ -96,6 +107,7 @@
             sparkle(tile, 8);
             Snd.stop();
             Snd.seq([AW, SFX.tap].filter(Boolean), 60);
+            row.dispatchEvent(new CustomEvent('mc-lit', { detail: t }));
             if (allCharged()) {
               row.classList.add('is-charged');
               sparkle(row, 14);
@@ -106,9 +118,30 @@
           row.append(tile);
         });
         art.append(row);
-        body.append(h('p', { class: 'mc-rule' },
-          h('span', { class: 'mc-team' }, 'aw'), ' ', h('span', { class: 'mc-team' }, 'au'), ' ', h('span', { class: 'mc-team' }, 'augh'),
-          h('span', { class: 'mc-arrow', 'aria-hidden': 'true' }, ' = '), h('span', { class: 'mc-sound' }, '/aw/')));
+        const pos = h('div', { class: 'mc-pos', role: 'group', 'aria-label': 'Where each spelling sits' });
+        const cols = {};
+        POS.forEach((g) => {
+          const col = h('div', { class: 'mc-poscol is-' + g.tile + (charged[g.tile] ? ' is-on' : ''), 'data-tile': g.tile });
+          col.append(h('div', { class: 'mc-poslabel' }, h('span', { class: 'mc-team' }, g.tile), h('span', { class: 'mc-poswhere' }, g.label)));
+          const wl = h('div', { class: 'mc-poswords' });
+          g.words.forEach(([a, t, z]) => {
+            /* z after aw (crawl, lawn): the l or n pops in and glows right after aw, showing "or before l or n". */
+            const tail = z && g.tile === 'aw' ? h('span', { class: 'mc-postail' }, z) : z;
+            wl.append(h('span', { class: 'mc-posword' }, a, h('span', { class: 'mc-team mc-posslot' }, t), tail));
+          });
+          col.append(wl);
+          cols[g.tile] = col;
+          pos.append(col);
+        });
+        body.append(pos);
+        row.addEventListener('mc-lit', (e) => {
+          const col = cols[e.detail];
+          if (!col) return;
+          col.classList.remove('is-on');
+          void col.offsetWidth;
+          col.classList.add('is-on', 'is-anim');
+          setTimeout(() => col.classList.remove('is-anim'), 2200);
+        });
       }
 
       if (n === 3) {
@@ -125,6 +158,7 @@
             chantSpans.push(sp);
           } else sp.append(tok);
           line.append(sp);
+          if (clean === 'saw') line.append(h('br', { class: 'mc-chantbr' }));
         });
         body.append(line);
         const chantBtn = h('button', { class: 'mc-chantbtn', type: 'button' }, h('span', { html: speakerIcon, class: 'mc-chantico' }), 'Chant!');
@@ -133,18 +167,19 @@
       }
 
       if (n === 4) {
-        const row = h('div', { class: 'mc-words', role: 'group', 'aria-label': 'Try it words' });
-        WORDS.forEach((w) => {
+        const row = h('div', { class: 'mc-groups', role: 'group', 'aria-label': 'Try it words' });
+        const mk = (w) => {
+          const [a, t, z] = teamWord(w);
           const b = h('button', { class: 'mc-word' + (read[w] ? ' is-read' : ''), type: 'button' },
             h('span', { class: 'mc-star', 'aria-hidden': 'true' }, '\u2605'),
-            h('span', { class: 'mc-wtext' }, w.slice(0, w.indexOf('a')), h('span', { class: 'mc-team' }, w.indexOf('au') === w.indexOf('a') ? 'au' : 'aw'), w.slice(w.indexOf('a') + 2)));
+            h('span', { class: 'mc-wtext' }, a, h('span', { class: 'mc-team' }, t), z));
           b.addEventListener('click', async () => {
             read[w] = 1;
             b.classList.add('is-read', 'is-pop');
             setTimeout(() => b.classList.remove('is-pop'), 500);
             sparkle(b, 6);
             Snd.stop();
-            await Snd.seq([A + 'w_' + w + '.mp3', SFX.tap].filter(Boolean), 80);
+            await Snd.seq([A + 'w_' + w.toLowerCase() + '.mp3', SFX.tap].filter(Boolean), 80);
             if (allRead() && !unlockedSaid) {
               unlockedSaid = true;
               setNext(true);
@@ -152,9 +187,17 @@
               if (view.scr.ok()) playSeq([SFX.done, A + 'p5_done.mp3'].filter(Boolean));
             } else if (allRead()) setNext(true);
           });
-          row.append(b);
+          return b;
+        };
+        [['aw', 'End', ['paw', 'claw']], ['au', 'Middle', ['haul', 'Paul']]].forEach(([t, label, ws]) => {
+          const g = h('div', { class: 'mc-group is-' + t });
+          g.append(h('div', { class: 'mc-glabel' }, h('span', { class: 'mc-team' }, t), h('span', { class: 'mc-gwhere' }, label)));
+          const wr = h('div', { class: 'mc-gwords' });
+          ws.forEach((w) => wr.append(mk(w)));
+          g.append(wr);
+          row.append(g);
         });
-        art.append(row);
+        body.append(row);
       }
 
       if (n === 5) {
@@ -198,7 +241,7 @@
   }
 
   const ALT = [
-    'A crab with a big claw holds up the shiny bell key it swiped. Frill gasps and Zip gasps.',
+    'A crab with a big claw holds up the shiny bell key it swiped. Frill and Zip look shocked.',
     'Zip dances and offers the crab a tiny twig. The crab holds the key and is not impressed. Frill facepalms.',
     'Frill and Zip watch a golden swirl of sparkles.',
     'A bear shows its big paw and a crab shows its claw, while Frill and Zip laugh.',
@@ -206,12 +249,12 @@
     'Frill and Zip celebrate with golden sparkles as the crab drops the bell key near the trail bell.'
   ];
   const BUBBLES = [
-    [['My bell key!', 'frill', 'b1a'], ['Gasp!', 'zip', 'b1b']],
-    [['A twig? Pfft!', 'crab', 'b2a'], ['We need the /aw/ power!', 'frill', 'b2b']],
+    [["Hey! That's the bell key!", 'frill', 'b1a'], ['Not again.', 'zip', 'b1b']],
+    [['A twig? Pfft.', 'crab', 'b2a'], ['Okay, new plan.', 'zip', 'b2b']],
     [],
     [],
     [['Tap and read!', 'zip', 'b5a']],
-    [['You unlocked the /aw/ power!', 'frill', 'b6a']]
+    [["Key's back. Let's go!", 'frill', 'b6a']]
   ];
 
   IR.u141Comic = comic;
