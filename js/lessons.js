@@ -25,7 +25,7 @@
       const bubble = h('div', { class: 'bubble' });
       const visual = h('div', { class: 'visual' });
       const zip = h('img', { class: 'char zip', src: 'img/zipA.webp', alt: 'Zip the gecko inventor' });
-      const frill = h('img', { class: 'char frill', src: 'img/frillC.webp', alt: 'Frill the axolotl' });
+      const frill = h('img', { class: 'char frill', src: 'img/frillC.webp', alt: 'Frill the nudibranch' });
       const nextBtn = h('button', { class: 'btn big next', type: 'button' }, 'Next', icon('next'));
       const backBtn = h('button', { class: 'btn big back', type: 'button', onclick: () => ctx.goBack() }, icon('back'), 'Back');   /* left of Next; step 1 -> the trail */
       ctx.showNav(false); ctx.setBack(() => { if (i > 0) { i--; show(); return true; } return false; });

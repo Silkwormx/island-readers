@@ -981,6 +981,7 @@ const ASSETS = [
   "./js/placement.js",
   "./audio/home_intro.mp3",
   "./audio/place_kid.mp3",
+  "./js/teachermode.js",
   "./js/screens.js",
   "./js/side-drop.js",
   "./js/skills.js",
