@@ -93,8 +93,9 @@
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'linechant'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
-    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
-    { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
+    /* IR-135: Build a word plays Tide Pool Spell-Up then Reef Spelling Path; Pack the satchel ends with Frill's Lantern Chain. Stop ids stay, so saved gems keep their stops. */
+    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword', 'reef'] },
+    { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
     { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
@@ -496,7 +497,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
-    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels', lessonName: 'Short a' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const onStop = o.view !== 'map' && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1)));
@@ -649,6 +650,7 @@
   }
 
   function map(app) {
+    comicDone = false; /* IR-142: Stop 1 shows the Mission Comic again next time it opens from the trail. */
     /* The gem trail engine draws the Unit 1 map now (sidebar, bronze gong, walk and gem animations). */
     if (IR.gemTrail && IR.gemTrail.mapExt) { IR.gemTrail.mapExt(app, 'u11'); return; }
     const st = load();
@@ -722,6 +724,7 @@
     view.setReplay(() => sayText('Tap the next stop on the trail.'));
   }
 
+  let comicDone = false;
   function runStop(app, si, beat, startStep, warmed, stats) {
     const stop = STOPS[si];
     if (!stop) { map(app); return; }
@@ -733,6 +736,17 @@
     }
     if (beat >= stop.beats.length) { finishStop(app, si, stats); return; }
     const kind = stop.beats[beat];
+    /* IR-142: Unit 1 Lesson 1 Stop 1 opens with the Frill and Zip Mission Comic, then the song and the rest of the stop. */
+    if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.missionComics && IR.missionComics.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
+      IR.missionComics.open({
+        app: app,
+        L: { key: 'u11', unit: 1, n: '1.1', name: 'Short a' },
+        next() { comicDone = true; runStop(app, 0, 0, startStep, warmed, stats); },
+        prev() { map(app); }
+      }, 'u11');
+      return;
+    }
+    if (si === 0) comicDone = true;
     const ctx = {
       app: app,
       stop: stop,
@@ -1513,6 +1527,16 @@
     },
     drag(ctx) { dragGame(ctx); },
     satchel(ctx) { buildGame(ctx, BUILDS.satchel); },
+    reef(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (!IR.spellGames || !L) { ctx.next(); return; }
+      IR.spellGames.reefPath({ app: ctx.app, L: L, next: () => ctx.next(), prev: () => ctx.prev() }, () => ctx.next());
+    },
+    lanterns(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (!IR.spellGames || !L) { ctx.next(); return; }
+      IR.spellGames.lanternChain({ app: ctx.app, L: L, next: () => ctx.next(), prev: () => ctx.prev() });
+    },
     sort(ctx) {
       /* Sort by the word ending: -at like mat, or -an like fan. Read the word, tap its basket. */
       const bins = [
@@ -1549,6 +1573,8 @@
       });
     },
     buildword(ctx) {
+      const LW = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (IR.spellGames && LW) { IR.spellGames.tidePool({ app: ctx.app, L: LW, next: () => ctx.next(), prev: () => ctx.prev() }, () => ctx.next()); return; }
       const words = [
         { w: 'mat', pic: 'mat' }, { w: 'sat', pic: 'samsat' }, { w: 'map', pic: 'map' },
         { w: 'pan', pic: 'pan' }, { w: 'tap', pic: 'sampan' }, { w: 'man', pic: 'man' }
@@ -1642,8 +1668,21 @@
       if (!lines.length) { ctx.next(); return; }
       let i = 0;
       const hearts = { i: 1, a: 1 };
+      let raDone = false;
       function show() {
-        if (i >= lines.length) { ctx.next(); return; }
+        if (i >= lines.length) {
+          /* IR-132: Kid Mode read-aloud mic check on the Lesson 1.1 short a words. */
+          if (!raDone && IR.readAloud && IR.readAloud.enabled()) {
+            raDone = true;
+            const view = shell(ctx.app, {
+              title: 'Find the sound', gemChant: true, count: '',
+              onNext() { ctx.next(); }, onBack() { i = Math.max(0, lines.length - 1); show(); }
+            });
+            IR.readAloud.step(view, ['mat', 'map', 'man', 'pan'], () => ctx.next());
+            return;
+          }
+          ctx.next(); return;
+        }
         const line = lines[i];
         const view = shell(ctx.app, {
           title: 'Find the sound', gemChant: true, count: (i + 1) + ' of ' + lines.length,
@@ -1652,14 +1691,13 @@
         });
         const intro = (i === 0) ? ((pack && pack.intro) || "Let's do some rhymes that use the sound!") : '';
         const bits = [];
-        if (intro) bits.push(h('p', { class: 'ft-intro' }, intro));
         if (pics[i]) {
           const img = h('img', { class: 'gt-chantpic', src: pics[i], alt: line });
           img.addEventListener('error', () => { img.hidden = true; });
           bits.push(img);
         }
         const lineEl = h('p', { class: 'gt-chantline' });
-        const buttons = String(line).split(/\s+/).filter(Boolean).map((tok) => {
+        const buttons = String(line).split(/\s+/).filter(Boolean).map((tok, wi) => {
           const bare = tok.replace(/[^A-Za-z']/g, '');
           const low = bare.toLowerCase();
           let node;
@@ -1675,18 +1713,17 @@
           }
           const btn = h('button', { class: 'gt-chantw', type: 'button' }, node);
           btn.addEventListener('click', () => { Snd.stop(); if (low) Snd.play(W(low)); });
+          if (wi > 0) lineEl.append(' ');
           lineEl.append(btn);
           return btn;
         });
-        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
-        bits.push(lineEl, turn);
+        bits.push(lineEl);
         view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') }, ...bits));
         let tok = 0;
         const play = () => {
           const mine = ++tok;
           buttons.forEach((b) => b.classList.remove('is-on'));
           lineEl.classList.remove('is-read');
-          turn.textContent = '\u00a0';
           Snd.stop();
           const gtKey = (t) => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
           return (async () => {
@@ -1711,7 +1748,6 @@
             }
             if (mine !== tok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
-            turn.textContent = 'Your turn. Read the line.';
             lineEl.classList.add('is-read');
             return true;
           })();
