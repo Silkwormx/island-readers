@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261223bellclappers';
+const CACHE = 'ir-20261223u14comic';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -4663,6 +4663,7 @@ const ASSETS = [
   "./u11trail.css",
   "./gemtrail.css",
   "./js/gemtrail.js",
+  "./js/comic_u141.js",
   "./js/slidepdfs.js",
   "./audio/gt_a_blank_is_on_the_grill.mp3",
   "./audio/gt_a_blank_sat_on_the_rug.mp3",
@@ -10633,6 +10634,7 @@ const ASSETS = [
   "./data_gt_u0.js",
   "./foundationtrail.css",
   "./songs.css",
+  "./comic_u141.css",
   "./hometiles.css",
   "./js/songs.js",
   "./img/f0-bell.webp",
@@ -11983,12 +11985,29 @@ const ASSETS = [
   "./img/u16pics/eight_reindeer_sleigh.webp",
   "./img/chants/gt/u53_3.webp",
   "./img/chants/gt/u141_3.webp",
+  "./img/comics/u141/p1.webp",
+  "./img/comics/u141/p2.webp",
+  "./img/comics/u141/p3.webp",
+  "./img/comics/u141/p4.webp",
+  "./img/comics/u141/p5.webp",
+  "./img/comics/u141/p6.webp",
   "./img/chants/gt/u223_2.webp",
   "./img/chants/gt/u152_3.webp",
   "./img/chants/gt/u61_1.webp",
   "./img/chants/gt/u61_2.webp",
   "./img/chants/gt/u61_3.webp",
   "./img/chants/gt/u163_2.webp",
+  "./audio/comics/u141/p1.mp3",
+  "./audio/comics/u141/p2.mp3",
+  "./audio/comics/u141/p3.mp3",
+  "./audio/comics/u141/p3_charged.mp3",
+  "./audio/comics/u141/p4.mp3",
+  "./audio/comics/u141/p5.mp3",
+  "./audio/comics/u141/p5_done.mp3",
+  "./audio/comics/u141/p6.mp3",
+  "./audio/comics/u141/w_claw.mp3",
+  "./audio/comics/u141/w_haul.mp3",
+  "./audio/comics/u141/w_paw.mp3",
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
