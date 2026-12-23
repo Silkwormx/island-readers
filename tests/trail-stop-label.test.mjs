@@ -56,7 +56,7 @@ test('cache bumped for the trail stop label', () => {
 test('the stop pill names the unit and the stop', () => {
   const info = loadInfo();
   const label = ctxLabel();
-  assert.equal(label({ unit: 6, unitName: 'Endings' }, info('#/u6/u63/trail/3')), 'Unit 6: Endings, Stop 4 of 10');
+  assert.equal(label({ unit: 6, unitName: 'Endings' }, info('#/u6/u63/trail/3')), 'Unit 6 · Endings · Stop 4 of 10');
   assert.equal(label({ unit: 0, lessonName: 'Team 3: o d c u' }, info('#/u0/u03/trail/2')), 'Foundations: Team o d c u, Stop 3 of 10');
   assert.match(read('js/gemtrail.js'), /trailStopLabel/);
   assert.match(read('js/u11trail.js'), /trailStopLabel/);
