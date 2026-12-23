@@ -12122,6 +12122,8 @@ const ASSETS = [
   "./img/chants/gt/u61_2.webp",
   "./img/chants/gt/u61_3.webp",
   "./img/chants/gt/u163_2.webp",
+  "./audio/gt_frill_made_a_shiny_shell_payment_for_a_big_snack_shipment.mp3",
+  "./audio/gt_what_a_funny_moment_zip_danced_on_the_pavement.mp3"
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);

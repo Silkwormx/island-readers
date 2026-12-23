@@ -1835,4 +1835,14 @@ body.teacher-mode .gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcar
 }
 @media (max-width:400px){
 .u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{ font-size:.74rem; padding:.24rem .5rem; }
+
+/* Stop 1 chant -ment highlight: Andika's glyph box is much taller than the 1.2 line height, so the inline
+   highlight spilled into the line above. Paint it on a shorter band behind the letters instead. */
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk{
+  background:none;box-shadow:none;position:relative;isolation:isolate;display:inline-block
+}
+.gtrail[data-view="chant"] .gt-chantline.is-read .gt-chunk::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-.06em;right:-.06em;top:50%;height:1.3em;transform:translateY(-42%);
+  background:#FFE08A;border:2px solid #F28C00;border-radius:.15rem;box-sizing:border-box
 }
