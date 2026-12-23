@@ -1006,3 +1006,53 @@ html .u11trail .u11t-nav .ir-story-auto.is-on{
     font-size:.78rem;
   }
 }
+
+/* IR-137: trail stops no longer show Slides & Printables. The "Unit X, Lesson Y, Stop Z of N" pill moves up
+   into that top-right spot, so Return to Trail (left) and the stop pill (right) share one row on desktop and phone. */
+.u11t-bar.is-unit:has(.gt-stopmark){
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:.45rem;
+}
+.u11t-bar.is-unit:has(.gt-stopmark) .u11t-barrow{
+  width:auto;
+  flex:0 0 auto;
+}
+.u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{
+  order:2;
+  align-self:center;
+  margin-left:auto;
+  min-width:0;
+  max-width:100%;
+  justify-content:center;
+  text-align:center;
+}
+@media (max-width:799px){
+  .u11t-bar.is-unit:has(.gt-stopmark){gap:.35rem;padding:.32rem .4rem .14rem}
+  .u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{
+    flex:0 1 auto;
+    min-height:2.4rem;
+    padding:.2rem .6rem;
+    font-size:.82rem;
+    line-height:1.15;
+    white-space:normal;
+  }
+  .u11t-bar.is-unit:has(.gt-stopmark) .gt-stoptext{
+    flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;text-align:center;line-height:1.15;text-wrap:balance
+  }
+}
+@media (max-width:420px){
+  .u11t-bar.is-unit:has(.gt-stopmark){gap:.3rem;padding:.32rem .35rem .12rem}
+  .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{
+    min-height:44px;height:auto;padding:.26rem .6rem;font-size:.9rem;gap:.22rem;
+  }
+  .u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{
+    min-height:2.3rem;padding:.18rem .5rem;font-size:.76rem;
+  }
+}
+@media (max-width:340px){
+  .u11t-bar.is-unit:has(.gt-stopmark) .u11t-unit{font-size:.82rem;padding:.24rem .45rem}
+  .u11t-bar.is-unit:has(.gt-stopmark) .gt-stopmark{font-size:.7rem;padding:.16rem .4rem}
+}

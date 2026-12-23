@@ -1313,11 +1313,11 @@
       const plan = planTeach(L.unit, L.key);
       top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(plan)));
     }
-    /* One Slides & Printables button. The current lesson's files come first, then the rest of the unit. */
-    const onTrail = isMap || /\/trail(\/|$)/.test(location.hash || '');
+    /* IR-137: Slides & Printables stays on the lesson trail map only. Trail stops (the games and activities) keep a clean top bar
+       with Return to Trail on the left and the "Unit X, Lesson Y, Stop Z of N" pill on the right. */
     const hubFiles = (planTeach(L.unit, 'hub') || {}).files || [];
-    const materials = (onTrail && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), isMap ? 'gt-slidewrap' : 'gt-slidewrap gt-stopmats', L.n, hubFiles) : null;
-    if (materials && isMap) top.append(materials);
+    const materials = (isMap && IR.materialsButton) ? IR.materialsButton(L.unit, materialsLessons(L.unit), 'gt-slidewrap', L.n, hubFiles) : null;
+    if (materials) top.append(materials);
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
@@ -1329,8 +1329,6 @@
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
     }, dock, main);
     if (Snd.hideFallback) Snd.hideFallback();
-    if (materials && !isMap && barRow) barRow.append(materials);
-    else if (materials && !isMap) screen.append(materials);
     app.append(screen);
     if (IR.fitStage && !isMap) {
       const fit = () => { if (scr.ok()) IR.fitStage(stage); };
