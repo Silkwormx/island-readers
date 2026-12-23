@@ -93,8 +93,9 @@
     { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'linechant'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
-    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword'] },
-    { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant'] },
+    /* IR-135: Build a word plays Tide Pool Spell-Up then Reef Spelling Path; Pack the satchel ends with Frill's Lantern Chain. Stop ids stay, so saved gems keep their stops. */
+    { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword', 'reef'] },
+    { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
     { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
@@ -1513,6 +1514,16 @@
     },
     drag(ctx) { dragGame(ctx); },
     satchel(ctx) { buildGame(ctx, BUILDS.satchel); },
+    reef(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (!IR.spellGames || !L) { ctx.next(); return; }
+      IR.spellGames.reefPath({ app: ctx.app, L: L, next: () => ctx.next(), prev: () => ctx.prev() }, () => ctx.next());
+    },
+    lanterns(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (!IR.spellGames || !L) { ctx.next(); return; }
+      IR.spellGames.lanternChain({ app: ctx.app, L: L, next: () => ctx.next(), prev: () => ctx.prev() });
+    },
     sort(ctx) {
       /* Sort by the word ending: -at like mat, or -an like fan. Read the word, tap its basket. */
       const bins = [
@@ -1549,6 +1560,8 @@
       });
     },
     buildword(ctx) {
+      const LW = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (IR.spellGames && LW) { IR.spellGames.tidePool({ app: ctx.app, L: LW, next: () => ctx.next(), prev: () => ctx.prev() }, () => ctx.next()); return; }
       const words = [
         { w: 'mat', pic: 'mat' }, { w: 'sat', pic: 'samsat' }, { w: 'map', pic: 'map' },
         { w: 'pan', pic: 'pan' }, { w: 'tap', pic: 'sampan' }, { w: 'man', pic: 'man' }

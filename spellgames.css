@@ -1,0 +1,113 @@
+/* IR-135 animated spelling games: Tide Pool Spell-Up, Reef Spelling Path, Frill's Lantern Chain.
+   Warm cream, Andika, calm layout. Animations switch off for prefers-reduced-motion. */
+.sg-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.55rem;padding:.6rem .7rem .7rem;background:#FFF8E7;font-family:Andika,sans-serif}
+.sg-ask{display:flex;align-items:center;justify-content:center;gap:.8rem;flex:none}
+.sg-streak{display:inline-flex;align-items:center;gap:.45rem;padding:.2rem .75rem;border-radius:999px;border:2.5px solid #E3C77A;background:#FFFDF6;color:#5A4A22;font:700 clamp(.95rem,2.4vh,1.2rem)/1.1 Andika,sans-serif;letter-spacing:.03em}
+.sg-streakn{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:999px;background:#2E9E8F;color:#fff;padding:0 .3em}
+.sg-streak.sg-pop .sg-streakn{animation:sg-pop .45s ease}
+@keyframes sg-pop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+.sg-pic{width:auto;height:auto;max-height:clamp(6rem,30vh,15rem);max-width:min(100%,clamp(7rem,26vw,15rem));object-fit:contain;border-radius:1rem;border:3px solid #2B2540;background:#FFFDF8;flex:none;align-self:center}
+.sg-tideside{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(.6rem,2.5vw,1.6rem);width:100%;flex:1 1 auto;min-height:0}
+.sg-tidecol{display:flex;flex-direction:column;align-items:center;gap:.6rem;flex:1 1 auto;min-width:0}
+.sg-tidecard.has-pic .sg-tideside{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.sg-art{display:block;width:100%;height:100%}
+.sg-art svg{display:block;width:100%;height:100%;overflow:visible}
+.sg-frill{display:block;height:100%;width:auto;object-fit:contain}
+
+/* choice tiles with the classroom number badge inside, at the bottom */
+.sg-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;flex:none;width:100%}
+.gtrail .sg-tile,.u11trail .sg-tile{position:relative;min-width:clamp(5.2rem,16vw,8.5rem);min-height:clamp(4.6rem,13vh,6.6rem);padding:.45rem .9rem 3rem;border-radius:1.1rem;border:3px solid #2B2540;background:#FFFDF8;box-shadow:0 4px 0 #2B2540;font:700 clamp(1.9rem,5.4vh,3rem)/1.1 Andika,sans-serif;color:#2B2540;letter-spacing:.06em;cursor:pointer}
+.sg-tiletxt{display:block;padding-bottom:.1em}
+.sg-tile.sg-wobble{animation:sg-wobble .5s ease}
+@keyframes sg-wobble{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ---------- Tide Pool Spell-Up ---------- */
+.sg-tidescene{position:relative;width:100%;flex:none;min-height:clamp(6.5rem,22vh,11rem);display:flex;align-items:center;justify-content:center;border-radius:1.4rem;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 120%, #D9B77A 0 40%, transparent 41%), radial-gradient(ellipse at 85% 125%, #D9B77A 0 45%, transparent 46%), linear-gradient(#FBEBC8 0%, #F1D9A6 100%);border:3px solid #E0C48C}
+.sg-pools{display:flex;align-items:flex-end;justify-content:center;gap:clamp(.5rem,2.4vw,1.4rem);width:100%;height:100%;padding:1.2rem .8rem 1rem;border:0;background:transparent;cursor:pointer;font:inherit}
+.sg-pool{position:relative;flex:0 1 clamp(4.2rem,14vw,7.2rem);aspect-ratio:1.2/1;border-radius:50%;background:radial-gradient(ellipse at 50% 42%, #BFEDEA 0 56%, #8E7250 60% 80%, #6E5638 82% 100%);box-shadow:inset 0 5px 9px rgba(40,60,60,.28), 0 3px 0 rgba(90,65,30,.3), 0 0 0 3px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sg-water{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(ellipse at 40% 30%, #8FF0E6 0%, #3FC9C2 55%, #1E9C9E 100%);transform:scale(0);transition:transform .55s cubic-bezier(.2,.9,.3,1.25);box-shadow:inset 0 -4px 8px rgba(0,70,80,.18), 0 0 14px rgba(80,230,220,.55)}
+.sg-pool.is-full .sg-water{transform:scale(1)}
+.sg-pooltxt{position:relative;z-index:2;font:700 clamp(1.7rem,5.2vh,2.9rem)/1 Andika,sans-serif;color:#0B3A40;letter-spacing:.04em;transform:translateY(-.2em);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.sg-pool:not(.is-full) .sg-pooltxt{opacity:0}
+.sg-creature{position:absolute;z-index:3;right:6%;bottom:4%;width:38%;height:38%;opacity:0;transform:scale(.2) translateY(30%)}
+.sg-pool.is-full .sg-creature{animation:sg-popin .6s .25s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes sg-popin{0%{opacity:0;transform:scale(.2) translateY(30%)}70%{opacity:1;transform:scale(1.12) translateY(-4%)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.sg-tidefrill{position:absolute;z-index:4;bottom:-4%;left:-22%;height:36%;pointer-events:none;opacity:0}
+.sg-tidescene.is-done .sg-tidefrill{opacity:1;animation:sg-slide 1.6s ease-in-out forwards}
+@keyframes sg-slide{0%{left:-22%}100%{left:100%}}
+
+/* ---------- Reef Spelling Path ---------- */
+.sg-reef{position:relative;width:min(100%,50rem);flex:1 1 auto;min-height:clamp(7.5rem,25vh,13rem);border-radius:1.4rem;overflow:hidden;border:3px solid #BFE3DD;
+  background:linear-gradient(#D8F4F1 0%, #A9E3DF 55%, #7FCFCB 100%)}
+.sg-reefsand{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(#F3DDAA,#E8C98C);border-radius:50% 50% 0 0 / 30% 30% 0 0}
+.sg-gate{position:absolute;bottom:14%;width:clamp(3.4rem,11vw,6rem);height:clamp(4.6rem,16vh,8rem);left:calc((var(--g) + 1) * 100% / (var(--n) + 1));transform:translateX(-50%);transition:transform .5s ease, opacity .5s ease}
+.sg-gateart{transition:transform .6s ease, opacity .6s ease;transform-origin:50% 100%}
+.sg-gate.is-open .sg-gateart{transform:translateY(-18%) scale(.9);opacity:.35}
+.sg-gateword{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:700 clamp(1rem,3vh,1.6rem)/1 Andika,sans-serif;color:#5A2E22;background:rgba(255,253,246,.9);border-radius:.5rem;padding:.1rem .4rem;opacity:0;transition:opacity .4s .2s}
+.sg-gate.is-open .sg-gateword{opacity:1}
+.sg-reefrill{position:absolute;bottom:8%;height:58%;left:calc(var(--at) * 100% / (var(--n) + 1) + 50% / (var(--n) + 1));transform:translateX(-50%);transition:left 1s cubic-bezier(.4,.1,.3,1);z-index:3}
+.sg-bob{display:block;height:100%;animation:sg-bob 2.4s ease-in-out infinite}
+.sg-reefrill.is-swimming .sg-bob{animation:sg-swim 1s ease-in-out}
+@keyframes sg-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7%) rotate(2deg)}}
+@keyframes sg-swim{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12%) rotate(6deg)}70%{transform:translateY(4%) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
+.sg-bubble{position:absolute;bottom:20%;width:calc(12px * var(--s,1));height:calc(12px * var(--s,1));border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35);animation:sg-rise 1.4s ease-out forwards;pointer-events:none}
+@keyframes sg-rise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+.sg-reefword{display:inline-flex;align-items:center;gap:.12em;border:3px solid #2B2540;border-radius:1rem;background:#FFFDF8;box-shadow:0 4px 0 #2B2540;padding:.25rem .9rem;font:700 clamp(2.2rem,6.6vh,3.6rem)/1.15 Andika,sans-serif;color:#2B2540;letter-spacing:.1em;cursor:pointer;flex:none}
+.sg-blank{display:inline-flex;align-items:flex-end;justify-content:center;gap:.18em;min-width:1.1em;padding:0 .12em;border-radius:.4rem;background:#FFF1C9}
+.sg-blank.is-in{background:#D6F5EE;animation:sg-pop .45s ease}
+.sg-blankbar{display:inline-block;width:.62em;height:.12em;margin-bottom:.12em;border-radius:.1em;background:#2B2540}
+
+/* ---------- Frill's Lantern Chain ---------- */
+.sg-beach{position:relative;width:min(100%,52rem);flex:1 1 auto;min-height:clamp(9rem,30vh,16rem);border-radius:1.4rem;overflow:hidden;border:3px solid #E9D3A0;
+  background:linear-gradient(#FFE9C7 0%, #FFD9B0 42%, #BFE6E3 42%, #9ED6D6 62%, #F4DDA9 62%, #ECCB8E 100%)}
+.sg-lanternrow{position:absolute;left:14%;right:3%;top:6%;height:70%;display:flex;justify-content:space-around;align-items:flex-start}
+.sg-lanternline{position:absolute;left:0;right:0;top:.1rem;height:3px;background:#7A5A3A;border-radius:2px}
+.sg-lantern{position:relative;display:flex;flex-direction:column;align-items:center;width:clamp(3.2rem,calc(80% / var(--n)),7rem);transition:filter .5s ease}
+.sg-lstring{width:2px;height:.7rem;background:#7A5A3A}
+.sg-lcap{width:46%;height:.45rem;border-radius:.2rem;background:#3B2F2A}
+.sg-lbody{position:relative;width:100%;aspect-ratio:1/1.18;border-radius:46% / 40%;background:radial-gradient(ellipse at 50% 45%, #F4E6CF 0%, #E4CDB0 70%, #CDB08E 100%);border:2px solid #B08E6A;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);transition:background .6s ease, box-shadow .6s ease}
+.sg-lbody::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(to bottom, transparent 0 22%, rgba(150,110,70,.22) 22% 25%);pointer-events:none}
+.sg-lantern.is-lit .sg-lbody{background:radial-gradient(ellipse at 50% 45%, #FFF6C9 0%, #FFD86B 60%, #F2B23A 100%);border-color:#D99A2B;box-shadow:0 0 22px 6px rgba(255,200,80,.55), inset 0 0 0 3px rgba(255,255,255,.35)}
+.sg-lantern.is-lighting .sg-lbody{animation:sg-light .7s ease}
+@keyframes sg-light{0%{filter:brightness(.8)}50%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+.sg-lantern.is-next .sg-lbody{border-color:#C98A2B;box-shadow:0 0 0 4px rgba(242,178,58,.28)}
+.sg-lword{position:relative;z-index:1;display:inline-flex;align-items:center;font:700 clamp(1rem,3.2vh,1.9rem)/1 Andika,sans-serif;color:#3A2A14;letter-spacing:.03em;padding:0 .1em}
+.sg-lblank{background:rgba(255,255,255,.55);min-width:.8em}
+.sg-ltassel{width:3px;height:.9rem;background:#C9503C;border-radius:2px}
+.sg-lanternfrill{position:absolute;left:1.5%;bottom:3%;height:52%;z-index:2}
+.sg-beach.is-alllit{animation:sg-glow 1.2s ease}
+@keyframes sg-glow{0%{filter:brightness(1)}50%{filter:brightness(1.08)}100%{filter:brightness(1)}}
+
+/* Phone: stack the tide pool picture above the pools, keep lantern words inside their lanterns, keep Frill inside the reef. */
+.sg-lantern.is-next .sg-lword{font-size:clamp(.85rem,2.8vh,1.6rem)}
+@media (max-width:600px){
+  .sg-lanternrow{left:4%;right:4%;top:5%;height:46%}
+  .sg-lantern{width:clamp(3rem,calc(94% / var(--n)),4.6rem)}
+  .sg-lword{font-size:clamp(.8rem,3.6vw,1.1rem);letter-spacing:0}
+  .sg-lantern.is-next .sg-lword{font-size:clamp(.75rem,3.2vw,1rem)}
+  .sg-lanternfrill{left:4%;bottom:3%;height:40%}
+  .sg-gate{width:clamp(2.6rem,15vw,3.6rem);height:clamp(3.6rem,13vh,5rem)}
+  .sg-reefrill{height:46%;bottom:6%}
+  .sg-gateword{font-size:.85rem}
+  .sg-pic{align-self:center}
+
+  .sg-card{gap:.4rem;padding:.45rem .4rem .5rem}
+  .gtrail .sg-tile,.u11trail .sg-tile{min-width:4.6rem;padding:.35rem .6rem 2.7rem}
+  .sg-lanternrow{left:17%}
+  .sg-lanternfrill{height:42%}
+  .sg-pools{gap:.45rem;padding:.8rem .4rem .7rem}
+  .sg-tidecard.has-pic .sg-tideside{grid-template-columns:1fr;gap:.4rem}
+  .sg-pic{max-height:clamp(4.5rem,16vh,7rem);max-width:60vw}
+  .sg-tideside{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  .sg-card *,.sg-card{animation:none!important;transition:none!important}
+  .sg-pool.is-full .sg-creature{opacity:1;transform:none}
+  .sg-tidescene.is-done .sg-tidefrill{left:auto;right:2%}
+}
+
+@media (max-width:600px){
+  .sg-tidecard.has-pic .sg-tideside{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .sg-tidecol{width:100%}
+}

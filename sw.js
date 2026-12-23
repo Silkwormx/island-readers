@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261223bellclappers';
+const CACHE = 'ir-20261223spellinggames';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -4662,6 +4662,7 @@ const ASSETS = [
   "./img/u11-cast.jpg",
   "./u11trail.css",
   "./gemtrail.css",
+  "./spellgames.css",
   "./js/gemtrail.js",
   "./js/slidepdfs.js",
   "./audio/gt_a_blank_is_on_the_grill.mp3",
@@ -10659,6 +10660,7 @@ const ASSETS = [
   "./img/f0pics/tam.webp",
   "./js/foundation/recorded.js",
   "./js/foundation/trail.js",
+  "./js/spellgames.js",
   "./foundation/img/story/single-pin.jpg",
   "./foundation/img/story/single-fin.jpg",
   "./foundation/img/story/single-pan.jpg",
