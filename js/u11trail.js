@@ -496,7 +496,7 @@
     let replay = () => {};
     const stage = h('div', { class: 'u11t-stage' });
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
-    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
+    const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels', lessonName: 'Short a' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     const onStop = o.view !== 'map' && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
     const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1)));
@@ -530,8 +530,7 @@
     const corner = o.corner || 'unit';
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
       corner === 'home' ? home : unitBtn, (corner !== 'home' && stopInfo) ? stopMark(stopInfo, stopLabel) : null);
-    /* IR-140 v2: Unit 1 Lesson 1 trail stops show the sound focus ("Short a") in small warm gold above the title. */
-    const top = h('div', { class: 'u11t-top' }, (stopInfo && o.view !== 'map') ? h('p', { class: 'gt-where' }, 'Short a') : null, h('h2', { class: 'acttitle' }, o.title || ''));
+    const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
     const nav = h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);

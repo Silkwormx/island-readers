@@ -678,10 +678,11 @@
       if (!/^Team\b/i.test(team)) team = team ? 'Team ' + team : 'Team';
       return 'Foundations: ' + team + ', ' + tail;
     }
-    if (place.lesson != null && place.lesson !== '') {
-      return 'Unit ' + place.unit + ', Lesson ' + place.lesson + ', ' + tail;
-    }
-    const uname = place.unitName || place.name || '';
-    return 'Unit ' + place.unit + ': ' + uname + ', ' + tail;
+    /* IR-140 v3: the pill carries the sound focus instead of "Lesson N": "Unit 14 · The au Sounds · Stop 3 of 10".
+       Unit 1 lessons each teach their own sound, so they use the lesson name ("Short a"). */
+    let focus = String(place.unitName || place.name || '').trim();
+    if (Number(place.unit) === 1 && place.lessonName) focus = String(place.lessonName).trim();
+    focus = focus.replace(/^Unit\s+\d+\s*[:·]\s*/i, '');
+    return 'Unit ' + place.unit + (focus ? ' · ' + focus : '') + ' · ' + tail;
   };
 })();
