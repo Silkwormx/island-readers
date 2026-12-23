@@ -1642,8 +1642,21 @@
       if (!lines.length) { ctx.next(); return; }
       let i = 0;
       const hearts = { i: 1, a: 1 };
+      let raDone = false;
       function show() {
-        if (i >= lines.length) { ctx.next(); return; }
+        if (i >= lines.length) {
+          /* IR-132: Kid Mode read-aloud mic check on the Lesson 1.1 short a words. */
+          if (!raDone && IR.readAloud && IR.readAloud.enabled()) {
+            raDone = true;
+            const view = shell(ctx.app, {
+              title: 'Find the sound', gemChant: true, count: '',
+              onNext() { ctx.next(); }, onBack() { i = Math.max(0, lines.length - 1); show(); }
+            });
+            IR.readAloud.step(view, ['mat', 'map', 'man', 'pan'], () => ctx.next());
+            return;
+          }
+          ctx.next(); return;
+        }
         const line = lines[i];
         const view = shell(ctx.app, {
           title: 'Find the sound', gemChant: true, count: (i + 1) + ' of ' + lines.length,
