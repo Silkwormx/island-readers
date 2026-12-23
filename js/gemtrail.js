@@ -1269,10 +1269,11 @@
     })();
     const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: L.unit, lesson: lessonNum, unitName: T && T.name, lessonName: L.name }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    /* One way back to the unit: this pill. On a stop it returns to the lesson trail. */
-    const trailLab = IR.backToLabel(T);
+    /* On a trail stop, this button returns to the lesson trail so label it "Return to Trail". */
+    const onStop = !isMap && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
+    const trailLab = onStop ? 'Return to Trail' : IR.backToLabel(T);
     const unitBtn = h('button', {
-      class: 'u11t-unit', type: 'button',
+      class: 'u11t-unit' + (onStop ? ' is-trail-return' : ''), type: 'button',
       'aria-label': trailLab
     }, icon('back'), trailLab);
     const back = h('button', { class: 'ir-btn ir-back', type: 'button', 'aria-label': 'Back' }, icon('back'), 'Back');
@@ -1294,7 +1295,8 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const bar = h('div', { class: 'u11t-bar is-unit' }, isMap ? null : unitBtn, stopInfo ? stopMark(stopInfo, stopLabel) : null);
+    const barRow = isMap ? null : h('div', { class: 'u11t-barrow' }, unitBtn);
+    const bar = h('div', { class: 'u11t-bar is-unit' }, barRow, stopInfo ? stopMark(stopInfo, stopLabel) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -1327,7 +1329,8 @@
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
     }, dock, main);
     if (Snd.hideFallback) Snd.hideFallback();
-    if (materials && !isMap) screen.append(materials);
+    if (materials && !isMap && barRow) barRow.append(materials);
+    else if (materials && !isMap) screen.append(materials);
     app.append(screen);
     if (IR.fitStage && !isMap) {
       const fit = () => { if (scr.ok()) IR.fitStage(stage); };
@@ -3099,25 +3102,34 @@
           if (el.getBoundingClientRect().bottom > room + 0.5) el.classList.add('is-cut');
         });
       }
-      /* List mode shows every line, scaled so the last line stays above the buttons. */
+      /* List mode shows every line, scaled so the last line stays above the buttons (and scrolls cleanly if still tall). */
       function fitList() {
-        if (!lyricBox.classList.contains('is-list')) { lyricBox.style.removeProperty('--lyric'); return; }
+        if (!view.scr.ok() || !lyricBox.classList.contains('is-list')) { lyricBox.style.removeProperty('--lyric'); return; }
         const nav = view.screen && view.screen.querySelector('.u11t-nav');
         const top = lyricBox.getBoundingClientRect().top;
         const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight;
-        const room = Math.max(48, Math.floor(limit - top - 6));
+        const room = Math.max(64, Math.floor(limit - top - 14));
         lyricBox.style.maxHeight = room + 'px';
-        lyricBox.style.overflow = 'hidden';
+        lyricBox.style.overflowX = 'hidden';
+        lyricBox.style.overflowY = 'hidden';
+        lyricBox.style.paddingBottom = '0px';
         const lines = lyricScroll.querySelectorAll('.u11t-lyric');
-        const apply = (px) => { lines.forEach((el) => { el.style.fontSize = px + 'px'; el.style.lineHeight = '1.15'; el.style.padding = '0'; }); };
-        let px = Math.min(window.innerWidth < 720 ? 16 : 22, Math.max(13, Math.floor(room / 10)));
+        const apply = (px) => { lines.forEach((el) => { el.style.fontSize = px + 'px'; el.style.lineHeight = '1.16'; el.style.padding = '0'; }); };
+        let px = Math.min(window.innerWidth < 720 ? 17 : 22, Math.max(12, Math.floor(room / 11)));
         apply(px);
         let guard = 0;
-        while (lyricScroll.scrollHeight > room + 1 && px > 11 && guard++ < 20) {
+        while (lyricScroll.scrollHeight > room - 2 && px > 12 && guard++ < 24) {
           px -= 1;
           apply(px);
         }
+        if (lyricScroll.scrollHeight > room - 2) {
+          lyricBox.style.overflowY = 'auto';
+          lyricBox.style.paddingBottom = '14px';
+        }
       }
+      const onSongResize = () => { if (!view.scr.ok()) { window.removeEventListener('resize', onSongResize); return; } fitList(); };
+      window.addEventListener('resize', onSongResize);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (view.scr.ok()) fitList(); });
       function showAllLyrics() {
         setMode('list');
         lyricBox.querySelectorAll('.u11t-lyric').forEach((el) => {
@@ -3125,6 +3137,7 @@
         });
         lyricBox.scrollTop = 0;
         fitList();
+        requestAnimationFrame(() => { if (view.scr.ok()) fitList(); });
       }
       function lineAt() {
         const tm = audio.currentTime || 0;
@@ -3608,7 +3621,8 @@
       function showChant(i) {
         const line = chant[i];
         const words = String(line).split(/\s+/).filter(Boolean);
-        const picSrc = (chantPics && chantPics[i]) || (chantPics ? sentPic(L, line, '') : ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp')) || sentPic(L, line, '');
+        const GT_CHANT_IMG_KEYS = { u71: 1, u72: 1, u73: 1, u121: 1 };
+        const picSrc = (chantPics && chantPics[i]) || (!chantPics && GT_CHANT_IMG_KEYS[L.key] ? ('img/chants/gt/' + L.key + '_' + (i + 1) + '.webp') : '') || sentPic(L, line, '');
         const intro = (i === 0) ? (pack.intro || "Let's do some rhymes that use the sound!") : '';
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
@@ -3617,7 +3631,7 @@
         });
         const img = picSrc ? h('img', { class: 'gt-chantpic', src: picSrc, alt: line }) : null;
         if (img) {
-          img.addEventListener('error', () => { img.hidden = true; if (IR.fitStage) IR.fitStage(view.stage); });
+          img.addEventListener('error', () => { img.remove(); if (IR.fitStage) IR.fitStage(view.stage); });
           img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
         }
         const lineEl = h('p', { class: 'gt-chantline' });

@@ -498,9 +498,10 @@
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
     const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : IR.backToLabel(1));
+    const onStop = o.view !== 'map' && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
+    const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1)));
     const unitBtn = h('button', {
-      class: 'u11t-unit', type: 'button',
+      class: 'u11t-unit' + (onStop ? ' is-trail-return' : ''), type: 'button',
       'aria-label': trailLab
     }, icon('back'), trailLab);
     const home = h('button', { class: 'u11t-home', type: 'button', 'aria-label': 'Home' }, icon('home'), 'Home');
@@ -1120,13 +1121,42 @@
           if (el.getBoundingClientRect().bottom > room + 0.5) el.classList.add('is-cut');
         });
       }
+      function fitList() {
+        if (!lyricBox.classList.contains('is-list')) { lyricBox.style.removeProperty('--lyric'); return; }
+        const nav = view.screen && view.screen.querySelector('.u11t-nav');
+        const top = lyricBox.getBoundingClientRect().top;
+        const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+        const room = Math.max(64, Math.floor(limit - top - 14));
+        lyricBox.style.maxHeight = room + 'px';
+        lyricBox.style.overflowX = 'hidden';
+        lyricBox.style.overflowY = 'hidden';
+        lyricBox.style.paddingBottom = '0px';
+        const lines = lyricScroll.querySelectorAll('.u11t-lyric');
+        const apply = (px) => { lines.forEach((el) => { el.style.fontSize = px + 'px'; el.style.lineHeight = '1.16'; el.style.padding = '0'; }); };
+        let px = Math.min(window.innerWidth < 720 ? 17 : 22, Math.max(12, Math.floor(room / 11)));
+        apply(px);
+        let guard = 0;
+        while (lyricScroll.scrollHeight > room - 2 && px > 12 && guard++ < 24) {
+          px -= 1;
+          apply(px);
+        }
+        if (lyricScroll.scrollHeight > room - 2) {
+          lyricBox.style.overflowY = 'auto';
+          lyricBox.style.paddingBottom = '14px';
+        }
+      }
       function showAllLyrics() {
         setMode('list');
         lyricBox.querySelectorAll('.u11t-lyric').forEach((el) => {
           el.classList.remove('is-on', 'is-p1', 'is-n1', 'is-n2', 'is-n3', 'is-n4');
         });
         lyricBox.scrollTop = 0;
+        fitList();
+        requestAnimationFrame(() => { if (view.scr.ok()) fitList(); });
       }
+      const onSongResize = () => { if (!view.scr.ok()) { window.removeEventListener('resize', onSongResize); return; } fitList(); };
+      window.addEventListener('resize', onSongResize);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (view.scr.ok()) fitList(); });
       function lineAt() {
         const t = audio.currentTime || 0;
         let i = 0;
