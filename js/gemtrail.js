@@ -3492,6 +3492,8 @@
 
     meet(ctx) {
       const L = ctx.L;
+      /* IR-142: Units 2 to 5 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/mission_comics.js). */
+      if (IR.missionComics && IR.missionComics.has(L.key) && /^u[2-5]1$/.test(L.key)) { IR.missionComics.open(ctx, L.key); return; }
       const pack = chantPack(L);
       const chant = pack.lines || [];
       const chantPics = pack.pics || null;
