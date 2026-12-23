@@ -1315,7 +1315,7 @@ window.IR_GT_LINES = {
   'pig': 'audio/gt_pig.mp3',
   'pin': 'audio/gt_pin.mp3',
   'pink pigs pop purple pies': 'audio/gt_pink_pigs_pop_purple_pies.mp3',
-  'pip made a shiny shell payment for a big snack shipment': 'audio/gt_pip_made_a_shiny_shell_payment_for_a_big_snack_shipment.mp3',
+  'frill made a shiny shell payment for a big snack shipment': 'audio/gt_frill_made_a_shiny_shell_payment_for_a_big_snack_shipment.mp3',
   'plop the fudge lands on a hedge by the bridge': 'audio/gt_plop_the_fudge_lands_on_a_hedge_by_the_bridge.mp3',
   'point to the blank': 'audio/gt_point_to_the_blank.mp3',
   'point to the soil': 'audio/gt_point_to_the_soil.mp3',
