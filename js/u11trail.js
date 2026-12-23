@@ -1652,14 +1652,13 @@
         });
         const intro = (i === 0) ? ((pack && pack.intro) || "Let's do some rhymes that use the sound!") : '';
         const bits = [];
-        if (intro) bits.push(h('p', { class: 'ft-intro' }, intro));
         if (pics[i]) {
           const img = h('img', { class: 'gt-chantpic', src: pics[i], alt: line });
           img.addEventListener('error', () => { img.hidden = true; });
           bits.push(img);
         }
         const lineEl = h('p', { class: 'gt-chantline' });
-        const buttons = String(line).split(/\s+/).filter(Boolean).map((tok) => {
+        const buttons = String(line).split(/\s+/).filter(Boolean).map((tok, wi) => {
           const bare = tok.replace(/[^A-Za-z']/g, '');
           const low = bare.toLowerCase();
           let node;
@@ -1675,18 +1674,17 @@
           }
           const btn = h('button', { class: 'gt-chantw', type: 'button' }, node);
           btn.addEventListener('click', () => { Snd.stop(); if (low) Snd.play(W(low)); });
+          if (wi > 0) lineEl.append(' ');
           lineEl.append(btn);
           return btn;
         });
-        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
-        bits.push(lineEl, turn);
+        bits.push(lineEl);
         view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') }, ...bits));
         let tok = 0;
         const play = () => {
           const mine = ++tok;
           buttons.forEach((b) => b.classList.remove('is-on'));
           lineEl.classList.remove('is-read');
-          turn.textContent = '\u00a0';
           Snd.stop();
           const gtKey = (t) => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
           return (async () => {
@@ -1711,7 +1709,6 @@
             }
             if (mine !== tok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
-            turn.textContent = 'Your turn. Read the line.';
             lineEl.classList.add('is-read');
             return true;
           })();

@@ -3635,24 +3635,22 @@
           img.addEventListener('load', () => { if (IR.fitStage) IR.fitStage(view.stage); });
         }
         const lineEl = h('p', { class: 'gt-chantline' });
-        const buttons = words.map((tok) => {
+        const buttons = words.map((tok, wi) => {
           const bare = tok.replace(/[^A-Za-z']/g, '');
           const btn = h('button', { class: 'gt-chantw', type: 'button', 'data-w': bare.toLowerCase() }, wordNode(tok, L, { sentence: true }));
           btn.addEventListener('click', () => { Snd.stop(); if (bare) sayText(bare); });
+          if (wi > 0) lineEl.append(' ');
           lineEl.append(btn);
           return btn;
         });
-        const turn = h('p', { class: 'gt-turn' }, '\u00a0');
         view.stage.append(h('div', { class: 'u11t-card gt-chant' + (intro ? ' gt-chant-first' : '') },
-          intro ? h('p', { class: 'ft-intro' }, intro) : null,
-          img, lineEl, turn));
+          img, lineEl));
         if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
         let readTok = 0;
         const play = () => {
           const mine = ++readTok;
           buttons.forEach((b) => b.classList.remove('is-on'));
           lineEl.classList.remove('is-read');
-          turn.textContent = '\u00a0';
           Snd.stop();
           let token = Snd.id;
           return (async () => {
@@ -3683,7 +3681,6 @@
             }
             if (mine !== readTok || !view.scr.ok()) return false;
             buttons.forEach((b) => b.classList.remove('is-on'));
-            turn.textContent = 'Your turn. Read the line.';
             lineEl.classList.add('is-read');
             return true;
           })();
