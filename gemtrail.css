@@ -1810,9 +1810,14 @@ body.calm .gt-end.is-open::before{animation:none!important}
 :is(.gtrail,.u11trail)[data-view="picsent"] .u11t-card.u11t-picsent .u11t-choices{ width:min(100%,48rem); }
 }
 
-/* IR-140: the small unit kicker ("Unit 4: Glued Sounds") repeats the top pill
-   ("Unit 4, Lesson 1, Stop 3 of 10"). Hide it on trail activity screens that show the pill. */
-.gtrail:has(.u11t-bar .gt-stopmark):not([data-view="map"]) .u11t-top .gt-where{ display:none!important; }
+/* IR-140 v2: the focus line above the activity title shows only the sound focus
+   ("The au Sounds", "Short a", "Team a m s t"); JS strips any leading "Unit X:" / "Foundations:".
+   Small warm gold, centered right above the title, on every screen height. */
+:is(.gtrail,.u11trail):has(.u11t-bar .gt-stopmark):not([data-view="map"]) .u11t-top .gt-where{
+  display:block!important; margin:0 0 .05rem; padding:0 .4rem; text-align:center;
+  font:700 clamp(.8rem,1.8dvh,1rem)/1.2 Andika,sans-serif; color:#B8741A; letter-spacing:.01em;
+}
+:is(.gtrail,.u11trail):has(.u11t-bar .gt-stopmark):not([data-view="map"]) .u11t-top .gt-where:empty{ display:none!important; }
 /* IR-140: First letter sort, stacked on wide screens. Keep the letter bins full height (teacher number badges too)
    and let the picture give up height first. */
 @media (min-width:900px){
