@@ -1,7 +1,7 @@
 /* IR-149 prototype: Stop 1 Direct Instruction board (I Do, We Do, You Do) for Unit 1 Lesson 1 (u11, Short a)
    and Unit 14 Lesson 1 (u141, aw, au, augh). Replaces the Mission Comic on these two lessons only.
    Voice: Edge TTS Jenny (en-US-JennyNeural, rate -8%, pitch +0Hz) for directions and words.
-   Isolated sounds ALWAYS play Justine's real recorded clips: audio/phonemes/a.mp3 (short a) and audio/snd/aw.mp3 (/aw/).
+   Isolated sounds ALWAYS play the app's existing clean sound clips: audio/phonemes/a.mp3 (short a) and audio/snd/aw.mp3 (/aw/).
    Jenny never pronounces an isolated phoneme: lines that introduce a sound are sequenced around the human clip. */
 (function () {
   'use strict';
@@ -18,13 +18,26 @@
       unit: 1, focus: 'Short a', sound: SHORT_A,
       tiles: [{ t: 'a', label: 'a' }],
       keyPic: 'foundation/img/objects/apple.jpg', keyWord: 'apple', keyAudio: 'audio/w_apple.mp3',
+      /* Living Letters: each sound team, its letters, and the live sample word it hops into. */
+      live: [
+        { team: 'a', letters: ['a'], pre: '', post: 'pple', word: 'apple', pic: 'foundation/img/objects/apple.jpg', audio: 'audio/w_apple.mp3' }
+      ],
       b1: [A + 'b1_u11_a.mp3', SHORT_A, A + 'b1_u11_b.mp3'],
       b1cap: 'Your mission today is this sound: /a/. The letter a says this sound. Tap the big a to hear it again.',
-      b2: [A + 'b2_u11.mp3'],
-      b2cap: 'Short a can be at the start of a word, or in the middle. Tap each word to read it.',
+      b2: [A + 'b2_u11_build.mp3'],
+      b2cap: 'Tap the glowing sound tile to finish each word. Watch it hop into its group.',
+      buildTiles: ['a'],
+      build: [
+        { pre: '', team: 'a', post: 't', word: 'at', audio: 'audio/w_at.mp3', g: 0 },
+        { pre: '', team: 'a', post: 'nt', word: 'ant', audio: 'audio/fw_ant.mp3', g: 0 },
+        { pre: 'c', team: 'a', post: 't', word: 'cat', audio: 'audio/w_cat.mp3', g: 1 },
+        { pre: 'm', team: 'a', post: 't', word: 'mat', audio: 'audio/w_mat.mp3', g: 1 },
+        { pre: 'm', team: 'a', post: 'p', word: 'map', audio: 'audio/w_map.mp3', g: 1 },
+        { pre: 'f', team: 'a', post: 'n', word: 'fan', audio: 'audio/w_fan.mp3', g: 1 }
+      ],
       groups: [
-        { team: 'a', where: 'Start of a word', pic: 'foundation/img/objects/apple.jpg', words: [['at', 'audio/w_at.mp3'], ['am', 'audio/w_am.mp3'], ['ant', 'audio/fw_ant.mp3']] },
-        { team: 'a', where: 'Middle of a word', pic: 'img/u1pics/cat.webp', words: [['cat', 'audio/w_cat.mp3'], ['mat', 'audio/w_mat.mp3'], ['map', 'audio/w_map.mp3'], ['fan', 'audio/w_fan.mp3']] }
+        { team: 'a', where: 'Start of a word', pic: 'foundation/img/objects/ant.jpg', words: [] },
+        { team: 'a', where: 'Middle of a word', pic: 'img/u1pics/cat.webp', words: [] }
       ],
       checks: [
         { kind: 'hear', answer: 'ant', audio: 'audio/fw_ant.mp3', choices: [['ant', 'audio/fw_ant.mp3'], ['map', 'audio/w_map.mp3'], ['cat', 'audio/w_cat.mp3']] },
@@ -36,14 +49,28 @@
       unit: 14, focus: 'aw, au, augh', sound: AW,
       tiles: [{ t: 'aw', label: 'aw' }, { t: 'au', label: 'au' }, { t: 'augh', label: 'augh' }],
       keyPic: 'img/u14pics/paw.webp', keyWord: 'paw', keyAudio: 'audio/w_paw.mp3',
+      live: [
+        { team: 'aw', letters: ['a', 'w'], pre: 'p', post: '', word: 'paw', pic: 'img/u14pics/paw.webp', audio: 'audio/w_paw.mp3' },
+        { team: 'au', letters: ['a', 'u'], pre: 'h', post: 'l', word: 'haul', pic: null, audio: 'audio/w_haul.mp3' },
+        { team: 'augh', letters: ['a', 'u', 'g', 'h'], pre: 'c', post: 't', word: 'caught', pic: null, audio: 'audio/w_caught.mp3' }
+      ],
       b1: [A + 'b1_u141_a.mp3', AW, A + 'b1_u141_b.mp3'],
       b1cap: 'Your mission today is this sound: /aw/. This sound can be spelled aw, au, or augh. Tap each tile to hear it again.',
-      b2: [A + 'b2_u141.mp3'],
-      b2cap: 'Look where each spelling sits. aw goes at the end, or before n or l. au goes at the start or in the middle. augh is a special team. Tap each word to read it.',
+      b2: [A + 'b2_u141_build.mp3'],
+      b2cap: 'Tap the glowing spelling tile to finish each word. Watch it hop into its group.',
+      buildTiles: ['aw', 'au', 'augh'],
+      build: [
+        { pre: 'p', team: 'aw', post: '', word: 'paw', audio: 'audio/w_paw.mp3', g: 0 },
+        { pre: 'cl', team: 'aw', post: '', word: 'claw', audio: 'audio/w_claw.mp3', g: 0 },
+        { pre: 's', team: 'aw', post: '', word: 'saw', audio: 'audio/w_saw.mp3', g: 0 },
+        { pre: 'h', team: 'au', post: 'l', word: 'haul', audio: 'audio/w_haul.mp3', g: 1 },
+        { pre: 'l', team: 'au', post: 'nch', word: 'launch', audio: 'audio/w_launch.mp3', g: 1 },
+        { pre: 'c', team: 'augh', post: 't', word: 'caught', audio: 'audio/w_caught.mp3', g: 2 }
+      ],
       groups: [
-        { team: 'aw', where: 'End, or before n or l', pic: 'img/u14pics/paw.webp', words: [['paw', 'audio/w_paw.mp3'], ['claw', 'audio/w_claw.mp3'], ['saw', 'audio/w_saw.mp3'], ['dawn', 'audio/w_dawn.mp3']] },
-        { team: 'au', where: 'Start or middle', pic: null, words: [['haul', 'audio/w_haul.mp3'], ['Paul', 'audio/comics/u141/w_paul.mp3'], ['launch', 'audio/w_launch.mp3']] },
-        { team: 'augh', where: 'Special team', pic: null, words: [['caught', 'audio/w_caught.mp3'], ['taught', 'audio/w_taught.mp3']] }
+        { team: 'aw', where: 'End or before n, l', pic: 'img/u14pics/paw.webp', words: [] },
+        { team: 'au', where: 'Start or middle', pic: null, words: [] },
+        { team: 'augh', where: 'Special team', pic: null, words: [] }
       ],
       checks: [
         { kind: 'hear', answer: 'paw', audio: 'audio/w_paw.mp3', choices: [['paw', 'audio/w_paw.mp3'], ['haul', 'audio/w_haul.mp3'], ['caught', 'audio/w_caught.mp3']] },
@@ -78,6 +105,10 @@
     let checkIdx = 0;
     const checkDone = [false, false, false];
     let capsOn = false;
+    let built = 0;
+    let liveStart = null;
+    let bounce2 = () => {};
+    const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 
     function show() {
       const n = beat;
@@ -125,60 +156,221 @@
 
       if (n === 0) {
         replayList = C.b1; caption = C.b1cap;
-        const mid = h('div', { class: 's1-meet' });
-        const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Hear the mission again', html: speakerIcon });
-        replay.addEventListener('click', () => { Snd.unlocked = true; seq(replayList); });
+        const mid = h('div', { class: 's1-meet s1-live' });
+        const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });
+        let liveIdx = 0;
+        let liveTimers = [];
+        const stage = h('div', { class: 's1-stage', 'data-phase': 'start', 'aria-live': 'off' });
+        const spark = h('div', { class: 's1-spark', 'aria-hidden': 'true' });
+        for (let i = 0; i < 8; i++) spark.append(h('i', { style: '--i:' + i }));
+
+        function clearLive() { liveTimers.forEach(clearTimeout); liveTimers = []; }
+        function later(ms, fn) { liveTimers.push(setTimeout(() => { if (stage.isConnected) fn(); }, ms)); }
+        function setPhase(p) { stage.setAttribute('data-phase', p); }
+
+        /* Build the stage for one sound team: separate letters, the fused team tile, then the sample word + picture. */
+        function buildStage(LV) {
+          stage.innerHTML = '';
+          const lets = h('div', { class: 's1-lets', 'data-n': String(LV.letters.length) });
+          LV.letters.forEach((ch, i) => {
+            const side = LV.letters.length === 1 ? 'top' : (i < LV.letters.length / 2 ? 'left' : 'right');
+            lets.append(h('span', { class: 's1-let', 'data-from': side, style: '--k:' + i }, ch));
+          });
+          const fuse = h('div', { class: 's1-fuse' }, LV.team);
+          const word = h('button', { class: 's1-liveword', type: 'button', 'aria-label': 'Keyword: ' + LV.word },
+            h('span', { class: 's1-lw-pic' }, LV.pic
+              ? h('img', { src: LV.pic, alt: LV.word, draggable: 'false' })
+              : h('span', { class: 's1-lw-badge', 'aria-hidden': 'true' }, '\u2605')),
+            h('span', { class: 's1-lw-text' },
+              LV.pre ? h('span', { class: 's1-lw-part' }, LV.pre) : null,
+              h('span', { class: 's1-lw-team' }, LV.team),
+              LV.post ? h('span', { class: 's1-lw-part' }, LV.post) : null));
+          word.addEventListener('click', () => { Snd.stop(); Snd.seq([LV.audio, C.sound], 200); });
+          stage.append(lets, fuse, spark, word);
+          stage.setAttribute('data-team', LV.team);
+        }
+
+        /* Kinetic sequence: letters hop in (squash and stretch), bump, sparkle burst, fuse into one glowing team,
+           then the team bounces into the sample word beside its keyword picture. */
+        function runLive(idx, withSound) {
+          clearLive();
+          liveIdx = idx;
+          const LV = C.live[idx];
+          buildStage(LV);
+          setPhase('start');
+          void stage.offsetWidth;
+          setPhase('hop');
+          const tBump = LV.letters.length === 1 ? 650 : 720;
+          later(tBump, () => setPhase('bump'));
+          later(tBump + 260, () => {
+            setPhase('fuse');
+            if (withSound) { Snd.play(C.sound, { keep: true }); }
+            bounce();
+          });
+          later(tBump + 1250, () => setPhase('word'));
+          tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === LV.team));
+        }
+
         const tiles = h('div', { class: 's1-tiles', role: 'group', 'aria-label': 'Sound tiles' });
-        C.tiles.forEach((t) => {
-          const tile = h('button', { class: 's1-tile' + (tapped[t.t] ? ' is-lit' : ''), type: 'button', 'data-tile': t.t, 'aria-label': 'Sound tile ' + t.label.split('').join(' ') }, t.label);
+        C.live.forEach((LV, i) => {
+          const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, LV.team);
           tile.addEventListener('click', () => {
-            tapped[t.t] = 1;
+            tapped[LV.team] = 1;
             tile.classList.add('is-lit', 'is-glow');
             setTimeout(() => tile.classList.remove('is-glow'), 900);
-            bounce();
             Snd.stop();
-            Snd.play(C.sound); /* Justine's real recorded sound */
+            runLive(i, true); /* plays the app's existing clean isolated sound clip as the letters fuse */
           });
           tiles.append(tile);
         });
-        const kw = h('button', { class: 's1-keyword', type: 'button', 'aria-label': 'Keyword picture: ' + C.keyWord },
-          h('img', { src: C.keyPic, alt: C.keyWord, draggable: 'false' }),
-          h('span', { class: 's1-kw-word' }, ...marked(C.keyWord, C.tiles[0].t === 'a' ? 'a' : 'aw')));
-        kw.addEventListener('click', () => { Snd.stop(); Snd.seq([C.keyAudio, C.sound], 200); });
-        mid.append(replay, tiles, kw);
+        /* Speaker: replay the mission narration (split around the sound clip) and restart the living letters,
+           timed so the letters fuse right as the sound clip plays. */
+        function replayAll() {
+          Snd.unlocked = true;
+          runLive(liveIdx, false);
+          clearLive();
+          setPhase('start'); void stage.offsetWidth; setPhase('hop');
+          const fuseAt = 2760;
+          later(fuseAt - 260, () => setPhase('bump'));
+          later(fuseAt, () => { setPhase('fuse'); bounce(); });
+          later(fuseAt + 1250, () => setPhase('word'));
+          seq(replayList);
+        }
+        replay.addEventListener('click', replayAll);
+        mid.append(replay, stage, tiles);
         guides.append(frill, mid, zip);
         body.append(guides);
+        liveStart = () => {
+          runLive(0, false);
+          clearLive();
+          setPhase('start'); void stage.offsetWidth; setPhase('hop');
+          later(2500, () => setPhase('bump'));
+          later(2760, () => { setPhase('fuse'); bounce(); });
+          later(4010, () => setPhase('word'));
+        };
       }
 
       if (n === 1) {
-        replayList = C.b2; caption = C.b2cap;
-        const groups = h('div', { class: 's1-groups s1-groups-' + C.groups.length });
-        C.groups.forEach((g) => {
-          const card2 = h('div', { class: 's1-group', 'data-team': g.team });
+        const total = C.build.length;
+        const complete = built >= total;
+        replayList = complete ? [A + 'b2_complete.mp3'] : C.b2;
+        caption = complete ? 'Chart complete! Tap any word to read it again.' : C.b2cap;
+
+        const builder = h('div', { class: 's1-builder' + (complete ? ' is-complete' : ''), 'data-built': String(built) });
+        if (complete) {
+          builder.append(h('div', { class: 's1-chartdone' }, h('span', { class: 's1-cdstar', 'aria-hidden': 'true' }, '\u2605'), 'Chart complete!', h('span', { class: 's1-cdstar', 'aria-hidden': 'true' }, '\u2605')));
+        } else {
+          const W = C.build[built];
+          const dots = h('div', { class: 's1-bdots', 'aria-hidden': 'true' });
+          for (let i = 0; i < total; i++) dots.append(h('span', { class: 's1-bdot' + (i < built ? ' is-done' : '') + (i === built ? ' is-now' : '') }));
+          const slot = h('span', { class: 's1-bslot', 'data-len': String(W.team.length), 'aria-label': 'empty sound spot' });
+          const frame = h('div', { class: 's1-bframe' },
+            W.pre ? h('span', { class: 's1-bpart' }, W.pre) : null, slot, W.post ? h('span', { class: 's1-bpart' }, W.post) : null);
+          const bt = h('div', { class: 's1-btiles', role: 'group', 'aria-label': 'Sound tiles' });
+          let busy = false;
+          C.buildTiles.forEach((t) => {
+            const right = t === W.team;
+            const tile = h('button', { class: 's1-btile' + (right ? ' is-target' : ''), type: 'button', 'data-tile': t, 'aria-label': 'Sound tile ' + t.split('').join(' ') }, t);
+            tile.addEventListener('click', async () => {
+              if (busy) return;
+              if (!right) {
+                /* Wrong tile: gentle wiggle, nothing is placed, so a misspelled word never shows. */
+                tile.classList.remove('is-wrong'); void tile.offsetWidth; tile.classList.add('is-wrong');
+                setTimeout(() => tile.classList.remove('is-wrong'), 600);
+                Snd.stop(); Snd.play(SFX.tryagain);
+                return;
+              }
+              busy = true;
+              Snd.stop();
+              /* The tile flies up and snaps into the empty sound spot. */
+              const fly = tile.cloneNode(true);
+              fly.className = 's1-btile s1-fly';
+              const a0 = tile.getBoundingClientRect(), b0 = slot.getBoundingClientRect();
+              fly.style.left = a0.left + 'px'; fly.style.top = a0.top + 'px';
+              fly.style.width = a0.width + 'px'; fly.style.height = a0.height + 'px';
+              document.body.append(fly);
+              const dx = (b0.left + b0.width / 2) - (a0.left + a0.width / 2);
+              const dy = (b0.top + b0.height / 2) - (a0.top + a0.height / 2);
+              const sc = Math.min(1, (b0.height * 0.95) / a0.height);
+              try {
+                await fly.animate([
+                  { transform: 'translate(0,0) scale(1)' },
+                  { transform: 'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 26) + 'px) scale(' + (1 + sc) / 2 + ')' },
+                  { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }
+                ], { duration: 480, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).finished;
+              } catch (e) { /* animation cancelled */ }
+              fly.remove();
+              if (!slot.isConnected) return;
+              slot.textContent = W.team;
+              slot.classList.add('is-filled');
+              frame.classList.add('is-done');
+              bounce2();
+              /* Gentle chime, then Jenny reads the finished word (timed, so a clip that never fires 'ended' can't stall the build). */
+              if (SFX.ding) Snd.play(SFX.ding);
+              await sleepMs(480);
+              Snd.play(W.audio);
+              await sleepMs(Math.min(2600, 700 + 160 * W.word.length));
+              await sleepMs(450);
+              if (!frame.isConnected) return;
+              /* The finished word hops down into its categorized bucket. */
+              const card = makeWord(W);
+              const dest = buckets[W.g];
+              dest.append(card);
+              const from = frame.getBoundingClientRect(), to = card.getBoundingClientRect();
+              card.classList.add('is-read');
+              try {
+                await card.animate([
+                  { transform: 'translate(' + ((from.left + from.width / 2) - (to.left + to.width / 2)) + 'px,' + ((from.top + from.height / 2) - (to.top + to.height / 2)) + 'px) scale(1.25)', opacity: .2 },
+                  { transform: 'translate(0,-8px) scale(1.06)', opacity: 1, offset: .8 },
+                  { transform: 'translate(0,0) scale(1)', opacity: 1 }
+                ], { duration: 560, easing: 'cubic-bezier(.3,.7,.3,1)' }).finished;
+              } catch (e) { /* */ }
+              built += 1;
+              if (built >= total) {
+                await sleepMs(250);
+                if (view.scr.ok() && beat === 1) { show(); Snd.play(A + 'b2_complete.mp3'); }
+                return;
+              }
+              await sleepMs(300);
+              if (view.scr.ok() && beat === 1) show();
+            });
+            bt.append(tile);
+          });
+          builder.append(dots, frame, bt);
+        }
+        body.append(builder);
+
+        const groups = h('div', { class: 's1-groups s1-groups-' + C.groups.length + (complete ? ' is-complete' : '') });
+        const buckets = [];
+        function makeWord(W) {
+          const g = C.groups[W.g];
+          const b = h('button', { class: 's1-word is-read', type: 'button', 'data-word': W.word },
+            h('span', { class: 's1-star', 'aria-hidden': 'true' }, '\u2605'),
+            h('span', { class: 's1-wtext' }, ...marked(W.word, g.team)));
+          b.addEventListener('click', () => {
+            read[W.word] = 1;
+            b.classList.add('is-read', 'is-lit');
+            setTimeout(() => b.classList.remove('is-lit'), 900);
+            Snd.stop(); Snd.play(W.audio);
+          });
+          return b;
+        }
+        C.groups.forEach((g, gi) => {
+          const card2 = h('div', { class: 's1-group', 'data-team': g.team, 'data-g': String(gi) });
           card2.append(h('div', { class: 's1-ghead' },
-            g.pic ? h('img', { class: 's1-gpic', src: g.pic, alt: '', draggable: 'false' }) : null,
+            g.pic ? h('img', { class: 's1-gpic', src: g.pic, alt: '', draggable: 'false' }) : h('span', { class: 's1-gpic s1-gbadge', 'aria-hidden': 'true' }, '\u2605'),
             h('div', { class: 's1-glabel' }, h('span', { class: 's1-gteam' }, g.team), h('span', { class: 's1-gwhere' }, g.where))));
           const wl = h('div', { class: 's1-gwords' });
-          g.words.forEach(([w, src]) => {
-            const b = h('button', { class: 's1-word' + (read[w] ? ' is-read' : ''), type: 'button', 'data-word': w },
-              h('span', { class: 's1-star', 'aria-hidden': 'true' }, '\u2605'),
-              h('span', { class: 's1-wtext' }, ...marked(w, g.team)));
-            b.addEventListener('click', () => {
-              read[w] = 1;
-              b.classList.add('is-read', 'is-lit');
-              setTimeout(() => b.classList.remove('is-lit'), 900);
-              Snd.stop(); Snd.play(src);
-            });
-            wl.append(b);
-          });
+          C.build.forEach((W, i) => { if (W.g === gi && i < built) wl.append(makeWord(W)); });
+          buckets.push(wl);
           card2.append(wl);
           groups.append(card2);
         });
         body.append(groups);
-        const mini = h('div', { class: 's1-miniguides', 'aria-hidden': 'true' },
-          h('img', { class: 's1-guide s1-frill', src: 'img/zf/frill-talk.webp', alt: '', draggable: 'false' }),
-          h('img', { class: 's1-guide s1-zip', src: 'img/zf/zip-talk.webp', alt: '', draggable: 'false' }));
+        const mini = h('div', { class: 's1-miniguides', 'aria-hidden': 'true' }, frill, zip);
         body.append(mini);
+        bounce2 = bounce;
+        if (complete) setTimeout(() => { if (view.scr.ok() && beat === 1) view.glowNext(); }, 30);
       }
 
       if (n === 2) {
@@ -259,7 +451,7 @@
 
       const replayFn = () => seq(replayList);
       view.setReplay(replayFn);
-      setTimeout(() => { if (view.scr.ok()) replayFn(); }, 80);
+      setTimeout(() => { if (view.scr.ok()) { if (n === 0 && liveStart) liveStart(); if (!(n === 1 && built > 0)) replayFn(); } }, 80);
       if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
     }
 
@@ -283,7 +475,7 @@
         again.setAttribute('aria-label', 'Review');
         const lab = [...again.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
         if (lab) lab.textContent = 'Review'; else again.append('Review');
-        again.addEventListener('click', () => { Snd.stop(); beat = 0; checkIdx = 0; checkDone[0] = checkDone[1] = checkDone[2] = false; show(); });
+        again.addEventListener('click', () => { Snd.stop(); beat = 0; built = 0; checkIdx = 0; checkDone[0] = checkDone[1] = checkDone[2] = false; show(); });
         rep.replaceWith(again);
       }
       const f = nav.querySelector('.ir-forward');
