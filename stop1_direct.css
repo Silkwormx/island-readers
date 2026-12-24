@@ -292,3 +292,9 @@ body.teacher-mode .s1-choice{padding-top:.4rem;padding-bottom:.45rem}
 .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:s1nextpulse .7s ease-in-out 3}
 @media (prefers-reduced-motion:reduce){.s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}}
 body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
+
+/* IR-158: phone Beat 3 choices with long multi-syllable words (picture, station, basement) wrap instead of spilling past the card and screen edges. Desktop unchanged. */
+@media (max-width: 600px) {
+  .s1-choices{flex-wrap:wrap;justify-content:center;max-width:100%}
+  .s1-choice{max-width:100%}
+}
