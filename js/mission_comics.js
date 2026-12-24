@@ -266,7 +266,7 @@
       if (pillText) {
         const m = /Stop\s+(\d+)\s+of\s+(\d+)/.exec(pillText.textContent || '');
         const tail = m ? ('Stop ' + m[1] + ' of ' + m[2]) : 'Stop 1';
-        pillText.textContent = 'Unit ' + C.unit + ' \u00b7 Lesson 1 \u00b7 ' + C.focus + ' \u00b7 ' + tail;
+        pillText.textContent = 'Unit\u00a0' + C.unit + ' \u00b7 Lesson\u00a01 \u00b7 ' + C.focus;
         pill.setAttribute('aria-label', pillText.textContent);
         pill.classList.add('mc-pill');
       }
