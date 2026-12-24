@@ -869,6 +869,12 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11trail[data-view="fill"] .u11t-sent{font-size:clamp(1.2rem,3.4vh,1.7rem)}
 }
 
+/* IR-151: Unit 1 Lesson 1 "Where is the sound?" has 2 choices (Beginning, Middle), centered. */
+.u11t-wherechoices.u11t-where2{justify-content:center;align-items:stretch;margin-inline:auto}
+@media (min-width:900px){
+  .u11t-wherechoices.u11t-where2{width:min(100%,46rem)}
+  .u11t-wherechoices.u11t-where2 .u11t-wherebtn{flex:1 1 0;max-width:22rem}
+}
 /* IR-152: final-stop number badge on the gem-trail finish bell. It matches the trail stop circles (cream fill,
    dark ring, Andika bold) and is tucked under the bottom-center of the bell node, below the bell face and clapper.
    Kept in this file because gemtrail.css ends inside an unclosed @media (max-width:400px) block on main. */
