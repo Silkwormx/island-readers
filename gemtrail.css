@@ -119,7 +119,13 @@
 .gt-stop .u11t-stop-face{width:2.7rem;height:2.7rem;font-size:1.15rem}
 .gt-stop.is-done .u11t-stop-face,.gt-stop.is-done .u11t-stop-face img{width:3rem;height:3rem}
 .gt-stop.is-now .u11t-stop-face{box-shadow:0 0 0 4px var(--bell),0 3px 0 rgba(43,37,64,.28);background:#fff}
-.gt-stop.is-now{animation:gt-bounce 1.8s ease-in-out infinite;z-index:6}
+/* IR-154: the "you are here" bounce used to move the whole Stop button up and down by 7px. On a phone, a tap
+   near the bottom edge of the bouncing next stop (Stop 1 on a fresh trail) could land on the button at touch-down
+   but on the map at touch-up once the button had bounced away, so the click went to the map and the stop did not
+   open. The bounce now moves only the inner circle, so the button's touch target stays perfectly still. */
+.gt-stop.is-now{z-index:6}
+.gt-stop.is-now .u11t-stop-face{animation:gt-facebounce 1.8s ease-in-out infinite}
+@keyframes gt-facebounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .gt-stop.is-done .u11t-stop-face img{animation:gt-glint 5s ease-in-out infinite;animation-delay:calc(var(--i) * .45s)}
 .gt-stoplabel{position:absolute;top:100%;left:50%;transform:translate(-50%,.35rem);white-space:nowrap;padding:.28rem .6rem .32rem;border-radius:.6rem;
   background:#FFF8E7;border:2px solid var(--bell);font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540;pointer-events:none;overflow:visible;line-height:1.25;z-index:5}
