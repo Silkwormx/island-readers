@@ -310,10 +310,11 @@
     /* IR-35 Foundations: a lesson can list its own stops (id, name, beats). */
     if (L && L.stops) return finishStops(L, withExtraSort(L, L.stops.map((st) => Object.assign({ beats: [st.id] }, st))));
     if (L && L.key === 'u12') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      /* IR-138: Unit 1 Lessons 2 to 4 open Stop 1 with the song, so their silly rhymes play right after it. */
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where', 'rhymes'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u13') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where', 'rhymes'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u41') {
       /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
@@ -327,7 +328,7 @@
       return finishStops(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear')));
     }
     if (L && L.key === 'u14') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['song', 'rhymes'] }].concat(STOPS.slice(1))));
     }
     if (L && L.routine) {
       /* IR-30 lesson routine: direct instruction, the song stop with two sound games, word games,
@@ -3510,24 +3511,27 @@
       const pack = chantPack(L);
       const chant = pack.lines || [];
       const chantPics = pack.pics || null;
-      let k = 0;
+      /* IR-138: the 'rhymes' beat shows only the silly rhyme lines (skip the meet slides). */
+      const skipMeet = !!ctx.rhymesOnly;
+      const meetN = skipMeet ? 0 : L.meet.length;
+      let k = meetN;
       let raDone = false;
       function show() {
-        if (k >= L.meet.length + chant.length) {
+        if (k >= meetN + chant.length) {
           /* IR-132: Kid Mode read-aloud mic check on the Stop 1 example words. */
           const raWords = readAloudWords(L);
           if (!raDone && raWords.length && IR.readAloud && IR.readAloud.enabled()) {
             raDone = true;
             const view = shell(ctx.app, L, {
               title: stopName(L, 0), view: 'readaloud', count: '',
-              onNext() { ctx.next(); }, onBack() { k = Math.max(0, L.meet.length + chant.length - 1); show(); }
+              onNext() { ctx.next(); }, onBack() { k = Math.max(meetN, meetN + chant.length - 1); show(); }
             });
             IR.readAloud.step(view, raWords, () => ctx.next());
             return;
           }
           ctx.next(); return;
         }
-        if (k >= L.meet.length) { showChant(k - L.meet.length); return; }
+        if (k >= meetN) { showChant(k - meetN); return; }
         const m = L.meet[k];
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'concept', count: (k + 1) + ' of ' + L.meet.length,
@@ -3656,7 +3660,7 @@
         const view = shell(ctx.app, L, {
           title: stopName(L, 0), view: 'chant', count: (i + 1) + ' of ' + chant.length,
           onNext() { k++; show(); },
-          onBack() { if (k > 0) { k--; show(); } else ctx.prev(); }
+          onBack() { if (k > meetN) { k--; show(); } else ctx.prev(); }
         });
         const img = picSrc ? h('img', { class: 'gt-chantpic', src: picSrc, alt: line }) : null;
         if (img) {
@@ -3718,6 +3722,12 @@
         play().then((ok) => { if (ok && view.scr.ok()) view.glowNext(); });
       }
       show();
+    },
+    /* IR-138: silly rhymes at the end of Stop 1 for Unit 1 Lessons 2 to 4. */
+    rhymes(ctx) {
+      const pack = chantPack(ctx.L);
+      if (!(pack.lines && pack.lines.length)) { ctx.next(); return; }
+      PLAY.meet(Object.assign({}, ctx, { rhymesOnly: true }));
     },
     hear(ctx) {
       const L = ctx.L;
