@@ -868,3 +868,10 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11trail[data-view="picsent"] .u11t-sent,
   .u11trail[data-view="fill"] .u11t-sent{font-size:clamp(1.2rem,3.4vh,1.7rem)}
 }
+
+/* IR-151: Unit 1 Lesson 1 "Where is the sound?" has 2 choices (Beginning, Middle), centered. */
+.u11t-wherechoices.u11t-where2{justify-content:center;align-items:stretch;margin-inline:auto}
+@media (min-width:900px){
+  .u11t-wherechoices.u11t-where2{width:min(100%,46rem)}
+  .u11t-wherechoices.u11t-where2 .u11t-wherebtn{flex:1 1 0;max-width:22rem}
+}

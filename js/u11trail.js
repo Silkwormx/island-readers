@@ -1253,7 +1253,11 @@
       if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) fitLines(); }).observe(lyricBox);
     },
     where(ctx) {
-      const DEMO = 'Where is the aa sound? Beginning, middle, or end?';
+      /* IR-151: the old demo clip said "Where is the AA sound? Beginning, middle, or end?".
+         Now Jenny says "Where is the" + the clean short a sound + "sound?". Short a is only
+         at the beginning or the middle of these words, so there are 2 choices. */
+      const WHERE_PROMPT = ['audio/stop6/where_is_the.mp3', 'audio/phonemes/a.mp3', 'audio/stop6/sound.mp3'];
+      const WORD_PAUSE = 300;
       const items = [
         { word: 'ant', pos: 'beginning', pic: 'ant' },
         { word: 'ask', pos: 'beginning' },
@@ -1270,8 +1274,10 @@
       });
       let i = 0;
       let locked = false;
+      /* IR-151: 'ask' gets its own gently padded clip on this stop (audio/stop6/ask.mp3); other words keep their clips. */
+      function sayWhereWord(word) { return word === 'ask' ? Snd.play('audio/stop6/ask.mp3') : sayText(word); }
       function posIcon(place) {
-        const marks = ['beginning', 'middle', 'end'];
+        const marks = ['beginning', 'middle'];
         const row = h('span', { class: 'u11t-posicon', 'aria-hidden': 'true' });
         marks.forEach((m) => {
           row.append(h('i', { class: 'u11t-posbox' + (m === place ? ' is-on' : '') }));
@@ -1296,8 +1302,8 @@
         view.setNext(goOn);
         view.setBack(() => { if (i > 0) { i--; round(); } else ctx.prev(); });
         const status = h('p', { class: 'u11t-status' }, '\u00a0');
-        const places = ['beginning', 'middle', 'end'];
-        const row = h('div', { class: 'u11t-choices u11t-wherechoices' });
+        const places = ['beginning', 'middle'];
+        const row = h('div', { class: 'u11t-choices u11t-wherechoices u11t-where2' });
         places.forEach((place, n) => {
           const b = h('button', {
             class: 'u11t-choice u11t-wherebtn', type: 'button',
@@ -1311,7 +1317,7 @@
         view.stage.append(h('div', { class: 'u11t-card u11t-where' },
           pic,
           h('p', { class: 'u11t-line' }, wordNode(item.word)),
-          hearPrompt('Where is the aa sound?', () => sayText(item.word)),
+          hearPrompt('Where is the a sound?', () => sayWhereWord(item.word)),
           row, status));
         function hit(ok, btn) {
           if (locked) return;
@@ -1325,8 +1331,8 @@
             if (rightBtn) rightBtn.classList.add('right');
             status.textContent = item.pos.charAt(0).toUpperCase() + item.pos.slice(1);
             const release = () => { if (view.scr.ok()) { locked = false; } };
-            view.setReplay(() => sayText(item.word));
-            whenDone(sayText(item.word), 2500).then(release);
+            view.setReplay(() => sayWhereWord(item.word));
+            whenDone(sayWhereWord(item.word), 2500).then(release);
             return;
           }
           if (ctx.stats) { ctx.stats.firstN++; ctx.stats.firstOk++; }
@@ -1334,15 +1340,29 @@
           if (btn) btn.classList.add('right');
           if (IR.gemTrail && IR.gemTrail.cheer) IR.gemTrail.cheer(view.screen);
           status.textContent = 'Yes. ' + item.pos;
-          goAfterRight(view, goOn, sayText(item.word));
+          goAfterRight(view, goOn, sayWhereWord(item.word));
         }
-        const playWord = () => sayText(item.word);
+        const playWord = () => sayWhereWord(item.word);
         view.setReplay(playWord);
+        function sayWherePrompt() {
+          Snd.stop(); const id = Snd.id;
+          return (async () => {
+            for (let n = 0; n < WHERE_PROMPT.length; n++) {
+              if (Snd.id !== id) return false;
+              await Snd.play(WHERE_PROMPT[n], { keep: true });
+              if (Snd.id !== id) return false;
+              if (n < WHERE_PROMPT.length - 1) await IR.sleep(90);
+            }
+            return true;
+          })();
+        }
+        /* A short breathing pause before the word, so it does not jump in right after the prompt or the screen change. */
+        const wordAfterPause = () => IR.sleep(WORD_PAUSE).then(() => { if (view.scr.ok()) return playWord(); });
         if (first) (IR.waitAfterSong || ((fn) => fn()))(() => {
           if (!view.scr.ok()) return;
-          whenDone(sayText(DEMO), 3500).then(() => { if (view.scr.ok()) playWord(); });
+          whenDone(sayWherePrompt(), 4500).then(() => { if (view.scr.ok()) wordAfterPause(); });
         });
-        else playWord();
+        else wordAfterPause();
       }
       round();
     },
