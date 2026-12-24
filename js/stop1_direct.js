@@ -1,6 +1,6 @@
 /* IR-149 prototype: Stop 1 Direct Instruction board (I Do, We Do, You Do) for Unit 1 Lesson 1 (u11, Short a)
    and Unit 14 Lesson 1 (u141, aw, au, augh). Replaces the Mission Comic on these two lessons only.
-   Voice: Edge TTS Jenny (en-US-JennyNeural, rate +2% (+4% for the praise), pitch +0Hz; IR-153 brisker pace, shorter gaps) for directions and words.
+   Voice: Edge TTS Jenny (en-US-JennyNeural, rate -2%, pitch +0Hz; IR-154 eased back a notch from IR-153's +2% to a natural, comfortable pace, still brisker than the old -8%) for directions and words.
    Isolated sounds ALWAYS play the app's existing clean sound clips: audio/phonemes/a.mp3 (short a) and audio/snd/aw.mp3 (/aw/).
    Jenny never pronounces an isolated phoneme: lines that introduce a sound are sequenced around the human clip. */
 (function () {
@@ -23,7 +23,7 @@
         { team: 'a', letters: ['a'], pre: '', post: 'pple', word: 'apple', pic: 'img/stop1/apple.webp', audio: 'audio/w_apple.mp3' }
       ],
       b1: [A + 'b1_u11_a.mp3', SHORT_A, A + 'b1_u11_b.mp3'],
-      b1cap: 'Your mission today is this sound: /a/. The letter a says this sound. Tap the big a to hear it again.',
+      b1cap: 'Your mission today is this sound: /a/. The letter a says this sound, like in apple. Tap the big a to hear it again.',
       b2: [A + 'b2_u11_build.mp3'],
       b2cap: 'Tap the glowing sound tile to finish each word. Watch it hop into its group.',
       buildTiles: ['a'],
@@ -125,6 +125,7 @@
     let liveStart = null;
     let bounce2 = () => {};
     const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+    const SETTLE_MS = 350; /* IR-154: brief settle pause after a slide/beat change before Jenny speaks */
     /* IR-153: shared word clips (audio/w_*.mp3) carry about 1.1 s of silent tail after the spoken word.
        Wait only until the word has been spoken (plus a small margin), never past the clip end, so the
        silent tail no longer stalls the next step. The clip files themselves are unchanged. */
@@ -516,6 +517,8 @@
 
       const replayFn = () => seq(replayList);
       view.setReplay(replayFn);
+      /* IR-154: a small settle pause (~350 ms, was 80 ms) after a Stop 1 beat/slide appears before Jenny starts talking.
+         Beat 1's Living Letters start in this same timer, so hop -> bump -> fuse -> word stays synced with the narration. */
       setTimeout(() => {
         if (!view.scr.ok()) return;
         if (n === 0 && liveStart) liveStart();
@@ -523,7 +526,7 @@
           const played = replayFn();
           if (n === 0 && played && played.then) played.then((ok) => { if (ok !== false && view.scr.ok() && beat === 0) pulseNext(); });
         }
-      }, C.settleMs != null ? C.settleMs : 80);
+      }, C.settleMs != null ? C.settleMs : SETTLE_MS);
       if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
     }
 
