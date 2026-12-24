@@ -286,3 +286,9 @@ body.teacher-mode .s1-choice{padding-top:.4rem;padding-bottom:.45rem}
   .s1-group{gap:.35rem;padding:.35rem .35rem}
   .s1-ghead{width:5.6rem}
 }
+
+/* IR-153: gentle pulse on Next right when a Stop 1 beat finishes, so kids see it is ready to tap (no auto-advance). */
+@keyframes s1nextpulse{0%,100%{transform:scale(1)}35%{transform:scale(1.07)}70%{transform:scale(1)}}
+.s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:s1nextpulse .7s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){.s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}}
+body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
