@@ -1869,7 +1869,11 @@
       'aria-label': endLocked
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
-    }, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
+    }, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem,
+      /* IR-152: a numbered badge matching the trail stop circles, tucked at the bottom of the finish bell,
+         so kids and parents see the bell is the last stop (Stop 10 on 9-stop trails). */
+      h('span', { class: 'u11t-stop-face gt-endnum', 'aria-hidden': 'true' }, String(stopCount(L) + 1)));
+    end.setAttribute('aria-label', 'Stop ' + (stopCount(L) + 1) + '. ' + end.getAttribute('aria-label'));
     if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
