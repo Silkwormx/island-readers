@@ -1,6 +1,6 @@
 /* IR-149 prototype: Stop 1 Direct Instruction board (I Do, We Do, You Do) for Unit 1 Lesson 1 (u11, Short a)
    and Unit 14 Lesson 1 (u141, aw, au, augh). Replaces the Mission Comic on these two lessons only.
-   Voice: Edge TTS Jenny (en-US-JennyNeural, rate -8%, pitch +0Hz) for directions and words.
+   Voice: Edge TTS Jenny (en-US-JennyNeural, rate +2% (+4% for the praise), pitch +0Hz; IR-153 brisker pace, shorter gaps) for directions and words.
    Isolated sounds ALWAYS play the app's existing clean sound clips: audio/phonemes/a.mp3 (short a) and audio/snd/aw.mp3 (/aw/).
    Jenny never pronounces an isolated phoneme: lines that introduce a sound are sequenced around the human clip. */
 (function () {
@@ -109,6 +109,20 @@
     let liveStart = null;
     let bounce2 = () => {};
     const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+    /* IR-153: shared word clips (audio/w_*.mp3) carry about 1.1 s of silent tail after the spoken word.
+       Wait only until the word has been spoken (plus a small margin), never past the clip end, so the
+       silent tail no longer stalls the next step. The clip files themselves are unchanged. */
+    const WORD_SPOKEN_MS = 950;
+    function wordSpoken(done) {
+      return Promise.race([done, sleepMs(WORD_SPOKEN_MS)]);
+    }
+    /* IR-153: gentle pulse on Next right when a beat finishes, so kids see it is ready (no auto-advance). */
+    function pulseNext() {
+      const f = ctx.app.querySelector('.u11t-nav .ir-forward');
+      if (!f) return;
+      f.classList.add('u11t-ready');
+      f.classList.remove('s1-nextpulse'); void f.offsetWidth; f.classList.add('s1-nextpulse');
+    }
 
     function show() {
       const n = beat;
@@ -224,8 +238,8 @@
         function replayAll() {
           Snd.unlocked = true;
           /* IR-150: build the stage once and run the synced hop once (no silent first pass). */
-          syncedLive(liveIdx, 2500);
-          const fuseAt = 2760;
+          syncedLive(liveIdx, 1660);
+          const fuseAt = 1920;
           later(fuseAt, () => { setPhase('fuse'); bounce(); });
           later(fuseAt + 1250, () => setPhase('word'));
           seq(replayList);
@@ -246,9 +260,9 @@
           later(bumpAt, () => setPhase('bump'));
         }
         liveStart = () => {
-          syncedLive(0, 2500);
-          later(2760, () => { setPhase('fuse'); bounce(); });
-          later(4010, () => setPhase('word'));
+          syncedLive(0, 1660);
+          later(1920, () => { setPhase('fuse'); bounce(); });
+          later(3170, () => setPhase('word'));
         };
       }
 
@@ -302,7 +316,7 @@
                   { transform: 'translate(0,0) scale(1)' },
                   { transform: 'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 26) + 'px) scale(' + (1 + sc) / 2 + ')' },
                   { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }
-                ], { duration: 480, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).finished;
+                ], { duration: 340, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).finished; /* IR-153: was 480 */
               } catch (e) { /* animation cancelled */ }
               fly.remove();
               if (!slot.isConnected) return;
@@ -310,13 +324,14 @@
               slot.classList.add('is-filled');
               frame.classList.add('is-done');
               bounce2();
-              /* Jenny reads the finished word right after the snap (~220 ms). */
-              await sleepMs(220);
+              /* IR-153: Jenny reads the finished word ~120 ms after the snap (was 220 ms). */
+              await sleepMs(120);
               if (!slot.isConnected) return;
               const wordDone = Snd.play(W.audio);
-              /* Move on as soon as Jenny finishes the word (timed fallback so a clip that never fires 'ended' can't stall the build). */
-              await Promise.race([wordDone, sleepMs(2600)]);
-              await sleepMs(250);
+              const spoken = wordSpoken(wordDone);
+              /* IR-153: give kids a quick ~280 ms beat to see the completed word, then hop it into its group
+                 while Jenny says it (was: wait for the whole word clip incl. ~1.1 s silent tail + 250 ms). */
+              await sleepMs(280);
               if (!frame.isConnected) return;
               /* The finished word hops down into its categorized bucket. */
               const card = makeWord(W);
@@ -332,15 +347,17 @@
                   { transform: 'translate(' + ((from.left + from.width / 2) - (to.left + to.width / 2)) + 'px,' + ((from.top + from.height / 2) - (to.top + to.height / 2)) + 'px) scale(1.25)', opacity: .2 },
                   { transform: 'translate(0,-8px) scale(1.06)', opacity: 1, offset: .8 },
                   { transform: 'translate(0,0) scale(1)', opacity: 1 }
-                ], { duration: 560, easing: 'cubic-bezier(.3,.7,.3,1)' }).finished;
+                ], { duration: 300, easing: 'cubic-bezier(.3,.7,.3,1)' }).finished; /* IR-153: was 560 */
               } catch (e) { /* */ }
               built += 1;
+              /* Never move on before Jenny has finished saying the word. */
+              await spoken;
               if (built >= total) {
-                await sleepMs(250);
+                await sleepMs(120); /* IR-153: was 250 */
                 if (view.scr.ok() && beat === 1) { show(); Snd.play(A + 'b2_complete.mp3'); }
                 return;
               }
-              await sleepMs(150);
+              await sleepMs(60); /* IR-153: was 150 */
               if (view.scr.ok() && beat === 1) show();
             });
             bt.append(tile);
@@ -385,12 +402,12 @@
         });
         body.append(groups);
         bounce2 = bounce;
-        if (complete) setTimeout(() => { if (view.scr.ok() && beat === 1) view.glowNext(); }, 30);
+        if (complete) setTimeout(() => { if (view.scr.ok() && beat === 1) pulseNext(); }, 30);
       }
 
       if (n === 2) {
         const q = C.checks[checkIdx];
-        caption = q.kind === 'frame' ? 'Tap the spelling that finishes the word.' : 'Listen. Tap the word you hear.';
+        caption = q.kind === 'frame' ? 'Tap the spelling that finishes the word.' : 'Tap the word you hear.';
         const wrap = h('div', { class: 's1-check' });
         const prog = h('div', { class: 's1-cdots', 'aria-hidden': 'true' });
         checkDone.forEach((d, i) => prog.append(h('span', { class: 's1-cdot' + (d ? ' is-done' : '') + (i === checkIdx ? ' is-now' : '') })));
@@ -405,7 +422,8 @@
           prompt.append(h('div', { class: 's1-frame' }, q.before ? h('span', { class: 's1-bpart' }, h('span', { class: 's1-glyph' }, q.before)) : null, frameSlot, q.after ? h('span', { class: 's1-bpart' }, h('span', { class: 's1-glyph' }, q.after)) : null));
           replayList = [A + 'b3_frame.mp3'];
         } else {
-          replayList = [A + 'b3_listen.mp3', q.audio];
+          /* IR-153: the direction is spoken once, on the first item only; later items say just the target word. */
+          replayList = checkIdx === 0 ? [A + 'b3_listen.mp3', q.audio] : [q.audio];
         }
         hear.addEventListener('click', () => { Snd.unlocked = true; seq(q.kind === 'frame' ? replayList : [q.audio], 200); });
         wrap.append(prompt);
@@ -430,13 +448,20 @@
               /* IR-150: Jenny says the spoken praise ("Yes. You got it.") only on the first correct check;
                  the 2nd and 3rd correct checks get just the crisp chime plus the word, so it never feels repetitive. */
               const firstPraise = checkDone.filter(Boolean).length === 1;
-              await Snd.seq([SFX.ding, q.audio, firstPraise ? A + 'fb_right.mp3' : null].filter(Boolean), 150);
+              /* IR-153: chime, then the word; move on once the word is spoken (skip its ~1.1 s silent tail), then
+                 the crisp first-only praise clip audio/stop1/praise_right.mp3 ("Yes, you got it!"). */
+              await Snd.seq([SFX.ding].filter(Boolean), 80);
+              if (!view.scr.ok()) return;
+              await wordSpoken(Snd.play(q.audio, { keep: true }));
+              if (!view.scr.ok()) return;
+              if (firstPraise) { await sleepMs(80); await Snd.play(A + 'praise_right.mp3', { keep: true }); }
               if (!view.scr.ok()) return;
               if (checkIdx < C.checks.length - 1) {
-                setTimeout(() => { if (view.scr.ok() && beat === 2) { checkIdx += 1; show(); } }, 500);
+                setTimeout(() => { if (view.scr.ok() && beat === 2) { checkIdx += 1; show(); } }, 220); /* IR-153: was 500 */
               } else {
                 finishBar(screen);
-                setTimeout(() => { if (view.scr.ok()) Snd.play(A + 'fb_done.mp3'); }, 200);
+                pulseNext();
+                setTimeout(() => { if (view.scr.ok()) Snd.play(A + 'fb_done.mp3'); }, 150);
               }
             } else {
               b.classList.add('is-try');
@@ -469,7 +494,14 @@
 
       const replayFn = () => seq(replayList);
       view.setReplay(replayFn);
-      setTimeout(() => { if (view.scr.ok()) { if (n === 0 && liveStart) liveStart(); if (!(n === 1 && built > 0)) replayFn(); } }, 80);
+      setTimeout(() => {
+        if (!view.scr.ok()) return;
+        if (n === 0 && liveStart) liveStart();
+        if (!(n === 1 && built > 0)) {
+          const played = replayFn();
+          if (n === 0 && played && played.then) played.then((ok) => { if (ok !== false && view.scr.ok() && beat === 0) pulseNext(); });
+        }
+      }, 80);
       if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
     }
 
