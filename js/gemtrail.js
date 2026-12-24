@@ -310,10 +310,10 @@
     /* IR-35 Foundations: a lesson can list its own stops (id, name, beats). */
     if (L && L.stops) return finishStops(L, withExtraSort(L, L.stops.map((st) => Object.assign({ beats: [st.id] }, st))));
     if (L && L.key === 'u12') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['meet', 'song', 'where'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u13') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['song', 'where'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['meet', 'song', 'where'] }].concat(STOPS.slice(1))));
     }
     if (L && L.key === 'u41') {
       /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
@@ -327,7 +327,7 @@
       return finishStops(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear')));
     }
     if (L && L.key === 'u14') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['song'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['meet', 'song'] }].concat(STOPS.slice(1))));
     }
     if (L && L.routine) {
       /* IR-30 lesson routine: direct instruction, the song stop with two sound games, word games,
@@ -3504,6 +3504,7 @@
       /* IR-139 prototype: Unit 14 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/comic_u141.js). */
       /* IR-149 prototype: Unit 14 Lesson 1 Stop 1 is the Direct Instruction board (js/stop1_direct.js). */
       if (L.key === 'u141' && IR.stop1Direct && IR.stop1Direct.has('u141')) { IR.stop1Direct.open(ctx, 'u141'); return; }
+      if (IR.stop1Direct && IR.stop1Direct.has(L.key)) { IR.stop1Direct.open(ctx, L.key); return; }
       if (L.key === 'u141' && IR.u141Comic) { IR.u141Comic(ctx); return; }
       /* IR-142: Units 2 to 5 Lesson 1 Stop 1 is a Frill and Zip Mission Comic (js/mission_comics.js). */
       if (IR.missionComics && IR.missionComics.has(L.key) && /^u[2-5]1$/.test(L.key)) { IR.missionComics.open(ctx, L.key); return; }

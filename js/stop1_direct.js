@@ -89,8 +89,24 @@
     return [w.slice(0, i), w.slice(i, i + team.length), w.slice(i + team.length)];
   }
   function marked(w, team) {
+    const vce = /^([aeiou])_e$/i.exec(String(team || ''));
+    if (vce) {
+      const m = new RegExp('^(.*?)(' + vce[1] + ')([^aeiou]+)(e)$', 'i').exec(w);
+      if (m) return [m[1], h('span', { class: 's1-team' }, m[2]), m[3], h('span', { class: 's1-team' }, m[4])];
+    }
     const p = split(w, team);
+    if (!p[1]) return [w];
     return [p[0], h('span', { class: 's1-team' }, p[1]), p[2]];
+  }
+  function soundOf(LV, C) {
+    const s = (LV && LV.sound) || (C && C.sound);
+    if (!s) return [];
+    return Array.isArray(s) ? s.filter(Boolean) : [s];
+  }
+  function playSound(list) {
+    if (!list || !list.length) return;
+    if (list.length === 1) { Snd.play(list[0], { keep: true }); return; }
+    Snd.seq(list, 90);
   }
   function seq(list, gap) { Snd.stop(); return Snd.seq(list.filter(Boolean), gap == null ? 220 : gap); }
 
@@ -141,7 +157,8 @@
       const pill = screen && screen.querySelector('.gt-stopmark');
       const pillText = pill && pill.querySelector('.gt-stoptext');
       if (pillText) {
-        pillText.textContent = 'Unit\u00a0' + C.unit + ' \u00b7 Lesson\u00a01 \u00b7 ' + C.focus;
+        const lnum = C.lesson || (L && L.n && String(L.n).split('.')[1]) || 1;
+        pillText.textContent = 'Unit\u00a0' + C.unit + ' \u00b7 Lesson\u00a0' + lnum + ' \u00b7 ' + C.focus;
         pill.setAttribute('aria-label', pillText.textContent);
       }
       const where = screen && screen.querySelector('.u11t-top .gt-where');
@@ -192,11 +209,15 @@
             h('span', { class: 's1-lw-pic' }, LV.pic
               ? h('img', { src: LV.pic, alt: LV.word, draggable: 'false' })
               : h('span', { class: 's1-lw-badge', 'aria-hidden': 'true' }, '\u2605')),
-            h('span', { class: 's1-lw-text' },
-              LV.pre ? h('span', { class: 's1-lw-part' }, LV.pre) : null,
-              h('span', { class: 's1-lw-team' }, LV.team),
-              LV.post ? h('span', { class: 's1-lw-part' }, LV.post) : null));
-          word.addEventListener('click', () => { Snd.stop(); Snd.seq([LV.audio, C.sound], 200); });
+            h('span', { class: 's1-lw-text' }, ...(LV.vce
+              ? [LV.pre ? h('span', { class: 's1-lw-part' }, LV.pre) : null,
+                 h('span', { class: 's1-lw-team' }, LV.vce[0]),
+                 LV.mid ? h('span', { class: 's1-lw-part' }, LV.mid) : null,
+                 h('span', { class: 's1-lw-team' }, LV.vce[1])]
+              : [LV.pre ? h('span', { class: 's1-lw-part' }, LV.pre) : null,
+                 h('span', { class: 's1-lw-team' }, LV.team),
+                 LV.post ? h('span', { class: 's1-lw-part' }, LV.post) : null])));
+          word.addEventListener('click', () => { Snd.stop(); Snd.seq([LV.audio].concat(soundOf(LV, C)), 200); });
           stage.append(lets, fuse, spark, word);
           stage.setAttribute('data-team', LV.team);
         }
@@ -215,7 +236,7 @@
           later(tBump, () => setPhase('bump'));
           later(tBump + 260, () => {
             setPhase('fuse');
-            if (withSound) { Snd.play(C.sound, { keep: true }); }
+            if (withSound) { playSound(soundOf(LV, C)); }
             bounce();
           });
           later(tBump + 1250, () => setPhase('word'));
@@ -260,10 +281,11 @@
           setPhase('start'); void stage.offsetWidth; setPhase('hop');
           later(bumpAt, () => setPhase('bump'));
         }
+        const fuseAt = C.b1FuseMs || 1920;
         liveStart = () => {
-          syncedLive(0, 1660);
-          later(1920, () => { setPhase('fuse'); bounce(); });
-          later(3170, () => setPhase('word'));
+          syncedLive(0, Math.max(400, fuseAt - 260));
+          later(fuseAt, () => { setPhase('fuse'); bounce(); });
+          later(fuseAt + 1250, () => setPhase('word'));
         };
       }
 
@@ -372,7 +394,7 @@
         function makeWord(W) {
           const g = C.groups[W.g];
           const b = h('button', { class: 's1-word is-read', type: 'button', 'data-word': W.word },
-            h('span', { class: 's1-wtext' }, ...marked(W.word, g.team)));
+            h('span', { class: 's1-wtext' }, ...marked(W.word, W.mark || g.mark || g.team)));
           b.addEventListener('click', () => {
             read[W.word] = 1;
             b.classList.add('is-read', 'is-lit');
@@ -504,16 +526,26 @@
           const played = replayFn();
           if (n === 0 && played && played.then) played.then((ok) => { if (ok !== false && view.scr.ok() && beat === 0) pulseNext(); });
         }
-      }, SETTLE_MS);
+      }, C.settleMs != null ? C.settleMs : SETTLE_MS);
       if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
     }
 
     function teamOf(w, C) {
       const low = w.toLowerCase();
-      if (C.unit === 1) return 'a';
-      if (low.indexOf('augh') >= 0) return 'augh';
-      if (low.indexOf('aw') >= 0) return 'aw';
-      return 'au';
+      if (key === 'u11') return 'a';
+      if (key === 'u141') {
+        if (low.indexOf('augh') >= 0) return 'augh';
+        if (low.indexOf('aw') >= 0) return 'aw';
+        return 'au';
+      }
+      const list = (C.matchTeams || C.buildTiles || []).slice().sort((a, b) => b.length - a.length);
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i];
+        const vce = /^([aeiou])_e$/i.exec(t);
+        if (vce && new RegExp(vce[1] + '[^aeiou]+e$', 'i').test(low)) return t;
+        if (low.indexOf(t.toLowerCase()) >= 0) return t;
+      }
+      return list[0] || '';
     }
 
     /* One single bottom row when the check is done: < Back | Review | Start Trail! */
@@ -556,5 +588,5 @@
     show();
   }
 
-  IR.stop1Direct = { has(key) { return !!LESSONS[key]; }, open: open };
+  IR.stop1Direct = { has(key) { return !!LESSONS[key]; }, register(map) { if (map) Object.assign(LESSONS, map); }, open: open };
 })();
