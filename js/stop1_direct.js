@@ -1,0 +1,511 @@
+/* IR-149 prototype: Stop 1 Direct Instruction board (I Do, We Do, You Do) for Unit 1 Lesson 1 (u11, Short a)
+   and Unit 14 Lesson 1 (u141, aw, au, augh). Replaces the Mission Comic on these two lessons only.
+   Voice: Edge TTS Jenny (en-US-JennyNeural, rate -8%, pitch +0Hz) for directions and words.
+   Isolated sounds ALWAYS play the app's existing clean sound clips: audio/phonemes/a.mp3 (short a) and audio/snd/aw.mp3 (/aw/).
+   Jenny never pronounces an isolated phoneme: lines that introduce a sound are sequenced around the human clip. */
+(function () {
+  'use strict';
+  const IR = window.IR;
+  if (!IR) return;
+  const { h, Snd } = IR;
+  const SFX = (IR.A && IR.A.sfx) || {};
+  const A = 'audio/stop1/';
+  const SHORT_A = 'audio/phonemes/a.mp3';
+  const AW = 'audio/snd/aw.mp3';
+
+  const LESSONS = {
+    u11: {
+      unit: 1, focus: 'Short a', sound: SHORT_A,
+      tiles: [{ t: 'a', label: 'a' }],
+      keyPic: 'foundation/img/objects/apple.jpg', keyWord: 'apple', keyAudio: 'audio/w_apple.mp3',
+      /* Living Letters: each sound team, its letters, and the live sample word it hops into. */
+      live: [
+        { team: 'a', letters: ['a'], pre: '', post: 'pple', word: 'apple', pic: 'foundation/img/objects/apple.jpg', audio: 'audio/w_apple.mp3' }
+      ],
+      b1: [A + 'b1_u11_a.mp3', SHORT_A, A + 'b1_u11_b.mp3'],
+      b1cap: 'Your mission today is this sound: /a/. The letter a says this sound. Tap the big a to hear it again.',
+      b2: [A + 'b2_u11_build.mp3'],
+      b2cap: 'Tap the glowing sound tile to finish each word. Watch it hop into its group.',
+      buildTiles: ['a'],
+      build: [
+        { pre: '', team: 'a', post: 't', word: 'at', audio: 'audio/w_at.mp3', g: 0 },
+        { pre: '', team: 'a', post: 'nt', word: 'ant', audio: 'audio/fw_ant.mp3', g: 0 },
+        { pre: 'c', team: 'a', post: 't', word: 'cat', audio: 'audio/w_cat.mp3', g: 1 },
+        { pre: 'm', team: 'a', post: 't', word: 'mat', audio: 'audio/w_mat.mp3', g: 1 },
+        { pre: 'm', team: 'a', post: 'p', word: 'map', audio: 'audio/w_map.mp3', g: 1 },
+        { pre: 'f', team: 'a', post: 'n', word: 'fan', audio: 'audio/w_fan.mp3', g: 1 }
+      ],
+      groups: [
+        { team: 'a', where: 'Start of a word', pic: 'foundation/img/objects/ant.jpg', words: [] },
+        { team: 'a', where: 'Middle of a word', pic: 'img/u1pics/cat.webp', words: [] }
+      ],
+      checks: [
+        { kind: 'hear', answer: 'ant', audio: 'audio/fw_ant.mp3', choices: [['ant', 'audio/fw_ant.mp3'], ['map', 'audio/w_map.mp3'], ['cat', 'audio/w_cat.mp3']] },
+        { kind: 'hear', answer: 'map', audio: 'audio/w_map.mp3', choices: [['fan', 'audio/w_fan.mp3'], ['map', 'audio/w_map.mp3'], ['sat', 'audio/w_sat.mp3']] },
+        { kind: 'hear', answer: 'sat', audio: 'audio/w_sat.mp3', choices: [['tap', 'audio/w_tap.mp3'], ['mat', 'audio/w_mat.mp3'], ['sat', 'audio/w_sat.mp3']] }
+      ]
+    },
+    u141: {
+      unit: 14, focus: 'aw, au, augh', sound: AW,
+      tiles: [{ t: 'aw', label: 'aw' }, { t: 'au', label: 'au' }, { t: 'augh', label: 'augh' }],
+      keyPic: 'img/u14pics/paw.webp', keyWord: 'paw', keyAudio: 'audio/w_paw.mp3',
+      live: [
+        { team: 'aw', letters: ['a', 'w'], pre: 'p', post: '', word: 'paw', pic: 'img/u14pics/paw.webp', audio: 'audio/w_paw.mp3' },
+        { team: 'au', letters: ['a', 'u'], pre: 'h', post: 'l', word: 'haul', pic: null, audio: 'audio/w_haul.mp3' },
+        { team: 'augh', letters: ['a', 'u', 'g', 'h'], pre: 'c', post: 't', word: 'caught', pic: null, audio: 'audio/w_caught.mp3' }
+      ],
+      b1: [A + 'b1_u141_a.mp3', AW, A + 'b1_u141_b.mp3'],
+      b1cap: 'Your mission today is this sound: /aw/. This sound can be spelled aw, au, or augh. Tap each tile to hear it again.',
+      b2: [A + 'b2_u141_build.mp3'],
+      b2cap: 'Tap the glowing spelling tile to finish each word. Watch it hop into its group.',
+      buildTiles: ['aw', 'au', 'augh'],
+      build: [
+        { pre: 'p', team: 'aw', post: '', word: 'paw', audio: 'audio/w_paw.mp3', g: 0 },
+        { pre: 'cl', team: 'aw', post: '', word: 'claw', audio: 'audio/w_claw.mp3', g: 0 },
+        { pre: 's', team: 'aw', post: '', word: 'saw', audio: 'audio/w_saw.mp3', g: 0 },
+        { pre: 'h', team: 'au', post: 'l', word: 'haul', audio: 'audio/w_haul.mp3', g: 1 },
+        { pre: 'l', team: 'au', post: 'nch', word: 'launch', audio: 'audio/w_launch.mp3', g: 1 },
+        { pre: 'c', team: 'augh', post: 't', word: 'caught', audio: 'audio/w_caught.mp3', g: 2 }
+      ],
+      groups: [
+        { team: 'aw', where: 'End or before n, l', pic: 'img/u14pics/paw.webp', words: [] },
+        { team: 'au', where: 'Start or middle', pic: null, words: [] },
+        { team: 'augh', where: 'Special team', pic: null, words: [] }
+      ],
+      checks: [
+        { kind: 'hear', answer: 'paw', audio: 'audio/w_paw.mp3', choices: [['paw', 'audio/w_paw.mp3'], ['haul', 'audio/w_haul.mp3'], ['caught', 'audio/w_caught.mp3']] },
+        { kind: 'hear', answer: 'haul', audio: 'audio/w_haul.mp3', choices: [['claw', 'audio/w_claw.mp3'], ['haul', 'audio/w_haul.mp3'], ['launch', 'audio/w_launch.mp3']] },
+        { kind: 'frame', answer: 'aw', before: 'p', after: '', pic: 'img/u14pics/paw.webp', audio: 'audio/w_paw.mp3', word: 'paw', tiles: ['aw', 'au', 'augh'] }
+      ]
+    }
+  };
+
+  const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function teacherOn() { return !!(document.body && document.body.classList.contains('teacher-mode')); }
+  function split(w, team) {
+    const i = w.toLowerCase().indexOf(team.toLowerCase());
+    if (i < 0) return [w, '', ''];
+    return [w.slice(0, i), w.slice(i, i + team.length), w.slice(i + team.length)];
+  }
+  function marked(w, team) {
+    const p = split(w, team);
+    return [p[0], h('span', { class: 's1-team' }, p[1]), p[2]];
+  }
+  function seq(list, gap) { Snd.stop(); return Snd.seq(list.filter(Boolean), gap == null ? 220 : gap); }
+
+  function open(ctx, key) {
+    const C = LESSONS[key];
+    const L = ctx.L || { key: key, unit: C.unit };
+    const kit = IR.gemTrail && IR.gemTrail.kit;
+    if (!C || !kit) { ctx.prev(); return; }
+    let beat = 0;
+    const tapped = {};
+    const read = {};
+    let checkIdx = 0;
+    const checkDone = [false, false, false];
+    let capsOn = false;
+    let built = 0;
+    let liveStart = null;
+    let bounce2 = () => {};
+    const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function show() {
+      const n = beat;
+      const view = kit.shell(ctx.app, L, {
+        title: "Today's Mission", view: 'stop1di', count: (n + 1) + ' of 3',
+        onNext() {
+          if (n === 2) { if (checkDone.every(Boolean)) start(); return; }
+          if (n < 2) { beat = n + 1; show(); }
+        },
+        onBack() { if (n > 0) { beat = n - 1; show(); } else ctx.prev(); }
+      });
+      const screen = ctx.app.querySelector('.screen.u11trail');
+      if (screen) screen.classList.add('s1-screen', 's1-' + key);
+      /* Approved top pill: "Unit 1 · Lesson 1 · Short a · Stop 1 of 10". No floating kicker line above the title. */
+      const pill = screen && screen.querySelector('.gt-stopmark');
+      const pillText = pill && pill.querySelector('.gt-stoptext');
+      if (pillText) {
+        const m = /Stop\s+(\d+)\s+of\s+(\d+)/.exec(pillText.textContent || '');
+        const tail = m ? ('Stop ' + m[1] + ' of ' + m[2]) : 'Stop 1';
+        pillText.textContent = 'Unit ' + C.unit + ' \u00b7 Lesson 1 \u00b7 ' + C.focus + ' \u00b7 ' + tail;
+        pill.setAttribute('aria-label', pillText.textContent);
+      }
+      const where = screen && screen.querySelector('.u11t-top .gt-where');
+      if (where) where.remove();
+
+      const card = h('div', { class: 'u11t-card s1-card', 'data-beat': String(n + 1) });
+      const steps = h('div', { class: 's1-steps', 'aria-hidden': 'true' });
+      [['1', 'I do'], ['2', 'We do'], ['3', 'You do']].forEach((s, i) => {
+        steps.append(h('span', { class: 's1-step' + (i === n ? ' is-now' : '') + (i < n ? ' is-done' : '') },
+          h('b', null, s[0]), teacherOn() ? h('span', { class: 's1-stepname' }, s[1]) : null));
+      });
+      card.append(steps);
+      const body = h('div', { class: 's1-body' });
+      card.append(body);
+      view.stage.append(card);
+
+      let replayList = [];
+      let caption = '';
+      const guides = h('div', { class: 's1-guides' });
+      const frill = h('img', { class: 's1-guide s1-frill', src: 'img/zf/frill-cheer.webp', alt: 'Frill', draggable: 'false' });
+      const zip = h('img', { class: 's1-guide s1-zip', src: 'img/zf/zip-cheer.webp', alt: 'Zip', draggable: 'false' });
+      function bounce() {
+        [frill, zip].forEach((g) => { g.classList.remove('is-bounce'); void g.offsetWidth; g.classList.add('is-bounce'); });
+      }
+
+      if (n === 0) {
+        replayList = C.b1; caption = C.b1cap;
+        const mid = h('div', { class: 's1-meet s1-live' });
+        const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });
+        let liveIdx = 0;
+        let liveTimers = [];
+        const stage = h('div', { class: 's1-stage', 'data-phase': 'start', 'aria-live': 'off' });
+        const spark = h('div', { class: 's1-spark', 'aria-hidden': 'true' });
+        for (let i = 0; i < 8; i++) spark.append(h('i', { style: '--i:' + i }));
+
+        function clearLive() { liveTimers.forEach(clearTimeout); liveTimers = []; }
+        function later(ms, fn) { liveTimers.push(setTimeout(() => { if (stage.isConnected) fn(); }, ms)); }
+        function setPhase(p) { stage.setAttribute('data-phase', p); }
+
+        /* Build the stage for one sound team: separate letters, the fused team tile, then the sample word + picture. */
+        function buildStage(LV) {
+          stage.innerHTML = '';
+          const lets = h('div', { class: 's1-lets', 'data-n': String(LV.letters.length) });
+          LV.letters.forEach((ch, i) => {
+            const side = LV.letters.length === 1 ? 'top' : (i < LV.letters.length / 2 ? 'left' : 'right');
+            lets.append(h('span', { class: 's1-let', 'data-from': side, style: '--k:' + i }, ch));
+          });
+          const fuse = h('div', { class: 's1-fuse' }, LV.team);
+          const word = h('button', { class: 's1-liveword', type: 'button', 'aria-label': 'Keyword: ' + LV.word },
+            h('span', { class: 's1-lw-pic' }, LV.pic
+              ? h('img', { src: LV.pic, alt: LV.word, draggable: 'false' })
+              : h('span', { class: 's1-lw-badge', 'aria-hidden': 'true' }, '\u2605')),
+            h('span', { class: 's1-lw-text' },
+              LV.pre ? h('span', { class: 's1-lw-part' }, LV.pre) : null,
+              h('span', { class: 's1-lw-team' }, LV.team),
+              LV.post ? h('span', { class: 's1-lw-part' }, LV.post) : null));
+          word.addEventListener('click', () => { Snd.stop(); Snd.seq([LV.audio, C.sound], 200); });
+          stage.append(lets, fuse, spark, word);
+          stage.setAttribute('data-team', LV.team);
+        }
+
+        /* Kinetic sequence: letters hop in (squash and stretch), bump, sparkle burst, fuse into one glowing team,
+           then the team bounces into the sample word beside its keyword picture. */
+        function runLive(idx, withSound) {
+          clearLive();
+          liveIdx = idx;
+          const LV = C.live[idx];
+          buildStage(LV);
+          setPhase('start');
+          void stage.offsetWidth;
+          setPhase('hop');
+          const tBump = LV.letters.length === 1 ? 650 : 720;
+          later(tBump, () => setPhase('bump'));
+          later(tBump + 260, () => {
+            setPhase('fuse');
+            if (withSound) { Snd.play(C.sound, { keep: true }); }
+            bounce();
+          });
+          later(tBump + 1250, () => setPhase('word'));
+          tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === LV.team));
+        }
+
+        const tiles = h('div', { class: 's1-tiles', role: 'group', 'aria-label': 'Sound tiles' });
+        C.live.forEach((LV, i) => {
+          const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, LV.team);
+          tile.addEventListener('click', () => {
+            tapped[LV.team] = 1;
+            tile.classList.add('is-lit', 'is-glow');
+            setTimeout(() => tile.classList.remove('is-glow'), 900);
+            Snd.stop();
+            runLive(i, true); /* plays the app's existing clean isolated sound clip as the letters fuse */
+          });
+          tiles.append(tile);
+        });
+        /* Speaker: replay the mission narration (split around the sound clip) and restart the living letters,
+           timed so the letters fuse right as the sound clip plays. */
+        function replayAll() {
+          Snd.unlocked = true;
+          runLive(liveIdx, false);
+          clearLive();
+          setPhase('start'); void stage.offsetWidth; setPhase('hop');
+          const fuseAt = 2760;
+          later(fuseAt - 260, () => setPhase('bump'));
+          later(fuseAt, () => { setPhase('fuse'); bounce(); });
+          later(fuseAt + 1250, () => setPhase('word'));
+          seq(replayList);
+        }
+        replay.addEventListener('click', replayAll);
+        mid.append(replay, stage, tiles);
+        guides.append(frill, mid, zip);
+        body.append(guides);
+        liveStart = () => {
+          runLive(0, false);
+          clearLive();
+          setPhase('start'); void stage.offsetWidth; setPhase('hop');
+          later(2500, () => setPhase('bump'));
+          later(2760, () => { setPhase('fuse'); bounce(); });
+          later(4010, () => setPhase('word'));
+        };
+      }
+
+      if (n === 1) {
+        const total = C.build.length;
+        const complete = built >= total;
+        replayList = complete ? [A + 'b2_complete.mp3'] : C.b2;
+        caption = complete ? 'Chart complete! Tap any word to read it again.' : C.b2cap;
+
+        const builder = h('div', { class: 's1-builder' + (complete ? ' is-complete' : ''), 'data-built': String(built) });
+        if (complete) {
+          builder.append(h('div', { class: 's1-chartdone' }, h('span', { class: 's1-cdstar', 'aria-hidden': 'true' }, '\u2605'), 'Chart complete!', h('span', { class: 's1-cdstar', 'aria-hidden': 'true' }, '\u2605')));
+        } else {
+          const W = C.build[built];
+          const dots = h('div', { class: 's1-bdots', 'aria-hidden': 'true' });
+          for (let i = 0; i < total; i++) dots.append(h('span', { class: 's1-bdot' + (i < built ? ' is-done' : '') + (i === built ? ' is-now' : '') }));
+          const slot = h('span', { class: 's1-bslot', 'data-len': String(W.team.length), 'aria-label': 'empty sound spot' });
+          const frame = h('div', { class: 's1-bframe' },
+            W.pre ? h('span', { class: 's1-bpart' }, W.pre) : null, slot, W.post ? h('span', { class: 's1-bpart' }, W.post) : null);
+          const bt = h('div', { class: 's1-btiles', role: 'group', 'aria-label': 'Sound tiles' });
+          let busy = false;
+          C.buildTiles.forEach((t) => {
+            const right = t === W.team;
+            const tile = h('button', { class: 's1-btile' + (right ? ' is-target' : ''), type: 'button', 'data-tile': t, 'aria-label': 'Sound tile ' + t.split('').join(' ') }, t);
+            tile.addEventListener('click', async () => {
+              if (busy) return;
+              if (!right) {
+                /* Wrong tile: gentle wiggle, nothing is placed, so a misspelled word never shows. */
+                tile.classList.remove('is-wrong'); void tile.offsetWidth; tile.classList.add('is-wrong');
+                setTimeout(() => tile.classList.remove('is-wrong'), 600);
+                Snd.stop(); Snd.play(SFX.tryagain);
+                return;
+              }
+              busy = true;
+              Snd.stop();
+              /* Gentle chime on its own audio element (fire-and-forget) so it overlaps the snap and never delays Jenny's word.
+                 Started inside the tap so phones allow it to play. The shared chime file itself is unchanged. */
+              if (SFX.ding) { try { const ch = new Audio(SFX.ding); ch.volume = 0.8; const cp = ch.play(); if (cp && cp.catch) cp.catch(() => {}); } catch (e) { /* chime is optional */ } }
+              /* The tile flies up and snaps into the empty sound spot. */
+              const fly = tile.cloneNode(true);
+              fly.className = 's1-btile s1-fly';
+              const a0 = tile.getBoundingClientRect(), b0 = slot.getBoundingClientRect();
+              fly.style.left = a0.left + 'px'; fly.style.top = a0.top + 'px';
+              fly.style.width = a0.width + 'px'; fly.style.height = a0.height + 'px';
+              document.body.append(fly);
+              const dx = (b0.left + b0.width / 2) - (a0.left + a0.width / 2);
+              const dy = (b0.top + b0.height / 2) - (a0.top + a0.height / 2);
+              const sc = Math.min(1, (b0.height * 0.95) / a0.height);
+              try {
+                await fly.animate([
+                  { transform: 'translate(0,0) scale(1)' },
+                  { transform: 'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 26) + 'px) scale(' + (1 + sc) / 2 + ')' },
+                  { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }
+                ], { duration: 480, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).finished;
+              } catch (e) { /* animation cancelled */ }
+              fly.remove();
+              if (!slot.isConnected) return;
+              slot.textContent = W.team;
+              slot.classList.add('is-filled');
+              frame.classList.add('is-done');
+              bounce2();
+              /* Jenny reads the finished word right after the snap (~220 ms). */
+              await sleepMs(220);
+              if (!slot.isConnected) return;
+              const wordDone = Snd.play(W.audio);
+              /* Move on as soon as Jenny finishes the word (timed fallback so a clip that never fires 'ended' can't stall the build). */
+              await Promise.race([wordDone, sleepMs(2600)]);
+              await sleepMs(250);
+              if (!frame.isConnected) return;
+              /* The finished word hops down into its categorized bucket. */
+              const card = makeWord(W);
+              const dest = buckets[W.g];
+              dest.append(card);
+              const from = frame.getBoundingClientRect(), to = card.getBoundingClientRect();
+              card.classList.add('is-read');
+              try {
+                await card.animate([
+                  { transform: 'translate(' + ((from.left + from.width / 2) - (to.left + to.width / 2)) + 'px,' + ((from.top + from.height / 2) - (to.top + to.height / 2)) + 'px) scale(1.25)', opacity: .2 },
+                  { transform: 'translate(0,-8px) scale(1.06)', opacity: 1, offset: .8 },
+                  { transform: 'translate(0,0) scale(1)', opacity: 1 }
+                ], { duration: 560, easing: 'cubic-bezier(.3,.7,.3,1)' }).finished;
+              } catch (e) { /* */ }
+              built += 1;
+              if (built >= total) {
+                await sleepMs(250);
+                if (view.scr.ok() && beat === 1) { show(); Snd.play(A + 'b2_complete.mp3'); }
+                return;
+              }
+              await sleepMs(150);
+              if (view.scr.ok() && beat === 1) show();
+            });
+            bt.append(tile);
+          });
+          builder.append(dots, frame, bt);
+        }
+        body.append(builder);
+
+        const groups = h('div', { class: 's1-groups s1-groups-' + C.groups.length + (complete ? ' is-complete' : '') });
+        const buckets = [];
+        function makeWord(W) {
+          const g = C.groups[W.g];
+          const b = h('button', { class: 's1-word is-read', type: 'button', 'data-word': W.word },
+            h('span', { class: 's1-star', 'aria-hidden': 'true' }, '\u2605'),
+            h('span', { class: 's1-wtext' }, ...marked(W.word, g.team)));
+          b.addEventListener('click', () => {
+            read[W.word] = 1;
+            b.classList.add('is-read', 'is-lit');
+            setTimeout(() => b.classList.remove('is-lit'), 900);
+            Snd.stop(); Snd.play(W.audio);
+          });
+          return b;
+        }
+        C.groups.forEach((g, gi) => {
+          const card2 = h('div', { class: 's1-group', 'data-team': g.team, 'data-g': String(gi) });
+          card2.append(h('div', { class: 's1-ghead' },
+            g.pic ? h('img', { class: 's1-gpic', src: g.pic, alt: '', draggable: 'false' }) : h('span', { class: 's1-gpic s1-gbadge', 'aria-hidden': 'true' }, '\u2605'),
+            h('div', { class: 's1-glabel' }, h('span', { class: 's1-gteam' }, g.team), h('span', { class: 's1-gwhere' }, g.where))));
+          const wl = h('div', { class: 's1-gwords' });
+          C.build.forEach((W, i) => { if (W.g === gi && i < built) wl.append(makeWord(W)); });
+          buckets.push(wl);
+          card2.append(wl);
+          groups.append(card2);
+        });
+        body.append(groups);
+        const mini = h('div', { class: 's1-miniguides', 'aria-hidden': 'true' }, frill, zip);
+        body.append(mini);
+        bounce2 = bounce;
+        if (complete) setTimeout(() => { if (view.scr.ok() && beat === 1) view.glowNext(); }, 30);
+      }
+
+      if (n === 2) {
+        const q = C.checks[checkIdx];
+        caption = q.kind === 'frame' ? 'Tap the spelling that finishes the word.' : 'Listen. Tap the word you hear.';
+        const wrap = h('div', { class: 's1-check' });
+        const prog = h('div', { class: 's1-cdots', 'aria-hidden': 'true' });
+        checkDone.forEach((d, i) => prog.append(h('span', { class: 's1-cdot' + (d ? ' is-done' : '') + (i === checkIdx ? ' is-now' : '') })));
+        wrap.append(prog);
+        const prompt = h('div', { class: 's1-prompt' });
+        const hear = h('button', { class: 's1-replay s1-hear', type: 'button', 'aria-label': 'Hear it again', html: speakerIcon });
+        prompt.append(hear);
+        let frameSlot = null;
+        if (q.kind === 'frame') {
+          prompt.append(h('img', { class: 's1-qpic', src: q.pic, alt: q.word, draggable: 'false' }));
+          frameSlot = h('span', { class: 's1-slot' }, '');
+          prompt.append(h('div', { class: 's1-frame' }, q.before, frameSlot, q.after));
+          replayList = [A + 'b3_frame.mp3'];
+        } else {
+          replayList = [A + 'b3_listen.mp3', q.audio];
+        }
+        hear.addEventListener('click', () => { Snd.unlocked = true; seq(q.kind === 'frame' ? replayList : [q.audio], 200); });
+        wrap.append(prompt);
+        const row = h('div', { class: 's1-choices', role: 'group', 'aria-label': 'Choices' });
+        const opts = q.kind === 'frame' ? q.tiles.map((t) => [t, null]) : q.choices;
+        let locked = checkDone[checkIdx];
+        opts.forEach(([label, src], i) => {
+          const b = h('button', { class: 's1-choice' + (q.kind === 'frame' ? ' is-tile' : ''), type: 'button', 'data-choice': label },
+            teacherOn() ? h('span', { class: 's1-num', 'aria-hidden': 'true' }, String(i + 1)) : null,
+            h('span', { class: 's1-ctext' }, ...(q.kind === 'frame' ? [label] : marked(label, teamOf(label, C)))));
+          if (locked && label === q.answer) b.classList.add('is-right');
+          b.addEventListener('click', async () => {
+            if (locked) { if (src) { Snd.stop(); Snd.play(src); } return; }
+            if (label === q.answer) {
+              locked = true;
+              checkDone[checkIdx] = true;
+              b.classList.add('is-right');
+              if (frameSlot) { frameSlot.textContent = label; frameSlot.classList.add('is-filled'); }
+              bounce();
+              prog.children[checkIdx].classList.add('is-done');
+              Snd.stop();
+              await Snd.seq([SFX.ding, q.audio, A + 'fb_right.mp3'].filter(Boolean), 150);
+              if (!view.scr.ok()) return;
+              if (checkIdx < C.checks.length - 1) {
+                setTimeout(() => { if (view.scr.ok() && beat === 2) { checkIdx += 1; show(); } }, 500);
+              } else {
+                finishBar(screen);
+                setTimeout(() => { if (view.scr.ok()) Snd.play(A + 'fb_done.mp3'); }, 200);
+              }
+            } else {
+              b.classList.add('is-try');
+              setTimeout(() => b.classList.remove('is-try'), 600);
+              Snd.stop();
+              await Snd.seq([SFX.tryagain, A + 'fb_try.mp3'].filter(Boolean), 120);
+              if (view.scr.ok()) Snd.seq(q.kind === 'frame' ? [A + 'b3_frame.mp3'] : [q.audio], 200);
+            }
+          });
+          row.append(b);
+        });
+        wrap.append(row);
+        const g = h('div', { class: 's1-checkguides', 'aria-hidden': 'true' }, frill, wrap, zip);
+        body.append(g);
+        if (checkDone.every(Boolean)) finishBar(screen);
+      }
+
+      /* Teacher Mode: optional captions, off by default. Student Mode stays voice first. */
+      if (teacherOn()) {
+        const cap = h('p', { class: 's1-caption', hidden: !capsOn }, caption);
+        const tog = h('button', { class: 's1-captog', type: 'button', 'aria-pressed': capsOn ? 'true' : 'false' }, capsOn ? 'Captions on' : 'Captions off');
+        tog.addEventListener('click', () => {
+          capsOn = !capsOn;
+          cap.hidden = !capsOn;
+          tog.setAttribute('aria-pressed', capsOn ? 'true' : 'false');
+          tog.textContent = capsOn ? 'Captions on' : 'Captions off';
+        });
+        card.append(h('div', { class: 's1-caprow' }, tog), cap);
+      }
+
+      const replayFn = () => seq(replayList);
+      view.setReplay(replayFn);
+      setTimeout(() => { if (view.scr.ok()) { if (n === 0 && liveStart) liveStart(); if (!(n === 1 && built > 0)) replayFn(); } }, 80);
+      if (IR.fitStage) requestAnimationFrame(() => IR.fitStage(view.stage));
+    }
+
+    function teamOf(w, C) {
+      const low = w.toLowerCase();
+      if (C.unit === 1) return 'a';
+      if (low.indexOf('augh') >= 0) return 'augh';
+      if (low.indexOf('aw') >= 0) return 'aw';
+      return 'au';
+    }
+
+    /* One single bottom row when the check is done: < Back | Review | Start Trail! */
+    function finishBar(screen) {
+      const nav = screen && screen.querySelector('.u11t-nav');
+      if (!nav) return;
+      nav.classList.add('s1-navdone');
+      const rep = nav.querySelector('.ir-repeat');
+      if (rep && !rep.classList.contains('s1-review')) {
+        const again = rep.cloneNode(true);
+        again.classList.add('s1-review');
+        again.setAttribute('aria-label', 'Review');
+        const lab = [...again.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
+        if (lab) lab.textContent = 'Review'; else again.append('Review');
+        again.addEventListener('click', () => { Snd.stop(); beat = 0; built = 0; checkIdx = 0; checkDone[0] = checkDone[1] = checkDone[2] = false; show(); });
+        rep.replaceWith(again);
+      }
+      const f = nav.querySelector('.ir-forward');
+      if (f) {
+        f.classList.add('s1-start');
+        f.disabled = false;
+        f.setAttribute('aria-label', 'Start Trail!');
+        [...f.childNodes].forEach((c) => { if (c.nodeType === 3) c.textContent = ''; });
+        f.prepend(document.createTextNode('Start Trail!'));
+      }
+    }
+
+    function start() {
+      Snd.stop();
+      if (key === 'u141') {
+        /* Same exit as the Unit 14 comic: mark Stop 1 done and go on to Stop 2 (trail/1). */
+        let g = [];
+        try { const p = JSON.parse(localStorage.getItem('ir_gt_' + L.key + '_prog') || '[]'); if (Array.isArray(p)) g = p; } catch (e) { g = []; }
+        if (g.indexOf('meet') < 0 && g.indexOf(0) < 0) { g.push('meet'); try { localStorage.setItem('ir_gt_' + L.key + '_prog', JSON.stringify(g)); } catch (e) { /* ignore */ } }
+        location.hash = '#/u' + C.unit + '/' + key + '/trail/1';
+        return;
+      }
+      ctx.next();
+    }
+    show();
+  }
+
+  IR.stop1Direct = { has(key) { return !!LESSONS[key]; }, open: open };
+})();
