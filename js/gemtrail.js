@@ -1229,8 +1229,13 @@
       dots.append(h('span', { class: 'gt-stopdot' + (i + 1 < info.n ? ' is-got' : '') + (i + 1 === info.n ? ' is-now' : '') }));
     }
     const label = labelText || ('Stop ' + info.n + ' of ' + info.total);
+    /* IR-150: the main lesson pill stays short (Unit, Lesson, sound focus). The "Stop X of N" count
+       moves to a small muted label right under the Return to Trail button. */
+    const pillLabel = String(label).replace(/\s*[\u00b7,]\s*Stop\s+\d+\s+of\s+\d+\s*$/, '') || label;
+    /* Keep "Unit 14" and "Lesson 1" together when the pill wraps on phones. */
+    const pillShown = pillLabel.replace(/\b(Unit|Lesson|Team) (\d+)\b/g, '$1\u00a0$2');
     return h('div', { class: 'gt-stopmark', 'data-stop': String(info.n), 'data-stops': String(info.total), 'aria-label': label },
-      dots, h('span', { class: 'gt-stoptext' }, label));
+      dots, h('span', { class: 'gt-stoptext' }, pillShown));
   }
   function stepCount(t, info) {
     const s = t || '';
@@ -1298,7 +1303,8 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const barRow = isMap ? null : h('div', { class: 'u11t-barrow' }, unitBtn);
+    const stopUnder = (!isMap && stopInfo) ? h('span', { class: 'gt-stopunder', 'aria-hidden': 'true' }, 'Stop ' + stopInfo.n + ' of ' + stopInfo.total) : null;
+    const barRow = isMap ? null : h('div', { class: 'u11t-barrow' }, stopUnder ? h('div', { class: 'gt-returnstack' }, unitBtn, stopUnder) : unitBtn);
     const bar = h('div', { class: 'u11t-bar is-unit' }, barRow, stopInfo ? stopMark(stopInfo, stopLabel) : null);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
