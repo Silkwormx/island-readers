@@ -282,6 +282,9 @@
               }
               busy = true;
               Snd.stop();
+              /* Gentle chime on its own audio element (fire-and-forget) so it overlaps the snap and never delays Jenny's word.
+                 Started inside the tap so phones allow it to play. The shared chime file itself is unchanged. */
+              if (SFX.ding) { try { const ch = new Audio(SFX.ding); ch.volume = 0.8; const cp = ch.play(); if (cp && cp.catch) cp.catch(() => {}); } catch (e) { /* chime is optional */ } }
               /* The tile flies up and snaps into the empty sound spot. */
               const fly = tile.cloneNode(true);
               fly.className = 's1-btile s1-fly';
@@ -305,12 +308,13 @@
               slot.classList.add('is-filled');
               frame.classList.add('is-done');
               bounce2();
-              /* Gentle chime, then Jenny reads the finished word (timed, so a clip that never fires 'ended' can't stall the build). */
-              if (SFX.ding) Snd.play(SFX.ding);
-              await sleepMs(480);
-              Snd.play(W.audio);
-              await sleepMs(Math.min(2600, 700 + 160 * W.word.length));
-              await sleepMs(450);
+              /* Jenny reads the finished word right after the snap (~220 ms). */
+              await sleepMs(220);
+              if (!slot.isConnected) return;
+              const wordDone = Snd.play(W.audio);
+              /* Move on as soon as Jenny finishes the word (timed fallback so a clip that never fires 'ended' can't stall the build). */
+              await Promise.race([wordDone, sleepMs(2600)]);
+              await sleepMs(250);
               if (!frame.isConnected) return;
               /* The finished word hops down into its categorized bucket. */
               const card = makeWord(W);
@@ -331,7 +335,7 @@
                 if (view.scr.ok() && beat === 1) { show(); Snd.play(A + 'b2_complete.mp3'); }
                 return;
               }
-              await sleepMs(300);
+              await sleepMs(150);
               if (view.scr.ok() && beat === 1) show();
             });
             bt.append(tile);
