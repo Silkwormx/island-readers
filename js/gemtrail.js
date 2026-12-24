@@ -1644,6 +1644,58 @@
     }
     return d;
   }
+  /* IR-152: the painted-bell tail used to stop at a keep-out around the bell, leaving a gap before the
+     final-stop number badge. After layout, measure the badge and extend every ribbon stroke from the
+     path's current end to just inside the badge, continuing the path's own direction so the join is smooth.
+     The badge (z-index above the path) covers the round cap, so the trail reads as running into the number. */
+  function connectPathToEndBadge(board) {
+    const run = () => {
+      if (!board.isConnected) return;
+      const svg = board.querySelector('.u11t-path svg');
+      const badge = board.querySelector('.gt-end .gt-endnum');
+      if (!svg || !badge) return;
+      const paths = [...svg.querySelectorAll('path')];
+      if (!paths.length) return;
+      const base = paths[0].getAttribute('data-base-d') || paths[0].getAttribute('d');
+      paths.forEach((p) => { if (!p.getAttribute('data-base-d')) p.setAttribute('data-base-d', p.getAttribute('d')); p.setAttribute('d', base); });
+      const p0 = paths[0];
+      const len = p0.getTotalLength();
+      if (!len) return;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
+      const toScreen = (q) => { const pt = svg.createSVGPoint(); pt.x = q.x; pt.y = q.y; return pt.matrixTransform(ctm); };
+      const toSvg = (q) => { const pt = svg.createSVGPoint(); pt.x = q.x; pt.y = q.y; return pt.matrixTransform(ctm.inverse()); };
+      const endS = toScreen(p0.getPointAtLength(len));
+      const backS = toScreen(p0.getPointAtLength(Math.max(0, len - Math.max(2, len * 0.01))));
+      const br = badge.getBoundingClientRect();
+      const bc = { x: br.left + br.width / 2, y: br.top + br.height / 2 };
+      const rb = br.width / 2;
+      const dx = bc.x - endS.x, dy = bc.y - endS.y;
+      const dist = Math.hypot(dx, dy);
+      /* Already inside the badge: nothing to add. */
+      if (dist <= rb * 0.6) return;
+      /* Aim a little inside the badge so the ribbon visibly runs into the number. */
+      const inset = rb * 0.45;
+      const tgt = { x: bc.x - dx / dist * inset, y: bc.y - dy / dist * inset };
+      let tx = endS.x - backS.x, ty = endS.y - backS.y;
+      const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      /* If the path's end direction points away from the badge, head straight for it instead. */
+      if (tx * dx + ty * dy < 0) { tx = dx / dist; ty = dy / dist; }
+      const seg = Math.hypot(tgt.x - endS.x, tgt.y - endS.y);
+      const k1 = seg * 0.5;
+      const c1 = { x: endS.x + tx * k1, y: endS.y + ty * k1 };
+      /* Arrive at the badge along the line from the path end to the badge. */
+      const k2 = seg * 0.35;
+      const c2 = { x: tgt.x - dx / dist * k2, y: tgt.y - dy / dist * k2 };
+      const a = toSvg(endS), b1 = toSvg(c1), b2 = toSvg(c2), e = toSvg(tgt);
+      const r = (v) => Math.round(v * 100) / 100;
+      const add = ' C ' + r(b1.x) + ' ' + r(b1.y) + ' ' + r(b2.x) + ' ' + r(b2.y) + ' ' + r(e.x) + ' ' + r(e.y);
+      paths.forEach((p) => p.setAttribute('d', base + add));
+      board.setAttribute('data-bell-path', 'connected');
+    };
+    requestAnimationFrame(() => requestAnimationFrame(run));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
+  }
   function bez(s, t) {
     const u = 1 - t;
     return { x: u * u * u * s.a.x + 3 * u * u * t * s.c1.x + 3 * u * t * t * s.c2.x + t * t * t * s.b.x, y: u * u * u * s.a.y + 3 * u * u * t * s.c1.y + 3 * u * t * t * s.c2.y + t * t * t * s.b.y };
@@ -1869,10 +1921,16 @@
       'aria-label': endLocked
         ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
         : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
-    }, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
+    }, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem,
+      /* IR-152: a numbered badge matching the trail stop circles, tucked at the bottom of the finish bell,
+         so kids and parents see the bell is the last stop (Stop 10 on 9-stop trails). */
+      h('span', { class: 'u11t-stop-face gt-endnum', 'aria-hidden': 'true' }, String(stopCount(L) + 1)));
+    end.setAttribute('aria-label', 'Stop ' + (stopCount(L) + 1) + '. ' + end.getAttribute('aria-label'));
     if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
+    /* IR-152: run the trail path from Stop 9 all the way into the numbered final-stop badge on the finish bell. */
+    connectPathToEndBadge(board);
     const marker = h('div', { class: 'u11t-marker gt-marker', 'aria-hidden': 'true' }, h('span', { class: 'u11t-ground' }), h('img', { src: 'img/zipA.webp', alt: '' }), h('span', { class: 'gt-light' }));
     board.append(marker);
     const nowText = here >= STOPS.length ? 'Ring the ' + bellOne(T) + '.' : (here + 1) + '. ' + stopName(L, here);

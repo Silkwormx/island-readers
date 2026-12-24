@@ -875,3 +875,11 @@ html.teach .u11trail .teachbar .btn,html.teach .u11trail .teampip{min-height:40p
   .u11t-wherechoices.u11t-where2{width:min(100%,46rem)}
   .u11t-wherechoices.u11t-where2 .u11t-wherebtn{flex:1 1 0;max-width:22rem}
 }
+/* IR-152: final-stop number badge on the gem-trail finish bell. It matches the trail stop circles (cream fill,
+   dark ring, Andika bold) and is tucked under the bottom-center of the bell node, below the bell face and clapper.
+   Kept in this file because gemtrail.css ends inside an unclosed @media (max-width:400px) block on main. */
+.gt-end .gt-endnum{position:absolute;left:50%;top:112%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;
+  width:1.9rem;height:1.9rem;font:700 .95rem/1 Andika,sans-serif;padding:0;box-sizing:border-box;border-width:3px}
+.gt-end.is-locked .gt-endnum{background:#E7E0D2;color:#6d6578}
+.gt-end.is-open:not(.is-won) .gt-endnum{box-shadow:0 0 0 3px var(--bell),0 3px 0 rgba(43,37,64,.28);background:#FFF8E7;color:#2B2540}
+.gt-end.is-won .gt-endnum{border-color:#C95A10;background:#FFF6E4;color:#2B2540}
