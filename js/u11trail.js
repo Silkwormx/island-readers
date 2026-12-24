@@ -737,6 +737,16 @@
     if (beat >= stop.beats.length) { finishStop(app, si, stats); return; }
     const kind = stop.beats[beat];
     /* IR-142: Unit 1 Lesson 1 Stop 1 opens with the Frill and Zip Mission Comic, then the song and the rest of the stop. */
+    /* IR-149 prototype: Unit 1 Lesson 1 Stop 1 opens with the Direct Instruction board (js/stop1_direct.js). */
+    if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.stop1Direct && IR.stop1Direct.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
+      IR.stop1Direct.open({
+        app: app,
+        L: { key: 'u11', unit: 1, n: '1.1', name: 'Short a' },
+        next() { comicDone = true; runStop(app, 0, 0, startStep, warmed, stats); },
+        prev() { map(app); }
+      }, 'u11');
+      return;
+    }
     if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.missionComics && IR.missionComics.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
       IR.missionComics.open({
         app: app,
