@@ -1,8 +1,20 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261224stop1b1sync';
+const CACHE = 'ir-20261224u1chants';
 const ASSETS = [
+  "./img/chants/u1/u11_1_fat_cat_mat.webp",
+  "./img/chants/u1/u11_2_sam_ham_pan.webp",
+  "./img/chants/u1/u11_3_mad_rat_hat.webp",
+  "./img/chants/u1/u12_1_hot_pot_mop.webp",
+  "./img/chants/u1/u12_2_big_pig_jig.webp",
+  "./img/chants/u1/u12_3_dog_hot_log.webp",
+  "./img/chants/u1/u13_1_bug_cup.webp",
+  "./img/chants/u1/u13_2_wet_hen_net.webp",
+  "./img/chants/u1/u13_3_red_pup_rug.webp",
+  "./img/chants/u1/u14_1_bell_hill.webp",
+  "./img/chants/u1/u14_2_jill_doll.webp",
+  "./img/chants/u1/u14_3_bug_moss.webp",
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
   "./img/trail/u202-afternoon.webp",
