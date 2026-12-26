@@ -815,7 +815,7 @@
   };
   const FMIX = [
     { id: 'case', beat: 'fcase', title: 'Big and little', icon: FG_CARD + 'big-little.webp' },
-    { id: 'sound', beat: 'pa2', title: 'First sound', icon: FG_CARD + 'first-sound.webp' },
+    { id: 'sound', beat: 'pa2', title: 'Spell a word', icon: FG_CARD + 'first-sound.webp' },
     { id: 'pics', beat: 'pics', title: 'Picture match', icon: FG_CARD + 'picture-match.webp' },
     { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: FG_CARD + 'first-letter-sort.webp' },
     { id: 'build', beat: 'build', title: 'Build a word', icon: FG_CARD + 'build-word.webp' },
@@ -2849,7 +2849,7 @@
     playRounds(ctx, {
       title: title || 'Sort', view: yn ? 'yesno' : 'sort', items: items,
       instr() { return dir; },
-      itemSay(item) { return sayText(item.word); },
+      itemSay() { return Promise.resolve(true); },
       after(item) { return sayText(item.word); },
       hint(item) { return cueWord(item.word); },
       hintText(item) { return item.word; },
@@ -2865,15 +2865,15 @@
           row = h('div', { class: 'u11t-yn gt-yn' });
           const noBtn = h('button', { class: 'u11t-no gt-nobtn', type: 'button', 'data-w': no.id, 'aria-label': 'No' }, 'No');
           const yesBtn = h('button', { class: 'u11t-yes gt-yesbtn', type: 'button', 'data-w': yes.id, 'aria-label': pat }, pat);
-          noBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (no.id === item.answer) revealWord(); hit(no.id === item.answer, noBtn); });
-          yesBtn.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (yes.id === item.answer) revealWord(); hit(yes.id === item.answer, yesBtn); });
+          noBtn.addEventListener('click', () => { Snd.stop(); if (no.id !== item.answer) sayText(item.word); if (no.id === item.answer) revealWord(); hit(no.id === item.answer, noBtn); });
+          yesBtn.addEventListener('click', () => { Snd.stop(); if (yes.id !== item.answer) sayText(item.word); if (yes.id === item.answer) revealWord(); hit(yes.id === item.answer, yesBtn); });
           row.append(noBtn, yesBtn);
         } else {
           row = h('div', { class: 'gt-bins ir-wordrow' });
           shuffle(bins.slice()).forEach((bn, n) => {
             const cue = binCue(bn);
             const b = h('button', { class: 'u11t-choice gt-bin ir-wordbox', type: 'button', 'data-w': bn.id, 'aria-label': (n + 1) + '. ' + bn.label + (cue ? ', ' + cue.text : '') }, badge(n + 1), h('span', { class: 'gt-binlab' }, bn.label), cue ? cueLine(cue) : null);
-            b.addEventListener('click', () => { Snd.stop(); sayText(item.word); if (bn.id === item.answer) revealWord(); hit(bn.id === item.answer, b); });
+            b.addEventListener('click', () => { Snd.stop(); if (bn.id !== item.answer) sayText(item.word); if (bn.id === item.answer) revealWord(); hit(bn.id === item.answer, b); });
             row.append(b);
           });
         }
@@ -3224,6 +3224,7 @@
     },
     where(ctx) {
       const key = ctx.L && ctx.L.key;
+      if ((key === 'u12' || key === 'u13') && IR.spellSwap && IR.spellSwap.play(ctx, 'build')) return;
       const WHERE = {
         u12: {
           pics: {
@@ -3377,6 +3378,7 @@
        Do you hear /ng/? then Blend the sounds. Directions play on the first question only. */
     nghear(ctx) {
       const L = ctx.L;
+      if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return;
       const PICS = {
         king: 'img/u4pics/king.webp', ring: 'img/u4pics/ring.webp', wing: 'img/u4pics/wing.webp', swing: 'img/u4pics/swing.webp', sing: 'img/u4pics/sing.webp',
         pin: 'foundation/img/story/single-pin.jpg', sun: 'foundation/img/objects/sun.jpg', pig: 'img/u1pics/pig.webp', cat: 'img/u1pics/cat.webp'
@@ -3469,10 +3471,8 @@
       let shown = 0;
       playRounds(ctx, {
         title: 'Pick the picture', view: 'pa-pick', items: items, cheer: 'small',
-        speak(item, first) {
-          if (!first) return sayText(item.answer);
-          return sayText(full).then(() => sayText(item.answer));
-        },
+        instr() { return full; },
+        itemSay() { return Promise.resolve(true); },
         after(item) { return sayText(item.answer); },
         hint(item) { return cueWord(item.answer); },
         hintText(item) { return item.answer; },
@@ -3484,7 +3484,7 @@
             const src = actSrc(w);
             const b = h('button', { class: 'u11t-choice u11t-sortbtn gt-picchoice', type: 'button', 'data-n': String(n + 1), 'data-w': w, 'aria-label': (n + 1) + '. ' + w },
               badge(n + 1), src ? h('img', { class: 'u11t-pic', src: src, alt: w }) : h('span', null, w));
-            b.addEventListener('click', () => { Snd.stop(); sayText(w); hit(w === item.answer, b); });
+            b.addEventListener('click', () => { Snd.stop(); if (w !== item.answer) sayText(w); hit(w === item.answer, b); });
             row.append(b);
           });
           const word = IR.wordBoxes([item.answer], {
@@ -3964,8 +3964,11 @@
         const bare = String(w).toLowerCase();
         const sp = focusSpan(bare, L) || [Math.max(0, bare.length - 1), bare.length];
         const miss = bare.slice(sp[0], sp[1]) || bare.slice(-1);
-        const alts = (L.focus || []).filter((f) => f !== miss).slice(0, 1);
-        const choices = shuffle([miss].concat(alts.length ? alts : ['a']));
+        const endings = { u61: ['s', 'es', 'd'], u62: ['ed', 's', 'es'], u63: ['ing', 'ed', 's'] };
+        const pool = (endings[L.key] || []).concat(L.focus || [], ['s', 'ed', 'ing']);
+        const alts = [];
+        pool.forEach((f) => { if (f !== miss && alts.indexOf(f) < 0 && alts.length < 2) alts.push(f); });
+        const choices = shuffle([miss].concat(alts));
         return { word: bare, answer: miss, choices: choices };
       });
       playRounds(ctx, {
@@ -4027,6 +4030,7 @@
 
     yesno(ctx) {
       const L = ctx.L;
+      if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return;
       const pat = patternLabel(L);
       const dir = ynDirection(L, pat);
       const items = shuffle(L.fishYes.slice(0, 4).map((w) => ({ word: w, answer: 'yes' })).concat(L.fishNo.slice(0, 4).map((w) => ({ word: w, answer: 'no' }))));
@@ -4066,6 +4070,7 @@
   function paPic(g, w) { const src = (g.pics && g.pics[w]) || ALLPICS[String(w).toLowerCase()]; return src ? h('img', { class: 'u11t-pic u11t-bigpic gt-earpic', src: src, alt: w }) : null; }
   function paGame(ctx, g) {
     if (!g) { ctx.next(); return; }
+    if (IR.spellSwap && IR.spellSwap.modeFor(ctx.L, g) && IR.spellSwap.play(ctx, null, g)) return;
     const L = ctx.L;
     const lead = () => sayText(g.line).then(() => (g.clip ? (IR.sleep ? IR.sleep(250) : null) : null)).then(() => (g.clip ? Snd.play(g.clip) : null)).then(() => (IR.sleep ? IR.sleep(150) : null));
     const label = () => h('span', { class: 'gt-chunk', style: 'color:' + FOCUS }, g.label || '');
