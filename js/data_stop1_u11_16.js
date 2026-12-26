@@ -37,7 +37,8 @@
         { team: 'ay', letters: ['a', 'y'], pre: 'd', post: '', word: 'day', pic: 'img/u11pics/hay.webp', audio: W('day'), sound: SND + 'long_a.mp3' }
       ],
       b1: [A + 'b1_u111_a.mp3', SND + 'long_a.mp3', A + 'b1_u111_b.mp3', SND + 'long_a.mp3', A + 'b1_u111_c.mp3'],
-      b1cap: 'Your mission today is the long a teams, ai and ay! The team ai says the long a sound, /A/, like in rain. The team ay says the same sound, /A/, like in day. ai goes in the middle of a word, and ay goes at the end. Tap each team tile to hear it again.',
+      b1cap: "Long a teams ai and ay! Both say /A/. English words do not end in the letter i, so ai stays in the middle like rain, and y steps in to spell ay at the end like day.",
+      why: "English words do not end in i! Use ai in the middle (rain) and ay at the end (day).",
       b2: [A + 'b2_u111_build.mp3'],
       b2cap: B2,
       buildTiles: ['ai', 'ay'],
@@ -63,7 +64,8 @@
         { team: 'ey', letters: ['e', 'y'], pre: 'k', post: '', word: 'key', pic: 'img/u11pics/key.webp', audio: W('key'), sound: SND + 'long_e.mp3' }
       ],
       b1: [A + 'b1_u112_a.mp3', SND + 'long_e.mp3', A + 'b1_u112_b.mp3', SND + 'long_e.mp3', A + 'b1_u112_c.mp3', SND + 'long_e.mp3', A + 'b1_u112_d.mp3'],
-      b1cap: 'Your mission today is the long e teams, ee, ea, and ey! The team ee says the long e sound, /E/, like in bee. The team ea often says the same sound, /E/, like in beach. At the end of some words, ey says it too, /E/, like in key. Tap each team tile to hear it again.',
+      b1cap: "Long e teams ee, ea, and ey! Use ee like bee or ea like beach inside words. At the end, y can step in for ey like key.",
+      why: "Use ee or ea inside words (bee, beach); y steps in for ey at the end (key).",
       b2: [A + 'b2_u112_build.mp3'],
       b2cap: B2,
       buildTiles: ['ee', 'ea', 'ey'],
@@ -91,7 +93,8 @@
         { team: 'oe', letters: ['o', 'e'], pre: 't', post: '', word: 'toe', pic: 'img/u12pics/toe.webp', audio: W('toe'), sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u121_a.mp3', SND + 'long_o.mp3', A + 'b1_u121_b.mp3', SND + 'long_o.mp3', A + 'b1_u121_c.mp3'],
-      b1cap: 'Your mission today is the long o teams, oa and oe! The team oa says the long o sound, /O/, like in boat. The team oe says the same sound, /O/, like in toe. oa goes in the middle of a word, and oe goes at the end. Tap each team tile to hear it again.',
+      b1cap: "Long o teams oa and oe! Both say /O/. English rarely ends a word with oa, so oa stays in the middle like boat, and oe goes at the end like toe.",
+      why: "English rarely ends with oa: use oa in the middle (boat), oe at the end (toe).",
       b2: [A + 'b2_u121_build.mp3'],
       b2cap: B2,
       buildTiles: ['oa', 'oe'],
@@ -115,7 +118,8 @@
         { team: 'ow', letters: ['o', 'w'], pre: 'sn', post: '', word: 'snow', pic: 'img/u12pics/snow.webp', audio: W('snow'), sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u122_a.mp3', SND + 'long_o.mp3', A + 'b1_u122_b.mp3'],
-      b1cap: 'Your mission today is the team ow! The team ow can say the long o sound, /O/, like in snow. You can find ow at the end of a word, or before l, like in bowl. Tap the team tile to hear it again.',
+      b1cap: "Team ow can say long o, /O/, like snow. Here w acts as a vowel helper at the end of a word or before l and n, like bowl, where oa does not go.",
+      why: "w acts as a vowel helper at the end (snow) or before l/n (bowl) where oa does not go.",
       b2: [A + 'b2_u122_build.mp3'],
       b2cap: B2,
       buildTiles: ['ow'],
@@ -140,7 +144,8 @@
         { team: 'ie', letters: ['i', 'e'], pre: 'p', post: '', word: 'pie', pic: 'img/u12pics/pie.webp', audio: W('pie'), sound: SND + 'long_i.mp3' }
       ],
       b1: [A + 'b1_u123_a.mp3', SND + 'long_i.mp3', A + 'b1_u123_b.mp3', SND + 'long_i.mp3', A + 'b1_u123_c.mp3'],
-      b1cap: 'Your mission today is the long i teams, igh and ie! The team igh says the long i sound, /I/, like in night. The g and h are quiet. The team ie says the same sound, /I/, like in pie. ie goes at the end of a word. Tap each team tile to hear it again.',
+      b1cap: "Long i teams igh and ie! Team igh says /I/ like night; the silent gh comes from old spelling, usually before t. At the end of short words, use ie like pie.",
+      why: "igh has old silent gh, usually before t (night). Use ie at the end of short words (pie).",
       b2: [A + 'b2_u123_build.mp3'],
       b2cap: B2,
       buildTiles: ['igh', 'ie'],
@@ -166,7 +171,8 @@
         { team: 'u', letters: ['u'], pre: 'p', post: 't', word: 'put', pic: '', audio: W('put'), sound: SND + 'oo_short.mp3' }
       ],
       b1: [A + 'b1_u131_a.mp3', SND + 'oo_short.mp3', A + 'b1_u131_b.mp3', SND + 'oo_short.mp3', A + 'b1_u131_c.mp3'],
-      b1cap: 'Your mission today is the sound in book, /oo/! The team oo can say the sound in book, /oo/. Sometimes the letter u says the same sound, /oo/, like in put and push. Tap each tile to hear it again.',
+      b1cap: "The sound in book is /oo/. Team oo can say it like book, and sometimes u says /oo/ too, like put and push.",
+      why: "Both oo (book) and u (put, push) can say the short /oo/ sound.",
       b2: [A + 'b2_u131_build.mp3'],
       b2cap: B2,
       buildTiles: ['oo', 'u'],
@@ -190,7 +196,8 @@
         { team: 'oo', letters: ['o', 'o'], pre: 'm', post: 'n', word: 'moon', pic: 'img/u13pics/moon.webp', audio: W('moon'), sound: SND + 'oo_long.mp3' }
       ],
       b1: [A + 'b1_u132_a.mp3', SND + 'oo_long.mp3', A + 'b1_u132_b.mp3', SND + 'oo_short.mp3', A + 'b1_u132_c.mp3'],
-      b1cap: 'Your mission today is the team oo as in moon! Here oo says the sound in moon, /oo/. The team oo has two sounds. It can also say the sound in book, /oo/. If one sound does not make a real word, try the other one. Tap the team tile to hear it again.',
+      b1cap: "Team oo has two sounds! In moon it says /oo/ and in book it says /oo/. If one sound does not make a real word, flip to the other.",
+      why: "oo has 2 sounds (moon, book). Try one; if it is not a real word, flip to the other!",
       b2: [A + 'b2_u132_build.mp3'],
       b2cap: B2,
       buildTiles: ['oo'],
@@ -216,7 +223,8 @@
         { team: 'ue', letters: ['u', 'e'], pre: 'gl', post: '', word: 'glue', pic: 'img/u13pics/glue.webp', audio: W('glue'), sound: SND + 'oo_long.mp3' }
       ],
       b1: [A + 'b1_u133_a.mp3', SND + 'oo_long.mp3', A + 'b1_u133_b.mp3'],
-      b1cap: 'Your mission today is three teams that say the sound in moon: ew, ui, and ue! They all say /oo/, like in new, fruit, and glue. ue goes at the end of a word. Tap each team tile to hear it again.',
+      b1cap: "Three teams for /oo/: English words do not end in u or i, so ui stays in the middle like fruit, while ew and ue go at the end like new and glue.",
+      why: "English words do not end in u or i! Use ui in the middle (fruit), ew or ue at the end (new, glue).",
       b2: [A + 'b2_u133_build.mp3'],
       b2cap: B2,
       buildTiles: ['ew', 'ui', 'ue'],
@@ -243,7 +251,8 @@
         { team: 'ea', letters: ['e', 'a'], pre: 'br', post: 'd', word: 'bread', pic: 'img/u14pics/bread.webp', audio: W('bread'), sound: SND + 'short_e.mp3' }
       ],
       b1: [A + 'b1_u142_a.mp3', SND + 'short_e.mp3', A + 'b1_u142_b.mp3', SND + 'long_e.mp3', A + 'b1_u142_c.mp3'],
-      b1cap: 'Your mission today is the team ea as in bread! Here ea says the short e sound, /e/, like in bread. The team ea has two sounds. It can also say the long e sound, /E/, like in leaf. If one sound does not make a real word, try the other one. Tap the team tile to hear it again.',
+      b1cap: "Team ea has two sounds! In bread it says short e, /e/, and in leaf it says long e, /E/. Try long e first; if it is not a real word, flip to short e.",
+      why: "ea has 2 sounds: long e (leaf) and short e (bread). Flip if the first try is not a word!",
       b2: [A + 'b2_u142_build.mp3'],
       b2cap: B2,
       buildTiles: ['ea'],
@@ -269,7 +278,8 @@
         { team: 'oy', letters: ['o', 'y'], pre: 'b', post: '', word: 'boy', pic: 'img/u15pics/boy.webp', audio: W('boy'), sound: SND + 'oi.mp3' }
       ],
       b1: [A + 'b1_u151_a.mp3', SND + 'oi.mp3', A + 'b1_u151_b.mp3', SND + 'oi.mp3', A + 'b1_u151_c.mp3'],
-      b1cap: 'Your mission today is the sliding teams oi and oy! The team oi says the sound in coin, /oi/. The team oy says the same sound, /oi/, like in boy. oi goes in the middle of a word, and oy goes at the end. Tap each team tile to hear it again.',
+      b1cap: "Sliding teams oi and oy both say /oi/. English words do not end in the letter i, so oi stays in the middle like coin, and y steps in to spell oy at the end like boy.",
+      why: "English words do not end in i! Use oi in the middle (coin) and oy at the end (boy).",
       b2: [A + 'b2_u151_build.mp3'],
       b2cap: B2,
       buildTiles: ['oi', 'oy'],
@@ -293,9 +303,10 @@
         { team: 'ou', letters: ['o', 'u'], pre: '', post: 't', word: 'out', pic: 'img/u15pics/cloud.webp', audio: W('out'), sound: SND + 'ow.mp3' }
       ],
       b1: [A + 'b1_u152_a.mp3', SND + 'ow.mp3', A + 'b1_u152_b.mp3'],
-      b1cap: 'Your mission today is the team ou! The team ou says the sound in out, /ou/. You can hear it in out, cloud, and house. Tap the team tile to hear it again.',
+      b1cap: "Team ou says /ou/ like out and cloud. English words do not end in u, so ou always stays at the start or middle of a word.",
+      why: "English words do not end in u! That is why ou stays at the start or middle (out, cloud).",
       b2: [A + 'b2_u152_build.mp3'],
-      b2cap: 'Tap the glowing team tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ou or oa to finish each word.",
       buildTiles: ['ou', 'oa'],
       build: [
         b('out', '', 'ou', 't', 0), b('cloud', 'cl', 'ou', 'd', 0), b('house', 'h', 'ou', 'se', 0),
@@ -317,7 +328,8 @@
         { team: 'ow', letters: ['o', 'w'], pre: 'c', post: '', word: 'cow', pic: 'img/u15pics/cow.webp', audio: W('cow'), sound: SND + 'ow.mp3' }
       ],
       b1: [A + 'b1_u153_a.mp3', SND + 'ow.mp3', A + 'b1_u153_b.mp3', SND + 'long_o.mp3', A + 'b1_u153_c.mp3'],
-      b1cap: 'Your mission today is the team ow as in cow! Here ow says the sound in cow, /ou/, the same sound as ou in out. The team ow has two sounds. It can also say the long o sound, /O/, like in snow. If one sound does not make a real word, try the other one. Tap the team tile to hear it again.',
+      b1cap: "Since English words do not end in u, ow spells /ou/ at the end like cow, or before n and l. Watch out: ow can also say /O/ like snow. Flip if the first try does not fit!",
+      why: "No u at the end to use ow at end/before n or l (cow). Watch out: ow also says /O/ (snow)!",
       b2: [A + 'b2_u153_build.mp3'],
       b2cap: B2,
       buildTiles: ['ow'],
@@ -343,7 +355,8 @@
         { team: 'ei', letters: ['e', 'i'], pre: 'v', post: 'n', word: 'vein', pic: 'img/u16pics/vein.webp', audio: W('vein'), sound: SND + 'long_a.mp3' }
       ],
       b1: [A + 'b1_u161_a.mp3', SND + 'long_a.mp3', A + 'b1_u161_b.mp3', SND + 'long_a.mp3', A + 'b1_u161_c.mp3'],
-      b1cap: 'Your mission today is the long a teams eigh and ei! The team eigh says the long a sound, /A/, like in eight. The team ei can say the same sound, /A/, like in vein. In eigh, the g and h are quiet. Tap each team tile to hear it again.',
+      b1cap: "Tricky long a teams eigh and ei! Team eigh says /A/ like eight, with quiet gh from old spelling. Team ei can also say /A/ like vein.",
+      why: "In eigh (eight), gh is silent from old spelling. Both eigh and ei say long a.",
       b2: [A + 'b2_u161_build.mp3'],
       b2cap: B2,
       buildTiles: ['ei', 'eigh'],
@@ -367,7 +380,8 @@
         { team: 'ew', letters: ['e', 'w'], pre: 'n', post: '', word: 'new', pic: 'img/u16pics/new.webp', audio: W('new'), sound: SND + 'oo_long.mp3' }
       ],
       b1: [A + 'b1_u162_a.mp3', SND + 'oo_long.mp3', A + 'b1_u162_b.mp3'],
-      b1cap: 'Your mission today is the tricky team ew! The team ew can say the sound in new, /oo/, or the sound in few. Try the sound in new first. If it does not make a real word, try the sound in few. Tap the team tile to hear it again.',
+      b1cap: "Team ew can say /oo/ like new, or the sound in few. Try the new sound first; if it is not a word, flip to few.",
+      why: "ew has 2 sounds: /oo/ (new) or /yoo/ (few). Try one, then flip if needed.",
       b2: [A + 'b2_u162_build.mp3'],
       b2cap: B2,
       buildTiles: ['ew'],
@@ -391,7 +405,8 @@
         { team: 'ough', letters: ['o', 'u', 'g', 'h'], pre: 'd', post: '', word: 'dough', pic: 'img/u16pics/dough.webp', audio: W('dough'), sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u163_a.mp3', SND + 'long_o.mp3', A + 'b1_u163_b.mp3', SND + 'aw.mp3', A + 'b1_u163_c.mp3'],
-      b1cap: 'Your mission today is the very tricky team ough! The team ough can say many sounds you already know: the long o sound, /O/, like in dough, the sound in thought, /aw/, and the sounds in tough and cough. Try the sounds you know until the word sounds right. Tap the team tile to see it in a word.',
+      b1cap: "Team ough has silent or changed letters from old English! It can say /O/ like dough, /aw/ like thought, or the sounds in tough and cough. Try the sounds you know until it clicks.",
+      why: "ough comes from old English and makes several sounds: dough, thought, tough.",
       b2: [A + 'b2_u163_build.mp3'],
       b2cap: B2,
       buildTiles: ['ough'],

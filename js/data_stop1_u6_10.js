@@ -24,9 +24,10 @@
         { team: 'es', letters: ['e', 's'], pre: 'box', post: '', word: 'boxes', pic: 'img/u6pics/boxes.webp', audio: 'audio/w_boxes.mp3', sound: 'audio/u6_snd_iz.mp3' }
       ],
       b1: [A + 'b1_u61_a.mp3', 'audio/u6_snd_s.mp3', A + 'b1_u61_b.mp3', 'audio/u6_snd_iz.mp3', A + 'b1_u61_c.mp3'],
-      b1cap: 'Your mission today is two endings for more than one: s says /s/ like in rocks, and e s says /iz/ like in boxes after x, s h, c h, or s. Tap each ending tile to try it.',
+      b1cap: "Endings -s and -es mean more than one! Usually add s for /s/ like rocks. After hissing sounds like x, s, sh, or ch, you need an extra beat, so add es for /iz/ like boxes.",
+      why: "After hissing sounds (s, x, sh, ch), add -es for an extra beat: boxes.",
       b2: [A + 'b2_u61_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap s or es to finish each word.",
       buildTiles: ['s', 'es'],
       build: [
         { pre: 'cat', team: 's', post: '', word: 'cats', audio: 'audio/w_cats.mp3', g: 0 },
@@ -56,9 +57,10 @@
         { team: 'ed', letters: ['e', 'd'], pre: 'jump', post: '', word: 'jumped', pic: 'img/u6pics/jumped.webp', audio: 'audio/w_jumped.mp3', sound: 'audio/u6_snd_ed_t.mp3' }
       ],
       b1: [A + 'b1_u62_a.mp3', 'audio/u6_snd_ed_t.mp3', A + 'b1_u62_b.mp3', 'audio/u6_snd_ed_d.mp3', A + 'b1_u62_c.mp3', 'audio/u6_snd_ed_id.mp3', A + 'b1_u62_d.mp3'],
-      b1cap: 'Your mission today is the ending e d, which means it already happened. E d can make three sounds: /t/ like in jumped, /d/ like in filled, or /id/ like in landed. Tap the tile to hear it.',
+      b1cap: "Ending -ed means it already happened, and the base word's last sound picks its sound! After quiet sounds like p, ed says /t/ like jumped. After buzzy sounds like l, it says /d/ like filled. After t or d, it adds a beat and says /id/ like landed.",
+      why: "Base word's last sound picks -ed: quiet to /t/ (jumped), buzzy to /d/ (filled), t/d to /id/ (landed).",
       b2: [A + 'b2_u62_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its sound group.',
+      b2cap: "Tap ed to finish each word.",
       buildTiles: ['ed'],
       build: [
         { pre: 'jump', team: 'ed', post: '', word: 'jumped', audio: 'audio/w_jumped.mp3', g: 0 },
@@ -89,9 +91,10 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'hang', post: '', word: 'hanging', pic: 'img/u6pics/rope.webp', audio: 'audio/w_hanging.mp3', sound: 'audio/u6_snd_ing.mp3' }
       ],
       b1: [A + 'b1_u63_a.mp3', 'audio/u6_snd_ing.mp3', A + 'b1_u63_b.mp3'],
-      b1cap: 'Your mission today is the ending i n g. It makes the sound /ing/, like in hanging, and shows an action happening right now. Tap the tile to hear it again.',
+      b1cap: "Ending -ing says /ing/ like hanging, and shows an action happening right now.",
+      why: "Add -ing to show an action happening right now: hang to hanging.",
       b2: [A + 'b2_u63_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ing to finish each word.",
       buildTiles: ['ing'],
       build: [
         { pre: 'jump', team: 'ing', post: '', word: 'jumping', audio: 'audio/w_jumping.mp3', g: 0 },
@@ -123,9 +126,10 @@
         { team: 'top', letters: ['t', 'o', 'p'], pre: 'lap', post: '', word: 'laptop', pic: 'img/u7pics/laptop.webp', audio: 'audio/w_laptop.mp3', sound: 'audio/w_laptop.mp3' }
       ],
       b1: [A + 'b1_u71_a.mp3'],
-      b1cap: 'Your mission today is compound words! Two small words snap together to make one big word, like sun plus set makes sunset, and lap plus top makes laptop. Tap each tile to see it.',
+      b1cap: "Compound words! Two small words snap together to make one big word, like sun plus set makes sunset.",
+      why: "Read each small word first, then snap them together: sun + set = sunset.",
       b2: [A + 'b2_u71_build.mp3'],
-      b2cap: 'Tap the glowing word tile to snap each compound word together. Watch it hop into its group.',
+      b2cap: "Tap the word part to finish each compound word.",
       buildTiles: ['top', 'set', 'box', 'dog'],
       build: [
         { pre: 'lap', team: 'top', post: '', word: 'laptop', audio: 'audio/w_laptop.mp3', g: 0 },
@@ -156,9 +160,10 @@
         { team: 'bit', letters: ['b', 'i', 't'], pre: 'rab', post: '', word: 'rabbit', pic: 'img/u7pics/rabbit.webp', audio: 'audio/w_rabbit.mp3', sound: SND + 'syl_bit.mp3' }
       ],
       b1: [A + 'b1_u72_a.mp3'],
-      b1cap: 'Your mission today is two closed syllables! Chop right between the two middle letters, read each closed part, and blend them together, like nap plus kin makes napkin, and rab plus bit makes rabbit. Tap each tile to try it.',
+      b1cap: "Two closed syllables! Chop between the two middle consonants. Each part is closed in by a consonant, so both vowels stay short, like nap-kin and rab-bit.",
+      why: "Chop between the 2 middle consonants; each closed syllable keeps its vowel short.",
       b2: [A + 'b2_u72_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each two-part word. Watch it hop into its group.',
+      b2cap: "Tap the syllable to finish each word.",
       buildTiles: ['it', 'en', 'in', 'et'],
       build: [
         { pre: 'rabb', team: 'it', post: '', word: 'rabbit', audio: 'audio/w_rabbit.mp3', g: 0 },
@@ -189,9 +194,10 @@
         { team: 'e', letters: ['e'], pre: 'm', post: '', word: 'me', pic: 'img/u7pics/menu.webp', audio: 'audio/w_me.mp3', sound: SND + 'long_e.mp3' }
       ],
       b1: [A + 'b1_u73_a.mp3', SND + 'long_o.mp3', A + 'b1_u73_b.mp3', PH + 'o.mp3', A + 'b1_u73_c.mp3'],
-      b1cap: 'Your mission today is open and closed syllables! In an open syllable, the vowel is at the end and says its name, like /o/ in go and robot. In a closed syllable, a letter closes it in, so the vowel stays short, like /o/ in got. Tap each tile to hear it.',
+      b1cap: "Open and closed syllables! An open syllable ends in a vowel, so nothing blocks it and it says its name, like /O/ in go and robot. A closed syllable ends in a consonant that keeps the vowel short, like /o/ in got.",
+      why: "Open syllable ends in a vowel to long (ro-bot). Closed ends in a consonant to short (got).",
       b2: [A + 'b2_u73_build.mp3'],
-      b2cap: 'Tap the glowing vowel tile to finish each word. Watch it hop into open or closed.',
+      b2cap: "Tap the syllable to finish each word.",
       buildTiles: ['o', 'e'],
       build: [
         { pre: 'g', team: 'o', post: '', word: 'go', audio: 'audio/w_go.mp3', g: 0 },
@@ -222,9 +228,10 @@
         { team: 'tch', letters: ['t', 'c', 'h'], pre: 'ma', post: '', word: 'match', pic: 'img/u8pics/match.webp', audio: 'audio/w_match.mp3', sound: SND + 'ch.mp3' }
       ],
       b1: [A + 'b1_u81_a.mp3', SND + 'ch.mp3', A + 'b1_u81_b.mp3'],
-      b1cap: 'Your mission today is the team t c h! Right after a short vowel at the end of a word, t c h says /ch/, like in match. Tap the tile to hear it again.',
+      b1cap: "Team tch says /ch/ like match! Right after one short vowel at the end of a short word, the extra t in tch protects the short vowel.",
+      why: "Right after 1 short vowel at the end, the extra t in tch protects the short vowel (match).",
       b2: [A + 'b2_u81_build.mp3'],
-      b2cap: 'Tap the glowing t c h tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap tch to finish each word.",
       buildTiles: ['tch'],
       build: [
         { pre: 'ma', team: 'tch', post: '', word: 'match', audio: 'audio/w_match.mp3', g: 0 },
@@ -254,9 +261,10 @@
         { team: 'dge', letters: ['d', 'g', 'e'], pre: 'ba', post: '', word: 'badge', pic: 'img/u8pics/badge.webp', audio: 'audio/w_badge.mp3', sound: SND + 'j.mp3' }
       ],
       b1: [A + 'b1_u82_a.mp3', SND + 'j.mp3', A + 'b1_u82_b.mp3'],
-      b1cap: 'Your mission today is the team d g e! Right after a short vowel at the end of a word, d g e says /j/, like in badge. Tap the tile to hear it again.',
+      b1cap: "Team dge says /j/ like badge! English words do not end in j. Right after one short vowel, d keeps the vowel short and e makes g say /j/.",
+      why: "English words do not end in j! After 1 short vowel, d keeps it short and e softens g (badge).",
       b2: [A + 'b2_u82_build.mp3'],
-      b2cap: 'Tap the glowing d g e tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap dge to finish each word.",
       buildTiles: ['dge'],
       build: [
         { pre: 'ba', team: 'dge', post: '', word: 'badge', audio: 'audio/w_badge.mp3', g: 0 },
@@ -290,9 +298,10 @@
         { team: 'ost', letters: ['o', 's', 't'], pre: 'p', post: '', word: 'post', pic: 'img/u8pics/post.webp', audio: 'audio/w_post.mp3', sound: SND + 'ost.mp3' }
       ],
       b1: [A + 'b1_u83_a.mp3', SND + 'long_i.mp3', A + 'b1_u83_b.mp3', SND + 'long_o.mp3', A + 'b1_u83_c.mp3'],
-      b1cap: 'Your mission today is five tricky teams where the vowel says its name! In i l d and i n d, i says /i/ like in wild and find. In o l d, o l t, and o s t, o says /o/ like in gold, bolt, and post. Tap each tile to try it.',
+      b1cap: "Wild old words! Even though these look closed, the two end letters pull the vowel long: i says /I/ in wild and find, and o says /O/ in gold, bolt, and post.",
+      why: "Closed-syllable exceptions: ild, ind, old, olt, ost pull i and o long (wild, gold).",
       b2: [A + 'b2_u83_build.mp3'],
-      b2cap: 'Tap the glowing team tile to finish each word. Watch it hop into long i or long o.',
+      b2cap: "Tap the team to finish each word.",
       buildTiles: ['ild', 'ind', 'old', 'olt', 'ost'],
       build: [
         { pre: 'w', team: 'ild', post: '', word: 'wild', audio: 'audio/w_wild.mp3', g: 0 },
@@ -323,9 +332,10 @@
         { team: 'ar', letters: ['a', 'r'], pre: 'c', post: '', word: 'car', pic: 'img/u9pics/car.webp', audio: 'audio/w_car.mp3', sound: SND + 'ar.mp3' }
       ],
       b1: [A + 'b1_u91_a.mp3', SND + 'ar.mp3', A + 'b1_u91_b.mp3'],
-      b1cap: 'Your mission today is Bossy R team a r! Together, a r says /ar/, like in car. Tap the tile to hear it again.',
+      b1cap: "Bossy R team ar! When r comes right after a vowel, Bossy R takes over and changes its sound. Together, ar says /ar/ like car.",
+      why: "Bossy R comes right after a vowel and takes over its sound: ar says /ar/ (car).",
       b2: [A + 'b2_u91_build.mp3'],
-      b2cap: 'Tap the glowing a r tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ar to finish each word.",
       buildTiles: ['ar'],
       build: [
         { pre: 'c', team: 'ar', post: '', word: 'car', audio: 'audio/w_car.mp3', g: 0 },
@@ -356,9 +366,10 @@
         { team: 'ore', letters: ['o', 'r', 'e'], pre: 'c', post: '', word: 'core', pic: 'img/u9pics/core.webp', audio: 'audio/w_core.mp3', sound: SND + 'or.mp3' }
       ],
       b1: [A + 'b1_u92_a.mp3', SND + 'or.mp3', A + 'b1_u92_b.mp3'],
-      b1cap: 'Your mission today is two Bossy R teams for the sound /or/: o r like in corn, and o r e like in core at the end of a word. Tap each tile to try it.',
+      b1cap: "Bossy R takes over o to say /or/. Use or in the middle like corn, and add silent e to spell ore at the end, like core.",
+      why: "Bossy R changes o to /or/: use or in the middle (corn), ore at the end (core).",
       b2: [A + 'b2_u92_build.mp3'],
-      b2cap: 'Tap the glowing team tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap or or ore to finish each word.",
       buildTiles: ['or', 'ore'],
       build: [
         { pre: 'c', team: 'or', post: 'n', word: 'corn', audio: 'audio/w_corn.mp3', g: 0 },
@@ -388,9 +399,10 @@
         { team: 'er', letters: ['e', 'r'], pre: 'f', post: 'n', word: 'fern', pic: 'img/u9pics/fern.webp', audio: 'audio/w_fern.mp3', sound: SND + 'er.mp3' }
       ],
       b1: [A + 'b1_u93_a.mp3', SND + 'er.mp3', A + 'b1_u93_b.mp3'],
-      b1cap: 'Your mission today is Bossy R team e r! Together, e r says /er/, like in fern and letter. Tap the tile to hear it again.',
+      b1cap: "Bossy R takes over e so it is neither short nor long. Together, er says /er/ like fern and letter.",
+      why: "Bossy R changes e so it is not short or long: er says /er/ (fern, letter).",
       b2: [A + 'b2_u93_build.mp3'],
-      b2cap: 'Tap the glowing e r tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap er to finish each word.",
       buildTiles: ['er'],
       build: [
         { pre: 'h', team: 'er', post: '', word: 'her', audio: 'audio/w_her.mp3', g: 0 },
@@ -422,9 +434,10 @@
         { team: 'er', letters: ['e', 'r'], pre: 'f', post: 'n', word: 'fern', pic: 'img/u9pics/fern.webp', audio: 'audio/w_fern.mp3', sound: SND + 'er.mp3' }
       ],
       b1: [A + 'b1_u94_a.mp3', SND + 'er.mp3', A + 'b1_u94_b.mp3'],
-      b1cap: 'Your mission today is three Bossy R teams that all say /er/: i r like in bird, u r like in surf, and e r like in fern. Tap each tile to try it.',
+      b1cap: "Bossy R takes over i, u, and e so all three teams say the same sound: /er/ like bird, surf, and fern.",
+      why: "Bossy R makes ir, ur, and er all say /er/: bird, surf, fern.",
       b2: [A + 'b2_u94_build.mp3'],
-      b2cap: 'Tap the glowing team tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ir, ur, or er to finish each word.",
       buildTiles: ['ir', 'ur', 'er'],
       build: [
         { pre: 'b', team: 'ir', post: 'd', word: 'bird', audio: 'audio/w_bird.mp3', g: 0 },
@@ -457,9 +470,10 @@
         { team: 'are', letters: ['a', 'r', 'e'], pre: 'sh', post: '', word: 'share', pic: 'img/u10pics/share.webp', audio: 'audio/w_share.mp3', sound: SND + 'air.mp3' }
       ],
       b1: [A + 'b1_u101_a.mp3', SND + 'air.mp3', A + 'b1_u101_b.mp3'],
-      b1cap: 'Your mission today is two teams that say /air/: a i r like in chair, and a r e like in share. Tap each tile to try it.',
+      b1cap: "Bossy R pulls the vowel team into one smooth sound: /air/, spelled air like chair or are like share.",
+      why: "Bossy R pulls the vowel team into /air/: air (chair) or are (share).",
       b2: [A + 'b2_u101_build.mp3'],
-      b2cap: 'Tap the glowing team tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap air or are to finish each word.",
       buildTiles: ['air', 'are'],
       build: [
         { pre: 'ch', team: 'air', post: '', word: 'chair', audio: 'audio/w_chair.mp3', g: 0 },
@@ -489,9 +503,10 @@
         { team: 'ear', letters: ['e', 'a', 'r'], pre: 'g', post: '', word: 'gear', pic: 'img/u10pics/gear.webp', audio: 'audio/w_gear.mp3', sound: SND + 'ear.mp3' }
       ],
       b1: [A + 'b1_u102_a.mp3', SND + 'ear.mp3', A + 'b1_u102_b.mp3'],
-      b1cap: 'Your mission today is the team e a r! Together, e a r says /ear/, like in gear and hear. Tap the tile to hear it again.',
+      b1cap: "Bossy R pulls the team ea into /ear/, like gear and hear.",
+      why: "Bossy R pulls vowel team ea into /ear/: gear, hear.",
       b2: [A + 'b2_u102_build.mp3'],
-      b2cap: 'Tap the glowing e a r tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ear to finish each word.",
       buildTiles: ['ear'],
       build: [
         { pre: 'h', team: 'ear', post: '', word: 'hear', audio: 'audio/w_hear.mp3', g: 0 },

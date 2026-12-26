@@ -25,9 +25,10 @@
         { team: 'ce', letters: ['c', 'e'], pre: 'i', post: '', word: 'ice', pic: 'img/u17pics/ice.webp', audio: W('ice'), sound: PH + 's.mp3' }
       ],
       b1: [A + 'b1_u171_a.mp3', PH + 's.mp3', A + 'b1_u171_b.mp3'],
-      b1cap: 'Your mission today is soft c! When c is followed by e, i, or y, it says /s/ like in ice. Tap the tile to hear it again.',
+      b1cap: "Soft c! Usually c says /k/ like cat, but when e, i, or y comes right after c, it softens c to say /s/ like ice.",
+      why: "Watching vowels e, i, or y right after c soften it from /k/ to /s/: ice, cent.",
       b2: [A + 'b2_u171_build.mp3'],
-      b2cap: 'Tap the glowing c e tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ce to finish each word.",
       buildTiles: ['ce'],
       build: [
         { pre: 'ni', team: 'ce', post: '', word: 'nice', audio: W('nice'), g: 0 },
@@ -59,9 +60,10 @@
         { team: 'gy', letters: ['g', 'y'], pre: '', post: 'm', word: 'gym', pic: '', audio: W('gym'), sound: PH + 'j.mp3' }
       ],
       b1: [A + 'b1_u172_a.mp3', PH + 'j.mp3', A + 'b1_u172_b.mp3'],
-      b1cap: 'Your mission today is soft g! When g is followed by e, i, or y, it usually says /j/ like in gem. Tap each tile to hear it again.',
+      b1cap: "Soft g! Usually g says /g/ like goat, but when e, i, or y comes right after g, it usually softens g to say /j/ like gem.",
+      why: "Watching vowels e, i, or y right after g soften it from /g/ to /j/: gem, giant.",
       b2: [A + 'b2_u172_build.mp3'],
-      b2cap: 'Tap the glowing tile to finish each soft g word. Watch it hop into its group.',
+      b2cap: "Tap ge or gi to finish each word.",
       buildTiles: ['ge', 'gi'],
       build: [
         { pre: 'ca', team: 'ge', post: '', word: 'cage', audio: W('cage'), g: 0 },
@@ -91,9 +93,10 @@
         { team: 'wr', letters: ['w', 'r'], pre: '', post: 'ap', word: 'wrap', pic: 'img/u18pics/wrap.webp', audio: W('wrap'), sound: PH + 'r.mp3' }
       ],
       b1: [A + 'b1_u181_a.mp3', PH + 'n.mp3', A + 'b1_u181_b.mp3', PH + 'r.mp3', A + 'b1_u181_c.mp3'],
-      b1cap: 'Your mission today is kn and wr! These letters start a word, but the first letter stays quiet. kn says /n/ like in knot. wr says /r/ like in wrap. Tap each tile to hear it again.',
+      b1cap: "Silent letters kn and wr! These old spellings keep a quiet first letter at the start: kn says /n/ like knot, and wr says /r/ like wrap.",
+      why: "Old English silent starters: k is quiet in kn (knot) and w is quiet in wr (wrap).",
       b2: [A + 'b2_u181_build.mp3'],
-      b2cap: 'Tap the glowing tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap kn or wr to finish each word.",
       buildTiles: ['kn', 'wr'],
       build: [
         { pre: '', team: 'kn', post: 'ot', word: 'knot', audio: W('knot'), g: 0 },
@@ -125,9 +128,10 @@
         { team: 'gh', letters: ['g', 'h'], pre: '', post: 'ost', word: 'ghost', pic: 'img/u18pics/ghost.webp', audio: W('ghost'), sound: PH + 'g.mp3' }
       ],
       b1: [A + 'b1_u182_a.mp3', PH + 'm.mp3', A + 'b1_u182_b.mp3', PH + 'n.mp3', A + 'b1_u182_c.mp3', PH + 'g.mp3', A + 'b1_u182_d.mp3'],
-      b1cap: 'Your mission today is mb, gn, and gh! Some letters stay quiet. mb says /m/ like in lamb. gn says /n/ like in sign. gh can say /g/ like in ghost. Tap each tile to hear it again.',
+      b1cap: "More silent letters! Team mb says /m/ like lamb with quiet b, gn says /n/ like sign with quiet g, and gh says /g/ like ghost with quiet h.",
+      why: "One letter stays quiet: mb to /m/ (lamb), gn to /n/ (sign), gh to /g/ (ghost).",
       b2: [A + 'b2_u182_build.mp3'],
-      b2cap: 'Tap the glowing tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap the silent-letter team to finish each word.",
       buildTiles: ['mb', 'gn', 'gh'],
       build: [
         { pre: 'la', team: 'mb', post: '', word: 'lamb', audio: W('lamb'), g: 0 },
@@ -158,9 +162,10 @@
         { team: 'est', letters: ['e', 's', 't'], pre: 'tall', post: '', word: 'tallest', pic: 'img/u19pics/tallest.webp', audio: W('tallest'), sound: W('tallest') }
       ],
       b1: [A + 'b1_u191_a.mp3'],
-      b1cap: 'Your mission today is the suffixes -er and -est! A suffix is a word part added to the end of a word. Add -er to compare two things, as in tall, taller. Add -est to compare three or more, as in tallest. Tap each tile to see it again.',
+      b1cap: "Suffixes -er and -est go at the end of a base word! Add -er to compare two things, like taller, and -est to compare three or more, like tallest.",
+      why: "Suffixes change meaning: -er compares 2 (taller), -est compares 3+ (tallest).",
       b2: [A + 'b2_u191_build.mp3'],
-      b2cap: 'Tap the glowing suffix tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap er or est to finish each word.",
       buildTiles: ['er', 'est'],
       build: [
         { pre: 'tall', team: 'er', post: '', word: 'taller', audio: W('taller'), g: 0 },
@@ -190,9 +195,10 @@
         { team: 'ful', letters: ['f', 'u', 'l'], pre: 'help', post: '', word: 'helpful', pic: 'img/u19pics/helpful.webp', audio: W('helpful'), sound: W('helpful') }
       ],
       b1: [A + 'b1_u192_a.mp3'],
-      b1cap: 'Your mission today is the suffixes -ly and -ful! Add -ly to tell how something is done, as in slow, slowly. The suffix -ful means full of, as in help, helpful. Tap each tile to see it again.',
+      b1cap: "Suffixes -ly and -ful! Add -ly to tell how, like slowly. Add -ful to mean full of, like helpful.",
+      why: "Suffix -ly tells how (slowly); suffix -ful means full of (helpful).",
       b2: [A + 'b2_u192_build.mp3'],
-      b2cap: 'Tap the glowing suffix tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ly or ful to finish each word.",
       buildTiles: ['ly', 'ful'],
       build: [
         { pre: 'slow', team: 'ly', post: '', word: 'slowly', audio: W('slowly'), g: 0 },
@@ -222,9 +228,10 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'hopp', post: '', word: 'hopping', pic: 'img/u20pics/hopping.webp', audio: W('hopping'), sound: W('hopping') }
       ],
       b1: [A + 'b1_u201_a.mp3'],
-      b1cap: 'Your mission today is the doubling rule! When a short word has one vowel and ends in one consonant, double the last letter before -ing, -ed, -er, or -est, as in hop, hopping. If the word ends in two consonants, just add the ending, as in jump, jumping. Tap the tile to see it again.',
+      b1cap: "The doubling rule! In a short word with one vowel and one end consonant, double the last letter before -ing, -ed, -er, or -est, like hop to hopping. Why? To keep the vowel short! Without two p's, hoping says long o.",
+      why: "Double the last consonant to keep the vowel short! hop to hopping (not hoping).",
       b2: [A + 'b2_u201_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap the tile to double or just add.",
       buildTiles: ['ping', 'ger', 'ing'],
       build: [
         { pre: 'hop', team: 'ping', post: '', word: 'hopping', audio: W('hopping'), g: 0, mark: 'pp' },
@@ -251,9 +258,10 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'bak', post: '', word: 'baking', pic: 'img/u20pics/baking.webp', audio: W('baking'), sound: W('baking') }
       ],
       b1: [A + 'b1_u202_a.mp3'],
-      b1cap: 'Your mission today is the drop the e rule! When a word ends in a silent e, drop the e before an ending that starts with a vowel, as in bake, baking. If the ending starts with a consonant, keep the e. Tap the tile to see it again.',
+      b1cap: "Drop the e rule! Drop silent e before a vowel ending like -ing so two vowels do not pile up, as in bake to baking. Keep silent e before a consonant ending so the vowel stays long.",
+      why: "Drop silent e before a vowel ending so 2 vowels do not pile up: bake to baking.",
       b2: [A + 'b2_u202_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap the tile to drop e or just add.",
       buildTiles: ['ing'],
       build: [
         { pre: 'bak', team: 'ing', post: '', word: 'baking', audio: W('baking'), g: 0 },
@@ -283,9 +291,10 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'cry', post: '', word: 'crying', pic: '', audio: W('crying'), sound: W('crying') }
       ],
       b1: [A + 'b1_u203_a.mp3'],
-      b1cap: 'Your mission today is the y to i rule! When a word ends in a consonant and y, change the y to i before -es, -ed, -er, -est, or -ly, as in happy, happiest. Keep the y before -ing, as in cry, crying. Tap each tile to see it again.',
+      b1cap: "The y to i rule! After a consonant, change y to i before -es, -ed, -er, -est, or -ly, like happy to happiest. Keep y before -ing, like crying, so you never get double i!",
+      why: "Change consonant + y to i (happy to happiest), but keep y before -ing to avoid ii (crying).",
       b2: [A + 'b2_u203_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap the tile to change y to i or keep y.",
       buildTiles: ['est', 'ed', 'es', 'ing'],
       build: [
         { pre: 'happi', team: 'est', post: '', word: 'happiest', audio: W('happiest'), g: 0, mark: 'iest' },
@@ -316,9 +325,10 @@
         { team: 'dis', letters: ['d', 'i', 's'], pre: '', post: 'agree', word: 'disagree', pic: 'img/u21pics/disagree.webp', audio: W('disagree'), sound: W('disagree') }
       ],
       b1: [A + 'b1_u211_a.mp3'],
-      b1cap: 'Your mission today is the prefixes un- and dis-! A prefix is a word part added to the beginning of a word. un- and dis- mean not, or the opposite, as in lock, unlock, and agree, disagree. Tap each tile to see it again.',
+      b1cap: "Prefixes un- and dis- go at the start of a base word and mean not or the opposite, like lock to unlock and agree to disagree.",
+      why: "Prefixes un- and dis- go at the start and mean not or opposite (unlock, disagree).",
       b2: [A + 'b2_u211_build.mp3'],
-      b2cap: 'Tap the glowing prefix tile to start each word. Watch it hop into its group.',
+      b2cap: "Tap un or dis to finish each word.",
       buildTiles: ['un', 'dis'],
       build: [
         { pre: '', team: 'un', post: 'lock', word: 'unlock', audio: W('unlock'), g: 0 },
@@ -348,9 +358,10 @@
         { team: 'pre', letters: ['p', 'r', 'e'], pre: '', post: 'heat', word: 'preheat', pic: 'img/u21pics/preheat.webp', audio: W('preheat'), sound: W('preheat') }
       ],
       b1: [A + 'b1_u212_a.mp3'],
-      b1cap: 'Your mission today is the prefixes re- and pre-! The prefix re- means again, as in build, rebuild. The prefix pre- means before, as in heat, preheat. Tap each tile to see it again.',
+      b1cap: "Prefixes re- and pre- go at the start of a base word! Re- means again, like rebuild. Pre- means before, like preheat.",
+      why: "Prefix re- means again (rebuild); prefix pre- means before (preheat).",
       b2: [A + 'b2_u212_build.mp3'],
-      b2cap: 'Tap the glowing prefix tile to start each word. Watch it hop into its group.',
+      b2cap: "Tap re or pre to finish each word.",
       buildTiles: ['re', 'pre'],
       build: [
         { pre: '', team: 're', post: 'build', word: 'rebuild', audio: W('rebuild'), g: 0 },
@@ -380,9 +391,10 @@
         { team: 'tion', letters: ['t', 'i', 'o', 'n'], pre: 'sta', post: '', word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), sound: W('station') }
       ],
       b1: [A + 'b1_u221_a.mp3'],
-      b1cap: 'Your mission today is the ending -tion! The ending t, i, o, n says /shun/. Read the first part, then /shun/, as in action and station. Tap the tile to see it again.',
+      b1cap: "Ending -tion! In t-i-o-n, the ti softens to say /shun/, as in action and station. Read the first part, then add /shun/.",
+      why: "In -tion, ti softens so the whole chunk says /shun/: ac-tion, sta-tion.",
       b2: [A + 'b2_u221_build.mp3'],
-      b2cap: 'Tap the glowing tion tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap tion to finish each word.",
       buildTiles: ['tion'],
       build: [
         { pre: 'ac', team: 'tion', post: '', word: 'action', audio: W('action'), g: 0 },
@@ -412,9 +424,10 @@
         { team: 'tion', letters: ['t', 'i', 'o', 'n'], pre: 'sta', post: '', word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), sound: W('station') }
       ],
       b1: [A + 'b1_u222_a.mp3'],
-      b1cap: 'Your mission today is the ending -ture! The ending t, u, r, e says /cher/. Read the first part, then /cher/, as in picture and nature. Tap each tile to see it again.',
+      b1cap: "Ending -ture! In t-u-r-e, the tu softens to say /cher/, as in picture and nature. Read the first part, then add /cher/.",
+      why: "In -ture, tu softens so the whole chunk says /cher/: pic-ture, na-ture.",
       b2: [A + 'b2_u222_build.mp3'],
-      b2cap: 'Tap the glowing ending tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ture or tion to finish each word.",
       buildTiles: ['ture', 'tion'],
       build: [
         { pre: 'pic', team: 'ture', post: '', word: 'picture', audio: W('picture'), g: 0 },
@@ -443,9 +456,10 @@
         { team: 'ment', letters: ['m', 'e', 'n', 't'], pre: 'pay', post: '', word: 'payment', pic: 'img/u22pics/payment.webp', audio: W('payment'), sound: W('payment') }
       ],
       b1: [A + 'b1_u223_a.mp3'],
-      b1cap: 'Your mission today is the ending -ment! The ending -ment goes on a base word, as in pay, payment. Cover -ment, and a real word is left. Tap the tile to see it again.',
+      b1cap: "Ending -ment snaps onto a whole base word, like pay to payment. Cover -ment, and a real base word is left!",
+      why: "-ment snaps onto a real base word: pay + ment = payment.",
       b2: [A + 'b2_u223_build.mp3'],
-      b2cap: 'Tap the glowing ment tile to finish each word. Watch it hop into its group.',
+      b2cap: "Tap ment to finish each word.",
       buildTiles: ['ment'],
       build: [
         { pre: 'pay', team: 'ment', post: '', word: 'payment', audio: W('payment'), g: 0 },

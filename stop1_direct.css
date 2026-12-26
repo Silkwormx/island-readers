@@ -298,3 +298,29 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
   .s1-choices{flex-wrap:wrap;justify-content:center;max-width:100%}
   .s1-choice{max-width:100%}
 }
+
+/* IR-165: Clean, dyslexia-friendly visual "why" rule pill on Stop 1 Beat 1 */
+.s1-why {
+  margin: 6px auto 2px;
+  padding: 8px 16px;
+  max-width: min(92%, 620px);
+  border-radius: 14px;
+  background: #FFF7E0;
+  border: 2px solid #E5C168;
+  color: #3A2A14;
+  font-family: 'Andika', system-ui, -apple-system, sans-serif;
+  font-size: clamp(15px, 1.9vw, 18px);
+  line-height: 1.38;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 600px) {
+  .s1-why {
+    margin: 4px auto 2px;
+    padding: 6px 12px;
+    max-width: 96%;
+    font-size: 14px;
+    line-height: 1.32;
+  }
+}

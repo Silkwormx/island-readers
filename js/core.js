@@ -351,7 +351,7 @@
      between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
      gap and leave a natural pause of about GAP_KEEP seconds. The voice itself is not changed.
      Story pages, songs, word clips and isolated sounds are not in the list, so their pacing stays as it is. */
-  const GAP_KEEP = 0.25;
+  const GAP_KEEP = 0.14;
   function trailGaps(src) {
     try {
       if (!window.IR_NARR_GAPS || !/^#\/u\d+\/u\d+(?:\/(?:trail(?:\/.*)?)?)?$/.test(location.hash || '')) return null;
@@ -415,9 +415,12 @@
         /* Dec 13 stopgap: a few trail instructions were recorded at the slow story pace with a long pause.
            Play just those a bit faster (pitch kept) so they match the other directions. Remove after the voice swap. */
         try {
-          const fast = SLOW_INSTR[String(src || '').replace(/^.*?audio\//, 'audio/')];
+          const rel = String(src || '').replace(/^.*?audio\//, 'audio/');
+          const fast = SLOW_INSTR[rel];
+          const KEEP_PACE = /^(audio\/gt_ring_the_(bell|gong)_kokoro\.mp3|audio\/p_(i1|i3|i5|i5b|i7|p_check|p_silly)\.mp3)$/;
+          const autoBrisk = !fast && !KEEP_PACE.test(rel) && /^audio\/(gt_|p_|t1\/)/.test(rel) ? 1.07 : 1;
           a.preservesPitch = true; a.webkitPreservesPitch = true;
-          a.playbackRate = fast || 1;
+          a.playbackRate = fast || autoBrisk;
         } catch (e) { /* */ }
         /* Read-along: light up each word as it is spoken (js/wordhl.js). Does nothing without timings. */
         try { if (window.IR && IR.Hl && !opts.noHl) IR.Hl.start(src, a, () => this.id === id && !done); } catch (e) { /* */ }
@@ -462,7 +465,7 @@
         const ok = await this.play(s, { keep: true });
         if (this.id !== id) return false;
         if (ok === false) return false;
-        await sleep(gap == null ? 140 : gap);
+        await sleep(gap == null ? 60 : gap);
       }
       return true;
     }
@@ -481,8 +484,8 @@
   function hasPhoneme(g) { return Promise.resolve(PHONEMES_RECORDED.indexOf(g) >= 0); }
   function playPhoneme(g) { return hasPhoneme(g).then((ok) => (ok ? Snd.play(A.phoneme(g)) : false)); }
   function sayWord(w) { return Snd.play(A.word(w)); }
-  const ding = (w) => Snd.seq(w ? [A.sfx.ding, A.word(w)] : [A.sfx.ding], 90);
-  const tryAgain = (w) => Snd.seq(w ? [A.sfx.tryagain, w] : [A.sfx.tryagain], 150);
+  const ding = (w) => Snd.seq(w ? [A.sfx.ding, A.word(w)] : [A.sfx.ding], 45);
+  const tryAgain = (w) => Snd.seq(w ? [A.sfx.tryagain, w] : [A.sfx.tryagain], 90);
 
   /* One calm miss path for every game. 1 try again, 2 a hint, 3 Zip models and the child taps the answer. */
   const coachCounts = new Map();
