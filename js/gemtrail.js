@@ -48,7 +48,7 @@
   let timer = 0;
 
   /* After a song ends, wait this long before the next step's audio starts, so the next page does not talk at once. */
-  const AFTER_SONG_MS = 1800;
+  const AFTER_SONG_MS = 600;
   function markSongEnded() { IR._songEndedAt = Date.now(); }
   function holdAfterSong() {
     const from = IR._songEndedAt || Date.now();
@@ -1918,17 +1918,18 @@
   /* After a correct answer: the box is already lit and a short cheer is playing.
      The next slide comes in about 1.35s in both student and teacher (smart board) mode.
      Next can skip at once (teacher skip-ahead). */
-  const AFTER_RIGHT = 1350;
+  const AFTER_RIGHT = 750;
   /* Dec 6: Read and choose moved on before the whole sentence was read. When the answer is spoken (said), the next slide
      waits for that clip to finish, then a short pause (at least AFTER_RIGHT in all). whenDone caps a hung clip. */
-  const AFTER_SAID = 700;
+  const AFTER_SAID = 250;
   function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
-    whenDone(said, 20000).then(() => {
+    const isWordClip = /\/w_[^/]+\.mp3(?:[?#]|$)/.test(String((Snd && Snd._playSrc) || ''));
+    whenDone(said, isWordClip ? 850 : 20000).then(() => {
       if (moved || !view.scr.ok()) return;
       view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
     });
