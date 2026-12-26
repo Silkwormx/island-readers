@@ -237,7 +237,7 @@
   }
   /* After a correct answer, the next slide comes in about 1.35s in both
      student and teacher (smart board) mode. Next can skip at once. */
-  const AFTER_RIGHT = 1350;
+  const AFTER_RIGHT = 750;
   /* Dec 6: when the answer or sentence is spoken (said), wait for it to finish plus a short pause before the next slide. */
   function goAfterRight(view, fn, said) {
     let moved = false;
@@ -245,9 +245,10 @@
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
-    whenDone(said, 20000).then(() => {
+    const isWordClip = /\/w_[^/]+\.mp3(?:[?#]|$)/.test(String((Snd && Snd._playSrc) || ''));
+    whenDone(said, isWordClip ? 850 : 20000).then(() => {
       if (moved || !view.scr.ok()) return;
-      view.auto(Math.max(700, AFTER_RIGHT - (Date.now() - t0)), go);
+      view.auto(Math.max(250, AFTER_RIGHT - (Date.now() - t0)), go);
     });
     return go;
   }
