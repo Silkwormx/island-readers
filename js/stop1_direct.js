@@ -24,7 +24,8 @@
       ],
       b1: [A + 'b1_u11_a.mp3', SHORT_A, A + 'b1_u11_b.mp3'],
       b1cap: "Short a says /a/, like in apple.",
-      why: "Short a says /a/ at the start or middle of a word, like ant and cat.",
+      why: "Short a at the start or middle.",
+      whySlots: true,
       b2: [A + 'b2_u11_build.mp3'],
       b2cap: "Tap a to finish each word.",
       buildTiles: ['a'],
@@ -56,8 +57,10 @@
         { team: 'augh', letters: ['a', 'u', 'g', 'h'], pre: 'c', post: 't', word: 'caught', pic: 'img/stop1/caught.webp', audio: 'audio/w_caught.mp3' }
       ],
       b1: [A + 'b1_u141_a.mp3', AW, A + 'b1_u141_b.mp3'],
-      b1cap: "This sound is /aw/. English words do not end in u! So au goes at the start or middle like haul, aw goes at the end or before n or l like paw, and augh goes before t like caught.",
-      why: "English words do not end in u! au start/middle (haul), aw end/before n or l (paw), augh before t (caught).",
+      b1cap: "This sound is /aw/. English words do not end in u! So au goes in the middle like haul, or at the start like August. aw goes at the end or before n or l like paw, and augh goes before t like caught.",
+      why: "aw goes at the end.",
+      whySlots: true,
+      whyByTeam: {"aw": "aw goes at the end.", "au": "au goes in the middle.", "augh": "augh goes before t."},
       b2: [A + 'b2_u141_build.mp3'],
       b2cap: "Tap aw, au, or augh to finish each word.",
       buildTiles: ['aw', 'au', 'augh'],
@@ -83,6 +86,43 @@
   };
 
   const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  /* IR-165: the on-screen rule pill is one short kid line (about 8 words or fewer). The full "why" stays in
+     Jenny's spoken Beat 1 narration. Where position matters, three slots (Beginning, Middle, End) show where
+     the spelling sits in the word on screen, and lessons with a rule per spelling show only the rule for
+     the spelling currently on screen. */
+  function posOf(LV) {
+    if (!LV) return null;
+    if (LV.vce) return 'end';
+    const pre = LV.pre || '';
+    const post = LV.post || '';
+    if (!pre && post) return 'start';
+    if (pre && !post) return 'end';
+    if (pre && post) return 'middle';
+    return null;
+  }
+  function whyTextFor(C, LV) {
+    if (C.whyByTeam && LV && C.whyByTeam[LV.team]) return C.whyByTeam[LV.team];
+    return C.why;
+  }
+  function makeWhy(C, LV) {
+    const box = h('div', { class: 's1-why' });
+    if (C.whySlots) {
+      const slots = h('div', { class: 's1-why-slots', 'aria-hidden': 'true' });
+      [['start', 'Beginning'], ['middle', 'Middle'], ['end', 'End']].forEach((p) => {
+        slots.append(h('span', { class: 's1-why-slot', 'data-pos': p[0] }, p[1]));
+      });
+      box.append(slots);
+    }
+    box.append(h('span', { class: 's1-why-text' }, whyTextFor(C, LV)));
+    return box;
+  }
+  function fillWhy(box, C, LV) {
+    const t = box.querySelector('.s1-why-text');
+    if (t) t.textContent = whyTextFor(C, LV);
+    const pos = posOf(LV);
+    box.querySelectorAll('.s1-why-slot').forEach((el) => el.classList.toggle('is-on', el.dataset.pos === pos));
+  }
 
   function teacherOn() { return !!(document.body && document.body.classList.contains('teacher-mode')); }
   function split(w, team) {
@@ -160,8 +200,13 @@
       const pillText = pill && pill.querySelector('.gt-stoptext');
       if (pillText) {
         const lnum = C.lesson || (L && L.n && String(L.n).split('.')[1]) || 1;
-        pillText.textContent = 'Unit\u00a0' + C.unit + ' \u00b7 Lesson\u00a0' + lnum + ' \u00b7 ' + C.focus;
-        pill.setAttribute('aria-label', pillText.textContent);
+        /* IR-165: keep each middle dot glued to the words before it, so a wrapped phone line never starts with a dot. */
+        const pillLabel = 'Unit\u00a0' + C.unit + ' \u00b7 Lesson\u00a0' + lnum + ' \u00b7 ' + C.focus;
+        pillText.textContent = '';
+        ['Unit\u00a0' + C.unit + '\u00a0\u00b7', 'Lesson\u00a0' + lnum + '\u00a0\u00b7', C.focus].forEach((part, i) => {
+          pillText.append(h('span', { class: 's1-pillpart' }, (i ? ' ' : '') + part));
+        });
+        pill.setAttribute('aria-label', pillLabel);
       }
       const where = screen && screen.querySelector('.u11t-top .gt-where');
       if (where) where.remove();
@@ -189,6 +234,7 @@
         const mid = h('div', { class: 's1-meet s1-live' });
         const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });
         let liveIdx = 0;
+        let whyBox = null;
         let liveTimers = [];
         const stage = h('div', { class: 's1-stage', 'data-phase': 'start', 'aria-live': 'off' });
         const spark = h('div', { class: 's1-spark', 'aria-hidden': 'true' });
@@ -222,6 +268,7 @@
           word.addEventListener('click', () => { Snd.stop(); Snd.seq([LV.audio].concat(soundOf(LV, C)), 200); });
           stage.append(lets, fuse, spark, word);
           stage.setAttribute('data-team', LV.team);
+          if (whyBox) fillWhy(whyBox, C, LV);
         }
 
         /* Kinetic sequence: letters hop in (squash and stretch), bump, sparkle burst, fuse into one glowing team,
@@ -269,7 +316,8 @@
           seq(replayList);
         }
         replay.addEventListener('click', replayAll);
-        mid.append(replay, stage, C.why ? h('p', { class: 's1-why' }, C.why) : null, tiles);
+        mid.append(replay, stage, C.why ? makeWhy(C, C.live[0]) : null, tiles);
+        whyBox = mid.querySelector('.s1-why');
         guides.append(mid);
         body.append(guides);
         /* Narration-synced Living Letters: build the stage once, hop once, fuse right as the sound clip plays.

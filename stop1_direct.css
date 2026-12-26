@@ -324,3 +324,45 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
     line-height: 1.32;
   }
 }
+
+/* IR-165 follow-up: short kid rule line plus Beginning / Middle / End position slots */
+.s1-why {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px 8px;
+}
+.s1-why-text { display: block; font-size: clamp(16px, 2vw, 19px); line-height: 1.3; }
+.s1-why-slots { display: flex; gap: 6px; justify-content: center; }
+.s1-why-slot {
+  min-width: 4.6rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid #E3CFAE;
+  background: #FFFDF6;
+  color: #A08A70;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.s1-why-slot.is-on {
+  background: #F2A23A;
+  border-color: #C77A1C;
+  color: #fff;
+  box-shadow: 0 2px 0 #C77A1C;
+}
+
+/* IR-165 follow-up: lesson pill wraps only between parts, never onto a line that starts with the dot */
+.s1-screen .gt-stoptext .s1-pillpart { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .s1-why { padding: 6px 10px 7px; gap: 4px; }
+  .s1-why-text { font-size: 16px; }
+  .s1-why-slot { min-width: 4.2rem; font-size: 12.5px; padding: 1px 6px; }
+  /* Phone: the card fills the stage and centers its content, which left a big empty gap under
+     "Today's Mission". Start the Stop 1 card right under the title instead. */
+  .s1-screen.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage { align-items: flex-start; }
+  .s1-screen .s1-card { height: auto !important; justify-content: flex-start !important; }
+}
