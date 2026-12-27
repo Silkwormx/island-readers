@@ -95,7 +95,7 @@
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     /* IR-135: Build a word plays Tide Pool Spell-Up then Reef Spelling Path; Pack the satchel ends with Frill's Lantern Chain. Stop ids stay, so saved gems keep their stops. */
     { id: 'spell', name: 'Build a word', gem: 'img/gem_02_fireopal.webp', gemName: 'fire opal', beats: ['buildword', 'reef'] },
-    { id: 'satchel', name: 'Pack the satchel', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
+    { id: 'satchel', name: 'Spell the words', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
     { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
@@ -1480,6 +1480,8 @@
       });
     },
     yesno(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (L && IR.spellSwap && IR.spellSwap.play({ app: ctx.app, L: L, stats: ctx.stats, next: () => ctx.next(), prev: () => ctx.prev() }, 'sort')) return;
       const items = [
         { word: 'sat', yes: true, answer: 'Yes' },
         { word: 'man', yes: false, answer: 'No' }
@@ -1563,7 +1565,11 @@
       });
     },
     drag(ctx) { dragGame(ctx); },
-    satchel(ctx) { buildGame(ctx, BUILDS.satchel); },
+    satchel(ctx) {
+      const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
+      if (L && IR.spellSwap && IR.spellSwap.play({ app: ctx.app, L: L, stats: ctx.stats, next: () => ctx.next(), prev: () => ctx.prev() }, 'build')) return;
+      buildGame(ctx, BUILDS.satchel);
+    },
     reef(ctx) {
       const L = PACK.lessons.filter((x) => x.key === 'u11')[0];
       if (!IR.spellGames || !L) { ctx.next(); return; }
@@ -1587,7 +1593,7 @@
       const items = bank.map((item) => Object.assign({ say: item.word, full: item.word }, item));
       playRounds(ctx, {
         title: 'Sort the words', view: 'sort', game: 'sort', demo: 'Read the word. Does it end like mat or like fan?', items: items,
-        speak(item) { return sayText(item.word); },
+        speak() { return Promise.resolve(true); },
         render(item, status, hit) {
           const row = h('div', { class: 'u11t-choices u11t-sort' });
           bins.forEach((bin, n) => {

@@ -366,3 +366,43 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
   .s1-screen.gtrail:not([data-view="map"]):not([data-view="book"]):not([data-view="song"]):not([data-view="open"]) .u11t-stage { align-items: flex-start; }
   .s1-screen .s1-card { height: auto !important; justify-content: flex-start !important; }
 }
+
+/* Phone: five or more spelling tiles wrap onto centered rows, and group labels wrap inside their column. */
+@media (max-width:600px) {
+  .s1-live .s1-tiles:has(> .s1-tile:nth-child(5)) {
+    flex-wrap:wrap;
+    justify-content:center;
+    align-self:stretch;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    gap:.5rem;
+    padding:.15rem 0 .3rem;
+  }
+  .s1-live .s1-tiles:has(> .s1-tile:nth-child(5)) > .s1-tile {
+    flex:0 0 calc((100% - 1rem) / 3);
+    width:calc((100% - 1rem) / 3);
+    min-width:0;
+    max-width:calc((100% - 1rem) / 3);
+    padding-left:calc(.25rem + .04em);
+    padding-right:.25rem;
+    box-sizing:border-box;
+  }
+  .s1-ghead { min-width:0; box-sizing:border-box; }
+  .s1-glabel { width:100%; max-width:100%; min-width:0; align-items:center; }
+  .s1-gwhere {
+    display:block;
+    width:100%;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:normal;
+    text-align:center;
+    line-height:1.15;
+  }
+}
+@media (max-width:600px) {
+  .s1-screen .s1-group .s1-ghead { width:7.2rem; align-items:center; }
+  .s1-screen .s1-group .s1-glabel { width:100%; align-items:center; }
+  .s1-screen .s1-group .s1-gwhere { text-align:center!important; white-space:normal!important; }
+}
