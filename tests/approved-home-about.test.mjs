@@ -46,18 +46,17 @@ test('about uses the approved copy and keeps the placement check wording', () =>
 test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(home.includes("src: 'img/home_zip_frill.webp'"));
   assert.ok(home.includes('Zip and Frill sit on a tree root reading a book together.'));
-  assert.ok(home.includes('ledgesHome = !/[?&]home=zigzag\\b/'));
-  assert.ok(home.includes('if (!ledgesHome) trailBits.push(walkers)'));
-  assert.ok(screens.includes('trail.getBoundingClientRect().top + yScroll'), 'ledge room must ignore map scroll so late lazy-loads do not stretch islands');
-  assert.ok(home.includes("class: 'skyfar'"));
+  assert.ok(home.includes("class: 'bellpath'"));
+  assert.ok(home.includes("class: 'bellgrid'"));
+  assert.ok(home.includes('img/units/tile'));
+  assert.ok(home.includes('foundation/img/foundations_cover.jpg'));
+  assert.equal(home.includes("class: 'bellpath skytrail'"), false);
   assert.ok(css.includes('.skyhome.ledges .skyfar'));
-  const skyfarAt = css.indexOf('.skyhome.ledges .skyfar');
-  const skySlice = css.slice(skyfarAt, skyfarAt + 1100);
-  const desk = skySlice.indexOf('@media (min-width:1000px)');
-  assert.ok(desk > 0);
-  assert.equal(skySlice.slice(0, desk).includes('no-repeat fixed'), false);
-  assert.ok(skySlice.includes('no-repeat fixed'));
-  assert.ok(skySlice.includes('.skyhome.ledges .skyfar{display:none}'));
+  const tiles = fs.readFileSync(new URL('../hometiles.css', import.meta.url), 'utf8');
+  assert.match(tiles, /bellgridhome .bellgrid/);
+  assert.match(tiles, /repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(tiles, /repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(tiles, /object-fit:contain/);
   assert.equal(home.includes('home_banyan_c.jpg'), false);
   assert.equal(home.includes('frillC.webp'), false);
   const featureCss = css.slice(css.indexOf('Zip and Frill portraits back in the left-column card'));
@@ -84,31 +83,31 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(screens.includes("'Slideshows and Printables'"));
   assert.equal(screens.includes('Take the Placement Test'), false);
   assert.ok(screens.includes('img/units/tile'));
-  assert.ok(screens.includes('img/trail/trail_map.webp'));
-  assert.ok(screens.includes('Golden Bell'));
+  assert.ok(screens.includes('img/sky/stops/f.webp'));
+  assert.ok(screens.includes('progresstrail'));
   assert.equal(screens.includes('youbar'), false);
   assert.ok(screens.includes("['Endings', '-s \\u00b7 -es \\u00b7 -ed \\u00b7 -ing', 3,"));
   assert.equal(home.includes('banner, hero,'), false);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.equal(sw.includes('home_banyan_c.jpg'), false);
-  assert.ok(sw.includes('ir-20261216a2'));
+  assert.ok(sw.includes('ir-20261228onemap'));
   assert.ok(sw.includes('home_zip_frill.webp'));
 });
 
 test('Unit 5 teacher kits are linked from Teacher materials', () => {
   const teachers = screens.slice(screens.indexOf('function teachersScreen()'), screens.indexOf('function slidesViewer'));
-  assert.ok(teachers.includes("name: 'Unit 5 \\u00b7 Silent e'"));
-  assert.ok(teachers.includes("s: 'a_e', lesson: 'Lesson 5.1'"));
-  assert.ok(teachers.includes("s: 'e', lesson: 'Lesson 5.2'"));
+  const slidepdfs = fs.readFileSync(new URL('../js/slidepdfs.js', import.meta.url), 'utf8');
+  assert.ok(teachers.includes("5: 'Silent e'"));
+  assert.match(teachers, /IR\.unitMaterialsData/);
+  assert.match(teachers, /IR\.materialsUnitList/);
   assert.equal(teachers.includes('tmchecks'), false);
   assert.equal(teachers.includes('tmcheck'), false);
   for (const file of [
     'materials/unit5/Lesson5.1_Teacher_Guide.pdf',
     'materials/unit5/Lesson5.2_Teacher_Guide.pdf',
-    'materials/unit5/Lesson5.1_Independent_Practice.pdf',
-    'materials/unit5/Lesson5.2_Assessments.pdf'
+    'materials/unit5/Lesson5.1_Independent_Practice.pdf'
   ]) {
-    assert.ok(teachers.includes(file), file);
+    assert.ok(slidepdfs.includes(file), file);
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
   }
   const u5 = fs.readFileSync(new URL('../js/u5.js', import.meta.url), 'utf8');

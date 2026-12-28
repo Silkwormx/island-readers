@@ -18,9 +18,10 @@ test('Find It is a search box and four tabs', () => {
   assert.match(screens, /Phonemic Awareness/);
   assert.match(screens, /for \(let n = 1; n <= 22; n\+\+\)/);
   assert.equal(screens.includes('Review stop'), false);
-  assert.match(screens, /class: 'bellpath skytrail'/);
+  assert.match(screens, /class: 'bellpath'/);
+  assert.match(screens, /class: 'bellgrid'/);
   assert.equal(screens.includes('TRAIL_STAGES'), false);
-  assert.match(sw, /ir-20261216a2/);
+  assert.match(sw, /ir-20261228onemap/);
   assert.match(screens, /openKey === g\.name/);
   assert.match(screens, /data\[mode\]/);
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');

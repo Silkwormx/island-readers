@@ -677,3 +677,424 @@
   }
   .homedrop-head{margin-left:-.7rem;margin-right:-.7rem;padding-left:.7rem;padding-right:.7rem}
 }
+
+/* Bell-art grid on the right of the home screen. Header and sidebar stay on the current ledge-home rules. */
+.screen.skyhome.ledges.bellgridhome .bellslot{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+  padding:0;
+  overflow:auto;
+}
+.screen.skyhome.ledges.bellgridhome .bellslot.is-scrolled{
+  border-top-width:0;
+  padding-top:0;
+}
+.screen.skyhome.ledges.bellgridhome .bellpath{
+  padding:.15rem .1rem 1.1rem;
+  gap:0;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:.55rem;
+  align-items:stretch;
+  width:100%;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard{
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  background:#fff;
+  border:2px solid #E6D9B8;
+  border-radius:1rem;
+  box-shadow:0 4px 12px rgba(60,40,20,.08);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-current,
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-here{
+  border-color:#F28C00;
+  box-shadow:0 0 0 3px rgba(242,140,0,.25);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-open{
+  border-color:#E8B90C;
+  box-shadow:0 0 0 3px rgba(232,185,12,.22);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tpic{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  height:auto;
+  overflow:hidden;
+  background:#FFF8E7;
+  flex:none;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tpic > img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:#FFF8E7;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:.12rem;
+  min-height:0;
+  padding:.4rem .35rem .5rem;
+  overflow:visible;
+  text-align:center;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .thead{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.28rem;
+  flex-wrap:wrap;
+  width:100%;
+  overflow:visible;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tnum,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tname,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tcount{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  white-space:normal;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tnum{
+  font-size:clamp(.92rem, 1.5vw, 1.2rem);
+  line-height:1.35;
+  color:#2B2540;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tname{
+  font-size:clamp(.78rem, 1.35vw, 1.02rem);
+  line-height:1.3;
+  font-weight:700;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tcount{
+  font-size:clamp(.68rem, 1.15vw, .86rem);
+  line-height:1.35;
+  color:#7a6650;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tdot{
+  width:.72rem;
+  height:.72rem;
+}
+.screen.skyhome.ledges.bellgridhome .herechip{
+  left:.35rem;
+  top:.35rem;
+  font-size:.78rem;
+  padding:.14rem .45rem;
+  white-space:nowrap;
+  max-width:calc(100% - .7rem);
+}
+.screen.skyhome.ledges.bellgridhome .tcard.is-jump{
+  outline:4px solid #F28C00;
+  outline-offset:3px;
+}
+.screen.skyhome.ledges.bellgridhome .tcard{scroll-margin-top:6.25rem}
+.screen.skyhome.ledges.bellgridhome .home-totop{
+  right:auto;
+  left:50%;
+  transform:translateX(-50%);
+}
+.screen.skyhome.ledges.bellgridhome .home-totop:active{transform:translateX(-50%) translateY(2px)}
+
+@media (min-width:1000px){
+  /* Always show a classic scrollbar so more units are obvious, including on macOS overlay scrollbars. */
+  .screen.skyhome.ledges.bellgridhome .bellslot{
+    overflow-x:hidden;
+    overflow-y:scroll;
+    scrollbar-gutter:stable;
+    padding:0 .35rem .15rem 0;
+    box-sizing:border-box;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellpath{
+    padding-right:.45rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar{
+    width:14px;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-track{
+    background:#F3E2B8;
+    border-radius:999px;
+    border:1px solid #C9A15A;
+    margin:.2rem 0;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb{
+    background:#B8752A;
+    border-radius:999px;
+    border:2px solid #F3E2B8;
+    min-height:3rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb:hover{
+    background:#8A5420;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-corner{
+    background:transparent;
+  }
+  /* Firefox uses the standard scrollbar properties. Chromium keeps the warmer webkit bar above. */
+  @supports not selector(::-webkit-scrollbar){
+    .screen.skyhome.ledges.bellgridhome .bellslot{
+      scrollbar-width:auto;
+      scrollbar-color:#C9841A #F6EBD2;
+    }
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid{
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:.55rem .5rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{
+    padding:.38rem .32rem .48rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tnum{font-size:clamp(.88rem, 1.15vw, 1.12rem)}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tname{font-size:clamp(.74rem, 1.05vw, .98rem)}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tcount{font-size:clamp(.64rem, .95vw, .82rem)}
+}
+
+@media (max-width:999px){
+  .screen.skyhome.ledges.bellgridhome .bellslot{
+    position:static;
+    top:auto;
+    max-height:none;
+    overflow:visible;
+    height:auto;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid{
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:.42rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .herechip{
+    font-size:.62rem;
+    line-height:1.1;
+    white-space:normal;
+    left:.22rem;
+    top:.22rem;
+    padding:.1rem .3rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tnum{font-size:.8rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tname{font-size:.72rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tcount{font-size:.62rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{padding:.2rem .18rem .28rem;gap:.06rem}
+  .screen.skyhome.ledges.bellgridhome .bellpath{padding-bottom:4.2rem}
+}
+
+/* My Progress: one non-scrolling sky map with all 23 banyan-bell islands. */
+.screen.progresstrail.skyhome.ledges{
+  background:#FFF8E7;
+  height:100dvh;
+  overflow:hidden;
+}
+.screen.progresstrail .mwrap{
+  max-width:none;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:.28rem .45rem .4rem;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.screen.progresstrail .progress-bar{
+  flex:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.25rem .55rem;
+}
+.screen.progresstrail .progress-top{margin:0;flex:none}
+.screen.progresstrail h1{
+  margin:0;
+  text-align:center;
+  font-size:clamp(1.15rem, 2.4vw, 1.7rem);
+  color:#2B2540;
+  line-height:1.1;
+}
+.screen.progresstrail .trk-tabs{margin:0}
+.screen.progresstrail .trk-tab{padding:.22rem .7rem;font-size:.86rem}
+.screen.progresstrail .trailhere{
+  flex:none;
+  margin:.12rem auto .18rem;
+  text-align:center;
+  font-family:Andika,sans-serif;
+  font-weight:700;
+  color:#B04A00;
+  font-size:.92rem;
+  line-height:1.2;
+}
+.screen.progresstrail.skyhome.ledges .bellslot{
+  flex:1 1 auto;
+  min-height:0;
+  height:auto;
+  max-height:none;
+  position:relative;
+  top:auto;
+  overflow:hidden;
+  border:4px solid #7A5430;
+  border-radius:1.15rem;
+  box-shadow:inset 0 0 0 2px #E7D3A4, 0 8px 16px rgba(70,46,20,.12);
+  background:#d5e8f6 url("img/sky/sky_far.webp") center 18% / cover no-repeat;
+}
+.screen.progresstrail .progressmap{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:0;
+}
+.screen.progresstrail .progressmap .skypath{
+  position:absolute;
+  left:0;top:0;
+  z-index:1;
+  pointer-events:none;
+}
+.screen.progresstrail .mappath-under{
+  fill:none;
+  stroke:#F6E7C4;
+  stroke-width:10;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.screen.progresstrail .mappath{
+  fill:none;
+  stroke:#8A5420;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.screen.progresstrail.skyhome.ledges .bellpath .skystop{
+  position:absolute;
+  margin:0!important;
+  width:auto;
+  height:auto;
+  z-index:4;
+  overflow:visible;
+  padding:0;
+}
+.screen.progresstrail .skystop .skybody{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.screen.progresstrail .skystop .skyisland{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+.screen.progresstrail .skystop.is-soon .skyisland{filter:saturate(.55) brightness(.92)}
+.screen.progresstrail .skystop.is-done .skyisland{
+  filter:drop-shadow(0 0 6px rgba(242,194,27,.95)) saturate(1.12);
+}
+.screen.progresstrail .skystop.is-here .skyisland{
+  filter:drop-shadow(0 0 8px rgba(242,140,0,.95));
+}
+.screen.progresstrail .skystop .herechip{
+  position:absolute;
+  left:50%;
+  top:-.15rem;
+  transform:translateX(-50%);
+  z-index:7;
+  max-width:calc(100% + 1.4rem);
+  white-space:nowrap;
+  font-size:.62rem;
+  padding:.06rem .32rem;
+}
+.screen.progresstrail .skylbl{
+  position:absolute;
+  left:50%;
+  bottom:-.15rem;
+  transform:translateX(-50%);
+  z-index:6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.18rem;
+  min-width:1.35rem;
+  height:1.15rem;
+  padding:0 .28rem;
+  background:#fff8e7;
+  border:2px solid #C9841A;
+  border-radius:999px;
+  box-shadow:0 2px 0 #C9841A;
+  font-family:Andika,sans-serif;
+  line-height:1;
+}
+.screen.progresstrail .skylbl .tnum{
+  font-size:.78rem;
+  font-weight:700;
+  color:#0E7C7C;
+}
+.screen.progresstrail .skylbl .tdot{width:.42rem;height:.42rem}
+.screen.progresstrail .skylbl .mapdone{
+  color:#2F6B5E;
+  font-size:.72rem;
+  font-weight:700;
+}
+.screen.progresstrail .skystop.is-here .skylbl{
+  background:#fff1dc;
+  border-color:#F28C00;
+  box-shadow:0 2px 0 #C95A10;
+}
+.screen.progresstrail .maptip{
+  display:none;
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + .2rem);
+  transform:translateX(-50%);
+  z-index:8;
+  max-width:9.5rem;
+  white-space:normal;
+  text-align:center;
+  background:#2B2540;
+  color:#fff;
+  font:700 .72rem/1.2 Andika,sans-serif;
+  padding:.18rem .4rem;
+  border-radius:.45rem;
+  pointer-events:none;
+}
+.screen.progresstrail .skystop:hover .maptip,
+.screen.progresstrail .skystop:focus-visible .maptip{display:block}
+.screen.progresstrail.skyhome.ledges .skywalk{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:7;
+  pointer-events:none;
+}
+.screen.progresstrail .skyfig{
+  position:absolute;
+  left:0;top:0;
+  width:1.4rem;
+}
+.screen.progresstrail .skyfigpic{display:block;width:100%;height:auto}
+@media (max-width:699px){
+  .screen.progresstrail .mwrap{padding:.18rem .28rem .28rem}
+  .screen.progresstrail h1{font-size:1.15rem}
+  .screen.progresstrail .trk-tab{font-size:.72rem;padding:.16rem .45rem}
+  .screen.progresstrail .trailhere{font-size:.78rem}
+  .screen.progresstrail .skylbl{height:1rem;min-width:1.15rem;padding:0 .18rem}
+  .screen.progresstrail .skylbl .tnum{font-size:.68rem}
+  .screen.progresstrail .skystop .herechip{font-size:.52rem;padding:.04rem .22rem}
+  .screen.progresstrail .mappath-under{stroke-width:7}
+  .screen.progresstrail .mappath{stroke-width:3}
+}
