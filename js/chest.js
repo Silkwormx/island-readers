@@ -216,16 +216,17 @@
 
   /* ---- menu ---- */
   function menu(app) {
-    const cards = GAMES.map((g, i) => h('li', null, h('button', { class: 'stopcard gamestop', type: 'button', 'data-game': g.id, onclick: () => { location.hash = P + '/' + g.id; }, 'aria-label': (i + 1) + '. ' + g.title + '. ' + g.blurb },
-      h('span', { class: 'snum', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'sico', 'aria-hidden': 'true' }, g.pic ? h('img', { src: g.pic, alt: '' }) : icon('play')),
-      h('span', { class: 'stxt' }, h('b', null, g.title), h('small', null, g.blurb)), h('span', { class: 'sside' }, h('span', { class: 'slabel' }, 'Play')))));
+    const cards = GAMES.map((g, i) => h('li', null, h('button', { class: 'chesttile', type: 'button', 'data-game': g.id, onclick: () => { location.hash = P + '/' + g.id; }, 'aria-label': (i + 1) + '. ' + g.title + '. ' + g.blurb },
+      h('span', { class: 'gamenum', 'aria-hidden': 'true' }, String(i + 1)),
+      g.pic ? h('img', { class: 'gamepic', src: g.pic, alt: '' }) : h('span', { class: 'gameico', 'aria-hidden': 'true' }, icon('play')),
+      h('span', { class: 'gametxt' }, h('b', null, g.title), h('span', { class: 'gamenote' }, g.blurb)))));
     const chips = h('div', { class: 'wordchips', 'aria-label': 'The ' + WORDS.length + ' words' }, ...WORDS.map((w) => { const b = wordCard(w, 'mini'); b.addEventListener('click', () => IR.sayWord(w)); return b; }));
     app.append(h('div', { class: 'screen trailscreen unitpage chestmenu' },
       h('header', { class: 'top2' }, chestNav()),
       h('div', { class: 'unitwrap' },
         h('section', { class: 'unithero' }, h('div', { class: 'chestbig', html: IR.chestSVG(N, 'hero') }), h('div', { class: 'ut-title' }, h('span', { class: 'ut-isle' }, 'Level ' + N + ' treasure'), h('h1', null, 'Treasure chest ' + N)),
           h('p', { class: 'small' }, WORDS.length + ' words. Play the games as often as you like. They never hold anything up.')),
-        h('section', { class: 'ugrp activities' }, h('h2', { class: 'ugrp-t' }, icon('play'), 'Games', h('small', null, 'Play as often as you like')), h('ol', { class: 'stoplist' }, ...cards)),
+        h('section', { class: 'ugrp activities' }, h('h2', { class: 'ugrp-t' }, icon('play'), 'Games', h('small', null, 'Play as often as you like')), h('ol', { class: 'chestgames' }, ...cards)),
         h('section', { class: 'ugrp' }, h('h2', { class: 'ugrp-t' }, 'The words', h('small', null, 'A star means a heart word you learned. Tap a word to hear it.')), chips)),
       h('div', { class: 'lesson-nav trail-nav' },
         h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next: Flip and Match', onclick: () => { location.hash = P + '/flip'; } }, 'Next', icon('next')))));

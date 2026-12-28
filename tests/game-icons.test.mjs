@@ -40,11 +40,16 @@ test('lesson cards, trail games, Foundations, and chest games map to descriptive
   assert.match(letters, /match: 'foundation\/img\/games\/icons\/matchword\.svg'/);
   assert.match(chest, /foundation\/img\/games\/icons\/flip\.svg/);
   assert.match(chest, /foundation\/img\/games\/icons\/trace\.svg/);
+  assert.match(chest, /class: 'chestgames'/);
+  assert.match(chest, /class: 'chesttile'/);
+  assert.doesNotMatch(chest, /stopcard gamestop/);
+  assert.match(read('styles.css'), /\.chestgames\{[^}]*display:grid/);
+  assert.match(read('styles.css'), /\.chesttile\{[^}]*aspect-ratio:1\/1/);
 });
 
 test('service worker caches the redesigned game icons', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261228gameicons'/);
+  assert.match(sw, /const CACHE = 'ir-20261228chesttiles'/);
   for (const name of ICONS) {
     assert.ok(sw.includes('./foundation/img/games/icons/' + name + '.svg'), name);
   }
