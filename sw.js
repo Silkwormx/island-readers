@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261227spellswap';
+const CACHE = 'ir-20261228bellgrid';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -825,6 +825,29 @@ const ASSETS = [
   "./img/sky/stops/u21.webp",
   "./img/sky/stops/u22.webp",
   "./foundation/img/foundations_sidebar.jpg",
+  "./foundation/img/foundations_cover.jpg",
+  "./img/units/tile01.webp",
+  "./img/units/tile02.webp",
+  "./img/units/tile03.webp",
+  "./img/units/tile04.webp",
+  "./img/units/tile05.webp",
+  "./img/units/tile06.webp",
+  "./img/units/tile07.webp",
+  "./img/units/tile08.webp",
+  "./img/units/tile09.webp",
+  "./img/units/tile10.webp",
+  "./img/units/tile11.webp",
+  "./img/units/tile12.webp",
+  "./img/units/tile13.webp",
+  "./img/units/tile14.webp",
+  "./img/units/tile15.webp",
+  "./img/units/tile16.webp",
+  "./img/units/tile17.webp",
+  "./img/units/tile18.webp",
+  "./img/units/tile19.webp",
+  "./img/units/tile20.webp",
+  "./img/units/tile21.webp",
+  "./img/units/tile22.webp",
   "./img/trail_option1_bg.jpg",
   "./img/trail/trail_map.webp",
   "./img/lesson_zip_frill.webp",

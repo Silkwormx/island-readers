@@ -677,3 +677,179 @@
   }
   .homedrop-head{margin-left:-.7rem;margin-right:-.7rem;padding-left:.7rem;padding-right:.7rem}
 }
+
+/* Bell-art grid on the right of the home screen. Header and sidebar stay on the current ledge-home rules. */
+.screen.skyhome.ledges.bellgridhome .bellslot{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+  padding:0;
+  overflow:auto;
+}
+.screen.skyhome.ledges.bellgridhome .bellslot.is-scrolled{
+  border-top-width:0;
+  padding-top:0;
+}
+.screen.skyhome.ledges.bellgridhome .bellpath{
+  padding:.15rem .1rem 1.1rem;
+  gap:0;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:.55rem;
+  align-items:stretch;
+  width:100%;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard{
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  background:#fff;
+  border:2px solid #E6D9B8;
+  border-radius:1rem;
+  box-shadow:0 4px 12px rgba(60,40,20,.08);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-current,
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-here{
+  border-color:#F28C00;
+  box-shadow:0 0 0 3px rgba(242,140,0,.25);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard.t-open{
+  border-color:#E8B90C;
+  box-shadow:0 0 0 3px rgba(232,185,12,.22);
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tpic{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  height:auto;
+  overflow:hidden;
+  background:#FFF8E7;
+  flex:none;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tpic > img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:#FFF8E7;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:.12rem;
+  min-height:0;
+  padding:.4rem .35rem .5rem;
+  overflow:visible;
+  text-align:center;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .thead{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.28rem;
+  flex-wrap:wrap;
+  width:100%;
+  overflow:visible;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tnum,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tname,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tcount{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  white-space:normal;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tnum{
+  font-size:clamp(.92rem, 1.5vw, 1.2rem);
+  line-height:1.35;
+  color:#2B2540;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tname{
+  font-size:clamp(.78rem, 1.35vw, 1.02rem);
+  line-height:1.3;
+  font-weight:700;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+.screen.skyhome.ledges.bellgridhome .bellgrid .tcount{
+  font-size:clamp(.68rem, 1.15vw, .86rem);
+  line-height:1.35;
+  color:#7a6650;
+}
+.screen.skyhome.ledges.bellgridhome .bellgrid .tdot{
+  width:.72rem;
+  height:.72rem;
+}
+.screen.skyhome.ledges.bellgridhome .herechip{
+  left:.35rem;
+  top:.35rem;
+  font-size:.78rem;
+  padding:.14rem .45rem;
+  white-space:nowrap;
+  max-width:calc(100% - .7rem);
+}
+.screen.skyhome.ledges.bellgridhome .tcard.is-jump{
+  outline:4px solid #F28C00;
+  outline-offset:3px;
+}
+.screen.skyhome.ledges.bellgridhome .tcard{scroll-margin-top:6.25rem}
+.screen.skyhome.ledges.bellgridhome .home-totop{
+  right:auto;
+  left:50%;
+  transform:translateX(-50%);
+}
+.screen.skyhome.ledges.bellgridhome .home-totop:active{transform:translateX(-50%) translateY(2px)}
+
+@media (min-width:1000px){
+  .screen.skyhome.ledges.bellgridhome .bellgrid{
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:.55rem .5rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{
+    padding:.38rem .32rem .48rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tnum{font-size:clamp(.88rem, 1.15vw, 1.12rem)}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tname{font-size:clamp(.74rem, 1.05vw, .98rem)}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tcount{font-size:clamp(.64rem, .95vw, .82rem)}
+}
+
+@media (max-width:999px){
+  .screen.skyhome.ledges.bellgridhome .bellslot{
+    position:static;
+    top:auto;
+    max-height:none;
+    overflow:visible;
+    height:auto;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid{
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:.42rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .herechip{
+    font-size:.62rem;
+    line-height:1.1;
+    white-space:normal;
+    left:.22rem;
+    top:.22rem;
+    padding:.1rem .3rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tnum{font-size:.8rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tname{font-size:.72rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tsnd,
+  .screen.skyhome.ledges.bellgridhome .bellgrid .tcount{font-size:.62rem;line-height:1.2}
+  .screen.skyhome.ledges.bellgridhome .bellgrid > .tcard > .tbody{padding:.2rem .18rem .28rem;gap:.06rem}
+  .screen.skyhome.ledges.bellgridhome .bellpath{padding-bottom:4.2rem}
+}

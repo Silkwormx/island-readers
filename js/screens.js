@@ -69,8 +69,8 @@
   }
   function stopForUnit(trail, n) {
     if (!trail) return null;
-    if (n === 0) return trail.querySelector('.skystop[data-id="foundations"]');
-    return trail.querySelector('.skystop[data-id="u' + n + '"]');
+    if (n === 0) return trail.querySelector('[data-id="foundations"]');
+    return trail.querySelector('[data-id="u' + n + '"]');
   }
   function highlightHomeStop(stop) {
     if (!stop) return;
@@ -684,8 +684,6 @@
     const place = trailPlace();
     const atFoundations = continueTarget().href.indexOf('#/foundation') === 0;
     const hereUnit = atFoundations ? 0 : place.here;
-    const ledgesHome = !/[?&]home=zigzag\b/.test(location.search);
-    const coilSide = (n) => (n % 2 === 1 ? 'r' : 'l');
     /* Paint Zip and Frill into the island daylight: drop the studio edge, warm the light, and leave no halo. */
     function paintIntoScene(img, done) {
       const paint = () => {
@@ -853,54 +851,43 @@
       const st = !built ? 'soon' : n === hereUnit ? 'here' : (place.finished[n] ? 'done' : 'open');
       const note = st === 'here' ? 'You are here' : st === 'done' ? 'Done' : st === 'open' ? 'Open' : 'Coming soon';
       const label = 'Unit ' + n + ': ' + t[0] + ', ' + t[1].replace(/\u00b7/g, ',') + ', ' + t[2] + (t[2] === 1 ? ' lesson. ' : ' lessons. ') + note + (built ? '. Opens Unit ' + n + '.' : '.') + (st === 'here' ? ' Zip and Frill are here.' : '');
-      return skyStop({
-        id: 'u' + n,
-        n: n,
-        side: coilSide(n),
-        here: st === 'here',
-        soon: st === 'soon',
-        done: st === 'done',
-        img: 'img/sky/stops/u' + String(n).padStart(2, '0') + '.webp', /* painted from img/units/tile */
-        lazy: n > 8,
-        kicker: 'Unit ' + n,
-        name: t[0],
-        sounds: t[1],
-        count: t[2] + (t[2] === 1 ? ' lesson' : ' lessons'),
-        dots: t[3],
-        title: 'Unit ' + n + ': ' + t[0],
-        label: label,
-        onclick: () => { if (hop) { Snd.stop(); location.hash = hop; } else if (u123 || u789) { Snd.stop(); location.hash = '#/u' + n; } else if (u6) { Snd.stop(); location.hash = '#/u6'; } else if (u5) { Snd.stop(); location.hash = '#/u5'; } else if (isl) openIsland(BUILT_ID); else { Snd.stop(); toast('Unit ' + n + ' is coming soon.'); } }
-      });
+      const b = h('button', { class: 'tcard t-' + st + (st === 'here' ? ' t-current' : ''), type: 'button', 'data-id': 'u' + n, 'data-kind': 'island', 'data-n': n, title: 'Unit ' + n + ': ' + t[0], 'aria-label': label },
+        h('span', { class: 'tpic' }, h('img', { src: 'img/units/tile' + String(n).padStart(2, '0') + '.webp', alt: '', width: 600, height: 600, loading: n > 8 ? 'lazy' : 'eager' }),
+          st === 'here' ? h('span', { class: 'herechip' }, 'You are here') : st === 'soon' ? h('span', { class: 'herechip soonchip' }, 'Coming soon') : null),
+        h('span', { class: 'tbody' },
+          h('span', { class: 'thead' }, h('span', { class: 'tdots', 'aria-hidden': 'true' }, ...t[3].map((c) => h('i', { class: 'tdot td-' + c }))), h('b', { class: 'tnum' }, 'Unit ' + n)),
+          h('span', { class: 'tname' }, t[0]),
+          h('span', { class: 'tsnd' }, t[1]),
+          h('span', { class: 'tcount' }, t[2] + (t[2] === 1 ? ' lesson' : ' lessons'))));
+      b.addEventListener('click', () => { if (hop) { Snd.stop(); location.hash = hop; } else if (u123 || u789) { Snd.stop(); location.hash = '#/u' + n; } else if (u6) { Snd.stop(); location.hash = '#/u6'; } else if (u5) { Snd.stop(); location.hash = '#/u5'; } else if (isl) openIsland(BUILT_ID); else { Snd.stop(); toast('Unit ' + n + ' is coming soon.'); } });
+      return b;
     };
     const coverSrc = 'foundation/img/foundations_cover.jpg';
-    const foundations = skyStop({
-      id: 'foundations',
-      n: 0,
-      side: coilSide(0),
-      here: atFoundations,
-      img: 'img/sky/stops/f.webp', /* painted from coverSrc, foundation/img/foundations_cover.jpg */
-      kicker: 'Foundations',
-      name: 'Learn the letters',
-      title: 'Foundations: Learn the letters',
-      label: 'Foundations. Learn the letters. Opens Foundation Skills.' + (atFoundations ? ' You are here. Zip and Frill are here.' : ''),
-      onclick: () => { Snd.stop(); location.hash = '#/foundation'; }
+    const cover = h('img', { src: coverSrc, alt: '', width: 1024, height: 1024 });
+    const pic = h('span', { class: 'tpic' }, cover,
+      atFoundations ? h('span', { class: 'herechip' }, 'You are here') : null);
+    cover.addEventListener('error', () => {
+      pic.className = 'tpic tfaces';
+      pic.replaceChildren(...['a_apple.jpg', 'm_manny_mangrove.jpg', 's_sami_sea_snake.jpg', 't_tama_sea_turtle.jpg'].map((file) => h('img', { src: 'foundation/img/letters/' + file, alt: '' })));
     });
+    const foundations = h('button', {
+      class: 'tcard' + (atFoundations ? ' t-here t-current' : ''),
+      type: 'button',
+      id: 'foundations',
+      'data-id': 'foundations',
+      title: 'Foundations: Learn the letters',
+      'aria-label': 'Foundations. Learn the letters. Opens Foundation Skills.' + (atFoundations ? ' You are here. Zip and Frill are here.' : '')
+    },
+      pic,
+      h('span', { class: 'tbody' },
+        h('span', { class: 'thead' }, h('b', { class: 'tnum' }, 'Foundations')),
+        h('span', { class: 'tname' }, 'Learn the letters'),
+        h('span', { class: 'tsnd' }, '\u00a0'),
+        h('span', { class: 'tcount' }, '\u00a0')));
+    foundations.addEventListener('click', () => { Snd.stop(); location.hash = '#/foundation'; });
     const cards = [foundations];
     for (let n = 1; n <= 22; n++) cards.push(unit(n));
-    const NS = 'http://www.w3.org/2000/svg';
-    const pathSvg = document.createElementNS(NS, 'svg');
-    pathSvg.setAttribute('class', 'skypath');
-    pathSvg.setAttribute('aria-hidden', 'true');
-    const skyfar = ledgesHome ? h('div', { class: 'skyfar', 'aria-hidden': 'true' }) : null;
-    const trailBits = [pathSvg].concat(cards);
-    const zipImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zipA.webp' });
-    const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zip-show/frill-glide.webp' });
-    const tuft = () => h('img', { class: 'skygrass', alt: '', src: 'img/sky/grass_tuft.webp' });
-    const zipFig = h('div', { class: 'skyfig zip is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), zipImg, tuft());
-    const frillFig = h('div', { class: 'skyfig frill is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), frillImg, tuft());
-    const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
-    if (!ledgesHome) trailBits.push(walkers);
-    const grid = h('div', { class: 'bellpath skytrail', id: 'skymap' }, ...trailBits);
+    const grid = h('div', { class: 'bellpath', id: 'skymap' }, h('div', { class: 'bellgrid' }, ...cards));
     /* Square sidebar tiles: painted icon on top, short label under it. aria-label keeps the full name. */
     const tilePic = (src) => h('span', { class: 'hometab-ico', 'aria-hidden': 'true' }, h('img', { class: 'hometab-pic', src: src, alt: '', width: 256, height: 256 }));
     const tab = (href, name, pic) => h('a', { class: 'hometab', href: href, 'aria-label': name },
@@ -1147,9 +1134,7 @@
         h('div', { class: 'zfhead' }, h('h2', { class: 'zfline' }, 'Learn to read with Zip and Frill'), readAloudBtn()),
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
-    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome' + (ledgesHome ? ' ledges' : '') }, ...[skyfar, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)), h('div', { class: 'bellslot' }, grid)))].filter(Boolean)));
-    if (ledgesHome) standOnTrail(grid, hereUnit, null, null, null, null, null);
-    else standOnTrail(grid, hereUnit, zipFig, frillFig, zipImg, frillImg, paintIntoScene);
+    app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome ledges bellgridhome' }, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)), h('div', { class: 'bellslot' }, grid)))));
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
     setupHomeScroll(scr, grid, banner, jumpBtn);
     let layoutHome = function () {};
