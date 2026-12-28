@@ -124,9 +124,9 @@
       unit: 6, lesson: 3, focus: '-ing', settleMs: SETTLE,
       sound: 'audio/u6_snd_ing.mp3',
       tiles: [{ t: 'ing', label: '-ing' }],
-      keyPic: 'img/u6pics/rope.webp', keyWord: 'hanging', keyAudio: 'audio/w_hanging.mp3',
+      keyPic: 'img/act/hanging.webp', keyWord: 'hanging', keyAudio: 'audio/w_hanging.mp3',
       live: [
-        { team: 'ing', letters: ['i', 'n', 'g'], pre: 'hang', post: '', word: 'hanging', pic: 'img/u6pics/rope.webp', audio: 'audio/w_hanging.mp3', sound: 'audio/u6_snd_ing.mp3' }
+        { team: 'ing', letters: ['i', 'n', 'g'], pre: 'hang', post: '', word: 'hanging', pic: 'img/act/hanging.webp', audio: 'audio/w_hanging.mp3', sound: 'audio/u6_snd_ing.mp3' }
       ],
       b1: [A + 'b1_u63_a.mp3', 'audio/u6_snd_ing.mp3', A + 'b1_u63_b.mp3'],
       b1cap: "Ending -ing says /ing/ like hanging, and shows an action happening right now.",
@@ -230,7 +230,7 @@
       keyPic: 'img/u7pics/robot.webp', keyWord: 'robot', keyAudio: 'audio/w_robot.mp3',
       live: [
         { team: 'o', letters: ['o'], pre: 'r', post: 'bot', word: 'robot', pic: 'img/u7pics/robot.webp', audio: 'audio/w_robot.mp3', sound: SND + 'long_o.mp3' },
-        { team: 'e', letters: ['e'], pre: 'm', post: '', word: 'me', pic: 'img/u7pics/menu.webp', audio: 'audio/w_me.mp3', sound: SND + 'long_e.mp3' }
+        { team: 'e', letters: ['e'], pre: 'm', post: '', word: 'me', pic: 'img/stop1/me.webp', audio: 'audio/w_me.mp3', sound: SND + 'long_e.mp3' }
       ],
       b1: [A + 'b1_u73_a.mp3', SND + 'long_o.mp3', A + 'b1_u73_b.mp3', PH + 'o.mp3', A + 'b1_u73_c.mp3'],
       b1cap: "Open and closed syllables! An open syllable ends in a vowel, so nothing blocks it and it says its name, like /O/ in go and robot. A closed syllable ends in a consonant that keeps the vowel short, like /o/ in got.",
@@ -333,7 +333,7 @@
       keyPic: 'img/u8pics/child.webp', keyWord: 'child', keyAudio: 'audio/w_child.mp3',
       live: [
         { team: 'ild', letters: ['i', 'l', 'd'], pre: 'ch', post: '', word: 'child', pic: 'img/u8pics/child.webp', audio: 'audio/w_child.mp3', sound: SND + 'ild.mp3' },
-        { team: 'ind', letters: ['i', 'n', 'd'], pre: 'f', post: '', word: 'find', pic: 'img/u8pics/gold.webp', audio: 'audio/w_find.mp3', sound: SND + 'ind.mp3' },
+        { team: 'ind', letters: ['i', 'n', 'd'], pre: 'f', post: '', word: 'find', pic: 'img/stop1/find.webp', audio: 'audio/w_find.mp3', sound: SND + 'ind.mp3' },
         { team: 'old', letters: ['o', 'l', 'd'], pre: 'g', post: '', word: 'gold', pic: 'img/u8pics/gold.webp', audio: 'audio/w_gold.mp3', sound: SND + 'old.mp3' },
         { team: 'olt', letters: ['o', 'l', 't'], pre: 'b', post: '', word: 'bolt', pic: 'img/u8pics/bolt.webp', audio: 'audio/w_bolt.mp3', sound: SND + 'olt.mp3' },
         { team: 'ost', letters: ['o', 's', 't'], pre: 'p', post: '', word: 'post', pic: 'img/u8pics/post.webp', audio: 'audio/w_post.mp3', sound: SND + 'ost.mp3' }

@@ -34,7 +34,7 @@
       keyPic: 'img/u11pics/rain.webp', keyWord: 'rain', keyAudio: W('rain'),
       live: [
         { team: 'ai', letters: ['a', 'i'], pre: 'r', post: 'n', word: 'rain', pic: 'img/u11pics/rain.webp', audio: W('rain'), sound: SND + 'long_a.mp3' },
-        { team: 'ay', letters: ['a', 'y'], pre: 'd', post: '', word: 'day', pic: 'img/u11pics/hay.webp', audio: W('day'), sound: SND + 'long_a.mp3' }
+        { team: 'ay', letters: ['a', 'y'], pre: 'd', post: '', word: 'day', pic: 'img/stop1/day.webp', audio: W('day'), sound: SND + 'long_a.mp3' }
       ],
       b1: [A + 'b1_u111_a.mp3', SND + 'long_a.mp3', A + 'b1_u111_b.mp3', SND + 'long_a.mp3', A + 'b1_u111_c.mp3'],
       b1cap: "Long a teams ai and ay! Both say /A/. English words do not end in the letter i, so ai stays in the middle like rain, and y steps in to spell ay at the end like day.",
@@ -49,7 +49,7 @@
       ],
       groups: [
         { team: 'ai', where: 'Middle of a word', pic: 'img/u11pics/rain.webp', words: [] },
-        { team: 'ay', where: 'End of a word', pic: 'img/u11pics/hay.webp', words: [] }
+        { team: 'ay', where: 'End of a word', pic: 'img/stop1/day.webp', words: [] }
       ],
       checks: [hear('rain', ['rain', 'day', 'play']), hear('play', ['train', 'play', 'mail']), hear('train', ['stay', 'day', 'train'])]
     },
@@ -176,7 +176,7 @@
       keyPic: 'img/u13pics/book.webp', keyWord: 'book', keyAudio: W('book'),
       live: [
         { team: 'oo', letters: ['o', 'o'], pre: 'b', post: 'k', word: 'book', pic: 'img/u13pics/book.webp', audio: W('book'), sound: SND + 'oo_short.mp3' },
-        { team: 'u', letters: ['u'], pre: 'p', post: 't', word: 'put', pic: '', audio: W('put'), sound: SND + 'oo_short.mp3' }
+        { team: 'u', letters: ['u'], pre: 'p', post: 't', word: 'put', pic: 'img/stop1/put.webp', audio: W('put'), sound: SND + 'oo_short.mp3' }
       ],
       b1: [A + 'b1_u131_a.mp3', SND + 'oo_short.mp3', A + 'b1_u131_b.mp3', SND + 'oo_short.mp3', A + 'b1_u131_c.mp3'],
       b1cap: "The sound in book is /oo/. Team oo can say it like book, and sometimes u says /oo/ too, like put and push.",
@@ -311,7 +311,7 @@
       tiles: [{ t: 'ou', label: 'ou' }],
       keyPic: 'img/u15pics/cloud.webp', keyWord: 'cloud', keyAudio: W('cloud'),
       live: [
-        { team: 'ou', letters: ['o', 'u'], pre: '', post: 't', word: 'out', pic: 'img/u15pics/cloud.webp', audio: W('out'), sound: SND + 'ow.mp3' }
+        { team: 'ou', letters: ['o', 'u'], pre: '', post: 't', word: 'out', pic: 'img/stop1/out.webp', audio: W('out'), sound: SND + 'ow.mp3' }
       ],
       b1: [A + 'b1_u152_a.mp3', SND + 'ow.mp3', A + 'b1_u152_b.mp3'],
       b1cap: "Team ou says /ou/ like out and cloud. English words do not end in u, so ou always stays at the start or middle of a word.",
@@ -325,7 +325,7 @@
         b('boat', 'b', 'oa', 't', 1), b('coat', 'c', 'oa', 't', 1), b('soap', 's', 'oa', 'p', 1)
       ],
       groups: [
-        { team: 'ou', where: 'ou as in out', pic: 'img/u15pics/cloud.webp', words: [] },
+        { team: 'ou', where: 'ou as in out', pic: 'img/stop1/out.webp', words: [] },
         { team: 'oa', where: 'oa as in boat', pic: 'img/u15pics/boat.webp', words: [] }
       ],
       checks: [hear('out', ['out', 'boat', 'coat']), hear('boat', ['cloud', 'boat', 'house']), hear('cloud', ['soap', 'coat', 'cloud'])]

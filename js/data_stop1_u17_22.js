@@ -57,7 +57,7 @@
       live: [
         { team: 'ge', letters: ['g', 'e'], pre: '', post: 'm', word: 'gem', pic: 'img/u17pics/gem.webp', audio: W('gem'), sound: PH + 'j.mp3' },
         { team: 'gi', letters: ['g', 'i'], pre: '', post: 'ant', word: 'giant', pic: 'img/u17pics/giant.webp', audio: W('giant'), sound: PH + 'j.mp3' },
-        { team: 'gy', letters: ['g', 'y'], pre: '', post: 'm', word: 'gym', pic: '', audio: W('gym'), sound: PH + 'j.mp3' }
+        { team: 'gy', letters: ['g', 'y'], pre: '', post: 'm', word: 'gym', pic: 'img/stop1/gym.webp', audio: W('gym'), sound: PH + 'j.mp3' }
       ],
       b1: [A + 'b1_u172_a.mp3', PH + 'j.mp3', A + 'b1_u172_b.mp3'],
       b1cap: "Soft g! Usually g says /g/ like goat, but when e, i, or y comes right after g, it usually softens g to say /j/ like gem.",
@@ -295,7 +295,7 @@
       keyPic: 'img/u20pics/happiest.webp', keyWord: 'happiest', keyAudio: W('happiest'),
       live: [
         { team: 'est', letters: ['e', 's', 't'], pre: 'happi', post: '', word: 'happiest', pic: 'img/u20pics/happiest.webp', audio: W('happiest'), sound: W('happiest') },
-        { team: 'ing', letters: ['i', 'n', 'g'], pre: 'cry', post: '', word: 'crying', pic: '', audio: W('crying'), sound: W('crying') }
+        { team: 'ing', letters: ['i', 'n', 'g'], pre: 'cry', post: '', word: 'crying', pic: 'img/stop1/crying.webp', audio: W('crying'), sound: W('crying') }
       ],
       b1: [A + 'b1_u203_a.mp3'],
       b1cap: "The y to i rule! After a consonant, change y to i before -es, -ed, -er, -est, or -ly, like happy to happiest. Keep y before -ing, like crying, so you never get double i!",
@@ -315,7 +315,7 @@
       ],
       groups: [
         { team: 'iest', where: 'Change y to i', pic: 'img/u20pics/puppies.webp', words: [] },
-        { team: 'ying', where: 'Keep the y', pic: '', words: [] }
+        { team: 'ying', where: 'Keep the y', pic: 'img/stop1/crying.webp', words: [] }
       ],
       checks: [
         hear('happiest', ['happiest', 'crying', 'playing']),
