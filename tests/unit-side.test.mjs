@@ -16,8 +16,8 @@ test('Story Books unit cards expand in place into that unit\'s stories', () => {
   assert.match(fill, /class: 'sbstory'/);
   assert.match(fill, /aria-expanded/);
   assert.match(fill, /if \(openUnit === u\) \{ closeNest\(\); return; \}/);
-  assert.match(fill, /See all ' \+ unitName\(u\) \+ ' stories/);
-  assert.match(fill, /href: '#\/library\/u' \+ u/);
+  assert.doesNotMatch(fill, /See all ' \+ unitName\(u\) \+ ' stories/);
+  assert.doesNotMatch(fill, /href: '#\/library\/u' \+ u/);
   assert.match(fill, /n === 0 \? 'Foundations'/);
   assert.match(fill, /books\.some\(\(b\) => b\.unit === 0\)/);
   assert.match(screens, /lessonsIn\(0\)/);

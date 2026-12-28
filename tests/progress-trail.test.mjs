@@ -26,6 +26,7 @@ test('My Progress opens the original painted winding-island trail map popup and 
   assert.match(progress, /'You are here: Unit ' \+ here/);
   assert.match(progress, /Golden Bell/);
   assert.match(progress, /IR\.progressTabs \? IR\.progressTabs\('map'\)/);
+
   assert.match(progress, /class: 'screen home simplepage trailpage'/);
   assert.match(screens, /hash\.startsWith\('#\/trail'\)\) islandTrailPage\(\)/);
   // The 23-tree banyan map is gone.
@@ -33,7 +34,7 @@ test('My Progress opens the original painted winding-island trail map popup and 
   assert.equal(screens.includes('progressmap'), false);
   assert.ok(fs.existsSync(new URL('../img/trail/trail_map.webp', import.meta.url)));
   assert.match(sw, /"\.\/img\/trail\/trail_map\.webp"/);
-  assert.match(sw, /const CACHE = 'ir-20261228chesttiles'/);
+  assert.match(sw, /const CACHE = 'ir-20261228gameicons'/);
 });
 
 test('painted trail map popup CSS is still present', () => {

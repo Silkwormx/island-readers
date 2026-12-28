@@ -101,11 +101,53 @@
     return null;
   };
 
-  IR.storyLibraryBack = function (unit) {
-    return '#/library/u' + (unit == null ? 1 : unit);
+  IR.hubHome = function (hub) {
+    try { sessionStorage.setItem('ir-home-hub', hub || 'books'); } catch (e) { /* storage blocked */ }
+    return '#/home';
   };
 
-  /* The top pill on a Story Books story says Back to Story Books and goes to that unit's Story Books list. */
+  IR.setHubOrigin = function (hub) {
+    try {
+      if (hub) sessionStorage.setItem('ir-hub-from', hub);
+      else sessionStorage.removeItem('ir-hub-from');
+    } catch (e) { /* storage blocked */ }
+  };
+
+  IR.hubOrigin = function () {
+    try { return sessionStorage.getItem('ir-hub-from') || ''; } catch (e) { return ''; }
+  };
+
+  IR.storyLibraryBack = function () {
+    return IR.hubHome('books');
+  };
+
+  /* Unit and lesson pill for a story opened from Story Books. Same look as the trail header, without stop dots or Stop X of Y. */
+  IR.storyLessonMark = function (place) {
+    place = place || {};
+    const h = IR.h;
+    const parts = [];
+    if (Number(place.unit) === 0) parts.push('Foundations');
+    else if (place.unit != null && place.unit !== '') parts.push('Unit ' + place.unit);
+    if (place.lesson != null && place.lesson !== '') parts.push('Lesson ' + place.lesson);
+    const focus = String(place.lessonName || place.focus || '').trim()
+      .replace(/^Unit\s+\d+\s*[:\u00b7]\s*/i, '')
+      .replace(/^Lesson\s+\d+\s*[:\u00b7]\s*/i, '');
+    if (focus) parts.push(focus);
+    const label = parts.join(' \u00b7 ') || 'Story';
+    const shown = label.replace(/\b(Unit|Lesson|Team) (\d+)\b/g, '$1\u00a0$2');
+    return h('div', { class: 'gt-stopmark is-lesson', 'aria-label': label },
+      h('span', { class: 'gt-stoptext' }, shown));
+  };
+
+  IR.storyLessonPlace = function (L) {
+    L = L || {};
+    let lesson = '';
+    if (L.n != null && IR.kidLesson) lesson = IR.kidLesson(L.n);
+    else if (L.n != null) lesson = String(L.n);
+    return { unit: L.unit, lesson: lesson, lessonName: L.name || L.lessonName || '' };
+  };
+
+  /* The top pill on a Story Books story says Back to Story Books and returns to the Story Books dropdown. */
   IR.storyLibraryTopBack = function (screen, unit) {
     if (!screen) return;
     const old = screen.querySelector('.u11t-unit');
@@ -119,6 +161,10 @@
       if (IR.Snd) IR.Snd.stop();
       location.hash = IR.storyLibraryBack(unit);
     });
+    if (!screen.querySelector('.gt-stopmark') && IR.storyLessonMark) {
+      const bar = screen.querySelector('.u11t-bar');
+      if (bar) bar.append(IR.storyLessonMark(screen._irLessonPlace || { unit: unit }));
+    }
   };
 
   /* End card for a Story Books story: two equal buttons side by side, Read Again (replay icon) and Next Story.
