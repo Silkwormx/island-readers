@@ -83,8 +83,8 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
   assert.ok(screens.includes("'Slideshows and Printables'"));
   assert.equal(screens.includes('Take the Placement Test'), false);
   assert.ok(screens.includes('img/units/tile'));
-  assert.ok(screens.includes('img/sky/stops/f.webp'));
-  assert.ok(screens.includes('progresstrail'));
+  assert.ok(screens.includes('img/trail/trail_map.webp'));
+  assert.ok(screens.includes('Golden Bell'));
   assert.equal(screens.includes('youbar'), false);
   assert.ok(screens.includes("['Endings', '-s \\u00b7 -es \\u00b7 -ed \\u00b7 -ing', 3,"));
   assert.equal(home.includes('banner, hero,'), false);
