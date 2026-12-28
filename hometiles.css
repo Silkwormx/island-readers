@@ -818,29 +818,29 @@
     overflow-x:hidden;
     overflow-y:scroll;
     scrollbar-gutter:stable;
-    padding:0 .2rem 0 0;
+    padding:0 .35rem .15rem 0;
     box-sizing:border-box;
   }
   .screen.skyhome.ledges.bellgridhome .bellpath{
-    padding-right:.35rem;
+    padding-right:.45rem;
   }
   .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar{
-    width:16px;
+    width:14px;
   }
   .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-track{
-    background:#EED9A8;
+    background:#F3E2B8;
     border-radius:999px;
-    border:2px solid #FFF8E7;
-    margin:.15rem 0;
+    border:1px solid #C9A15A;
+    margin:.2rem 0;
   }
   .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb{
-    background:#C9841A;
+    background:#B8752A;
     border-radius:999px;
-    border:3px solid #EED9A8;
-    min-height:2.8rem;
+    border:2px solid #F3E2B8;
+    min-height:3rem;
   }
   .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb:hover{
-    background:#A86A12;
+    background:#8A5420;
   }
   .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-corner{
     background:transparent;
