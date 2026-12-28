@@ -2104,23 +2104,37 @@
   const GAME_ICON = {
     hear: 'hear.svg', bells: 'bell.svg', build: 'build.svg', chain: 'chain.svg', scramble: 'scramble.svg',
     feed: 'zip.svg', sentence: 'bridge.svg', story: 'read.svg', read: 'read.svg', check: 'check.svg',
-    fish: 'fish.svg', sort: 'shortlong.svg', mage: 'magic.svg', ngnk: 'choice.svg', rhyme: 'rhyme.svg',
-    comp: 'storycheck.svg', review: 'review.svg'
+    fish: 'fish.svg', sort: 'sort.svg', mage: 'magic.svg', ngnk: 'choice.svg', rhyme: 'rhyme.svg',
+    comp: 'storycheck.svg', review: 'review.svg', match: 'matchword.svg', which: 'choice.svg',
+    refresh: 'shortlong.svg'
   };
   const GAME_ICON_TITLE = {
     'Add the ending': 'addend.svg',
     'Tap each word that has an ending': 'tapend.svg',
     'Match the word': 'matchword.svg',
+    'Match the picture': 'matchword.svg',
     'Short or Long': 'shortlong.svg',
+    'Sort the words': 'sort.svg',
     'Magic e Boxes': 'magic.svg',
     'e or no e?': 'choice.svg',
     've or me?': 'choice.svg',
+    'ng or nk?': 'choice.svg',
     'Story Check': 'storycheck.svg',
     'Rhyme Time': 'rhyme.svg',
     'Rhyme Call': 'rhyme.svg',
     'Letter review': 'review.svg',
     'Ring every bell': 'bell.svg',
-    'Ring every bell and learn its sounds': 'bell.svg'
+    'Ring every bell and learn its sounds': 'bell.svg',
+    'Hear and Pick': 'hear.svg',
+    'Build-a-Word': 'build.svg',
+    'Scrambled Letters': 'scramble.svg',
+    'Scrambled Parts': 'scramble.svg',
+    'Feed Zip': 'zip.svg',
+    'Now You Read It': 'read.svg',
+    'Sentence Bridge': 'bridge.svg',
+    'Fish Pond': 'fish.svg',
+    'Zip\u2019s Check': 'check.svg',
+    'Vowel Refresher': 'shortlong.svg'
   };
   function gamePicture(item) {
     const href = String(item.href || '');

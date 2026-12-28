@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#FFF1E2"/>
-  <path d="M8 40 Q32 18 56 40" fill="none" stroke="#1FA6A6" stroke-width="4" stroke-linecap="round"/>
-  <path d="M14 40v10M32 28v22M50 40v10" stroke="#C95A10" stroke-width="3" stroke-linecap="round"/>
-  <rect x="18" y="16" width="28" height="12" rx="3" fill="#fff" stroke="#F28C00" stroke-width="2"/>
-  <text x="32" y="26" text-anchor="middle" font-family="Andika,sans-serif" font-size="10" font-weight="700" fill="#2B2540">sat</text>
+  <path d="M4 50 Q32 58 60 50 V64 H4 Z" fill="#7EC8E3"/>
+  <path d="M6 50 Q18 46 32 50 Q46 54 58 50" fill="none" stroke="#1FA6A6" stroke-width="1.6"/>
+  <ellipse cx="14" cy="40" rx="8" ry="6" fill="#F4B63F" stroke="#C95A10" stroke-width="1.6"/>
+  <ellipse cx="32" cy="34" rx="8" ry="6" fill="#FFE08A" stroke="#C95A10" stroke-width="1.6"/>
+  <ellipse cx="50" cy="40" rx="8" ry="6" fill="#F4B63F" stroke="#C95A10" stroke-width="1.6"/>
+  <text x="14" y="43" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="7" font-weight="700" fill="#2B2540">The</text>
+  <text x="32" y="37" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="8" font-weight="700" fill="#2B2540">cat</text>
+  <text x="50" y="43" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="7" font-weight="700" fill="#2B2540">sat</text>
+  <path d="M20 38 h6 M40 36 h6" stroke="#C95A10" stroke-width="2" stroke-linecap="round"/>
 </svg>
