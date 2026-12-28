@@ -961,6 +961,7 @@
     const cardsHead = (text) => h('p', { class: 'sidecards-head' }, text);
     const booksDrop = IR.sideDrop({
       group: 'home',
+      hub: 'books',
       label: 'Story Books',
       short: 'Story Books',
       pic: TILE.books,
@@ -991,14 +992,16 @@
           const list = h('div', { class: 'sbnest-grid' });
           mine.forEach((b) => {
             const lesson = b.lessonLabel || '';
-            list.append(h('a', { class: 'sbstory', href: b.href, 'aria-label': (lesson ? lesson + '. ' : '') + b.title + '. Open the story.' },
+            const storyLink = h('a', { class: 'sbstory', href: b.href, 'aria-label': (lesson ? lesson + '. ' : '') + b.title + '. Open the story.' },
               h('span', { class: 'sbstory-pic', 'aria-hidden': 'true' }, h('img', { src: b.thumb, alt: '', loading: 'lazy' })),
               h('span', { class: 'sbstory-txt' },
                 lesson ? h('span', { class: 'sbstory-lesson' }, lesson) : null,
-                h('span', { class: 'sbstory-title' }, b.title))));
+                h('span', { class: 'sbstory-title' }, b.title)));
+            storyLink.addEventListener('click', () => { if (IR.setHubOrigin) IR.setHubOrigin('books'); });
+            list.append(storyLink);
           });
           if (!mine.length) list.append(h('p', { class: 'drop-soon' }, 'Stories for this unit will be here.'));
-          box.append(head, list, h('a', { class: 'sbnest-all', href: '#/library/u' + u }, 'See all ' + unitName(u) + ' stories'));
+          box.append(head, list);
           return box;
         };
         const placeNest = () => {
@@ -1049,6 +1052,7 @@
     });
     const songsDrop = IR.sideDrop({
       group: 'home',
+      hub: 'songs',
       label: 'Songs',
       short: 'Songs',
       pic: TILE.songs,
@@ -1070,22 +1074,82 @@
           const team = /^u0(\d)$/.exec(song.key);
           const pic = song.cover ? song.cover.src : (team ? 'img/f0-team' + team[1] + '.webp' : TILE.songs);
           const lesson = song.unit === 0 ? 'Team ' + (team ? team[1] : '') : song.lessonLabel.split(' \u00b7 ')[0];
-          grid.append(picCard('#/songs/' + song.key, pic, keepLetters(song.title), lesson,
-            song.lessonLabel + '. ' + song.title + (ready ? '.' : '. Coming soon.')));
+          const songCard = picCard('#/songs/' + song.key, pic, keepLetters(song.title), lesson,
+            song.lessonLabel + '. ' + song.title + (ready ? '.' : '. Coming soon.'));
+          songCard.addEventListener('click', () => { if (IR.setHubOrigin) IR.setHubOrigin('songs'); });
+          grid.append(songCard);
         });
       }
     });
     const gamesDrop = IR.sideDrop({
       group: 'home',
+      hub: 'games',
       label: 'Word Games',
       short: 'Word Games',
       pic: TILE.games,
       fill(body) {
-        const grid = h('div', { class: 'sidecards sidecards-units' });
+        /* Each unit expands in place. The other units stay in the dropdown until a game is opened. */
+        const grid = h('div', { class: 'sidecards sidecards-units sbunits' });
+        const cards = [];
+        let openUnit = null;
+        let nest = null;
+        const closeNest = () => {
+          if (nest) { nest.remove(); nest = null; }
+          openUnit = null;
+          cards.forEach((c) => { c.setAttribute('aria-expanded', 'false'); c.classList.remove('is-open'); });
+        };
+        const cols = () => {
+          const t = getComputedStyle(grid).gridTemplateColumns;
+          return t && t !== 'none' ? t.split(' ').filter(Boolean).length : 3;
+        };
+        const buildNest = (u) => {
+          const T = unitThemes()[u] || {};
+          const games = (IR.gemTrail && IR.gemTrail.unitGameList) ? IR.gemTrail.unitGameList(u) : [];
+          const box = h('div', { class: 'sbnest', role: 'group', 'aria-label': 'Unit ' + u + ' games' });
+          const head = h('p', { class: 'sbnest-head' }, 'Unit ' + u + (T.name ? ' \u00b7 ' + T.name : '') + ' games');
+          const list = h('div', { class: 'sbnest-grid' });
+          games.forEach((g) => {
+            const card = h('a', { class: 'sbstory', href: g.href, 'aria-label': g.label || (g.title + '. Open the game.') },
+              h('span', { class: 'sbstory-pic', 'aria-hidden': 'true' }, h('img', { src: g.pic, alt: '', loading: 'lazy' })),
+              h('span', { class: 'sbstory-txt' },
+                g.sub ? h('span', { class: 'sbstory-lesson' }, g.sub) : null,
+                h('span', { class: 'sbstory-title' }, g.title)));
+            card.addEventListener('click', () => { if (IR.setHubOrigin) IR.setHubOrigin('games'); });
+            list.append(card);
+          });
+          if (!games.length) list.append(h('p', { class: 'drop-soon' }, 'Games for this unit will be here.'));
+          box.append(head, list);
+          return box;
+        };
+        const placeNest = () => {
+          if (!nest || openUnit == null) return;
+          const i = cards.findIndex((c) => c.getAttribute('data-unit') === String(openUnit));
+          const c = cols();
+          const end = Math.min(cards.length - 1, (Math.floor(i / c) + 1) * c - 1);
+          const anchor = cards[end];
+          if (anchor && anchor.nextSibling !== nest) anchor.after(nest);
+        };
         unitList().forEach((u) => {
           const T = unitThemes()[u] || {};
-          grid.append(picCard(practiceUnitHref(u), unitTile(u), 'Unit ' + u, T.name || '',
-            'Unit ' + u + '. ' + (T.name || '') + '. Practice games for this unit.'));
+          const card = h('button', {
+            class: 'sidecard sbunit', type: 'button', 'data-unit': String(u), 'aria-expanded': 'false',
+            'aria-label': 'Unit ' + u + '. ' + (T.name || '') + '. Shows the games.'
+          },
+            h('span', { class: 'sidecard-pic', 'aria-hidden': 'true' }, h('img', { src: unitTile(u), alt: '', loading: 'lazy' })),
+            h('span', { class: 'sidecard-name' }, 'Unit ' + u),
+            h('span', { class: 'sidecard-sub' }, T.name || ''),
+            h('span', { class: 'sbunit-chev', 'aria-hidden': 'true' }));
+          card.addEventListener('click', () => {
+            if (openUnit === u) { closeNest(); return; }
+            closeNest();
+            openUnit = u;
+            nest = buildNest(u);
+            card.setAttribute('aria-expanded', 'true');
+            card.classList.add('is-open');
+            placeNest();
+          });
+          cards.push(card);
+          grid.append(card);
         });
         body.append(cardsHead('Word Games'), grid);
       }
@@ -1135,6 +1199,13 @@
         h('p', { class: 'zfsub' }, 'Ring every bell by learning its sounds.'),
         continueButton()));
     app.append(h('div', { class: 'screen home mapscreen gridhome bellfit bellspeek skyhome ledges bellgridhome' }, h('div', { class: 'mwrap' }, banner, h('div', { class: 'homelay' }, h('div', { class: 'homeside' }, h('div', { class: 'homepanel' }, aboutDrop, hero, tabs)), h('div', { class: 'bellslot' }, grid)))));
+    try {
+      const hub = sessionStorage.getItem('ir-home-hub');
+      if (hub) sessionStorage.removeItem('ir-home-hub');
+      if (IR.setHubOrigin) IR.setHubOrigin('');
+      const drop = hub && IR.homeHub && IR.homeHub[hub];
+      if (drop && drop.openDrop) drop.openDrop();
+    } catch (e) { /* storage blocked */ }
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
     setupHomeScroll(scr, grid, banner, jumpBtn);
     let layoutHome = function () {};
