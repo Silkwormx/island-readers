@@ -75,6 +75,13 @@
     tab.addEventListener('click', () => { if (item.isOpen()) group.close(item); else group.open(item); });
     closeBtn.addEventListener('click', () => group.close(item));
     wrap.append(tab, panel);
+    wrap.openDrop = function () { group.open(item); };
+    wrap.closeDrop = function () { group.close(item); };
+    if (opts.hub) {
+      root.IR = root.IR || {};
+      root.IR.homeHub = root.IR.homeHub || {};
+      root.IR.homeHub[opts.hub] = wrap;
+    }
     return wrap;
   }
   root.IR = root.IR || {};

@@ -507,8 +507,11 @@
     const stopInfo = (IR.trailStopInfo && IR.trailStopInfo(location.hash, songStopIndex())) || null;
     const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: 1, lesson: 1, unitName: 'Short Vowels', lessonName: 'Short a' }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
-    const onStop = o.view !== 'map' && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
-    const trailLab = o.unitLabel || (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1)));
+    const hubFrom = (IR.hubOrigin && IR.hubOrigin()) || '';
+    const fromGames = hubFrom === 'games' && o.view !== 'map' && /\/trail(\/|$)/.test(location.hash || '');
+    const libStory = !!(IR.storyLibraryMode && IR.storyLibraryMode()) && (o.view === 'book' || o.view === 'book-ask');
+    const onStop = o.view !== 'map' && !fromGames && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
+    const trailLab = o.unitLabel || (fromGames ? 'Back to Word Games' : (o.view === 'map' ? 'Back to Unit' : (onStop ? 'Return to Trail' : IR.backToLabel(1))));
     const unitBtn = h('button', {
       class: 'u11t-unit' + (onStop ? ' is-trail-return' : ''), type: 'button',
       'aria-label': trailLab
@@ -524,7 +527,10 @@
       clearTimeout(timer);
       location.hash = dest;
     }
-    unitBtn.addEventListener('click', () => go(o.unitTo || (o.view === 'map' ? '#/u1' : '#/u1/u11')));
+    unitBtn.addEventListener('click', () => {
+      if (fromGames && IR.hubHome) { go(IR.hubHome('games')); return; }
+      go(o.unitTo || (o.view === 'map' ? '#/u1' : '#/u1/u11'));
+    });
     home.addEventListener('click', () => go('#/home'));
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
@@ -537,9 +543,12 @@
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
     const corner = o.corner || 'unit';
-    const stopUnder = (corner !== 'home' && stopInfo) ? h('span', { class: 'gt-stopunder', 'aria-hidden': 'true' }, 'Stop ' + stopInfo.n + ' of ' + stopInfo.total) : null;
+    const stopUnder = (corner !== 'home' && stopInfo && !fromGames) ? h('span', { class: 'gt-stopunder', 'aria-hidden': 'true' }, 'Stop ' + stopInfo.n + ' of ' + stopInfo.total) : null;
+    const lessonMark = (libStory || fromGames) && IR.storyLessonMark
+      ? IR.storyLessonMark({ unit: 1, lesson: 1, lessonName: 'Short a' })
+      : null;
     const bar = h('div', { class: 'u11t-bar' + (corner === 'home' ? ' is-home' : ' is-unit') },
-      corner === 'home' ? home : (stopUnder ? h('div', { class: 'gt-returnstack' }, unitBtn, stopUnder) : unitBtn), (corner !== 'home' && stopInfo) ? stopMark(stopInfo, stopLabel) : null);
+      corner === 'home' ? home : (stopUnder ? h('div', { class: 'gt-returnstack' }, unitBtn, stopUnder) : unitBtn), (corner !== 'home' && stopInfo && !fromGames) ? stopMark(stopInfo, stopLabel) : lessonMark);
     const top = h('div', { class: 'u11t-top' }, h('h2', { class: 'acttitle' }, o.title || ''));
     if (o.teach) top.append(h('div', { class: 'u11t-teach' }, IR.teacherBox(teacherPlan())));
     const showNext = o.alwaysNext || (PREVIEW_NEXT && o.preview !== false);
@@ -2360,7 +2369,12 @@
     const list = h('div', { class: 'u11t-lib' });
     books.forEach((book) => list.append(libraryRow(book)));
     if (!books.length) list.append(h('p', { class: 'calm' }, 'Stories for this unit will be here.'));
+    const back = h('button', {
+      class: 'u11t-unit ir-lib-back', type: 'button', 'aria-label': 'Back to Story Books'
+    }, IR.icon('back'), 'Back to Story Books');
+    back.addEventListener('click', () => { Snd.stop(); location.hash = IR.storyLibraryBack ? IR.storyLibraryBack() : '#/home'; });
     const main = h('div', { class: 'gt-main gt-scroll' },
+      h('div', { class: 'u11t-bar is-unit' }, back),
       h('div', { class: 'gt-practop' },
         h('p', { class: 'gt-where' }, (IR.gemTrail && IR.gemTrail.placeLabel && IR.gemTrail.placeLabel(u, null)) || (u === 0 ? 'Foundations: Learn the letters' : ('Unit ' + u + (T.name ? ': ' + T.name : '')))),
         h('h1', null, 'Story Books'),
@@ -2370,10 +2384,6 @@
       class: 'screen u11trail gtrail gt-library' + (side ? ' gt-hasside' : '') + ' gt-u' + u,
       style: '--bell:' + (T.bell || '#CD7F32') + ';--bellDark:' + (T.bellDark || '#7a4413') + ';--bellSoft:' + (T.bellSoft || '#f6e3cf')
     }, side, main);
-    if (!side) {
-      const top = h('div', { class: 'gtop' }, IR.ui.pageNav('#/library'));
-      main.prepend(top);
-    }
     app.append(screen);
   }
   function library(app, hash) {

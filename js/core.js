@@ -350,14 +350,26 @@
   /* Trail pace (Dec 16): many direction and teaching clips have a long silent gap (about 0.7 to 1.5 s)
      between sentences, which made lesson trails drag. On lesson trail stops, skip the middle of each listed
      gap and leave a natural pause of about GAP_KEEP seconds. The voice itself is not changed.
-     Story pages, songs, word clips and isolated sounds are not in the list, so their pacing stays as it is. */
+     Story pages, songs, word clips and isolated sounds keep their recorded pacing. Story clips stay off
+     this skip: the shared player is often not seekable on the first story page, and a failed seek rewound
+     that page to the start so it never finished. */
   const GAP_KEEP = 0.14;
   function trailGaps(src) {
     try {
       if (!window.IR_NARR_GAPS || !/^#\/u\d+\/u\d+(?:\/(?:trail(?:\/.*)?)?)?$/.test(location.hash || '')) return null;
       const key = String(src || '').replace(/^.*?audio\//, '').replace(/[?#].*$/, '').replace(/\.mp3$/, '');
+      if (/(?:^|\/)(?:nk_|u\d+_?)?s_\d/.test(key) || /_s_\d/.test(key)) return null;
       return IR_NARR_GAPS[key] || null;
     } catch (e) { return null; }
+  }
+  function canSeekTo(a, dest) {
+    try {
+      if (!a || !a.seekable || !a.seekable.length) return false;
+      for (let i = 0; i < a.seekable.length; i++) {
+        if (dest >= a.seekable.start(i) - 0.01 && dest <= a.seekable.end(i) + 0.01) return true;
+      }
+    } catch (e) { return false; }
+    return false;
   }
   const Snd = {
     el: null, id: 0, unlocked: false, last: null, blocked: false, log: [], pending: null, manual: false,
@@ -445,7 +457,15 @@
             const t = a.currentTime;
             for (let i = 0; i < gaps.length; i++) {
               const g0 = gaps[i][0], g1 = gaps[i][1];
-              if (t >= g0 && t < g1 - GAP_KEEP - 0.03) { try { a.currentTime = g1 - GAP_KEEP; } catch (e) { /* */ } break; }
+              if (t >= g0 && t < g1 - GAP_KEEP - 0.03) {
+                const dest = g1 - GAP_KEEP;
+                /* A seek on a clip that is not ready rewinds to 0 and the page sounds stuck. Leave the gap if the seek cannot land. */
+                if (!canSeekTo(a, dest)) break;
+                const before = a.currentTime;
+                try { a.currentTime = dest; } catch (e) { /* */ }
+                if (a.currentTime < before + 0.05) break;
+                break;
+              }
             }
           }, 30);
         }
