@@ -612,6 +612,27 @@
         { team: 'o_e', letters: ['o', 'e'], vce: ['o', 'e'], pre: 'b', mid: 'n', word: 'bone', pic: 'img/u5_c_bone.webp', audio: 'audio/w_bone.mp3', sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u51_a.mp3', SND + 'long_a.mp3', A + 'b1_u51_b.mp3', SND + 'long_i.mp3', A + 'b1_u51_c.mp3', SND + 'long_o.mp3', A + 'b1_u51_d.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'a_e', where: 'Long a', g: 0 }, { team: 'i_e', where: 'Long i', g: 1 }, { team: 'o_e', where: 'Long o', g: 2 }],
+      b1Examples: [
+        { word: 'cake', pic: 'img/u5_c_cake.webp', audio: 'audio/w_cake.mp3', team: 'a_e', pre: 'c', post: 'ke', beats: ['c', 'a', 'k', 'e'], g: 0 },
+        { word: 'kite', pic: 'img/u5_c_kite.webp', audio: 'audio/w_kite.mp3', team: 'i_e', pre: 'k', post: 'te', beats: ['k', 'i', 't', 'e'], g: 1 },
+        { word: 'bone', pic: 'img/u5_c_bone.webp', audio: 'audio/w_bone.mp3', team: 'o_e', pre: 'b', post: 'ne', beats: ['b', 'o', 'n', 'e'], g: 2 },
+        { word: 'cape', pic: 'img/u5pics/cape.webp', audio: 'audio/w_cape.mp3', team: 'a_e', pre: 'c', post: 'pe', beats: ['c', 'a', 'p', 'e'], g: 0 },
+        { word: 'cane', pic: 'img/u5pics/cane.webp', audio: 'audio/w_cane.mp3', team: 'a_e', pre: 'c', post: 'ne', beats: ['c', 'a', 'n', 'e'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 1.26, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.14, stage: 'example', ex: 0 },
+        { clip: 2, at: 0.70, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.16, stage: 'example', ex: 1 },
+        { clip: 4, at: 0.90, stage: 'team', live: 2 },
+        { clip: 5, at: 0.00, stage: 'sound', live: 2 },
+        { clip: 6, at: 0.16, stage: 'example', ex: 2 }
+      ],
       b1cap: "Silent e! A silent e at the end stays quiet and makes the vowel say its name: a says /A/ like cake, i says /I/ like kite, and o says /O/ like bone.",
       why: "Silent e makes the vowel say its name.",
       whySlots: true,
@@ -649,6 +670,23 @@
         { team: 'e', letters: ['e'], pre: 'giv', post: '', word: 'give', pic: 'img/stop1/give.webp', audio: 'audio/w_give.mp3', sound: PH + 'i.mp3' }
       ],
       b1: [A + 'b1_u53_a.mp3', PH + 'u.mp3', A + 'b1_u53_b.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'o_e', where: 'o says /u/', g: 0 }, { team: 'e', where: 'Short vowel + e', g: 1 }],
+      b1Examples: [
+        { word: 'glove', pic: 'img/u5_c_glove.webp', audio: 'audio/w_glove.mp3', team: 'o_e', pre: 'gl', post: 've', beats: ['gl', 'o', 'v', 'e'], g: 0 },
+        { word: 'love', pic: 'img/stop1/love.webp', audio: 'audio/w_love.mp3', team: 'o_e', pre: 'l', post: 've', beats: ['l', 'o', 'v', 'e'], g: 0 },
+        { word: 'give', pic: 'img/stop1/give.webp', audio: 'audio/w_give.mp3', team: 'e', pre: 'giv', post: '', beats: ['g', 'i', 'v', 'e'], g: 1 },
+        { word: 'have', pic: 'img/stop1/have.webp', audio: 'audio/w_have.mp3', team: 'e', pre: 'hav', post: '', beats: ['h', 'a', 'v', 'e'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.26, stage: 'team', live: 0 },
+        { clip: 0, at: 8.00, stage: 'example', ex: 0 },
+        { clip: 0, at: 8.42, stage: 'example', ex: 1 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 1.50, stage: 'example', ex: 2 },
+        { clip: 2, at: 1.72, stage: 'example', ex: 3 }
+      ],
       b1cap: "Tricky e! English words do not end in the letter v, so a helper e sits after v, and the vowel does not say its name! In glove and love, o says /u/ like up. In give and have, the vowel stays short.",
       why: "Helper e keeps v off the end.",
       whySlots: true,

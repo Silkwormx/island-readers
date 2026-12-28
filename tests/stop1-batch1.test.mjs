@@ -46,7 +46,7 @@ async function waitFor(url, tries = 50) {
 }
 
 test('cache bumped and reusable Stop 1 sync engine is wired', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228stop1b1'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261228stop1b2'/);
   const src = read('js/stop1_direct.js');
   const css = read('stop1_direct.css');
   assert.match(src, /C\.b1Anim === 'sync'/);
@@ -222,17 +222,23 @@ test('Units 1-4 Stop 1 sync stages, Repeat, pictures, overflow, and console stay
         if (await ctx.ev(`!!document.querySelector('.s1-tile, .s1-liveword, .s1-stage')`)) break;
         await new Promise((r) => setTimeout(r, 80));
       }
-      if (item.tile) {
+      const isSync = await ctx.ev(`!!document.querySelector('.s1-sync')`);
+      if (isSync) {
+        await ctx.ev(`document.querySelector('.s1-replay') && document.querySelector('.s1-replay').click()`);
+      } else if (item.tile) {
         const clicked = await ctx.ev(`(() => { const t = document.querySelector('.s1-tile[data-tile="${item.tile}"]'); if (!t) return false; t.click(); return true; })()`);
         assert.equal(clicked, true, item.word + ' tile');
+      } else {
+        await ctx.ev(`document.querySelector('.s1-replay') && document.querySelector('.s1-replay').click()`);
       }
       const tWord = Date.now();
       let shown = null;
-      while (Date.now() - tWord < 8000) {
+      while (Date.now() - tWord < 28000) {
         shown = await ctx.ev(`(() => {
-          const word = ((document.querySelector('.s1-lw-text') || {}).innerText || '').replace(/\\s+/g, '');
-          const img = document.querySelector('.s1-lw-pic img');
-          return { word, src: img && img.getAttribute('src'), w: img && img.naturalWidth, h: img && img.naturalHeight };
+          const syncWord = ((document.querySelector('.s1-sync-word') || {}).innerText || '').replace(/\\s+/g, '');
+          const liveWord = ((document.querySelector('.s1-lw-text') || {}).innerText || '').replace(/\\s+/g, '');
+          const img = document.querySelector('.s1-sync-pic img') || document.querySelector('.s1-lw-pic img');
+          return { word: syncWord || liveWord, src: img && img.getAttribute('src'), w: img && img.naturalWidth, h: img && img.naturalHeight };
         })()`);
         if (shown && shown.word === item.word && shown.src === item.pic && shown.w > 8) break;
         await new Promise((r) => setTimeout(r, 80));

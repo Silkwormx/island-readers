@@ -577,8 +577,12 @@
           wordBtn.setAttribute('aria-label', 'Hear ' + ex.word);
           beats.hidden = true;
           beatGroups(ex).forEach((g) => {
-            const teamish = String(g).toLowerCase() === String(ex.team || '').toLowerCase()
-              || (ex.blend && String(ex.team || '').toLowerCase().indexOf(String(g).toLowerCase()) >= 0);
+            const part = String(g).toLowerCase();
+            const team = String(ex.team || '').toLowerCase();
+            const vce = /^([aeiou])_e$/.exec(team);
+            const teamish = part === team
+              || (ex.blend && team.indexOf(part) >= 0)
+              || (vce && (part === vce[1] || part === 'e'));
             wordBtn.append(h('span', { class: 's1-sync-col' },
               h('span', { class: 's1-sync-part' + (teamish ? ' is-team' : '') }, g),
               h('span', { class: 's1-sync-beatcol', 'aria-hidden': 'true' }, h('i', { class: 's1-sync-beat' }))));
@@ -620,10 +624,11 @@
             if (hit) picks.push(hit);
           });
           picks.slice(0, 2).forEach((ex) => {
+            const bin = binDefs.find((b) => b.g === ex.g);
             const card = h('button', { class: 's1-sync-side', type: 'button', 'data-word': ex.word, 'aria-label': 'Hear ' + ex.word },
               ex.pic ? h('img', { src: ex.pic, alt: ex.word, draggable: 'false' }) : null,
               h('span', { class: 's1-sync-sideword' }, ex.word),
-              h('span', { class: 's1-sync-sideteam' }, ex.team));
+              h('span', { class: 's1-sync-sideteam' }, (bin && bin.team) || ex.team));
             card.addEventListener('click', () => { Snd.stop(); Snd.play(ex.audio); });
             compare.append(card);
           });

@@ -594,7 +594,8 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
 .s1-sync-side img{width:clamp(72px,10vw,112px);height:clamp(72px,10vw,112px);object-fit:cover;border-radius:16px;background:#fdf3e2}
 .s1-sync-sideword{font-family:"Andika",sans-serif;font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;color:#3b2f2a}
 .s1-sync-sideteam{font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:700;color:#e2701c}
-.s1-sync-bins{width:100%;gap:clamp(.45rem,1.4vw,1rem);justify-content:center;align-items:stretch}
+.s1-sync-bins{width:100%;gap:clamp(.45rem,1.4vw,1rem);justify-content:center;align-items:stretch;flex-wrap:wrap}
+.s1-sync-bins:has(.s1-sync-bin:nth-child(5)) .s1-sync-bin{flex:1 1 8.4rem;max-width:11rem}
 .s1-sync-bin{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.28rem;padding:.35rem .4rem .4rem;border:3px solid #ead9bc;border-radius:20px;background:#fffdf6}
 .s1-sync-binhead{display:flex;flex-direction:column;align-items:center;line-height:1.1;max-width:100%}
 .s1-sync-binteam{font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;color:#e2701c}
@@ -622,6 +623,9 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
   .s1-sync-bin{padding:.28rem .24rem .32rem;border-radius:16px}
   .s1-sync-pill,.s1-sync-chip{font-size:1rem}
   .s1-sync-compare{gap:.35rem}
+  .s1-sync-bins:has(.s1-sync-bin:nth-child(4)) .s1-sync-bin,
+  .s1-sync-bins:has(.s1-sync-bin:nth-child(5)) .s1-sync-bin{flex:1 1 calc(50% - .4rem);max-width:none}
+  .s1-syncmeet .s1-sync-teams:has(.s1-sync-team:nth-child(5)) .s1-sync-team{min-width:52px;height:48px;font-size:1.35rem}
 }
 @media (prefers-reduced-motion:reduce){
   .s1-sync-team.is-now,.s1-sync-pill{animation:none!important}
