@@ -636,6 +636,8 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
   .s1-sync-binwhere{overflow-wrap:anywhere}
   .s1-syncmeet .s1-sync-teams:has(.s1-sync-team:nth-child(5)) .s1-sync-team{min-width:52px;height:48px;font-size:1.35rem}
   .s1-sync-team[data-team="eigh"],.s1-sync-team[data-team="ough"],.s1-sync-team[data-team="igh"]{font-size:1.45rem;min-width:70px}
+  .s1-sync-team[data-team="tion"],.s1-sync-team[data-team="ture"],.s1-sync-team[data-team="ment"]{font-size:1.35rem;min-width:72px}
+  .s1-sync-word{font-size:clamp(1.45rem,6.4vw,2.05rem)}
 }
 @media (prefers-reduced-motion:reduce){
   .s1-sync-team.is-now,.s1-sync-pill{animation:none!important}

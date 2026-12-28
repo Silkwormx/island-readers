@@ -25,6 +25,24 @@
         { team: 'ce', letters: ['c', 'e'], pre: 'i', post: '', word: 'ice', pic: 'img/u17pics/ice.webp', audio: W('ice'), sound: PH + 's.mp3' }
       ],
       b1: [A + 'b1_u171_a.mp3', PH + 's.mp3', A + 'b1_u171_b.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ce', where: 'Long i + ce', g: 0 }, { team: 'ce', where: 'Long a + ce', g: 1 }],
+      b1Examples: [
+        { word: 'ice', pic: 'img/u17pics/ice.webp', audio: W('ice'), team: 'ce', pre: 'i', post: '', beats: ['i', 'ce'], g: 0 },
+        { word: 'nice', pic: 'img/stop1/nice.webp', audio: W('nice'), team: 'ce', pre: 'ni', post: '', beats: ['n', 'i', 'ce'], g: 0 },
+        { word: 'mice', pic: 'img/u17pics/mice.webp', audio: W('mice'), team: 'ce', pre: 'mi', post: '', beats: ['m', 'i', 'ce'], g: 0 },
+        { word: 'rice', pic: 'img/u17pics/rice.webp', audio: W('rice'), team: 'ce', pre: 'ri', post: '', beats: ['r', 'i', 'ce'], g: 0 },
+        { word: 'face', pic: 'img/u17pics/face.webp', audio: W('face'), team: 'ce', pre: 'fa', post: '', beats: ['f', 'a', 'ce'], g: 1 },
+        { word: 'space', pic: 'img/stop1/space.webp', audio: W('space'), team: 'ce', pre: 'spa', post: '', beats: ['s', 'p', 'a', 'ce'], g: 1 },
+        { word: 'place', pic: 'img/stop1/place.webp', audio: W('place'), team: 'ce', pre: 'pla', post: '', beats: ['p', 'l', 'a', 'ce'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.34, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.00, stage: 'example', ex: 0 }
+      ],
       b1cap: "Soft c! Usually c says /k/ like cat, but when e, i, or y comes right after c, it softens c to say /s/ like ice.",
       why: "e, i, or y makes c say /s/.",
       b2: [A + 'b2_u171_build.mp3'],
@@ -60,6 +78,23 @@
         { team: 'gy', letters: ['g', 'y'], pre: '', post: 'm', word: 'gym', pic: 'img/stop1/gym.webp', audio: W('gym'), sound: PH + 'j.mp3' }
       ],
       b1: [A + 'b1_u172_a.mp3', PH + 'j.mp3', A + 'b1_u172_b.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ge', where: 'g + e', g: 0 }, { team: 'gi', where: 'g + i', g: 1 }, { team: 'gy', where: 'g + y', g: 2 }],
+      b1Examples: [
+        { word: 'gem', pic: 'img/u17pics/gem.webp', audio: W('gem'), team: 'ge', pre: '', post: 'm', beats: ['ge', 'm'], g: 0 },
+        { word: 'cage', pic: 'img/u17pics/cage.webp', audio: W('cage'), team: 'ge', pre: 'ca', post: '', beats: ['c', 'a', 'ge'], g: 0 },
+        { word: 'page', pic: 'img/u17pics/page.webp', audio: W('page'), team: 'ge', pre: 'pa', post: '', beats: ['p', 'a', 'ge'], g: 0 },
+        { word: 'giant', pic: 'img/u17pics/giant.webp', audio: W('giant'), team: 'gi', pre: '', post: 'ant', beats: ['gi', 'ant'], g: 1 },
+        { word: 'magic', pic: 'img/u17pics/magic.webp', audio: W('magic'), team: 'gi', pre: 'ma', post: 'c', beats: ['ma', 'gi', 'c'], g: 1 },
+        { word: 'gym', pic: 'img/stop1/gym.webp', audio: W('gym'), team: 'gy', pre: '', post: 'm', beats: ['gy', 'm'], g: 2 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.38, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.00, stage: 'example', ex: 0 }
+      ],
       b1cap: "Soft g! Usually g says /g/ like goat, but when e, i, or y comes right after g, it usually softens g to say /j/ like gem.",
       why: "e, i, or y makes g say /j/.",
       b2: [A + 'b2_u172_build.mp3'],
@@ -93,6 +128,28 @@
         { team: 'wr', letters: ['w', 'r'], pre: '', post: 'ap', word: 'wrap', pic: 'img/u18pics/wrap.webp', audio: W('wrap'), sound: PH + 'r.mp3' }
       ],
       b1: [A + 'b1_u181_a.mp3', PH + 'n.mp3', A + 'b1_u181_b.mp3', PH + 'r.mp3', A + 'b1_u181_c.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'kn', where: 'kn says /n/', g: 0 }, { team: 'wr', where: 'wr says /r/', g: 1 }],
+      b1Examples: [
+        { word: 'knot', pic: 'img/u18pics/knot.webp', audio: W('knot'), team: 'kn', pre: '', post: 'ot', beats: ['kn', 'o', 't'], g: 0 },
+        { word: 'knock', pic: 'img/stop1/knock.webp', audio: W('knock'), team: 'kn', pre: '', post: 'ock', beats: ['kn', 'o', 'ck'], g: 0 },
+        { word: 'knee', pic: 'img/u18pics/knee.webp', audio: W('knee'), team: 'kn', pre: '', post: 'ee', beats: ['kn', 'ee'], g: 0 },
+        { word: 'wrap', pic: 'img/stop1/wrap.webp', audio: W('wrap'), team: 'wr', pre: '', post: 'ap', beats: ['wr', 'a', 'p'], g: 1 },
+        { word: 'write', pic: 'img/stop1/write.webp', audio: W('write'), team: 'wr', pre: '', post: 'ite', beats: ['wr', 'i', 'te'], g: 1 },
+        { word: 'wrong', pic: 'img/stop1/wrong.webp', audio: W('wrong'), team: 'wr', pre: '', post: 'ong', beats: ['wr', 'o', 'ng'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.78, stage: 'team', live: 0 },
+        { clip: 0, at: 1.48, stage: 'team', live: 1 },
+        { clip: 0, at: 6.06, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.26, stage: 'example', ex: 0 },
+        { clip: 2, at: 1.06, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.00, stage: 'example', ex: 3 }
+      ],
       b1cap: "Silent letters kn and wr! These old spellings keep a quiet first letter at the start: kn says /n/ like knot, and wr says /r/ like wrap.",
       why: "kn and wr start with a silent letter.",
       whySlots: true,
@@ -129,6 +186,29 @@
         { team: 'gh', letters: ['g', 'h'], pre: '', post: 'ost', word: 'ghost', pic: 'img/u18pics/ghost.webp', audio: W('ghost'), sound: PH + 'g.mp3' }
       ],
       b1: [A + 'b1_u182_a.mp3', PH + 'm.mp3', A + 'b1_u182_b.mp3', PH + 'n.mp3', A + 'b1_u182_c.mp3', PH + 'g.mp3', A + 'b1_u182_d.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'mb', where: 'mb says /m/', g: 0 }, { team: 'gn', where: 'gn says /n/', g: 1 }, { team: 'gh', where: 'gh says /g/', g: 2 }],
+      b1Examples: [
+        { word: 'lamb', pic: 'img/u18pics/lamb.webp', audio: W('lamb'), team: 'mb', pre: 'la', post: '', beats: ['l', 'a', 'mb'], g: 0 },
+        { word: 'comb', pic: 'img/u18pics/comb.webp', audio: W('comb'), team: 'mb', pre: 'co', post: '', beats: ['c', 'o', 'mb'], g: 0 },
+        { word: 'thumb', pic: 'img/u18pics/thumb.webp', audio: W('thumb'), team: 'mb', pre: 'thu', post: '', beats: ['th', 'u', 'mb'], g: 0 },
+        { word: 'sign', pic: 'img/u18pics/sign.webp', audio: W('sign'), team: 'gn', pre: 'si', post: '', beats: ['s', 'i', 'gn'], g: 1 },
+        { word: 'gnome', pic: 'img/u18pics/gnome.webp', audio: W('gnome'), team: 'gn', pre: '', post: 'ome', beats: ['gn', 'ome'], g: 1 },
+        { word: 'ghost', pic: 'img/u18pics/ghost.webp', audio: W('ghost'), team: 'gh', pre: '', post: 'ost', beats: ['gh', 'o', 'st'], g: 2 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 2.26, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.28, stage: 'example', ex: 0 },
+        { clip: 2, at: 1.56, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.28, stage: 'example', ex: 3 },
+        { clip: 4, at: 1.82, stage: 'team', live: 2 },
+        { clip: 5, at: 0.00, stage: 'sound', live: 2 },
+        { clip: 6, at: 0.24, stage: 'example', ex: 5 }
+      ],
       b1cap: "More silent letters! Team mb says /m/ like lamb with quiet b, gn says /n/ like sign with quiet g, and gh says /g/ like ghost with quiet h.",
       why: "The b in mb is silent.",
       whySlots: true,
@@ -165,6 +245,25 @@
         { team: 'est', letters: ['e', 's', 't'], pre: 'tall', post: '', word: 'tallest', pic: 'img/u19pics/tallest.webp', audio: W('tallest'), sound: W('tallest') }
       ],
       b1: [A + 'b1_u191_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'er', where: 'Compare two', g: 0 }, { team: 'est', where: 'Three or more', g: 1 }],
+      b1Examples: [
+        { word: 'taller', pic: 'img/u19pics/taller.webp', audio: W('taller'), team: 'er', pre: 'tall', post: '', beats: ['tall', 'er'], g: 0 },
+        { word: 'faster', pic: 'img/u19pics/faster.webp', audio: W('faster'), team: 'er', pre: 'fast', post: '', beats: ['fast', 'er'], g: 0 },
+        { word: 'louder', pic: 'img/u19pics/louder.webp', audio: W('louder'), team: 'er', pre: 'loud', post: '', beats: ['loud', 'er'], g: 0 },
+        { word: 'tallest', pic: 'img/u19pics/tallest.webp', audio: W('tallest'), team: 'est', pre: 'tall', post: '', beats: ['tall', 'est'], g: 1 },
+        { word: 'longest', pic: 'img/u19pics/longest.webp', audio: W('longest'), team: 'est', pre: 'long', post: '', beats: ['long', 'est'], g: 1 },
+        { word: 'coldest', pic: 'img/u19pics/coldest.webp', audio: W('coldest'), team: 'est', pre: 'cold', post: '', beats: ['cold', 'est'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.54, stage: 'team', live: 0 },
+        { clip: 0, at: 0.86, stage: 'team', live: 1 },
+        { clip: 0, at: 5.18, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.06, stage: 'team', live: 1 },
+        { clip: 0, at: 8.00, stage: 'example', ex: 3 }
+      ],
       b1cap: "Suffixes -er and -est go at the end of a base word! Add -er to compare two things, like taller, and -est to compare three or more, like tallest.",
       why: "-er compares two.",
       whySlots: true,
@@ -200,6 +299,25 @@
         { team: 'ful', letters: ['f', 'u', 'l'], pre: 'help', post: '', word: 'helpful', pic: 'img/u19pics/helpful.webp', audio: W('helpful'), sound: W('helpful') }
       ],
       b1: [A + 'b1_u192_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ly', where: 'Tells how', g: 0 }, { team: 'ful', where: 'Means full of', g: 1 }],
+      b1Examples: [
+        { word: 'slowly', pic: 'img/u19pics/slowly.webp', audio: W('slowly'), team: 'ly', pre: 'slow', post: '', beats: ['slow', 'ly'], g: 0 },
+        { word: 'quickly', pic: 'img/u19pics/quickly.webp', audio: W('quickly'), team: 'ly', pre: 'quick', post: '', beats: ['quick', 'ly'], g: 0 },
+        { word: 'softly', pic: 'img/u19pics/softly.webp', audio: W('softly'), team: 'ly', pre: 'soft', post: '', beats: ['soft', 'ly'], g: 0 },
+        { word: 'helpful', pic: 'img/u19pics/helpful.webp', audio: W('helpful'), team: 'ful', pre: 'help', post: '', beats: ['help', 'ful'], g: 1 },
+        { word: 'careful', pic: 'img/u19pics/careful.webp', audio: W('careful'), team: 'ful', pre: 'care', post: '', beats: ['care', 'ful'], g: 1 },
+        { word: 'playful', pic: 'img/u19pics/playful.webp', audio: W('playful'), team: 'ful', pre: 'play', post: '', beats: ['play', 'ful'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.52, stage: 'team', live: 0 },
+        { clip: 0, at: 1.20, stage: 'team', live: 1 },
+        { clip: 0, at: 3.96, stage: 'example', ex: 0 },
+        { clip: 0, at: 5.54, stage: 'team', live: 1 },
+        { clip: 0, at: 6.96, stage: 'example', ex: 3 }
+      ],
       b1cap: "Suffixes -ly and -ful! Add -ly to tell how, like slowly. Add -ful to mean full of, like helpful.",
       why: "-ly tells how.",
       whySlots: true,
@@ -235,6 +353,20 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'hopp', post: '', word: 'hopping', pic: 'img/u20pics/hopping.webp', audio: W('hopping'), sound: W('hopping') }
       ],
       b1: [A + 'b1_u201_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'pp', where: 'Double it', g: 0 }, { team: 'ing', where: 'Just add', g: 1 }],
+      b1Examples: [
+        { word: 'hopping', pic: 'img/u20pics/hopping.webp', audio: W('hopping'), team: 'ing', pre: 'hopp', post: '', beats: ['hop', 'p', 'ing'], g: 0 },
+        { word: 'bigger', pic: 'img/u20pics/bigger.webp', audio: W('bigger'), team: 'ing', pre: 'bigg', post: '', beats: ['big', 'g', 'er'], g: 0 },
+        { word: 'jumping', pic: 'img/stop1/jumping.webp', audio: W('jumping'), team: 'ing', pre: 'jump', post: '', beats: ['jump', 'ing'], g: 1 },
+        { word: 'helping', pic: 'img/act/helping.webp', audio: W('helping'), team: 'ing', pre: 'help', post: '', beats: ['help', 'ing'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 6.00, stage: 'team', live: 0 },
+        { clip: 0, at: 9.00, stage: 'example', ex: 0 }
+      ],
       b1cap: "The doubling rule! In a short word with one vowel and one end consonant, double the last letter before -ing, -ed, -er, or -est, like hop to hopping. Why? To keep the vowel short! Without two p's, hoping says long o.",
       why: "Double it to keep the vowel short.",
       b2: [A + 'b2_u201_build.mp3'],
@@ -265,6 +397,22 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'bak', post: '', word: 'baking', pic: 'img/u20pics/baking.webp', audio: W('baking'), sound: W('baking') }
       ],
       b1: [A + 'b1_u202_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ing', where: 'Drop the e', g: 0 }, { team: 'ing', where: 'Just add', g: 1 }],
+      b1Examples: [
+        { word: 'baking', pic: 'img/u20pics/baking.webp', audio: W('baking'), team: 'ing', pre: 'bak', post: '', beats: ['bak', 'ing'], g: 0 },
+        { word: 'smiling', pic: 'img/u20pics/smiling.webp', audio: W('smiling'), team: 'ing', pre: 'smil', post: '', beats: ['smil', 'ing'], g: 0 },
+        { word: 'riding', pic: 'img/u20pics/riding.webp', audio: W('riding'), team: 'ing', pre: 'rid', post: '', beats: ['rid', 'ing'], g: 0 },
+        { word: 'jumping', pic: 'img/stop1/jumping.webp', audio: W('jumping'), team: 'ing', pre: 'jump', post: '', beats: ['jump', 'ing'], g: 1 },
+        { word: 'singing', pic: 'img/stop1/singing.webp', audio: W('singing'), team: 'ing', pre: 'sing', post: '', beats: ['sing', 'ing'], g: 1 },
+        { word: 'helping', pic: 'img/act/helping.webp', audio: W('helping'), team: 'ing', pre: 'help', post: '', beats: ['help', 'ing'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 3.86, stage: 'team', live: 0 },
+        { clip: 0, at: 6.68, stage: 'example', ex: 0 }
+      ],
       b1cap: "Drop the e rule! Drop silent e before a vowel ending like -ing so two vowels do not pile up, as in bake to baking. Keep silent e before a consonant ending so the vowel stays long.",
       why: "Drop silent e before a vowel ending.",
       b2: [A + 'b2_u202_build.mp3'],
@@ -298,6 +446,23 @@
         { team: 'ing', letters: ['i', 'n', 'g'], pre: 'cry', post: '', word: 'crying', pic: 'img/stop1/crying.webp', audio: W('crying'), sound: W('crying') }
       ],
       b1: [A + 'b1_u203_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'est', where: 'Change y to i', g: 0 }, { team: 'ing', where: 'Keep the y', g: 1 }],
+      b1Examples: [
+        { word: 'happiest', pic: 'img/u20pics/happiest.webp', audio: W('happiest'), team: 'est', pre: 'happi', post: '', beats: ['happ', 'i', 'est'], g: 0 },
+        { word: 'cried', pic: 'img/u20pics/cried.webp', audio: W('cried'), team: 'est', pre: 'cri', post: 'ed', beats: ['cr', 'i', 'ed'], g: 0 },
+        { word: 'puppies', pic: 'img/u20pics/puppies.webp', audio: W('puppies'), team: 'est', pre: 'puppi', post: 'es', beats: ['pupp', 'i', 'es'], g: 0 },
+        { word: 'crying', pic: 'img/stop1/crying.webp', audio: W('crying'), team: 'ing', pre: 'cry', post: '', beats: ['cry', 'ing'], g: 1 },
+        { word: 'playing', pic: 'img/stop1/playing.webp', audio: W('playing'), team: 'ing', pre: 'play', post: '', beats: ['play', 'ing'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 5.62, stage: 'team', live: 0 },
+        { clip: 0, at: 7.48, stage: 'example', ex: 0 },
+        { clip: 0, at: 9.68, stage: 'team', live: 1 },
+        { clip: 0, at: 10.70, stage: 'example', ex: 3 }
+      ],
       b1cap: "The y to i rule! After a consonant, change y to i before -es, -ed, -er, -est, or -ly, like happy to happiest. Keep y before -ing, like crying, so you never get double i!",
       why: "Change y to i, then add the ending.",
       whySlots: true,
@@ -334,6 +499,24 @@
         { team: 'dis', letters: ['d', 'i', 's'], pre: '', post: 'agree', word: 'disagree', pic: 'img/u21pics/disagree.webp', audio: W('disagree'), sound: W('disagree') }
       ],
       b1: [A + 'b1_u211_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'un', where: 'Prefix un-', g: 0 }, { team: 'dis', where: 'Prefix dis-', g: 1 }],
+      b1Examples: [
+        { word: 'unlock', pic: 'img/u21pics/unlock.webp', audio: W('unlock'), team: 'un', pre: '', post: 'lock', beats: ['un', 'lock'], g: 0 },
+        { word: 'unzip', pic: 'img/u21pics/unzip.webp', audio: W('unzip'), team: 'un', pre: '', post: 'zip', beats: ['un', 'zip'], g: 0 },
+        { word: 'unhappy', pic: 'img/u21pics/unhappy.webp', audio: W('unhappy'), team: 'un', pre: '', post: 'happy', beats: ['un', 'happy'], g: 0 },
+        { word: 'dislike', pic: 'img/u21pics/dislike.webp', audio: W('dislike'), team: 'dis', pre: '', post: 'like', beats: ['dis', 'like'], g: 1 },
+        { word: 'disagree', pic: 'img/u21pics/disagree.webp', audio: W('disagree'), team: 'dis', pre: '', post: 'agree', beats: ['dis', 'agree'], g: 1 },
+        { word: 'disappear', pic: 'img/u21pics/disappear.webp', audio: W('disappear'), team: 'dis', pre: '', post: 'appear', beats: ['dis', 'appear'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.50, stage: 'team', live: 0 },
+        { clip: 0, at: 0.90, stage: 'team', live: 1 },
+        { clip: 0, at: 4.62, stage: 'example', ex: 0 },
+        { clip: 0, at: 5.58, stage: 'example', ex: 4 }
+      ],
       b1cap: "Prefixes un- and dis- go at the start of a base word and mean not or the opposite, like lock to unlock and agree to disagree.",
       why: "un- and dis- mean not or opposite.",
       whySlots: true,
@@ -368,6 +551,25 @@
         { team: 'pre', letters: ['p', 'r', 'e'], pre: '', post: 'heat', word: 'preheat', pic: 'img/u21pics/preheat.webp', audio: W('preheat'), sound: W('preheat') }
       ],
       b1: [A + 'b1_u212_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 're', where: 're- means again', g: 0 }, { team: 'pre', where: 'pre- means before', g: 1 }],
+      b1Examples: [
+        { word: 'rebuild', pic: 'img/u21pics/rebuild.webp', audio: W('rebuild'), team: 're', pre: '', post: 'build', beats: ['re', 'build'], g: 0 },
+        { word: 'refill', pic: 'img/u21pics/refill.webp', audio: W('refill'), team: 're', pre: '', post: 'fill', beats: ['re', 'fill'], g: 0 },
+        { word: 'repaint', pic: 'img/u21pics/repaint.webp', audio: W('repaint'), team: 're', pre: '', post: 'paint', beats: ['re', 'paint'], g: 0 },
+        { word: 'preheat', pic: 'img/u21pics/preheat.webp', audio: W('preheat'), team: 'pre', pre: '', post: 'heat', beats: ['pre', 'heat'], g: 1 },
+        { word: 'preview', pic: 'img/u21pics/preview.webp', audio: W('preview'), team: 'pre', pre: '', post: 'view', beats: ['pre', 'view'], g: 1 },
+        { word: 'preschool', pic: 'img/u21pics/preschool.webp', audio: W('preschool'), team: 'pre', pre: '', post: 'school', beats: ['pre', 'school'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.50, stage: 'team', live: 0 },
+        { clip: 0, at: 0.92, stage: 'team', live: 1 },
+        { clip: 0, at: 4.60, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.04, stage: 'team', live: 1 },
+        { clip: 0, at: 7.34, stage: 'example', ex: 3 }
+      ],
       b1cap: "Prefixes re- and pre- go at the start of a base word! Re- means again, like rebuild. Pre- means before, like preheat.",
       why: "re- means again.",
       whySlots: true,
@@ -403,6 +605,23 @@
         { team: 'tion', letters: ['t', 'i', 'o', 'n'], pre: 'sta', post: '', word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), sound: W('station') }
       ],
       b1: [A + 'b1_u221_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'tion', where: 'Short first part', g: 0 }, { team: 'tion', where: 'Longer first part', g: 1 }],
+      b1Examples: [
+        { word: 'action', pic: 'img/stop1/action.webp', audio: W('action'), team: 'tion', pre: 'ac', post: '', beats: ['ac', 'tion'], g: 0 },
+        { word: 'motion', pic: 'img/stop1/motion.webp', audio: W('motion'), team: 'tion', pre: 'mo', post: '', beats: ['mo', 'tion'], g: 0 },
+        { word: 'lotion', pic: 'img/u22pics/lotion.webp', audio: W('lotion'), team: 'tion', pre: 'lo', post: '', beats: ['lo', 'tion'], g: 0 },
+        { word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), team: 'tion', pre: 'sta', post: '', beats: ['sta', 'tion'], g: 1 },
+        { word: 'direction', pic: 'img/u22pics/direction.webp', audio: W('direction'), team: 'tion', pre: 'direc', post: '', beats: ['direc', 'tion'], g: 1 },
+        { word: 'vacation', pic: 'img/u22pics/vacation.webp', audio: W('vacation'), team: 'tion', pre: 'vaca', post: '', beats: ['vaca', 'tion'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.42, stage: 'team', live: 0 },
+        { clip: 0, at: 5.92, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.46, stage: 'example', ex: 3 }
+      ],
       b1cap: "Ending -tion! In t-i-o-n, the ti softens to say /shun/, as in action and station. Read the first part, then add /shun/.",
       why: "-tion says /shun/.",
       whySlots: true,
@@ -437,6 +656,23 @@
         { team: 'tion', letters: ['t', 'i', 'o', 'n'], pre: 'sta', post: '', word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), sound: W('station') }
       ],
       b1: [A + 'b1_u222_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ture', where: '-ture says /cher/', g: 0 }, { team: 'tion', where: '-tion says /shun/', g: 1 }],
+      b1Examples: [
+        { word: 'picture', pic: 'img/u22pics/picture.webp', audio: W('picture'), team: 'ture', pre: 'pic', post: '', beats: ['pic', 'ture'], g: 0 },
+        { word: 'nature', pic: 'img/stop1/nature.webp', audio: W('nature'), team: 'ture', pre: 'na', post: '', beats: ['na', 'ture'], g: 0 },
+        { word: 'mixture', pic: 'img/u22pics/mixture.webp', audio: W('mixture'), team: 'ture', pre: 'mix', post: '', beats: ['mix', 'ture'], g: 0 },
+        { word: 'action', pic: 'img/stop1/action.webp', audio: W('action'), team: 'tion', pre: 'ac', post: '', beats: ['ac', 'tion'], g: 1 },
+        { word: 'motion', pic: 'img/stop1/motion.webp', audio: W('motion'), team: 'tion', pre: 'mo', post: '', beats: ['mo', 'tion'], g: 1 },
+        { word: 'station', pic: 'img/u22pics/station.webp', audio: W('station'), team: 'tion', pre: 'sta', post: '', beats: ['sta', 'tion'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.40, stage: 'team', live: 0 },
+        { clip: 0, at: 5.92, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.44, stage: 'example', ex: 1 }
+      ],
       b1cap: "Ending -ture! In t-u-r-e, the tu softens to say /cher/, as in picture and nature. Read the first part, then add /cher/.",
       why: "-ture says /cher/.",
       whySlots: true,
@@ -471,6 +707,20 @@
         { team: 'ment', letters: ['m', 'e', 'n', 't'], pre: 'pay', post: '', word: 'payment', pic: 'img/u22pics/payment.webp', audio: W('payment'), sound: W('payment') }
       ],
       b1: [A + 'b1_u223_a.mp3'],
+
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ment', where: 'Short base word', g: 0 }, { team: 'ment', where: 'Longer base word', g: 1 }],
+      b1Examples: [
+        { word: 'payment', pic: 'img/u22pics/payment.webp', audio: W('payment'), team: 'ment', pre: 'pay', post: '', beats: ['pay', 'ment'], g: 0 },
+        { word: 'shipment', pic: 'img/u22pics/shipment.webp', audio: W('shipment'), team: 'ment', pre: 'ship', post: '', beats: ['ship', 'ment'], g: 0 },
+        { word: 'movement', pic: 'img/u22pics/movement.webp', audio: W('movement'), team: 'ment', pre: 'move', post: '', beats: ['move', 'ment'], g: 1 },
+        { word: 'basement', pic: 'img/u22pics/basement.webp', audio: W('basement'), team: 'ment', pre: 'base', post: '', beats: ['base', 'ment'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.36, stage: 'team', live: 0 },
+        { clip: 0, at: 2.72, stage: 'example', ex: 0 }
+      ],
       b1cap: "Ending -ment snaps onto a whole base word, like pay to payment. Cover -ment, and a real base word is left!",
       why: "-ment joins a whole base word.",
       whySlots: true,

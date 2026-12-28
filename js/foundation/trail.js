@@ -40,12 +40,23 @@
     return box;
   }
 
+  function lineClip(text) {
+    const key = String(text).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    return (window.IR_GT_LINES && IR_GT_LINES[key]) || (window.IR_U11_LINES && IR_U11_LINES[key]) || '';
+  }
+  function sayTimed(text, onTime) {
+    const clip = lineClip(text);
+    if (clip) return Snd.play(clip, onTime ? { onTime: onTime } : undefined);
+    return K().sayText(text);
+  }
+
   function fmeet(ctx) {
     const L = ctx.L;
     const k = K();
     const pages = pagesOf(L);
     let n = 0;
     let raDone = false;
+    let meetGen = 0;
     function show() {
       if (n >= pages.length) {
         /* IR-132: Kid Mode read-aloud mic check on this team's words (Foundations Stop 1 teaches letters). */
@@ -69,23 +80,48 @@
       });
       let play;
       if (pg.kind === 'letter') {
+        const hearLetter = () => { Snd.stop(); IR.voice.phoneme(m.id); };
         const chip = h('button', { class: 'ft-sound', type: 'button', 'aria-label': 'Hear the sound of ' + m.id },
           h('b', null, '/' + m.id + '/'), soon() ? h('span', { class: 'ft-soon' }, 'Sound coming soon') : null);
-        chip.addEventListener('click', () => { Snd.stop(); IR.voice.phoneme(m.id); });
-        view.stage.append(h('div', { class: 'u11t-card ft-card ft-letter' },
-          h('p', { class: 'ft-big ft-pair' },
-            h('span', { class: 'ft-biglet', style: 'color:' + k.FOCUS }, m.id.toUpperCase()),
-            h('span', { class: 'ft-and' }, 'and'),
-            h('span', { class: 'ft-biglet' }, m.id)),
+        chip.addEventListener('click', hearLetter);
+        const big = h('button', { class: 'ft-biglet', type: 'button', style: 'color:' + k.FOCUS, 'aria-label': 'Hear the sound of big ' + m.id.toUpperCase() }, m.id.toUpperCase());
+        const little = h('button', { class: 'ft-biglet', type: 'button', 'aria-label': 'Hear the sound of little ' + m.id }, m.id);
+        big.addEventListener('click', hearLetter);
+        little.addEventListener('click', hearLetter);
+        const card = h('div', { class: 'u11t-card ft-card ft-letter', 'data-stage': 'letter' },
+          h('p', { class: 'ft-big ft-pair' }, big, h('span', { class: 'ft-and' }, 'and'), little),
           h('p', { class: 'ft-sayline' }, m.say),
           h('div', { class: 'ft-row' },
-            h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-creature', src: m.art, alt: m.name }), h('figcaption', null, m.name)),
-            h('figure', { class: 'ft-fig' }, h('img', { class: 'ft-mouth', src: m.mouth, alt: 'A mouth saying ' + m.id }), h('figcaption', null, m.tip))),
-          chip));
-        /* The clip says "this sound", then Justine's recording plays the real sound. */
-        play = () => k.sayText(m.say).then(() => (view.scr.ok() ? IR.voice.phoneme(m.id) : null))
-          .then(() => (view.scr.ok() ? sleep(250) : null))
-          .then(() => (view.scr.ok() ? k.sayText(m.tipLine) : null));
+            h('figure', { class: 'ft-fig ft-fig-key' }, h('img', { class: 'ft-creature', src: m.art, alt: m.name }), h('figcaption', null, m.name)),
+            h('figure', { class: 'ft-fig ft-fig-mouth' }, h('img', { class: 'ft-mouth', src: m.mouth, alt: 'A mouth saying ' + m.id }), h('figcaption', null, m.tip))),
+          chip);
+        view.stage.append(card);
+        const setStage = (stage) => { if (card.isConnected) card.setAttribute('data-stage', stage); };
+        /* The clip says "this sound", then Justine's recording plays the real sound.
+           Letter, keyword picture, then mouth and sound cue light in that order. */
+        play = () => {
+          const gen = ++meetGen;
+          if (!startGen.n) startGen.n = gen;
+          const live = () => gen === meetGen && view.scr.ok() && card.isConnected;
+          setStage('letter');
+          return sayTimed(m.say, (t) => { if (live() && t >= 2.70) setStage('picture'); })
+            .then(() => {
+              if (!live()) return null;
+              setStage('picture');
+              return sleep(320);
+            })
+            .then(() => {
+              if (!live()) return null;
+              setStage('sound');
+              return IR.voice.phoneme(m.id);
+            })
+            .then(() => (live() ? sleep(250) : null))
+            .then(() => {
+              if (!live()) return null;
+              setStage('tip');
+              return sayTimed(m.tipLine);
+            });
+        };
       } else {
         const intro = pg.intro ? funnyLine(m) : '';
         view.stage.append(h('div', { class: 'u11t-card ft-card ft-allit' + (intro ? ' ft-allit-first' : '') },
@@ -103,10 +139,13 @@
       /* Do not call the same play() used for Repeat in this turn: the opening tap
          can also hit Repeat and start a second copy (an echo). */
       view.setReplay(() => { Snd.stop(); return play(); });
+      const startGen = { n: 0 };
       const start = IR.startPageAudio ? IR.startPageAudio(play)
         : (Snd.stop(), (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => (view.scr.ok() ? play() : false)));
       Promise.resolve(start).then(() => {
         if (!view.scr.ok()) return;
+        /* Repeat starts a newer play. Do not let the stopped first play turn the page. */
+        if (pg.kind === 'letter' && startGen.n && startGen.n !== meetGen) return;
         view.glowNext();
         view.auto(520, () => { n++; show(); });
       });
