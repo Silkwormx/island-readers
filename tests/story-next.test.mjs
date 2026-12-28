@@ -5,9 +5,9 @@ import vm from 'node:vm';
 
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
-test('service worker cache is ir-20261228bellgrid and storyread.js is listed', () => {
+test('service worker cache is ir-20261228bellscroll and storyread.js is listed', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261228bellgrid'/);
+  assert.match(sw, /const CACHE = 'ir-20261228bellscroll'/);
   assert.doesNotMatch(sw, /const CACHE = 'ir-20261208sd1'/);
   assert.ok(sw.includes('"./js/storyread.js"'));
   assert.match(read('index.html'), /<script src="js\/storyread\.js"><\/script>/);

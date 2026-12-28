@@ -34,11 +34,11 @@ test('home keeps the current header and sidebar and shows the bell-art grid', ()
   }
   assert.ok(fs.existsSync(new URL('../foundation/img/foundations_cover.jpg', import.meta.url)));
   assert.ok(sw.includes('"./foundation/img/foundations_cover.jpg"'));
-  assert.match(sw, /const CACHE = 'ir-20261228bellgrid'/);
+  assert.match(sw, /const CACHE = 'ir-20261228bellscroll'/);
 });
 
 test('desktop bell grid is four across and phone stays three across, with whole bells and unclipped labels', () => {
-  assert.match(tiles, /@media \(min-width:1000px\)\{\s*\.screen\.skyhome\.ledges\.bellgridhome \.bellgrid\{\s*grid-template-columns:repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(tiles, /@media \(min-width:1000px\)\{[\s\S]*bellgridhome \.bellgrid\{\s*grid-template-columns:repeat\(4, minmax\(0, 1fr\)\)/);
   assert.match(tiles, /@media \(max-width:999px\)\{[\s\S]*bellgridhome \.bellgrid\{\s*grid-template-columns:repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(tiles, /object-fit:contain/);
   assert.match(tiles, /overflow:visible/);
@@ -48,4 +48,14 @@ test('desktop bell grid is four across and phone stays three across, with whole 
   assert.match(home, /\['Big Endings'/);
   assert.match(home, /location\.hash = '#\/foundation'/);
   assert.match(home, /builtUnitHref\(n\)/);
+});
+
+test('desktop bell grid keeps a visible warm scrollbar and phone does not add an inner bar', () => {
+  assert.match(tiles, /@media \(min-width:1000px\)\{[\s\S]*bellgridhome \.bellslot\{[\s\S]*overflow-y:scroll/);
+  assert.match(tiles, /scrollbar-gutter:stable/);
+  assert.match(tiles, /bellslot::-webkit-scrollbar\{/);
+  assert.match(tiles, /bellslot::-webkit-scrollbar-track\{/);
+  assert.match(tiles, /bellslot::-webkit-scrollbar-thumb\{/);
+  assert.match(tiles, /scrollbar-color:#C9841A #F6EBD2/);
+  assert.match(tiles, /@media \(max-width:999px\)\{[\s\S]*bellgridhome \.bellslot\{[\s\S]*overflow:visible/);
 });

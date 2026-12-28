@@ -813,6 +813,45 @@
 .screen.skyhome.ledges.bellgridhome .home-totop:active{transform:translateX(-50%) translateY(2px)}
 
 @media (min-width:1000px){
+  /* Always show a classic scrollbar so more units are obvious, including on macOS overlay scrollbars. */
+  .screen.skyhome.ledges.bellgridhome .bellslot{
+    overflow-x:hidden;
+    overflow-y:scroll;
+    scrollbar-gutter:stable;
+    padding:0 .2rem 0 0;
+    box-sizing:border-box;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellpath{
+    padding-right:.35rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar{
+    width:16px;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-track{
+    background:#EED9A8;
+    border-radius:999px;
+    border:2px solid #FFF8E7;
+    margin:.15rem 0;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb{
+    background:#C9841A;
+    border-radius:999px;
+    border:3px solid #EED9A8;
+    min-height:2.8rem;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-thumb:hover{
+    background:#A86A12;
+  }
+  .screen.skyhome.ledges.bellgridhome .bellslot::-webkit-scrollbar-corner{
+    background:transparent;
+  }
+  /* Firefox uses the standard scrollbar properties. Chromium keeps the warmer webkit bar above. */
+  @supports not selector(::-webkit-scrollbar){
+    .screen.skyhome.ledges.bellgridhome .bellslot{
+      scrollbar-width:auto;
+      scrollbar-color:#C9841A #F6EBD2;
+    }
+  }
   .screen.skyhome.ledges.bellgridhome .bellgrid{
     grid-template-columns:repeat(4, minmax(0, 1fr));
     gap:.55rem .5rem;
