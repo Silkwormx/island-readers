@@ -43,8 +43,8 @@ test('Stop 7 blank audio generator has no hmm hum and u22 uses Tap, tap, tap on 
   const py11 = read('tools/build_u11_lines.py');
   assert.ok(!py11.includes('... hmm ...'));
   const u123 = read('data_u123.js');
-  assert.match(u123, /Tap, tap, tap on the drum./);
-  assert.doesNotMatch(u123, /Drip, drip, drip on the drum./);
+  assert.match(u123, /"text": "Tap, tap, tap on the drum."/);
+  assert.doesNotMatch(u123, /"text": "Drip, drip, drip on the drum."/);
 });
 
 test('Stop 9 Unit 2.3 Q2 is unambiguous against the story', () => {
@@ -94,5 +94,5 @@ test('App-wide speed audit: no slow TTS rates below 1.0 or 460ms chant drag', ()
   assert.doesNotMatch(read('js/foundation/letters.js'), /u.rates*=s*0.82/);
   assert.doesNotMatch(read('js/placement.js'), /u.rates*=s*0.85/);
   assert.doesNotMatch(read('js/gemtrail.js'), /IR.sleep(460)/);
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228onemap'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261228publish'/);
 });

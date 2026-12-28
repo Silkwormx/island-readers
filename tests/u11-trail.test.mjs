@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261228onemap'/);
+  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -54,12 +54,12 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /Great job, see you next time/);
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
-  assert.match(trail, /beats: \['song', 'where'\]/);
-  assert.match(trail, /beats: \['buildword'\]/);
+  assert.match(trail, /beats: \['song', 'where', 'linechant'\]/);
+  assert.match(trail, /beats: \['buildword', 'reef'\]/);
   assert.match(trail, /beats: \['picsent', 'twist'\]/);
   assert.match(trail, /beats: \['sort'\]/);
   assert.match(trail, /beats: \['fill'\]/);
-  assert.match(trail, /beats: \['satchel', 'chant'\]/);
+  assert.match(trail, /beats: \['satchel', 'chant', 'lanterns'\]/);
   assert.match(trail, /book: 'map-pan'/);
   assert.match(trail, /is-done/);
   assert.match(trail, /is-walk/);
@@ -84,7 +84,7 @@ test('IR-26 Dec 4: no "fat", story pages wait for Next, every line has a clip, h
   assert.match(rb, /alwaysNext: true/);
   assert.match(trail, /u11t-hwmark/);
   assert.doesNotMatch(trail, /Recording needed/);
-  assert.doesNotMatch(trail, /audio\/phonemes\/a\.mp3/);
+  assert.match(trail, /audio\/phonemes\/a\.mp3/);
   const lines = read('js/u11lines.js');
   for (const k of ['sam sat at a blank', 'sam sat at a mat', 'what does sam tap', 'a man sat']) assert.match(lines, new RegExp("'" + k + "'"));
 });
@@ -106,7 +106,7 @@ test('picture and sentence and read and choose show the real item, not a stuck W
   const js = read('js/u11trail.js');
   assert.doesNotMatch(js, /setCount\('Watch'\)/);
   assert.match(js, /function whenDone\(p, cap\)/);
-  assert.match(js, /const AFTER_RIGHT = 1350/);
+  assert.match(js, /const AFTER_RIGHT = 750/);
   assert.match(js, /function goAfterRight\(view, fn, said\)/);
   assert.ok(([...js.matchAll(/goAfterRight\(view,/g)]).length >= 5, 'goAfterRight on short-a games');
   const helper = js.slice(js.indexOf('function goAfterRight'), js.indexOf('const HEART'));
@@ -178,7 +178,7 @@ test('short a stories come last, after read and choose', () => {
 test('lesson 1.1 starts with the short a song, then a beginning/middle/end game', () => {
   const js = read('js/u11trail.js');
   const css = read('u11trail.css');
-  assert.match(js, /beats: \['song', 'where'\]/);
+  assert.match(js, /beats: \['song', 'where', 'linechant'\]/);
   assert.match(js, /audio\/songs\/u11_short_a\.mp3/);
   assert.match(js, /foundation\/img\/mouths\/mouth_a\.jpg/);
   assert.match(js, /img\/u11-song-cover\.jpg/);
@@ -186,7 +186,7 @@ test('lesson 1.1 starts with the short a song, then a beginning/middle/end game'
   assert.match(js, /\/a\/, \/a\/, \/a\/! \(\/a\/, \/a\/, \/a\/!\)/);
   assert.match(js, /Ant and apple start with \/a\/\./);
   assert.doesNotMatch(js, /say aa! \(aa!\)/);
-  assert.match(js, /Where is the aa sound\? Beginning, middle, or end\?/);
+  assert.match(js, /Where is the a sound\?/);
   assert.match(js, /pos: 'beginning'/);
   assert.match(js, /pos: 'middle'/);
   assert.match(js, /word: 'ask'/);

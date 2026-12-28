@@ -375,8 +375,11 @@
       ['pointerdown', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, unlock, true));
       return a;
     },
-    stop() {
+    stop(internal) {
       this.id++; this.playing = false;
+      if (!internal) this.cancelGen = (this.cancelGen || 0) + 1;
+      /* A stopped clip must settle its play() promise. Leaving it hanging froze auto-advance until a long cap. */
+      if (this._finPlay) { const fin = this._finPlay; this._finPlay = null; try { fin(false); } catch (e) { /* */ } }
       try { if (window.IR && IR.Hl) IR.Hl.stop(); } catch (e) { /* */ }
       if (this.el) { try { this.el.pause(); } catch (e) { /* */ } }
       $$('.playing').forEach((e) => e.classList.remove('playing')); $$('.vtile.lit').forEach((e) => e.classList.remove('lit'));
@@ -390,7 +393,7 @@
       document.body.append(b);
     },
     hideFallback() { this.blocked = false; const b = $('#soundfix'); if (b) b.remove(); },
-    /* Resolves true when it finished, false on error/rejection. If another sound stops it, it never resolves (the old flow is cancelled). */
+    /* Resolves true when it finished, false on error, mute, or when another sound stops it. */
     play(src, opts) {
       opts = opts || {};
       const auto = load().settings.autoplay !== false;
@@ -399,7 +402,7 @@
         return this._playWait || Promise.resolve(true);
       }
       const a = this.init();
-      if (!opts.keep) this.stop();
+      if (!opts.keep) this.stop(true);
       this._playSrc = src;
       this._playAt = Date.now();
       const id = this.id; this.log.push(src); this.last = () => this.play(src, opts);
@@ -407,7 +410,8 @@
         let done = false, raf = 0, timer = 0, gapTimer = 0, lastT = -1, stuck = 0;
         const gaps = trailGaps(src);
         const cleanup = () => { done = true; cancelAnimationFrame(raf); clearInterval(timer); clearInterval(gapTimer); ['ended', 'error', 'playing'].forEach((e, i) => a.removeEventListener(e, hs[i])); };
-        const fin = (ok) => { if (done) return; cleanup(); this.playing = false; resolve(ok); };
+        const fin = (ok) => { if (done) return; cleanup(); this.playing = false; if (this._finPlay === fin) this._finPlay = null; resolve(ok); };
+        this._finPlay = fin;
         const hs = [() => { if (this.id === id) fin(true); }, () => { if (this.id === id) fin(false); }, () => { this.hideFallback(); }];
         a.addEventListener('ended', hs[0]); a.addEventListener('error', hs[1]); a.addEventListener('playing', hs[2]);
         this.playing = true;
@@ -448,7 +452,7 @@
         let p; try { p = a.play(); } catch (e) { p = Promise.reject(e); }
         if (p && p.catch) p.catch((e) => {
           if (this.id !== id) return;
-          if (e && e.name === 'AbortError') return;
+          if (e && e.name === 'AbortError') { fin(false); return; }
           /* The tap that opened the screen already happened. Replay on the next (or this) gesture, the same way Unit 4 unlocks audio. */
           this.pending = () => this.play(src, opts);
           if (!this.unlocked) this.showFallback();

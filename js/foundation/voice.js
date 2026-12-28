@@ -62,7 +62,7 @@
   let prompt = null;   /* { gen, done } while a direction is playing */
   function cancelSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* none */ } }
   const rawStop = Snd.stop.bind(Snd);
-  Snd.stop = function () { cancelSpeech(); prompt = null; return rawStop(); };
+  Snd.stop = function (internal) { cancelSpeech(); prompt = null; return rawStop(internal); };
   function soundOff() { return !!(IR.foundationsSoundOff && IR.foundationsSoundOff()); }
   const rawPlay = Snd.play.bind(Snd);
   Snd.play = function (src, opts) {

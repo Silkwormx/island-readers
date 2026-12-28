@@ -1,7 +1,8 @@
 /* IR-135 animated spelling games: Tide Pool Spell-Up, Reef Spelling Path, Frill's Lantern Chain.
    Warm cream, Andika, calm layout. Animations switch off for prefers-reduced-motion. */
 .sg-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.55rem;padding:.6rem .7rem .7rem;background:#FFF8E7;font-family:Andika,sans-serif}
-.sg-ask{display:flex;align-items:center;justify-content:center;gap:.8rem;flex:none}
+.sg-ask{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.55rem .8rem;flex:none;width:100%}
+.sg-ask .u11t-prompt{margin:0;text-align:center;flex:1 1 12rem}
 .sg-streak{display:inline-flex;align-items:center;gap:.45rem;padding:.2rem .75rem;border-radius:999px;border:2.5px solid #E3C77A;background:#FFFDF6;color:#5A4A22;font:700 clamp(.95rem,2.4vh,1.2rem)/1.1 Andika,sans-serif;letter-spacing:.03em}
 .sg-streakn{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:999px;background:#2E9E8F;color:#fff;padding:0 .3em}
 .sg-streak.sg-pop .sg-streakn{animation:sg-pop .45s ease}

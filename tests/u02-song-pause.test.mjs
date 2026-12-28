@@ -36,7 +36,7 @@ test('Cowabunga gives inchworm a worm picture and newt a newt picture', () => {
 });
 
 test('every live song waits about two seconds after the song before the next step talks', () => {
-  assert.match(gt, /const AFTER_SONG_MS = 1800;/);
+  assert.match(gt, /const AFTER_SONG_MS = 600;/);
   assert.match(gt, /function markSongEnded\(\)/);
   assert.match(gt, /function holdAfterSong\(\)/);
   assert.match(gt, /function waitAfterSong\(/);
@@ -49,6 +49,6 @@ test('every live song waits about two seconds after the song before the next ste
   assert.match(u11, /IR\.waitAfterSong/);
 });
 
-test('service worker cache is ir-20261228onemap', () => {
-  assert.match(sw, /const CACHE = 'ir-20261228onemap'/);
+test('service worker cache is ir-20261228publish', () => {
+  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
 });

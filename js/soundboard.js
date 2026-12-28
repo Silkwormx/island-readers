@@ -91,7 +91,7 @@
         if (!window.speechSynthesis) return resolve(false);
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US'; u.rate = 0.85;
+        u.lang = 'en-US'; u.rate = 1.0;
         const v = window.speechSynthesis.getVoices().find((x) => /^en-US/.test(x.lang));
         if (v) u.voice = v;
         let done = false;

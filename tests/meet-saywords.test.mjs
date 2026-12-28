@@ -30,8 +30,8 @@ function textsAndSay(src) {
   return items;
 }
 
-test('service worker cache is ir-20261228onemap', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228onemap'/);
+test('service worker cache is ir-20261228publish', () => {
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261228publish'/);
 });
 
 test('gem trail meet items name sayWords and do not rush a list in the teaching line', () => {
@@ -67,8 +67,8 @@ test('Unit 5, 7, 8 and 4 meet pages split the named word lists', () => {
   assert.match(u7, /sayWords: \['me', 'he', 'we', 'she'\]/);
   assert.doesNotMatch(u8, /Bridge\. Fridge\. Fudge\. Judge\./);
   assert.match(u8, /"sayWords": \["bridge", "fridge", "fudge", "judge"\]/);
-  assert.match(u4, /"sayWords": \["king", "ring", "sing", "long"\]/);
-  assert.match(u4, /"sayWords": \["bank", "honk", "junk", "tank"\]/);
+  assert.match(u4, /"sayWords":\s*\[\s*"king",\s*"ring",\s*"sing",\s*"long"\s*\]/);
+  assert.match(u4, /"sayWords":\s*\[\s*"bank",\s*"honk",\s*"junk",\s*"tank"\s*\]/);
 });
 
 test('the trail engine pauses between meet words, and older meet pages use playMeetTeach', () => {

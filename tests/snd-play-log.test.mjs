@@ -33,5 +33,5 @@ test('Snd.log records one play when the same clip is started twice in a row', ()
   // Too entangled. Assert the debounce and log are in source instead.
   assert.match(src, /this\.log\.push\(src\)/);
   assert.match(src, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
-  assert.match(src, /if \(!opts\.keep\) this\.stop\(\)/);
+  assert.match(src, /if \(!opts\.keep\) this\.stop\(true\)/);
 });

@@ -163,7 +163,7 @@ def run_viewport(p, label, w, h, touch):
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE, wait_until='networkidle', timeout=60000)
-    pg.evaluate("() => { if (window.IR) window.IR.DEMO_UNLOCK_ALL = true; }")
+    pg.evaluate("() => { if (window.IR) { window.IR.DEMO_UNLOCK_ALL = true; if (IR.readAloud) IR.readAloud.setEnabled(false); } }")
 
     def go(hash_, ms=2200):
         pg.evaluate("h => { location.hash = h }", hash_)
@@ -217,6 +217,69 @@ def run_viewport(p, label, w, h, touch):
         shot(game + '-stuck')
         return False
 
+    def play_spell_stop(game, key):
+        view = pg.evaluate("() => (document.querySelector('.gtrail')||{}).getAttribute('data-view')")
+        prompt = pg.evaluate("() => ((document.querySelector('.u11t-prompt')||{}).textContent||'').trim()")
+        if not prompt:
+            fail(f'{label} {key} {game}: spelling game has no on-screen direction')
+        before = state(pg)
+        if view == 'spellup':
+            for _ in range(8):
+                tiles = pg.evaluate("""() => [...document.querySelectorAll('.sg-tile')].map(b => {
+                  const r = b.getBoundingClientRect();
+                  return {w:b.dataset.w, x:r.x+r.width/2, y:r.y+r.height/2};
+                })""")
+                if not tiles:
+                    break
+                filled = pg.evaluate("() => document.querySelectorAll('.sg-pool.is-full').length")
+                moved = False
+                for t in tiles:
+                    tap_xy(pg, touch, t['x'], t['y'])
+                    pg.wait_for_timeout(220)
+                    now_filled = pg.evaluate("() => document.querySelectorAll('.sg-pool.is-full').length")
+                    now_tiles = pg.evaluate("() => document.querySelectorAll('.sg-tile').length")
+                    if now_filled > filled or now_tiles == 0:
+                        moved = True
+                        break
+                if not moved:
+                    fail(f'{label} {key} {game}: spell-up tile tap did not fill a pool')
+                    return False
+            later, how = wait_advance(pg, before, 9000)
+            if how == 'auto' or later['view'] == 'reefpath':
+                log(f'  {game}: spell-up registered and auto-advanced ({before["count"]} -> {later["count"] or later["view"]})')
+                return True
+            fail(f'{label} {game}: spell-up did not auto-advance. later={later} how={how}')
+            return False
+        if view == 'lanterns':
+            info = pg.evaluate("""() => {
+              const blank = document.querySelector('.sg-lantern.is-next .sg-lword');
+              const tiles = [...document.querySelectorAll('.sg-tile')].map(b => {
+                const r = b.getBoundingClientRect();
+                return {w:b.dataset.w, x:r.x+r.width/2, y:r.y+r.height/2};
+              });
+              return {blank: blank ? blank.textContent : '', tiles};
+            }""")
+            # The next lantern shows the target with one blank. Tap each tile until the lantern lights.
+            lit0 = pg.evaluate("() => document.querySelectorAll('.sg-lantern.is-lit').length")
+            hit_ok = False
+            for t in info['tiles']:
+                tap_xy(pg, touch, t['x'], t['y'])
+                pg.wait_for_timeout(250)
+                lit = pg.evaluate("() => document.querySelectorAll('.sg-lantern.is-lit').length")
+                if lit > lit0:
+                    hit_ok = True
+                    break
+            if not hit_ok:
+                fail(f'{label} {key} chain: lantern tap did not light the next word {info}')
+                return False
+            later, how = wait_advance(pg, before, 9000)
+            if how == 'auto':
+                log(f'  chain: registered and auto-advanced ({before["count"]} -> {later["count"]})')
+                return True
+            fail(f'{label} chain: correct answer did not auto-advance. later={later} how={how}')
+            return False
+        return tap_correct(game, key)
+
     def play_lesson(key):
         unit = key[1]
         baseh = '#/u{0}/{1}'.format(unit, key)
@@ -268,15 +331,11 @@ def run_viewport(p, label, w, h, touch):
         shot(key + '-hear-yes')
 
         go(baseh + '/trail/4')
-        tap_correct('build', key)
+        play_spell_stop('build', key)
         shot(key + '-build-yes')
 
         go(baseh + '/trail/5')
-        # Change one sound opens on a worked example. Next reaches the first question.
-        if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length") == 0:
-            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
-            pg.wait_for_timeout(900)
-        tap_correct('chain', key)
+        play_spell_stop('chain', key)
         shot(key + '-chain-yes')
 
         go(baseh + '/trail/7', 1800)

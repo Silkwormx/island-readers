@@ -1916,21 +1916,23 @@
   }
 
   /* After a correct answer: the box is already lit and a short cheer is playing.
-     The next slide comes in about 1.35s in both student and teacher (smart board) mode.
+     The next slide comes in about 0.75s in both student and teacher (smart board) mode.
      Next can skip at once (teacher skip-ahead). */
   const AFTER_RIGHT = 750;
-  /* Dec 6: Read and choose moved on before the whole sentence was read. When the answer is spoken (said), the next slide
-     waits for that clip to finish, then a short pause (at least AFTER_RIGHT in all). whenDone caps a hung clip. */
+  /* Wait for the spoken answer, then a short pause. A hung, muted, or stopped clip still advances. */
   const AFTER_SAID = 250;
+  const SAID_CAP = 8000;
   function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
-    const isWordClip = /\/w_[^/]+\.mp3(?:[?#]|$)/.test(String((Snd && Snd._playSrc) || ''));
-    whenDone(said, isWordClip ? 850 : 20000).then(() => {
+    const gen = Snd.cancelGen || 0;
+    whenDone(said, SAID_CAP).then(() => {
       if (moved || !view.scr.ok()) return;
+      /* Back or Repeat cancels the clip. A sentence that plays several clips must still advance. */
+      if ((Snd.cancelGen || 0) !== gen) return;
       view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
     });
     return go;
@@ -3022,7 +3024,7 @@
         try { audio.pause(); } catch (e) { /* */ }
         syncPlayBtn();
       }
-      Snd.stop = function () { haltSong(); return origStop(); };
+      Snd.stop = function (internal) { haltSong(); return origStop(internal); };
       function unhook() {
         if (!hooked) return;
         hooked = false;
@@ -3169,6 +3171,7 @@
         showAllLyrics();
         status.textContent = 'The song file is not in the app yet.';
         syncPlayBtn();
+        if (view.scr.ok()) view.glowNext();
       });
       function startSong() {
         if (!available || !view.scr.ok()) return Promise.resolve(false);
@@ -3643,8 +3646,8 @@
           return play();
         });
         play().then((ok) => {
-          if (!ok || !view.scr.ok()) return;
-          if (m.try) { startTry(); return; }
+          if (!view.scr.ok()) return;
+          if (ok && m.try) { startTry(); return; }
           view.glowNext();
           view.auto(520, () => { k++; show(); });
         });
@@ -3717,7 +3720,11 @@
           })();
         };
         view.setReplay(play);
-        play().then((ok) => { if (ok && view.scr.ok()) view.glowNext(); });
+        play().then(() => {
+          if (!view.scr.ok()) return;
+          view.glowNext();
+          view.auto(520, () => { k++; show(); });
+        });
       }
       show();
     },

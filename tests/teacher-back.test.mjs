@@ -143,13 +143,13 @@ test('Teacher mode Back: lesson steps, games, story pages, trail stops, Left arr
       throw new Error('never reached the gem screen');
     };
     await finishStop();
-    assert.deepEqual(await ev(`JSON.parse(localStorage.getItem('ir_gt_u21_prog') || '[]')`), [1], 'one gem after finishing the stop');
+    assert.deepEqual(await ev(`JSON.parse(localStorage.getItem('ir_gt_u21_prog') || '[]')`), ['song'], 'one gem after finishing the stop');
     assert.match(await ev(`document.body.innerText`), /You got a gem/, 'gem screen showing');
     await ev(clickBack); await sleep(800);
     assert.ok(/trail\/1/.test(await ev('location.hash')), 'still on the stop');
     assert.ok(!(await ev(`/You got a gem|Gem safe/.test(document.body.innerText)`)), 'the last step of the stop is back on screen');
     await finishStop();
-    assert.deepEqual(await ev(`JSON.parse(localStorage.getItem('ir_gt_u21_prog') || '[]')`), [1], 'finishing again does not add a second gem');
+    assert.deepEqual(await ev(`JSON.parse(localStorage.getItem('ir_gt_u21_prog') || '[]')`), ['song'], 'finishing again does not add a second gem');
     assert.match(await ev(`document.body.innerText`), /Gem safe/, 'second pass says Gem safe');
 
     /* 6. Student mode: no Back, Left arrow does nothing. */
