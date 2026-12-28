@@ -583,6 +583,28 @@ body:not(.calm) .usheet{animation:ushup .22s ease-out}
 /* ---- chest menu + games ---- */
 .chestbig{width:7.5rem;height:6rem}.chestbig svg{width:100%;height:100%}
 .wordchips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.wordsec{scroll-margin-top:7.2rem;padding-bottom:5.2rem}
+.wordsec .ugrp-t{flex-wrap:wrap;align-items:flex-start}
+.wordsec .ugrp-t small{display:block;margin:.2rem 0 0;flex:1 1 100%;line-height:1.35}
+.wordfilter{display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%}
+.wordfilter-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem .75rem;width:100%}
+.wordfilter-count{margin:0;font-weight:700;font-size:1.02rem;color:var(--ink)}
+.wordfilter-note{margin:0;max-width:36rem;text-align:center;font-weight:700;color:#8A3B12}
+.wchip{display:inline-flex;align-items:center;gap:.22rem;max-width:100%}
+.wchip .wcard.mini{min-width:3.2rem;min-height:2.85rem;padding:.22rem .55rem .22rem .7rem;gap:.32rem;background:#FFF4D8;border-color:#E0B15A;box-shadow:0 3px 0 #E0C48A}
+.wchip .wcue{font-size:.95rem;font-weight:800;opacity:.72;line-height:1}
+.wchip.is-off .wcard.mini{background:#EFE8DC;border-color:#C9BBA6;color:#7A7268;box-shadow:none;opacity:.82}
+.wchip.is-off .wtext{text-decoration:line-through;text-decoration-thickness:2px}
+.wchip .speaker.chipspk{width:2.35rem;height:2.35rem;min-width:2.35rem;box-shadow:0 3px 0 var(--teal-d);flex:none}
+.wchip .speaker.chipspk .ico{width:1.15rem;height:1.15rem}
+.restoreall{min-height:2.6rem}
+@media (max-width:480px){
+  .wchip .wcard.mini{font-size:1.02rem;min-height:2.7rem;padding:.18rem .45rem .18rem .55rem}
+  .wchip .speaker.chipspk{width:2.2rem;height:2.2rem;min-width:2.2rem}
+  .wordchips{gap:.38rem}
+  .wordfilter-count{font-size:.98rem}
+  .wordsec{scroll-margin-top:8.6rem}
+}
 .wcard{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:3.4rem;min-height:3rem;padding:.3rem .8rem;border:3px solid var(--line);border-radius:1rem;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer}
 .wcard .hstar,.fcard .hstar,.bword .hstar{position:absolute;top:-.55rem;right:-.45rem;width:1.5rem;height:1.5rem;color:#F4B63F;background:#fff;border-radius:50%;display:inline-flex}
 .hstar svg{width:100%;height:100%}

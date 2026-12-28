@@ -21,13 +21,35 @@
   const navFor = (id) => { const i = GAMES.findIndex((g) => g.id === id); const pv = GAMES[i - 1], nx = GAMES[i + 1];
     return { backHref: pv ? P + '/' + pv.id : P, backLabel: pv ? 'Back: ' + pv.title : 'Back to the chest', nextHref: nx ? P + '/' + nx.id : P, nextLabel: nx ? 'Next game: ' + nx.title : 'Next: back to the chest' }; };
   const LETTERS = 'abcdefghijklmnopqrstuvwxyz'; const VOWELS = 'aeiou';
-  const poolOf = (min, max) => WORDS.filter((w) => /^[a-z]+$/i.test(w) && w.length >= min && w.length <= max && w !== 'I');
-  const state = () => { const S = IR.S(); const k = 'chest' + N; if (!S[k]) S[k] = { plays: {}, read: {} }; return S[k]; };
+  const MIN_ACTIVE = 4;                                                                              /* keep enough words for every chest game to run */
+  const state = () => { const S = IR.S(); const k = 'chest' + N; if (!S[k]) S[k] = { plays: {}, read: {}, off: {} }; if (!S[k].plays) S[k].plays = {}; if (!S[k].read) S[k].read = {}; if (!S[k].off || typeof S[k].off !== 'object') S[k].off = {}; return S[k]; };
+  const offMap = () => state().off;
+  const isOff = (w) => !!offMap()[w];
+  const activeWords = () => WORDS.filter((w) => !isOff(w));
+  const excludedWords = () => WORDS.filter((w) => isOff(w));
+  const pool = () => { const a = activeWords(); return a.length ? a : WORDS.slice(); };
+  const boxWord = (w) => { const low = String(w || '').toLowerCase(); return WORDS.find((x) => String(x).toLowerCase() === low) || null; };
+  const wordOn = (w) => { const hit = boxWord(w); return hit ? !isOff(hit) : true; };
+  const poolOf = (min, max) => {
+    const src = pool();
+    const hit = src.filter((w) => /^[a-z]+$/i.test(w) && w.length >= min && w.length <= max && w !== 'I');
+    if (hit.length) return hit;
+    const letters = src.filter((w) => /^[a-z']+$/i.test(w) && w !== 'I');
+    return letters.length ? letters : src;
+  };
+  const toggleWord = (w) => {
+    if (!WORDS.includes(w)) return { ok: false, reason: 'unknown', active: activeWords().length };
+    const off = offMap();
+    if (off[w]) { delete off[w]; IR.save(); return { ok: true, on: true, active: activeWords().length }; }
+    if (activeWords().length <= MIN_ACTIVE) return { ok: false, reason: 'min', active: activeWords().length };
+    off[w] = 1; IR.save(); return { ok: true, on: false, active: activeWords().length };
+  };
+  const restoreWords = () => { state().off = {}; IR.save(); return activeWords(); };
   const taught = (w) => D.heart.some((x) => x.w === w) && (!!IR.S().heart[w] || IR.isDone('listen'));     /* heart words already taught show a star */
   /* Round words: every game walks through its own fixed shuffled order of the pool, n words at a time, so the words in one round are unique, each replay moves to the next n words, and the whole pool is used before any word comes round again. */
   const seeded = (str) => { let s = 0; for (const c of str) s = (s * 31 + c.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-  const orderOf = (gameId, pool) => { const rnd = seeded(gameId); const a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  const rounds = (gameId, n, pool) => { pool = pool || WORDS; n = Math.min(n, pool.length); const k = state().plays[gameId] || 0; const o = orderOf(gameId, pool); const out = []; for (let i = 0; i < n; i++) out.push(o[(k * n + i) % o.length]); return out; };
+  const orderOf = (gameId, list) => { const rnd = seeded(gameId); const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const rounds = (gameId, n, list) => { list = list && list.length ? list : pool(); n = Math.min(n, list.length); if (!n) return []; const k = state().plays[gameId] || 0; const o = orderOf(gameId, list); const out = []; for (let i = 0; i < n; i++) out.push(o[(k * n + i) % o.length]); return out; };
   const ROUND = { flip: 6, catch: 8, find: 10, pop: 10, build: 8, missing: 10, spell: 8, sort: 8, sentence: 8, trace: 6 };      /* words (or pairs) per round */
   const keepNext = {};                                                                          /* set when the child taps "Keep going" on an end card */
   const starMark = (w) => taught(w) ? h('span', { class: 'hstar', 'aria-label': 'heart word you learned' }, icon('star')) : null;
@@ -45,7 +67,7 @@
   /* "Hear the words": plays the game's words aloud one after another, highlighting each; the same button turns into Stop. */
   function hearWords(words) {
     let run = 0;
-    const its = words.map((x) => typeof x === 'string' ? { k: x, t: x, src: A.word(x) } : { k: String(x.id), t: x.text, src: 'audio/sf_' + x.id + '.mp3' });    /* words, or whole sentences (Sentence Fill-in) */
+    const its = words.map((x) => typeof x === 'string' ? { k: x, t: x, src: A.word(x) } : { k: String(x.id), t: x.text, src: x.plain ? A.word(x.ans) : 'audio/sf_' + x.id + '.mp3' });    /* words, or whole sentences (Sentence Fill-in) */
     const list = h('div', { class: 'hearlist', hidden: true, 'aria-live': 'polite' }, ...its.map((x) => h('span', { class: 'hw', 'data-w': x.k }, x.t)));
     const btn = h('button', { class: 'btn small hearbtn', type: 'button' });
     const set = (on) => { btn.dataset.on = on ? '1' : ''; btn.textContent = ''; btn.append(icon(on ? 'pause' : 'speaker'), on ? 'Stop' : 'Hear the words'); btn.setAttribute('aria-label', on ? 'Stop' : 'Hear the words'); };
@@ -180,7 +202,7 @@
   /* One play session of a game: tracks the round, keeps the words fresh, and runs "Keep going" (rounds follow each other until the child taps Stop or Home). Nothing here can block or take anything away. */
   function session(app, id, pool, n, gen) {
     const scr = IR.newScreen(); const S = { id, endless: !!keepNext[id], stopped: false, roundNo: 1, r: 0, last: [], extra: null };
-    keepNext[id] = false; S.targets = gen ? gen() : rounds(id, n, pool);
+    keepNext[id] = false; S.targets = gen ? gen() : rounds(id, n, pool); IR._chestRound = S.targets;
     S.ok = () => scr.ok() && !S.stopped;
     S.again = () => { location.hash = P + '/' + id; route(); };
     S.keep = () => { keepNext[id] = true; S.again(); };
@@ -197,7 +219,7 @@
       if (!S.endless) { endCard(app, id, S.targets, S); return; }
       const toast = h('div', { class: 'roundtoast', role: 'status' }, h('div', { class: 'bigstars', 'aria-hidden': 'true' }, ...[1, 2, 3].map((k) => icon('star', 'on k' + k))), h('b', null, 'Round ' + S.roundNo + ' done. Here come new words.'));
       app.append(toast); Snd.play(A.sfx.done); await sleep(1700); toast.remove(); if (!S.ok()) return;
-      S.roundNo++; S.targets = gen ? gen() : rounds(id, n, pool); S.r = 0; next();
+      S.roundNo++; S.targets = gen ? gen() : rounds(id, n, pool); IR._chestRound = S.targets; S.r = 0; next();
     };
     S.advance = (next) => { S.r++; if (S.r < S.targets.length) next(); else S.finish(next); };
     return S;
@@ -219,14 +241,36 @@
     const cards = GAMES.map((g, i) => h('li', null, h('button', { class: 'stopcard gamestop', type: 'button', 'data-game': g.id, onclick: () => { location.hash = P + '/' + g.id; }, 'aria-label': (i + 1) + '. ' + g.title + '. ' + g.blurb },
       h('span', { class: 'snum', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'sico', 'aria-hidden': 'true' }, icon('play')),
       h('span', { class: 'stxt' }, h('b', null, g.title), h('small', null, g.blurb)), h('span', { class: 'sside' }, h('span', { class: 'slabel' }, 'Play')))));
-    const chips = h('div', { class: 'wordchips', 'aria-label': 'The ' + WORDS.length + ' words' }, ...WORDS.map((w) => { const b = wordCard(w, 'mini'); b.addEventListener('click', () => IR.sayWord(w)); return b; }));
+    const wordsSec = h('section', { class: 'ugrp wordsec' });
+    const paintWords = (note) => {
+      const active = activeWords(); const removed = excludedWords();
+      const chips = h('div', { class: 'wordchips', 'aria-label': 'The ' + WORDS.length + ' words' }, ...WORDS.map((w) => {
+        const on = !isOff(w);
+        const card = h('button', { class: 'wcard mini' + (on ? '' : ' off'), type: 'button', 'data-w': w, 'aria-pressed': on ? 'true' : 'false', 'aria-label': on ? 'Remove ' + w + ' from the games' : 'Add ' + w + ' back to the games' },
+          h('span', { class: 'wtext' }, w), h('span', { class: 'wcue', 'aria-hidden': 'true' }, on ? '\u00d7' : '+'));
+        const st = starMark(w); if (st) card.append(st);
+        card.addEventListener('click', () => {
+          const r = toggleWord(w);
+          paintWords(r.ok ? '' : 'Keep at least ' + MIN_ACTIVE + ' words in the games.');
+        });
+        const spk = IR.speakerBtn(() => IR.sayWord(w), 'Hear ' + w); spk.classList.add('chipspk');
+        return h('span', { class: 'wchip' + (on ? ' is-on' : ' is-off'), 'data-w': w, 'data-on': on ? '1' : '0' }, card, spk);
+      }));
+      const bar = h('div', { class: 'wordfilter-bar' },
+        h('p', { class: 'wordfilter-count', 'aria-live': 'polite' }, active.length + ' of ' + WORDS.length + ' words in games'));
+      if (removed.length) bar.append(h('button', { class: 'btn small restoreall', type: 'button', onclick: () => { restoreWords(); paintWords(''); } }, 'Restore all'));
+      wordsSec.replaceChildren(
+        h('h2', { class: 'ugrp-t' }, 'The words', h('small', null, 'Tap a word to remove it from the games (or tap again to add it back).')),
+        h('div', { class: 'wordfilter' }, bar, note ? h('p', { class: 'wordfilter-note', role: 'status' }, note) : null, chips));
+    };
+    paintWords('');
     app.append(h('div', { class: 'screen trailscreen unitpage chestmenu' },
       h('header', { class: 'top2' }, chestNav()),
       h('div', { class: 'unitwrap' },
         h('section', { class: 'unithero' }, h('div', { class: 'chestbig', html: IR.chestSVG(N, 'hero') }), h('div', { class: 'ut-title' }, h('span', { class: 'ut-isle' }, 'Level ' + N + ' treasure'), h('h1', null, 'Treasure chest ' + N)),
           h('p', { class: 'small' }, WORDS.length + ' words. Play the games as often as you like. They never hold anything up.')),
         h('section', { class: 'ugrp activities' }, h('h2', { class: 'ugrp-t' }, icon('play'), 'Games', h('small', null, 'Play as often as you like')), h('ol', { class: 'stoplist' }, ...cards)),
-        h('section', { class: 'ugrp' }, h('h2', { class: 'ugrp-t' }, 'The words', h('small', null, 'A star means a heart word you learned. Tap a word to hear it.')), chips)),
+        wordsSec),
       h('div', { class: 'lesson-nav trail-nav' },
         h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next: Flip and Match', onclick: () => { location.hash = P + '/flip'; } }, 'Next', icon('next')))));
   }
@@ -234,9 +278,9 @@
 
   /* ---- game 1: Flip and Match (6 pairs of word cards; after finishing, an optional harder board of 8 pairs is offered) ---- */
   function flip(app) {
-    const pairs = state().flipPairs === 8 ? 8 : 6; const S = session(app, 'flip', WORDS, pairs);
+    const W = pool(); const want = state().flipPairs === 8 ? 8 : 6; const pairs = Math.max(2, Math.min(want, W.length)); const S = session(app, 'flip', W, pairs);
     const grid = h('div', { class: 'flipgrid p' + pairs }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Turn a card. Find its twin.');
-    S.extra = () => [pairs === 6 ? { label: 'Try 8 pairs (a bit harder)', run: () => { state().flipPairs = 8; IR.save(); S.again(); } } : { label: 'Back to 6 pairs', run: () => { state().flipPairs = 6; IR.save(); S.again(); } }];
+    S.extra = () => W.length < 8 ? [] : [want === 6 ? { label: 'Try 8 pairs (a bit harder)', run: () => { state().flipPairs = 8; IR.save(); S.again(); } } : { label: 'Back to 6 pairs', run: () => { state().flipPairs = 6; IR.save(); S.again(); } }];
     function board() {
       const words = S.targets; let open = []; let matched = 0; let busy = false; grid.innerHTML = ''; status.textContent = 'Turn a card. Find its twin.';
       shuffle(words.concat(words)).forEach((w, i) => {
@@ -259,13 +303,13 @@
 
   /* ---- game 2: Catch the Word (word bubbles drift slowly; tap the one you hear) ---- */
   function catchGame(app) {
-    const S = session(app, 'catch', WORDS, ROUND.catch); const stage = h('div', { class: 'activity' });
+    const W = pool(); const S = session(app, 'catch', W, ROUND.catch); const stage = h('div', { class: 'activity' });
     const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     async function round() {
-      const w = S.targets[S.r]; let locked = false; const pool = shuffle([w].concat(shuffle(WORDS.filter((x) => x !== w)).slice(0, 4)));
+      const w = S.targets[S.r]; let locked = false; const bubbles = shuffle([w].concat(shuffle(W.filter((x) => x !== w)).slice(0, 4)));
       const spk = IR.speakerBtn(() => IR.sayWord(w), 'Hear the word'); spk.classList.add('huge');
       const sea = h('div', { class: 'bubblesea' });
-      pool.forEach((x, i) => {
+      bubbles.forEach((x, i) => {
         const b = h('button', { class: 'bword', type: 'button', 'data-w': x, style: `--i:${i};--d:${7 + i * 1.3}s;top:${6 + i * 17}%` }, x); const st = starMark(x); if (st) b.append(st);
         b.addEventListener('click', async () => {
           if (locked || b.classList.contains('tried')) return;
@@ -280,12 +324,12 @@
 
   /* ---- game 3: Find the Word (read the word, find it in the box) ---- */
   function findGame(app) {
-    const S = session(app, 'find', WORDS, ROUND.find); const stage = h('div', { class: 'activity' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
+    const W = pool(); const S = session(app, 'find', W, ROUND.find); const stage = h('div', { class: 'activity' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     async function round() {
-      const w = S.targets[S.r]; let locked = false; const pool = shuffle([w].concat(shuffle(WORDS.filter((x) => x !== w)).slice(0, 5)));
+      const w = S.targets[S.r]; let locked = false; const cards = shuffle([w].concat(shuffle(W.filter((x) => x !== w)).slice(0, 5)));
       const spk = IR.speakerBtn(() => IR.sayWord(w), 'Hear the word');
       const grid = h('div', { class: 'findgrid' });
-      pool.forEach((x) => { const b = wordCard(x, 'find'); b.addEventListener('click', async () => {
+      cards.forEach((x) => { const b = wordCard(x, 'find'); b.addEventListener('click', async () => {
         if (locked || b.classList.contains('tried')) return;
         if (x === w) { locked = true; b.classList.add('right'); status.textContent = 'Found it!'; await IR.ding(w); if (!S.ok()) return; await sleep(500); if (!S.ok()) return; S.advance(round); }
         else { b.classList.add('tried'); status.textContent = 'Not that one. Look again.'; await IR.tryAgain(A.word(w)); } }); grid.append(b); });
@@ -296,12 +340,12 @@
 
   /* ---- game 4: Word Pop (hear a word, pop the matching bubble) ---- */
   function popGame(app) {
-    const S = session(app, 'pop', WORDS, ROUND.pop); const stage = h('div', { class: 'activity' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
+    const W = pool(); const S = session(app, 'pop', W, ROUND.pop); const stage = h('div', { class: 'activity' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     async function round() {
-      const w = S.targets[S.r]; let locked = false; const pool = shuffle([w].concat(shuffle(WORDS.filter((x) => x !== w)).slice(0, 3)));
+      const w = S.targets[S.r]; let locked = false; const bubbles = shuffle([w].concat(shuffle(W.filter((x) => x !== w)).slice(0, 3)));
       const spk = IR.speakerBtn(() => IR.sayWord(w), 'Hear the word'); spk.classList.add('huge');
       const field = h('div', { class: 'popfield' });
-      pool.forEach((x, i) => { const b = h('button', { class: 'popb', type: 'button', 'data-w': x, style: '--i:' + i }, h('span', { class: 'wtext' }, x));
+      bubbles.forEach((x, i) => { const b = h('button', { class: 'popb', type: 'button', 'data-w': x, style: '--i:' + i }, h('span', { class: 'wtext' }, x));
         b.addEventListener('click', async () => {
           if (locked || b.classList.contains('tried')) return;
           if (x === w) { locked = true; b.classList.add('right', 'popped'); status.textContent = 'Pop! ' + w; await IR.ding(w); if (!S.ok()) return; await sleep(500); if (!S.ok()) return; S.advance(round); }
@@ -416,19 +460,29 @@
     frame(app, { title: 'Spell It', ...navFor('spell'), body: stage }); round();
   }
   /* ---- game 8: Word Sort (tap the group a word belongs to; the group pairs rotate every round) ---- */
-  const SORT_BOARDS = [
-    { id: 'len', A: { name: '2 or 3 letters', words: WORDS.filter((w) => /^[a-z]+$/i.test(w) && w.length <= 3), key: 'two' }, B: { name: '5 or more letters', words: WORDS.filter((w) => /^[a-z]+$/i.test(w) && w.length >= 5), key: 'four' }, ask: 'How many letters?' },
-    { id: 'heart', A: { name: 'Heart word (tricky part)', words: HEARTW, key: 'heart' }, B: { name: 'Sound it out', words: SOUNDW, key: 'sound' }, ask: 'Heart word or sound it out?' },
-    { id: 'vowel', A: { name: 'Starts with a vowel', words: WORDS.filter((w) => /^[aeiouAEIOU]/.test(w)), key: 'vowel' }, B: { name: 'Starts with another letter', words: WORDS.filter((w) => !/^[aeiouAEIOU]/.test(w)), key: 'other' }, ask: 'What does it start with?' }
-  ];
-  const liveBoards = SORT_BOARDS.filter((b) => b.A.words.length >= 4 && b.B.words.length >= 4);
-  const BOARDS = liveBoards.length ? liveBoards : SORT_BOARDS;
-  const sortWords = () => { const k = state().plays.sort || 0; const b = BOARDS[k % BOARDS.length]; const visit = Math.floor(k / BOARDS.length);
-    const oa = orderOf('sort' + b.id + 'A', b.A.words), ob = orderOf('sort' + b.id + 'B', b.B.words); const out = [];
-    for (let i = 0; i < 4; i++) { out.push(oa[(visit * 4 + i) % oa.length]); out.push(ob[(visit * 4 + i) % ob.length]); }
-    const t = out[1]; out[1] = out[2]; out[2] = t; return { board: b, words: out }; };                    /* A B B A A B B A feel: mixed, not strictly alternating */
+  const inPool = (list) => list.filter((w) => wordOn(w));
+  const sortBoards = () => {
+    const W = pool();
+    const boards = [
+      { id: 'len', A: { name: '2 or 3 letters', words: W.filter((w) => /^[a-z]+$/i.test(w) && w.length <= 3), key: 'two' }, B: { name: '5 or more letters', words: W.filter((w) => /^[a-z]+$/i.test(w) && w.length >= 5), key: 'four' }, ask: 'How many letters?' },
+      { id: 'heart', A: { name: 'Heart word (tricky part)', words: inPool(HEARTW), key: 'heart' }, B: { name: 'Sound it out', words: inPool(SOUNDW), key: 'sound' }, ask: 'Heart word or sound it out?' },
+      { id: 'vowel', A: { name: 'Starts with a vowel', words: W.filter((w) => /^[aeiouAEIOU]/.test(w)), key: 'vowel' }, B: { name: 'Starts with another letter', words: W.filter((w) => !/^[aeiouAEIOU]/.test(w)), key: 'other' }, ask: 'What does it start with?' }
+    ];
+    const usable = boards.filter((b) => b.A.words.length && b.B.words.length);
+    const live = usable.filter((b) => b.A.words.length >= 4 && b.B.words.length >= 4);
+    if (live.length) return live;
+    if (usable.length) return usable;
+    const mid = Math.max(1, Math.ceil(W.length / 2));
+    const right = W.slice(mid);
+    return [{ id: 'keep', A: { name: 'Group 1', words: W.slice(0, mid), key: 'g1' }, B: { name: 'Group 2', words: right.length ? right : W.slice(0, 1), key: 'g2' }, ask: 'Which group?' }];
+  };
+  const sortWords = () => { const BOARDS = sortBoards(); const k = state().plays.sort || 0; const b = BOARDS[k % BOARDS.length]; const visit = Math.floor(k / BOARDS.length);
+    const oa = orderOf('sort' + b.id + 'A', b.A.words), ob = orderOf('sort' + b.id + 'B', b.B.words); const n = Math.max(1, Math.min(4, oa.length || 1, ob.length || 1)); const out = [];
+    for (let i = 0; i < n; i++) { if (oa.length) out.push(oa[(visit * n + i) % oa.length]); if (ob.length) out.push(ob[(visit * n + i) % ob.length]); }
+    if (out.length > 2) { const t = out[1]; out[1] = out[2]; out[2] = t; }
+    return { board: b, words: out.length ? out : pool().slice(0, Math.min(4, pool().length)) }; };                    /* A B B A A B B A feel: mixed, not strictly alternating */
   function sortGame(app) {
-    let cur = sortWords(); const S = session(app, 'sort', WORDS, 8, () => { cur = sortWords(); return cur.words; }); S.targets = cur.words;
+    let cur = sortWords(); const S = session(app, 'sort', pool(), 8, () => { cur = sortWords(); return cur.words; }); S.targets = cur.words;
     const stage = h('div', { class: 'activity sortact' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     async function round() {
       const b = cur.board; const w = S.targets[S.r]; const inA = b.A.words.includes(w); let locked = false;
@@ -450,10 +504,24 @@
 
   /* ---- game 9: Sentence Fill-in (a short sentence is read to you with one word missing; tap the word that fits) ---- */
   
+  const fillPool = () => {
+    const active = pool(); const items = [];
+    for (const it of FILL) {
+      if (!wordOn(it.ans)) continue;
+      const seen = new Set(); const choices = [];
+      const add = (c) => { const k = String(c || '').toLowerCase(); if (!c || seen.has(k) || !wordOn(c)) return; seen.add(k); choices.push(c); };
+      add(it.ans); (it.choices || []).forEach(add);
+      for (const w of active) { if (choices.length >= 3) break; add(w); }
+      if (!choices.length) continue;
+      items.push(Object.assign({}, it, { choices }));
+    }
+    if (items.length) return items;
+    return active.map((w, i) => ({ id: 'w' + i, pre: '', ans: w, post: '', choices: [w].concat(active.filter((x) => x !== w).slice(0, 2)), text: w, plain: true }));
+  };
   function sentenceGame(app) {
-    const S = session(app, 'sentence', FILL, ROUND.sentence); S.noun = 'Sentence'; const stage = h('div', { class: 'activity fillact' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
+    const S = session(app, 'sentence', fillPool(), ROUND.sentence); S.noun = 'Sentence'; const stage = h('div', { class: 'activity fillact' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     async function round() {
-      const it = S.targets[S.r]; let locked = false; const cap = (x) => (it.pre ? x : x[0].toUpperCase() + x.slice(1)); const sq = 'audio/sq_' + it.id + '.mp3', sf = 'audio/sf_' + it.id + '.mp3';
+      const it = S.targets[S.r]; if (!it) return; let locked = false; const cap = (x) => (it.pre ? x : x[0].toUpperCase() + x.slice(1)); const sq = it.plain ? A.word(it.ans) : 'audio/sq_' + it.id + '.mp3', sf = it.plain ? A.word(it.ans) : 'audio/sf_' + it.id + '.mp3';
       const spk = IR.speakerBtn(() => Snd.play(sq), 'Hear the sentence'); spk.classList.add('huge');
       const blank = h('span', { class: 'sblank', 'data-blank': '1' }, '');
       const punct = /^[!.?]/.test(it.post);
@@ -470,7 +538,7 @@
 
   /* ---- game 10: Trace and Say (trace the dotted word with a finger or the mouse, then hear it) ---- */
   function traceGame(app) {
-    const S = session(app, 'trace', WORDS, ROUND.trace); const stage = h('div', { class: 'activity traceact' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
+    const S = session(app, 'trace', pool(), ROUND.trace); const stage = h('div', { class: 'activity traceact' }); const status = h('p', { class: 'status', 'aria-live': 'polite' }, '\u00a0');
     const W = 720, H = 260;
     async function round() {
       const w = S.targets[S.r]; let done = false; let drew = false; let last = null; let raf = 0;
@@ -514,7 +582,7 @@
     const m = new RegExp('^#/chest' + N + '/(\\w+)').exec(hash); const g = m ? m[1] : null; if (g !== 'spell') spellPicked = null;
     if (g === 'flip') flip(app); else if (g === 'catch') catchGame(app); else if (g === 'find') findGame(app); else if (g === 'pop') popGame(app); else if (g === 'build') buildGame(app); else if (g === 'missing') missingGame(app); else if (g === 'spell') spellGame(app); else if (g === 'sort') sortGame(app); else if (g === 'sentence') sentenceGame(app); else if (g === 'trace') traceGame(app); else { IR.newScreen(); menu(app); }
   }
-  return { render, WORDS, GAMES, checklist, ROUND, rounds };
+  return { render, WORDS, GAMES, checklist, ROUND, rounds, MIN_ACTIVE, activeWords, excludedWords, toggleWord, restoreWords, pool, poolOf, fillPool, sortBoards, sortWords };
   }
   /* Word Sort "Heart word (tricky part)" vs "Sound it out" (fully decodable with skills through Island 3: short vowels, digraphs, blends, ng/nk). Words that fit neither cleanly (e.g. long vowel or r-controlled) stay out of that board. */
   const H1 = ['of', 'give', 'live', 'put', 'some', 'were', 'know', 'other', 'people', 'water', 'word', 'walk', 'from'];
@@ -536,5 +604,5 @@
   const boxes = { 1: make(1, D.box1, D.fillin || [], H1, S1), 2: make(2, D.box2, D.fillin2 || [], H2, S2), 3: make(3, D.box3 || [], D.fillin3 || [], H3, S3), 4: make(4, D.box4 || [], D.fillin4 || [], H4, S4), 5: make(5, D.box5 || [], D.fillin5 || [], H5, S5), 6: make(6, D.box6 || [], D.fillin6 || [], H6, S6), 7: make(7, D.box7 || [], D.fillin7 || [], H7, S7), 8: make(8, D.box8 || [], D.fillin8 || [], H8, S8) };
   IR.chests = boxes;
   const which = (hash) => { const m = /^#\/chest(\d)/.exec(hash || ''); const n = m ? +m[1] : 1; return boxes[n] ? n : 1; };
-  IR.chest = { render: (hash, app) => boxes[which(hash)].render(hash, app), checklist: () => h('div', null, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => boxes[n].checklist())), WORDS: D.box1, GAMES: boxes[1].GAMES, ROUND: boxes[1].ROUND, rounds: boxes[1].rounds };
+  IR.chest = { render: (hash, app) => boxes[which(hash)].render(hash, app), checklist: () => h('div', null, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => boxes[n].checklist())), WORDS: D.box1, GAMES: boxes[1].GAMES, ROUND: boxes[1].ROUND, rounds: boxes[1].rounds, MIN_ACTIVE: boxes[1].MIN_ACTIVE };
 })();
