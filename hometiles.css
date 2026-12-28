@@ -893,114 +893,208 @@
   .screen.skyhome.ledges.bellgridhome .bellpath{padding-bottom:4.2rem}
 }
 
-/* My Progress: the old banyan-bell ledge trail, with Home, tabs, and Zip and Frill on the current island. */
+/* My Progress: one non-scrolling sky map with all 23 banyan-bell islands. */
 .screen.progresstrail.skyhome.ledges{
   background:#FFF8E7;
+  height:100dvh;
+  overflow:hidden;
 }
 .screen.progresstrail .mwrap{
-  max-width:72rem;
-  margin:0 auto;
-  padding:.35rem .7rem .7rem;
+  max-width:none;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:.28rem .45rem .4rem;
   box-sizing:border-box;
-}
-.screen.progresstrail .progress-top{
   display:flex;
-  justify-content:flex-start;
-  margin:0 0 .15rem;
+  flex-direction:column;
+  min-height:0;
 }
+.screen.progresstrail .progress-bar{
+  flex:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.25rem .55rem;
+}
+.screen.progresstrail .progress-top{margin:0;flex:none}
 .screen.progresstrail h1{
-  margin:0 0 .1rem;
+  margin:0;
   text-align:center;
-  font-size:clamp(1.4rem, 3vw, 1.9rem);
+  font-size:clamp(1.15rem, 2.4vw, 1.7rem);
   color:#2B2540;
+  line-height:1.1;
 }
-.screen.progresstrail .trk-tabs{margin:.15rem auto .2rem}
-.screen.progresstrail .trailhere,
-.screen.progresstrail .progress-sum{
-  margin:.05rem auto;
+.screen.progresstrail .trk-tabs{margin:0}
+.screen.progresstrail .trk-tab{padding:.22rem .7rem;font-size:.86rem}
+.screen.progresstrail .trailhere{
+  flex:none;
+  margin:.12rem auto .18rem;
   text-align:center;
   font-family:Andika,sans-serif;
   font-weight:700;
-  color:#5a4632;
+  color:#B04A00;
+  font-size:.92rem;
+  line-height:1.2;
 }
-.screen.progresstrail .trailhere{color:#B04A00}
-.screen.progresstrail.skyhome.ledges .skywalk{display:block}
+.screen.progresstrail.skyhome.ledges .bellslot{
+  flex:1 1 auto;
+  min-height:0;
+  height:auto;
+  max-height:none;
+  position:relative;
+  top:auto;
+  overflow:hidden;
+  border:4px solid #7A5430;
+  border-radius:1.15rem;
+  box-shadow:inset 0 0 0 2px #E7D3A4, 0 8px 16px rgba(70,46,20,.12);
+  background:#d5e8f6 url("img/sky/sky_far.webp") center 18% / cover no-repeat;
+}
+.screen.progresstrail .progressmap{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:0;
+}
+.screen.progresstrail .progressmap .skypath{
+  position:absolute;
+  left:0;top:0;
+  z-index:1;
+  pointer-events:none;
+}
+.screen.progresstrail .mappath-under{
+  fill:none;
+  stroke:#F6E7C4;
+  stroke-width:10;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.screen.progresstrail .mappath{
+  fill:none;
+  stroke:#8A5420;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
 .screen.progresstrail.skyhome.ledges .bellpath .skystop{
   position:absolute;
   margin:0!important;
   width:auto;
+  height:auto;
   z-index:4;
   overflow:visible;
+  padding:0;
+}
+.screen.progresstrail .skystop .skybody{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.screen.progresstrail .skystop .skyisland{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+.screen.progresstrail .skystop.is-soon .skyisland{filter:saturate(.55) brightness(.92)}
+.screen.progresstrail .skystop.is-done .skyisland{
+  filter:drop-shadow(0 0 6px rgba(242,194,27,.95)) saturate(1.12);
+}
+.screen.progresstrail .skystop.is-here .skyisland{
+  filter:drop-shadow(0 0 8px rgba(242,140,0,.95));
 }
 .screen.progresstrail .skystop .herechip{
   position:absolute;
   left:50%;
-  top:.35rem;
+  top:-.15rem;
   transform:translateX(-50%);
   z-index:7;
-  max-width:calc(100% - .6rem);
+  max-width:calc(100% + 1.4rem);
   white-space:nowrap;
+  font-size:.62rem;
+  padding:.06rem .32rem;
 }
-.screen.progresstrail .skystop .donechip{
-  background:#2F6B5E;
+.screen.progresstrail .skylbl{
+  position:absolute;
+  left:50%;
+  bottom:-.15rem;
+  transform:translateX(-50%);
+  z-index:6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.18rem;
+  min-width:1.35rem;
+  height:1.15rem;
+  padding:0 .28rem;
+  background:#fff8e7;
+  border:2px solid #C9841A;
+  border-radius:999px;
+  box-shadow:0 2px 0 #C9841A;
+  font-family:Andika,sans-serif;
+  line-height:1;
 }
-.screen.progresstrail.skyhome.ledges .bellslot{
-  border:4px solid #7A5430;
-  border-radius:1.35rem;
-  box-shadow:inset 0 0 0 2px #E7D3A4, 0 8px 16px rgba(70,46,20,.12);
-  background:#d5e8f6 url("img/sky/sky_far.webp") center 18% / cover no-repeat;
-  overflow:auto;
+.screen.progresstrail .skylbl .tnum{
+  font-size:.78rem;
+  font-weight:700;
+  color:#0E7C7C;
 }
-@media (min-width:1000px){
-  .screen.progresstrail.skyhome.ledges{
-    height:100dvh;
-    overflow:hidden;
-  }
-  .screen.progresstrail .mwrap{
-    display:flex;
-    flex-direction:column;
-    height:100%;
-    min-height:0;
-  }
-  .screen.progresstrail.skyhome.ledges .bellslot{
-    flex:1 1 auto;
-    height:auto;
-    min-height:0;
-    max-height:none;
-    overflow-x:hidden;
-    overflow-y:scroll;
-    scrollbar-gutter:stable;
-  }
-  .screen.progresstrail.skyhome.ledges .bellslot::-webkit-scrollbar{width:14px}
-  .screen.progresstrail.skyhome.ledges .bellslot::-webkit-scrollbar-track{
-    background:#F3E2B8;
-    border-radius:999px;
-    border:1px solid #C9A15A;
-    margin:.2rem 0;
-  }
-  .screen.progresstrail.skyhome.ledges .bellslot::-webkit-scrollbar-thumb{
-    background:#B8752A;
-    border-radius:999px;
-    border:2px solid #F3E2B8;
-    min-height:3rem;
-  }
-  @supports not selector(::-webkit-scrollbar){
-    .screen.progresstrail.skyhome.ledges .bellslot{
-      scrollbar-width:auto;
-      scrollbar-color:#C9841A #F6EBD2;
-    }
-  }
+.screen.progresstrail .skylbl .tdot{width:.42rem;height:.42rem}
+.screen.progresstrail .skylbl .mapdone{
+  color:#2F6B5E;
+  font-size:.72rem;
+  font-weight:700;
 }
-@media (max-width:999px){
-  .screen.progresstrail.skyhome.ledges .bellslot{
-    position:relative;
-    top:auto;
-    max-height:none;
-    height:auto;
-    overflow:visible;
-  }
-  .screen.progresstrail .skystop .herechip{
-    font-size:.72rem;
-    padding:.1rem .4rem;
-  }
+.screen.progresstrail .skystop.is-here .skylbl{
+  background:#fff1dc;
+  border-color:#F28C00;
+  box-shadow:0 2px 0 #C95A10;
+}
+.screen.progresstrail .maptip{
+  display:none;
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + .2rem);
+  transform:translateX(-50%);
+  z-index:8;
+  max-width:9.5rem;
+  white-space:normal;
+  text-align:center;
+  background:#2B2540;
+  color:#fff;
+  font:700 .72rem/1.2 Andika,sans-serif;
+  padding:.18rem .4rem;
+  border-radius:.45rem;
+  pointer-events:none;
+}
+.screen.progresstrail .skystop:hover .maptip,
+.screen.progresstrail .skystop:focus-visible .maptip{display:block}
+.screen.progresstrail.skyhome.ledges .skywalk{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:7;
+  pointer-events:none;
+}
+.screen.progresstrail .skyfig{
+  position:absolute;
+  left:0;top:0;
+  width:1.4rem;
+}
+.screen.progresstrail .skyfigpic{display:block;width:100%;height:auto}
+@media (max-width:699px){
+  .screen.progresstrail .mwrap{padding:.18rem .28rem .28rem}
+  .screen.progresstrail h1{font-size:1.15rem}
+  .screen.progresstrail .trk-tab{font-size:.72rem;padding:.16rem .45rem}
+  .screen.progresstrail .trailhere{font-size:.78rem}
+  .screen.progresstrail .skylbl{height:1rem;min-width:1.15rem;padding:0 .18rem}
+  .screen.progresstrail .skylbl .tnum{font-size:.68rem}
+  .screen.progresstrail .skystop .herechip{font-size:.52rem;padding:.04rem .22rem}
+  .screen.progresstrail .mappath-under{stroke-width:7}
+  .screen.progresstrail .mappath{stroke-width:3}
 }

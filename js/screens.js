@@ -3292,18 +3292,10 @@
       ['Soft c and g', 'soft c \u00b7 soft g', 2, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
       ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 3, ['pink', 'pink']],
       ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 3, ['gold', 'gold', 'gold']]];
-    const GEMN = ['ruby', 'fireopal', 'amber', 'topaz', 'emerald', 'aquamarine', 'sapphire', 'amethyst', 'rosequartz', 'gold'];
-    const coilSide = (n) => (n % 2 === 1 ? 'r' : 'l');
     const skyStop = (opts) => {
-      const gem = opts.done && opts.n
-        ? h('img', { class: 'skygem', src: 'img/gem_' + String(((opts.n - 1) % 10) + 1).padStart(2, '0') + '_' + GEMN[(opts.n - 1) % 10] + '.webp', alt: '' })
-        : null;
-      const chip = opts.here ? h('span', { class: 'herechip' }, 'You are here')
-        : opts.done ? h('span', { class: 'herechip donechip' }, 'Done')
-        : opts.soon ? h('span', { class: 'herechip soonchip' }, 'Coming soon')
-        : null;
+      const chip = opts.here ? h('span', { class: 'herechip' }, 'You are here') : null;
       const b = h('button', {
-        class: 'tcard skystop sky-' + opts.side + (opts.here ? ' is-here t-current' : '') + (opts.soon ? ' is-soon' : '') + (opts.done ? ' is-done' : ''),
+        class: 'tcard skystop' + (opts.here ? ' is-here t-current' : '') + (opts.soon ? ' is-soon' : '') + (opts.done ? ' is-done' : ''),
         type: 'button',
         'data-id': opts.id,
         'data-kind': 'island',
@@ -3312,17 +3304,32 @@
         'aria-label': opts.label
       },
         h('span', { class: 'skybody' },
-          h('img', { class: 'skyisland', src: opts.img, alt: '', loading: opts.lazy ? 'lazy' : 'eager' }),
+          h('img', { class: 'skyisland', src: opts.img, alt: '', loading: 'eager' }),
           chip),
         h('span', { class: 'skylbl' },
-          h('span', { class: 'thead' },
-            opts.dots && opts.dots.length ? h('span', { class: 'tdots', 'aria-hidden': 'true' }, ...opts.dots.map((c) => h('i', { class: 'tdot td-' + c }))) : null,
-            h('b', { class: 'tnum' }, opts.kicker),
-            opts.soon ? h('span', { class: 'skylock', 'aria-hidden': 'true' }, icon('lock')) : null),
-          h('span', { class: 'tname' }, opts.name),
-          opts.sounds ? h('span', { class: 'tsnd' }, opts.sounds) : null,
-          opts.count ? h('span', { class: 'tcount' }, opts.count) : null),
-        gem);
+          opts.dots && opts.dots.length ? h('span', { class: 'tdots', 'aria-hidden': 'true' }, ...opts.dots.map((c) => h('i', { class: 'tdot td-' + c }))) : h('i', { class: 'tdot td-gong', 'aria-hidden': 'true' }),
+          h('b', { class: 'tnum' }, opts.kicker),
+          opts.done ? h('span', { class: 'mapdone', 'aria-hidden': 'true' }, '\u2713') : null),
+        h('span', { class: 'maptip', role: 'tooltip' }, opts.tip));
+      const placeTip = () => {
+        const tip = b.querySelector('.maptip');
+        if (!tip) return;
+        tip.style.left = '50%';
+        tip.style.right = 'auto';
+        tip.style.transform = 'translateX(-50%)';
+        const box = tip.getBoundingClientRect();
+        const frame = trail.getBoundingClientRect();
+        if (box.left < frame.left + 4) {
+          tip.style.left = '0';
+          tip.style.transform = 'none';
+        } else if (box.right > frame.right - 4) {
+          tip.style.left = 'auto';
+          tip.style.right = '0';
+          tip.style.transform = 'none';
+        }
+      };
+      b.addEventListener('mouseenter', placeTip);
+      b.addEventListener('focus', placeTip);
       b.addEventListener('click', opts.onclick);
       return b;
     };
@@ -3336,18 +3343,14 @@
       return skyStop({
         id: 'u' + n,
         n: n,
-        side: coilSide(n),
         here: st === 'here',
         soon: st === 'soon',
         done: st === 'done',
         img: 'img/sky/stops/u' + String(n).padStart(2, '0') + '.webp',
-        lazy: n > 8,
-        kicker: 'Unit ' + n,
-        name: t[0],
-        sounds: t[1],
-        count: t[2] + (t[2] === 1 ? ' lesson' : ' lessons'),
+        kicker: String(n),
         dots: t[3],
         title: 'Unit ' + n + ': ' + t[0],
+        tip: 'Unit ' + n + ' \u00b7 ' + t[0],
         label: 'Unit ' + n + ': ' + t[0] + ', ' + t[1].replace(/\u00b7/g, ',') + ', ' + t[2] + (t[2] === 1 ? ' lesson. ' : ' lessons. ') + note + (built ? '. Opens Unit ' + n + '.' : '.') + (st === 'here' ? ' Zip and Frill are here.' : ''),
         onclick: () => openTrailBell(n)
       });
@@ -3355,12 +3358,11 @@
     const foundations = skyStop({
       id: 'foundations',
       n: 0,
-      side: coilSide(0),
       here: hereUnit === 0,
       img: 'img/sky/stops/f.webp',
-      kicker: 'Foundations',
-      name: 'Learn the letters',
+      kicker: 'F',
       title: 'Foundations: Learn the letters',
+      tip: 'Foundations \u00b7 Learn the letters',
       label: 'Foundations. Learn the letters. Opens Foundation Skills.' + (hereUnit === 0 ? ' You are here. Zip and Frill are here.' : ''),
       onclick: () => { Snd.stop(); location.hash = '#/foundation'; }
     });
@@ -3372,40 +3374,95 @@
     pathSvg.setAttribute('aria-hidden', 'true');
     const zipImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zipA.webp' });
     const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zip-show/frill-glide.webp' });
-    const tuft = () => h('img', { class: 'skygrass', alt: '', src: 'img/sky/grass_tuft.webp' });
-    const zipFig = h('div', { class: 'skyfig zip is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), zipImg, tuft());
-    const frillFig = h('div', { class: 'skyfig frill is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), frillImg, tuft());
+    const zipFig = h('div', { class: 'skyfig zip' }, zipImg);
+    const frillFig = h('div', { class: 'skyfig frill' }, frillImg);
     const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
-    const trail = h('div', { class: 'bellpath skytrail', id: 'skymap' }, pathSvg, ...cards, walkers);
+    const trail = h('div', { class: 'bellpath skytrail progressmap', id: 'skymap' }, pathSvg, ...cards, walkers);
     const doneCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22].filter((n) => progressUnitDone(n, place)).length;
     const hereLabel = hereUnit === 0 ? 'Foundations' : ('Unit ' + hereUnit);
-    const skyfar = h('div', { class: 'skyfar', 'aria-hidden': 'true' });
     const screen = h('div', { class: 'screen home mapscreen skyhome ledges progresstrail' },
-      skyfar,
       h('div', { class: 'mwrap' },
-        h('div', { class: 'gtop progress-top' }, pageNav('#/home')),
-        h('h1', null, 'My Progress'),
-        IR.progressTabs ? IR.progressTabs('map') : null,
-        h('p', { class: 'trailhere' }, 'You are here: ' + hereLabel + '. Zip and Frill are on the trail.'),
-        h('p', { class: 'progress-sum' }, doneCount + (doneCount === 1 ? ' bell rung' : ' bells rung') + '. Tap an island to open it.'),
+        h('div', { class: 'progress-bar' },
+          h('div', { class: 'gtop progress-top' }, pageNav('#/home')),
+          h('h1', null, 'My Progress'),
+          IR.progressTabs ? IR.progressTabs('map') : null),
+        h('p', { class: 'trailhere' }, 'You are here: ' + hereLabel + '. ' + doneCount + (doneCount === 1 ? ' bell rung.' : ' bells rung.')),
         h('div', { class: 'bellslot' }, trail)));
     app.append(screen);
-    standOnTrail(trail, hereUnit, zipFig, frillFig, zipImg, frillImg, paintTrailScene);
     const slot = screen.querySelector('.bellslot');
-    const revealHere = () => {
-      const stop = stopForUnit(trail, hereUnit);
-      if (!stop || !slot) return;
-      const box = stop.getBoundingClientRect();
-      const port = (slot.scrollHeight > slot.clientHeight + 1 ? slot : screen).getBoundingClientRect();
-      if (box.top >= port.top + 8 && box.bottom <= port.bottom - 8) return;
-      scrollHomeToStop(trail, stop, { smooth: false });
-    };
-    trail.addEventListener('ir-trail-laid', revealHere);
-    requestAnimationFrame(revealHere);
-    if (slot) {
-      const mark = () => slot.classList.toggle('is-scrolled', slot.scrollTop > 2);
-      slot.addEventListener('scroll', mark, { passive: true });
+    function snakeSlot(i, cols) {
+      const row = Math.floor(i / cols);
+      const col = row % 2 === 0 ? (i % cols) : (cols - 1 - (i % cols));
+      return { row: row, col: col };
     }
+    function placeMap() {
+      if (!trail.isConnected) return;
+      const w = Math.max(1, slot.clientWidth);
+      const hgt = Math.max(1, slot.clientHeight);
+      const phone = w < 700;
+      const cols = phone ? 4 : 6;
+      const rows = phone ? 6 : 4;
+      const stops = [...trail.querySelectorAll('.skystop')];
+      trail.style.width = w + 'px';
+      trail.style.height = hgt + 'px';
+      const cellW = w / cols;
+      const cellH = hgt / rows;
+      const isle = Math.max(36, Math.min(cellW * 0.78, cellH * 0.72, phone ? 78 : 118));
+      stops.forEach((el, i) => {
+        const at = snakeSlot(i, cols);
+        const x = at.col * cellW + (cellW - isle) / 2;
+        const y = at.row * cellH + Math.max(2, (cellH - isle - (phone ? 16 : 20)) / 2);
+        el.style.position = 'absolute';
+        el.style.width = isle + 'px';
+        el.style.height = isle + 'px';
+        el.style.left = Math.round(x) + 'px';
+        el.style.top = Math.round(y) + 'px';
+        el.style.margin = '0';
+      });
+      const pts = stops.map((el) => {
+        const r = el.getBoundingClientRect();
+        const origin = trail.getBoundingClientRect();
+        return { x: r.left - origin.left + r.width * 0.5, y: r.top - origin.top + r.height * 0.62 };
+      });
+      pathSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + hgt);
+      pathSvg.style.width = w + 'px';
+      pathSvg.style.height = hgt + 'px';
+      while (pathSvg.firstChild) pathSvg.removeChild(pathSvg.firstChild);
+      if (pts.length > 1) {
+        let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          d += ' Q ' + mx.toFixed(1) + ' ' + (my + (i % 2 ? 10 : -10)).toFixed(1) + ', ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+        }
+        const rope = document.createElementNS(NS, 'path');
+        rope.setAttribute('class', 'mappath');
+        rope.setAttribute('d', d);
+        const under = document.createElementNS(NS, 'path');
+        under.setAttribute('class', 'mappath-under');
+        under.setAttribute('d', d);
+        pathSvg.append(under, rope);
+      }
+      const here = trail.querySelector('.skystop.is-here') || stops[0];
+      if (here) {
+        const hr = here.getBoundingClientRect();
+        const origin = trail.getBoundingClientRect();
+        const baseY = hr.top - origin.top + hr.height * 0.58;
+        const mid = hr.left - origin.left + hr.width * 0.5;
+        const figW = Math.max(16, Math.min(34, hr.width * 0.28));
+        zipFig.style.width = figW + 'px';
+        frillFig.style.width = figW + 'px';
+        zipFig.style.transform = 'translate(' + Math.round(mid - figW * 1.05) + 'px,' + Math.round(baseY - figW * 1.15) + 'px)';
+        frillFig.style.transform = 'translate(' + Math.round(mid + figW * 0.08) + 'px,' + Math.round(baseY - figW * 1.15) + 'px)';
+      }
+    }
+    const onResize = () => { if (trail.isConnected) placeMap(); else window.removeEventListener('resize', onResize); };
+    window.addEventListener('resize', onResize);
+    trail.querySelectorAll('.skyisland').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', placeMap, { once: true });
+    });
+    requestAnimationFrame(placeMap);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (trail.isConnected) placeMap(); });
   }
   function openTrailMap() {
     Snd.stop();
