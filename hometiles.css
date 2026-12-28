@@ -500,6 +500,7 @@
 .screen.skyhome .homeside .sidecard-pic{display:block;width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:.5rem;background:#F6EBD2}
 .screen.skyhome .homeside .sidecards-songs .sidecard-pic{aspect-ratio:1 / 1}
 .screen.skyhome .homeside .sidecard-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.screen.skyhome .homeside .sidecard-pic img[src$=".svg"]{object-fit:contain;background:#FFF1E2;padding:.2rem;box-sizing:border-box}
 .screen.skyhome .homeside .sidecard-name{display:block;font-size:.84rem;font-weight:700;line-height:1.15;overflow-wrap:normal;text-wrap:balance}
 .screen.skyhome .homeside .sidecard-sub{display:block;font-size:.76rem;font-weight:700;line-height:1.15;color:#C45C00;overflow-wrap:normal;text-wrap:balance}
 .screen.skyhome .homeside .sidecards-unit{

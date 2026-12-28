@@ -32,7 +32,7 @@ test('My Progress opens a one-screen banyan-bell map and Home stays the bell-art
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
   }
   assert.ok(fs.existsSync(new URL('../img/sky/stops/f.webp', import.meta.url)));
-  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
+  assert.match(sw, /const CACHE = 'ir-20261228gameicons'/);
 });
 
 test('progress map CSS keeps every island on one non-scrolling screen', () => {

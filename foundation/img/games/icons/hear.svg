@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#FFF1E2"/>
-  <path d="M24 30c0-7 5-12 12-12" fill="none" stroke="#1FA6A6" stroke-width="3" stroke-linecap="round"/>
-  <path d="M22 36c0-10 7-18 16-18" fill="none" stroke="#7EC8E3" stroke-width="3" stroke-linecap="round"/>
-  <path d="M28 40c0-4 3-8 8-8 4 0 7 3 7 7v6c0 5-4 9-9 9h-2" fill="none" stroke="#F28C00" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="30" cy="46" r="4" fill="#F28C00"/>
+  <path d="M22 46c-6-2-10-8-10-16 0-12 8-20 18-20 9 0 16 7 16 16 0 6-3 10-7 12" fill="#FFE7A8" stroke="#C95A10" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M24 40c-3-2-5-6-5-10 0-7 5-12 11-12 5 0 9 4 9 9 0 4-2 6-5 7" fill="none" stroke="#F28C00" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28 42c2 4 2 8-1 10" fill="none" stroke="#C95A10" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M48 16q8 8 0 16" fill="none" stroke="#1FA6A6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M52 12q12 12 0 24" fill="none" stroke="#7EC8E3" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="6" y="8" width="16" height="14" rx="3.5" fill="#fff" stroke="#1FA6A6" stroke-width="2"/>
+  <text x="14" y="18.5" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="11" font-weight="700" fill="#2B2540">a</text>
 </svg>

@@ -748,10 +748,17 @@
     meet: 'foundation/img/games/icons/bell.svg', fmeet: 'foundation/img/games/icons/bell.svg',
     hear: 'foundation/img/games/icons/hear.svg', listen: 'foundation/img/games/icons/hear.svg', where: 'foundation/img/games/icons/find.svg',
     build: 'foundation/img/games/icons/build.svg', spell: 'foundation/img/games/icons/build.svg',
-    pics: 'foundation/img/games/icons/matchword.svg', sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
+    pics: 'foundation/img/games/icons/matchword.svg', match: 'foundation/img/games/icons/matchword.svg',
+    sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
     chain: 'foundation/img/games/icons/chain.svg', fchain: 'foundation/img/games/icons/chain.svg', satchel: 'foundation/img/games/icons/catch.svg',
     ask: 'foundation/img/games/icons/storycheck.svg', fill: 'foundation/img/games/icons/read.svg', read: 'foundation/img/games/icons/read.svg',
-    yesno: 'foundation/img/games/icons/choice.svg', pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg'
+    yesno: 'foundation/img/games/icons/choice.svg', which: 'foundation/img/games/icons/choice.svg', ngnk: 'foundation/img/games/icons/choice.svg',
+    pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg',
+    bells: 'foundation/img/games/icons/bell.svg', scramble: 'foundation/img/games/icons/scramble.svg',
+    feed: 'foundation/img/games/icons/zip.svg', sentence: 'foundation/img/games/icons/bridge.svg',
+    fish: 'foundation/img/games/icons/fish.svg', check: 'foundation/img/games/icons/check.svg',
+    mage: 'foundation/img/games/icons/magic.svg', rhyme: 'foundation/img/games/icons/rhyme.svg',
+    comp: 'foundation/img/games/icons/storycheck.svg', refresh: 'foundation/img/games/icons/shortlong.svg'
   };
   function unitWord(T) { return T.unit === 0 ? 'Foundations' : ('Unit ' + T.unit); }
   function whereLabel(T, L) {
@@ -885,7 +892,10 @@
         out.push({
           title: title,
           sub: lessonBit(L),
-          pic: (u === 0 && FG_GAME_ICON[st.id]) || GAME_ICON[st.id] || thumb,
+          pic: (u === 0 && FG_GAME_ICON[st.id])
+            || (u === 6 && st.id === 'chain' ? 'foundation/img/games/icons/chain-end.svg' : '')
+            || (u === 5 && st.id === 'sort' ? 'foundation/img/games/icons/shortlong.svg' : '')
+            || GAME_ICON[st.id] || thumb,
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
