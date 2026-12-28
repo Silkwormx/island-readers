@@ -151,6 +151,10 @@
     Snd.seq(list, 90);
   }
   function seq(list, gap) { Snd.stop(); return Snd.seq(list.filter(Boolean), gap == null ? 70 : gap); }
+  function reducedMotion() {
+    return !!(document.body && document.body.classList.contains('calm'))
+      || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function open(ctx, key) {
     const C = LESSONS[key];
@@ -248,7 +252,254 @@
       const guides = h('div', { class: 's1-guides' });
       function bounce() { /* no character stickers to bounce */ }
 
-      if (n === 0) {
+      if (n === 0 && C.b1Anim === 'ses') {
+        replayList = C.b1; caption = C.b1cap;
+        const mid = h('div', { class: 's1-meet s1-live s1-sesmeet' });
+        const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });
+        const board = h('div', { class: 's1-ses', 'data-stage': 'intro', 'aria-live': 'off' });
+        const ends = h('div', { class: 's1-ses-ends' },
+          h('span', { class: 's1-ses-end', 'data-end': 's' }, h('span', { class: 's1-glyph' }, '-s')),
+          h('span', { class: 's1-ses-end', 'data-end': 'es' }, h('span', { class: 's1-glyph' }, '-es')));
+        const picWrap = h('div', { class: 's1-ses-pic' });
+        const picImg = h('img', { alt: '', draggable: 'false' });
+        const picBadge = h('span', { class: 's1-ses-badge', 'aria-hidden': 'true' }, '\u2605');
+        picWrap.append(picImg, picBadge);
+        const baseEl = h('span', { class: 's1-ses-base' });
+        const hissEl = h('span', { class: 's1-ses-hissend' });
+        const tileEl = h('span', { class: 's1-ses-tile' }, h('span', { class: 's1-glyph' }, ''));
+        const build = h('div', { class: 's1-ses-build' }, baseEl, hissEl, tileEl);
+        const beatLab1 = h('b', { class: 's1-ses-beatlab' }, 'box');
+        const beatLab2 = h('b', { class: 's1-ses-beatlab' }, 'es');
+        const beats = h('div', { class: 's1-ses-beats', 'aria-hidden': 'true' },
+          h('span', { class: 's1-ses-beatcol' }, h('i', { class: 's1-ses-beat' }), beatLab1),
+          h('span', { class: 's1-ses-beatdot' }, '\u00b7'),
+          h('span', { class: 's1-ses-beatcol' }, h('i', { class: 's1-ses-beat' }), beatLab2));
+        const wave = h('div', { class: 's1-ses-wave', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i'));
+        const capEl = h('p', { class: 's1-ses-cap' });
+        const chips = h('div', { class: 's1-ses-chips', 'aria-hidden': 'true' });
+        ['s', 'x', 'sh', 'ch', 'z'].forEach((ch) => chips.append(h('span', { class: 's1-ses-chip', 'data-hiss': ch }, ch)));
+        const bins = h('div', { class: 's1-ses-bins' });
+        const binS = h('div', { class: 's1-ses-bin', 'data-bin': 's' },
+          h('div', { class: 's1-ses-binhead' }, h('span', { class: 's1-ses-binteam' }, '-s'), h('span', { class: 's1-ses-binwhere' }, 'Add -s')),
+          h('div', { class: 's1-ses-binwords' }));
+        const binEs = h('div', { class: 's1-ses-bin', 'data-bin': 'es' },
+          h('div', { class: 's1-ses-binhead' }, h('span', { class: 's1-ses-binteam' }, '-es'), h('span', { class: 's1-ses-binwhere' }, 'Add -es')),
+          h('div', { class: 's1-ses-binwords' }));
+        bins.append(binS, binEs);
+        const teach = h('div', { class: 's1-ses-teach' }, picWrap, h('div', { class: 's1-ses-wordcol' }, build, beats));
+        board.append(ends, teach, chips, wave, capEl, bins);
+        let whyBox = null;
+        let sesGen = 0;
+        let hissLit = {};
+        const tiles = h('div', { class: 's1-tiles', role: 'group', 'aria-label': 'Sound tiles' });
+
+        function setWhy(team) {
+          if (!whyBox) return;
+          fillWhy(whyBox, C, team ? { team: team } : C.live[0]);
+        }
+        function setPic(src, alt) {
+          if (src) {
+            picImg.src = src; picImg.alt = alt || ''; picImg.hidden = false; picBadge.hidden = true;
+          } else {
+            picImg.removeAttribute('src'); picImg.alt = ''; picImg.hidden = true; picBadge.hidden = false;
+          }
+        }
+        function setWord(pre, hiss, team, snapped) {
+          const base = pre || '';
+          if (hiss && base.slice(-hiss.length) === hiss) {
+            baseEl.textContent = base.slice(0, -hiss.length);
+            hissEl.textContent = hiss;
+            hissEl.hidden = false;
+          } else {
+            baseEl.textContent = base;
+            hissEl.textContent = '';
+            hissEl.hidden = true;
+          }
+          tileEl.querySelector('.s1-glyph').textContent = snapped ? (team || '') : '';
+          tileEl.hidden = !snapped;
+          tileEl.classList.toggle('is-snap', !!snapped);
+          tileEl.classList.toggle('is-es', team === 'es');
+          board.classList.toggle('is-snapped', !!snapped);
+          beatLab1.textContent = base || 'box';
+          beatLab2.textContent = team === 'es' ? 'es' : (team || 's');
+        }
+        function lightHiss(which) {
+          if (which) hissLit[which] = 1;
+          chips.querySelectorAll('.s1-ses-chip').forEach((el) => {
+            el.classList.toggle('is-on', !!hissLit[el.dataset.hiss]);
+            el.classList.toggle('is-now', el.dataset.hiss === which);
+          });
+        }
+        function clearBins() {
+          binS.querySelector('.s1-ses-binwords').innerHTML = '';
+          binEs.querySelector('.s1-ses-binwords').innerHTML = '';
+        }
+        function resetSes() {
+          sesGen += 1;
+          hissLit = {};
+          clearBins();
+          lightHiss('');
+          ends.querySelectorAll('.s1-ses-end').forEach((el) => el.classList.remove('is-on', 'is-now'));
+          applyCue({ stage: 'intro' });
+        }
+        function applyCue(cue) {
+          if (!cue || !board.isConnected) return;
+          const stage = cue.stage || 'intro';
+          board.setAttribute('data-stage', stage);
+          if (cue.lit) {
+            ends.querySelectorAll('.s1-ses-end').forEach((el) => {
+              if (el.dataset.end === cue.lit) el.classList.add('is-on', 'is-now');
+              else el.classList.remove('is-now');
+            });
+          }
+          if (stage === 'intro') {
+            capEl.textContent = '';
+            setWhy('s');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.remove('is-now'));
+          } else if (stage === 'base-s') {
+            setPic('img/u6pics/rocks.webp', 'rocks');
+            setWord('rock', '', 's', false);
+            capEl.textContent = 'Most words add s.';
+            setWhy('s');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === 's'));
+          } else if (stage === 'snap-s' || stage === 'rocks-hold') {
+            setPic('img/u6pics/rocks.webp', 'rocks');
+            setWord('rock', '', 's', true);
+            capEl.textContent = 'Most words add s.';
+            setWhy('s');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === 's'));
+          } else if (stage === 'cats-base') {
+            setPic('img/u1pics/cat.webp', 'cats');
+            setWord('cat', '', 's', false);
+            capEl.textContent = 'Most words add s.';
+            setWhy('s');
+          } else if (stage === 'snap-cats' || stage === 'cats-hiss') {
+            setPic('img/u1pics/cat.webp', 'cats');
+            setWord('cat', '', 's', true);
+            capEl.textContent = 'Most words add s.';
+            setWhy('s');
+            board.classList.toggle('is-hisspulse', stage === 'cats-hiss');
+          } else if (stage === 'hiss') {
+            capEl.textContent = 'Hissing ends add es.';
+            setWhy('es');
+            lightHiss(cue.hiss || '');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === 'es'));
+          } else if (stage === 'base-es') {
+            setPic('img/u6pics/boxes.webp', 'boxes');
+            setWord('box', 'x', 'es', false);
+            capEl.textContent = 'Hissing ends add es.';
+            setWhy('es');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === 'es'));
+          } else if (stage === 'snap-es' || stage === 'beats' || stage === 'beats-pulse' || stage === 'boxes-hold') {
+            setPic('img/u6pics/boxes.webp', 'boxes');
+            setWord('box', 'x', 'es', true);
+            capEl.textContent = 'Hissing ends add es.';
+            setWhy('es');
+            board.classList.toggle('is-beatpulse', stage === 'beats' || stage === 'beats-pulse' || stage === 'boxes-hold');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === 'es'));
+          } else if (stage === 'sort' || stage === 'sort-show' || stage === 'sort-snap' || stage === 'sort-beat' || stage === 'done') {
+            setWhy(stage === 'done' ? 'es' : (board.dataset.sortTeam || 's'));
+          }
+          if (stage !== 'cats-hiss') board.classList.remove('is-hisspulse');
+          if (stage !== 'beats' && stage !== 'beats-pulse' && stage !== 'boxes-hold' && stage !== 'sort-beat') board.classList.remove('is-beatpulse');
+        }
+        function applyClipCues(clip, t) {
+          (C.b1Cues || []).forEach((cue) => {
+            if (cue.clip === clip && t + 0.001 >= cue.at) applyCue(cue);
+          });
+        }
+        function addBinWord(item) {
+          const bin = item.g === 1 ? binEs : binS;
+          const words = bin.querySelector('.s1-ses-binwords');
+          if (words.querySelector('[data-word="' + item.word + '"]')) return;
+          const pill = h('span', { class: 's1-ses-pill', 'data-word': item.word },
+            item.pre, h('span', { class: 's1-ses-pillend' }, item.team));
+          words.append(pill);
+        }
+        async function runSort(gen) {
+          applyCue({ stage: 'sort' });
+          board.setAttribute('data-stage', 'sort');
+          const list = C.b1Sort || [];
+          for (let i = 0; i < list.length; i++) {
+            if (gen !== sesGen || !board.isConnected) return false;
+            const item = list[i];
+            board.dataset.sortTeam = item.team;
+            setPic(item.pic, item.word);
+            setWord(item.pre, item.hiss || '', item.team, false);
+            capEl.textContent = item.team === 'es' ? 'Hissing ends add es.' : 'Most words add s.';
+            setWhy(item.team);
+            board.setAttribute('data-stage', 'sort-show');
+            tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', t.dataset.tile === item.team));
+            await sleepMs(reducedMotion() ? 40 : 280);
+            if (gen !== sesGen || !board.isConnected) return false;
+            setWord(item.pre, item.hiss || '', item.team, true);
+            board.setAttribute('data-stage', 'sort-snap');
+            if (item.team === 'es') {
+              board.classList.add('is-beatpulse');
+              board.setAttribute('data-stage', 'sort-beat');
+            }
+            const ok = await Snd.play(item.audio, { keep: true });
+            if (gen !== sesGen || !board.isConnected) return false;
+            if (ok === false) return false;
+            addBinWord(item);
+            board.classList.remove('is-beatpulse');
+            await sleepMs(reducedMotion() ? 30 : 160);
+          }
+          if (gen !== sesGen || !board.isConnected) return false;
+          board.setAttribute('data-stage', 'done');
+          capEl.textContent = 'Hissing ends add es.';
+          return true;
+        }
+
+        C.live.forEach((LV) => {
+          const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, h('span', { class: 's1-glyph' }, LV.team));
+          tile.addEventListener('click', () => {
+            tapped[LV.team] = 1;
+            tile.classList.add('is-lit', 'is-glow');
+            setTimeout(() => tile.classList.remove('is-glow'), 900);
+            Snd.stop();
+            sesGen += 1;
+            if (LV.team === 's') applyCue({ stage: 'snap-s' });
+            else applyCue({ stage: 'beats' });
+            playSound(soundOf(LV, C));
+          });
+          tiles.append(tile);
+        });
+
+        playBeat1 = () => {
+          Snd.stop();
+          resetSes();
+          const gen = sesGen;
+          const list = (C.b1 || []).filter(Boolean);
+          const gap = C.b1Gap == null ? 70 : C.b1Gap;
+          return (async () => {
+            const id = Snd.id;
+            for (let i = 0; i < list.length; i++) {
+              if (gen !== sesGen || Snd.id !== id) return false;
+              const ok = await Snd.play(list[i], {
+                keep: true,
+                onTime: (t) => { if (gen === sesGen) applyClipCues(i, t); }
+              });
+              if (gen !== sesGen || Snd.id !== id) return false;
+              if (ok === false) return false;
+              applyClipCues(i, 999);
+              await sleepMs(gap);
+            }
+            if (gen !== sesGen) return false;
+            return runSort(gen);
+          })();
+        };
+        function replayAll() {
+          Snd.unlocked = true;
+          playBeat1();
+        }
+        replay.addEventListener('click', replayAll);
+        mid.append(replay, board, C.why ? makeWhy(C, C.live[0]) : null, tiles);
+        whyBox = mid.querySelector('.s1-why');
+        guides.append(mid);
+        body.append(guides);
+        liveStart = () => { resetSes(); };
+      } else if (n === 0) {
         replayList = C.b1; caption = C.b1cap;
         const mid = h('div', { class: 's1-meet s1-live' });
         const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });

@@ -49,7 +49,7 @@ test('lesson cards, trail games, Foundations, and chest games map to descriptive
 
 test('service worker caches the redesigned game icons', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20261228gameicons'/);
+  assert.match(sw, /const CACHE = 'ir-20261228u61anim'/);
   for (const name of ICONS) {
     assert.ok(sw.includes('./foundation/img/games/icons/' + name + '.svg'), name);
   }
