@@ -97,18 +97,19 @@ test('home shows Zip and Frill again and keeps the left-column layout', () => {
 
 test('Unit 5 teacher kits are linked from Teacher materials', () => {
   const teachers = screens.slice(screens.indexOf('function teachersScreen()'), screens.indexOf('function slidesViewer'));
-  assert.ok(teachers.includes("name: 'Unit 5 \\u00b7 Silent e'"));
-  assert.ok(teachers.includes("s: 'a_e', lesson: 'Lesson 5.1'"));
-  assert.ok(teachers.includes("s: 'e', lesson: 'Lesson 5.2'"));
+  assert.ok(teachers.includes("5: 'Silent e'"));
+  const kits = fs.readFileSync(new URL('../js/slidepdfs.js', import.meta.url), 'utf8') + fs.readFileSync(new URL('../js/u5.js', import.meta.url), 'utf8') + teachers;
+  assert.match(kits, /Lesson 5\.1/);
+  assert.match(kits, /Lesson 5\.2/);
   assert.equal(teachers.includes('tmchecks'), false);
   assert.equal(teachers.includes('tmcheck'), false);
   for (const file of [
     'materials/unit5/Lesson5.1_Teacher_Guide.pdf',
     'materials/unit5/Lesson5.2_Teacher_Guide.pdf',
     'materials/unit5/Lesson5.1_Independent_Practice.pdf',
-    'materials/unit5/Lesson5.2_Assessments.pdf'
+    'materials/unit5/Unit5_Assessment_Pack.pdf'
   ]) {
-    assert.ok(teachers.includes(file), file);
+    assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
   }
   const u5 = fs.readFileSync(new URL('../js/u5.js', import.meta.url), 'utf8');

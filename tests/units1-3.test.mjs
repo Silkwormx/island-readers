@@ -33,9 +33,9 @@ test('every lesson has 3 days, 6+ story pages with art, and its word audio', () 
 });
 
 test('kept stories and lines are still there', () => {
-  assert.match(raw, /I Am Sam/);
+  assert.match(raw, /Zip and Sam/);
   assert.match(raw, /The Raft Trip/);
-  assert.match(raw, /I am Sam\./);
+  assert.match(raw, /Sam sat\./);
 });
 
 test('each lesson has a slideshow with three day jumps and teacher printables', () => {

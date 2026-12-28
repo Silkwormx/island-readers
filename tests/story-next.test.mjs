@@ -92,7 +92,7 @@ test('auto turns a page only when the setting is on, and the star plays only int
     sleep(ms) { return new Promise((r) => setTimeout(r, ms)); },
     storyStar() { return Promise.resolve('star'); }
   };
-  const sandbox = { window: { IR }, document, localStorage, location: { hash: '#/u6/u61/story' } };
+  const sandbox = { window: { IR }, document, localStorage, location: { hash: '#/u6/u61/read' } };
   vm.runInNewContext(read('js/storyread.js'), sandbox);
   IR.storyLane('gt', () => [
     { id: 'u61', unit: 6, title: 'Lunch', href: '#/u6/u61/story' },
@@ -108,7 +108,7 @@ test('auto turns a page only when the setting is on, and the star plays only int
   left = null;
   IR.storyTurn(spec(true), false);
   assert.equal(sandbox.location.hash, '#/u6/u62/story');
-  sandbox.location.hash = '#/u6/u61/story';
+  sandbox.location.hash = '#/u6/u61/read';
   let advanced = false;
   await IR.storyAfterPage(true, () => true, () => { advanced = true; });
   assert.equal(advanced, false);
@@ -117,7 +117,7 @@ test('auto turns a page only when the setting is on, and the star plays only int
   assert.equal(advanced, true);
   await IR.storyAfterPage(false, () => true, () => { advanced = 'blocked'; });
   assert.notEqual(advanced, 'blocked');
-  sandbox.location.hash = '#/u6/u61/story';
+  sandbox.location.hash = '#/u6/u61/read';
   await IR.storyTurn(spec(true), true);
   assert.equal(sandbox.location.hash, '#/u6/u62/story');
 });

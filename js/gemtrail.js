@@ -1928,8 +1928,11 @@
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
+    const token = Snd.id;
     whenDone(said, SAID_CAP).then(() => {
       if (moved || !view.scr.ok()) return;
+      /* Back or Repeat stops the clip and bumps Snd.id. Do not let that old round advance again. */
+      if (Snd.id !== token) return;
       view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
     });
     return go;

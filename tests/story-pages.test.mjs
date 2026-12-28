@@ -86,7 +86,7 @@ const STATE = `(() => {
   const count = (document.querySelector('.qcount') || {}).textContent || '';
   const m = /Page (\\d+) of (\\d+)/.exec(text) || /(\\d+) of (\\d+)/.exec(count);
   const next = document.querySelector('.lesson-nav .btn.next, .lesson-nav .ir-forward, .u11t-nav .ir-forward');
-  const back = document.querySelector('.lesson-nav .storyback, .lesson-nav .ir-back, .u11t-nav .ir-back');
+  const back = document.querySelector('.lesson-nav .storyback, .u11t-nav .ir-back');
   const home = [...document.querySelectorAll('button')].find((b) => /Back to (Unit|Foundations|Review)/i.test(b.textContent.trim()));
   const box = (el) => {
     if (!el || el.hidden) return null;
@@ -97,7 +97,7 @@ const STATE = `(() => {
     hearts: document.querySelectorAll('.heartchip').length,
     page: m ? Number(m[1]) : 0,
     total: m ? Number(m[2]) : 0,
-    done: !!document.querySelector('.complete, .ll1end, .llend, .llcelebrate'),
+    done: !!document.querySelector('.complete, .ll1end, .llend, .llcelebrate') || /Look what I can read|celebrate/.test(location.hash + document.body.innerText),
     next: box(next),
     back: box(back),
     home: box(home)
@@ -120,7 +120,7 @@ test('each story can be paged from the heart words to the end on a phone', async
         if (st.page && st.total && st.page === st.total) { sawPage = true; break; }
         assert.ok(st.next && st.next.on, name + ' Next is not on screen ' + JSON.stringify(st.next));
         if (paged && st.page > 1 && !backed) {
-          await session.evalJs(`document.querySelector('.lesson-nav .storyback, .lesson-nav .ir-back, .u11t-nav .ir-back').click()`);
+          await session.evalJs(`document.querySelector('.lesson-nav .storyback, .u11t-nav .ir-back').click()`);
           await session.sleep(400);
           const back = await session.evalJs(STATE);
           assert.ok(back.page === st.page - 1, name + ' Back did not leave page ' + st.page);

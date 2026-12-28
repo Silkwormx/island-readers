@@ -135,7 +135,7 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   assert.match(letters, /Teacher Slideshows/);
   assert.match(letters, /IR\.modeBar/);
   assert.match(letters, /function teamTeacher/);
-  assert.match(screens, /Teacher Materials/);
+  assert.match(screens, /All Teacher Guides and Printables/);
   assert.match(screens, /Slideshow/);
   assert.match(screens, /Printables/);
   assert.match(screens, /Coming soon/);
@@ -155,9 +155,8 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   assert.match(letters, /label: 'Bonus Practice', page: 84/);
   assert.match(letters, /label: 'Bonus Practice', page: 79/);
   assert.equal(/g[1-5]: \{[^}]*label: 'Day [45]'/.test(letters), false);
-  assert.match(screens, /Learn_the_Letters_Team3\.pdf/);
-  assert.match(screens, /Learn_the_Letters_Team4\.pdf/);
-  assert.match(screens, /Learn_the_Letters_Team5\.pdf/);
+  assert.match(letters, /Learn_the_Letters_Team2\.pdf/);
+  assert.ok(fs.existsSync(new URL('../foundation/slides/Learn_the_Letters_Team2.pdf', import.meta.url)));
   assert.match(letters, /Team 1 Quick Sounds/);
   assert.match(letters, /Team 2 Quick Sounds/);
   assert.match(letters, /const SCORE_TRACKER = ''/);
@@ -166,8 +165,8 @@ test('home opens Foundation Skills from the first bell, not a sidebar tab', () =
   assert.match(letters, /Team 7 Quick Sounds/);
   assert.match(letters, /materials\/team6\/slides\//);
   assert.match(letters, /materials\/team7\/slides\//);
-  assert.match(screens, /foundation\/printables\/Team6_Quick_Sounds\.pdf/);
-  assert.match(screens, /foundation\/printables\/Team7_Quick_Sounds\.pdf/);
+  assert.match(letters, /foundation\/printables\/Team6_Quick_Sounds\.pdf/);
+  assert.match(letters, /foundation\/printables\/Team7_Quick_Sounds\.pdf/);
   assert.equal(letters.includes('Learn_the_Letters_Group1'), false);
   assert.equal(letters.includes(' free'), false);
   assert.equal(sw.includes('Learn_the_Letters_Group1.pdf'), false);

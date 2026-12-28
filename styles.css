@@ -560,7 +560,7 @@ body:not(.calm) .usheet{animation:ushup .22s ease-out}
 .trail-nav{padding-top:.2rem}
 @media (max-width:480px){.stopcard{padding:.5rem .6rem;gap:.5rem}.stopcard .sico{display:none}.stopcard .sside{min-width:4.2rem}.stopcard .stxt b{font-size:1.1rem}.startbtn{min-width:0;width:100%}}
 @media (max-width:480px){.unitpage .pill.streak{display:none}.unitpage .top2{flex-wrap:nowrap;gap:.4rem;padding:.6rem 0}.unitpage .top2 .back{padding:.4rem .7rem}.unitpage .top2 .chips-top{margin-left:auto}}
-@media (max-width:480px){.lesson-nav{flex-wrap:nowrap;gap:.6rem}.lesson-nav .btn{min-width:0;flex:1 1 0;padding-left:.6rem;padding-right:.6rem}}
+@media (max-width:480px){.lesson-nav{flex-wrap:nowrap;gap:.28rem;padding-left:.3rem;padding-right:.3rem;box-sizing:border-box;max-width:100%}.lesson-nav .btn,.lesson-nav .ir-btn,.lesson-nav .menulink{min-width:0;flex:1 1 0;padding-left:.35rem;padding-right:.35rem}}
 
 /* ---- pass 7: sky map (floating islands, reef islands, treasure chests) ---- */
 .worldscreen{padding:0 0 1rem;overflow:auto}
@@ -2191,8 +2191,8 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
 .slide-day{min-height:44px;padding:.2rem .9rem;border-radius:999px;border:3px solid #F28C00;background:#fff;color:#C95A10;font:700 1rem Andika,sans-serif;cursor:pointer}
 .slide-day.on{background:#F28C00;color:#fff;border-color:#C95A10}
 .slide-top .gear{margin-left:.25rem;background:#fff}
-.slide-stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 4.5rem;overflow:hidden}
-.slide-img{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;background:#000;border-radius:.4rem;box-shadow:0 8px 40px rgba(0,0,0,.45)}
+.slide-stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 4.5rem .4rem;overflow:hidden}
+.slide-img{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;background:#000;border-radius:.4rem;box-shadow:0 8px 40px rgba(0,0,0,.45);box-sizing:border-box}
 .slide-nav{position:absolute;top:50%;transform:translateY(-50%);width:4.2rem;height:4.2rem;border-radius:999px;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;z-index:2}
 .slide-nav:disabled{opacity:.25;cursor:default}
 .slide-prev{left:.7rem}.slide-next{right:.7rem}
@@ -4375,8 +4375,8 @@ html:not(.teacher-controls) .teacher-controls{display:none!important}
 }
 .lesson-nav.teacher-controls:not(.storynav) .btn,
 .lesson-nav.teacher-controls:not(.storynav) .ir-btn{
-  min-height:36px;height:38px;min-width:36px;padding:.05rem .55rem;
-  font-size:.75rem;line-height:1;border-radius:999px
+  min-height:44px;height:44px;min-width:44px;padding:.05rem .55rem;
+  font-size:.85rem;line-height:1;border-radius:999px
 }
 
 /* SPARK decks (Unit 2 sample): teacher notes, reveal layer, timer and song buttons, light entrance motion. */
@@ -4952,3 +4952,20 @@ body:not(.teacher-mode) .gt-slideshow,
 .trk-sp .trk-kpival{color:#b8501f}
 @media (max-width:900px){.trk-spkpis{grid-template-columns:repeat(2,1fr)}}
 @media print{.trk-spkpis{grid-template-columns:repeat(5,1fr)}}
+
+/* Keep slideshow art and the lesson control row fully on screen. */
+.slidescreen .slide-stage{padding-bottom:.45rem;box-sizing:border-box}
+.slidescreen .slide-img{max-height:100%;max-width:100%}
+@media (max-width:400px){
+  .u6step .lesson-nav.ir-controls,
+  .nkstep .lesson-nav.ir-controls,
+  .u123step .lesson-nav.ir-controls{
+    gap:.18rem;padding-left:.2rem;padding-right:.2rem;box-sizing:border-box;max-width:100%;overflow:hidden
+  }
+  .u6step .lesson-nav.ir-controls .ir-btn,
+  .nkstep .lesson-nav.ir-controls .ir-btn,
+  .u123step .lesson-nav.ir-controls .ir-btn,
+  .u6step .lesson-nav .menulink{
+    flex:1 1 0;min-width:0;padding-left:.25rem;padding-right:.25rem
+  }
+}

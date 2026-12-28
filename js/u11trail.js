@@ -246,8 +246,10 @@
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
+    const token = Snd.id;
     whenDone(said, SAID_CAP).then(() => {
       if (moved || !view.scr.ok()) return;
+      if (Snd.id !== token) return;
       view.auto(Math.max(250, AFTER_RIGHT - (Date.now() - t0)), go);
     });
     return go;

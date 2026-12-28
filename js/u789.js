@@ -214,7 +214,7 @@
       const spk = speakerBtn(() => say(R.word), 'Hear the word'); spk.classList.add('huge');
       const grid = choiceGrid(shuffle(R.choices.slice()), async (w, b) => {
         if (locked || b.classList.contains('tried')) return;
-        if (w === R.word) { locked = true; b.classList.add('right'); revealPart(b, w, L); status.textContent = 'Yes! ' + w; await ding(w); if (!ctx.scr.ok()) return; r++; if (r >= rounds.length) ctx.finish(); else round(); }
+        if (w === R.word) { locked = true; b.classList.add('right'); revealPart(b, w, L); status.textContent = 'Yes! ' + w; const stay = r; await ding(w); if (!ctx.scr.ok() || r !== stay) return; r++; if (r >= rounds.length) ctx.finish(); else round(); }
         else {
           ctx.miss();
           const stepName = await IR.coachMiss({ key: 'u789-hear-' + L.key + r, wrongEl: b, correctEl: () => grid.querySelector('[data-w="' + R.word + '"]'), statusEl: status, replay: () => say(R.word) });
@@ -587,7 +587,7 @@
       const spk = speakerBtn(() => say(R.prompt), 'Hear the word'); spk.classList.add('huge');
       const grid = choiceGrid(R.choices.slice(), async (w, b) => {
         if (locked || b.classList.contains('tried')) return;
-        if (w === R.answer) { locked = true; b.classList.add('right'); revealPart(b, w, L); status.textContent = 'Yes! ' + w + ' rhymes with ' + R.prompt + '.'; await ding(w); if (!ctx.scr.ok()) return; r++; if (r >= rounds.length) ctx.finish(); else round(); }
+        if (w === R.answer) { locked = true; b.classList.add('right'); revealPart(b, w, L); status.textContent = 'Yes! ' + w + ' rhymes with ' + R.prompt + '.'; const stay = r; await ding(w); if (!ctx.scr.ok() || r !== stay) return; r++; if (r >= rounds.length) ctx.finish(); else round(); }
         else { ctx.miss(); b.classList.add('tried'); status.textContent = 'Listen again.'; await Snd.seq([P6('listenagain'), W(R.prompt)], 160); }
       }, L, 'three');
       st.append(h('div', { class: 'activity' }, h('p', { class: 'bigprompt' }, 'Which word rhymes with ' + R.prompt + '?'), spk, grid, status));
