@@ -171,7 +171,7 @@ test('trail order is story, then questions, then fill, and yesno stays off the t
 test('one clip at a time: playRounds speaks once, and Snd stops then logs each play', () => {
   const core = fs.readFileSync(new URL('../js/core.js', import.meta.url), 'utf8');
   assert.match(core, /this\.log\.push\(src\)/);
-  assert.match(core, /if \(!opts\.keep\) this\.stop\(\)/);
+  assert.match(core, /if \(!opts\.keep\) this\.stop\(true\)/);
   assert.match(core, /_playSrc === src && \(Date\.now\(\) - \(this\._playAt \|\| 0\)\) < 90/);
   assert.match(gt, /const begin = \(\) => \{ if \(!view\.scr\.ok\(\)\) return false; return speak\(\); \};/);
   assert.match(gt, /waitAfterSong\(\(\) => \{/);
