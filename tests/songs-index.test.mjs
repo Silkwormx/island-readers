@@ -58,7 +58,7 @@ test('the new files are loaded, cached, cream, Andika, and free of em dashes', (
   assert.match(html, /hometiles\.css/);
   assert.match(html, /js\/songs\.js/);
   for (const a of ['./songs.css', './hometiles.css', './js/songs.js']) assert.ok(sw.includes('"' + a + '"'), a);
-  assert.ok(sw.includes("const CACHE = 'ir-20261228audit'"));
+  assert.ok(sw.includes("const CACHE = 'ir-20261228publish'"));
   assert.match(songsCss, /Andika/);
   for (const [name, text] of [['songs.js', songs], ['songs.css', songsCss], ['hometiles.css', tiles]]) {
     assert.equal(/[\u2014\u2013]/.test(text), false, name + ' has a dash');
@@ -85,6 +85,7 @@ test('home remembers the last unit, and the header has Jump to unit', () => {
   assert.match(tiles, /h1::after/);
   assert.match(tiles, /ledges .bellslot/);
   assert.match(tiles, /ledges .homefeature/);
+  assert.match(tiles, /bellgridhome .bellgrid/);
   assert.match(tiles, /flex-shrink:0/);
   assert.match(tiles, /bellslot.is-scrolled/);
   assert.match(tiles, /border-top-width:1.5px/);
