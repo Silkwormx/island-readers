@@ -610,7 +610,7 @@
         { word: 'eight', pic: 'img/stop1/eight.webp', audio: W('eight'), team: 'eigh', pre: '', post: 't', beats: ['eigh', 't'], g: 0 },
         { word: 'vein', pic: 'img/stop1/vein.webp', audio: W('vein'), team: 'ei', pre: 'v', post: 'n', beats: ['v', 'ei', 'n'], g: 1 },
         { word: 'weigh', pic: 'img/stop1/weigh.webp', audio: W('weigh'), team: 'eigh', pre: 'w', post: '', beats: ['w', 'eigh'], g: 0 },
-        { word: 'veil', pic: 'img/u16pics/veil.webp', audio: W('veil'), team: 'ei', pre: 'v', post: 'l', beats: ['v', 'ei', 'l'], g: 1 },
+        { word: 'veil', pic: 'img/stop1/veil.webp', audio: W('veil'), team: 'ei', pre: 'v', post: 'l', beats: ['v', 'ei', 'l'], g: 1 },
         { word: 'sleigh', pic: 'img/stop1/sleigh.webp', audio: W('sleigh'), team: 'eigh', pre: 'sl', post: '', beats: ['sl', 'eigh'], g: 0 }
       ],
       b1Cues: [
@@ -654,8 +654,8 @@
         { word: 'new', pic: 'img/stop1/new.webp', audio: W('new'), team: 'ew', pre: 'n', post: '', beats: ['n', 'ew'], g: 0 },
         { word: 'few', pic: 'img/stop1/few.webp', audio: W('few'), team: 'ew', pre: 'f', post: '', beats: ['f', 'ew'], g: 1 },
         { word: 'blew', pic: 'img/stop1/blew.webp', audio: W('blew'), team: 'ew', pre: 'bl', post: '', beats: ['bl', 'ew'], g: 0 },
-        { word: 'flew', pic: 'img/u16pics/flew.webp', audio: W('flew'), team: 'ew', pre: 'fl', post: '', beats: ['fl', 'ew'], g: 0 },
-        { word: 'dew', pic: 'img/u16pics/dew.webp', audio: W('dew'), team: 'ew', pre: 'd', post: '', beats: ['d', 'ew'], g: 1 },
+        { word: 'flew', pic: 'img/stop1/flew.webp', audio: W('flew'), team: 'ew', pre: 'fl', post: '', beats: ['fl', 'ew'], g: 0 },
+        { word: 'dew', pic: 'img/stop1/dew.webp', audio: W('dew'), team: 'ew', pre: 'd', post: '', beats: ['d', 'ew'], g: 1 },
         { word: 'stew', pic: 'img/u13pics/stew.webp', audio: W('stew'), team: 'ew', pre: 'st', post: '', beats: ['st', 'ew'], g: 1 }
       ],
       b1Cues: [
@@ -686,18 +686,18 @@
       unit: 16, lesson: 3, focus: 'ough', settleMs: SETTLE,
       sound: SND + 'long_o.mp3',
       tiles: [{ t: 'ough', label: 'ough' }],
-      keyPic: 'img/u16pics/dough.webp', keyWord: 'dough', keyAudio: W('dough'),
+      keyPic: 'img/stop1/dough.webp', keyWord: 'dough', keyAudio: W('dough'),
       live: [
-        { team: 'ough', letters: ['o', 'u', 'g', 'h'], pre: 'd', post: '', word: 'dough', pic: 'img/u16pics/dough.webp', audio: W('dough'), sound: SND + 'long_o.mp3' }
+        { team: 'ough', letters: ['o', 'u', 'g', 'h'], pre: 'd', post: '', word: 'dough', pic: 'img/stop1/dough.webp', audio: W('dough'), sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u163_a.mp3', SND + 'long_o.mp3', A + 'b1_u163_b.mp3', SND + 'aw.mp3', A + 'b1_u163_c.mp3'],
       b1Anim: 'sync',
       b1Bins: [{ team: 'ough', where: 'ough as in dough', g: 0 }, { team: 'ough', where: 'ough as in thought', g: 1 }, { team: 'ough', where: 'ough as in tough', g: 2 }],
       b1Examples: [
-        { word: 'dough', pic: 'img/u16pics/dough.webp', audio: W('dough'), team: 'ough', pre: 'd', post: '', beats: ['d', 'ough'], g: 0 },
+        { word: 'dough', pic: 'img/stop1/dough.webp', audio: W('dough'), team: 'ough', pre: 'd', post: '', beats: ['d', 'ough'], g: 0 },
         { word: 'thought', pic: 'img/stop1/thought.webp', audio: W('thought'), team: 'ough', pre: 'th', post: 't', beats: ['th', 'ough', 't'], g: 1 },
         { word: 'tough', pic: 'img/stop1/tough.webp', audio: W('tough'), team: 'ough', pre: 't', post: '', beats: ['t', 'ough'], g: 2 },
-        { word: 'cough', pic: 'img/u16pics/cough.webp', audio: W('cough'), team: 'ough', pre: 'c', post: '', beats: ['c', 'ough'], g: 2 },
+        { word: 'cough', pic: 'img/stop1/cough.webp', audio: W('cough'), team: 'ough', pre: 'c', post: '', beats: ['c', 'ough'], g: 2 },
         { word: 'though', pic: 'img/stop1/though.webp', audio: W('though'), team: 'ough', pre: 'th', post: '', beats: ['th', 'ough'], g: 0 },
         { word: 'bought', pic: 'img/stop1/bought.webp', audio: W('bought'), team: 'ough', pre: 'b', post: 't', beats: ['b', 'ough', 't'], g: 1 },
         { word: 'rough', pic: 'img/stop1/rough.webp', audio: W('rough'), team: 'ough', pre: 'r', post: '', beats: ['r', 'ough'], g: 2 }
@@ -724,7 +724,7 @@
         b('tough', 't', 'ough', '', 2), b('rough', 'r', 'ough', '', 2)
       ],
       groups: [
-        { team: 'ough', where: 'ough as in dough', pic: 'img/u16pics/dough.webp', words: [] },
+        { team: 'ough', where: 'ough as in dough', pic: 'img/stop1/dough.webp', words: [] },
         { team: 'ough', where: 'ough as in thought', pic: 'img/stop1/thought.webp', words: [] },
         { team: 'ough', where: 'ough as in tough', pic: 'img/stop1/tough.webp', words: [] }
       ],

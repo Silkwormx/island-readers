@@ -74,10 +74,20 @@ test('cache bumped and Units 11-16 Stop 1 lessons use the sync engine except u14
   assert.match(data, /word: 'new', pic: 'img\/stop1\/new\.webp'/);
   assert.match(data, /word: 'thought', pic: 'img\/stop1\/thought\.webp'/);
   assert.match(data, /word: 'tough', pic: 'img\/stop1\/tough\.webp'/);
+  assert.match(data, /word: 'veil', pic: 'img\/stop1\/veil\.webp'/);
+  assert.match(data, /word: 'flew', pic: 'img\/stop1\/flew\.webp'/);
+  assert.match(data, /word: 'dew', pic: 'img\/stop1\/dew\.webp'/);
+  assert.match(data, /word: 'dough', pic: 'img\/stop1\/dough\.webp'/);
+  assert.match(data, /word: 'cough', pic: 'img\/stop1\/cough\.webp'/);
   assert.doesNotMatch(data, /word: 'vein', pic: 'img\/u16pics\/vein\.webp'/);
   assert.doesNotMatch(data, /word: 'sleigh', pic: 'img\/u16pics\/sleigh\.webp'/);
   assert.doesNotMatch(data, /word: 'eight', pic: 'img\/u16pics\/eight\.webp'/);
   assert.doesNotMatch(data, /word: 'new', pic: 'img\/u16pics\/new\.webp'/);
+  assert.doesNotMatch(data, /word: 'veil', pic: 'img\/u16pics\/veil\.webp'/);
+  assert.doesNotMatch(data, /word: 'flew', pic: 'img\/u16pics\/flew\.webp'/);
+  assert.doesNotMatch(data, /word: 'dew', pic: 'img\/u16pics\/dew\.webp'/);
+  assert.doesNotMatch(data, /word: 'dough', pic: 'img\/u16pics\/dough\.webp'/);
+  assert.doesNotMatch(data, /word: 'cough', pic: 'img\/u16pics\/cough\.webp'/);
 });
 
 async function withBrowser(fn) {
