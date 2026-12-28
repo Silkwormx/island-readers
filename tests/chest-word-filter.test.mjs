@@ -86,7 +86,7 @@ test('chest word chips can be toggled, restored, and kept in local state', () =>
   assert.match(css, /\.wchip\.is-off/);
   assert.match(css, /text-decoration:line-through/);
   assert.match(css, /\.restoreall/);
-  assert.match(sw, /const CACHE = 'ir-20261228chestfilter'/);
+  assert.match(sw, /const CACHE = 'ir-20261228u61fit'/);
 
   const { IR, S, saved } = bootChest();
   const chest = IR.chests[1];

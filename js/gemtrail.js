@@ -1354,7 +1354,7 @@
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
     const dock = !isMap && o.side ? sidebar(T, L, o.side) : null;
     screen = h('div', {
-      class: 'screen u11trail gtrail gt-u' + T.unit + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
+      class: 'screen u11trail gtrail gt-u' + T.unit + (L && L.key ? ' gt-' + L.key : '') + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',
       style: '--bell:' + T.bell + ';--bellDark:' + T.bellDark + ';--bellSoft:' + T.bellSoft
     }, dock, main);

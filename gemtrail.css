@@ -1858,3 +1858,44 @@ body.teacher-mode .gtrail[data-view="fsort"] .u11t-stage > .u11t-card.ft-sortcar
   left:-.06em;right:-.06em;top:50%;height:1.3em;transform:translateY(-42%);
   background:#FFE08A;border:2px solid #F28C00;border-radius:.15rem;box-sizing:border-box
 }
+
+/* Unit 6.1 word-choice pills: keep boxes, foxes, dishes, and wishes inside the rounded border.
+   The shared phone rule used 0.15rem side padding and min-width 0, so long -es words sat on the curve. */
+.gtrail.gt-u61 .u11t-choice,
+.gtrail.gt-u61 .ir-wordbox,
+.gtrail.gt-u61 .gt-bin,
+.gtrail.gt-u61 .gt-tile{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  padding-left:.55rem!important;
+  padding-right:.55rem!important;
+  white-space:nowrap;
+  overflow:hidden
+}
+.gtrail.gt-u61 .u11t-choice > span:not(.irnum),
+.gtrail.gt-u61 .ir-wordbox{
+  overflow-wrap:normal
+}
+.gtrail.gt-u61 .ir-wordrow,
+.gtrail.gt-u61 .u11t-choices{
+  max-width:100%;
+  min-width:0
+}
+@media (max-width:520px){
+  .gtrail.gt-u61 .u11t-choice,
+  .gtrail.gt-u61 .ir-wordbox,
+  .gtrail.gt-u61 .gt-bin,
+  .gtrail.gt-u61 .gt-tile{
+    padding-left:.42rem!important;
+    padding-right:.42rem!important;
+    font-size:clamp(.98rem,4.4vw,1.4rem)!important
+  }
+}
+@media (min-width:1366px){
+  .gtrail.gt-u61 .u11t-choice.ir-wordbox,
+  .gtrail.gt-u61 .ir-wordbox{
+    padding-left:.7rem!important;
+    padding-right:.7rem!important
+  }
+}
