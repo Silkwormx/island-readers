@@ -1470,7 +1470,8 @@
       if (stops.length) {
       const w = trail.clientWidth;
       const narrow = w < 520;
-      const sideEl = trail.closest('.skyhome').querySelector('.homeside');
+      const sky = trail.closest('.skyhome');
+      const sideEl = sky && sky.querySelector('.homeside');
       const fixed = sideEl && getComputedStyle(sideEl).position === 'fixed';
       const limit = fixed ? sideEl.getBoundingClientRect().top : window.innerHeight;
       /* The third laptop sign sits on the underside. Leave room for it and its shadow so it stays on the first screen.
@@ -3198,138 +3199,217 @@
     Snd.stop();
     toast('Unit ' + n + ' is coming soon.');
   }
+  function paintTrailScene(img, done) {
+    const paint = () => {
+      const w = img.naturalWidth, ht = img.naturalHeight;
+      if (!w || !ht || img.dataset.painted) { if (done) done(); return; }
+      img.dataset.painted = '1';
+      const scale = Math.min(1, 420 / w);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * scale));
+      c.height = Math.max(1, Math.round(ht * scale));
+      const g = c.getContext('2d', { willReadFrequently: true });
+      if (!g) { if (done) done(); return; }
+      g.drawImage(img, 0, 0, c.width, c.height);
+      const frame = g.getImageData(0, 0, c.width, c.height);
+      const p = frame.data;
+      const W = c.width, H = c.height;
+      const N = W * H;
+      const cream = (i) => {
+        const r = p[i], gg = p[i + 1], b = p[i + 2], a = p[i + 3];
+        if (a < 16) return true;
+        const light = r > 214 && gg > 206 && b > 186;
+        const pale = r > 196 && gg > 188 && b > 170 && (r - b) < 70 && Math.abs(r - gg) < 36;
+        return light || pale;
+      };
+      const seen = new Uint8Array(N);
+      const qx = new Int16Array(N);
+      const qy = new Int16Array(N);
+      let qs = 0, qe = 0;
+      const seed = (x, y) => {
+        const k = y * W + x;
+        if (seen[k] || !cream(k * 4)) return;
+        seen[k] = 1;
+        qx[qe] = x; qy[qe] = y; qe++;
+      };
+      for (let x = 0; x < W; x++) { seed(x, 0); seed(x, H - 1); }
+      for (let y = 0; y < H; y++) { seed(0, y); seed(W - 1, y); }
+      while (qs < qe) {
+        const x = qx[qs], y = qy[qs]; qs++;
+        p[(y * W + x) * 4 + 3] = 0;
+        if (x > 0) seed(x - 1, y);
+        if (x + 1 < W) seed(x + 1, y);
+        if (y > 0) seed(x, y - 1);
+        if (y + 1 < H) seed(x, y + 1);
+      }
+      g.putImageData(frame, 0, 0);
+      img.src = c.toDataURL('image/png');
+      if (done) done();
+    };
+    if (img.complete && img.naturalWidth) paint();
+    else img.addEventListener('load', paint, { once: true });
+  }
+  function progressHereUnit() {
+    const go = continueTarget().href || '';
+    if (go.indexOf('#/foundation') === 0) return 0;
+    const unit = /^#\/u(\d+)/.exec(go);
+    if (unit) return Number(unit[1]);
+    if (/^#\/(island3|nk|u4)/.test(go)) return 4;
+    if (go.indexOf('#/placement') === 0) return 0;
+    return trailPlace().here;
+  }
+  function progressUnitDone(n, place) {
+    if (place.finished[n]) return true;
+    if (n >= 1 && n <= 3 && IR.u123Lessons) {
+      const mine = IR.u123Lessons.filter((L) => L.unit === n);
+      return mine.length > 0 && mine.every((L) => IR.isDone(L.key + '_check'));
+    }
+    if (n >= 7 && n <= 9 && IR.u789Lessons) {
+      const mine = IR.u789Lessons.filter((L) => L.unit === n);
+      return mine.length > 0 && mine.every((L) => IR.isDone(L.key + '_check'));
+    }
+    if (n >= 10 && n <= 22) {
+      const pack = (IR.u1012Lessons || []).filter((L) => L.unit === n);
+      const trail = IR.gemTrail && IR.gemTrail.lessonsIn ? IR.gemTrail.lessonsIn(n) : [];
+      const mine = pack.length ? pack : trail;
+      if (mine.length) return mine.every((L) => IR.isDone(L.key + '_check'));
+    }
+    return false;
+  }
   function islandTrailPage() {
     IR.newScreen();
     const place = trailPlace();
-    const here = place.here;
-    let pointer = 'mouse';
-    const art = h('img', { class: 'trailmap-art', src: TRAIL_MAP.src, alt: '', width: TRAIL_MAP.width, height: TRAIL_MAP.height });
-    const frame = h('div', { class: 'trailmap', style: 'aspect-ratio:' + TRAIL_MAP.width + ' / ' + TRAIL_MAP.height }, art);
-    art.addEventListener('error', () => { frame.classList.add('is-missing'); art.remove(); });
-    const closeTips = () => { document.querySelectorAll('.trailpinwrap.tipopen').forEach((el) => el.classList.remove('tipopen')); };
-    const touchNow = () => pointer === 'touch' || (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
-    const pin = (mark) => {
-      const style = 'left:' + mark.x + '%;top:' + mark.y + '%';
-      const tipId = 'trailtip-' + (mark.kind === 'unit' ? mark.n : mark.kind + (mark.n || ''));
-      let title = 'Golden Bell';
-      let lines = [h('span', { class: 'tipmeta' }, 'The end of the path. Coming soon.')];
-      let open = () => { Snd.stop(); toast('Golden Bell is coming soon.'); };
-      let pinClass = 'trailpin finale';
-      let bits = [h('span', { class: 'pinstar', 'aria-hidden': 'true' }, icon('star'))];
-      let label = 'Golden Bell. The end of the path. Coming soon.';
-      let pinStyle = '';
-      if (mark.kind === 'unit') {
-        const meta = UNIT_META[mark.n];
-        const status = unitStatus(mark.n, place);
-        const hex = UNIT_BELL[mark.n] === 'rainbow' ? '' : BELL_HEX[UNIT_BELL[mark.n]];
-        title = 'Unit ' + mark.n;
-        const soon = status === 'Coming soon';
-        lines = [h('span', { class: 'tipskill' }, UNIT_NAMES[mark.n]), h('span', { class: 'tipsounds' }, meta[0]), h('span', { class: 'tipmeta' }, meta[1] + (meta[1] === 1 ? ' lesson' : ' lessons') + ' \u00b7 ' + status), soon ? h('span', { class: 'lockpill' }, 'Coming soon') : null];
-        open = () => openTrailBell(mark.n);
-        pinClass = 'trailpin' + (mark.n === here ? ' here' : '') + (place.finished[mark.n] ? ' done' : '') + (soon ? ' is-soon' : '') + (UNIT_BELL[mark.n] === 'rainbow' ? ' rainbow' : '');
-        bits = [h('span', { class: 'pinnum' + (mark.n > 9 ? ' pinnum2' : '') }, String(mark.n)), place.finished[mark.n] ? h('span', { class: 'pindone', 'aria-hidden': 'true' }, icon('check')) : null];
-        label = 'Unit ' + mark.n + '. ' + UNIT_NAMES[mark.n] + '. ' + status + '.';
-        if (hex) pinStyle = 'background:' + hex + ';color:' + bellInk(hex);
-      }
-      const go = h('button', { class: 'tipgo', type: 'button' }, 'Open');
-      const tip = h('div', { class: 'trailtip' + (mark.y < 18 ? ' below' : ''), id: tipId, role: 'tooltip' }, h('b', null, title), ...lines, go);
-      const btn = h('button', { class: pinClass, type: 'button', style: pinStyle, 'aria-label': label, 'aria-describedby': tipId }, ...bits);
-      go.addEventListener('click', (e) => { e.stopPropagation(); open(); });
-      btn.addEventListener('click', () => {
-        if (touchNow() && !wrap.classList.contains('tipopen')) { closeTips(); wrap.classList.add('tipopen'); return; }
-        open();
+    const hereUnit = progressHereUnit();
+    const TILES = [null,
+      ['Short Vowels & Floss', 'a e i o u \u00b7 ff ll ss', 4, ['gong']], ['Blends', 'bl \u00b7 st \u00b7 tr \u00b7 -nd \u00b7 -mp', 4, ['red']],
+      ['Digraphs', 'sh \u00b7 ch \u00b7 th \u00b7 wh \u00b7 ck', 2, ['coral']], ['Glued Sounds', 'ng \u00b7 nk', 3, ['orange']],
+      ['Silent e', 'a_e \u00b7 i_e \u00b7 o_e \u00b7 u_e', 2, ['yellow']], ['Endings', '-s \u00b7 -es \u00b7 -ed \u00b7 -ing', 3, ['green']],
+      ['Syllables', 'closed \u00b7 open', 3, ['lblue']], ['Tricky Sounds', 'tch \u00b7 dge \u00b7 -ild \u00b7 -old', 3, ['dblue']],
+      ['Bossy R', 'ar \u00b7 or \u00b7 er \u00b7 ir \u00b7 ur', 4, ['purple']], ['More Bossy R', 'air \u00b7 are \u00b7 ear', 2, ['pink']],
+      ['Long A & E Teams', 'ai \u00b7 ay \u00b7 ee \u00b7 ea \u00b7 ey', 2, ['silver']], ['Long O & I Teams', 'oa \u00b7 ow \u00b7 oe \u00b7 ie \u00b7 igh', 3, ['red', 'red']],
+      ['The oo Sounds', 'oo \u00b7 u \u00b7 ew \u00b7 ui \u00b7 ue', 3, ['teal', 'teal']], ['The au Sounds', 'au \u00b7 aw \u00b7 augh \u00b7 ea', 2, ['orange', 'orange']],
+      ['Sliding Vowels', 'oi \u00b7 oy \u00b7 ou \u00b7 ow', 3, ['yellow', 'yellow']], ['Tricky Teams', 'ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3, ['green', 'green']],
+      ['Soft c and g', 'soft c \u00b7 soft g', 2, ['lblue', 'lblue']], ['Silent Letters', 'kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2, ['dblue', 'dblue']],
+      ['Suffixes', '-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2, ['purple', 'purple']], ['Suffix Spelling Rules', 'double \u00b7 drop e \u00b7 y to i', 3, ['pink', 'pink']],
+      ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 3, ['gold', 'gold', 'gold']]];
+    const GEMN = ['ruby', 'fireopal', 'amber', 'topaz', 'emerald', 'aquamarine', 'sapphire', 'amethyst', 'rosequartz', 'gold'];
+    const coilSide = (n) => (n % 2 === 1 ? 'r' : 'l');
+    const skyStop = (opts) => {
+      const gem = opts.done && opts.n
+        ? h('img', { class: 'skygem', src: 'img/gem_' + String(((opts.n - 1) % 10) + 1).padStart(2, '0') + '_' + GEMN[(opts.n - 1) % 10] + '.webp', alt: '' })
+        : null;
+      const chip = opts.here ? h('span', { class: 'herechip' }, 'You are here')
+        : opts.done ? h('span', { class: 'herechip donechip' }, 'Done')
+        : opts.soon ? h('span', { class: 'herechip soonchip' }, 'Coming soon')
+        : null;
+      const b = h('button', {
+        class: 'tcard skystop sky-' + opts.side + (opts.here ? ' is-here t-current' : '') + (opts.soon ? ' is-soon' : '') + (opts.done ? ' is-done' : ''),
+        type: 'button',
+        'data-id': opts.id,
+        'data-kind': 'island',
+        'data-n': opts.n,
+        title: opts.title,
+        'aria-label': opts.label
+      },
+        h('span', { class: 'skybody' },
+          h('img', { class: 'skyisland', src: opts.img, alt: '', loading: opts.lazy ? 'lazy' : 'eager' }),
+          chip),
+        h('span', { class: 'skylbl' },
+          h('span', { class: 'thead' },
+            opts.dots && opts.dots.length ? h('span', { class: 'tdots', 'aria-hidden': 'true' }, ...opts.dots.map((c) => h('i', { class: 'tdot td-' + c }))) : null,
+            h('b', { class: 'tnum' }, opts.kicker),
+            opts.soon ? h('span', { class: 'skylock', 'aria-hidden': 'true' }, icon('lock')) : null),
+          h('span', { class: 'tname' }, opts.name),
+          opts.sounds ? h('span', { class: 'tsnd' }, opts.sounds) : null,
+          opts.count ? h('span', { class: 'tcount' }, opts.count) : null),
+        gem);
+      b.addEventListener('click', opts.onclick);
+      return b;
+    };
+    const unitStop = (n) => {
+      const t = TILES[n];
+      const hop = builtUnitHref(n);
+      const built = (n === 4 && !!(D.islands || {}).i3) || (n === 5 && !!IR.u5Route) || (n === 6 && !!IR.u6Route) || (n <= 3 && !!IR.u123Route) || (n >= 7 && n <= 9 && !!IR.u789Route) || !!hop;
+      const done = progressUnitDone(n, place);
+      const st = !built ? 'soon' : n === hereUnit ? 'here' : (done ? 'done' : 'open');
+      const note = st === 'here' ? 'You are here' : st === 'done' ? 'Done' : st === 'open' ? 'Open' : 'Coming soon';
+      return skyStop({
+        id: 'u' + n,
+        n: n,
+        side: coilSide(n),
+        here: st === 'here',
+        soon: st === 'soon',
+        done: st === 'done',
+        img: 'img/sky/stops/u' + String(n).padStart(2, '0') + '.webp',
+        lazy: n > 8,
+        kicker: 'Unit ' + n,
+        name: t[0],
+        sounds: t[1],
+        count: t[2] + (t[2] === 1 ? ' lesson' : ' lessons'),
+        dots: t[3],
+        title: 'Unit ' + n + ': ' + t[0],
+        label: 'Unit ' + n + ': ' + t[0] + ', ' + t[1].replace(/\u00b7/g, ',') + ', ' + t[2] + (t[2] === 1 ? ' lesson. ' : ' lessons. ') + note + (built ? '. Opens Unit ' + n + '.' : '.') + (st === 'here' ? ' Zip and Frill are here.' : ''),
+        onclick: () => openTrailBell(n)
       });
-      const isHere = mark.kind === 'unit' && mark.n === here;
-      const hereSide = mark.x > 58 ? ' left' : '';
-      const hereTag = isHere ? h('span', { class: 'heretag' + hereSide, 'aria-hidden': 'true' }, 'You are here') : null;
-      const wrap = h('div', { class: 'trailpinwrap' + (isHere ? ' here' : ''), style: style }, btn, tip, hereTag);
-      return wrap;
     };
-    const listItem = (mark) => {
-      if (mark.kind === 'finale') return h('li', null, h('button', { type: 'button', onclick: () => { Snd.stop(); toast('Golden Bell is coming soon.'); } }, 'Golden Bell'));
-      const name = UNIT_NAMES[mark.n];
-      const status = unitStatus(mark.n, place);
-      const label = 'Unit ' + mark.n + '. ' + name + '. ' + status + '.';
-      return h('li', null, h('button', { type: 'button', class: mark.n === here ? 'here' : '', 'aria-label': label, onclick: () => openTrailBell(mark.n) }, h('b', null, 'Unit ' + mark.n), h('span', null, name), place.finished[mark.n] ? h('span', { class: 'pindone', 'aria-hidden': 'true' }, icon('check')) : null));
+    const foundations = skyStop({
+      id: 'foundations',
+      n: 0,
+      side: coilSide(0),
+      here: hereUnit === 0,
+      img: 'img/sky/stops/f.webp',
+      kicker: 'Foundations',
+      name: 'Learn the letters',
+      title: 'Foundations: Learn the letters',
+      label: 'Foundations. Learn the letters. Opens Foundation Skills.' + (hereUnit === 0 ? ' You are here. Zip and Frill are here.' : ''),
+      onclick: () => { Snd.stop(); location.hash = '#/foundation'; }
+    });
+    const cards = [foundations];
+    for (let n = 1; n <= 22; n++) cards.push(unitStop(n));
+    const NS = 'http://www.w3.org/2000/svg';
+    const pathSvg = document.createElementNS(NS, 'svg');
+    pathSvg.setAttribute('class', 'skypath');
+    pathSvg.setAttribute('aria-hidden', 'true');
+    const zipImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zipA.webp' });
+    const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zip-show/frill-glide.webp' });
+    const tuft = () => h('img', { class: 'skygrass', alt: '', src: 'img/sky/grass_tuft.webp' });
+    const zipFig = h('div', { class: 'skyfig zip is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), zipImg, tuft());
+    const frillFig = h('div', { class: 'skyfig frill is-painting' }, h('span', { class: 'skyshade', 'aria-hidden': 'true' }), frillImg, tuft());
+    const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
+    const trail = h('div', { class: 'bellpath skytrail', id: 'skymap' }, pathSvg, ...cards, walkers);
+    const doneCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22].filter((n) => progressUnitDone(n, place)).length;
+    const hereLabel = hereUnit === 0 ? 'Foundations' : ('Unit ' + hereUnit);
+    const skyfar = h('div', { class: 'skyfar', 'aria-hidden': 'true' });
+    const screen = h('div', { class: 'screen home mapscreen skyhome ledges progresstrail' },
+      skyfar,
+      h('div', { class: 'mwrap' },
+        h('div', { class: 'gtop progress-top' }, pageNav('#/home')),
+        h('h1', null, 'My Progress'),
+        IR.progressTabs ? IR.progressTabs('map') : null,
+        h('p', { class: 'trailhere' }, 'You are here: ' + hereLabel + '. Zip and Frill are on the trail.'),
+        h('p', { class: 'progress-sum' }, doneCount + (doneCount === 1 ? ' bell rung' : ' bells rung') + '. Tap an island to open it.'),
+        h('div', { class: 'bellslot' }, trail)));
+    app.append(screen);
+    standOnTrail(trail, hereUnit, zipFig, frillFig, zipImg, frillImg, paintTrailScene);
+    const slot = screen.querySelector('.bellslot');
+    const revealHere = () => {
+      const stop = stopForUnit(trail, hereUnit);
+      if (!stop || !slot) return;
+      const box = stop.getBoundingClientRect();
+      const port = (slot.scrollHeight > slot.clientHeight + 1 ? slot : screen).getBoundingClientRect();
+      if (box.top >= port.top + 8 && box.bottom <= port.bottom - 8) return;
+      scrollHomeToStop(trail, stop, { smooth: false });
     };
-    if (IR._trailPointer) document.removeEventListener('pointerdown', IR._trailPointer, true);
-    IR._trailPointer = (e) => { pointer = e.pointerType || 'mouse'; if (!e.target.closest('.trailpinwrap')) closeTips(); };
-    document.addEventListener('pointerdown', IR._trailPointer, true);
-    app.append(h('div', { class: 'screen home simplepage trailpage' }, h('div', { class: 'mwrap trailwrap' },
-      h('div', { class: 'gtop' }, pageNav('#/home')),
-      h('h1', null, 'My Progress'),
-      IR.progressTabs ? IR.progressTabs('map') : null,
-      h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...TRAIL_MAP.marks.map(pin))),
-      h('h2', null, 'Every bell'),
-      h('ol', { class: 'traillist' }, ...TRAIL_MAP.marks.map(listItem)))));
+    trail.addEventListener('ir-trail-laid', revealHere);
+    requestAnimationFrame(revealHere);
+    if (slot) {
+      const mark = () => slot.classList.toggle('is-scrolled', slot.scrollTop > 2);
+      slot.addEventListener('scroll', mark, { passive: true });
+    }
   }
   function openTrailMap() {
-    const place = trailPlace();
-    const close = () => {
-      modalRoot.innerHTML = '';
-      document.removeEventListener('keydown', onKey);
-    };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('keydown', onKey);
-    const x = h('button', { class: 'trail-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
-    x.addEventListener('click', close);
-    const art = h('img', { class: 'trailmap-art', src: TRAIL_MAP.src, alt: '', width: TRAIL_MAP.width, height: TRAIL_MAP.height });
-    const frame = h('div', { class: 'trailmap', style: 'aspect-ratio:' + TRAIL_MAP.width + ' / ' + TRAIL_MAP.height }, art);
-    art.addEventListener('error', () => { frame.classList.add('is-missing'); art.remove(); });
-    const closeTips = () => { document.querySelectorAll('.trailpinwrap.tipopen').forEach((el) => el.classList.remove('tipopen')); };
-    let pointer = 'mouse';
-    const here = place.here;
-    const touchNow = () => pointer === 'touch' || (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
-    const pin = (mark) => {
-      const style = 'left:' + mark.x + '%;top:' + mark.y + '%';
-      const tipId = 'trailtip-pop-' + (mark.kind === 'unit' ? mark.n : mark.kind + (mark.n || ''));
-      let title = 'Golden Bell';
-      let lines = [h('span', { class: 'tipmeta' }, 'The end of the path. Coming soon.')];
-      let open = () => { Snd.stop(); close(); toast('Golden Bell is coming soon.'); };
-      let pinClass = 'trailpin finale';
-      let bits = [h('span', { class: 'pinstar', 'aria-hidden': 'true' }, icon('star'))];
-      let label = 'Golden Bell. The end of the path. Coming soon.';
-      let pinStyle = '';
-      if (mark.kind === 'unit') {
-        const meta = UNIT_META[mark.n];
-        const status = unitStatus(mark.n, place);
-        const hex = UNIT_BELL[mark.n] === 'rainbow' ? '' : BELL_HEX[UNIT_BELL[mark.n]];
-        title = 'Unit ' + mark.n;
-        const soon = status === 'Coming soon';
-        lines = [h('span', { class: 'tipskill' }, UNIT_NAMES[mark.n]), h('span', { class: 'tipsounds' }, meta[0]), h('span', { class: 'tipmeta' }, meta[1] + (meta[1] === 1 ? ' lesson' : ' lessons') + ' \u00b7 ' + status), soon ? h('span', { class: 'lockpill' }, 'Coming soon') : null];
-        open = () => { close(); openTrailBell(mark.n); };
-        pinClass = 'trailpin' + (mark.n === here ? ' here' : '') + (place.finished[mark.n] ? ' done' : '') + (soon ? ' is-soon' : '') + (UNIT_BELL[mark.n] === 'rainbow' ? ' rainbow' : '');
-        bits = [h('span', { class: 'pinnum' + (mark.n > 9 ? ' pinnum2' : '') }, String(mark.n)), place.finished[mark.n] ? h('span', { class: 'pindone', 'aria-hidden': 'true' }, icon('check')) : null];
-        label = 'Unit ' + mark.n + '. ' + UNIT_NAMES[mark.n] + '. ' + status + '.';
-        if (hex) pinStyle = 'background:' + hex + ';color:' + bellInk(hex);
-      }
-      const go = h('button', { class: 'tipgo', type: 'button' }, 'Open');
-      const tip = h('div', { class: 'trailtip' + (mark.y < 18 ? ' below' : ''), id: tipId, role: 'tooltip' }, h('b', null, title), ...lines, go);
-      const btn = h('button', { class: pinClass, type: 'button', style: pinStyle, 'aria-label': label, 'aria-describedby': tipId }, ...bits);
-      const isHere = mark.kind === 'unit' && mark.n === here;
-      const wrap = h('div', { class: 'trailpinwrap' + (isHere ? ' here' : ''), style: style }, btn, tip);
-      go.addEventListener('click', (e) => { e.stopPropagation(); open(); });
-      btn.addEventListener('click', () => {
-        if (touchNow() && !wrap.classList.contains('tipopen')) { closeTips(); wrap.classList.add('tipopen'); return; }
-        open();
-      });
-      return wrap;
-    };
-    if (IR._trailPointer) document.removeEventListener('pointerdown', IR._trailPointer, true);
-    IR._trailPointer = (e) => { pointer = e.pointerType || 'mouse'; if (!e.target.closest('.trailpinwrap')) closeTips(); };
-    document.addEventListener('pointerdown', IR._trailPointer, true);
-    const pins = TRAIL_MAP.marks.map(pin);
-    const box = h('div', { class: 'modal trailpop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'My Progress' },
-      x,
-      h('h2', null, 'My Progress'),
-      h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
-      IR.progressTabs ? IR.progressTabs('map') : null,
-      h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
-    const scrim = h('div', { class: 'scrim' }, box);
-    scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
-    modalRoot.innerHTML = '';
-    modalRoot.append(scrim);
-    x.focus();
+    Snd.stop();
+    location.hash = '#/trail';
   }
   function findCatalog() {
     const skills = skillCatalog();
