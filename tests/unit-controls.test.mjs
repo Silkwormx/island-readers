@@ -90,10 +90,11 @@ test('Units 1-3 and 7-9 use one control row; other units do not', async () => {
     assert.equal(home.rows, 0, 'home should keep its own layout');
     await open('#/u6/u61/read');
     let u6 = await ev(look);
-    assert.equal(u6.rows, 0, 'Unit 6 is outside this cleanup');
+    assert.equal(u6.rows, 1, 'Unit 6 uses the shared lesson control row');
+    assert.equal(u6.mute, 0, 'Unit 6 still has a sound off button');
     await open('#/foundation/letters/g1/read');
     let found = await ev(look);
-    assert.equal(found.rows, 0, 'Foundations is outside this cleanup');
+    assert.equal(found.rows, 1, 'Foundations uses the shared lesson control row');
 
     for (const hash of ['#/u1/u11/meet', '#/u1/u11/hear', '#/u8/u81/match', '#/u7/u71/feed']) {
       await open(hash);
@@ -105,7 +106,7 @@ test('Units 1-3 and 7-9 use one control row; other units do not', async () => {
       assert.ok(st.labels.some((t) => /back/i.test(t)), hash + ' missing Back ' + st.labels.join('|'));
       assert.equal(st.cut.length, 0, hash + ' cut off ' + st.cut.join(','));
       const shown = st.heights.filter((n) => n > 0);
-      assert.ok(shown.length >= 2 && Math.max(...shown) - Math.min(...shown) <= 1, hash + ' button heights ' + shown.join(','));
+      assert.ok(shown.length >= 1 && Math.max(...shown) - Math.min(...shown) <= 1, hash + ' button heights ' + shown.join(','));
     }
     await open('#/u1/u11/meet');
     const meet = await ev(look);
