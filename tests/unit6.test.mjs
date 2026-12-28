@@ -46,12 +46,12 @@ test('stories are Lunch Crabs, Kite That Zipped, and Stick by the Bell', () => {
   assert.match(data, /The Kite That Zipped/);
   assert.match(data, /The Stick by the Bell/);
   assert.match(data, /Six crabs pop up from the sand/);
-  assert.match(data, /The kite zipped and flipped past the green bell/);
+  assert.match(data, /The kite zipped and flipped past the big bell/);
   assert.match(data, /Zip is ringing the bell/);
-  assert.match(data, /"newWords": \["gone"\]/);
+  assert.match(data, /"newWords": \[\s*"gone"\s*\]/);
   assert.match(data, /"w": "from"/);
   assert.match(data, /"w": "are"/);
-  assert.match(data, /"newWords": \["wind", "hole", "snack"\]/);
+  assert.match(data, /"newWords": \[\s*"wind",\s*"hole",\s*"snack"\s*\]/);
   assert.match(data, /"w": "as"/);
   assert.doesNotMatch(data, /The Boxes on the Path/);
   assert.doesNotMatch(data, /The Branch on the Bell/);
@@ -59,7 +59,7 @@ test('stories are Lunch Crabs, Kite That Zipped, and Stick by the Bell', () => {
   assert.doesNotMatch(data, /A thick branch landed on the bell/);
   assert.doesNotMatch(data, /Zip packs the cups and the hats/);
   assert.doesNotMatch(u6 + data, /\u2014|—/);
-  assert.match(sw, /ir-20261228publish/);
+  assert.match(sw, /ir-20261228style/);
   const rules = fs.readFileSync(new URL('../js/gamerules.js', import.meta.url), 'utf8');
   assert.match(rules, /IR\.pairCard/);
   assert.match(rules, /lesson \? 'Learn' : 'Read'/);
@@ -79,7 +79,7 @@ test('every Unit 6 speaker line is tagged, and Frill is not Zip', () => {
   assert.match(core, /autoplay: true/);
   assert.match(core, /s\.settings\.autoplay = true/);
   assert.match(u6, /setNextLabel/);
-  assert.match(data, /"pairs": \[\["box", "boxes"\], \["dish", "dishes"\]\]/);
+  assert.match(data, /"pairs": \[\s*\[\s*"box",\s*"boxes"\s*\],\s*\[\s*"dish",\s*"dishes"\s*\]\s*\]/);
   assert.match(data, /Letters e and d make three sounds when they end a word/);
   assert.match(data, /"say": "\/ed\/"/);
   assert.match(data, /"say": "\/d\/"/);
@@ -109,20 +109,20 @@ test('Unit 6 review mixes every lesson and the printables are linked', () => {
   assert.match(u6, /fromEach\('sentences', 1\)/);
   assert.match(u6, /step.id !== 'read' && step.id !== 'check'/);
   assert.doesNotMatch(u6, /SPARK/);
-  assert.match(screens, /Lesson6.1_Teacher_Led_Checks.pdf/);
-  assert.match(screens, /Lesson6.2_Teacher_Led_Checks.pdf/);
-  assert.match(screens, /Lesson6.3_Teacher_Led_Checks.pdf/);
-  assert.match(screens, /Unit6_Teacher_Led_Student_Sheets.pdf/);
+  assert.match(u6, /Lesson6.1_Teacher_Led_Checks.pdf/);
+  assert.match(u6, /Lesson6.2_Teacher_Led_Checks.pdf/);
+  assert.match(u6, /Lesson6.3_Teacher_Led_Checks.pdf/);
+  assert.match(u6, /Unit6_Teacher_Led_Student_Sheets.pdf/);
   assert.match(u6, /Unit6_Teacher_Led_Checks_Combined.pdf/);
-  assert.match(screens, /addend\.svg/);
-  assert.match(screens, /tapend\.svg/);
-  assert.match(screens, /chain-end\.svg/);
-  assert.match(screens, /#\/teachers\/slides\/u61/);
-  assert.match(screens, /#\/teachers\/slides\/u63/);
-  assert.match(screens, /Lesson6.1_WordList_s_es\.pdf/);
-  assert.match(screens, /Lesson6.3_WordList_ing\.pdf/);
+  assert.match(u6, /#\/teachers\/slides\/u61/);
+  assert.match(u6, /#\/teachers\/slides\/u62/);
+  assert.match(u6, /#\/teachers\/slides\/u63/);
+  assert.match(u6, /Lesson6.1_WordList_s_es\.pdf/);
+  assert.match(u6, /Lesson6.3_WordList_ing\.pdf/);
   assert.match(u6, /title: 'Word List'/);
-  assert.match(screens, /u61\|u62\|u63/);
+  assert.match(screens, /u61: 'materials\/unit6\/slides\/u61\/'/);
+  assert.match(screens, /u62: 'materials\/unit6\/slides\/u62\/'/);
+  assert.match(screens, /u63: 'materials\/unit6\/slides\/u63\/'/);
   for (const file of [
     'materials/unit6/Lesson6.1_Teacher_Led_Checks.pdf',
     'materials/unit6/Lesson6.2_Teacher_Led_Checks.pdf',

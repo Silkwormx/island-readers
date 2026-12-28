@@ -18,6 +18,9 @@ test('My Progress opens a one-screen banyan-bell map and Home stays the bell-art
   assert.match(progress, /progresstrail/);
   assert.match(progress, /progressmap/);
   assert.match(progress, /img\/sky\/stops\/f\.webp/);
+  assert.match(progress, /img\/zipA\.webp/);
+  assert.match(progress, /img\/frill\.webp/);
+  assert.equal(progress.includes('img/zip-show/frill-glide.webp'), false);
   assert.match(progress, /img\/sky\/stops\/u/);
   assert.match(progress, /You are here/);
   assert.match(progress, /pageNav\('#\/home'\)/);
@@ -32,7 +35,7 @@ test('My Progress opens a one-screen banyan-bell map and Home stays the bell-art
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
   }
   assert.ok(fs.existsSync(new URL('../img/sky/stops/f.webp', import.meta.url)));
-  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
+  assert.match(sw, /const CACHE = 'ir-20261228style'/);
 });
 
 test('progress map CSS keeps every island on one non-scrolling screen', () => {

@@ -15,7 +15,7 @@ const KEYS = [
 ];
 
 test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache', () => {
-  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
+  assert.match(sw, /const CACHE = 'ir-20261228style'/);
   for (const [key, title] of KEYS) {
     const src = 'audio/songs/' + key + '.mp3';
     assert.match(gt, new RegExp("src: 'audio/songs/" + key + "\\.mp3'"));
@@ -42,8 +42,9 @@ test('Unit 2 lesson songs are wired with encoded MP3s, slash sounds, and cache',
   assert.doesNotMatch(gt, /groove so grand/);
   assert.doesNotMatch(gt, /joined the crab/);
   assert.doesNotMatch(gt, /grill went sizzle/);
-  assert.match(gt.slice(gt.indexOf('u22: {'), gt.indexOf('u23: {')), /grill went hiss/);
-  assert.doesNotMatch(gt.slice(gt.indexOf('u22: {'), gt.indexOf('u23: {')), /sizzle|groove|joined/);
+  const song22 = gt.slice(gt.indexOf("u22: {\n      src: 'audio/songs/u22.mp3'"), gt.indexOf("u23: {\n      src: 'audio/songs/u23.mp3'"));
+  assert.match(song22, /grill went hiss/);
+  assert.doesNotMatch(song22, /sizzle|groove|joined/);
   assert.match(gt, /Stan can swim and Stan can spin, \(Spin!\)/);
   assert.match(gt, /Stan can skip and snap and grin, \(Snap!\)/);
   assert.match(gt, /Stan slips, skids, and lands with a plop, \(Oops!\)/);
@@ -68,7 +69,9 @@ test('Unit 2 song files are 96 kbps mono MP3s with timed lyric lines', () => {
   for (const [key] of KEYS) {
     const buf = fs.readFileSync(new URL('../audio/songs/' + key + '.mp3', import.meta.url));
     assert.ok(buf.length > 400000, key + ' size');
-    const chunk = gt.slice(gt.indexOf(key + ': {'), gt.indexOf(key === 'u24' ? 'u31: {' : 'u2' + (Number(key.slice(2)) + 1) + ': {'));
+    const start = gt.indexOf(key + ": {\n      src: 'audio/songs/" + key + ".mp3'");
+    const nextKey = key === 'u24' ? "u31: {" : 'u2' + (Number(key.slice(2)) + 1) + ": {\n      src: 'audio/songs/";
+    const chunk = gt.slice(start, gt.indexOf(nextKey, start + 1));
     const ats = [...chunk.matchAll(/at: ([0-9.]+)/g)].map((m) => Number(m[1]));
     assert.ok(ats.length >= 12, key + ' lyric count ' + ats.length);
     for (let i = 1; i < ats.length; i++) assert.ok(ats[i] > ats[i - 1], key + ' times increase ' + ats[i - 1] + ' ' + ats[i]);

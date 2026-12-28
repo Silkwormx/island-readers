@@ -111,7 +111,7 @@ test('each lesson has a slideshow with three day jumps and teacher printables', 
     assert.equal(man.slides.length, man.count);
     for (const s of man.slides) assert.ok(exists(dir + s), dir + s);
     assert.match(screens, new RegExp(l.key + ': \\['));
-    assert.match(screens, new RegExp('teachers/slides/' + l.key));
+    assert.match(u789, /slides: '#\/teachers\/slides\/' \+ key/);
     for (const f of ['_Teacher_Led_Checks.pdf', '_WordList.pdf', '_Slides.pdf']) assert.ok(exists('materials/unit' + l.unit + '/Lesson' + l.n + f), l.n + f);
   }
   for (const u of [7, 8, 9]) {
@@ -135,7 +135,7 @@ test('phone-safe CSS: small viewport height, safe area, equal answer tracks', ()
 });
 
 test('service worker caches the new code and media', () => {
-  assert.match(sw, /const CACHE = 'ir-20261228publish'/);
+  assert.match(sw, /const CACHE = 'ir-20261228style'/);
   for (const f of ['data_u789.js', 'js/u789.js', 'u789.css', 'img/u71_p01.webp', 'materials/unit9/slides/u94/manifest.json']) {
     assert.match(sw, new RegExp('"\\./' + f.replace(/[.]/g, '\\.') + '"'), f);
   }

@@ -2713,18 +2713,19 @@
       { label: 'Day 1', start: 1, end: 20 }
     ],
     u61: [
-      { label: 'Day 1', start: 1, end: 24 },
-      { label: 'Day 2', start: 25, end: 48 },
-      { label: 'Day 3', start: 49, end: 77 }
+      { label: 'Day 1', start: 1, end: 20 },
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 70 }
     ],
     u62: [
-      { label: 'Day 1', start: 1, end: 29 },
-      { label: 'Day 2', start: 30, end: 59 },
-      { label: 'Day 3', start: 60, end: 91 }
+      { label: 'Day 1', start: 1, end: 21 },
+      { label: 'Day 2', start: 22, end: 42 },
+      { label: 'Day 3', start: 43, end: 68 }
     ],
     u63: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 43 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 72 }
     ],
     u11: [
       { label: 'Day 1', start: 1, end: 14 },
@@ -2778,53 +2779,53 @@
     ],
     u71: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u72: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u73: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u81: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u82: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u83: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u91: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u92: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u93: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ],
     u94: [
       { label: 'Day 1', start: 1, end: 20 },
-      { label: 'Day 2', start: 21, end: 40 },
-      { label: 'Day 3', start: 41, end: 67 }
+      { label: 'Day 2', start: 21, end: 41 },
+      { label: 'Day 3', start: 42, end: 66 }
     ]
   };
   /* IR-75: one clean back button, top left of every slideshow, in place of Home.
@@ -3373,7 +3374,7 @@
     pathSvg.setAttribute('class', 'skypath');
     pathSvg.setAttribute('aria-hidden', 'true');
     const zipImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zipA.webp' });
-    const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/zip-show/frill-glide.webp' });
+    const frillImg = h('img', { class: 'skyfigpic', alt: '', src: 'img/frill.webp' });
     const zipFig = h('div', { class: 'skyfig zip' }, zipImg);
     const frillFig = h('div', { class: 'skyfig frill' }, frillImg);
     const walkers = h('div', { class: 'skywalk', 'aria-hidden': 'true' }, zipFig, frillFig);
