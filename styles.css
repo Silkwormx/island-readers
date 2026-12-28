@@ -2119,7 +2119,7 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
   .lessonscreen:has(.hearts) .pagenav .homebtn,.lessonscreen:has(.listenmode) .pagenav .homebtn,.lessonscreen:has(.activity.story) .pagenav .homebtn{min-height:44px}
 }
 .ir-story-auto{
-  pointer-events:auto;flex:0 0 auto;align-self:center;height:32px;min-height:32px;margin:0;padding:0 .6rem;
+  pointer-events:auto;flex:0 0 auto;align-self:center;height:44px;min-height:44px;margin:0;padding:0 .6rem;
   border:2px solid #d3c6aa;border-radius:999px;background:transparent;color:#6a6356;
   font-family:Andika,sans-serif;font-weight:700;font-size:.72rem;line-height:1;white-space:nowrap;cursor:pointer
 }
@@ -2203,10 +2203,15 @@ button.llcountbig{border:0;background:transparent;box-shadow:none;font-size:clam
 .btn.big.slideday{min-width:11rem;min-height:3.4rem;padding:.35rem 1.4rem;border-radius:1rem;border:3px solid #C95A10;background:#F28C00;color:#fff;box-shadow:0 4px 0 #B5510D;font-family:Andika,sans-serif;font-size:1.35rem;font-weight:700}
 .btn.big.slideday:focus-visible{outline:4px solid #1FA6A6;outline-offset:3px}
 @media (max-width:700px){
-  .slide-stage{padding:0 4.2rem}
-  .slide-nav{width:3.2rem;height:3.2rem;font-size:1.35rem}
+  .slide-stage{padding:0 .4rem 3.5rem}
+  .slide-nav{width:3.2rem;height:3.2rem;font-size:1.35rem;top:auto;bottom:.35rem;transform:none}
+  .slide-prev{left:.45rem}
+  .slide-next{right:.45rem}
   .slide-title{font-size:1rem}
   .slide-count{font-size:1rem;min-width:4.2rem}
+}
+@media (max-width:430px){
+  .u6step .sentence,.u123step .sentence,.u789step .sentence{font-size:1.7rem;line-height:1.28;max-width:100%}
 }
 
 /* Equal-size activity grid (Practice under Lesson + Story) */
@@ -3884,7 +3889,7 @@ html.teach .u5step .sentact .tile.word{font-size:clamp(1.7rem,4vh,2.4rem)!import
 .slidecalm .slide-controls .ir-btn .ico{width:1.15rem;height:1.15rem;flex:none}
 .slidecalm .slide-controls .ir-btn:disabled{opacity:.4}
 .tmfile.tmsmall,.teachlink.tmsmall{min-height:0;margin:.1rem .15rem .2rem;padding:.05rem;border:0;background:transparent;box-shadow:none;color:#5c5648;font-size:.85rem;font-weight:700;text-decoration:underline}
-body:has(.tmscreen) #soundfix,body:has(.u123step) #soundfix,body:has(.u789step) #soundfix,body:has(.slidecalm) #soundfix,body:has(.u11trail) #soundfix{display:none!important}
+body:has(.tmscreen) #soundfix,body:has(.u123step) #soundfix,body:has(.u789step) #soundfix,body:has(.u6step) #soundfix,body:has(.u5step) #soundfix,body:has(.u1012step) #soundfix,body:has(.nkstep) #soundfix,body:has(.llstep) #soundfix,body:has(.slidecalm) #soundfix,body:has(.u11trail) #soundfix{display:none!important}
 .u123step .nkmeet,.u789step .nkmeet{gap:.25rem}
 .u123step .nkmeet .bubble,.u789step .nkmeet .bubble{padding:.35rem .65rem}
 .u123step .nkmeet .bubble p,.u789step .nkmeet .bubble p{font-size:1.02rem;line-height:1.2;margin:.1rem 0 0}
@@ -4459,11 +4464,14 @@ html.ir-can-back .u11trail .u11t-nav .ir-back .ico{width:1rem;height:1rem}
 }
 .lessonscreen:has(.listenmode) .lesson-nav.storynav .storyback,
 .lessonscreen:has(.listenmode) .lesson-nav.storynav .ir-repeat,
-.lessonscreen:has(.listenmode) .lesson-nav.storynav .btn.next{
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .btn.next,
+.lessonscreen:has(.listenmode) .lesson-nav.storynav .ir-story-auto{
   display:inline-flex!important;
   flex:1 1 0;
   min-width:0;
   max-width:9rem;
+  min-height:44px;
+  height:44px;
   box-sizing:border-box;
 }
 .lessonscreen:has(.listenmode) .instr,
@@ -4956,6 +4964,12 @@ body:not(.teacher-mode) .gt-slideshow,
 /* Keep slideshow art and the lesson control row fully on screen. */
 .slidescreen .slide-stage{padding-bottom:.45rem;box-sizing:border-box}
 .slidescreen .slide-img{max-height:100%;max-width:100%}
+@media (max-width:700px){
+  .slidescreen .slide-stage{padding:0 .35rem 3.6rem}
+  .slidescreen .slide-nav{top:auto;bottom:.4rem;transform:none;width:3.1rem;height:3.1rem;font-size:1.3rem}
+  .slidescreen .slide-prev{left:.4rem}
+  .slidescreen .slide-next{right:.4rem}
+}
 @media (max-width:400px){
   .u6step .lesson-nav.ir-controls,
   .nkstep .lesson-nav.ir-controls,
