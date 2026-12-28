@@ -410,7 +410,8 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
 /* Unit 6.1 Stop 1 Beat 1: narration-synced -s / -es teaching animation */
 .s1-u61 .s1-sesmeet{width:min(920px,96%)}
 .s1-ses{display:flex;flex-direction:column;align-items:center;gap:.45rem;width:100%;min-height:clamp(168px,28vh,250px)}
-.s1-ses-ends,.s1-ses-teach,.s1-ses-chips,.s1-ses-bins,.s1-ses-beats,.s1-ses-wave,.s1-ses-cap{display:none}
+.s1-ses-ends,.s1-ses-teach,.s1-ses-chips,.s1-ses-bins,.s1-ses-beats,.s1-ses-wave{display:none}
+.s1-ses-cap{display:none!important}
 .s1-ses[data-stage="intro"] .s1-ses-ends{display:flex}
 .s1-ses[data-stage="base-s"] .s1-ses-teach,
 .s1-ses[data-stage="snap-s"] .s1-ses-teach,
@@ -433,21 +434,6 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
 .s1-ses[data-stage="sort-snap"] .s1-ses-bins,
 .s1-ses[data-stage="sort-beat"] .s1-ses-bins,
 .s1-ses[data-stage="done"] .s1-ses-bins{display:flex}
-.s1-ses[data-stage="base-s"] .s1-ses-cap,
-.s1-ses[data-stage="snap-s"] .s1-ses-cap,
-.s1-ses[data-stage="rocks-hold"] .s1-ses-cap,
-.s1-ses[data-stage="snap-cats"] .s1-ses-cap,
-.s1-ses[data-stage="cats-hiss"] .s1-ses-cap,
-.s1-ses[data-stage="hiss"] .s1-ses-cap,
-.s1-ses[data-stage="snap-es"] .s1-ses-cap,
-.s1-ses[data-stage="beats"] .s1-ses-cap,
-.s1-ses[data-stage="beats-pulse"] .s1-ses-cap,
-.s1-ses[data-stage="boxes-hold"] .s1-ses-cap,
-.s1-ses[data-stage="sort-show"] .s1-ses-cap,
-.s1-ses[data-stage="sort-snap"] .s1-ses-cap,
-.s1-ses[data-stage="sort-beat"] .s1-ses-cap,
-.s1-ses[data-stage="done"] .s1-ses-cap{display:block}
-.s1-ses[data-stage="hiss"] .s1-ses-cap{margin-top:.15rem}
 .s1-ses[data-stage="beats"] .s1-ses-beats,
 .s1-ses[data-stage="beats-pulse"] .s1-ses-beats,
 .s1-ses[data-stage="boxes-hold"] .s1-ses-beats,
@@ -483,7 +469,6 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
 .s1-ses-wave i:nth-child(3){animation-delay:.16s}
 .s1-ses-wave i:nth-child(4){animation-delay:.24s}
 .s1-ses-wave i:nth-child(5){animation-delay:.32s}
-.s1-ses-cap{margin:.1rem 0 0;font-size:clamp(.95rem,1.7vw,1.15rem);font-weight:700;color:#6b5847}
 .s1-ses-chips{flex-wrap:wrap;justify-content:center;gap:.45rem;max-width:100%}
 .s1-ses-chip{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(52px,8vw,74px);height:clamp(48px,8vh,68px);padding:0 .45em;font-family:"Andika",sans-serif;font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:700;color:#8a7560;background:#fff;border:3px solid #e3cfae;border-radius:16px}
 .s1-ses-chip.is-on{color:#d9661d;background:#fff1dc;border-color:#e8823a}
@@ -502,6 +487,31 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
 .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-snap"]) .s1-tiles,
 .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-beat"]) .s1-tiles,
 .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="done"]) .s1-tiles{display:none}
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort"]),
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-show"]),
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-snap"]),
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-beat"]),
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="done"]){gap:.38rem;padding:.4rem .7rem .42rem}
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort"]) .s1-why,
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-show"]) .s1-why,
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-snap"]) .s1-why,
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-beat"]) .s1-why,
+.s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="done"]) .s1-why{margin:2px auto 0;padding:5px 12px 6px}
+.s1-ses[data-stage="sort"],
+.s1-ses[data-stage="sort-show"],
+.s1-ses[data-stage="sort-snap"],
+.s1-ses[data-stage="sort-beat"],
+.s1-ses[data-stage="done"]{gap:.28rem;min-height:0}
+.s1-ses[data-stage="sort"] .s1-ses-bin,
+.s1-ses[data-stage="sort-show"] .s1-ses-bin,
+.s1-ses[data-stage="sort-snap"] .s1-ses-bin,
+.s1-ses[data-stage="sort-beat"] .s1-ses-bin,
+.s1-ses[data-stage="done"] .s1-ses-bin{gap:.22rem;padding:.28rem .4rem .32rem}
+.s1-ses[data-stage="sort"] .s1-ses-binwords,
+.s1-ses[data-stage="sort-show"] .s1-ses-binwords,
+.s1-ses[data-stage="sort-snap"] .s1-ses-binwords,
+.s1-ses[data-stage="sort-beat"] .s1-ses-binwords,
+.s1-ses[data-stage="done"] .s1-ses-binwords{min-height:1.9rem}
 .s1-ses[data-stage="sort"] .s1-ses-pic,
 .s1-ses[data-stage="sort-show"] .s1-ses-pic,
 .s1-ses[data-stage="sort-snap"] .s1-ses-pic,
@@ -529,6 +539,11 @@ body.calm .s1-screen .u11t-nav .ir-forward.s1-nextpulse{animation:none}
   .s1-ses[data-stage="sort-show"] .s1-ses-teach,
   .s1-ses[data-stage="sort-snap"] .s1-ses-teach,
   .s1-ses[data-stage="sort-beat"] .s1-ses-teach{gap:.4rem}
+  .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort"]),
+  .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-show"]),
+  .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-snap"]),
+  .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="sort-beat"]),
+  .s1-u61 .s1-sesmeet:has(.s1-ses[data-stage="done"]){gap:.28rem;padding:.32rem .4rem .34rem}
 }
 @media (prefers-reduced-motion:reduce){
   .s1-ses-end.is-now,.s1-ses-tile.is-snap,.s1-ses-chip.is-now,.s1-ses-pill,.s1-ses.is-beatpulse .s1-ses-beat,.s1-ses-wave i{animation:none!important}
