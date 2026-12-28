@@ -748,10 +748,17 @@
     meet: 'foundation/img/games/icons/bell.svg', fmeet: 'foundation/img/games/icons/bell.svg',
     hear: 'foundation/img/games/icons/hear.svg', listen: 'foundation/img/games/icons/hear.svg', where: 'foundation/img/games/icons/find.svg',
     build: 'foundation/img/games/icons/build.svg', spell: 'foundation/img/games/icons/build.svg',
-    pics: 'foundation/img/games/icons/matchword.svg', sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
+    pics: 'foundation/img/games/icons/matchword.svg', match: 'foundation/img/games/icons/matchword.svg',
+    sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
     chain: 'foundation/img/games/icons/chain.svg', fchain: 'foundation/img/games/icons/chain.svg', satchel: 'foundation/img/games/icons/catch.svg',
     ask: 'foundation/img/games/icons/storycheck.svg', fill: 'foundation/img/games/icons/read.svg', read: 'foundation/img/games/icons/read.svg',
-    yesno: 'foundation/img/games/icons/choice.svg', pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg'
+    yesno: 'foundation/img/games/icons/choice.svg', which: 'foundation/img/games/icons/choice.svg', ngnk: 'foundation/img/games/icons/choice.svg',
+    pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg',
+    bells: 'foundation/img/games/icons/bell.svg', scramble: 'foundation/img/games/icons/scramble.svg',
+    feed: 'foundation/img/games/icons/zip.svg', sentence: 'foundation/img/games/icons/bridge.svg',
+    fish: 'foundation/img/games/icons/fish.svg', check: 'foundation/img/games/icons/check.svg',
+    mage: 'foundation/img/games/icons/magic.svg', rhyme: 'foundation/img/games/icons/rhyme.svg',
+    comp: 'foundation/img/games/icons/storycheck.svg', refresh: 'foundation/img/games/icons/shortlong.svg'
   };
   function unitWord(T) { return T.unit === 0 ? 'Foundations' : ('Unit ' + T.unit); }
   function whereLabel(T, L) {
@@ -885,7 +892,10 @@
         out.push({
           title: title,
           sub: lessonBit(L),
-          pic: (u === 0 && FG_GAME_ICON[st.id]) || GAME_ICON[st.id] || thumb,
+          pic: (u === 0 && FG_GAME_ICON[st.id])
+            || (u === 6 && st.id === 'chain' ? 'foundation/img/games/icons/chain-end.svg' : '')
+            || (u === 5 && st.id === 'sort' ? 'foundation/img/games/icons/shortlong.svg' : '')
+            || GAME_ICON[st.id] || thumb,
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
@@ -1278,8 +1288,11 @@
     const stopLabel = stopInfo && IR.trailStopLabel ? IR.trailStopLabel({ unit: L.unit, lesson: lessonNum, unitName: T && T.name, lessonName: L.name }, stopInfo) : '';
     const countEl = h('p', { class: 'qcount' }, stepCount(o.count || '', stopInfo));
     /* On a trail stop, this button returns to the lesson trail so label it "Return to Trail". */
-    const onStop = !isMap && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
-    const trailLab = onStop ? 'Return to Trail' : IR.backToLabel(T);
+    const hubFrom = (IR.hubOrigin && IR.hubOrigin()) || '';
+    const fromGames = hubFrom === 'games' && !isMap && /\/trail(\/|$)/.test(location.hash || '');
+    const libStory = !isMap && !!(IR.storyLibraryMode && IR.storyLibraryMode()) && (o.view === 'book' || o.view === 'book-ask');
+    const onStop = !isMap && !fromGames && (!!stopInfo || /\/trail(\/|$)/.test(location.hash || ''));
+    const trailLab = fromGames ? 'Back to Word Games' : (onStop ? 'Return to Trail' : IR.backToLabel(T));
     const unitBtn = h('button', {
       class: 'u11t-unit' + (onStop ? ' is-trail-return' : ''), type: 'button',
       'aria-label': trailLab
@@ -1294,7 +1307,10 @@
       clearTimeout(timer);
       location.hash = dest;
     }
-    unitBtn.addEventListener('click', () => go(isMap ? '#/u' + T.unit : base(L)));
+    unitBtn.addEventListener('click', () => {
+      if (fromGames && IR.hubHome) { go(IR.hubHome('games')); return; }
+      go(isMap ? '#/u' + T.unit : base(L));
+    });
     back.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doBack(); });
     forward.addEventListener('click', () => { Snd.stop(); clearTimeout(timer); doNext(); });
     repeat.addEventListener('click', () => {
@@ -1303,9 +1319,12 @@
       Snd.stop(); if (Snd.hideFallback) Snd.hideFallback(); Snd.unlocked = true; Snd.manual = true;
       Promise.resolve(replay()).then(() => { Snd.manual = false; }, () => { Snd.manual = false; });
     });
-    const stopUnder = (!isMap && stopInfo) ? h('span', { class: 'gt-stopunder', 'aria-hidden': 'true' }, 'Stop ' + stopInfo.n + ' of ' + stopInfo.total) : null;
+    const stopUnder = (!isMap && stopInfo && !fromGames) ? h('span', { class: 'gt-stopunder', 'aria-hidden': 'true' }, 'Stop ' + stopInfo.n + ' of ' + stopInfo.total) : null;
     const barRow = isMap ? null : h('div', { class: 'u11t-barrow' }, stopUnder ? h('div', { class: 'gt-returnstack' }, unitBtn, stopUnder) : unitBtn);
-    const bar = h('div', { class: 'u11t-bar is-unit' }, barRow, stopInfo ? stopMark(stopInfo, stopLabel) : null);
+    const lessonMark = (libStory || fromGames) && IR.storyLessonMark
+      ? IR.storyLessonMark({ unit: L.unit, lesson: lessonNum, lessonName: L.unit === 0 ? (L.name || '') : (L.name || '') })
+      : null;
+    const bar = h('div', { class: 'u11t-bar is-unit' }, barRow, (!fromGames && stopInfo) ? stopMark(stopInfo, stopLabel) : lessonMark);
     const titleEl = h('h2', { class: 'acttitle' });
     if (Array.isArray(o.title)) titleEl.append.apply(titleEl, o.title);
     else titleEl.append(o.title || '');
@@ -1795,6 +1814,7 @@
   }
 
   function map(app, L) {
+    if (IR.setHubOrigin) IR.setHubOrigin('');
     let T = themeOf(L);
     const gems = gemsOf(L);
     const here = hereOf(L);
@@ -4870,7 +4890,8 @@
   function songPlayer(app, key) {
     const L = lessonOf(key);
     if (!L) return false;
-    const leave = () => { Snd.stop(); clearTimeout(timer); location.hash = '#/songs'; };
+    const fromSongsHub = IR.hubOrigin && IR.hubOrigin() === 'songs';
+    const leave = () => { Snd.stop(); clearTimeout(timer); location.hash = fromSongsHub && IR.hubHome ? IR.hubHome('songs') : '#/songs'; };
     const ctx = { app: app, L: L, si: 0, next: leave, prev: leave };
     if (ext(L)) { if (!IR.u11Trail || !IR.u11Trail.song) return false; IR.u11Trail.song(ctx); } else PLAY.song(ctx);
     const old = app.querySelector('.u11t-unit');
@@ -4881,6 +4902,16 @@
       old.replaceWith(btn);
       btn.addEventListener('click', leave);
     }
+    const songScreen = app.querySelector('.screen');
+    if (songScreen && IR.storyLessonMark && !songScreen.querySelector('.gt-stopmark')) {
+      const bar = songScreen.querySelector('.u11t-bar');
+      const lessonNum = L.n != null && IR.kidLesson ? IR.kidLesson(L.n) : '';
+      if (bar) bar.append(IR.storyLessonMark({ unit: L.unit, lesson: lessonNum, lessonName: L.name || '' }));
+    }
+    const songUnder = songScreen && songScreen.querySelector('.gt-stopunder');
+    if (fromSongsHub && songUnder) songUnder.remove();
+    const songDots = songScreen && songScreen.querySelector('.gt-stopdots');
+    if (fromSongsHub && songDots) songDots.remove();
     /* On its own page the song has no next stop: Back to Songs is the way out. */
     const fwd = app.querySelector('.ir-forward');
     if (fwd) fwd.style.display = 'none';

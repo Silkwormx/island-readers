@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FFF1E2"/>
+  <rect x="8" y="14" width="48" height="30" rx="5" fill="#fff" stroke="#C4A574" stroke-width="2"/>
+  <text x="32" y="35" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="16" font-weight="700" fill="none" stroke="#C95A10" stroke-width="1.5" stroke-dasharray="2.6 2.2">the</text>
+  <path d="M36 42 l14 12" stroke="#F28C00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 52 l4 4 -3 2 -4-4z" fill="#C95A10"/>
+  <circle cx="35" cy="41" r="2.6" fill="#F4B63F"/>
+</svg>

@@ -40,6 +40,7 @@
   font-family:Andika,sans-serif;text-align:center;text-decoration:none}
 .unitside-body .sidecard-pic{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:.4rem;background:#F6EBD2}
 .unitside-body .sidecard-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.unitside-body .sidecard-pic img[src$=".svg"]{object-fit:contain;background:#FFF1E2;padding:.2rem;box-sizing:border-box}
 .unitside-body .sidecard-name{font:700 .78rem/1.15 Andika,sans-serif}
 .unitside-body .sidecard-sub{font:700 .68rem/1.15 Andika,sans-serif;color:#C45C00}
 .unitside-body .sbnest-all{display:block;margin:.45rem auto 0;width:max-content;max-width:100%;font:700 .82rem/1.2 Andika,sans-serif;color:#1F6F78}

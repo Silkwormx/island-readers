@@ -61,11 +61,16 @@ test('Unit 6.1 Stop 1 teaching text, pictures, and examples stay aligned', () =>
   assert.match(cfg, /whyByTeam: \{ s: "Most words add s\.", es: "Hissing ends add es\." \}/);
   assert.match(cfg, /whySlots: false/);
   assert.match(cfg, /After s, x, sh, ch, or z, add es so you can hear the extra beat, like boxes/);
-  assert.match(cfg, /b1SwitchClip: 2, b1SwitchAt: 1\.55, b1SwitchLive: 1/);
+  assert.match(cfg, /b1Anim: 'ses'/);
+  assert.match(cfg, /stage: 'snap-s'/);
+  assert.match(cfg, /stage: 'hiss', hiss: 'z'/);
+  assert.match(cfg, /stage: 'snap-es'/);
+  assert.match(cfg, /word: 'wishes'/);
   assert.match(cfg, /\{ team: 's', where: 'Add -s', pic: 'img\/u6pics\/rocks\.webp'/);
   assert.match(cfg, /\{ team: 'es', where: 'Add -es', pic: 'img\/u6pics\/boxes\.webp'/);
-  assert.match(read('js/stop1_direct.js'), /b1SwitchAt/);
+  assert.match(read('js/stop1_direct.js'), /b1Cues/);
   assert.match(read('js/stop1_direct.js'), /playBeat1/);
+  assert.match(read('js/stop1_direct.js'), /audio\.currentTime|onTime/);
   for (const f of [
     'img/u6pics/rocks.webp', 'img/u6pics/boxes.webp',
     'audio/stop1/b1_u61_a.mp3', 'audio/stop1/b1_u61_b.mp3', 'audio/stop1/b1_u61_c.mp3',
