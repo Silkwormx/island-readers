@@ -1928,11 +1928,11 @@
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
-    const token = Snd.id;
+    const gen = Snd.cancelGen || 0;
     whenDone(said, SAID_CAP).then(() => {
       if (moved || !view.scr.ok()) return;
-      /* Back or Repeat stops the clip and bumps Snd.id. Do not let that old round advance again. */
-      if (Snd.id !== token) return;
+      /* Back or Repeat cancels the clip. A sentence that plays several clips must still advance. */
+      if ((Snd.cancelGen || 0) !== gen) return;
       view.auto(Math.max(AFTER_SAID, AFTER_RIGHT - (Date.now() - t0)), go);
     });
     return go;
@@ -3024,7 +3024,7 @@
         try { audio.pause(); } catch (e) { /* */ }
         syncPlayBtn();
       }
-      Snd.stop = function () { haltSong(); return origStop(); };
+      Snd.stop = function (internal) { haltSong(); return origStop(internal); };
       function unhook() {
         if (!hooked) return;
         hooked = false;

@@ -375,8 +375,9 @@
       ['pointerdown', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, unlock, true));
       return a;
     },
-    stop() {
+    stop(internal) {
       this.id++; this.playing = false;
+      if (!internal) this.cancelGen = (this.cancelGen || 0) + 1;
       /* A stopped clip must settle its play() promise. Leaving it hanging froze auto-advance until a long cap. */
       if (this._finPlay) { const fin = this._finPlay; this._finPlay = null; try { fin(false); } catch (e) { /* */ } }
       try { if (window.IR && IR.Hl) IR.Hl.stop(); } catch (e) { /* */ }
@@ -401,7 +402,7 @@
         return this._playWait || Promise.resolve(true);
       }
       const a = this.init();
-      if (!opts.keep) this.stop();
+      if (!opts.keep) this.stop(true);
       this._playSrc = src;
       this._playAt = Date.now();
       const id = this.id; this.log.push(src); this.last = () => this.play(src, opts);
