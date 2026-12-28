@@ -18,6 +18,19 @@
       unit: 1, focus: 'Short a', sound: SHORT_A,
       tiles: [{ t: 'a', label: 'a' }],
       keyPic: 'img/stop1/apple.webp', keyWord: 'apple', keyAudio: 'audio/w_apple.mp3',
+      b1Anim: 'sync',
+      b1Examples: [
+        { word: 'apple', pic: 'img/stop1/apple.webp', audio: 'audio/w_apple.mp3', team: 'a', pre: '', post: 'pple', beats: ['a', 'pp', 'le'], g: 0 },
+        { word: 'ant', pic: 'img/stop1/ant.webp', audio: 'audio/fw_ant.mp3', team: 'a', pre: '', post: 'nt', beats: ['a', 'n', 't'], g: 0 },
+        { word: 'cat', pic: 'img/u1pics/cat.webp', audio: 'audio/w_cat.mp3', team: 'a', pre: 'c', post: 't', beats: ['c', 'a', 't'], g: 1 },
+        { word: 'map', pic: 'img/u1pics/map.webp', audio: 'audio/w_map.mp3', team: 'a', pre: 'm', post: 'p', beats: ['m', 'a', 'p'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.28, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.38, stage: 'example', ex: 0 }
+      ],
       /* Living Letters: each sound team, its letters, and the live sample word it hops into. */
       live: [
         { team: 'a', letters: ['a'], pre: '', post: 'pple', word: 'apple', pic: 'img/stop1/apple.webp', audio: 'audio/w_apple.mp3' }
@@ -500,6 +513,281 @@
         guides.append(mid);
         body.append(guides);
         liveStart = () => { resetSes(); };
+      } else if (n === 0 && C.b1Anim === 'sync') {
+        replayList = C.b1; caption = C.b1cap;
+        const mid = h('div', { class: 's1-meet s1-live s1-syncmeet' });
+        const replay = h('button', { class: 's1-replay', type: 'button', 'aria-label': 'Watch and hear the sound again', html: speakerIcon });
+        const board = h('div', { class: 's1-sync', 'data-stage': 'intro', 'aria-live': 'off' });
+        const teams = h('div', { class: 's1-sync-teams' });
+        (C.live || []).forEach((LV) => {
+          teams.append(h('span', { class: 's1-sync-team', 'data-team': LV.team }, h('span', { class: 's1-glyph' }, LV.team)));
+        });
+        const picWrap = h('div', { class: 's1-sync-pic' });
+        const picImg = h('img', { alt: '', draggable: 'false' });
+        picWrap.append(picImg);
+        const wordBtn = h('button', { class: 's1-sync-word', type: 'button', 'aria-label': 'Hear the example word' });
+        const beats = h('div', { class: 's1-sync-beats', 'aria-hidden': 'true' });
+        const teach = h('div', { class: 's1-sync-teach' }, picWrap, h('div', { class: 's1-sync-wordcol' }, wordBtn, beats));
+        const compare = h('div', { class: 's1-sync-compare' });
+        const bins = h('div', { class: 's1-sync-bins' });
+        const chips = h('div', { class: 's1-sync-chips', role: 'group', 'aria-label': 'Example words' });
+        board.append(teams, teach, compare, bins, chips);
+        let whyBox = null;
+        let syncGen = 0;
+        let shownEx = {};
+        let currentEx = null;
+        const tiles = h('div', { class: 's1-tiles', role: 'group', 'aria-label': 'Sound tiles' });
+        const examples = C.b1Examples || [];
+        const binDefs = C.b1Bins || [];
+
+        function beatGroups(ex) {
+          if (ex && ex.beats && ex.beats.length) return ex.beats;
+          const groups = [];
+          String((ex && ex.pre) || '').split('').forEach((ch) => { if (ch) groups.push(ch); });
+          const team = String((ex && ex.team) || '');
+          if (team) {
+            if (ex && ex.blend) team.split('').forEach((ch) => groups.push(ch));
+            else groups.push(team);
+          }
+          String((ex && ex.post) || '').split('').forEach((ch) => { if (ch) groups.push(ch); });
+          return groups.length ? groups : [String((ex && ex.word) || '')];
+        }
+        function setWhy(team) {
+          if (!whyBox) return;
+          fillWhy(whyBox, C, team ? { team: team } : (C.live && C.live[0]));
+        }
+        function lightTeam(team) {
+          teams.querySelectorAll('.s1-sync-team').forEach((el) => {
+            el.classList.toggle('is-on', !!team && el.dataset.team === team);
+            el.classList.toggle('is-now', !!team && el.dataset.team === team);
+          });
+          tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', !!team && t.dataset.tile === team));
+        }
+        function renderExample(ex) {
+          currentEx = ex || null;
+          wordBtn.innerHTML = '';
+          beats.innerHTML = '';
+          if (!ex) {
+            picImg.removeAttribute('src'); picImg.alt = ''; picImg.hidden = true;
+            wordBtn.hidden = true;
+            return;
+          }
+          if (ex.pic) { picImg.src = ex.pic; picImg.alt = ex.word; picImg.hidden = false; }
+          else { picImg.removeAttribute('src'); picImg.alt = ''; picImg.hidden = true; }
+          wordBtn.hidden = false;
+          wordBtn.setAttribute('aria-label', 'Hear ' + ex.word);
+          beats.hidden = true;
+          beatGroups(ex).forEach((g) => {
+            const part = String(g).toLowerCase();
+            const team = String(ex.team || '').toLowerCase();
+            const vce = /^([aeiou])_e$/.exec(team);
+            const teamish = part === team
+              || (ex.blend && team.indexOf(part) >= 0)
+              || (vce && (part === vce[1] || part === 'e'));
+            wordBtn.append(h('span', { class: 's1-sync-col' },
+              h('span', { class: 's1-sync-part' + (teamish ? ' is-team' : '') }, g),
+              h('span', { class: 's1-sync-beatcol', 'aria-hidden': 'true' }, h('i', { class: 's1-sync-beat' }))));
+          });
+        }
+        function addChip(ex) {
+          if (!ex || chips.querySelector('[data-word="' + ex.word + '"]')) return;
+          const chip = h('button', { class: 's1-sync-chip', type: 'button', 'data-word': ex.word, 'aria-label': 'Hear ' + ex.word },
+            ex.pic ? h('img', { src: ex.pic, alt: '', draggable: 'false' }) : null,
+            h('span', null, ex.word));
+          chip.addEventListener('click', () => { Snd.stop(); Snd.play(ex.audio); });
+          chips.append(chip);
+        }
+        function markChip(word) {
+          chips.querySelectorAll('.s1-sync-chip').forEach((el) => el.classList.toggle('is-now', el.dataset.word === word));
+        }
+        function clearBins() {
+          bins.innerHTML = '';
+          binDefs.forEach((b) => {
+            bins.append(h('div', { class: 's1-sync-bin', 'data-bin': String(b.g) },
+              h('div', { class: 's1-sync-binhead' },
+                h('span', { class: 's1-sync-binteam' }, b.team),
+                h('span', { class: 's1-sync-binwhere' }, b.where)),
+              h('div', { class: 's1-sync-binwords' })));
+          });
+        }
+        function addBinWord(ex) {
+          const bin = bins.querySelector('.s1-sync-bin[data-bin="' + ex.g + '"] .s1-sync-binwords');
+          if (!bin || bin.querySelector('[data-word="' + ex.word + '"]')) return;
+          const pill = h('button', { class: 's1-sync-pill', type: 'button', 'data-word': ex.word, 'aria-label': 'Hear ' + ex.word }, ex.word);
+          pill.addEventListener('click', () => { Snd.stop(); Snd.play(ex.audio); });
+          bin.append(pill);
+        }
+        function fillCompare() {
+          compare.innerHTML = '';
+          const picks = [];
+          binDefs.forEach((b) => {
+            const hit = examples.find((ex) => ex.g === b.g);
+            if (hit) picks.push(hit);
+          });
+          picks.slice(0, 2).forEach((ex) => {
+            const bin = binDefs.find((b) => b.g === ex.g);
+            const card = h('button', { class: 's1-sync-side', type: 'button', 'data-word': ex.word, 'aria-label': 'Hear ' + ex.word },
+              ex.pic ? h('img', { src: ex.pic, alt: ex.word, draggable: 'false' }) : null,
+              h('span', { class: 's1-sync-sideword' }, ex.word),
+              h('span', { class: 's1-sync-sideteam' }, (bin && bin.team) || ex.team));
+            card.addEventListener('click', () => { Snd.stop(); Snd.play(ex.audio); });
+            compare.append(card);
+          });
+        }
+        function resetSync() {
+          syncGen += 1;
+          shownEx = {};
+          currentEx = null;
+          chips.innerHTML = '';
+          compare.innerHTML = '';
+          clearBins();
+          lightTeam('');
+          applyCue({ stage: 'intro' });
+        }
+        function applyCue(cue) {
+          if (!cue || !board.isConnected) return;
+          const stage = cue.stage || 'intro';
+          board.setAttribute('data-stage', stage);
+          if (stage === 'intro') {
+            renderExample(null);
+            lightTeam(cue.team || '');
+            setWhy(cue.team || (C.live[0] && C.live[0].team));
+          } else if (stage === 'team' || stage === 'sound') {
+            const LV = C.live[cue.live || 0] || C.live[0];
+            lightTeam(LV && LV.team);
+            setWhy(LV && LV.team);
+            if (stage === 'sound') board.classList.add('is-soundpulse');
+            else board.classList.remove('is-soundpulse');
+          } else if (stage === 'example') {
+            const ex = examples[cue.ex || 0];
+            if (ex) {
+              shownEx[ex.word] = 1;
+              renderExample(ex);
+              addChip(ex);
+              markChip(ex.word);
+              lightTeam(ex.team);
+              setWhy(ex.team);
+            }
+            board.classList.remove('is-soundpulse');
+          } else if (stage === 'compare') {
+            fillCompare();
+            setWhy((C.live[0] && C.live[0].team) || '');
+            board.classList.remove('is-soundpulse');
+          } else if (stage === 'sort' || stage === 'done') {
+            board.classList.remove('is-soundpulse');
+          }
+          if (stage !== 'sound') board.classList.remove('is-soundpulse');
+        }
+        function applyClipCues(clip, t) {
+          (C.b1Cues || []).forEach((cue) => {
+            if (cue.clip === clip && t + 0.001 >= cue.at) applyCue(cue);
+          });
+        }
+        async function runAfterNarration(gen) {
+          const leftover = examples.filter((ex) => !shownEx[ex.word]);
+          if (binDefs.length) {
+            applyCue({ stage: binDefs.length === 2 ? 'compare' : 'sort' });
+            if (board.dataset.stage === 'compare') await sleepMs(reducedMotion() ? 40 : 700);
+            if (gen !== syncGen || !board.isConnected) return false;
+            board.setAttribute('data-stage', 'sort');
+            const list = leftover.length ? leftover : examples;
+            for (let i = 0; i < list.length; i++) {
+              if (gen !== syncGen || !board.isConnected) return false;
+              const ex = list[i];
+              shownEx[ex.word] = 1;
+              renderExample(ex);
+              addChip(ex);
+              markChip(ex.word);
+              lightTeam(ex.team);
+              setWhy(ex.team);
+              board.setAttribute('data-stage', 'sort');
+              const ok = await Snd.play(ex.audio, { keep: true });
+              if (gen !== syncGen || !board.isConnected) return false;
+              if (ok === false) return false;
+              addBinWord(ex);
+              await sleepMs(reducedMotion() ? 30 : 160);
+            }
+            examples.forEach((ex) => addBinWord(ex));
+            board.setAttribute('data-stage', 'done');
+            return true;
+          }
+          for (let i = 0; i < leftover.length; i++) {
+            if (gen !== syncGen || !board.isConnected) return false;
+            const ex = leftover[i];
+            shownEx[ex.word] = 1;
+            renderExample(ex);
+            addChip(ex);
+            markChip(ex.word);
+            lightTeam(ex.team);
+            setWhy(ex.team);
+            board.setAttribute('data-stage', 'example');
+            const ok = await Snd.play(ex.audio, { keep: true });
+            if (gen !== syncGen || !board.isConnected) return false;
+            if (ok === false) return false;
+            await sleepMs(reducedMotion() ? 30 : 180);
+          }
+          board.setAttribute('data-stage', leftover.length || shownEx[examples[0] && examples[0].word] ? 'done' : 'example');
+          return true;
+        }
+
+        wordBtn.addEventListener('click', () => {
+          if (!currentEx) return;
+          Snd.stop();
+          Snd.play(currentEx.audio);
+        });
+        picWrap.addEventListener('click', () => {
+          if (!currentEx) return;
+          Snd.stop();
+          Snd.play(currentEx.audio);
+        });
+
+        C.live.forEach((LV) => {
+          const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, h('span', { class: 's1-glyph' }, LV.team));
+          tile.addEventListener('click', () => {
+            tapped[LV.team] = 1;
+            tile.classList.add('is-lit', 'is-glow');
+            setTimeout(() => tile.classList.remove('is-glow'), 900);
+            Snd.stop();
+            syncGen += 1;
+            applyCue({ stage: 'sound', live: C.live.indexOf(LV) });
+            playSound(soundOf(LV, C));
+          });
+          tiles.append(tile);
+        });
+
+        playBeat1 = () => {
+          Snd.stop();
+          resetSync();
+          const gen = syncGen;
+          const list = (C.b1 || []).filter(Boolean);
+          const gap = C.b1Gap == null ? 70 : C.b1Gap;
+          return (async () => {
+            const id = Snd.id;
+            for (let i = 0; i < list.length; i++) {
+              if (gen !== syncGen || Snd.id !== id) return false;
+              const ok = await Snd.play(list[i], {
+                keep: true,
+                onTime: (t) => { if (gen === syncGen) applyClipCues(i, t); }
+              });
+              if (gen !== syncGen || Snd.id !== id) return false;
+              if (ok === false) return false;
+              applyClipCues(i, 999);
+              await sleepMs(gap);
+            }
+            if (gen !== syncGen) return false;
+            return runAfterNarration(gen);
+          })();
+        };
+        function replayAll() {
+          Snd.unlocked = true;
+          playBeat1();
+        }
+        replay.addEventListener('click', replayAll);
+        mid.append(replay, board, C.why ? makeWhy(C, C.live[0]) : null, tiles);
+        whyBox = mid.querySelector('.s1-why');
+        guides.append(mid);
+        body.append(guides);
+        liveStart = () => { resetSync(); };
       } else if (n === 0) {
         replayList = C.b1; caption = C.b1cap;
         const mid = h('div', { class: 's1-meet s1-live' });

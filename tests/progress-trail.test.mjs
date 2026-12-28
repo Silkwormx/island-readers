@@ -34,7 +34,7 @@ test('My Progress opens the original painted winding-island trail map popup and 
   assert.equal(screens.includes('progressmap'), false);
   assert.ok(fs.existsSync(new URL('../img/trail/trail_map.webp', import.meta.url)));
   assert.match(sw, /"\.\/img\/trail\/trail_map\.webp"/);
-  assert.match(sw, /const CACHE = 'ir-20261228u61fit'/);
+  assert.match(sw, /const CACHE = 'ir-20261229stop1all'/);
 });
 
 test('painted trail map popup CSS is still present', () => {

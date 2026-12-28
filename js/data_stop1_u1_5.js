@@ -23,6 +23,24 @@
         { team: 'o', letters: ['o'], pre: '', post: 'ctopus', word: 'octopus', pic: 'img/stop1/octopus.webp', audio: 'audio/w_octopus.mp3', sound: PH + 'o.mp3' }
       ],
       b1: [A + 'b1_u12_a.mp3', PH + 'i.mp3', A + 'b1_u12_b.mp3', PH + 'o.mp3', A + 'b1_u12_c.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'i', where: 'Short i', g: 0 }, { team: 'o', where: 'Short o', g: 1 }],
+      b1Examples: [
+        { word: 'insect', pic: 'img/f0pics/insect.webp', audio: 'audio/w_insect.mp3', team: 'i', pre: '', post: 'nsect', beats: ['i', 'n', 'sect'], g: 0 },
+        { word: 'octopus', pic: 'img/stop1/octopus.webp', audio: 'audio/w_octopus.mp3', team: 'o', pre: '', post: 'ctopus', beats: ['o', 'c', 'to', 'pus'], g: 1 },
+        { word: 'pig', pic: 'img/u1pics/pig.webp', audio: 'audio/w_pig.mp3', team: 'i', pre: 'p', post: 'g', beats: ['p', 'i', 'g'], g: 0 },
+        { word: 'mop', pic: 'img/u1pics/mop.webp', audio: 'audio/w_mop.mp3', team: 'o', pre: 'm', post: 'p', beats: ['m', 'o', 'p'], g: 1 },
+        { word: 'dog', pic: 'img/f0pics/dog.webp', audio: 'audio/w_dog.mp3', team: 'o', pre: 'd', post: 'g', beats: ['d', 'o', 'g'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.28, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.40, stage: 'example', ex: 0 },
+        { clip: 2, at: 1.90, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.40, stage: 'example', ex: 1 }
+      ],
       b1cap: "Short i says /i/ like in insect. Short o says /o/ like in octopus.",
       why: "A closed vowel stays short.",
       whySlots: true,
@@ -58,6 +76,24 @@
         { team: 'e', letters: ['e'], pre: '', post: 'gg', word: 'egg', pic: 'img/f0pics/egg.webp', audio: 'audio/w_egg.mp3', sound: PH + 'e.mp3' }
       ],
       b1: [A + 'b1_u13_a.mp3', PH + 'u.mp3', A + 'b1_u13_b.mp3', PH + 'e.mp3', A + 'b1_u13_c.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'u', where: 'Short u', g: 0 }, { team: 'e', where: 'Short e', g: 1 }],
+      b1Examples: [
+        { word: 'umbrella', pic: 'img/f0pics/umbrella.webp', audio: 'audio/w_umbrella.mp3', team: 'u', pre: '', post: 'mbrella', beats: ['u', 'm', 'brel', 'la'], g: 0 },
+        { word: 'egg', pic: 'img/f0pics/egg.webp', audio: 'audio/w_egg.mp3', team: 'e', pre: '', post: 'gg', beats: ['e', 'gg'], g: 1 },
+        { word: 'bug', pic: 'img/f0pics/bug.webp', audio: 'audio/w_bug.mp3', team: 'u', pre: 'b', post: 'g', beats: ['b', 'u', 'g'], g: 0 },
+        { word: 'sun', pic: 'img/u18pics/sun.webp', audio: 'audio/w_sun.mp3', team: 'u', pre: 's', post: 'n', beats: ['s', 'u', 'n'], g: 0 },
+        { word: 'net', pic: 'img/f0pics/net.webp', audio: 'audio/w_net.mp3', team: 'e', pre: 'n', post: 't', beats: ['n', 'e', 't'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.30, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.38, stage: 'example', ex: 0 },
+        { clip: 2, at: 1.86, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.40, stage: 'example', ex: 1 }
+      ],
       b1cap: "Short u says /u/ like in umbrella. Short e says /e/ like in egg.",
       why: "A closed vowel stays short.",
       whySlots: true,
@@ -94,6 +130,25 @@
         { team: 'ff', letters: ['f', 'f'], pre: 'pu', post: '', word: 'puff', pic: 'img/stop1/puff.webp', audio: 'audio/w_puff.mp3', sound: PH + 'f.mp3' }
       ],
       b1: [A + 'b1_u14_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'll', where: 'Double l', g: 0 }, { team: 'ss', where: 'Double s', g: 1 }, { team: 'ff', where: 'Double f', g: 2 }],
+      b1Examples: [
+        { word: 'bell', pic: 'img/u1pics/bell.webp', audio: 'audio/w_bell.mp3', team: 'll', pre: 'be', post: '', beats: ['b', 'e', 'll'], g: 0 },
+        { word: 'moss', pic: 'img/stop1/moss.webp', audio: 'audio/w_moss.mp3', team: 'ss', pre: 'mo', post: '', beats: ['m', 'o', 'ss'], g: 1 },
+        { word: 'puff', pic: 'img/stop1/puff.webp', audio: 'audio/w_puff.mp3', team: 'ff', pre: 'pu', post: '', beats: ['p', 'u', 'ff'], g: 2 },
+        { word: 'hill', pic: 'img/u1pics/hill.webp', audio: 'audio/w_hill.mp3', team: 'll', pre: 'hi', post: '', beats: ['h', 'i', 'll'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.20, stage: 'team', live: 0 },
+        { clip: 0, at: 4.50, stage: 'team', live: 0 },
+        { clip: 0, at: 5.30, stage: 'team', live: 0 },
+        { clip: 0, at: 5.90, stage: 'team', live: 1 },
+        { clip: 0, at: 7.10, stage: 'example', ex: 0 },
+        { clip: 0, at: 7.70, stage: 'example', ex: 1 },
+        { clip: 0, at: 8.40, stage: 'example', ex: 2 },
+        { clip: 0, at: 9.70, stage: 'sound', live: 2 }
+      ],
       b1cap: "The Floss rule! Right after one short vowel at the end of a short word, double f, l, s, or z, like bell, moss, and puff. Two letters, one sound.",
       why: "Double f, l, s, z at the end.",
       whySlots: true,
@@ -132,6 +187,24 @@
         { team: 'pl', letters: ['p', 'l'], pre: '', post: 'um', word: 'plum', pic: 'img/u2pics/plum.webp', audio: 'audio/w_plum.mp3', sound: [PH + 'p.mp3', PH + 'l.mp3'] }
       ],
       b1: [A + 'b1_u21_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'fl', where: 'f + l', g: 0 }, { team: 'cl', where: 'c + l', g: 1 }, { team: 'pl', where: 'p + l', g: 2 }],
+      b1Examples: [
+        { word: 'flag', pic: 'img/u2pics/flag.webp', audio: 'audio/w_flag.mp3', team: 'fl', pre: '', post: 'ag', beats: ['f', 'l', 'a', 'g'], blend: true, g: 0 },
+        { word: 'clip', pic: 'img/u2pics/clip.webp', audio: 'audio/w_clip.mp3', team: 'cl', pre: '', post: 'ip', beats: ['c', 'l', 'i', 'p'], blend: true, g: 1 },
+        { word: 'plum', pic: 'img/u2pics/plum.webp', audio: 'audio/w_plum.mp3', team: 'pl', pre: '', post: 'um', beats: ['p', 'l', 'u', 'm'], blend: true, g: 2 },
+        { word: 'flip', pic: 'img/u2pics/flip.webp', audio: 'audio/w_flip.mp3', team: 'fl', pre: '', post: 'ip', beats: ['f', 'l', 'i', 'p'], blend: true, g: 0 },
+        { word: 'clap', pic: 'img/u14pics/clap.webp', audio: 'audio/w_clap.mp3', team: 'cl', pre: '', post: 'ap', beats: ['c', 'l', 'a', 'p'], blend: true, g: 1 },
+        { word: 'plug', pic: 'img/u2pics/plug.webp', audio: 'audio/w_plug.mp3', team: 'pl', pre: '', post: 'ug', beats: ['p', 'l', 'u', 'g'], blend: true, g: 2 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.20, stage: 'team', live: 0 },
+        { clip: 0, at: 1.56, stage: 'sound', live: 0 },
+        { clip: 0, at: 5.45, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.10, stage: 'example', ex: 1 },
+        { clip: 0, at: 6.72, stage: 'example', ex: 2 }
+      ],
       b1cap: "L-blends! Two letters at the start slide smoothly together, and you hear both sounds, like flag, clip, and plum.",
       why: "In a blend, hear both sounds.",
       whySlots: true,
@@ -169,6 +242,22 @@
         { team: 'tr', letters: ['t', 'r'], pre: '', post: 'ip', word: 'trip', pic: 'img/u2pics/trip.webp', audio: 'audio/w_trip.mp3', sound: [PH + 't.mp3', PH + 'r.mp3'] }
       ],
       b1: [A + 'b1_u22_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'cr', where: 'c + r', g: 0 }, { team: 'dr', where: 'd + r', g: 1 }, { team: 'tr', where: 't + r', g: 2 }],
+      b1Examples: [
+        { word: 'crib', pic: 'img/u2pics/crib.webp', audio: 'audio/w_crib.mp3', team: 'cr', pre: '', post: 'ib', beats: ['c', 'r', 'i', 'b'], blend: true, g: 0 },
+        { word: 'drum', pic: 'img/u2pics/drum.webp', audio: 'audio/w_drum.mp3', team: 'dr', pre: '', post: 'um', beats: ['d', 'r', 'u', 'm'], blend: true, g: 1 },
+        { word: 'trip', pic: 'img/u2pics/trip.webp', audio: 'audio/w_trip.mp3', team: 'tr', pre: '', post: 'ip', beats: ['t', 'r', 'i', 'p'], blend: true, g: 2 },
+        { word: 'crab', pic: 'img/u2pics/crab.webp', audio: 'audio/w_crab.mp3', team: 'cr', pre: '', post: 'ab', beats: ['c', 'r', 'a', 'b'], blend: true, g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 1.10, stage: 'team', live: 0 },
+        { clip: 0, at: 2.60, stage: 'sound', live: 0 },
+        { clip: 0, at: 5.45, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.02, stage: 'example', ex: 1 },
+        { clip: 0, at: 6.62, stage: 'example', ex: 2 }
+      ],
       b1cap: "R-blends! Two letters at the start slide right into r, and you hear both sounds, like crib, drum, and trip.",
       why: "In a blend, hear both sounds.",
       whySlots: true,
@@ -206,6 +295,22 @@
         { team: 'sn', letters: ['s', 'n'], pre: '', post: 'ap', word: 'snap', pic: 'img/u2pics/snap.webp', audio: 'audio/w_snap.mp3', sound: [PH + 's.mp3', PH + 'n.mp3'] }
       ],
       b1: [A + 'b1_u23_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'st', where: 's + t', g: 0 }, { team: 'sp', where: 's + p', g: 1 }, { team: 'sn', where: 's + n', g: 2 }],
+      b1Examples: [
+        { word: 'stop', pic: 'img/u2pics/stop.webp', audio: 'audio/w_stop.mp3', team: 'st', pre: '', post: 'op', beats: ['s', 't', 'o', 'p'], blend: true, g: 0 },
+        { word: 'spin', pic: 'img/u2pics/spin.webp', audio: 'audio/w_spin.mp3', team: 'sp', pre: '', post: 'in', beats: ['s', 'p', 'i', 'n'], blend: true, g: 1 },
+        { word: 'snap', pic: 'img/u2pics/snap.webp', audio: 'audio/w_snap.mp3', team: 'sn', pre: '', post: 'ap', beats: ['s', 'n', 'a', 'p'], blend: true, g: 2 },
+        { word: 'step', pic: 'img/u2pics/step.webp', audio: 'audio/w_step.mp3', team: 'st', pre: '', post: 'ep', beats: ['s', 't', 'e', 'p'], blend: true, g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 1.30, stage: 'team', live: 0 },
+        { clip: 0, at: 2.50, stage: 'sound', live: 0 },
+        { clip: 0, at: 4.40, stage: 'example', ex: 0 },
+        { clip: 0, at: 5.00, stage: 'example', ex: 1 },
+        { clip: 0, at: 5.64, stage: 'example', ex: 2 }
+      ],
       b1cap: "S-blends! Start with s and slide straight into the next sound, like stop, spin, and snap.",
       why: "In a blend, hear both sounds.",
       whySlots: true,
@@ -243,6 +348,22 @@
         { team: 'mp', letters: ['m', 'p'], pre: 'la', post: '', word: 'lamp', pic: 'img/u2pics/lamp.webp', audio: 'audio/w_lamp.mp3', sound: [PH + 'm.mp3', PH + 'p.mp3'] }
       ],
       b1: [A + 'b1_u24_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'nd', where: 'Ends in nd', g: 0 }, { team: 'nt', where: 'Ends in nt', g: 1 }, { team: 'mp', where: 'Ends in mp', g: 2 }],
+      b1Examples: [
+        { word: 'hand', pic: 'img/u2pics/hand.webp', audio: 'audio/w_hand.mp3', team: 'nd', pre: 'ha', post: '', beats: ['h', 'a', 'n', 'd'], blend: true, g: 0 },
+        { word: 'tent', pic: 'img/u2pics/tent.webp', audio: 'audio/w_tent.mp3', team: 'nt', pre: 'te', post: '', beats: ['t', 'e', 'n', 't'], blend: true, g: 1 },
+        { word: 'lamp', pic: 'img/u2pics/lamp.webp', audio: 'audio/w_lamp.mp3', team: 'mp', pre: 'la', post: '', beats: ['l', 'a', 'm', 'p'], blend: true, g: 2 },
+        { word: 'sand', pic: 'img/u6pics/sand.webp', audio: 'audio/w_sand.mp3', team: 'nd', pre: 'sa', post: '', beats: ['s', 'a', 'n', 'd'], blend: true, g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.36, stage: 'team', live: 0 },
+        { clip: 0, at: 2.16, stage: 'sound', live: 0 },
+        { clip: 0, at: 5.45, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.00, stage: 'example', ex: 1 },
+        { clip: 0, at: 6.58, stage: 'example', ex: 2 }
+      ],
       b1cap: "Ending blends! Two letters blend at the end of a word, and you hear both sounds clearly, like hand, tent, and lamp.",
       why: "Hear both sounds in the ending blend.",
       whySlots: true,
@@ -281,6 +402,23 @@
         { team: 'th', letters: ['t', 'h'], pre: 'ba', post: '', word: 'bath', pic: 'img/u3pics/bath.webp', audio: 'audio/w_bath.mp3', sound: 'audio/w_bath.mp3' }
       ],
       b1: [A + 'b1_u31_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'sh', where: 's + h team', g: 0 }, { team: 'ch', where: 'c + h team', g: 1 }, { team: 'th', where: 't + h team', g: 2 }],
+      b1Examples: [
+        { word: 'ship', pic: 'img/u3pics/ship.webp', audio: 'audio/w_ship.mp3', team: 'sh', pre: '', post: 'ip', beats: ['sh', 'i', 'p'], g: 0 },
+        { word: 'chin', pic: 'img/u3pics/chin.webp', audio: 'audio/w_chin.mp3', team: 'ch', pre: '', post: 'in', beats: ['ch', 'i', 'n'], g: 1 },
+        { word: 'bath', pic: 'img/u3pics/bath.webp', audio: 'audio/w_bath.mp3', team: 'th', pre: 'ba', post: '', beats: ['b', 'a', 'th'], g: 2 },
+        { word: 'fish', pic: 'img/u3pics/fish.webp', audio: 'audio/w_fish.mp3', team: 'sh', pre: 'fi', post: '', beats: ['f', 'i', 'sh'], g: 0 },
+        { word: 'path', pic: 'img/u6pics/path.webp', audio: 'audio/w_path.mp3', team: 'th', pre: 'pa', post: '', beats: ['p', 'a', 'th'], g: 2 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.42, stage: 'team', live: 0 },
+        { clip: 0, at: 2.20, stage: 'sound', live: 0 },
+        { clip: 0, at: 4.80, stage: 'example', ex: 0 },
+        { clip: 0, at: 6.05, stage: 'example', ex: 1 },
+        { clip: 0, at: 7.40, stage: 'example', ex: 2 }
+      ],
       b1cap: "Digraph teams! Two letters team up to make one brand-new sound: sh like ship, ch like chin, and th like bath.",
       why: "Two letters, one new sound.",
       b2: [A + 'b2_u31_build.mp3'],
@@ -316,6 +454,25 @@
         { team: 'wh', letters: ['w', 'h'], pre: '', post: 'ip', word: 'whip', pic: 'img/stop1/whip.webp', audio: 'audio/w_whip.mp3', sound: PH + 'w.mp3' }
       ],
       b1: [A + 'b1_u32_a.mp3', PH + 'k.mp3', A + 'b1_u32_b.mp3', PH + 'w.mp3', A + 'b1_u32_c.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ck', where: 'End after short vowel', g: 0 }, { team: 'wh', where: 'Start of a word', g: 1 }],
+      b1Examples: [
+        { word: 'duck', pic: 'img/u3pics/duck.webp', audio: 'audio/w_duck.mp3', team: 'ck', pre: 'du', post: '', beats: ['d', 'u', 'ck'], g: 0 },
+        { word: 'whip', pic: 'img/stop1/whip.webp', audio: 'audio/w_whip.mp3', team: 'wh', pre: '', post: 'ip', beats: ['wh', 'i', 'p'], g: 1 },
+        { word: 'sock', pic: 'img/u3pics/sock.webp', audio: 'audio/w_sock.mp3', team: 'ck', pre: 'so', post: '', beats: ['s', 'o', 'ck'], g: 0 },
+        { word: 'rock', pic: 'img/u3pics/rock.webp', audio: 'audio/w_rock.mp3', team: 'ck', pre: 'ro', post: '', beats: ['r', 'o', 'ck'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.24, stage: 'team', live: 0 },
+        { clip: 0, at: 1.00, stage: 'team', live: 1 },
+        { clip: 0, at: 5.50, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.28, stage: 'example', ex: 0 },
+        { clip: 2, at: 4.16, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.24, stage: 'example', ex: 1 }
+      ],
       b1cap: "Teams ck and wh! Right after one short vowel at the end of a short word, use ck to say /k/ like duck. The ck protects the short vowel! At the start of a word, wh says /w/ like whip.",
       why: "ck keeps the short vowel safe.",
       whySlots: true,
@@ -353,6 +510,21 @@
         { team: 'ong', letters: ['o', 'n', 'g'], pre: 's', post: '', word: 'song', pic: 'img/u4pics/song.webp', audio: 'audio/w_song.mp3', sound: 'audio/w_song.mp3' }
       ],
       b1: [A + 'b1_u41_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ing', where: '-ing chunk', g: 0 }, { team: 'ong', where: '-ong chunk', g: 1 }],
+      b1Examples: [
+        { word: 'king', pic: 'img/u4pics/king.webp', audio: 'audio/w_king.mp3', team: 'ing', pre: 'k', post: '', beats: ['k', 'ing'], g: 0 },
+        { word: 'song', pic: 'img/u4pics/song.webp', audio: 'audio/w_song.mp3', team: 'ong', pre: 's', post: '', beats: ['s', 'ong'], g: 1 },
+        { word: 'ring', pic: 'img/u4pics/ring.webp', audio: 'audio/w_ring.mp3', team: 'ing', pre: 'r', post: '', beats: ['r', 'ing'], g: 0 },
+        { word: 'sing', pic: 'img/u4pics/sing.webp', audio: 'audio/w_sing.mp3', team: 'ing', pre: 's', post: '', beats: ['s', 'ing'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.50, stage: 'team', live: 0 },
+        { clip: 0, at: 2.30, stage: 'sound', live: 0 },
+        { clip: 0, at: 7.50, stage: 'example', ex: 0 },
+        { clip: 0, at: 8.20, stage: 'example', ex: 1 }
+      ],
       b1cap: "Glued team ng! The letters n and g pull the vowel sound slightly through your nose, so they stick together as one chunk, like king and song.",
       why: "ng is one glued sound.",
       whySlots: true,
@@ -388,6 +560,20 @@
         { team: 'unk', letters: ['u', 'n', 'k'], pre: 'tr', post: '', word: 'trunk', pic: 'img/nk_c_trunk.webp', audio: 'audio/w_trunk.mp3', sound: [PH + 'n.mp3', PH + 'k.mp3'] }
       ],
       b1: [A + 'b1_u42_a.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'ink', where: '-ink chunk', g: 0 }, { team: 'unk', where: '-unk chunk', g: 1 }],
+      b1Examples: [
+        { word: 'ink', pic: 'img/u4pics/ink.webp', audio: 'audio/w_ink.mp3', team: 'ink', pre: '', post: '', beats: ['ink'], g: 0 },
+        { word: 'trunk', pic: 'img/nk_c_trunk.webp', audio: 'audio/w_trunk.mp3', team: 'unk', pre: 'tr', post: '', beats: ['tr', 'unk'], g: 1 },
+        { word: 'sink', pic: 'img/u4pics/sink.webp', audio: 'audio/w_sink.mp3', team: 'ink', pre: 's', post: '', beats: ['s', 'ink'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.50, stage: 'team', live: 0 },
+        { clip: 0, at: 2.30, stage: 'sound', live: 0 },
+        { clip: 0, at: 7.18, stage: 'example', ex: 0 },
+        { clip: 0, at: 7.66, stage: 'example', ex: 1 }
+      ],
       b1cap: "Glued team nk! The letters n and k pull the vowel sound through your nose, so they stick together as one chunk, like ink and trunk.",
       why: "nk is one glued sound.",
       whySlots: true,
@@ -426,6 +612,27 @@
         { team: 'o_e', letters: ['o', 'e'], vce: ['o', 'e'], pre: 'b', mid: 'n', word: 'bone', pic: 'img/u5_c_bone.webp', audio: 'audio/w_bone.mp3', sound: SND + 'long_o.mp3' }
       ],
       b1: [A + 'b1_u51_a.mp3', SND + 'long_a.mp3', A + 'b1_u51_b.mp3', SND + 'long_i.mp3', A + 'b1_u51_c.mp3', SND + 'long_o.mp3', A + 'b1_u51_d.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'a_e', where: 'Long a', g: 0 }, { team: 'i_e', where: 'Long i', g: 1 }, { team: 'o_e', where: 'Long o', g: 2 }],
+      b1Examples: [
+        { word: 'cake', pic: 'img/u5_c_cake.webp', audio: 'audio/w_cake.mp3', team: 'a_e', pre: 'c', post: 'ke', beats: ['c', 'a', 'k', 'e'], g: 0 },
+        { word: 'kite', pic: 'img/u5_c_kite.webp', audio: 'audio/w_kite.mp3', team: 'i_e', pre: 'k', post: 'te', beats: ['k', 'i', 't', 'e'], g: 1 },
+        { word: 'bone', pic: 'img/u5_c_bone.webp', audio: 'audio/w_bone.mp3', team: 'o_e', pre: 'b', post: 'ne', beats: ['b', 'o', 'n', 'e'], g: 2 },
+        { word: 'cape', pic: 'img/u5pics/cape.webp', audio: 'audio/w_cape.mp3', team: 'a_e', pre: 'c', post: 'pe', beats: ['c', 'a', 'p', 'e'], g: 0 },
+        { word: 'cane', pic: 'img/u5pics/cane.webp', audio: 'audio/w_cane.mp3', team: 'a_e', pre: 'c', post: 'ne', beats: ['c', 'a', 'n', 'e'], g: 0 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 1.26, stage: 'team', live: 0 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 0.14, stage: 'example', ex: 0 },
+        { clip: 2, at: 0.70, stage: 'team', live: 1 },
+        { clip: 3, at: 0.00, stage: 'sound', live: 1 },
+        { clip: 4, at: 0.16, stage: 'example', ex: 1 },
+        { clip: 4, at: 0.90, stage: 'team', live: 2 },
+        { clip: 5, at: 0.00, stage: 'sound', live: 2 },
+        { clip: 6, at: 0.16, stage: 'example', ex: 2 }
+      ],
       b1cap: "Silent e! A silent e at the end stays quiet and makes the vowel say its name: a says /A/ like cake, i says /I/ like kite, and o says /O/ like bone.",
       why: "Silent e makes the vowel say its name.",
       whySlots: true,
@@ -463,6 +670,23 @@
         { team: 'e', letters: ['e'], pre: 'giv', post: '', word: 'give', pic: 'img/stop1/give.webp', audio: 'audio/w_give.mp3', sound: PH + 'i.mp3' }
       ],
       b1: [A + 'b1_u53_a.mp3', PH + 'u.mp3', A + 'b1_u53_b.mp3'],
+      b1Anim: 'sync',
+      b1Bins: [{ team: 'o_e', where: 'o says /u/', g: 0 }, { team: 'e', where: 'Short vowel + e', g: 1 }],
+      b1Examples: [
+        { word: 'glove', pic: 'img/u5_c_glove.webp', audio: 'audio/w_glove.mp3', team: 'o_e', pre: 'gl', post: 've', beats: ['gl', 'o', 'v', 'e'], g: 0 },
+        { word: 'love', pic: 'img/stop1/love.webp', audio: 'audio/w_love.mp3', team: 'o_e', pre: 'l', post: 've', beats: ['l', 'o', 'v', 'e'], g: 0 },
+        { word: 'give', pic: 'img/stop1/give.webp', audio: 'audio/w_give.mp3', team: 'e', pre: 'giv', post: '', beats: ['g', 'i', 'v', 'e'], g: 1 },
+        { word: 'have', pic: 'img/stop1/have.webp', audio: 'audio/w_have.mp3', team: 'e', pre: 'hav', post: '', beats: ['h', 'a', 'v', 'e'], g: 1 }
+      ],
+      b1Cues: [
+        { clip: 0, at: 0.00, stage: 'intro' },
+        { clip: 0, at: 0.26, stage: 'team', live: 0 },
+        { clip: 0, at: 8.00, stage: 'example', ex: 0 },
+        { clip: 0, at: 8.42, stage: 'example', ex: 1 },
+        { clip: 1, at: 0.00, stage: 'sound', live: 0 },
+        { clip: 2, at: 1.50, stage: 'example', ex: 2 },
+        { clip: 2, at: 1.72, stage: 'example', ex: 3 }
+      ],
       b1cap: "Tricky e! English words do not end in the letter v, so a helper e sits after v, and the vowel does not say its name! In glove and love, o says /u/ like up. In give and have, the vowel stays short.",
       why: "Helper e keeps v off the end.",
       whySlots: true,

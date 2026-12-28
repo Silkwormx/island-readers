@@ -107,7 +107,7 @@ const measurePills = `(() => {
 })()`;
 
 test('cache bumped for the Unit 6.1 pill and boxes fit', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228u61fit'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261229stop1all'/);
   assert.match(read('stop1_direct.css'), /\.s1-ses-syl\{/);
   assert.match(read('js/stop1_direct.js'), /s1-ses-syl-base/);
 });
