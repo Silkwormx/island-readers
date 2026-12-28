@@ -24,9 +24,13 @@
         { team: 'es', letters: ['e', 's'], pre: 'box', post: '', word: 'boxes', pic: 'img/u6pics/boxes.webp', audio: 'audio/w_boxes.mp3', sound: 'audio/u6_snd_iz.mp3' }
       ],
       b1: [A + 'b1_u61_a.mp3', 'audio/u6_snd_s.mp3', A + 'b1_u61_b.mp3', 'audio/u6_snd_iz.mp3', A + 'b1_u61_c.mp3'],
-      b1cap: "Endings -s and -es mean more than one! Usually add s for /s/ like rocks. After hissing sounds like x, s, sh, or ch, you need an extra beat, so add es for /iz/ like boxes.",
-      why: "After a hissing sound, add es.",
-      whySlots: true,
+      b1Gap: 180,
+      /* After "Like rocks.", switch the living example to boxes while the -es rule is taught. */
+      b1SwitchClip: 2, b1SwitchAt: 1.55, b1SwitchLive: 1,
+      b1cap: "Endings -s and -es mean more than one. Usually add s, like rocks. After s, x, sh, ch, or z, add es so you can hear the extra beat, like boxes.",
+      why: "Most words add s.",
+      whyByTeam: { s: "Most words add s.", es: "Hissing ends add es." },
+      whySlots: false,
       b2: [A + 'b2_u61_build.mp3'],
       b2cap: "Tap s or es to finish each word.",
       buildTiles: ['s', 'es'],
