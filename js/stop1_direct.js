@@ -267,13 +267,14 @@
         const baseEl = h('span', { class: 's1-ses-base' });
         const hissEl = h('span', { class: 's1-ses-hissend' });
         const tileEl = h('span', { class: 's1-ses-tile' }, h('span', { class: 's1-glyph' }, ''));
-        const build = h('div', { class: 's1-ses-build' }, baseEl, hissEl, tileEl);
         const beatLab1 = h('b', { class: 's1-ses-beatlab' }, 'box');
         const beatLab2 = h('b', { class: 's1-ses-beatlab' }, 'es');
-        const beats = h('div', { class: 's1-ses-beats', 'aria-hidden': 'true' },
-          h('span', { class: 's1-ses-beatcol' }, h('i', { class: 's1-ses-beat' }), beatLab1),
-          h('span', { class: 's1-ses-beatdot' }, '\u00b7'),
-          h('span', { class: 's1-ses-beatcol' }, h('i', { class: 's1-ses-beat' }), beatLab2));
+        const beatCol1 = h('span', { class: 's1-ses-beatcol', 'data-part': 'box' }, h('i', { class: 's1-ses-beat' }), beatLab1);
+        const beatCol2 = h('span', { class: 's1-ses-beatcol', 'data-part': 'es' }, h('i', { class: 's1-ses-beat' }), beatLab2);
+        const sylBase = h('span', { class: 's1-ses-syl s1-ses-syl-base', 'data-part': 'box' },
+          h('span', { class: 's1-ses-syltop' }, baseEl, hissEl), beatCol1);
+        const sylEnd = h('span', { class: 's1-ses-syl s1-ses-syl-end', 'data-part': 'es' }, tileEl, beatCol2);
+        const build = h('div', { class: 's1-ses-build' }, sylBase, sylEnd);
         const wave = h('div', { class: 's1-ses-wave', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i'));
         const capEl = h('p', { class: 's1-ses-cap' });
         const chips = h('div', { class: 's1-ses-chips', 'aria-hidden': 'true' });
@@ -286,7 +287,7 @@
           h('div', { class: 's1-ses-binhead' }, h('span', { class: 's1-ses-binteam' }, '-es'), h('span', { class: 's1-ses-binwhere' }, 'Add -es')),
           h('div', { class: 's1-ses-binwords' }));
         bins.append(binS, binEs);
-        const teach = h('div', { class: 's1-ses-teach' }, picWrap, h('div', { class: 's1-ses-wordcol' }, build, beats));
+        const teach = h('div', { class: 's1-ses-teach' }, picWrap, h('div', { class: 's1-ses-wordcol' }, build));
         board.append(ends, teach, chips, wave, capEl, bins);
         let whyBox = null;
         let sesGen = 0;
