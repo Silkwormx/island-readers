@@ -105,7 +105,11 @@
       view.setReplay(() => { Snd.stop(); return play(); });
       const start = IR.startPageAudio ? IR.startPageAudio(play)
         : (Snd.stop(), (IR.afterOpenTap || ((fn) => Promise.resolve(fn())))(() => (view.scr.ok() ? play() : false)));
-      Promise.resolve(start).then(() => { if (view.scr.ok()) view.glowNext(); });
+      Promise.resolve(start).then(() => {
+        if (!view.scr.ok()) return;
+        view.glowNext();
+        view.auto(520, () => { n++; show(); });
+      });
     }
     show();
   }

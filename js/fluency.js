@@ -175,7 +175,7 @@
         if (!window.speechSynthesis) return resolve(false);
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US'; u.rate = soft ? 0.8 : 0.9; u.volume = soft ? 0.6 : 1;
+        u.lang = 'en-US'; u.rate = 1.0; u.volume = soft ? 0.6 : 1;
         u.onend = () => resolve(true); u.onerror = () => resolve(false);
         speechSynthesis.speak(u);
       } catch (e) { resolve(false); }

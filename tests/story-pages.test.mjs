@@ -83,9 +83,10 @@ function chromeSession() {
 const STATE = `(() => {
   const label = document.querySelector('.story-say') || document.querySelector('.activity.story .small');
   const text = label ? label.textContent : '';
-  const m = /Page (\\d+) of (\\d+)/.exec(text);
-  const next = document.querySelector('.lesson-nav .btn.next');
-  const back = document.querySelector('.lesson-nav .storyback');
+  const count = (document.querySelector('.qcount') || {}).textContent || '';
+  const m = /Page (\\d+) of (\\d+)/.exec(text) || /(\\d+) of (\\d+)/.exec(count);
+  const next = document.querySelector('.lesson-nav .btn.next, .lesson-nav .ir-forward, .u11t-nav .ir-forward');
+  const back = document.querySelector('.lesson-nav .storyback, .lesson-nav .ir-back, .u11t-nav .ir-back');
   const home = [...document.querySelectorAll('button')].find((b) => /Back to (Unit|Foundations|Review)/i.test(b.textContent.trim()));
   const box = (el) => {
     if (!el || el.hidden) return null;
@@ -119,15 +120,15 @@ test('each story can be paged from the heart words to the end on a phone', async
         if (st.page && st.total && st.page === st.total) { sawPage = true; break; }
         assert.ok(st.next && st.next.on, name + ' Next is not on screen ' + JSON.stringify(st.next));
         if (paged && st.page > 1 && !backed) {
-          await session.evalJs(`document.querySelector('.lesson-nav .storyback').click()`);
+          await session.evalJs(`document.querySelector('.lesson-nav .storyback, .lesson-nav .ir-back, .u11t-nav .ir-back').click()`);
           await session.sleep(400);
           const back = await session.evalJs(STATE);
           assert.ok(back.page === st.page - 1, name + ' Back did not leave page ' + st.page);
           backed = true;
-          await session.evalJs(`document.querySelector('.lesson-nav .btn.next').click()`);
+          await session.evalJs(`document.querySelector('.lesson-nav .btn.next, .lesson-nav .ir-forward, .u11t-nav .ir-forward').click()`);
           await session.sleep(350);
         }
-        await session.evalJs(`document.querySelector('.lesson-nav .btn.next').click()`);
+        await session.evalJs(`document.querySelector('.lesson-nav .btn.next, .lesson-nav .ir-forward, .u11t-nav .ir-forward').click()`);
         await session.sleep(350);
         guard += 1;
         if (st.page) sawPage = true;

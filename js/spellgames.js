@@ -124,7 +124,8 @@
       const scene = h('div', { class: 'sg-scene sg-tidescene' }, pools, frill);
       const row = h('div', { class: 'u11t-choices sg-tiles' });
       const pic = K.pic(word, 'u11t-pic sg-pic');
-      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), pill);
+      const dir = 'Hear the word. Tap the sounds in order to spell it.';
+      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), h('p', { class: 'u11t-prompt' }, dir), pill);
 
       function distractors(k) {
         const want = lc(chunks[k]);
@@ -178,7 +179,7 @@
       const side = h('div', { class: 'sg-tideside' }, pic, h('div', { class: 'sg-tidecol' }, scene, row));
       const card = h('div', { class: 'u11t-card sg-card sg-tidecard' + (pic ? ' has-pic' : '') }, ask, side);
       view.stage.append(card);
-      startAudio(view, i === 0, 'Build the word you hear.', word);
+      startAudio(view, i === 0, dir, word);
     }
     show();
   }
@@ -321,9 +322,10 @@
         });
         row.append(tile);
       });
-      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(it.word)), pill);
+      const dir = 'Tap the missing letters to spell the word.';
+      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(it.word)), h('p', { class: 'u11t-prompt' }, dir), pill);
       view.stage.append(h('div', { class: 'u11t-card sg-card sg-reefcard' }, ask, path, word, row));
-      startAudio(view, i === 0, 'Tap the missing letters.', it.word);
+      startAudio(view, i === 0, dir, it.word);
     }
     show();
   }
@@ -482,9 +484,9 @@
         });
         tiles.append(tile);
       });
-      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(st.to)), pill);
+      const dir = L.unit === 0 ? 'Change one letter. Tap the new word.' : 'Change one sound. Tap the new word.';
+      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(st.to)), h('p', { class: 'u11t-prompt' }, dir), pill);
       view.stage.append(h('div', { class: 'u11t-card sg-card sg-lanterncard' }, ask, scene, tiles));
-      const dir = L.unit === 0 ? 'Change one letter.' : 'Change one sound. Tap the new word.';
       startAudio(view, i === 0, dir, st.to);
     }
     show();

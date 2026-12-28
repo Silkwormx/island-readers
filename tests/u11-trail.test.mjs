@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20261216a2'/);
+  assert.match(sw, /const CACHE = 'ir-20261228audit'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -106,7 +106,7 @@ test('picture and sentence and read and choose show the real item, not a stuck W
   const js = read('js/u11trail.js');
   assert.doesNotMatch(js, /setCount\('Watch'\)/);
   assert.match(js, /function whenDone\(p, cap\)/);
-  assert.match(js, /const AFTER_RIGHT = 1350/);
+  assert.match(js, /const AFTER_RIGHT = 750/);
   assert.match(js, /function goAfterRight\(view, fn, said\)/);
   assert.ok(([...js.matchAll(/goAfterRight\(view,/g)]).length >= 5, 'goAfterRight on short-a games');
   const helper = js.slice(js.indexOf('function goAfterRight'), js.indexOf('const HEART'));

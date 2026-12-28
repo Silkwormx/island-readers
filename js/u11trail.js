@@ -235,18 +235,18 @@
       Promise.resolve(p).then(fin, fin);
     });
   }
-  /* After a correct answer, the next slide comes in about 1.35s in both
+  /* After a correct answer, the next slide comes in about 0.75s in both
      student and teacher (smart board) mode. Next can skip at once. */
   const AFTER_RIGHT = 750;
-  /* Dec 6: when the answer or sentence is spoken (said), wait for it to finish plus a short pause before the next slide. */
+  /* Wait for the spoken answer, then a short pause. A hung, muted, or stopped clip still advances. */
+  const SAID_CAP = 8000;
   function goAfterRight(view, fn, said) {
     let moved = false;
     const go = () => { if (moved || !view.scr.ok()) return; moved = true; fn(); };
     view.setNext(go);
     if (!said) { view.auto(AFTER_RIGHT, go); return go; }
     const t0 = Date.now();
-    const isWordClip = /\/w_[^/]+\.mp3(?:[?#]|$)/.test(String((Snd && Snd._playSrc) || ''));
-    whenDone(said, isWordClip ? 850 : 20000).then(() => {
+    whenDone(said, SAID_CAP).then(() => {
       if (moved || !view.scr.ok()) return;
       view.auto(Math.max(250, AFTER_RIGHT - (Date.now() - t0)), go);
     });
@@ -979,11 +979,9 @@
       });
       view.stage.append(body);
       if (item.guide) {
-        const ans = item.answer || item.word;
-        const rightBtn = view.stage.querySelector('[data-w="' + ans + '"]');
-        if (rightBtn) rightBtn.classList.add('u11t-hint');
+        /* First visit models the direction. Do not print or glow the answer. */
         const st = view.stage.querySelector('.u11t-status');
-        if (st) st.textContent = item.word && item.word !== ans ? '' : 'Tap ' + ans;
+        if (st) st.textContent = o.demo || 'Tap the word that fits.';
       }
       const playItem = () => (o.speak ? o.speak(item) : sayText(item.say || item.word || item.line || ''));
       const first = (i === 0 && !item.again);
@@ -1474,6 +1472,7 @@
         render(item, status, hit) {
           const row = choiceRow(item.choices, (w, b) => hit(w === item.answer, b));
           return h('div', { class: 'u11t-card u11t-picsent' }, picNode(item.pic, 'u11t-pic u11t-bigpic'),
+            h('p', { class: 'u11t-prompt' }, 'Look at the picture. Tap the missing word.'),
             h('p', { class: 'u11t-sent' }, wordNode(item.before), h('span', { class: 'gt-blankwrap' }, h('span', { class: 'u11t-blank' }, '\u00a0')), wordNode(item.after)),
             row, status);
         }

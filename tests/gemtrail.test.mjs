@@ -83,11 +83,11 @@ test('stops unlock in order and the end gong waits for every gem', () => {
 
 test('correct answers auto-advance after a short cheer, and cannot stall on a hung sound', () => {
   assert.match(gt, /function whenDone\(p, cap\)/);
-  assert.match(gt, /const AFTER_RIGHT = 1350/);
+  assert.match(gt, /const AFTER_RIGHT = 750/);
   assert.match(gt, /function goAfterRight\(view, fn, said\)/);
   const hits = [...gt.matchAll(/goAfterRight\(view,/g)];
   assert.ok(hits.length >= 3, 'goAfterRight on playRounds, build, and story questions, got ' + hits.length);
-  assert.ok(1350 >= 1200 && 1350 <= 1500);
+  assert.ok(750 >= 600 && 750 <= 900);
   const helper = gt.slice(gt.indexOf('function goAfterRight'), gt.indexOf('function playRounds'));
   assert.doesNotMatch(helper, /teach/i);
   assert.match(gt, /student and teacher/);
@@ -98,7 +98,7 @@ test('correct answers auto-advance after a short cheer, and cannot stall on a hu
   assert.doesNotMatch(story, /view\.auto\(/);
   const meet = gt.slice(gt.indexOf('meet(ctx)'), gt.indexOf('hear(ctx)'));
   assert.doesNotMatch(meet, /goAfterRight/);
-  assert.doesNotMatch(meet, /view\.auto\(/);
+  assert.match(meet, /view\.auto\(520/);
 });
 
 test('every gem trail starts on the left and moves right on the first pass', () => {
