@@ -1100,7 +1100,7 @@
   left:0;top:0;
   width:1.4rem;
 }
-.screen.progresstrail .skyfigpic{display:block;width:100%;height:auto}
+.screen.progresstrail .skyfigpic{display:block;width:100%;height:auto;background:transparent}
 @media (max-width:699px){
   .screen.progresstrail .mwrap{padding:.18rem .28rem .28rem}
   .screen.progresstrail h1{font-size:1.15rem}
