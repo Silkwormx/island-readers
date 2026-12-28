@@ -19,7 +19,7 @@ test('lesson 1.2 song uses real letters, not phonetic spellings, and a where-gam
   assert.doesNotMatch(gt, /I says i! \(i!\)/);
   assert.doesNotMatch(gt, /awh/);
   assert.doesNotMatch(gt, /It, it, it!/);
-  assert.match(gt, /beats: \['song', 'where'\]/);
+  assert.match(gt, /beats: \['meet', 'song', 'where'\]/);
   assert.match(gt, /word: 'itch'/);
   assert.match(gt, /word: 'igloo'/);
   assert.match(gt, /word: 'octopus'/);

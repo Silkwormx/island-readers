@@ -78,10 +78,10 @@ test('the trail back pill names the unit, Foundations, or a review pack', () => 
   assert.equal(IR.backToLabel('#/island3/foo'), 'Back to Unit 4');
   assert.equal(IR.backToLabel('Review Reef'), 'Back to Review Reef');
   assert.equal(IR.backToLabel({ packName: 'Silent e review' }), 'Back to Silent e review');
-  assert.match(gt, /isMap \? null : unitBtn/);
-  assert.match(gt, /const trailLab = IR\.backToLabel\(T\)/);
+  assert.match(gt, /isMap \? null : h\('div', \{ class: 'u11t-barrow' \}/);
+  assert.match(gt, /const trailLab = onStop \? 'Return to Trail' : IR\.backToLabel\(T\)/);
   assert.match(gt.slice(gt.indexOf('function sidebar'), gt.indexOf('function sparkle')), /unitBackTile\(T\)/);
-  assert.match(u11, /o\.view === 'map' \? 'Back to Unit' : IR\.backToLabel\(1\)/);
+  assert.match(u11, /o\.view === 'map' \? 'Back to Unit' : \(onStop \? 'Return to Trail' : IR\.backToLabel\(1\)\)/);
   assert.match(read('js/screens.js'), /IR\.backToLabel\(up\)/);
   assert.match(read('js/screens.js'), /IR\.backToLabel\(r\.n\)/);
   assert.match(read('js/foundation/day1.js'), /IR\.backToLabel\(0\)/);

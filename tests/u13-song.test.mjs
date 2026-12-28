@@ -9,7 +9,7 @@ const u11 = read('js/u11trail.js');
 
 test('lesson 1.3 song is uncut, uses /e/ and /u/, and has a where-game', () => {
   assert.match(gt, /L\.key === 'u13'/);
-  assert.match(gt, /name: 'Find the sounds', beats: \['song', 'where'\]/);
+  assert.match(gt, /name: 'Find the sounds', beats: \['meet', 'song', 'where'\]/);
   assert.match(gt, /audio\/songs\/u1_short_e_u\.mp3/);
   assert.match(gt, /foundation\/img\/mouths\/mouth_u_short\.jpg/);
   assert.match(gt, /cover: \{ src: 'foundation\/img\/objects\/pup\.jpg'/);

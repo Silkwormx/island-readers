@@ -52,7 +52,7 @@ test('Unit 1 picture-and-sentence does not print the answer on the first visit',
 test('teaching pages auto-advance after the line is read', () => {
   assert.match(read('js/foundation/trail.js'), /view\.auto\(520/);
   const gt = read('js/gemtrail.js');
-  const chant = gt.slice(gt.indexOf('function showChant'), gt.indexOf('hear(ctx)'));
+  const chant = gt.slice(gt.indexOf('function showChant'), gt.indexOf('\n    hear(ctx) {'));
   assert.match(chant, /view\.auto\(520/);
 });
 

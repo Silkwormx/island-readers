@@ -96,7 +96,7 @@ test('correct answers auto-advance after a short cheer, and cannot stall on a hu
   const story = gt.slice(gt.indexOf('function page()'), gt.indexOf('function question()'));
   assert.doesNotMatch(story, /goAfterRight/);
   assert.doesNotMatch(story, /view\.auto\(/);
-  const meet = gt.slice(gt.indexOf('meet(ctx)'), gt.indexOf('hear(ctx)'));
+  const meet = gt.slice(gt.indexOf('meet(ctx) {'), gt.indexOf('\n    hear(ctx) {'));
   assert.doesNotMatch(meet, /goAfterRight/);
   assert.match(meet, /view\.auto\(520/);
 });

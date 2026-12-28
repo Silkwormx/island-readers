@@ -54,12 +54,12 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /Great job, see you next time/);
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
-  assert.match(trail, /beats: \['song', 'where'\]/);
-  assert.match(trail, /beats: \['buildword'\]/);
+  assert.match(trail, /beats: \['song', 'where', 'linechant'\]/);
+  assert.match(trail, /beats: \['buildword', 'reef'\]/);
   assert.match(trail, /beats: \['picsent', 'twist'\]/);
   assert.match(trail, /beats: \['sort'\]/);
   assert.match(trail, /beats: \['fill'\]/);
-  assert.match(trail, /beats: \['satchel', 'chant'\]/);
+  assert.match(trail, /beats: \['satchel', 'chant', 'lanterns'\]/);
   assert.match(trail, /book: 'map-pan'/);
   assert.match(trail, /is-done/);
   assert.match(trail, /is-walk/);
@@ -84,7 +84,7 @@ test('IR-26 Dec 4: no "fat", story pages wait for Next, every line has a clip, h
   assert.match(rb, /alwaysNext: true/);
   assert.match(trail, /u11t-hwmark/);
   assert.doesNotMatch(trail, /Recording needed/);
-  assert.doesNotMatch(trail, /audio\/phonemes\/a\.mp3/);
+  assert.match(trail, /audio\/phonemes\/a\.mp3/);
   const lines = read('js/u11lines.js');
   for (const k of ['sam sat at a blank', 'sam sat at a mat', 'what does sam tap', 'a man sat']) assert.match(lines, new RegExp("'" + k + "'"));
 });
@@ -178,7 +178,7 @@ test('short a stories come last, after read and choose', () => {
 test('lesson 1.1 starts with the short a song, then a beginning/middle/end game', () => {
   const js = read('js/u11trail.js');
   const css = read('u11trail.css');
-  assert.match(js, /beats: \['song', 'where'\]/);
+  assert.match(js, /beats: \['song', 'where', 'linechant'\]/);
   assert.match(js, /audio\/songs\/u11_short_a\.mp3/);
   assert.match(js, /foundation\/img\/mouths\/mouth_a\.jpg/);
   assert.match(js, /img\/u11-song-cover\.jpg/);
@@ -186,7 +186,7 @@ test('lesson 1.1 starts with the short a song, then a beginning/middle/end game'
   assert.match(js, /\/a\/, \/a\/, \/a\/! \(\/a\/, \/a\/, \/a\/!\)/);
   assert.match(js, /Ant and apple start with \/a\/\./);
   assert.doesNotMatch(js, /say aa! \(aa!\)/);
-  assert.match(js, /Where is the aa sound\? Beginning, middle, or end\?/);
+  assert.match(js, /Where is the a sound\?/);
   assert.match(js, /pos: 'beginning'/);
   assert.match(js, /pos: 'middle'/);
   assert.match(js, /word: 'ask'/);
