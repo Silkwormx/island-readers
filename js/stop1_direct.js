@@ -165,15 +165,33 @@
     let capsOn = false;
     let built = 0;
     let liveStart = null;
+    let playBeat1 = null;
     let bounce2 = () => {};
     const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
     const SETTLE_MS = 350; /* IR-154: brief settle pause after a slide/beat change before Jenny speaks */
-    /* IR-153: shared word clips (audio/w_*.mp3) carry about 1.1 s of silent tail after the spoken word.
-       Wait only until the word has been spoken (plus a small margin), never past the clip end, so the
-       silent tail no longer stalls the next step. The clip files themselves are unchanged. */
-    const WORD_SPOKEN_MS = 800;
+    /* Word clips keep a quiet tail after the spoken word. Wait until the ending has finished,
+       including the /s/ or /ɪz/ hiss on words like boxes and foxes, then skip only leftover silence.
+       An 800 ms cap cut those endings off before the extra beat finished. */
     function wordSpoken(done) {
-      return Promise.race([done, sleepMs(WORD_SPOKEN_MS)]);
+      return new Promise((resolve) => {
+        let settled = false;
+        const fin = (v) => { if (settled) return; settled = true; resolve(v); };
+        Promise.resolve(done).then(fin, () => fin(false));
+        const t0 = Date.now();
+        const iv = setInterval(() => {
+          if (settled) { clearInterval(iv); return; }
+          const a = Snd.el;
+          if (!a) return;
+          const d = a.duration;
+          const t = a.currentTime || 0;
+          if (isFinite(d) && d > 0) {
+            const cutAt = Math.max(1.12, d - 0.78);
+            if (a.ended || t >= Math.min(d - 0.02, cutAt)) { clearInterval(iv); fin(true); }
+          } else if (Date.now() - t0 > 2800) {
+            clearInterval(iv); fin(true);
+          }
+        }, 40);
+      });
     }
     /* IR-153: gentle pulse on Next right when a beat finishes, so kids see it is ready (no auto-advance). */
     function pulseNext() {
@@ -185,6 +203,7 @@
 
     function show() {
       const n = beat;
+      playBeat1 = null;
       const view = kit.shell(ctx.app, L, {
         title: "Today's Mission", view: 'stop1di', count: (n + 1) + ' of 3',
         onNext() {
@@ -310,11 +329,42 @@
           Snd.unlocked = true;
           /* IR-150: build the stage once and run the synced hop once (no silent first pass). */
           const fuseAt = C.b1FuseMs || 1150;
-          syncedLive(liveIdx, Math.max(350, fuseAt - 220));
+          syncedLive(0, Math.max(350, fuseAt - 220));
           later(fuseAt, () => { setPhase('fuse'); bounce(); });
           later(fuseAt + 780, () => setPhase('word'));
-          seq(replayList);
+          if (playBeat1) playBeat1(); else seq(replayList, C.b1Gap);
         }
+        playBeat1 = () => {
+          Snd.stop();
+          const list = (C.b1 || []).filter(Boolean);
+          const gap = C.b1Gap == null ? 70 : C.b1Gap;
+          const switchClip = C.b1SwitchClip;
+          const switchAt = C.b1SwitchAt;
+          const switchLive = C.b1SwitchLive;
+          return (async () => {
+            const id = Snd.id;
+            let switched = false;
+            const goLive = (idx) => {
+              if (idx == null || idx === liveIdx || !C.live[idx]) return;
+              runLive(idx, false);
+            };
+            for (let i = 0; i < list.length; i++) {
+              if (Snd.id !== id) return false;
+              const opts = { keep: true };
+              if (switchClip === i && switchAt != null && switchLive != null) {
+                opts.onTime = (t) => {
+                  if (!switched && t >= switchAt) { switched = true; goLive(switchLive); }
+                };
+              }
+              const ok = await Snd.play(list[i], opts);
+              if (Snd.id !== id) return false;
+              if (ok === false) return false;
+              await sleepMs(gap);
+            }
+            if (!switched && switchLive != null) goLive(switchLive);
+            return true;
+          })();
+        };
         replay.addEventListener('click', replayAll);
         mid.append(replay, stage, C.why ? makeWhy(C, C.live[0]) : null, tiles);
         whyBox = mid.querySelector('.s1-why');
@@ -564,7 +614,7 @@
         card.append(h('div', { class: 's1-caprow' }, tog), cap);
       }
 
-      const replayFn = () => seq(replayList);
+      const replayFn = () => (n === 0 && playBeat1 ? playBeat1() : seq(replayList, n === 0 ? C.b1Gap : undefined));
       view.setReplay(replayFn);
       /* IR-154: a small settle pause (~350 ms, was 80 ms) after a Stop 1 beat/slide appears before Jenny starts talking.
          Beat 1's Living Letters start in this same timer, so hop to bump to fuse to word stays synced with the narration. */
