@@ -6,16 +6,16 @@
   function make(N, WORDS, FILL, HEARTW, SOUNDW) {
   const P = '#/chest' + N;
   const GAMES = [
-    { id: 'flip', title: 'Flip and Match', blurb: 'Turn two cards. Find the pair.', icon: 'play' },
-    { id: 'catch', title: 'Catch the Word', blurb: 'Hear a word. Catch it as it floats by.', icon: 'play' },
-    { id: 'find', title: 'Find the Word', blurb: 'Look at the word. Find it in the box.', icon: 'play' },
-    { id: 'pop', title: 'Word Pop', blurb: 'Hear a word. Pop the matching bubble.', icon: 'play' },
-    { id: 'build', title: 'Build the Word', blurb: 'Hear a word. Tap the letters to spell it.', icon: 'play' },
-    { id: 'missing', title: 'Missing Letter', blurb: 'One letter is missing. Tap the right one.', icon: 'play' },
-    { id: 'spell', title: 'Spell It', blurb: 'Hear a word. Zip helps you build it letter by letter.', icon: 'play' },
-    { id: 'sort', title: 'Word Sort', blurb: 'Hear a word. Tap the group it belongs to.', icon: 'play' },
-    { id: 'sentence', title: 'Sentence Fill-in', blurb: 'Hear a sentence. Tap the word that fits.', icon: 'play' },
-    { id: 'trace', title: 'Trace and Say', blurb: 'Trace the dotted word. Then say it.', icon: 'play' }
+    { id: 'flip', title: 'Flip and Match', blurb: 'Turn two cards. Find the pair.', icon: 'play', pic: 'foundation/img/games/icons/flip.svg' },
+    { id: 'catch', title: 'Catch the Word', blurb: 'Hear a word. Catch it as it floats by.', icon: 'play', pic: 'foundation/img/games/icons/catch.svg' },
+    { id: 'find', title: 'Find the Word', blurb: 'Look at the word. Find it in the box.', icon: 'play', pic: 'foundation/img/games/icons/find.svg' },
+    { id: 'pop', title: 'Word Pop', blurb: 'Hear a word. Pop the matching bubble.', icon: 'play', pic: 'foundation/img/games/icons/pop.svg' },
+    { id: 'build', title: 'Build the Word', blurb: 'Hear a word. Tap the letters to spell it.', icon: 'play', pic: 'foundation/img/games/icons/build.svg' },
+    { id: 'missing', title: 'Missing Letter', blurb: 'One letter is missing. Tap the right one.', icon: 'play', pic: 'foundation/img/games/icons/missing.svg' },
+    { id: 'spell', title: 'Spell It', blurb: 'Hear a word. Zip helps you build it letter by letter.', icon: 'play', pic: 'foundation/img/games/icons/zip.svg' },
+    { id: 'sort', title: 'Word Sort', blurb: 'Hear a word. Tap the group it belongs to.', icon: 'play', pic: 'foundation/img/games/icons/sort.svg' },
+    { id: 'sentence', title: 'Sentence Fill-in', blurb: 'Hear a sentence. Tap the word that fits.', icon: 'play', pic: 'foundation/img/games/icons/bridge.svg' },
+    { id: 'trace', title: 'Trace and Say', blurb: 'Trace the dotted word. Then say it.', icon: 'play', pic: 'foundation/img/games/icons/trace.svg' }
   ];
   /* Back/Next chain across all games: chest menu, 1 .. 6, chest menu */
   const navFor = (id) => { const i = GAMES.findIndex((g) => g.id === id); const pv = GAMES[i - 1], nx = GAMES[i + 1];
@@ -216,16 +216,17 @@
 
   /* ---- menu ---- */
   function menu(app) {
-    const cards = GAMES.map((g, i) => h('li', null, h('button', { class: 'stopcard gamestop', type: 'button', 'data-game': g.id, onclick: () => { location.hash = P + '/' + g.id; }, 'aria-label': (i + 1) + '. ' + g.title + '. ' + g.blurb },
-      h('span', { class: 'snum', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'sico', 'aria-hidden': 'true' }, icon('play')),
-      h('span', { class: 'stxt' }, h('b', null, g.title), h('small', null, g.blurb)), h('span', { class: 'sside' }, h('span', { class: 'slabel' }, 'Play')))));
+    const cards = GAMES.map((g, i) => h('li', null, h('button', { class: 'chesttile', type: 'button', 'data-game': g.id, onclick: () => { location.hash = P + '/' + g.id; }, 'aria-label': (i + 1) + '. ' + g.title + '. ' + g.blurb },
+      h('span', { class: 'gamenum', 'aria-hidden': 'true' }, String(i + 1)),
+      g.pic ? h('img', { class: 'gamepic', src: g.pic, alt: '' }) : h('span', { class: 'gameico', 'aria-hidden': 'true' }, icon('play')),
+      h('span', { class: 'gametxt' }, h('b', null, g.title), h('span', { class: 'gamenote' }, g.blurb)))));
     const chips = h('div', { class: 'wordchips', 'aria-label': 'The ' + WORDS.length + ' words' }, ...WORDS.map((w) => { const b = wordCard(w, 'mini'); b.addEventListener('click', () => IR.sayWord(w)); return b; }));
     app.append(h('div', { class: 'screen trailscreen unitpage chestmenu' },
       h('header', { class: 'top2' }, chestNav()),
       h('div', { class: 'unitwrap' },
         h('section', { class: 'unithero' }, h('div', { class: 'chestbig', html: IR.chestSVG(N, 'hero') }), h('div', { class: 'ut-title' }, h('span', { class: 'ut-isle' }, 'Level ' + N + ' treasure'), h('h1', null, 'Treasure chest ' + N)),
           h('p', { class: 'small' }, WORDS.length + ' words. Play the games as often as you like. They never hold anything up.')),
-        h('section', { class: 'ugrp activities' }, h('h2', { class: 'ugrp-t' }, icon('play'), 'Games', h('small', null, 'Play as often as you like')), h('ol', { class: 'stoplist' }, ...cards)),
+        h('section', { class: 'ugrp activities' }, h('h2', { class: 'ugrp-t' }, icon('play'), 'Games', h('small', null, 'Play as often as you like')), h('ol', { class: 'chestgames' }, ...cards)),
         h('section', { class: 'ugrp' }, h('h2', { class: 'ugrp-t' }, 'The words', h('small', null, 'A star means a heart word you learned. Tap a word to hear it.')), chips)),
       h('div', { class: 'lesson-nav trail-nav' },
         h('button', { class: 'btn big next', type: 'button', 'aria-label': 'Next: Flip and Match', onclick: () => { location.hash = P + '/flip'; } }, 'Next', icon('next')))));

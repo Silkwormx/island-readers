@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FFF1E2"/>
+  <rect x="8" y="22" width="14" height="20" rx="3.5" fill="#fff" stroke="#C4A574" stroke-width="2"/>
+  <rect x="25" y="22" width="14" height="20" rx="3.5" fill="#FFF8D6" stroke="#F28C00" stroke-width="2.4"/>
+  <rect x="42" y="22" width="14" height="20" rx="3.5" fill="#fff" stroke="#C4A574" stroke-width="2"/>
+  <text x="15" y="36" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="13" font-weight="700" fill="#2B2540">c</text>
+  <text x="32" y="36" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="14" font-weight="700" fill="#C95A10">?</text>
+  <text x="49" y="36" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-size="13" font-weight="700" fill="#2B2540">t</text>
+</svg>

@@ -26,16 +26,14 @@ test('My Progress opens the original painted winding-island trail map popup and 
   assert.match(progress, /'You are here: Unit ' \+ here/);
   assert.match(progress, /Golden Bell/);
   assert.match(progress, /IR\.progressTabs \? IR\.progressTabs\('map'\)/);
-  assert.match(progress, /placeMap/);
-  assert.match(progress, /cols = phone \? 4 : 6/);
-  assert.match(progress, /openTrailBell\(n\)/);
-  assert.match(progress, /location\.hash = '#\/foundation'/);
-  assert.equal(progress.includes('standOnTrail(trail'), false);
-  for (let n = 1; n <= 22; n++) {
-    const file = 'img/sky/stops/u' + String(n).padStart(2, '0') + '.webp';
-    assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
-  }
-  assert.ok(fs.existsSync(new URL('../img/sky/stops/f.webp', import.meta.url)));
+
+  assert.match(progress, /class: 'screen home simplepage trailpage'/);
+  assert.match(screens, /hash\.startsWith\('#\/trail'\)\) islandTrailPage\(\)/);
+  // The 23-tree banyan map is gone.
+  assert.equal(screens.includes('progresstrail'), false);
+  assert.equal(screens.includes('progressmap'), false);
+  assert.ok(fs.existsSync(new URL('../img/trail/trail_map.webp', import.meta.url)));
+  assert.match(sw, /"\.\/img\/trail\/trail_map\.webp"/);
   assert.match(sw, /const CACHE = 'ir-20261228u61anim'/);
 });
 
