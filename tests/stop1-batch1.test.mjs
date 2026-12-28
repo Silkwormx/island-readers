@@ -46,7 +46,7 @@ async function waitFor(url, tries = 50) {
 }
 
 test('cache bumped and reusable Stop 1 sync engine is wired', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228stop1b2'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261229stop1b3'/);
   const src = read('js/stop1_direct.js');
   const css = read('stop1_direct.css');
   assert.match(src, /C\.b1Anim === 'sync'/);

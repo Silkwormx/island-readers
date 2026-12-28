@@ -47,7 +47,7 @@ function lessonSlice(file, key) {
 }
 
 test('cache bumped and Units 5-10 Stop 1 lessons use the sync engine except u61', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261228stop1b2'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261229stop1b3'/);
   const u61 = lessonSlice('js/data_stop1_u6_10.js', 'u61');
   assert.match(u61, /b1Anim: 'ses'/);
   assert.doesNotMatch(u61, /b1Anim: 'sync'/);

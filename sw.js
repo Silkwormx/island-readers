@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261228stop1b2';
+const CACHE = 'ir-20261229stop1b3';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -4940,6 +4940,34 @@ const ASSETS = [
   "./img/stop1/go.webp",
   "./img/stop1/got.webp",
   "./img/stop1/wild.webp",
+  "./img/stop1/blew.webp",
+  "./img/stop1/blue.webp",
+  "./img/stop1/bought.webp",
+  "./img/stop1/eight.webp",
+  "./img/stop1/feet.webp",
+  "./img/stop1/few.webp",
+  "./img/stop1/grow.webp",
+  "./img/stop1/honey.webp",
+  "./img/stop1/join.webp",
+  "./img/stop1/lie.webp",
+  "./img/stop1/look.webp",
+  "./img/stop1/mail.webp",
+  "./img/stop1/new.webp",
+  "./img/stop1/own.webp",
+  "./img/stop1/play.webp",
+  "./img/stop1/point.webp",
+  "./img/stop1/push.webp",
+  "./img/stop1/right.webp",
+  "./img/stop1/rough.webp",
+  "./img/stop1/show.webp",
+  "./img/stop1/sleigh.webp",
+  "./img/stop1/stay.webp",
+  "./img/stop1/team.webp",
+  "./img/stop1/though.webp",
+  "./img/stop1/thought.webp",
+  "./img/stop1/tough.webp",
+  "./img/stop1/vein.webp",
+  "./img/stop1/weigh.webp",
   "./audio/stop1/b1_u11_a.mp3",
   "./audio/stop1/b1_u11_b.mp3",
   "./audio/stop1/b1_u141_a.mp3",

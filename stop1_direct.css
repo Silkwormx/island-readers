@@ -623,9 +623,12 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
   .s1-sync-bin{padding:.28rem .24rem .32rem;border-radius:16px}
   .s1-sync-pill,.s1-sync-chip{font-size:1rem}
   .s1-sync-compare{gap:.35rem}
+  .s1-sync-bins:has(.s1-sync-bin:nth-child(3)) .s1-sync-bin{flex:1 1 calc(33.33% - .35rem);max-width:none}
   .s1-sync-bins:has(.s1-sync-bin:nth-child(4)) .s1-sync-bin,
   .s1-sync-bins:has(.s1-sync-bin:nth-child(5)) .s1-sync-bin{flex:1 1 calc(50% - .4rem);max-width:none}
+  .s1-sync-binwhere{overflow-wrap:anywhere}
   .s1-syncmeet .s1-sync-teams:has(.s1-sync-team:nth-child(5)) .s1-sync-team{min-width:52px;height:48px;font-size:1.35rem}
+  .s1-sync-team[data-team="eigh"],.s1-sync-team[data-team="ough"],.s1-sync-team[data-team="igh"]{font-size:1.45rem;min-width:70px}
 }
 @media (prefers-reduced-motion:reduce){
   .s1-sync-team.is-now,.s1-sync-pill{animation:none!important}
