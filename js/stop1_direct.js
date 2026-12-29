@@ -523,7 +523,7 @@
           teams.append(h('span', { class: 's1-sync-team', 'data-team': LV.team }, h('span', { class: 's1-glyph' }, LV.team)));
         });
         const picWrap = h('div', { class: 's1-sync-pic' });
-        const picImg = h('img', { alt: '', draggable: 'false' });
+        const picImg = h('img', { alt: '', draggable: 'false', hidden: true });
         picWrap.append(picImg);
         const wordBtn = h('button', { class: 's1-sync-word', type: 'button', 'aria-label': 'Hear the example word' });
         const beats = h('div', { class: 's1-sync-beats', 'aria-hidden': 'true' });
@@ -539,6 +539,14 @@
         const tiles = h('div', { class: 's1-tiles', role: 'group', 'aria-label': 'Sound tiles' });
         const examples = C.b1Examples || [];
         const binDefs = C.b1Bins || [];
+        /* Compound and syllable lessons used to park leftover word parts (set/top, kin/bit)
+           as sound-team tiles. Join mode keeps those parts on the board only as the two
+           pieces of the word currently being taught. */
+        const joinMode = C.b1Join || '';
+        if (joinMode) {
+          board.classList.add('is-join');
+          mid.classList.add('is-join');
+        }
 
         function beatGroups(ex) {
           if (ex && ex.beats && ex.beats.length) return ex.beats;
@@ -563,7 +571,47 @@
           });
           tiles.querySelectorAll('.s1-tile').forEach((t) => t.classList.toggle('is-now', !!team && t.dataset.tile === team));
         }
+        function joinParts(ex) {
+          const beats = beatGroups(ex);
+          if (beats.length >= 2) return beats;
+          return [ex && ex.pre, ex && ex.team, ex && ex.post].filter(Boolean);
+        }
+        function exampleForLive(idx) {
+          const LV = (C.live || [])[idx || 0] || (C.live || [])[0];
+          return examples.find((ex) => LV && ex.word === LV.word) || examples[idx || 0] || examples[0] || null;
+        }
+        function renderJoin(ex, joined) {
+          currentEx = ex || null;
+          wordBtn.innerHTML = '';
+          beats.innerHTML = '';
+          beats.hidden = true;
+          if (!ex) {
+            picImg.removeAttribute('src'); picImg.alt = ''; picImg.hidden = true;
+            wordBtn.hidden = true;
+            return;
+          }
+          if (ex.pic) { picImg.src = ex.pic; picImg.alt = ex.word; picImg.hidden = false; }
+          else { picImg.removeAttribute('src'); picImg.alt = ''; picImg.hidden = true; }
+          wordBtn.hidden = false;
+          wordBtn.setAttribute('aria-label', 'Hear ' + ex.word);
+          const parts = joinParts(ex);
+          const row = h('span', { class: 's1-sync-join' + (joined ? ' is-joined' : ' is-apart') });
+          parts.forEach((part, i) => {
+            if (i) row.append(h('span', { class: 's1-sync-joinop', 'aria-hidden': 'true' }, joinMode === 'syllable' ? '\u00b7' : '+'));
+            row.append(h('span', { class: 's1-sync-joinpart' }, part));
+          });
+          if (joined) {
+            row.append(h('span', { class: 's1-sync-joinequals' },
+              h('span', { class: 's1-sync-joineq', 'aria-hidden': 'true' }, '='),
+              h('span', { class: 's1-sync-joinword' }, ex.word)));
+          }
+          wordBtn.append(row);
+        }
         function renderExample(ex) {
+          if (joinMode) {
+            renderJoin(ex, !!ex);
+            return;
+          }
           currentEx = ex || null;
           wordBtn.innerHTML = '';
           beats.innerHTML = '';
@@ -649,11 +697,13 @@
           const stage = cue.stage || 'intro';
           board.setAttribute('data-stage', stage);
           if (stage === 'intro') {
-            renderExample(null);
+            if (joinMode) renderJoin(examples[0] || null, false);
+            else renderExample(null);
             lightTeam(cue.team || '');
             setWhy(cue.team || (C.live[0] && C.live[0].team));
           } else if (stage === 'team' || stage === 'sound') {
             const LV = C.live[cue.live || 0] || C.live[0];
+            if (joinMode) renderJoin(exampleForLive(cue.live || 0), false);
             lightTeam(LV && LV.team);
             setWhy(LV && LV.team);
             if (stage === 'sound') board.classList.add('is-soundpulse');
@@ -741,19 +791,21 @@
           Snd.play(currentEx.audio);
         });
 
-        C.live.forEach((LV) => {
-          const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, h('span', { class: 's1-glyph' }, LV.team));
-          tile.addEventListener('click', () => {
-            tapped[LV.team] = 1;
-            tile.classList.add('is-lit', 'is-glow');
-            setTimeout(() => tile.classList.remove('is-glow'), 900);
-            Snd.stop();
-            syncGen += 1;
-            applyCue({ stage: 'sound', live: C.live.indexOf(LV) });
-            playSound(soundOf(LV, C));
+        if (!joinMode) {
+          C.live.forEach((LV) => {
+            const tile = h('button', { class: 's1-tile' + (tapped[LV.team] ? ' is-lit' : ''), type: 'button', 'data-tile': LV.team, 'aria-label': 'Sound tile ' + LV.team.split('').join(' ') }, h('span', { class: 's1-glyph' }, LV.team));
+            tile.addEventListener('click', () => {
+              tapped[LV.team] = 1;
+              tile.classList.add('is-lit', 'is-glow');
+              setTimeout(() => tile.classList.remove('is-glow'), 900);
+              Snd.stop();
+              syncGen += 1;
+              applyCue({ stage: 'sound', live: C.live.indexOf(LV) });
+              playSound(soundOf(LV, C));
+            });
+            tiles.append(tile);
           });
-          tiles.append(tile);
-        });
+        }
 
         playBeat1 = () => {
           Snd.stop();
@@ -783,10 +835,12 @@
           playBeat1();
         }
         replay.addEventListener('click', replayAll);
-        mid.append(replay, board, C.why ? makeWhy(C, C.live[0]) : null, tiles);
+        if (joinMode) mid.append(replay, board, C.why ? makeWhy(C, C.live[0]) : null);
+        else mid.append(replay, board, C.why ? makeWhy(C, C.live[0]) : null, tiles);
         whyBox = mid.querySelector('.s1-why');
         guides.append(mid);
         body.append(guides);
+        if (joinMode) resetSync();
         liveStart = () => { resetSync(); };
       } else if (n === 0) {
         replayList = C.b1; caption = C.b1cap;
