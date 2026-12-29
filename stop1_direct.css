@@ -613,6 +613,21 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
 .s1-sync-chip{display:inline-flex;align-items:center;gap:.28rem;padding:.18rem .45rem .16rem .22rem;font-family:"Andika",sans-serif;font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:700;color:#3b2f2a;background:#fff;border:2.5px solid #3b2f2a;border-radius:14px;cursor:pointer}
 .s1-sync-chip img{width:28px;height:28px;object-fit:cover;border-radius:8px}
 .s1-sync-chip.is-now{border-color:#e8823a;background:#fff1dc;color:#d9661d}
+.s1-sync.is-join .s1-sync-teams{display:none!important}
+.s1-sync.is-join[data-stage="intro"] .s1-sync-teach,
+.s1-sync.is-join[data-stage="team"] .s1-sync-teach,
+.s1-sync.is-join[data-stage="sound"] .s1-sync-teach{display:flex}
+.s1-sync.is-join .s1-sync-teach{flex-wrap:wrap}
+.s1-sync.is-join .s1-sync-wordcol{min-width:min-content}
+.s1-sync.is-join .s1-sync-word{flex-wrap:nowrap;gap:.28rem .4rem;max-width:100%;font-size:clamp(1.55rem,3.6vw,2.7rem)}
+.s1-sync-join{display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.28rem .38rem;max-width:100%}
+.s1-sync-joinpart,.s1-sync-joinword{display:inline-flex;align-items:center;justify-content:center;min-width:2.1em;padding:.12em .38em .08em;border:3px solid #3b2f2a;border-radius:16px;background:#fff;line-height:1.05}
+.s1-sync-joinword{border-color:#e8823a;background:#fff1dc;color:#d9661d}
+.s1-sync-joinop,.s1-sync-joineq{font-weight:700;color:#c96a26;padding:0 .04em}
+.s1-sync-joinequals{display:inline-flex;align-items:center;gap:.28rem;flex:none}
+.s1-sync-join.is-apart .s1-sync-joinpart{animation:s1sespop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.s1-sync-join.is-joined .s1-sync-joinpart{border-color:#e8823a;background:#fff8ee}
+.s1-syncmeet.is-join .s1-tiles{display:none}
 .s1-syncmeet:has(.s1-sync[data-stage="sort"]) .s1-tiles,
 .s1-syncmeet:has(.s1-sync[data-stage="done"]) .s1-tiles,
 .s1-syncmeet:has(.s1-sync[data-stage="compare"]) .s1-tiles{display:none}
@@ -638,11 +653,18 @@ body.calm .s1-ses-end.is-now,body.calm .s1-ses-tile.is-snap,body.calm .s1-ses-ch
   .s1-sync-team[data-team="eigh"],.s1-sync-team[data-team="ough"],.s1-sync-team[data-team="igh"]{font-size:1.45rem;min-width:70px}
   .s1-sync-team[data-team="tion"],.s1-sync-team[data-team="ture"],.s1-sync-team[data-team="ment"]{font-size:1.35rem;min-width:72px}
   .s1-sync-word{font-size:clamp(1.45rem,6.4vw,2.05rem)}
+  .s1-sync.is-join .s1-sync-teach{flex-direction:column}
+  .s1-sync.is-join .s1-sync-word{font-size:clamp(1.28rem,6.2vw,1.7rem)}
+  .s1-sync-joinpart,.s1-sync-joinword{min-width:1.8em;padding:.1em .28em .06em;border-width:2.5px;border-radius:12px}
+  .s1-sync.is-join .s1-sync-pic{width:68px;height:68px}
 }
 @media (prefers-reduced-motion:reduce){
   .s1-sync-team.is-now,.s1-sync-pill{animation:none!important}
 }
-body.calm .s1-sync-team.is-now,body.calm .s1-sync-pill{animation:none!important}
+body.calm .s1-sync-team.is-now,body.calm .s1-sync-pill,body.calm .s1-sync-join.is-apart .s1-sync-joinpart{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  .s1-sync-join.is-apart .s1-sync-joinpart{animation:none!important}
+}
 
 /* Unit 6.1: word-choice pills grow with the word. Phone Beat 2 used to keep three
    nowrap pills on one row, so rocks, boxes, foxes, and dishes ran past the card. */

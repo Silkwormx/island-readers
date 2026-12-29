@@ -198,6 +198,7 @@
       ],
       b1: [A + 'b1_u71_a.mp3'],
       b1Anim: 'sync',
+      b1Join: 'compound',
       b1Examples: [
         { word: 'sunset', pic: 'img/u7pics/sunset.webp', audio: 'audio/w_sunset.mp3', team: 'set', pre: 'sun', post: '', beats: ['sun', 'set'], g: 0 },
         { word: 'laptop', pic: 'img/u7pics/laptop.webp', audio: 'audio/w_laptop.mp3', team: 'top', pre: 'lap', post: '', beats: ['lap', 'top'], g: 0 },
@@ -244,6 +245,7 @@
       ],
       b1: [A + 'b1_u72_a.mp3'],
       b1Anim: 'sync',
+      b1Join: 'syllable',
       b1Bins: [{ team: 'Split', where: 'Two middle letters', g: 0 }, { team: 'Double', where: 'Double middle letters', g: 1 }],
       b1Examples: [
         { word: 'napkin', pic: 'img/u7pics/napkin.webp', audio: 'audio/w_napkin.mp3', team: 'kin', pre: 'nap', post: '', beats: ['nap', 'kin'], g: 0 },
