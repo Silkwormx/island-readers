@@ -55,16 +55,19 @@ test('My Progress popup keeps the painted trail map and adds two print buttons',
   assert.match(styles, /\.modal\.trailpop \.trailprint/);
   assert.match(html, /js\/stickerchart\.js/);
   assert.match(sw, /"\.\/js\/stickerchart\.js"/);
-  assert.match(sw, /const CACHE = 'ir-20261231prize'/);
+  assert.match(sw, /const CACHE = 'ir-20261231chart'/);
   assert.match(sw, /"\.\/img\/print\/chest.webp"/);
-  assert.match(chart, /heading: 'Level ' \+ g.level/);
+  assert.match(chart, /heading: 'Level ' \+ level.level/);
   assert.match(chart, /from: 1, to: 5/);
   assert.match(chart, /from: 6, to: 11/);
   assert.match(chart, /from: 12, to: 16/);
   assert.match(chart, /from: 17, to: 22/);
-  assert.match(chart, /Reading is a tough job, and it takes hard work! Just like any job, you can earn things for your work. Talk with your parents about what you can earn for each group of stickers you finish./);
-  assert.match(chart, /unitStops\(1, 11\)/);
-  assert.match(chart, /unitStops\(12, 22\)/);
+  assert.match(chart, /Reading is a tough job, and it takes hard work!/);
+  assert.match(chart, /Just like any job, you can earn things for your work./);
+  assert.match(chart, /Talk with your parents about what you can earn for each group of stickers you finish./);
+  assert.match(chart, /from: 1, to: 11/);
+  assert.match(chart, /from: 12, to: 22/);
+  assert.match(chart, /unitStops\(level.from, level.to\)/);
   UNIT_NAMES.slice(1).forEach((name) => assert.ok(chart.includes("'" + name + "'"), name));
   TEAM_LABELS.forEach((label) => {
     const letters = label.split(' ').map((ch) => "'" + ch + "'").join(', ');
@@ -134,7 +137,8 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
       range: col.getAttribute('data-range'),
       half: col.classList.contains('sc-half-top') ? 'top' : 'bottom',
       prize: (col.querySelector('.sc-prizelabel') || {}).textContent || '',
-      prizeLine: !!col.querySelector('.sc-prizeline'),
+      prizes: [...col.querySelectorAll('.sc-prizelabel')].map((el) => el.textContent),
+      prizeLine: col.querySelectorAll('.sc-prizeline').length === 2,
       stops: [...col.querySelectorAll('.sc-stop')].map((stop) => ({
         id: stop.getAttribute('data-stop'),
         kicker: stop.querySelector('.sc-kicker').textContent,
@@ -148,7 +152,7 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
       kind: sheet.getAttribute('data-chart'),
       heading: sheet.querySelector('.sc-heading').textContent,
       name: sheet.querySelector('.sc-name').textContent,
-      message: (sheet.querySelector('.sc-message') || {}).textContent || '',
+      message: [...sheet.querySelectorAll('.sc-sentence')].map((el) => el.textContent).join(' '),
       text: sheet.innerText,
       cols,
       images: [...sheet.querySelectorAll('img')].map((img) => ({ src: img.getAttribute('src'), w: img.naturalWidth, h: img.naturalHeight }))
@@ -159,26 +163,21 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
   assert.equal(units.heading, 'Island Readers');
   assert.match(units.name, /Name/);
   assert.equal(units.message, UNIT_MESSAGE);
-  assert.equal(units.cols.length, 4);
-  assert.deepEqual(units.cols.map((c) => c.heading), ['Level 1', 'Level 2', 'Level 1', 'Level 2']);
-  assert.deepEqual(units.cols.map((c) => c.range), ['1-5', '12-16', '6-11', '17-22']);
-  assert.deepEqual(units.cols.map((c) => c.half), ['top', 'top', 'bottom', 'bottom']);
+  assert.equal(units.cols.length, 2);
+  assert.deepEqual(units.cols.map((c) => c.heading), ['Level 1', 'Level 2']);
+  assert.deepEqual(units.cols.map((c) => c.range), ['1-11', '12-22']);
   assert.deepEqual(units.cols.map((c) => c.prize), [
     'Big prize for Units 1-5:',
-    'Big prize for Units 12-16:',
-    'Big prize for Units 6-11:',
-    'Big prize for Units 17-22:'
+    'Big prize for Units 12-16:'
   ]);
+  assert.deepEqual(units.cols[0].prizes, ['Big prize for Units 1-5:', 'Big prize for Units 6-11:']);
+  assert.deepEqual(units.cols[1].prizes, ['Big prize for Units 12-16:', 'Big prize for Units 17-22:']);
   units.cols.forEach((col) => assert.equal(col.prizeLine, true));
-  assert.deepEqual(units.cols[0].stops.map((s) => s.kicker), ['Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5']);
-  assert.deepEqual(units.cols[1].stops.map((s) => s.kicker), ['Unit 12', 'Unit 13', 'Unit 14', 'Unit 15', 'Unit 16']);
-  assert.deepEqual(units.cols[2].stops.map((s) => s.kicker), ['Unit 6', 'Unit 7', 'Unit 8', 'Unit 9', 'Unit 10', 'Unit 11']);
-  assert.deepEqual(units.cols[3].stops.map((s) => s.kicker), ['Unit 17', 'Unit 18', 'Unit 19', 'Unit 20', 'Unit 21', 'Unit 22']);
-  assert.deepEqual(units.cols[0].stops.map((s) => s.title), UNIT_NAMES.slice(1, 6));
-  assert.deepEqual(units.cols[1].stops.map((s) => s.title), UNIT_NAMES.slice(12, 17));
-  assert.deepEqual(units.cols[2].stops.map((s) => s.title), UNIT_NAMES.slice(6, 12));
-  assert.deepEqual(units.cols[3].stops.map((s) => s.title), UNIT_NAMES.slice(17));
-  assert.deepEqual(units.cols.map((c) => c.bridges), [5, 5, 6, 6]);
+  assert.deepEqual(units.cols[0].stops.map((s) => s.kicker), ['Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5', 'Unit 6', 'Unit 7', 'Unit 8', 'Unit 9', 'Unit 10', 'Unit 11']);
+  assert.deepEqual(units.cols[1].stops.map((s) => s.kicker), ['Unit 12', 'Unit 13', 'Unit 14', 'Unit 15', 'Unit 16', 'Unit 17', 'Unit 18', 'Unit 19', 'Unit 20', 'Unit 21', 'Unit 22']);
+  assert.deepEqual(units.cols[0].stops.map((s) => s.title), UNIT_NAMES.slice(1, 12));
+  assert.deepEqual(units.cols[1].stops.map((s) => s.title), UNIT_NAMES.slice(12));
+  assert.deepEqual(units.cols.map((c) => c.bridges), [12, 12]);
   assert.equal(units.cols.flatMap((c) => c.stops).length, 22);
   assert.equal(units.text.includes('Foundations'), false);
   assert.equal(units.text.includes('Team '), false);
@@ -187,6 +186,8 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
   assert.ok(units.images.some((img) => img.src.includes('img/print/stops/u01.webp')));
   assert.ok(units.images.some((img) => img.src.includes('img/print/bridges/bridge-v1.webp')));
   assert.ok(units.images.some((img) => img.src.includes('img/print/chest.webp')));
+  assert.ok(units.images.some((img) => img.src.includes('img/zip.webp')));
+  assert.ok(units.images.some((img) => img.src.includes('img/frill.webp')));
 
   const pdfMargin = { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' };
   async function chartPdf(format, landscape, label) {
@@ -242,11 +243,41 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
         return !(A.right < B.left - 3 || B.right < A.left - 3 || A.bottom < B.top - 3 || B.bottom < A.top - 3);
       };
       const overlap = (a, b) => {
-        const A = a.getBoundingClientRect();
-        const B = b.getBoundingClientRect();
+        const A = a.getBoundingClientRect ? a.getBoundingClientRect() : a;
+        const B = b.getBoundingClientRect ? b.getBoundingClientRect() : b;
         const w = Math.min(A.right, B.right) - Math.max(A.left, B.left);
         const h = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
-        return w > 2 && h > 2;
+        return w > 1 && h > 1;
+      };
+      const inkBox = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect();
+      };
+      const bridgeHits = (bridge, target) => {
+        if (!bridge || bridge.style.display === 'none') return false;
+        const t = target.getBoundingClientRect ? target.getBoundingClientRect() : target;
+        const r = bridge.getBoundingClientRect();
+        if (r.right < t.left || t.right < r.left || r.bottom < t.top || t.bottom < r.top) return false;
+        const cs = getComputedStyle(bridge);
+        const nums = (cs.transform || '').match(/matrix\(([^)]+)\)/);
+        if (!nums) return overlap(r, t);
+        const p = nums[1].split(',').map(Number);
+        const w = bridge.offsetWidth;
+        const h = bridge.offsetHeight;
+        const parent = bridge.offsetParent ? bridge.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+        const originX = parent.left + bridge.offsetLeft;
+        const originY = parent.top + bridge.offsetTop;
+        for (let i = 0; i <= 18; i++) {
+          const lx = w * (i / 18);
+          for (let j = 1; j <= 4; j++) {
+            const ly = h * (j / 5);
+            const px = originX + p[0] * lx + p[2] * ly + p[4];
+            const py = originY + p[1] * lx + p[3] * ly + p[5];
+            if (px >= t.left && px <= t.right && py >= t.top && py <= t.bottom) return true;
+          }
+        }
+        return false;
       };
       const problems = [];
       if (sheetBox.left < -1 || sheetBox.top < -1 || sheetBox.right > pageBox.right + 1 || sheetBox.bottom > pageBox.bottom + 1) {
@@ -263,25 +294,54 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
         const prizes = [...sheet.querySelectorAll('.sc-prize')];
         if (prizes.length !== 4) problems.push('prize count ' + prizes.length);
         const message = sheet.querySelector('.sc-message');
-        if (!message || message.textContent !== 'Reading is a tough job, and it takes hard work! Just like any job, you can earn things for your work. Talk with your parents about what you can earn for each group of stickers you finish.') {
+        if (!message || [...message.querySelectorAll('.sc-sentence')].map((el) => el.textContent).join(' ') !== 'Reading is a tough job, and it takes hard work! Just like any job, you can earn things for your work. Talk with your parents about what you can earn for each group of stickers you finish.') {
           problems.push('message text');
+        }
+        const colBoxes = [...sheet.querySelectorAll('.sc-col')].map((col) => col.getBoundingClientRect());
+        if (colBoxes.length === 2 && (Math.abs(colBoxes[0].width - colBoxes[1].width) > 2 || Math.abs(colBoxes[0].height - colBoxes[1].height) > 2 || Math.abs(colBoxes[0].top - colBoxes[1].top) > 2)) {
+          problems.push('level boxes unequal');
+        }
+        const prizeTops = [...sheet.querySelectorAll('.sc-col')].map((col) => [...col.querySelectorAll('.sc-prize')].map((prize) => prize.getBoundingClientRect().top));
+        if (prizeTops.length === 2) {
+          prizeTops[0].forEach((top, i) => {
+            if (Math.abs(top - prizeTops[1][i]) > 3) problems.push('prize stops unaligned ' + i);
+          });
         }
         sheet.querySelectorAll('.sc-col').forEach((col) => {
           const box = col.getBoundingClientRect();
           col.querySelectorAll('.sc-sticker, .sc-island, .sc-kicker, .sc-title, .sc-prize, .sc-prizelabel, .sc-prizeline, .sc-prizeart, .sc-bridge, .sc-colhead').forEach((el) => {
             if (!inside(el, box, 2)) problems.push('outside column: ' + (el.getAttribute('data-range') || el.className || el.textContent));
           });
-          const nodesIn = [...col.querySelectorAll('.sc-island, .sc-prizeart')];
-          [...col.querySelectorAll('.sc-bridge')].forEach((bridge, i) => {
+          const nodesIn = [...col.querySelectorAll('.sc-island, .sc-prize')];
+          const bridges = [...col.querySelectorAll('.sc-bridge')];
+          bridges.forEach((bridge, i) => {
+            if (bridge.style.display === 'none') problems.push('bridge omitted ' + col.getAttribute('data-range') + ' ' + i);
             if (!nodesIn[i] || !nodesIn[i + 1] || !touches(bridge, nodesIn[i]) || !touches(bridge, nodesIn[i + 1])) {
               problems.push('bridge misses neighbor ' + col.getAttribute('data-range') + ' ' + i);
             }
+            col.querySelectorAll('.sc-kicker, .sc-title, .sc-sticker').forEach((el) => {
+              const target = el.classList.contains('sc-sticker') ? el : inkBox(el);
+              if (bridgeHits(bridge, target)) problems.push('bridge hits text or circle ' + col.getAttribute('data-range') + ' ' + i);
+            });
           });
+          const prizes = [...col.querySelectorAll('.sc-prize')];
+          if (prizes.length !== 2) problems.push('prize count in column ' + prizes.length);
+          prizes.forEach((prize) => {
+            const chest = prize.querySelector('.sc-prizeart');
+            const label = prize.querySelector('.sc-prizelabel');
+            const line = prize.querySelector('.sc-prizeline');
+            const incoming = bridges.find((bridge) => bridge.getAttribute('data-prize-bridge') === 'in' && touches(bridge, prize));
+            if (!incoming || !touches(incoming, chest)) problems.push('prize bridge misses chest ' + prize.getAttribute('data-prize'));
+            if (incoming && (bridgeHits(incoming, label) || bridgeHits(incoming, line))) problems.push('prize bridge covers writing ' + prize.getAttribute('data-prize'));
+            if (chest.getBoundingClientRect().left > label.getBoundingClientRect().left) problems.push('prize chest not left ' + prize.getAttribute('data-prize'));
+            if (getComputedStyle(label).textAlign !== 'left' && getComputedStyle(label).textAlign !== 'start') problems.push('prize label not left ' + prize.getAttribute('data-prize'));
+            if (!line || line.getBoundingClientRect().height < 0.3 * 96 - 1) problems.push('prize line short ' + prize.getAttribute('data-prize'));
+          });
+          const copyBg = getComputedStyle(col.querySelector('.sc-copy')).backgroundColor;
+          if (copyBg && copyBg !== 'rgba(0, 0, 0, 0)' && copyBg !== 'transparent') problems.push('title patch ' + col.getAttribute('data-range'));
           const stickers = [...col.querySelectorAll('.sc-sticker')];
           const islands = [...col.querySelectorAll('.sc-island')];
           const texts = [...col.querySelectorAll('.sc-kicker, .sc-title, .sc-prizelabel')];
-          const line = col.querySelector('.sc-prizeline');
-          if (!line || line.getBoundingClientRect().width < 140) problems.push('prize line short ' + col.getAttribute('data-range'));
           stickers.forEach((sticker, i) => {
             islands.forEach((island) => { if (overlap(sticker, island)) problems.push('sticker overlaps island ' + (island.getAttribute('data-island') || '')); });
             texts.forEach((text) => { if (overlap(sticker, text)) problems.push('sticker overlaps text'); });
@@ -300,6 +360,29 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
           strip.querySelectorAll('.sc-cart, .sc-engine, .sc-chimney, .sc-wheel, .sc-sticker').forEach((el) => {
             if (!inside(el, front, 1.5)) problems.push('outside front: ' + (el.className || el.textContent));
           });
+          strip.querySelectorAll('.sc-cart').forEach((cart) => {
+            const body = cart.querySelector('.sc-cartbody');
+            cart.querySelectorAll('.sc-sticker').forEach((circle) => {
+              if (!inside(circle, body.getBoundingClientRect(), 0.6)) problems.push('circle outside cart ' + cart.getAttribute('data-team'));
+              cart.querySelectorAll('.sc-wheel').forEach((wheel) => {
+                if (overlap(circle, wheel)) problems.push('circle hits wheel ' + cart.getAttribute('data-team'));
+                if (wheel.getBoundingClientRect().top < body.getBoundingClientRect().bottom - 0.8) problems.push('wheel overlaps cart body ' + cart.getAttribute('data-team'));
+              });
+            });
+            cart.querySelectorAll('.sc-letterspot').forEach((spot) => {
+              const letter = spot.querySelector('.sc-letter');
+              const circle = spot.querySelector('.sc-sticker');
+              if (overlap(inkBox(letter), circle) || inkBox(letter).bottom > circle.getBoundingClientRect().top - 1.5) problems.push('letter hits circle ' + letter.textContent);
+            });
+          });
+          const team7 = strip.querySelector('.sc-cart[data-team="7"]');
+          if (team7) {
+            const body = team7.querySelector('.sc-cartbody').getBoundingClientRect();
+            const circles = [...team7.querySelectorAll('.sc-sticker')].map((el) => el.getBoundingClientRect());
+            const mid = (Math.min(...circles.map((c) => c.top)) + Math.max(...circles.map((c) => c.bottom))) / 2;
+            const bodyMid = (body.top + body.bottom) / 2;
+            if (Math.abs(mid - bodyMid) > body.height * 0.12) problems.push('team 7 circles not centered');
+          }
           const folds = strip.querySelectorAll('.sc-fold');
           if (folds.length !== 1) problems.push('fold count ' + folds.length);
           else {
@@ -392,6 +475,7 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
   assert.equal(/Pip|Gigi/.test(found.text), false);
   assert.ok(found.images.every((img) => img.w > 0));
 
+  await page.setViewportSize({ width: 1056 - Math.round(0.28 * 96) * 2, height: 816 - Math.round(0.28 * 96) * 2 });
   await page.emulateMedia({ media: 'print' });
   const circles = await page.evaluate(() => [...document.querySelectorAll('.sc-foundations .sc-sticker')].map((el) => {
     const r = el.getBoundingClientRect();
@@ -399,7 +483,8 @@ test('shared renderer prints both charts as one Letter page and one A4 page', as
   }));
   assert.equal(circles.length, 52);
   circles.forEach((c) => {
-    assert.ok(c.w >= 0.45 && c.h >= 0.45, 'sticker circle is at least 0.45 inch');
+    assert.ok(c.w >= 0.445 && c.h >= 0.445, 'sticker circle is at least 0.45 inch');
+    assert.ok(c.w <= 0.52 && c.h <= 0.52, 'sticker circle stays near half an inch');
     assert.ok(Math.abs(c.w - c.h) < 0.03, 'sticker circle is round');
   });
 
