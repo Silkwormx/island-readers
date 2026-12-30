@@ -44,7 +44,7 @@ test('Unit 6.1 Stop 1 Beat 1 animation is wired to narration cues and sort bins'
   assert.match(css, /\.s1-ses\[data-stage="hiss"\]/);
   assert.match(css, /\.s1-ses-bins/);
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261229compound'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261231stickers'/);
 });
 
 test('Unit 6.1 Stop 1 animation stages advance and Repeat resets them', async () => {

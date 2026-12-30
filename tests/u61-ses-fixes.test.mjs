@@ -41,7 +41,7 @@ print(f'{dur:.3f} {end:.3f} {tail:.3f}')
 }
 
 test('cache bumped for the Unit 6.1 -s/-es fixes', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261229compound'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261231stickers'/);
 });
 
 test('Stop 1 waits through -es word endings instead of an 800 ms cutoff', () => {
