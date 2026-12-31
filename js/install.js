@@ -86,6 +86,44 @@
     chip = null;
   }
 
+  function fitHomeCard() {
+    const side = document.querySelector('.screen.home .homeside');
+    const pics = side && side.querySelector('.zfpics');
+    const card = side && side.querySelector('.ir-install-chip');
+    if (!side || !pics || !card) return;
+    try {
+      if (!window.matchMedia('(min-width:1000px)').matches) return;
+    } catch (e) { return; }
+    const extra = side.scrollHeight - side.clientHeight;
+    if (extra <= 2) return;
+    const art = side.querySelector('.homeart') || pics;
+    const next = Math.max(72, Math.round(art.getBoundingClientRect().height - extra - 6));
+    const home = document.querySelector('.screen.home');
+    if (home) home.style.setProperty('--ir-homeart-max', next + 'px');
+  }
+
+  function mountChip(node) {
+    const home = document.querySelector('.screen.home');
+    if (home) {
+      const side = home.querySelector('.homeside');
+      const panel = side && side.querySelector('.homepanel');
+      if (!side || !panel) return false;
+      panel.after(node);
+      try { window.dispatchEvent(new Event('resize')); } catch (e) { /* ignore */ }
+      requestAnimationFrame(() => { fitHomeCard(); requestAnimationFrame(fitHomeCard); });
+      setTimeout(fitHomeCard, 80);
+      setTimeout(fitHomeCard, 320);
+      try {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHomeCard());
+      } catch (e) { /* ignore */ }
+      return true;
+    }
+    const screen = document.querySelector('#app > .screen');
+    if (!screen) return false;
+    screen.insertBefore(node, screen.firstChild);
+    return true;
+  }
+
   function paintChip() {
     if (!shouldShowChip()) { hideChip(); return; }
     if (chip && chip.isConnected) return;
@@ -115,10 +153,10 @@
     close.className = 'ir-install-x';
     close.setAttribute('aria-label', 'Dismiss install option');
     close.textContent = 'Not now';
-    close.addEventListener('click', () => { rememberDismiss(); hideChip(); });
+    close.addEventListener('click', () => { rememberDismiss(); hideChip(); try { window.dispatchEvent(new Event('resize')); } catch (e) { /* ignore */ } });
     actions.append(close);
     chip.append(text, actions);
-    document.body.append(chip);
+    if (!mountChip(chip)) hideChip();
   }
 
   async function promptInstall() {
@@ -175,6 +213,7 @@
     refreshSettings();
   });
   window.addEventListener('hashchange', () => { setTimeout(paintChip, 0); });
+  window.addEventListener('resize', () => { requestAnimationFrame(fitHomeCard); });
   document.addEventListener('play', () => paintChip(), true);
   document.addEventListener('pause', () => paintChip(), true);
   document.addEventListener('ended', () => paintChip(), true);

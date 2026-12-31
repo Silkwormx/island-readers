@@ -109,6 +109,12 @@ test('install prompt is limited to Home and menu screens and hidden when standal
   assert.ok(screens.includes("IR.install.settingsButton"));
   assert.ok(screens.includes('privacy.html'));
   assert.ok(screens.includes("hash.startsWith('#/privacy')"));
+  assert.ok(src.includes(".screen.home"));
+  assert.ok(src.includes('.homeside'));
+  assert.ok(src.includes('panel.after(node)'));
+  const css = read('install.css');
+  assert.equal(/\.ir-install-chip\{[^}]*position:\s*fixed/.test(css), false);
+  assert.ok(css.includes('position:static'));
   const isMenuHash = (hsh) => hsh === '' || hsh === '#' || hsh === '#/' || hsh === '#/home'
     || hsh.indexOf('#/about') === 0
     || hsh.indexOf('#/privacy') === 0
