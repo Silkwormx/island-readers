@@ -1,0 +1,28 @@
+/* Calm install option for grown-ups. Hidden on lesson screens by js/install.js. */
+.ir-install-chip{
+  position:fixed; left:50%; bottom:max(.7rem, env(safe-area-inset-bottom));
+  transform:translateX(-50%); z-index:40;
+  display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:center;
+  max-width:min(34rem, calc(100vw - 1.2rem));
+  padding:.55rem .8rem; border-radius:1rem;
+  background:#FFF8E7; color:#2B2540;
+  border:2px solid #E4D3A8; box-shadow:0 6px 18px rgba(43,37,64,.12);
+  z-index:80;
+  font-family:"Andika","Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
+}
+.ir-install-text{margin:0; font-size:.98rem; letter-spacing:.02em; display:flex; align-items:center; gap:.35rem}
+.ir-install-share{width:1.15rem; height:1.15rem; flex:0 0 auto; color:#0E7C7C}
+.ir-install-actions{display:flex; gap:.4rem; align-items:center}
+.ir-install-go,.ir-install-x{
+  font:inherit; border-radius:.7rem; padding:.28rem .7rem; cursor:pointer;
+  border:2px solid #0E7C7C; background:#0E7C7C; color:#fff;
+}
+.ir-install-x{background:transparent; color:#5b5473; border-color:#cbb98a; white-space:nowrap}
+.ir-install-settings:disabled{opacity:.75; cursor:default}
+.privacy-links{margin-top:1.2rem}
+.privacy-links a{color:#0E7C7C}
+body:has(.ir-install-chip) .aboutscreen,
+body:has(.ir-install-chip) .privacy-page{padding-bottom:6.5rem}
+@media (max-width:480px){
+  .ir-install-chip{flex-direction:column; gap:.45rem; padding:.6rem .75rem}
+}

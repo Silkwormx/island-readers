@@ -1,16 +1,25 @@
 {
-  "name": "Island Readers: Building Reading Confidence Through Phonics",
+  "name": "Island Readers",
   "short_name": "Island Readers",
-  "description": "A phonics app that helps older kids revisit the reading skills they need, with stories, puzzles and games that respect their age.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Phonics practice with Zip and Frill. Foundations and Units 1 to 22, with stories, games, songs, and read-aloud.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#FFF8E7",
   "theme_color": "#FFF8E7",
+  "categories": ["education", "kids"],
   "icons": [
     {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
     {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "img/pwa/wide-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Home with Zip and Frill"},
+    {"src": "img/pwa/wide-lesson.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "A Stop 1 lesson"},
+    {"src": "img/pwa/narrow-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Home on a phone"},
+    {"src": "img/pwa/narrow-lesson.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "A Stop 1 lesson on a phone"}
   ]
 }
