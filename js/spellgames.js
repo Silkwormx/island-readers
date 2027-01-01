@@ -132,7 +132,8 @@
       const row = h('div', { class: 'u11t-choices sg-tiles' });
       const pic = tidePicBox(word);
       const dir = 'Hear the word. Tap the sounds in order to spell it.';
-      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), h('p', { class: 'u11t-prompt' }, dir), pill);
+      const rule = h('p', { class: 'u11t-status sg-rule', 'aria-live': 'polite' }, '\u00a0');
+      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), h('p', { class: 'u11t-prompt' }, dir), pill, rule);
       const titleHint = view.screen && view.screen.querySelector('.u11t-top');
       if (titleHint && !titleHint.querySelector('.sg-spellhint')) {
         titleHint.append(h('p', { class: 'sg-spellhint' }, 'Spell the word you hear.'));
@@ -162,6 +163,8 @@
               wobble(tile);
               const ok = row.querySelector('[data-w="' + want + '"]');
               if (ok) ok.classList.add('u11t-hint');
+              const hint = view.stage.querySelector('.u11t-status, .sg-rule');
+              if (hint) hint.textContent = 'Listen again. Tap the sound that spells this part.';
               Snd.stop();
               K.sayText(word);
               return;
@@ -368,6 +371,8 @@
   }
 
   function buildStop(ctx) {
+    const trace = IR.spellSwap && IR.spellSwap.data && IR.spellSwap.data.T && ctx.L && IR.spellSwap.data.T[ctx.L.key];
+    if (trace && IR.spellSwap.play(ctx, 'trace')) return;
     tidePool(ctx, () => reefPath(ctx, () => ctx.next()));
   }
 

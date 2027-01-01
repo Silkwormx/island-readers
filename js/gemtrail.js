@@ -749,6 +749,13 @@
     games: 'img/home-tiles/word-games.webp',
     books: 'img/home-tiles/story-books.webp'
   };
+  const GAME_THUMB = {
+    pics: 'img/game-thumbs/pics.webp', match: 'img/game-thumbs/pics.webp',
+    sort: 'img/game-thumbs/sort.webp', fsort: 'img/game-thumbs/sort.webp',
+    build: 'img/game-thumbs/build.webp', spell: 'img/game-thumbs/build.webp',
+    ask: 'img/game-thumbs/ask.webp', comp: 'img/game-thumbs/ask.webp',
+    fill: 'img/game-thumbs/fill.webp', read: 'img/game-thumbs/fill.webp'
+  };
   const GAME_ICON = {
     meet: 'foundation/img/games/icons/bell.svg', fmeet: 'foundation/img/games/icons/bell.svg',
     hear: 'foundation/img/games/icons/hear.svg', listen: 'foundation/img/games/icons/hear.svg', where: 'foundation/img/games/icons/find.svg',
@@ -900,7 +907,7 @@
           pic: (u === 0 && FG_GAME_ICON[st.id])
             || (u === 6 && st.id === 'chain' ? 'foundation/img/games/icons/chain-end.svg' : '')
             || (u === 5 && st.id === 'sort' ? 'foundation/img/games/icons/shortlong.svg' : '')
-            || GAME_ICON[st.id] || thumb,
+            || GAME_THUMB[st.id] || GAME_ICON[st.id] || thumb,
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
@@ -4038,7 +4045,7 @@
         }
       });
     },
-    sort(ctx) { if (ctx.L.finish && (ctx.L.finish.items || []).length) { playFinish(ctx, ctx.L.finish); return; } if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sort, 'Sort', 8); },
+    sort(ctx) { if (ctx.L.finish && (ctx.L.finish.items || []).length) { playFinish(ctx, ctx.L.finish); return; } if (ctx.L.soundSort) { playSort(ctx, ctx.L.sort, 'Sort', 8); return; } if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sort, 'Sort', 8); },
     sortWarm(ctx) { if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sortWarm, 'Sort', 4); },
     sortReview(ctx) { if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sortReview, 'Sort', 4); },
     chain(ctx) {
@@ -4918,16 +4925,17 @@
               if (IR.readAloud.praise) IR.readAloud.praise(w);
               else if (IR.readAloud.chime) IR.readAloud.chime();
             },
-            onRetry() {
+            onRetry(heard) {
               listen = null;
               setMic(false);
               misses++;
-              setNote('Try again', false);
+              const said = String(heard || '').trim();
+              setNote(said ? ('I heard: ' + said) : 'Try again', false);
             },
             onSilence() {
               listen = null;
               setMic(false);
-              setNote('Try again', false);
+              setNote('I did not hear a word. Try again.', false);
             },
             onUnavailable() {
               listen = null;

@@ -3392,6 +3392,9 @@
       x,
       h('h2', null, 'My Progress'),
       h('p', { class: 'trailhere' }, 'You are here: Unit ' + here),
+      h('div', { class: 'trailprint' },
+        h('button', { class: 'trailprint-btn', type: 'button', onclick: () => IR.printStickerChart && IR.printStickerChart('units') }, 'Print Units 1-22'),
+        h('button', { class: 'trailprint-btn', type: 'button', onclick: () => IR.printStickerChart && IR.printStickerChart('foundations') }, 'Print Foundations')),
       IR.progressTabs ? IR.progressTabs('map') : null,
       h('div', { class: 'trailstage' }, frame, h('div', { class: 'trailpins' }, ...pins)));
     const scrim = h('div', { class: 'scrim' }, box);

@@ -3,6 +3,18 @@
 (function () {
   'use strict';
   window.IR_TIDE_PICS = {
+    back: 'img/tidepics/back.webp',
+    boot: 'img/tidepics/boot.webp',
+    bumping: 'img/tidepics/bumping.webp',
+    catch: 'img/tidepics/catch.webp',
+    chop: 'img/tidepics/chop.webp',
+    cold: 'img/tidepics/cold.webp',
+    come: 'img/tidepics/come.webp',
+    crew: 'img/tidepics/crew.webp',
+    deaf: 'img/tidepics/deaf.webp',
+    down: 'img/tidepics/down.webp',
+    farm: 'img/tidepics/farm.webp',
+    fear: 'img/tidepics/fear.webp',
     action: 'img/stop1/action.webp',
     blew: 'img/stop1/blew.webp',
     blot: 'img/u2pics/blot.webp',
@@ -43,5 +55,5 @@
     wild: 'img/stop1/wild.webp'
   };
   /* Function words and abstract words with no clear picture. The Tide Pool box stays the same size. */
-  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done'];
+  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done', 'bang', 'bank', 'fetch', 'funnier', 'fuzz', 'game', 'good', 'hear', 'helped', 'honk', 'hung', 'hurt', 'junk', 'kick', 'kiss', 'lawn', 'ledge', 'long', 'loud', 'miss', 'near', 'park', 'race', 'rang', 'rested', 'road', 'room', 'row', 'scab', 'scare', 'shout', 'sight', 'sister', 'sit', 'slow', 'spread', 'stood', 'summer', 'tank', 'tap', 'thin', 'trail', 'turn', 'wait', 'waved', 'wink'];
 })();

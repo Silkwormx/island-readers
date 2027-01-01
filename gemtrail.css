@@ -1130,7 +1130,9 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   column-gap:.33em;
   row-gap:.7em;
   max-width:100%;
-  white-space:normal
+  white-space:normal;
+  padding-top:.85em;
+  line-height:1.55
 }
 .gtrail .u11t-storyline .u11t-sentline,
 .u11trail .u11t-storyline .u11t-sentline,

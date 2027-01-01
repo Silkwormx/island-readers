@@ -47,9 +47,18 @@ test('lesson cards, trail games, Foundations, and chest games map to descriptive
   assert.match(read('styles.css'), /\.chesttile\{[^}]*aspect-ratio:1\/1/);
 });
 
+test('unit game cards use real game-screen thumbnails', () => {
+  const gemtrail = read('js/gemtrail.js');
+  for (const name of ['pics', 'sort', 'build', 'ask', 'fill']) {
+    assert.ok(exists('img/game-thumbs/' + name + '.webp'), name);
+    assert.match(gemtrail, new RegExp("img/game-thumbs/" + name + "\\.webp"));
+  }
+  assert.match(read('js/screens.js'), /img\/home-tiles\/word-games\.webp/);
+});
+
 test('service worker caches the redesigned game icons', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20270101tidepics'/);
+  assert.match(sw, /const CACHE = 'ir-20270101board'/);
   for (const name of ICONS) {
     assert.ok(sw.includes('./foundation/img/games/icons/' + name + '.svg'), name);
   }

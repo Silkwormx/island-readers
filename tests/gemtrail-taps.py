@@ -20,14 +20,17 @@ FIND_CORRECT = r"""
 (opts) => {
   const game = typeof opts === 'string' ? opts : opts.game;
   const key = (typeof opts === 'string' ? 'u21' : (opts.key || 'u21'));
-  const answers = [...document.querySelectorAll('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no')].filter(el => el.getClientRects().length);
+  const slotAnswers = [...document.querySelectorAll('.ss-sortslot:not(.is-filled)')].filter(el => el.getClientRects().length);
+  const answers = (slotAnswers.length ? slotAnswers : [...document.querySelectorAll('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no')]).filter(el => el.getClientRects().length);
+  answers.forEach((el) => { if (!el.dataset.w && el.dataset.bin) el.dataset.w = el.dataset.bin; });
   const L = (window.IR_DATA_U123 && IR_DATA_U123.lessons || []).find(l => l.key === key);
   let want = null;
   if (game === 'pics') {
     const p = document.querySelector('.u11t-pic, .u11t-bigpic');
     want = p && (p.getAttribute('alt') || p.alt);
   } else if (game === 'sort') {
-    const word = (document.querySelector('.gt-sortword, .u11t-sortword') || {}).textContent || '';
+    const wordEl = document.querySelector('.ss-sortword, .gt-sortword, .u11t-sortword');
+    const word = (wordEl && (wordEl.dataset.word || wordEl.textContent)) || '';
     const item = (L && L.sort || []).find(s => s.word === word);
     want = item && item.bin;
   } else if (game === 'fill') {
@@ -92,13 +95,13 @@ HIT_JS = r"""
 ({x, y}) => {
   const el = document.elementFromPoint(x, y);
   if (!el) return {ok:false, class:null};
-  const btn = el.closest && el.closest('.u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no, .gt-chip, .gt-bell, .ir-forward, .u11t-stop, .u11t-end');
+  const btn = el.closest && el.closest('.ss-sortslot, .u11t-choice, .gt-bin, .gt-tile, .u11t-yes, .u11t-no, .gt-chip, .gt-bell, .ir-forward, .u11t-stop, .u11t-end');
   return {
     ok: !!btn,
     tag: el.tagName,
     class: (el.className && String(el.className).slice(0,80)) || '',
     btnClass: btn ? String(btn.className).slice(0,80) : null,
-    btnW: btn && btn.dataset && btn.dataset.w
+    btnW: btn && btn.dataset && (btn.dataset.w || btn.dataset.bin)
   };
 }
 """
@@ -109,7 +112,7 @@ STATE_JS = r"""
   view: document.querySelector('.gtrail') && document.querySelector('.gtrail').getAttribute('data-view'),
   count: (document.querySelector('.qcount') || {}).textContent || '',
   status: (document.querySelector('.u11t-status') || {}).textContent || '',
-  right: !!document.querySelector('.u11t-choice.right, .gt-bin.right, .gt-tile.right, .u11t-yes.right, .u11t-no.right, .is-in, .u11t-slots.done, .gt-bell.rung'),
+  right: !!document.querySelector('.u11t-choice.right, .gt-bin.right, .gt-tile.right, .u11t-yes.right, .u11t-no.right, .is-in, .u11t-slots.done, .gt-bell.rung, .ss-sortslot.is-filled, .ss-done'),
   nudge: !!document.querySelector('.nudge, .u11t-hint'),
   buddy: !!document.querySelector('.gt-buddy'),
   nextReady: !!(document.querySelector('.ir-forward.u11t-ready')),

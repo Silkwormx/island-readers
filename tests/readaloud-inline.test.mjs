@@ -18,7 +18,10 @@ test('finish-bell reading has no instruction pop-up and keeps star praise only a
   assert.equal(gt.includes('readAloud.overlay'), false);
   assert.match(gt, /Tap the mic and read/);
   assert.match(gt, /Listening\.\.\./);
-  assert.match(gt, /Try again/);
+  assert.match(gt, /I heard: /);
+  assert.match(gt, /Hint/);
+  assert.match(gt, /hintStep/);
+  assert.match(ra, /Microphone/);
   assert.match(gt, /IR\.readAloud\.praise/);
   assert.match(ra, /function praise\(word, onDone\)/);
   assert.match(ra, /data-ra': 'matched'/);
@@ -29,9 +32,9 @@ test('finish-bell reading has no instruction pop-up and keeps star praise only a
 
   const praiseAt = gt.indexOf('IR.readAloud.praise');
   const matchAt = gt.indexOf('onMatch()');
-  const retryAt = gt.indexOf('onRetry()');
+  const retryAt = gt.indexOf('onRetry(heard)');
   assert.ok(matchAt >= 0 && praiseAt > matchAt, 'praise is called from the match handler');
-  assert.ok(retryAt > matchAt, 'a miss stays on the inline Try again path');
+  assert.ok(retryAt > matchAt, 'a miss stays on the inline I heard path');
   assert.equal(gt.slice(retryAt, retryAt + 180).includes('praise'), false);
 });
 

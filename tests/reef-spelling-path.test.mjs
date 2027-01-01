@@ -32,7 +32,8 @@ test('Reef Spelling Path is a letter frame with a chunk box, not coral gates', (
 test('every trail build stop reaches Reef Spelling Path through spellGames.reefPath', () => {
   const games = read('js/spellgames.js');
   const u11 = read('js/u11trail.js');
-  assert.match(games, /function buildStop\(ctx\) \{\s*tidePool\(ctx, \(\) => reefPath\(ctx, \(\) => ctx\.next\(\)\)\);/);
+  assert.match(games, /tidePool\(ctx, \(\) => reefPath\(ctx, \(\) => ctx\.next\(\)\)\)/);
+  assert.match(games, /play\(ctx, 'trace'\)/);
   assert.match(games, /registerPlay\('build', buildStop\)/);
   assert.match(u11, /IR\.spellGames\.reefPath/);
 });
