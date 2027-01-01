@@ -34,7 +34,7 @@ function shuffleAnswer() {
 }
 
 test('cache bumped for the -ed trail fixes', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20270101thumbs'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20270101song2'/);
 });
 
 test('Unit 6 meet pages split the word lists and name sayWords', () => {

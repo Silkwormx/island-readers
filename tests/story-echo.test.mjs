@@ -9,7 +9,7 @@ const u11 = read('js/u11trail.js');
 const sw = read('sw.js');
 
 test('service worker cache is bumped for the story echo fix', () => {
-  assert.match(sw, /const CACHE = 'ir-20270101thumbs'/);
+  assert.match(sw, /const CACHE = 'ir-20270101song2'/);
 });
 
 test('IR.startPageAudio stops leftover audio, waits two frames, and plays once', () => {
@@ -52,7 +52,8 @@ test('trail order stays story, then questions, then Read and choose, with the be
   const u11Ids = [...u11Stops.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
   assert.equal(u11Ids.length, 9);
   assert.ok(u11Ids.indexOf('pics') < u11Ids.findIndex((id) => id.startsWith('book')));
-  assert.equal(u11Ids[u11Ids.length - 1], 'book-tap-map');
+  assert.equal(u11Ids[1], 'song');
+  assert.equal(u11Ids[u11Ids.length - 1], 'book-fat-fan');
   assert.ok(u11Ids.indexOf('read') < u11Ids.findIndex((id) => id.startsWith('book')));
 });
 

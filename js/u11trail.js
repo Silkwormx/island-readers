@@ -90,7 +90,8 @@
   ];
   /* Hear the sound, match and sort, build, read a sentence, then the stories. */
   const STOPS = [
-    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'linechant'] },
+    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['where', 'linechant'] },
+    { id: 'song', name: 'Sing the song', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['song'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     /* IR-135: Build a word plays Tide Pool Spell-Up then Reef Spelling Path; Pack the satchel ends with Frill's Lantern Chain. Stop ids stay, so saved gems keep their stops. */
@@ -98,8 +99,7 @@
     { id: 'satchel', name: 'Spell the words', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
-    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
-    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' }
+    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' }
   ];
   const OLD_STOPS = ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read'];
 

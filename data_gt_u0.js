@@ -63,18 +63,18 @@
     storyTitle: 'Sam Sat on a Mat', blurb: 'The first four letters, a m s t, and the words they make.',
     focus: [], focusKind: 'letters', vowels: 'aeiou', label: 'a m s t', keyword: 'apple, mango, sun, top',
     /* The ten stops: nine stops, then the bell self-check (its gem comes from the shared engine, as in Units 1 to 13). */
-    /* Easiest first: letters, big and little, first sound, matching, building, sentences, then the story.
-       The song rides with Meet the letters. Story questions ride with the story, so the trail stays nine stops plus the bell. */
+    /* Easiest first: letters, the song, big and little, first sound, matching, building, then the story.
+       Lesson Song is Stop 2. Read and choose rides with the story, so the trail stays nine stops plus the bell. */
     stops: [
-      { id: 'meet', name: 'Meet the letters', beats: ['fmeet', 'song'] },
+      { id: 'meet', name: 'Meet the letters', beats: ['fmeet'] },
+      { id: 'song', name: 'Sing the song', beats: ['song'] },
       { id: 'case', name: 'Big and little', beats: ['fcase'] },
       { id: 'ears', name: 'First sound', beats: ['pa1', 'pa2'] },
       { id: 'pics', name: 'Picture match' },
       { id: 'sort', name: 'First letter sort', beats: ['fsort'] },
       { id: 'build', name: 'Build a word' },
       { id: 'chain', name: 'Swap a letter', beats: ['fchain'] },
-      { id: 'fill', name: 'Read and choose' },
-      { id: 'story', name: 'Story', beats: ['story', 'ask'] }
+      { id: 'story', name: 'Story', beats: ['fill', 'story', 'ask'] }
     ],
     fmeet: MEET,
     /* Beginner support: more items than the later units (8 per ear game, 6 build, 7 picture match, 5 read and choose). */
