@@ -749,29 +749,31 @@
     games: 'img/home-tiles/word-games.webp',
     books: 'img/home-tiles/story-books.webp'
   };
+  /* Real screen crops from tools/game-thumbs.mjs. Menus never fall back to the cream SVG icons. */
   const GAME_THUMB = {
-    pics: 'img/game-thumbs/pics.webp', match: 'img/game-thumbs/pics.webp',
-    sort: 'img/game-thumbs/sort.webp', fsort: 'img/game-thumbs/sort.webp',
-    build: 'img/game-thumbs/build.webp', spell: 'img/game-thumbs/build.webp',
+    meet: 'img/game-thumbs/meet.webp',
+    hear: 'img/game-thumbs/hear.webp', listen: 'img/game-thumbs/listen.webp',
+    pics: 'img/game-thumbs/pics.webp', match: 'img/game-thumbs/pics.webp', picmatch: 'img/game-thumbs/picmatch.webp',
+    sort: 'img/game-thumbs/sort.webp', fsort: 'img/game-thumbs/fsort.webp',
+    build: 'img/game-thumbs/build.webp', spell: 'img/game-thumbs/spell.webp',
+    chain: 'img/game-thumbs/chain.webp', fchain: 'img/game-thumbs/fchain.webp', satchel: 'img/game-thumbs/satchel.webp',
     ask: 'img/game-thumbs/ask.webp', comp: 'img/game-thumbs/ask.webp',
-    fill: 'img/game-thumbs/fill.webp', read: 'img/game-thumbs/fill.webp'
+    fill: 'img/game-thumbs/fill.webp', read: 'img/game-thumbs/read.webp',
+    yesno: 'img/game-thumbs/yesno.webp', case: 'img/game-thumbs/case.webp', ears: 'img/game-thumbs/ears.webp'
   };
-  const GAME_ICON = {
-    meet: 'foundation/img/games/icons/bell.svg', fmeet: 'foundation/img/games/icons/bell.svg',
-    hear: 'foundation/img/games/icons/hear.svg', listen: 'foundation/img/games/icons/hear.svg', where: 'foundation/img/games/icons/find.svg',
-    build: 'foundation/img/games/icons/build.svg', spell: 'foundation/img/games/icons/build.svg',
-    pics: 'foundation/img/games/icons/matchword.svg', match: 'foundation/img/games/icons/matchword.svg',
-    sort: 'foundation/img/games/icons/sort.svg', fsort: 'foundation/img/games/icons/sort.svg',
-    chain: 'foundation/img/games/icons/chain.svg', fchain: 'foundation/img/games/icons/chain.svg', satchel: 'foundation/img/games/icons/catch.svg',
-    ask: 'foundation/img/games/icons/storycheck.svg', fill: 'foundation/img/games/icons/read.svg', read: 'foundation/img/games/icons/read.svg',
-    yesno: 'foundation/img/games/icons/choice.svg', which: 'foundation/img/games/icons/choice.svg', ngnk: 'foundation/img/games/icons/choice.svg',
-    pa1: 'foundation/img/games/icons/sound.svg', pa2: 'foundation/img/games/icons/count.svg',
-    bells: 'foundation/img/games/icons/bell.svg', scramble: 'foundation/img/games/icons/scramble.svg',
-    feed: 'foundation/img/games/icons/zip.svg', sentence: 'foundation/img/games/icons/bridge.svg',
-    fish: 'foundation/img/games/icons/fish.svg', check: 'foundation/img/games/icons/check.svg',
-    mage: 'foundation/img/games/icons/magic.svg', rhyme: 'foundation/img/games/icons/rhyme.svg',
-    comp: 'foundation/img/games/icons/storycheck.svg', refresh: 'foundation/img/games/icons/shortlong.svg'
+  const FG_THUMB = {
+    meet: 'img/game-thumbs/fmeet.webp', fmeet: 'img/game-thumbs/fmeet.webp',
+    case: 'img/game-thumbs/case.webp', ears: 'img/game-thumbs/ears.webp',
+    pics: 'img/game-thumbs/fpics.webp', sort: 'img/game-thumbs/fsort.webp', fsort: 'img/game-thumbs/fsort.webp',
+    build: 'img/game-thumbs/fbuild.webp', chain: 'img/game-thumbs/fchain.webp', fchain: 'img/game-thumbs/fchain.webp',
+    fill: 'img/game-thumbs/ffill.webp'
   };
+  function gameThumb(u, id) {
+    if (u === 0 && FG_THUMB[id]) return FG_THUMB[id];
+    if (u === 5 && id === 'sort') return 'img/game-thumbs/shortlong.webp';
+    if (u === 6 && id === 'chain') return 'img/game-thumbs/chain-end.webp';
+    return GAME_THUMB[id] || '';
+  }
   function unitWord(T) { return T.unit === 0 ? 'Foundations' : ('Unit ' + T.unit); }
   function whereLabel(T, L) {
     if (!T) return '';
@@ -823,23 +825,14 @@
   /* IR-83: the Foundations overview Games button lists only mixed review games that cover all seven teams.
      Each team's own games stay on that team's trail. Each mixed game reuses the teams' own trail games
      and takes rounds from every team, one team after another. */
-  /* Painted 3D storybook card art for the eight Foundations games (Justine, Dec 21). */
-  const FG_CARD = 'foundation/img/games/cards/';
-  const FG_GAME_ICON = {
-    meet: FG_CARD + 'meet-letters.webp', fmeet: FG_CARD + 'meet-letters.webp',
-    case: FG_CARD + 'big-little.webp', ears: FG_CARD + 'first-sound.webp',
-    pics: FG_CARD + 'picture-match.webp', sort: FG_CARD + 'first-letter-sort.webp', fsort: FG_CARD + 'first-letter-sort.webp',
-    build: FG_CARD + 'build-word.webp', chain: FG_CARD + 'swap-letter.webp', fchain: FG_CARD + 'swap-letter.webp',
-    fill: FG_CARD + 'read-choose.webp'
-  };
   const FMIX = [
-    { id: 'case', beat: 'fcase', title: 'Big and little', icon: FG_CARD + 'big-little.webp' },
-    { id: 'sound', beat: 'pa2', title: 'Spell a word', icon: FG_CARD + 'first-sound.webp' },
-    { id: 'pics', beat: 'pics', title: 'Picture match', icon: FG_CARD + 'picture-match.webp' },
-    { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: FG_CARD + 'first-letter-sort.webp' },
-    { id: 'build', beat: 'build', title: 'Build a word', icon: FG_CARD + 'build-word.webp' },
-    { id: 'chain', beat: 'fchain', title: 'Swap a letter', icon: FG_CARD + 'swap-letter.webp' },
-    { id: 'fill', beat: 'fill', title: 'Read and choose', icon: FG_CARD + 'read-choose.webp' }
+    { id: 'case', beat: 'fcase', title: 'Big and little', icon: 'img/game-thumbs/case.webp' },
+    { id: 'sound', beat: 'pa2', title: 'Spell a word', icon: 'img/game-thumbs/ears.webp' },
+    { id: 'pics', beat: 'pics', title: 'Picture match', icon: 'img/game-thumbs/fpics.webp' },
+    { id: 'sort', beat: 'fsort', title: 'First letter sort', icon: 'img/game-thumbs/fsort.webp' },
+    { id: 'build', beat: 'build', title: 'Build a word', icon: 'img/game-thumbs/fbuild.webp' },
+    { id: 'chain', beat: 'fchain', title: 'Swap a letter', icon: 'img/game-thumbs/fchain.webp' },
+    { id: 'fill', beat: 'fill', title: 'Read and choose', icon: 'img/game-thumbs/ffill.webp' }
   ];
   function foundationsMixedGames() {
     return FMIX.map((g) => ({
@@ -900,14 +893,10 @@
         const beats = st.beats || [st.id];
         if (beats.length === 1 && beats[0] === 'song') return;
         const title = stopName(L, i) || st.name || 'Game';
-        const thumb = (L.story && L.story[0] && L.story[0].img) || TILE.games;
         out.push({
           title: title,
           sub: lessonBit(L),
-          pic: (u === 0 && FG_GAME_ICON[st.id])
-            || (u === 6 && st.id === 'chain' ? 'foundation/img/games/icons/chain-end.svg' : '')
-            || (u === 5 && st.id === 'sort' ? 'foundation/img/games/icons/shortlong.svg' : '')
-            || GAME_THUMB[st.id] || GAME_ICON[st.id] || thumb,
+          pic: gameThumb(u, st.id),
           href: base(L) + '/trail/' + i,
           label: lessonBit(L) + '. ' + title + '. Open the game.'
         });
@@ -1364,7 +1353,9 @@
     const nav = isMap ? null : h('div', { class: 'lesson-nav ir-controls u11t-nav teacher-controls' }, back, repeat, forward);
     if (nav && (o.view === 'book' || o.view === 'book-ask') && IR.storyMount) IR.storyMount(nav);
     const main = h('div', { class: 'gt-main' }, bar, top, stage, countEl, nav);
-    const dock = !isMap && o.side ? sidebar(T, L, o.side) : null;
+    /* Lesson stops keep the Songs / Story / Games dock, including Lesson Games. */
+    const lessonDock = !isMap && !/^(book|book-ask|gem|bye|end)$/.test(o.view || '');
+    const dock = lessonDock ? sidebar(T, L, o.view === 'song' ? 'song' : 'trail') : null;
     screen = h('div', {
       class: 'screen u11trail gtrail gt-u' + T.unit + (L && L.key ? ' gt-' + L.key : '') + (dock ? ' gt-hasdock' : '') + (showNext ? ' u11t-preview' : ''),
       'data-view': o.view || '',

@@ -800,30 +800,30 @@
   }
   const MOUTH = '<svg viewBox="0 0 88 64" aria-hidden="true"><ellipse cx="44" cy="34" rx="36" ry="22" fill="#FFE4D6" stroke="#E39A86" stroke-width="3"/><path d="M16 30 Q44 58 72 30 Q44 44 16 30Z" fill="#E23B4A" stroke="#8E1D2C" stroke-width="4" stroke-linejoin="round"/><path d="M24 33 Q44 50 64 33 Q44 41 24 33Z" fill="#4A1020"/><ellipse cx="44" cy="40" rx="11" ry="6" fill="#F08A98"/></svg>';
   const GAME_ART = {
-    find: 'foundation/img/games/icons/find.svg',
-    match: 'foundation/img/games/icons/case.svg',
-    sound: 'foundation/img/games/icons/first.svg',
-    feed: 'foundation/img/games/icons/zip.svg',
-    review: 'foundation/img/games/icons/review.svg'
+    find: 'img/game-thumbs/ll-find.webp',
+    match: 'img/game-thumbs/ll-case.webp',
+    sound: 'img/game-thumbs/ll-first.webp',
+    feed: 'img/game-thumbs/ll-zip.webp',
+    review: 'img/game-thumbs/ll-review.webp'
   };
   const TEAM1_DAY_ICON = {
-    pop: 'foundation/img/games/icons/pop.svg',
-    feed: 'foundation/img/games/icons/feed.svg',
-    catch: 'foundation/img/games/icons/catch.svg',
-    hunt: 'foundation/img/games/icons/hunt.svg',
-    build: 'foundation/img/games/icons/build.svg',
-    ears: 'foundation/img/games/icons/blend.svg',
-    flash: 'foundation/img/games/icons/flash.svg',
-    match: 'foundation/img/games/icons/matchword.svg',
-    sound: 'foundation/img/games/icons/sound.svg',
-    sort: 'foundation/img/games/icons/sort.svg',
-    count: 'foundation/img/games/icons/count.svg'
+    pop: 'img/game-thumbs/ll-pop.webp',
+    feed: 'img/game-thumbs/ll-feed.webp',
+    catch: 'img/game-thumbs/ll-catch.webp',
+    hunt: 'img/game-thumbs/ll-hunt.webp',
+    build: 'img/game-thumbs/ll-build.webp',
+    ears: 'img/game-thumbs/ll-ears.webp',
+    flash: 'img/game-thumbs/ll-flash.webp',
+    match: 'img/game-thumbs/ll-match.webp',
+    sound: 'img/game-thumbs/ll-sound.webp',
+    sort: 'img/game-thumbs/ll-sort.webp',
+    count: 'img/game-thumbs/ll-count.webp'
   };
   const TEAM1_MORE_ICON = {
-    find: 'foundation/img/games/icons/find.svg',
-    match: 'foundation/img/games/icons/case.svg',
-    sound: 'foundation/img/games/icons/first.svg',
-    feed: 'foundation/img/games/icons/zip.svg'
+    find: 'img/game-thumbs/ll-find.webp',
+    match: 'img/game-thumbs/ll-case.webp',
+    sound: 'img/game-thumbs/ll-first.webp',
+    feed: 'img/game-thumbs/ll-zip.webp'
   };
   function teamGameIcon() {
     /* Shared storybook icon files already show each game's mechanic. */

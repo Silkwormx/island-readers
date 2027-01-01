@@ -2062,48 +2062,31 @@
         stars && stars.total ? h('div', { class: 'uprog' }, stars.done + ' of ' + stars.total + ' stars') : null,
         h('span', { class: 'obtn' }, item.goLabel || 'Open lesson')));
   }
-  const GAME_ICON = {
-    hear: 'hear.svg', bells: 'bell.svg', build: 'build.svg', chain: 'chain.svg', scramble: 'scramble.svg',
-    feed: 'zip.svg', sentence: 'bridge.svg', story: 'read.svg', read: 'read.svg', check: 'check.svg',
-    fish: 'fish.svg', sort: 'sort.svg', mage: 'magic.svg', ngnk: 'choice.svg', rhyme: 'rhyme.svg',
-    comp: 'storycheck.svg', review: 'review.svg', match: 'matchword.svg', which: 'choice.svg',
-    refresh: 'shortlong.svg'
+  const GAME_THUMB = {
+    hear: 'hear.webp', bells: 'meet.webp', build: 'build.webp', chain: 'chain.webp',
+    feed: 'satchel.webp', sentence: 'fill.webp', story: 'read.webp', read: 'read.webp',
+    fish: 'picmatch.webp', sort: 'sort.webp', match: 'pics.webp', which: 'yesno.webp',
+    refresh: 'shortlong.webp', meet: 'meet.webp', ask: 'ask.webp', fill: 'fill.webp',
+    pics: 'pics.webp', spell: 'spell.webp', listen: 'listen.webp', yesno: 'yesno.webp'
   };
-  const GAME_ICON_TITLE = {
-    'Add the ending': 'addend.svg',
-    'Tap each word that has an ending': 'tapend.svg',
-    'Match the word': 'matchword.svg',
-    'Match the picture': 'matchword.svg',
-    'Short or Long': 'shortlong.svg',
-    'Sort the words': 'sort.svg',
-    'Magic e Boxes': 'magic.svg',
-    'e or no e?': 'choice.svg',
-    've or me?': 'choice.svg',
-    'ng or nk?': 'choice.svg',
-    'Story Check': 'storycheck.svg',
-    'Rhyme Time': 'rhyme.svg',
-    'Rhyme Call': 'rhyme.svg',
-    'Letter review': 'review.svg',
-    'Ring every bell': 'bell.svg',
-    'Ring every bell and learn its sounds': 'bell.svg',
-    'Hear and Pick': 'hear.svg',
-    'Build-a-Word': 'build.svg',
-    'Scrambled Letters': 'scramble.svg',
-    'Scrambled Parts': 'scramble.svg',
-    'Feed Zip': 'zip.svg',
-    'Now You Read It': 'read.svg',
-    'Sentence Bridge': 'bridge.svg',
-    'Fish Pond': 'fish.svg',
-    'Zip\u2019s Check': 'check.svg',
-    'Vowel Refresher': 'shortlong.svg'
+  const GAME_THUMB_TITLE = {
+    'Match the word': 'pics.webp',
+    'Match the picture': 'pics.webp',
+    'Short or Long': 'shortlong.webp',
+    'Sort the words': 'sort.webp',
+    'Story Check': 'ask.webp',
+    'Hear and Pick': 'hear.webp',
+    'Build-a-Word': 'build.webp',
+    'Now You Read It': 'read.webp',
+    'Vowel Refresher': 'shortlong.webp'
   };
   function gamePicture(item) {
     const href = String(item.href || '');
-    if (item.title === 'Word Chains' && href.indexOf('#/u6/') === 0) return 'foundation/img/games/icons/chain-end.svg';
-    const titled = GAME_ICON_TITLE[item.title];
-    if (titled) return 'foundation/img/games/icons/' + titled;
+    if (item.title === 'Word Chains' && href.indexOf('#/u6/') === 0) return 'img/game-thumbs/chain-end.webp';
+    const titled = GAME_THUMB_TITLE[item.title];
+    if (titled) return 'img/game-thumbs/' + titled;
     const id = item.id || String(item.href || '').split('/').filter(Boolean).pop() || '';
-    return GAME_ICON[id] ? 'foundation/img/games/icons/' + GAME_ICON[id] : '';
+    return GAME_THUMB[id] ? 'img/game-thumbs/' + GAME_THUMB[id] : '';
   }
   function itemCard(item, num) {
     if (!num && item.pick) return lessonTab(item);
