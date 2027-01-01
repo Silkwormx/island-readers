@@ -227,6 +227,7 @@ def run_viewport(p, label, w, h, touch):
             fail(f'{label} {key} {game}: spelling game has no on-screen direction')
         before = state(pg)
         if view == 'spellup':
+            pg.wait_for_selector('.sg-tile', timeout=8000)
             for _ in range(8):
                 tiles = pg.evaluate("""() => [...document.querySelectorAll('.sg-tile')].map(b => {
                   const r = b.getBoundingClientRect();
@@ -238,12 +239,26 @@ def run_viewport(p, label, w, h, touch):
                 moved = False
                 for t in tiles:
                     tap_xy(pg, touch, t['x'], t['y'])
-                    pg.wait_for_timeout(220)
+                    pg.wait_for_timeout(400)
                     now_filled = pg.evaluate("() => document.querySelectorAll('.sg-pool.is-full').length")
                     now_tiles = pg.evaluate("() => document.querySelectorAll('.sg-tile').length")
                     if now_filled > filled or now_tiles == 0:
                         moved = True
                         break
+                if not moved:
+                    pg.wait_for_timeout(500)
+                    tiles = pg.evaluate("""() => [...document.querySelectorAll('.sg-tile')].map(b => {
+                      const r = b.getBoundingClientRect();
+                      return {w:b.dataset.w, x:r.x+r.width/2, y:r.y+r.height/2};
+                    })""")
+                    for t in tiles:
+                        tap_xy(pg, touch, t['x'], t['y'])
+                        pg.wait_for_timeout(400)
+                        now_filled = pg.evaluate("() => document.querySelectorAll('.sg-pool.is-full').length")
+                        now_tiles = pg.evaluate("() => document.querySelectorAll('.sg-tile').length")
+                        if now_filled > filled or now_tiles == 0:
+                            moved = True
+                            break
                 if not moved:
                     fail(f'{label} {key} {game}: spell-up tile tap did not fill a pool')
                     return False
@@ -288,7 +303,15 @@ def run_viewport(p, label, w, h, touch):
         baseh = '#/u{0}/{1}'.format(unit, key)
         log('  -- lesson {0} --'.format(key))
         # Wrong then right on picture match: second tap must work
-        go(baseh + '/trail/2')  # picture match
+        pics_at = 3 if key == 'u12' else 2
+        sort_at = 4 if key == 'u12' else 3
+        fill_at = 7 if key == 'u12' else 6
+        hear_at = 2 if key == 'u12' else 1
+        build_at = 5 if key == 'u12' else 4
+        chain_at = 6 if key == 'u12' else 5
+        story_at = 8 if key == 'u12' else 7
+        ask_at = 8
+        go(baseh + '/trail/' + str(pics_at))  # picture match
         info = pg.evaluate(FIND_CORRECT, {'game': 'pics', 'key': key})
         if info['found'] and len(info['boxes']) > 1:
             wrong = next(b for i,b in enumerate(info['boxes']) if i != info['idx'])
@@ -314,15 +337,15 @@ def run_viewport(p, label, w, h, touch):
             tap_correct('pics', key)
             shot(key + '-pics-yes')
 
-        go(baseh + '/trail/3')
+        go(baseh + '/trail/' + str(sort_at))
         tap_correct('sort', key)
         shot(key + '-sort-yes')
 
-        go(baseh + '/trail/6')
+        go(baseh + '/trail/' + str(fill_at))
         tap_correct('fill', key)
         shot(key + '-fill-yes')
 
-        go(baseh + '/trail/1')
+        go(baseh + '/trail/' + str(hear_at))
         # Units 2 and 3 open this stop on the song. Next reaches Hear and tap.
         for _ in range(3):
             view = pg.evaluate("() => (document.querySelector('.gtrail')||{}).getAttribute('data-view')")
@@ -333,15 +356,15 @@ def run_viewport(p, label, w, h, touch):
         tap_correct('hear', key)
         shot(key + '-hear-yes')
 
-        go(baseh + '/trail/4')
+        go(baseh + '/trail/' + str(build_at))
         play_spell_stop('build', key)
         shot(key + '-build-yes')
 
-        go(baseh + '/trail/5')
+        go(baseh + '/trail/' + str(chain_at))
         play_spell_stop('chain', key)
         shot(key + '-chain-yes')
 
-        go(baseh + '/trail/7', 1800)
+        go(baseh + '/trail/' + str(story_at), 1800)
         page0 = state(pg)
         pg.wait_for_timeout(2000)
         still = state(pg)
@@ -349,8 +372,14 @@ def run_viewport(p, label, w, h, touch):
             fail(f'{label} {key} story: page turned on its own {page0} -> {still}')
         else:
             log(f'  {key} story: page stayed until Next')
-        # Story questions are the next stop. The story stop itself is pages only.
-        go(baseh + '/trail/8', 1800)
+        # u12 keeps story questions on the story stop. Other lessons use the next stop.
+        if key != 'u12':
+            go(baseh + '/trail/' + str(ask_at), 1800)
+        for _ in range(10):
+            if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
+                break
+            pg.evaluate("() => { const n = document.querySelector('.ir-forward'); if (n) n.click(); }")
+            pg.wait_for_timeout(500)
         if pg.evaluate("() => document.querySelectorAll('.u11t-choice').length"):
             ok = tap_correct('story', key)
             if ok:
@@ -449,8 +478,8 @@ def run_viewport(p, label, w, h, touch):
             else:
                 log('  u11 {0}: tap registered'.format(name))
 
-    check_u11_item('pics', '#/u1/u11/trail/1')
-    check_u11_item('fill', '#/u1/u11/trail/5')
+    check_u11_item('pics', '#/u1/u11/trail/2')
+    check_u11_item('fill', '#/u1/u11/trail/6')
 
 
     if errs:

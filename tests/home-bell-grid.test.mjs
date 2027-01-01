@@ -35,7 +35,7 @@ test('home keeps the current header and sidebar and shows the bell-art grid', ()
   }
   assert.ok(fs.existsSync(new URL('../foundation/img/foundations_cover.jpg', import.meta.url)));
   assert.ok(sw.includes('"./foundation/img/foundations_cover.jpg"'));
-  assert.match(sw, /const CACHE = 'ir-20270101app'/);
+  assert.match(sw, /const CACHE = 'ir-20270101release'/);
 });
 
 test('desktop bell grid is four across and phone stays three across, with whole bells and unclipped labels', () => {

@@ -149,3 +149,14 @@
   .sg-tidecard.has-pic .sg-tideside{grid-template-columns:minmax(0,1fr);justify-items:center}
   .sg-tidecol{width:100%}
 }
+/* Phone spell-up tiles stay tall enough to tap, above the step count and the lesson dock. */
+.gtrail[data-view="spellup"] .sg-tiles,
+.u11trail[data-view="spellup"] .sg-tiles{flex:none;min-height:4.8rem;overflow:visible}
+.gtrail[data-view="spellup"] .sg-tile,
+.u11trail[data-view="spellup"] .sg-tile{min-height:4.6rem;flex:1 1 0}
+@media (max-width:600px){
+  .gtrail[data-view="spellup"] .sg-pic,
+  .u11trail[data-view="spellup"] .sg-pic{max-height:clamp(3.4rem,12vh,5.2rem)}
+  .gtrail[data-view="spellup"] .sg-tidescene,
+  .u11trail[data-view="spellup"] .sg-tidescene{min-height:clamp(4.6rem,16vh,7rem)}
+}
