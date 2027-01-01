@@ -18,9 +18,9 @@ from PIL import Image
 
 QUALITY = 78
 MAX_W = 1920
-SKIP_DIRS = ['review-shots', 'review-audio', 'tools', 'tests', '.github']
+SKIP_DIRS = ['review-shots', 'review-audio', 'tools', 'tests', '.github', 'store']
 TEXT = ('.js', '.html', '.css', '.json', '.webmanifest', '.txt', '.md', '.mjs')
-KEEP_ROOT = {'.nojekyll', 'index.html', 'manifest.webmanifest', 'sw.js'}
+KEEP_ROOT = {'.nojekyll', 'index.html', 'privacy.html', 'manifest.webmanifest', 'sw.js', 'install.css'}
 # Found by the reference scan but hidden from it by broad code prefixes such as 'foundation/'.
 # Checked by hand: no app page, script or data file links to them.
 SKIP_FILES = [
@@ -50,6 +50,8 @@ def unreferenced(root):
     out = []
     for p in files:
         if p in KEEP_ROOT or '/' not in p and p.endswith(TEXT):
+            continue
+        if p.startswith('.well-known/'):
             continue
         if p.startswith(tuple(d + '/' for d in SKIP_DIRS)):
             continue

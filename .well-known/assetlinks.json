@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.islandreadersapp.twa",
+      "sha256_cert_fingerprints": [
+        "F2:8A:40:BA:40:02:5C:3C:09:9F:C2:56:BA:08:3D:67:1C:21:CF:01:FD:35:16:67:A4:50:E3:A2:CB:AD:7D:FB"
+      ]
+    }
+  }
+]

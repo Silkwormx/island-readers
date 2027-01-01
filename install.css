@@ -1,0 +1,35 @@
+/* Calm install option for grown-ups. Sits in the page flow and never covers lesson cards. */
+.ir-install-chip{
+  position:static;
+  display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:space-between;
+  width:100%; box-sizing:border-box;
+  margin:.45rem 0 0;
+  padding:.55rem .8rem; border-radius:1rem;
+  background:#FFF8E7; color:#2B2540;
+  border:2px solid #E4D3A8; box-shadow:0 3px 0 #E4D3A8;
+  font-family:"Andika","Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
+}
+.screen.home .homeside > .ir-install-chip{flex:none}
+.screen.home.skyhome .homeside .homefeature .homeart,
+.screen.home.skyhome .homeside .homefeature .zfpics img.homeart{
+  max-height:var(--ir-homeart-max, none)!important;
+}
+@media (min-width:1000px){
+  .screen.home .homeside > .ir-install-chip{padding:.4rem .55rem; gap:.4rem}
+  .screen.home .ir-install-text{font-size:.9rem}
+}
+.ir-install-text{margin:0; font-size:.98rem; letter-spacing:.02em; display:flex; align-items:center; gap:.35rem}
+.ir-install-share{width:1.15rem; height:1.15rem; flex:0 0 auto; color:#0E7C7C}
+.ir-install-actions{display:flex; gap:.4rem; align-items:center}
+.ir-install-go,.ir-install-x{
+  font:inherit; border-radius:.7rem; padding:.28rem .7rem; cursor:pointer;
+  border:2px solid #0E7C7C; background:#0E7C7C; color:#fff;
+}
+.ir-install-x{background:transparent; color:#5b5473; border-color:#cbb98a; white-space:nowrap}
+.ir-install-settings:disabled{opacity:.75; cursor:default}
+.privacy-links{margin-top:1.2rem}
+.privacy-links a{color:#0E7C7C}
+@media (max-width:480px){
+  .ir-install-chip{flex-direction:column; align-items:stretch; gap:.45rem; padding:.6rem .75rem}
+  .ir-install-actions{justify-content:flex-start}
+}

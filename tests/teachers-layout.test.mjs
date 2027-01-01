@@ -41,7 +41,7 @@ test('Home has two grown-up dropdowns, Slideshows and Printables and Settings, w
   assert.equal(settingsPanel.includes('whereToStartRow'), false, 'Where to Start is not repeated in Settings');
   assert.equal(settingsPanel.includes('Where to Start'), false);
   assert.equal((screens.match(/whereToStartRow\(\)/g) || []).length, 2, 'one definition and one use');
-  for (const item of ['Student progress report', 'Install on this device', "Reset this child's progress", 'Treasure chest word checks (optional)']) {
+  for (const item of ['Student progress report', 'Install app', "Reset this child's progress", 'Treasure chest word checks (optional)']) {
     assert.ok(screens.includes(item), item);
   }
   assert.ok(screens.includes("'My Progress'"));
