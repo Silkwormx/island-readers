@@ -213,6 +213,11 @@
   ];
   const ALLPICS = {};
   PACK.lessons.forEach((L) => Object.keys(L.pics || {}).forEach((k) => { if (!ALLPICS[k]) ALLPICS[k] = L.pics[k]; }));
+  /* Word pictures that already live in the repo but were not on a lesson pics map. */
+  const EXTRA_PICS = {
+    gate: 'img/u5pics/gate.webp'
+  };
+  Object.keys(EXTRA_PICS).forEach((k) => { if (!ALLPICS[k]) ALLPICS[k] = EXTRA_PICS[k]; });
 
   /* Heart words: everything taught up to and including this lesson. The heart floats ABOVE the word. */
   function heartsFor(L) {
@@ -374,7 +379,7 @@
     if (!L || !L.unit) return '';
     const mates = lessonsIn(L.unit);
     if (!mates.length || mates[0].key === L.key) return '';
-    const cardArt = (IR.unitLanding && IR.unitLanding.cardArt) || {};
+    const cardArt = CARD_ART;
     const pages = (L.story || []).map((pg) => pg.img).filter(Boolean);
     const src = L.art || cardArt[L.key] || pages[pages.length - 1] || pages[0];
     if (!src) return '';
@@ -603,7 +608,7 @@
     return box;
   }
   function pic(word, cls) {
-    const src = ALLPICS[String(word).toLowerCase()];
+    const src = picSrc(word);
     return src ? h('img', { class: cls || 'u11t-pic', src: src, alt: word }) : null;
   }
   function badge(n) { return IR.numBadge(n); }
@@ -1385,8 +1390,43 @@
     };
   }
 
-  /* ---------- unit opening: the shared unit landing (js/unitlanding.js) ---------- */
-  function opening(app, u) { unitLandingFor(app, u); }
+  /* Lesson card art used as the trail scene for later lessons in a unit. */
+  const CARD_ART = {
+    u11: 'img/u11_p06.webp', u12: 'img/u12_p05.webp', u13: 'img/u13_p06.webp', u14: 'img/u14_p06.webp',
+    u21: 'img/u21_p06.webp', u22: 'img/u22_p06.webp', u23: 'img/u23_p06.webp', u24: 'img/u24_art5.webp',
+    u31: 'img/u31_p06.webp', u32: 'img/u32_p06.webp', u41: 'img/ng_p08.webp', u42: 'img/nk_p10.webp',
+    u51: 'img/u51g_p8.webp', u53: 'img/u53g_p7.webp', u61: 'img/u61_p10.webp', u62: 'img/u62_p09.webp', u63: 'img/u63n_p10.webp',
+    u71: 'img/u71_p03.webp', u72: 'img/u72_p06.webp', u73: 'img/u73_p06.webp',
+    u81: 'img/u81_p06.webp', u82: 'img/u82_p06.webp', u83: 'img/u83_p05.webp',
+    u91: 'img/u91_p05.webp', u92: 'img/u92_p05.webp', u93: 'img/u93_p04.webp', u94: 'img/u94_p05.webp',
+    u101: 'img/u101_p04.webp', u102: 'img/u102_p04.webp',
+    u111: 'img/u111_p06.webp', u112: 'img/u112_p03.webp',
+    u121: 'img/u121_p06.webp', u122: 'img/u122_p04.webp', u123: 'img/u123_p05.webp',
+    u131: 'img/u131_p06.webp', u132: 'img/u132_p04.webp', u133: 'img/u133_p05.webp',
+    u141: 'img/u141_p05.webp', u142: 'img/u142_p04.webp',
+    u151: 'img/u151_p06.webp', u152: 'img/u152_p05.webp', u153: 'img/u153_p06.webp',
+    u161: 'img/u161_p06.webp', u162: 'img/u162_p05.webp', u163: 'img/u163_p06.webp',
+    u171: 'img/u171_p06.webp', u172: 'img/u172_p06.webp',
+    u181: 'img/u181_p06.webp', u182: 'img/u182_p06.webp',
+    u191: 'img/u191_p06.webp', u192: 'img/u192_p06.webp',
+    u201: 'img/u201_p06.webp', u202: 'img/u202_p06.webp', u203: 'img/u203_p06.webp',
+    u211: 'img/u211_p06.webp', u212: 'img/u212_p01.webp',
+    u221: 'img/u221_p01.webp', u222: 'img/u222_p01.webp', u223: 'img/u223_p01.webp'
+  };
+  /* Opening a unit goes straight to the current lesson trail. */
+  function lessonToOpen(u) {
+    const ls = lessonsIn(u);
+    if (!ls.length) return null;
+    for (let i = 0; i < ls.length; i++) if (!allGemsIn(ls[i])) return ls[i];
+    return ls[0];
+  }
+  function opening(app, u) {
+    const L = lessonToOpen(u);
+    if (!L) { unitLandingFor(app, u); return; }
+    const dest = base(L);
+    if (location.hash !== dest) location.replace(dest);
+    else map(app, L);
+  }
 
   /* ---------- trail map ---------- */
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
@@ -1813,8 +1853,21 @@
     return ls.length > 0 && ls.every((x) => hasStop(x, gemsOf(x), BELL_GEM));
   }
 
+  /* Trail map header: "Lesson 1 · oi, oy". kidLesson turns 15.1 into 1.
+     The map already shows the unit on Back to Unit, so the title does not repeat it.
+     Pass unitShown false only on a screen that shows the unit nowhere else. */
+  function mapTitleFor(L, unitShown) {
+    if (!L) return '';
+    if (L.unit === 0) return L.mapTitle || L.name || '';
+    const lesson = IR.kidLesson ? IR.kidLesson(L.n) : String(L.n || '');
+    const name = L.name || '';
+    const core = 'Lesson ' + lesson + (name ? ' \u00b7 ' + name : '');
+    if (unitShown !== false) return core;
+    return 'Unit ' + L.unit + ' \u00b7 ' + core;
+  }
   function map(app, L) {
     if (IR.setHubOrigin) IR.setHubOrigin('');
+    resetWordPlan(L);
     let T = themeOf(L);
     const gems = gemsOf(L);
     const here = hereOf(L);
@@ -1826,13 +1879,11 @@
     mapWide = wide();
     const list = pts(T);
     const view = shell(app, L, {
-      title: L.mapTitle || [h('span', { class: 'gt-lessonnum' }, 'Lesson ' + L.n),
-        h('span', { class: 'gt-lessondot', 'aria-hidden': 'true' }, '\u00a0\u00b7\u00a0'),
-        h('span', { class: 'gt-lessonname' }, L.name)],
+      title: mapTitleFor(L, true),
       view: 'map', preview: false, confirm: false, teach: true,
       count: gemLabel(gems),
       onNext() { location.hash = base(L) + '/trail/' + (allGemsIn(L) ? 'end' : here); },
-      onBack() { location.hash = '#/u' + L.unit; }
+      onBack() { location.hash = '#/home'; }
     });
     const pouch = h('div', { class: 'u11t-gembar gt-pouch', 'aria-label': gems.length + ' gems collected' });
     GEMS.forEach((g, i) => {
@@ -1883,13 +1934,17 @@
       h('img', { src: GEMS[BELL_GEM][1], alt: '' })) : null;
     /* Units 1-18 paint the finish bell/gong directly into the trail background scene (natural rope & metal clapper);
        use a transparent clickable hit target right over the painted bell with a soft warm glow when ready to ring. */
+    const endFace = h('span', { class: 'u11t-stop-face' });
+    if (endWon) endFace.append(h('img', { src: GEMS[BELL_GEM][1], alt: '' }));
+    else if (endLocked) endFace.append(h('span', { class: 'u11t-lock', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' }));
+    else endFace.append(h('span', null, '10'));
     const end = h('button', {
-      class: 'u11t-end gt-end' + (paintedBell ? ' is-painted' : '') + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won' : ''), type: 'button',
+      class: 'u11t-stop gt-stop u11t-end gt-end' + (paintedBell ? ' is-painted' : '') + (endLocked ? ' is-locked' : ' is-open') + (endWon ? ' is-won is-done' : '') + (!endWon && !endLocked && here >= STOPS.length ? ' is-now' : ''), type: 'button',
       style: 'left:' + endP.x + '%;top:' + endP.y + '%',
       'aria-label': endLocked
-        ? 'The ' + T.bellName + ' ' + bellOne(T) + '. It opens when all 9 trail gems are in.'
-        : (endWon ? 'Gold gem earned. Ring the ' + bellOne(T) + ' again.' : 'Ring the ' + bellOne(T) + ' to earn a gold gem.')
-    }, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
+        ? 'Locked. 10. Ring the ' + bellOne(T) + '.'
+        : ('10. Ring the ' + bellOne(T) + (endWon ? '. Gem in the pouch.' : ''))
+    }, endFace, (paintedBell || PAINTED_BELL[L.key]) ? null : h('img', { src: T.bellImg, alt: '' }), endGem);
     if (!endLocked) end.addEventListener('click', () => { Snd.stop(); location.hash = base(L) + '/trail/end'; });
     else end.addEventListener('click', () => IR.stillLocked(end));
     board.append(end);
@@ -2033,6 +2088,58 @@
 
   /* ---------- the nine stops ---------- */
   function realWords(L) { return L.bellWords.filter((w) => focusSpan(w, L)); }
+  /* Lesson word bank: every real word already in this lesson's data. No new curriculum words. */
+  function lessonWordBank(L) {
+    const seen = {};
+    const out = [];
+    const add = (w) => {
+      const k = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(k);
+    };
+    if (!L) return out;
+    (L.bellWords || []).forEach(add);
+    (L.focusWords || []).forEach(add);
+    (L.choiceWords || []).forEach(add);
+    (L.picsList || Object.keys(L.pics || {})).forEach(add);
+    (L.sort || []).forEach((x) => add(x && x.word));
+    (L.build || []).forEach((x) => add(x && x.word));
+    (L.hear || []).forEach((x) => add(x && x.word));
+    (L.chains || []).forEach((c) => (c || []).forEach(add));
+    (L.fishYes || []).forEach(add);
+    (L.fishNo || []).forEach(add);
+    return out;
+  }
+  function wordPlanKey(L) { return 'ir_words_' + (L && L.key ? L.key : ''); }
+  function readWordPlan(L) {
+    try { return JSON.parse(sessionStorage.getItem(wordPlanKey(L)) || 'null') || { used: {} }; } catch (e) { return { used: {} }; }
+  }
+  function writeWordPlan(L, st) {
+    try { sessionStorage.setItem(wordPlanKey(L), JSON.stringify(st)); } catch (e) { /* private mode */ }
+  }
+  function resetWordPlan(L) {
+    try { sessionStorage.removeItem(wordPlanKey(L)); } catch (e) { /* */ }
+  }
+  /* Deal unique words for one round. Unused lesson words come first. Repeats only after every candidate has been shown, or on a review stop. */
+  function dealFrom(L, words, n, review) {
+    const uniq = [];
+    const seen = {};
+    (words || []).forEach((w) => {
+      const k = String(w || '').toLowerCase();
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      uniq.push(String(w));
+    });
+    const st = readWordPlan(L);
+    const unused = uniq.filter((w) => !st.used[w.toLowerCase()]);
+    const used = uniq.filter((w) => st.used[w.toLowerCase()]);
+    const pool = unused.concat(used);
+    const pick = pool.slice(0, Math.min(n || pool.length, pool.length));
+    pick.forEach((w) => { const k = w.toLowerCase(); st.used[k] = (st.used[k] || 0) + 1; });
+    writeWordPlan(L, st);
+    return pick;
+  }
   function others(L, w, n, pool) {
     const p = (pool || realWords(L)).filter((x) => x !== w);
     return shuffle(p).slice(0, n);
@@ -2403,8 +2510,13 @@
   const PIC_SKIP = ['the', 'and', 'can', 'not', 'got', 'had', 'has', 'his', 'her', 'was', 'will', 'are', 'you', 'your', 'for', 'but', 'who', 'how', 'that', 'this', 'then', 'them', 'they', 'with', 'from', 'into', 'one', 'out', 'off', 'get', 'gets', 'let', 'did', 'say', 'said', 'ran', 'run', 'went', 'put', 'set', 'wet', 'new', 'old', 'big', 'red', 'hot', 'top', 'just', 'all', 'way', 'mom', 'dad'];
   function picSrc(w) {
     w = String(w).toLowerCase();
+    const tide = window.IR_TIDE_PICS || {};
     const alt = [w, w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/(ed|ing)$/, ''), w.replace(/ing$/, 'e'), w.replace(/ied$/, 'y'), w.replace(/(.)\1(ed|ing)$/, '$1')];
-    for (let i = 0; i < alt.length; i++) if (ALLPICS[alt[i]]) return ALLPICS[alt[i]];
+    for (let i = 0; i < alt.length; i++) {
+      if (tide[alt[i]]) return tide[alt[i]];
+      if (ALLPICS[alt[i]]) return ALLPICS[alt[i]];
+      if (ACT_PICS[alt[i]]) return ACT_PICS[alt[i]];
+    }
     return '';
   }
   function sentPic(L, text, answer) {
@@ -2856,6 +2968,43 @@
       }
     });
   }
+  /* Isolated sounds for the tricky-e sort. Long o and the short vowels use audio/phonemes.
+     Phonemes has no long a or long i clip, so those two use the existing audio/snd long-vowel clips. */
+  const SOUND_CHOICE = {
+    a: {
+      long: { mark: 'ā', key: 'cake', pic: 'img/u5_c_cake.webp', clip: 'audio/snd/long_a.mp3', say: '/ā/' },
+      tricky: { mark: 'ă', key: 'map', pic: 'img/u1pics/map.webp', clip: 'audio/phonemes/a.mp3', say: '/ă/' }
+    },
+    i: {
+      long: { mark: 'ī', key: 'kite', pic: 'img/u5_c_kite.webp', clip: 'audio/snd/long_i.mp3', say: '/ī/' },
+      tricky: { mark: 'ĭ', key: 'pig', pic: 'img/u1pics/pig.webp', clip: 'audio/phonemes/i.mp3', say: '/ĭ/' }
+    },
+    o: {
+      long: { mark: 'ō', key: 'bone', pic: 'img/u5_c_bone.webp', clip: 'audio/phonemes/oh.mp3', say: '/ō/' },
+      tricky: { mark: 'ŭ', key: 'up', pic: 'img/f0pics/up.webp', clip: 'audio/phonemes/u.mp3', say: '/ŭ/' }
+    }
+  };
+  function soundSpec(L, word) {
+    return L && L.soundSort ? L.soundSort[String(word).toLowerCase()] : null;
+  }
+  function soundWordNode(word) {
+    const bare = String(word);
+    const box = h('span', { class: 'gt-soundword' });
+    const m = /^([^aeiou]*)([aeiou])([^aeiou]*)(e)$/i.exec(bare);
+    if (!m) { box.textContent = bare; return box; }
+    if (m[1]) box.append(h('span', null, m[1]));
+    box.append(h('span', { class: 'gt-soundvowel' }, m[2]));
+    if (m[3]) box.append(h('span', null, m[3]));
+    box.append(h('span', { class: 'gt-soundlink', 'aria-hidden': 'true' }));
+    box.append(h('span', { class: 'gt-sounde' }, m[4]));
+    return box;
+  }
+  function soundYes(word, spec) {
+    const choice = SOUND_CHOICE[spec.vowel][spec.heard === 'long' ? 'long' : 'tricky'];
+    if (spec.heard === 'tricky') return 'Yes! In ' + word + ', ' + spec.vowel + ' says ' + choice.say + '. This e is tricky.';
+    return 'Yes! In ' + word + ', ' + spec.vowel + ' says ' + choice.say + '.';
+  }
+
   function playSort(ctx, list, title, cap) {
     const L = ctx.L;
     if (!L.bins || !list || !list.length) { ctx.next(); return; }
@@ -2866,7 +3015,11 @@
     const pat = yn ? cleanPat(yes.label) : '';
     const dir = yn ? ynDirection(L, pat) : sortPrompt(L);
     const sorted = list.filter((s) => bins.some((b) => b.id === s.bin));
-    const items = (L.sortKeep ? sorted : shuffle(sorted)).slice(0, cap || sorted.length).map((s) => ({ answer: s.bin, word: s.word }));
+    const soundMode = !!(L.soundSort && /Does the vowel say its name/.test(L.sortPrompt || ''));
+    const items = (L.sortKeep ? sorted : shuffle(sorted)).slice(0, cap || sorted.length).map((s) => ({
+      answer: soundMode ? (s.bin === 'name' ? 'long' : 'tricky') : s.bin,
+      word: s.word
+    }));
     let shown = 0;
     playRounds(ctx, {
       title: title || 'Sort', view: yn ? 'yesno' : 'sort', items: items,
@@ -2874,16 +3027,40 @@
       itemSay() { return Promise.resolve(true); },
       after(item) { return sayText(item.word); },
       hint(item) { return cueWord(item.word); },
-      hintText(item) { return item.word; },
-      yesText(item) { return item.word; },
+      hintText(item) { return soundMode ? '\u00a0' : item.word; },
+      yesText(item) {
+        const spec = soundMode ? soundSpec(L, item.word) : null;
+        return spec ? soundYes(item.word, spec) : item.word;
+      },
       render(item, status, hit, first) {
         const prompt = first ? dir : (SHORT_PROMPTS[shown++ % SHORT_PROMPTS.length] || '');
-        const wordBtn = IR.wordBoxes([item.word], { node: (w) => wordNode(w, L, { plain: true }), onTap: (w) => { Snd.stop(); sayText(w); } });
+        const wordBtn = IR.wordBoxes([item.word], { node: (w) => soundMode ? soundWordNode(w) : wordNode(w, L, { plain: true }), onTap: (w) => { Snd.stop(); sayText(w); } });
         const wordEl = wordBtn.querySelector('.ir-wordbox');
         if (wordEl) wordEl.classList.add('gt-sortword', 'u11t-sortword', 'gt-plainword');
-        const revealWord = () => { if (wordEl) wordEl.replaceChildren(wordNode(item.word, L)); };
+        const revealWord = () => { if (wordEl) wordEl.replaceChildren(soundMode ? soundWordNode(item.word) : wordNode(item.word, L)); };
         let row;
-        if (yn) {
+        if (soundMode) {
+          const spec = soundSpec(L, item.word) || { vowel: 'o', heard: item.answer };
+          const pair = SOUND_CHOICE[spec.vowel] || SOUND_CHOICE.o;
+          row = h('div', { class: 'gt-bins gt-soundbins ir-wordrow' });
+          shuffle(['long', 'tricky']).forEach((id, n) => {
+            const choice = pair[id];
+            const b = h('button', {
+              class: 'u11t-choice gt-bin gt-soundbtn ir-wordbox', type: 'button', 'data-w': id,
+              'aria-label': (n + 1) + '. ' + choice.mark + ' as in ' + choice.key
+            }, badge(n + 1),
+              h('span', { class: 'gt-soundmark' }, choice.mark),
+              choice.pic ? h('img', { class: 'gt-soundpic', src: choice.pic, alt: '' }) : null,
+              h('span', { class: 'gt-soundkey' }, choice.key));
+            b.addEventListener('click', () => {
+              Snd.stop();
+              Snd.play(choice.clip);
+              if (id === item.answer) revealWord();
+              hit(id === item.answer, b);
+            });
+            row.append(b);
+          });
+        } else if (yn) {
           row = h('div', { class: 'u11t-yn gt-yn' });
           const noBtn = h('button', { class: 'u11t-no gt-nobtn', type: 'button', 'data-w': no.id, 'aria-label': 'No' }, 'No');
           const yesBtn = h('button', { class: 'u11t-yes gt-yesbtn', type: 'button', 'data-w': yes.id, 'aria-label': pat }, pat);
@@ -2895,7 +3072,15 @@
           shuffle(bins.slice()).forEach((bn, n) => {
             const cue = binCue(bn);
             const b = h('button', { class: 'u11t-choice gt-bin ir-wordbox', type: 'button', 'data-w': bn.id, 'aria-label': (n + 1) + '. ' + bn.label + (cue ? ', ' + cue.text : '') }, badge(n + 1), h('span', { class: 'gt-binlab' }, bn.label), cue ? cueLine(cue) : null);
-            b.addEventListener('click', () => { Snd.stop(); if (bn.id !== item.answer) sayText(item.word); if (bn.id === item.answer) revealWord(); hit(bn.id === item.answer, b); });
+            b.addEventListener('click', () => {
+              Snd.stop();
+              if (/^[aeiou]$/.test(String(bn.id)) && L.sortPrompt && /vowel says its name/.test(L.sortPrompt)) {
+                Snd.play('audio/phonemes/' + (bn.id === 'o' ? 'oh' : bn.id) + '.mp3');
+              }
+              if (bn.id !== item.answer) sayText(item.word);
+              if (bn.id === item.answer) revealWord();
+              hit(bn.id === item.answer, b);
+            });
             row.append(b);
           });
         }
@@ -3184,6 +3369,7 @@
         syncPlayBtn();
         markSongEnded();
         if (view.scr.ok()) view.glowNext();
+        if (view.scr.ok() && IR.songShowEnd) IR.songShowEnd(key);
       });
       audio.addEventListener('error', () => {
         available = false;
@@ -3228,6 +3414,7 @@
       });
       view.setNext(() => { holdAfterSong(); unhook(); ctx.next(); });
       view.setBack(() => { unhook(); ctx.prev(); });
+      view.screen._irSongAudio = audio;
       const headKids = [];
       (cfg.mouths || []).forEach((m) => {
         headKids.push(h('img', { class: 'u11t-mouth', src: m.src, alt: m.alt }));
@@ -3242,6 +3429,7 @@
         h('div', { class: 'u11t-songhead' }, ...headKids),
         playBtn, status, picRow, lyricBox));
       syncPlayBtn();
+      if (IR.songAttach) IR.songAttach(view, key);
       if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) { fitLines(); fitList(); } }).observe(lyricBox);
       requestAnimationFrame(() => { if (view.scr.ok()) fitList(); });
     },
@@ -3750,7 +3938,11 @@
     },
     hear(ctx) {
       const L = ctx.L;
-      const items = L.hear.slice(0, 6).map((x) => ({ answer: x.word, choices: shuffle(x.choices.slice()) }));
+      const hearWords = dealFrom(L, (L.hear || []).map((x) => x.word), 6, false);
+      const items = hearWords.map((w) => {
+        const x = (L.hear || []).filter((row) => String(row.word).toLowerCase() === String(w).toLowerCase())[0] || { word: w, choices: [w] };
+        return { answer: x.word, choices: shuffle(x.choices.slice()) };
+      });
       playRounds(ctx, {
         title: 'Hear and tap', view: 'hear', items: items,
         instr: 'Tap the word you hear.',
@@ -3836,7 +4028,7 @@
     pics(ctx) {
       const L = ctx.L;
       const pool = (L.choiceWords && L.choiceWords.length) ? L.choiceWords : null;
-      const words = (L.picsList || Object.keys(L.pics || {})).filter((w) => focusSpan(w, L)).slice(0, L.picsN || 6);
+      const words = dealFrom(L, (L.picsList || Object.keys(L.pics || {})).filter((w) => focusSpan(w, L)), L.picsN || 6, false);
       const items = words.map((w) => ({ answer: w, choices: shuffle([w].concat(others(L, w, 2, pool))) }));
       let shown = 0;
       playRounds(ctx, {
@@ -3852,9 +4044,9 @@
         }
       });
     },
-    sort(ctx) { if (ctx.L.finish && (ctx.L.finish.items || []).length) { playFinish(ctx, ctx.L.finish); return; } playSort(ctx, ctx.L.sort, 'Sort', 8); },
-    sortWarm(ctx) { playSort(ctx, ctx.L.sortWarm, 'Sort', 4); },
-    sortReview(ctx) { playSort(ctx, ctx.L.sortReview, 'Sort', 4); },
+    sort(ctx) { if (ctx.L.finish && (ctx.L.finish.items || []).length) { playFinish(ctx, ctx.L.finish); return; } if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sort, 'Sort', 8); },
+    sortWarm(ctx) { if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sortWarm, 'Sort', 4); },
+    sortReview(ctx) { if (IR.spellSwap && IR.spellSwap.play(ctx, 'sort')) return; playSort(ctx, ctx.L.sortReview, 'Sort', 4); },
     chain(ctx) {
       const L = ctx.L;
       const raw = changeItems(L).slice(0, 5);
@@ -4544,7 +4736,78 @@
     });
     return out.slice(0, 4);
   }
-  function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : shuffle(realWords(L)).slice(0, 5); }
+  function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : dealFrom(L, realWords(L), 5, true); }
+  /* Decoding hint for the finish-bell words. Step 1 marks the lesson spelling, step 2 sounds it out, step 3 models the word. */
+  function readHintPlan(word, L) {
+    const w = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+    const chunks = [];
+    const graphs = ['augh', 'eigh', 'ough', 'igh', 'tch', 'dge', 'ck', 'sh', 'ch', 'th', 'wh', 'ng', 'nk', 'qu', 'ai', 'ay', 'ee', 'ea', 'ey', 'oa', 'oe', 'ow', 'oo', 'ew', 'ui', 'ue', 'oi', 'oy', 'ou', 'aw', 'au', 'ie', 'ar', 'or', 'er', 'ir', 'ur', 'kn', 'wr'];
+    const magic = !!(L && (L.focusKind === 'vce' || (L.focus || []).some((f) => /_e$/.test(f)))) && /[aeiou][^aeiou]e$/.test(w);
+    let i = 0;
+    const stem = magic ? w.slice(0, -1) : w;
+    while (i < stem.length) {
+      const g = graphs.find((x) => stem.indexOf(x, i) === i);
+      chunks.push({ g: g || stem[i], silent: false });
+      i += g ? g.length : 1;
+    }
+    if (magic) chunks.push({ g: 'e', silent: true });
+    const vowel = chunks.filter((c) => /^[aeiou]$/.test(c.g) && !c.silent)[0];
+    return { word: w, chunks: chunks, magic: magic, vowel: vowel ? vowel.g : '', focus: magic && vowel ? vowel.g + '_e' : ((L && L.label) || '') };
+  }
+  const PHONEME_CLIPS = { a:1, b:1, c:1, d:1, e:1, ee:1, f:1, g:1, h:1, i:1, j:1, k:1, l:1, m:1, n:1, o:1, oh:1, p:1, q:1, r:1, s:1, t:1, u:1, v:1, w:1, x:1, y:1, z:1 };
+  function phonemeClip(g, magicVowel) {
+    const key = magicVowel && g === 'o' ? 'oh' : magicVowel && g === 'e' ? 'ee' : g;
+    if (PHONEME_CLIPS[key]) return 'audio/phonemes/' + key + '.mp3';
+    if (PHONEME_CLIPS[g]) return 'audio/phonemes/' + g + '.mp3';
+    return '';
+  }
+  function runReadHint(card, word, L, step, note) {
+    const plan = readHintPlan(word, L);
+    const wordEl = card.querySelector('.gt-readword');
+    if (!wordEl) return;
+    wordEl.innerHTML = '';
+    plan.chunks.forEach((c, i) => {
+      const span = h('span', { class: 'gt-hintbit' + (c.silent ? ' is-silent' : '') + (plan.magic && (c.g === plan.vowel || c.silent) ? ' is-focus' : '') }, c.g);
+      span.dataset.i = String(i);
+      wordEl.append(span);
+    });
+    if (step <= 1) {
+      note.textContent = plan.magic ? plan.focus + ' says its name.' : 'Look at the spelling.';
+      const clip = plan.vowel ? phonemeClip(plan.vowel, plan.magic) : '';
+      if (clip) Snd.play(clip);
+      return;
+    }
+    if (step === 2) {
+      note.textContent = 'Sound it out.';
+      let i = 0;
+      const bits = Array.from(wordEl.children);
+      const next = () => {
+        if (i >= plan.chunks.length) return;
+        bits.forEach((el) => el.classList.remove('is-now'));
+        const c = plan.chunks[i];
+        bits[i].classList.add('is-now');
+        i++;
+        if (c.silent) { next(); return; }
+        const clip = phonemeClip(c.g, plan.magic && c.g === plan.vowel);
+        if (!clip && c.g.length > 1) {
+          let k = 0;
+          const letters = c.g.split('');
+          const one = () => {
+            if (k >= letters.length) { next(); return; }
+            const src = phonemeClip(letters[k++], false);
+            Promise.resolve(src ? Snd.play(src) : null).then(one);
+          };
+          one();
+          return;
+        }
+        Promise.resolve(clip ? Snd.play(clip) : null).then(() => next());
+      };
+      next();
+      return;
+    }
+    note.textContent = 'This word is ' + plan.word + '. Now you say it.';
+    sayText(plan.word);
+  }
   /* xo: an external lesson already saved the gem; it passes { fresh, after } and we only celebrate. */
   function celebrate(app, L, si, xo, goBack) {
     const T = themeOf(L);
@@ -4621,21 +4884,82 @@
       h('p', { class: 'u11t-line gt-canread' }, 'You can read ' + canRead(L) + '!'));
     const cheerBg = h('div', { class: 'gt-cheerbg', role: 'img', 'aria-label': 'Zip and Frill cheer', style: T.cheer ? 'background-image:url(' + (wide() ? T.cheer : (T.cheerPhone || T.cheer)) + ')' : '' });
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
+    const micOn = !!(IR.readAloud && IR.readAloud.enabled() && IR.readAloud.supported && IR.readAloud.supported());
     words.forEach((w, n) => {
       const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
-      b.addEventListener('click', () => {
-        /* IR-132: in Kid Mode the child reads the bell word out loud first; the mic check chimes, then the bell rings. */
-        if (IR.readAloud && IR.readAloud.enabled() && !b.classList.contains('is-checked') && !b.dataset.raOk && !b.dataset.raOpen) {
-          b.dataset.raOpen = '1';
-          IR.readAloud.overlay(w, () => {
-            delete b.dataset.raOpen;
-            if (!view.scr.ok()) return;
-            b.dataset.raOk = '1';
-            b.click();
+      const pic = picSrc(w);
+      const card = h('div', { class: 'gt-readcard', 'data-word': w },
+        h('span', { class: 'gt-readword' }, wordNode(w, L)),
+        pic ? h('img', { class: 'gt-readpic', src: pic, alt: '' }) : null);
+      if (micOn) {
+        const mic = h('button', { class: 'ra-mic gt-readmic', type: 'button', 'aria-label': 'Tap the mic and read ' + w },
+          h('span', { class: 'ra-micicon', html: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22a13 13 0 0 0 26 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 35v7M17 42h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>' }),
+          h('span', { class: 'ra-miclabel' }, 'Mic'));
+        const hint = h('button', { class: 'gt-hintbtn', type: 'button' }, 'Hint');
+        const note = h('p', { class: 'gt-readnote', role: 'status' }, 'Tap the mic and read');
+        let listen = null;
+        let hintStep = 0;
+        let misses = 0;
+        const setMic = (on) => {
+          mic.classList.toggle('is-listening', !!on);
+          mic.querySelector('.ra-miclabel').textContent = on ? 'Listening...' : 'Mic';
+        };
+        const setNote = (text, good) => {
+          note.classList.toggle('is-good', !!good);
+          note.classList.toggle('is-try', text === 'Try again');
+          note.textContent = text;
+        };
+        const startListen = () => {
+          if (!view.scr.ok() || !IR.readAloud.listenOnce || b.classList.contains('is-checked')) return;
+          if (listen) listen.stop();
+          setNote('Listening...', false);
+          listen = IR.readAloud.listenOnce(w, {
+            onListen() { setMic(true); setNote('Listening...', false); },
+            onMatch() {
+              listen = null;
+              setMic(false);
+              setNote('Tap the mic and read', false);
+              /* Star praise only after the strict matcher accepts the word. */
+              if (IR.readAloud.praise) IR.readAloud.praise(w);
+              else if (IR.readAloud.chime) IR.readAloud.chime();
+            },
+            onRetry() {
+              listen = null;
+              setMic(false);
+              misses++;
+              setNote('Try again', false);
+            },
+            onSilence() {
+              listen = null;
+              setMic(false);
+              setNote('Try again', false);
+            },
+            onUnavailable() {
+              listen = null;
+              mic.hidden = true;
+              hint.hidden = true;
+              setNote('', false);
+            }
           });
-          return;
-        }
+        };
+        mic.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          startListen();
+        });
+        hint.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          hintStep = hintStep >= 3 ? 3 : hintStep + 1;
+          if (hintStep === 3 && misses < 2) hintStep = 2;
+          runReadHint(card, w, L, hintStep, note);
+        });
+        card.append(mic, note, hint);
+      }
+      card.append(b);
+      b.addEventListener('click', () => {
+        /* Tap to check always works. The mic is optional and never gates the bell. */
         b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
         if (!reduced()) sparkle(b, 6);
         Snd.play(ringSfx(T)).then(() => sayText(w));
@@ -4664,7 +4988,7 @@
           }, 900);
         }
       });
-      bells.append(b);
+      bells.append(card);
     });
     /* Unit 4's phone art has open grass in the middle, so the big orange bell stands there until the cheer. */
     const bigBell = T.endBig ? h('img', { class: 'gt-endbig', src: T.bellImg, alt: '' }) : null;
@@ -4842,7 +5166,7 @@
     /* Unit 4, and every unit that has a gem trail data pack (Units 5 and up, IR-30). */
     if (u !== 4 && !PACK_UNITS[u]) return false;
     const rest = (m[2] || '').replace(/\/$/, '');
-    if (!rest) { unitLandingFor(app, u); return true; }
+    if (!rest) { opening(app, u); return true; }
     if (u === 0 && rest === 'review') { location.replace('#/u0'); return true; }
     const fm = u === 0 ? /^review\/([a-z]+)$/.exec(rest) : null;
     if (fm) { playFoundationsMixed(app, fm[1]); return true; }
@@ -4913,8 +5237,8 @@
     const songDots = songScreen && songScreen.querySelector('.gt-stopdots');
     if (fromSongsHub && songDots) songDots.remove();
     /* On its own page the song has no next stop: Back to Songs is the way out. */
-    const fwd = app.querySelector('.ir-forward');
-    if (fwd) fwd.style.display = 'none';
+    const songView = { screen: app.querySelector('.screen'), scr: { ok: function () { return !!app.querySelector('.screen'); } } };
+    if (IR.songAttach) IR.songAttach(songView, key);
     return true;
   }
 
@@ -4928,12 +5252,31 @@
     /* IR-35: a data pack can add its own play beats (js/foundation/trail.js). kit gives them the engine's own pieces. */
     registerPlay(name, fn) { PLAY[name] = fn; },
     get kit() {
-      return { shell: shell, sayText: sayText, cueWord: cueWord, whenDone: whenDone, playRounds: playRounds, choiceRow: choiceRow, wordNode: wordNode, pic: pic, badge: badge,
+      return { shell: shell, sayText: sayText, cueWord: cueWord, whenDone: whenDone, playRounds: playRounds, choiceRow: choiceRow, wordNode: wordNode, pic: pic, picSrc: picSrc, badge: badge,
         speakerBtn: speakerBtn, cheerBuddy: cheerBuddy, sparkle: sparkle, goAfterRight: goAfterRight, stopName: stopName, reduced: reduced, SFX: SFX, FOCUS: FOCUS, ART: ART,
         others: others, realWords: realWords, themeOf: themeOf };
     },
     songStopFor: songStopFor,
     lessonsIn: lessonsIn,
+    /* One lesson's trail progress, for Home and the trail map. Keys stay ir_gt_<lesson>_prog and ir_u11_prog. */
+    stopIds(key) {
+      const L = lessonOf(key);
+      return L ? trailStops(L).map((st) => st.id) : [];
+    },
+    lessonState(key) {
+      const L = lessonOf(key);
+      if (!L) return { unit: null, done: false, played: false, at: 0 };
+      const gems = gemsOf(L);
+      const check = !!(IR.isDone && (IR.isDone(L.key + '_check') || (L.key === 'u41' && IR.isDone('check')) || (L.key === 'u42' && IR.isDone('nk_check'))));
+      let at = 0;
+      const acts = (IR.S && IR.S().progress && IR.S().progress.activities) || {};
+      Object.keys(acts).forEach((id) => {
+        if (id !== L.key && id.indexOf(L.key + '_') !== 0 && !(L.key === 'u41' && id === 'check') && !(L.key === 'u42' && id === 'nk_check')) return;
+        const t = Date.parse(acts[id] && acts[id].lastCompletedAt || '') || 0;
+        if (t > at) at = t;
+      });
+      return { unit: L.unit, done: allGemsIn(L) || check, played: gems.length > 0 || check || at > 0, at: at };
+    },
     wants(L, sub) { return !!THEMES[L.unit] && (!sub || /^(trail|practice|story)(\/|$)/.test(sub)); },
     opening: opening,
     _celebrate: celebrate,
@@ -4984,6 +5327,10 @@
     spoken: spoken,
     sentPic: sentPic,
     picSrc: picSrc,
+    lessonWordBank: lessonWordBank,
+    mapTitle: mapTitleFor,
+    dealFrom: dealFrom,
+    resetWordPlan: resetWordPlan,
     fillItems: fillItems,
     isNameWord: isNameWord,
     pickFillDistractors: pickFillDistractors,
