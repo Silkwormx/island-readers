@@ -58,7 +58,8 @@ test('gems are walked in order: a list must hold every index, not just a matchin
 });
 
 test('Pam and Sam sentences moved off the intro and play once', () => {
-  assert.match(u11, /beats: \['song', 'where', 'linechant'\]/);
+  assert.match(u11, /beats: \['where', 'linechant'\]/);
+  assert.match(u11, /id: 'song', name: 'Sing the song'/);
   assert.doesNotMatch(u11, /beats: \['song', 'where', 'twist'\]/);
   assert.match(u11, /beats: \['picsent', 'twist'\]/);
   assert.match(u11, /Sam sat at a mat\./);

@@ -264,7 +264,7 @@
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); st.innerHTML = '';
       const slotsEl = h('div', { class: 'slots' }); const bankEl = h('div', { class: 'bank' });
-      const status = h('p', { class: 'status' }, teach() ? 'Tap a tile, then tap a box.' : 'Tap or drag tiles into the boxes.');
+      const status = h('p', { class: 'status' }, teach() ? 'Tap a tile, then tap a box.' : 'Tap tiles into the boxes.');
       const tiles = shuffle([
         { id: 'o1', text: R.a, cls: 'onset' }, { id: 'o2', text: R.altA, cls: 'onset' },
         { id: 'c1', text: R.b, cls: 'chunk' }, { id: 'c2', text: R.altB, cls: 'chunk' }]);
@@ -431,7 +431,7 @@
     function round() {
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); st.innerHTML = '';
       const slotsEl = h('div', { class: 'slots sent' }); const bankEl = h('div', { class: 'bank' });
-      const status = h('p', { class: 'status' }, teach() ? 'Tap a word, then tap a box.' : 'Tap or drag the words into the boxes.');
+      const status = h('p', { class: 'status' }, teach() ? 'Tap a word, then tap a box.' : 'Tap the words into the boxes.');
       const plain = R.words.map((w) => w.replace(/[^A-Za-z]/g, ''));
       const tiles = shuffle(plain.map((w, i) => ({ id: 'w' + i, text: w, cls: 'word' })));
       IR.TileBoard({

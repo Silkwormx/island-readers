@@ -11,7 +11,8 @@ const home = screens.slice(screens.indexOf('function homeScreen()'), screens.ind
 
 test('home keeps the current header and sidebar and shows the bell-art grid', () => {
   assert.match(home, /h\('header', \{ class: 'hbanner' \}, h\('h1', null, 'Island Readers'\), kidChip\(\), corner\)/);
-  assert.match(home, /Jump to unit/);
+  assert.match(home, /#\/soundboard/);
+  assert.doesNotMatch(home, /Jump to unit/);
   assert.match(home, /homeGrownMenus/);
   assert.match(home, /h\('div', \{ class: 'homepanel' \}, aboutDrop, hero, tabs\)/);
   assert.match(home, /short: 'About'/);
@@ -34,7 +35,7 @@ test('home keeps the current header and sidebar and shows the bell-art grid', ()
   }
   assert.ok(fs.existsSync(new URL('../foundation/img/foundations_cover.jpg', import.meta.url)));
   assert.ok(sw.includes('"./foundation/img/foundations_cover.jpg"'));
-  assert.match(sw, /const CACHE = 'ir-20270101nav'/);
+  assert.match(sw, /const CACHE = 'ir-20270101release'/);
 });
 
 test('desktop bell grid is four across and phone stays three across, with whole bells and unclipped labels', () => {

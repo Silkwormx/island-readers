@@ -90,7 +90,8 @@
   ];
   /* Hear the sound, match and sort, build, read a sentence, then the stories. */
   const STOPS = [
-    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['song', 'where', 'linechant'] },
+    { id: 'listen', name: 'Find the sound', gem: 'img/gem_01_ruby.webp', gemName: 'ruby', beats: ['where', 'linechant'] },
+    { id: 'song', name: 'Sing the song', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['song'] },
     { id: 'pics', name: 'Picture and sentence', gem: 'img/gem_03_amber.webp', gemName: 'amber', beats: ['picsent', 'twist'] },
     { id: 'sort', name: 'Sort', gem: 'img/gem_05_emerald.webp', gemName: 'emerald', beats: ['sort'] },
     /* IR-135: Build a word plays Tide Pool Spell-Up then Reef Spelling Path; Pack the satchel ends with Frill's Lantern Chain. Stop ids stay, so saved gems keep their stops. */
@@ -98,8 +99,7 @@
     { id: 'satchel', name: 'Spell the words', gem: 'img/gem_08_amethyst.webp', gemName: 'amethyst', beats: ['satchel', 'chant', 'lanterns'] },
     { id: 'read', name: 'Read and choose', gem: 'img/gem_06_aquamarine.webp', gemName: 'aquamarine', beats: ['fill'] },
     { id: 'book-map-pan', name: 'Sam and a map', gem: 'img/gem_04_topaz.webp', gemName: 'topaz', beats: ['book', 'ask'], book: 'map-pan' },
-    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' },
-    { id: 'book-tap-map', name: 'Pat and a map', gem: 'img/gem_09_rosequartz.webp', gemName: 'rose quartz', beats: ['book', 'ask'], book: 'tap-map' }
+    { id: 'book-fat-fan', name: 'Pam and a fan', gem: 'img/gem_07_sapphire.webp', gemName: 'sapphire', beats: ['book', 'ask'], book: 'fat-fan' }
   ];
   const OLD_STOPS = ['listen', 'spell', 'pics', 'sort', 'satchel', 'book-map-pan', 'book-fat-fan', 'book-tap-map', 'read'];
 
@@ -675,7 +675,7 @@
     const here = markerIndex(st.gems);
     const list = pts();
     const view = shell(app, {
-      title: 'Short a',
+      title: 'Lesson 1 \u00b7 Short a',
       view: 'map',
       corner: 'unit',
       preview: false,
@@ -756,7 +756,7 @@
     const kind = stop.beats[beat];
     /* IR-142: Unit 1 Lesson 1 Stop 1 opens with the Frill and Zip Mission Comic, then the song and the rest of the stop. */
     /* IR-149 prototype: Unit 1 Lesson 1 Stop 1 opens with the Direct Instruction board (js/stop1_direct.js). */
-    if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.stop1Direct && IR.stop1Direct.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
+    if (si === 0 && beat === 0 && !comicDone && IR.stop1Direct && IR.stop1Direct.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
       IR.stop1Direct.open({
         app: app,
         L: { key: 'u11', unit: 1, n: '1.1', name: 'Short a' },
@@ -765,7 +765,7 @@
       }, 'u11');
       return;
     }
-    if (si === 0 && beat === 0 && kind === 'song' && !comicDone && IR.missionComics && IR.missionComics.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
+    if (si === 0 && beat === 0 && !comicDone && IR.missionComics && IR.missionComics.has('u11') && IR.gemTrail && IR.gemTrail.kit) {
       IR.missionComics.open({
         app: app,
         L: { key: 'u11', unit: 1, n: '1.1', name: 'Short a' },
@@ -1212,6 +1212,7 @@
         syncPlayBtn();
         if (IR.markSongEnded) IR.markSongEnded();
         if (view.scr.ok()) view.glowNext();
+        if (view.scr.ok() && IR.songShowEnd) IR.songShowEnd('u11');
       });
       audio.addEventListener('error', () => {
         available = false;
@@ -1254,6 +1255,7 @@
       });
       view.setNext(() => { if (IR.holdAfterSong) IR.holdAfterSong(); unhook(); ctx.next(); });
       view.setBack(() => { unhook(); ctx.prev(); });
+      view.screen._irSongAudio = audio;
       view.stage.append(h('div', { class: 'u11t-card u11t-song' },
         h('div', { class: 'u11t-songhead' },
           h('img', { class: 'u11t-mouth', src: 'foundation/img/mouths/mouth_a.jpg', alt: 'Mouth for short a' }),
@@ -1265,6 +1267,7 @@
         midRow,
         lyricBox));
       syncPlayBtn();
+      if (IR.songAttach) IR.songAttach(view, 'u11');
       setMode('list');
       if (window.ResizeObserver) new ResizeObserver(() => { if (view.scr.ok()) fitLines(); }).observe(lyricBox);
     },
@@ -1835,7 +1838,7 @@
     const words = shuffle(['mat', 'map', 'pan', 'man']);
     const pics = shuffle(['mat', 'map', 'pan', 'man']);
     const view = shell(ctx.app, {
-      title: 'Drag to the picture', view: 'drag', count: '0 of 4',
+      title: 'Tap the picture', view: 'drag', count: '0 of 4',
       home: '#/u1/u11',
       onNext() { ctx.next(); },
       onBack() { ctx.prev(); }
@@ -1846,7 +1849,7 @@
     const later = [];
     const bank = h('div', { class: 'u11t-bank' });
     const grid = h('div', { class: 'u11t-pics' });
-    const status = h('p', { class: 'u11t-status' }, 'Drag the word to its picture.');
+    const status = h('p', { class: 'u11t-status' }, 'Tap a word, then tap its picture.');
     const note = h('div');
     function finishIf() {
       if (left > 0) return;
@@ -1937,54 +1940,10 @@
           'data-word': w, 'data-n': String(n + 1), role: 'button', tabindex: '0',
           'aria-label': (n + 1) + '. ' + w
         }, badge(n + 1), wordNode(w));
-        let pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
-        tile.addEventListener('pointerdown', (e) => {
+        tile.addEventListener('click', () => {
           if (placed[w]) return;
-          pid = e.pointerId;
-          sx = e.clientX; sy = e.clientY;
-          const r = tile.getBoundingClientRect();
-          ox = r.left; oy = r.top;
-          moved = false;
-          try { tile.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-        });
-        tile.addEventListener('pointermove', (e) => {
-          if (e.pointerId !== pid) return;
-          const dx = e.clientX - sx, dy = e.clientY - sy;
-          if (!moved && Math.hypot(dx, dy) < 8) return;
-          if (!moved) {
-            moved = true;
-            tile.classList.add('dragging');
-            tile.style.width = rWidth(tile) + 'px';
-          }
-          tile.style.left = (ox + (e.clientX - sx)) + 'px';
-          tile.style.top = (oy + (e.clientY - sy)) + 'px';
-        });
-        tile.addEventListener('pointerup', (e) => {
-          if (e.pointerId !== pid) return;
-          pid = null;
-          const was = moved;
-          moved = false;
-          tile.classList.remove('dragging');
-          tile.style.left = '';
-          tile.style.top = '';
-          tile.style.width = '';
-          if (!was) {
-            picked = picked === w ? '' : w;
-            bank.querySelectorAll('.u11t-tile').forEach((el) => el.classList.toggle('picked', el === tile && picked === w));
-            return;
-          }
-          tile.style.pointerEvents = 'none';
-          const el = document.elementFromPoint(e.clientX, e.clientY);
-          tile.style.pointerEvents = '';
-          const pic = el && el.closest ? el.closest('[data-pic]') : null;
-          if (pic) dropOn(w, pic.dataset.pic, tile);
-        });
-        tile.addEventListener('pointercancel', () => {
-          pid = null;
-          tile.classList.remove('dragging');
-          tile.style.left = '';
-          tile.style.top = '';
-          tile.style.width = '';
+          picked = picked === w ? '' : w;
+          bank.querySelectorAll('.u11t-tile').forEach((el) => el.classList.toggle('picked', el === tile && picked === w));
         });
         bank.append(tile);
       });

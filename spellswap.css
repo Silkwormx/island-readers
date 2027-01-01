@@ -93,6 +93,15 @@
   letter-spacing:.02em;
 }
 .ss-card .ss-sortchoices .ss-choice > .ss-label { font-size:clamp(1.2rem,3.4vh,1.8rem); }
+.ss-keycard { gap:.2rem!important; min-height:7.2rem!important; padding:.4rem .25rem .45rem!important; }
+.ss-keypic { width:clamp(2.4rem,7vh,3.6rem); height:clamp(2.4rem,7vh,3.6rem); object-fit:contain; }
+.ss-keyword { display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; font:700 clamp(1.15rem,3.2vh,1.7rem)/1.1 Andika,sans-serif; }
+.ss-keybit.is-hi { color:#C95A10; }
+.ss-keybit.is-chunk { color:#1E6B8A; }
+.ss-keybit.is-silent { color:#9C7A00; }
+.ss-keysplit { display:inline-block; width:.35em; }
+.ss-keylab { display:block; font:700 clamp(.78rem,1.8vh,1rem)/1.15 Andika,sans-serif; color:#5D4B3D; text-align:center; }
+.ss-keyhear { min-height:1.8rem; padding:.1rem .55rem; border:2px solid #3B2F2A; border-radius:999px; background:#FFF8E7; font:700 .85rem/1 Andika,sans-serif; cursor:pointer; }
 .gtrail[data-view="spellswap"] .ss-choice > .irnum,
 .u11trail[data-view="spellswap"] .ss-choice > .irnum {
   position:static!important;
@@ -128,6 +137,88 @@
   .ss-sortchoices[style*="--ss-n: 4"],
   .ss-sortchoices[style*="--ss-n:4"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+.ss-sortcard { width:min(100%,46rem); }
+.ss-sortboard { display:grid; grid-template-columns:repeat(var(--ss-n, 2), minmax(0, 1fr)); gap:.55rem; width:100%; }
+.ss-sortcol { display:flex; flex-direction:column; gap:.4rem; min-width:0; }
+.ss-sorthead { display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.35rem .25rem; border:3px solid #3B2F2A; border-radius:16px; background:#FFFDF6; }
+.ss-sortslots { display:flex; flex-direction:column; gap:.4rem; }
+.ss-sortslot { min-height:3.2rem; width:100%; border:3px dashed #3B2F2A; border-radius:14px; background:#FFF8E7; font:700 clamp(1.15rem,3vh,1.6rem)/1.1 Andika,sans-serif; color:#2B2540; cursor:pointer; }
+.ss-sortslot.is-filled { border-style:solid; background:#DDF1E5; cursor:default; }
+.ss-sortslot.is-wobble { animation:ss-wobble .25s ease; }
+.ss-sortfly { position:fixed; z-index:40; font:700 1.6rem/1 Andika,sans-serif; color:#2B2540; transition:transform .4s ease, opacity .4s ease; pointer-events:none; }
+@media (max-width:600px) {
+  .ss-sortslot { min-height:3.4rem; }
+  .ss-sortboard { gap:.4rem; }
+}
+.ss-tracecard { width:min(100%,46rem); }
+.ss-traceplay {
+  position:relative;
+  width:100%;
+  height:clamp(16rem,52vh,28rem);
+  flex:none;
+  background:#FFF8E7;
+  border-radius:18px;
+  overflow:hidden;
+}
+.ss-traceguide {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font:700 clamp(3.2rem,12vh,6.5rem)/1 Andika,sans-serif;
+  letter-spacing:.18em;
+  color:rgba(59,47,42,.16);
+  pointer-events:none;
+  white-space:nowrap;
+}
+.ss-traceplay.is-memory .ss-traceguide { opacity:0; }
+.ss-traceslots {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  gap:.35rem;
+  z-index:2;
+}
+.ss-traceslot {
+  width:clamp(2.6rem,8vh,3.6rem);
+  height:clamp(2.6rem,8vh,3.6rem);
+  border:3px dashed #D59A45;
+  border-radius:.55rem;
+  background:rgba(255,253,246,.72);
+  font:700 clamp(1.5rem,4.5vh,2.2rem)/1 Andika,sans-serif;
+  color:transparent;
+  cursor:pointer;
+  padding:0;
+}
+.ss-traceslot .ss-traceghost { color:rgba(59,47,42,.28); }
+.ss-traceplay.is-memory .ss-traceslot .ss-traceghost { color:transparent; }
+.ss-traceslot.is-tricky { border-color:#C95A10; background:#FFF4D6; }
+.ss-traceslot.is-tricky .ss-traceghost,
+.ss-traceplay.is-memory .ss-traceslot.is-tricky .ss-traceghost { color:#C95A10; }
+.ss-traceslot.is-filled { border-style:solid; border-color:#3E9C83; background:#E6F4E9; }
+.ss-traceslot.is-filled .ss-traceghost { color:#245F50; }
+.ss-tracetile {
+  position:absolute;
+  z-index:3;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border-radius:1rem;
+  border:3px solid #3B2F2A;
+  background:#FFE9B8;
+  box-shadow:0 4px 0 #3B2F2A;
+  font:700 1.7rem/1 Andika,sans-serif;
+  color:#3B2F2A;
+  transform:rotate(var(--rot,0deg));
+  touch-action:manipulation;
+  cursor:pointer;
+}
+.ss-tracetile.is-picked { outline:4px solid #E8A24A; }
+.ss-tracetile.is-wobble { animation:ss-wobble .25s ease; }
+.ss-tracetile.is-placed { display:none; }
+
 @media (prefers-reduced-motion:reduce) {
   .ss-word.ss-complete, .gtrail[data-view="spellswap"] .ss-choice.ss-wrong { animation:none; }
 }

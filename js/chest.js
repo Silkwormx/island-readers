@@ -6,16 +6,16 @@
   function make(N, WORDS, FILL, HEARTW, SOUNDW) {
   const P = '#/chest' + N;
   const GAMES = [
-    { id: 'flip', title: 'Flip and Match', blurb: 'Turn two cards. Find the pair.', icon: 'play', pic: 'foundation/img/games/icons/flip.svg' },
-    { id: 'catch', title: 'Catch the Word', blurb: 'Hear a word. Catch it as it floats by.', icon: 'play', pic: 'foundation/img/games/icons/catch.svg' },
-    { id: 'find', title: 'Find the Word', blurb: 'Look at the word. Find it in the box.', icon: 'play', pic: 'foundation/img/games/icons/find.svg' },
-    { id: 'pop', title: 'Word Pop', blurb: 'Hear a word. Pop the matching bubble.', icon: 'play', pic: 'foundation/img/games/icons/pop.svg' },
-    { id: 'build', title: 'Build the Word', blurb: 'Hear a word. Tap the letters to spell it.', icon: 'play', pic: 'foundation/img/games/icons/build.svg' },
-    { id: 'missing', title: 'Missing Letter', blurb: 'One letter is missing. Tap the right one.', icon: 'play', pic: 'foundation/img/games/icons/missing.svg' },
-    { id: 'spell', title: 'Spell It', blurb: 'Hear a word. Zip helps you build it letter by letter.', icon: 'play', pic: 'foundation/img/games/icons/zip.svg' },
-    { id: 'sort', title: 'Word Sort', blurb: 'Hear a word. Tap the group it belongs to.', icon: 'play', pic: 'foundation/img/games/icons/sort.svg' },
-    { id: 'sentence', title: 'Sentence Fill-in', blurb: 'Hear a sentence. Tap the word that fits.', icon: 'play', pic: 'foundation/img/games/icons/bridge.svg' },
-    { id: 'trace', title: 'Trace and Say', blurb: 'Trace the dotted word. Then say it.', icon: 'play', pic: 'foundation/img/games/icons/trace.svg' }
+    { id: 'flip', title: 'Flip and Match', blurb: 'Turn two cards. Find the pair.', icon: 'play', pic: 'img/game-thumbs/chest-flip.webp' },
+    { id: 'catch', title: 'Catch the Word', blurb: 'Hear a word. Catch it as it floats by.', icon: 'play', pic: 'img/game-thumbs/chest-catch.webp' },
+    { id: 'find', title: 'Find the Word', blurb: 'Look at the word. Find it in the box.', icon: 'play', pic: 'img/game-thumbs/chest-find.webp' },
+    { id: 'pop', title: 'Word Pop', blurb: 'Hear a word. Pop the matching bubble.', icon: 'play', pic: 'img/game-thumbs/chest-pop.webp' },
+    { id: 'build', title: 'Build the Word', blurb: 'Hear a word. Tap the letters to spell it.', icon: 'play', pic: 'img/game-thumbs/chest-build.webp' },
+    { id: 'missing', title: 'Missing Letter', blurb: 'One letter is missing. Tap the right one.', icon: 'play', pic: 'img/game-thumbs/chest-missing.webp' },
+    { id: 'spell', title: 'Spell It', blurb: 'Hear a word. Zip helps you build it letter by letter.', icon: 'play', pic: 'img/game-thumbs/chest-spell.webp' },
+    { id: 'sort', title: 'Word Sort', blurb: 'Hear a word. Tap the group it belongs to.', icon: 'play', pic: 'img/game-thumbs/chest-sort.webp' },
+    { id: 'sentence', title: 'Sentence Fill-in', blurb: 'Hear a sentence. Tap the word that fits.', icon: 'play', pic: 'img/game-thumbs/chest-sentence.webp' },
+    { id: 'trace', title: 'Trace and Say', blurb: 'Trace the dotted word. Then say it.', icon: 'play', pic: 'img/game-thumbs/chest-trace.webp' }
   ];
   /* Back/Next chain across all games: chest menu, 1 .. 6, chest menu */
   const navFor = (id) => { const i = GAMES.findIndex((g) => g.id === id); const pv = GAMES[i - 1], nx = GAMES[i + 1];

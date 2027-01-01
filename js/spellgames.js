@@ -1,6 +1,6 @@
 /* IR-135: three animated spelling games on the lesson trails (Dec 23, 2026).
    Tide Pool Spell-Up   replaces Build a word: hear the word, tap its sound tiles in order; each right tile fills a tide pool.
-   Reef Spelling Path   follows it on the same Build a word stop: Frill swims to coral gates; pick the spelling chunk that completes the word.
+   Reef Spelling Path   follows it on the same Build a word stop: pick the missing spelling chunk; Frill moves along a reef line as words are finished.
    Frill's Lantern Chain replaces Change one sound / Swap a letter: each lantern changes one sound; tap the tile that makes the new word.
    Science of Reading: encoding and word chaining only. Wrong picks never build or show a misspelled word; the tile just wobbles.
    No timers, no lives, no leaderboards. Choice tiles carry .irnum badges and data-choice-idx for numbered Teacher Mode choices.
@@ -10,24 +10,9 @@
   const IR = window.IR;
   if (!IR || !IR.gemTrail || !IR.gemTrail.kit || !IR.gemTrail.registerPlay) return;
   const K = IR.gemTrail.kit;
-  const { h, icon, shuffle, Snd } = IR;
-  const SVGNS = 'http://www.w3.org/2000/svg';
+  const { h, shuffle, Snd } = IR;
 
   /* ---------- small helpers ---------- */
-  function svg(markup, cls) {
-    const box = h('span', { class: 'sg-art' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true' });
-    box.innerHTML = '<svg xmlns="' + SVGNS + '" viewBox="0 0 64 64" focusable="false">' + markup + '</svg>';
-    return box;
-  }
-  const ART = {
-    star: '<path d="M32 5 L39.5 23.5 L59 24.5 L44 37 L49 56 L32 45.5 L15 56 L20 37 L5 24.5 L24.5 23.5 Z" fill="#F5A45D" stroke="#C9702F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="31" r="3" fill="#FFD9A8"/><circle cx="25" cy="33" r="1.8" fill="#7A3E12"/><circle cx="39" cy="33" r="1.8" fill="#7A3E12"/><path d="M28 37 Q32 40.5 36 37" stroke="#7A3E12" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
-    fish: '<path d="M8 32 L20 22 L20 42 Z" fill="#F28C5A" stroke="#B9542B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="36" cy="32" rx="18" ry="12" fill="#FFC46B" stroke="#C9782F" stroke-width="2.5"/><path d="M34 20 Q38 12 44 20" fill="#F28C5A" stroke="#B9542B" stroke-width="2"/><path d="M30 32 Q36 27 42 32 Q36 37 30 32Z" fill="#FFF1D6" opacity=".8"/><circle cx="46" cy="29" r="2.4" fill="#2B2540"/><circle cx="46.8" cy="28.2" r=".8" fill="#fff"/>',
-    shell: '<path d="M32 56 C10 52 6 30 18 16 C24 10 40 10 46 16 C58 30 54 52 32 56Z" fill="#F7B6C8" stroke="#C46A86" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 54 L32 16 M32 54 L20 20 M32 54 L44 20 M32 54 L12 30 M32 54 L52 30" stroke="#C46A86" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M25 57 L39 57 L36 61 L28 61 Z" fill="#F7B6C8" stroke="#C46A86" stroke-width="2"/>',
-    jelly: '<path d="M14 34 C14 14 50 14 50 34 Z" fill="#B9A6F0" stroke="#7A63C9" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 35 Q17 46 22 56 M28 35 Q31 46 26 57 M36 35 Q33 46 38 57 M44 35 Q47 46 42 56" stroke="#7A63C9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="26" cy="28" r="2" fill="#2B2540"/><circle cx="38" cy="28" r="2" fill="#2B2540"/><path d="M29 31 Q32 33.5 35 31" stroke="#2B2540" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
-    gate: '<path d="M10 60 L10 30 C10 8 54 8 54 30 L54 60" fill="none" stroke="#F08A78" stroke-width="9" stroke-linecap="round"/><path d="M10 60 L10 30 C10 8 54 8 54 30 L54 60" fill="none" stroke="#FFC2B3" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="16" cy="22" r="3" fill="#FFD1C4"/><circle cx="48" cy="22" r="3" fill="#FFD1C4"/><circle cx="32" cy="12" r="3" fill="#FFD1C4"/>'
-  };
-  const CREATURES = ['star', 'fish', 'shell', 'jelly'];
-
   function frillImg(cls) { return h('img', { class: 'sg-frill' + (cls ? ' ' + cls : ''), src: 'img/frill.webp', alt: '', 'aria-hidden': 'true' }); }
 
   function speaker(fn, label) { return K.speakerBtn(fn, label || 'Hear the word'); }
@@ -91,7 +76,30 @@
     return out;
   }
 
-  function buildList(L) { return (L.build || []).slice(0, Math.min(L.buildN || 6, 6)); }
+  function buildList(L) {
+    const all = L.build || [];
+    const n = Math.min(L.buildN || 6, 6);
+    if (IR.gemTrail && IR.gemTrail.dealFrom) {
+      const words = IR.gemTrail.dealFrom(L, all.map((b) => b.word), n, false);
+      return words.map((w) => all.filter((b) => String(b.word).toLowerCase() === String(w).toLowerCase())[0]).filter(Boolean);
+    }
+    return all.slice(0, n);
+  }
+
+  /* Same picture box for every Tide Pool word. A word with no picture keeps the box and a speaker. */
+  function tidePicBox(word) {
+    const src = (K.picSrc && K.picSrc(word)) || '';
+    const box = h('div', { class: 'sg-picbox', 'data-word': word });
+    if (src) {
+      box.append(h('img', { class: 'sg-pic', src: src, alt: word }));
+    } else {
+      const btn = speaker(() => K.sayText(word), 'Hear the word');
+      btn.classList.add('sg-picspeaker');
+      box.classList.add('is-speaker');
+      box.append(btn);
+    }
+    return box;
+  }
 
   /* ---------- Tide Pool Spell-Up ---------- */
   function tidePool(ctx, done) {
@@ -117,15 +125,19 @@
       const pools = h('button', { class: 'sg-pools', type: 'button', 'aria-label': 'Hear the word' });
       chunks.forEach(() => pools.append(h('span', { class: 'sg-pool' },
         h('span', { class: 'sg-water', 'aria-hidden': 'true' }),
-        h('span', { class: 'sg-pooltxt' }, '\u00a0'),
-        h('span', { class: 'sg-creature' }))));
+        h('span', { class: 'sg-pooltxt' }, '\u00a0'))));
       pools.addEventListener('click', () => { Snd.stop(); K.sayText(word); });
       const frill = h('div', { class: 'sg-tidefrill', 'aria-hidden': 'true' }, frillImg());
       const scene = h('div', { class: 'sg-scene sg-tidescene' }, pools, frill);
       const row = h('div', { class: 'u11t-choices sg-tiles' });
-      const pic = K.pic(word, 'u11t-pic sg-pic');
+      const pic = tidePicBox(word);
       const dir = 'Hear the word. Tap the sounds in order to spell it.';
-      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), h('p', { class: 'u11t-prompt' }, dir), pill);
+      const rule = h('p', { class: 'u11t-status sg-rule', 'aria-live': 'polite' }, '\u00a0');
+      const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(word)), h('p', { class: 'u11t-prompt' }, dir), pill, rule);
+      const titleHint = view.screen && view.screen.querySelector('.u11t-top');
+      if (titleHint && !titleHint.querySelector('.sg-spellhint')) {
+        titleHint.append(h('p', { class: 'sg-spellhint' }, 'Spell the word you hear.'));
+      }
 
       function distractors(k) {
         const want = lc(chunks[k]);
@@ -151,6 +163,8 @@
               wobble(tile);
               const ok = row.querySelector('[data-w="' + want + '"]');
               if (ok) ok.classList.add('u11t-hint');
+              const hint = view.stage.querySelector('.u11t-status, .sg-rule');
+              if (hint) hint.textContent = 'Listen again. Tap the sound that spells this part.';
               Snd.stop();
               K.sayText(word);
               return;
@@ -159,7 +173,6 @@
             Snd.play(K.SFX.tap);
             const pool = pools.children[step];
             pool.querySelector('.sg-pooltxt').textContent = t;
-            pool.querySelector('.sg-creature').append(svg(ART[CREATURES[(i + step) % CREATURES.length]]));
             pool.classList.add('is-full');
             step++;
             if (step < chunks.length) { drawTiles(); return; }
@@ -177,7 +190,7 @@
       }
       drawTiles();
       const side = h('div', { class: 'sg-tideside' }, pic, h('div', { class: 'sg-tidecol' }, scene, row));
-      const card = h('div', { class: 'u11t-card sg-card sg-tidecard' + (pic ? ' has-pic' : '') }, ask, side);
+      const card = h('div', { class: 'u11t-card sg-card sg-tidecard has-pic' }, ask, side);
       view.stage.append(card);
       startAudio(view, i === 0, dir, word);
     }
@@ -272,29 +285,37 @@
       const pill = streakPill();
       pill.querySelector('.sg-streakn').textContent = String(streak);
       const N = items.length;
-      const path = h('div', { class: 'sg-reef', style: '--n:' + N });
-      path.append(h('div', { class: 'sg-reefsand', 'aria-hidden': 'true' }));
-      const gates = [];
-      for (let g = 0; g < N; g++) {
-        const gate = h('div', { class: 'sg-gate' + (g < i ? ' is-open' : ''), style: '--g:' + g }, svg(ART.gate, 'sg-gateart'), h('span', { class: 'sg-gateword' }, g < i ? items[g].word : ''));
-        gates.push(gate);
-        path.append(gate);
-      }
-      const frill = h('div', { class: 'sg-reefrill', style: '--at:' + i, 'aria-hidden': 'true' }, h('span', { class: 'sg-bob' }, frillImg()));
+      const path = h('div', { class: 'sg-reefpath', style: '--n:' + N + ';--at:' + i, 'aria-hidden': 'true' });
+      path.innerHTML = '<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11 C 16 3, 28 16, 42 9 S 68 3, 82 12 S 94 8, 98 10" fill="none" stroke="#2E9E8F" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      const frill = h('div', { class: 'sg-reefswim', style: '--at:' + i }, h('span', { class: 'sg-bob' }, frillImg()));
       path.append(frill);
-      const word = h('button', { class: 'sg-reefword', type: 'button', 'aria-label': 'Hear the word' });
+      const pic = K.pic ? K.pic(it.word, 'u11t-pic sg-pic') : null;
+      const word = h('button', { class: 'sg-letterframe', type: 'button', 'aria-label': 'Hear the word' });
       const fillBlank = (text) => {
         word.innerHTML = '';
-        word.append(h('span', null, it.word.slice(0, it.span[0])));
-        const blank = h('span', { class: 'sg-blank' + (text ? ' is-in' : '') });
-        if (text) blank.textContent = text; else for (let k = 0; k < it.answer.length; k++) blank.append(h('i', { class: 'sg-blankbar' }));
-        word.append(blank, h('span', null, it.word.slice(it.span[1])));
+        const pre = it.word.slice(0, it.span[0]);
+        const post = it.word.slice(it.span[1]);
+        if (pre) word.append(h('span', { class: 'sg-known' }, pre));
+        const blank = h('span', { class: 'sg-chunkbox' + (text ? ' is-in' : ''), style: '--chunk:' + Math.max(1, it.answer.length) });
+        blank.textContent = text || '';
+        word.append(blank);
+        if (post) word.append(h('span', { class: 'sg-known' }, post));
       };
       fillBlank('');
       word.addEventListener('click', () => { Snd.stop(); K.sayText(it.word); });
-      const row = h('div', { class: 'u11t-choices sg-tiles' });
+      const row = h('div', { class: 'sg-bubblerow' });
       shuffle(it.choices).forEach((c, n) => {
-        const tile = choiceBtn(c, n, 'sg-chunk');
+        const tile = h('button', {
+          class: 'sg-chunkbubble', type: 'button',
+          'data-w': c, 'data-n': String(n + 1), 'data-choice-idx': String(n),
+          'aria-label': (n + 1) + '. ' + c
+        }, K.badge(n + 1), h('span', { class: 'sg-bubbletxt' }, c));
+        tile.style.setProperty('--bob', (n * 0.35) + 's');
+        const hold = () => tile.classList.add('is-held');
+        const release = () => tile.classList.remove('is-held');
+        tile.addEventListener('pointerdown', hold);
+        tile.addEventListener('pointerup', release);
+        tile.addEventListener('pointercancel', release);
         tile.addEventListener('click', () => {
           if (locked) return;
           if (lc(c) !== lc(it.answer)) {
@@ -308,29 +329,50 @@
           }
           locked = true;
           row.querySelectorAll('.u11t-hint').forEach((x) => x.classList.remove('u11t-hint'));
-          fillBlank(it.answer);
-          gates[i].classList.add('is-open');
-          gates[i].querySelector('.sg-gateword').textContent = it.word;
-          bubbles(gates[i], 8);
-          Snd.play(K.SFX.tap);
-          frill.style.setProperty('--at', String(i + 1));
-          frill.classList.add('is-swimming');
-          if (!missed) streak++; else streak = 0;
-          pill.set(streak);
-          setTimeout(() => { if (view.scr.ok()) Snd.play(K.SFX.ding); }, 500);
-          K.goAfterRight(view, () => { i++; show(); }, K.sayText(it.word));
+          const finish = () => {
+            if (!view.scr.ok()) return;
+            fillBlank(it.answer);
+            tile.classList.add('is-spent');
+            const box = word.querySelector('.sg-chunkbox');
+            if (box) box.classList.add('is-pop');
+            Snd.play(K.SFX.tap);
+            frill.style.setProperty('--at', String(i + 1));
+            frill.classList.add('is-swimming');
+            if (!missed) streak++; else streak = 0;
+            pill.set(streak);
+            K.goAfterRight(view, () => { i++; show(); }, K.sayText(it.word));
+          };
+          if (K.reduced && K.reduced()) { finish(); return; }
+          const from = tile.getBoundingClientRect();
+          const box = word.querySelector('.sg-chunkbox').getBoundingClientRect();
+          tile.classList.add('is-flying');
+          tile.style.left = from.left + 'px';
+          tile.style.top = from.top + 'px';
+          tile.style.width = from.width + 'px';
+          tile.style.height = from.height + 'px';
+          document.body.append(tile);
+          const dx = (box.left + box.width / 2) - (from.left + from.width / 2);
+          const dy = (box.top + box.height / 2) - (from.top + from.height / 2);
+          requestAnimationFrame(() => {
+            tile.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.42)';
+            tile.style.opacity = '0.15';
+          });
+          setTimeout(finish, 620);
         });
         row.append(tile);
       });
-      const dir = 'Tap the missing letters to spell the word.';
+      const dir = 'Tap the missing spelling.';
       const ask = h('div', { class: 'u11t-ask sg-ask' }, speaker(() => K.sayText(it.word)), h('p', { class: 'u11t-prompt' }, dir), pill);
-      view.stage.append(h('div', { class: 'u11t-card sg-card sg-reefcard' }, ask, path, word, row));
+      const body = h('div', { class: 'sg-reefbody' + (pic ? ' has-pic' : '') }, pic, word);
+      view.stage.append(h('div', { class: 'u11t-card sg-card sg-reefcard' }, ask, path, body, row));
       startAudio(view, i === 0, dir, it.word);
     }
     show();
   }
 
   function buildStop(ctx) {
+    const trace = IR.spellSwap && IR.spellSwap.data && IR.spellSwap.data.T && ctx.L && IR.spellSwap.data.T[ctx.L.key];
+    if (trace && IR.spellSwap.play(ctx, 'trace')) return;
     tidePool(ctx, () => reefPath(ctx, () => ctx.next()));
   }
 

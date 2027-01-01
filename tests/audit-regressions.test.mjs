@@ -37,7 +37,7 @@ test('stopped audio resolves so games cannot stall on a hung clip', () => {
 test('spelling games show a kid-facing direction on screen', () => {
   const sg = read('js/spellgames.js');
   assert.match(sg, /Hear the word\. Tap the sounds in order to spell it\./);
-  assert.match(sg, /Tap the missing letters to spell the word\./);
+  assert.match(sg, /Tap the missing spelling\./);
   assert.match(sg, /Change one sound\. Tap the new word\./);
   assert.match(sg, /Change one letter\. Tap the new word\./);
 });
@@ -62,5 +62,5 @@ test('isolated letter sounds stay on the recorded phoneme clips', () => {
   }
   const voice = read('js/foundation/voice.js');
   assert.match(voice, /audio\/phonemes\//);
-  assert.match(read('sw.js'), /const CACHE = 'ir-20270101nav'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20270101release'/);
 });

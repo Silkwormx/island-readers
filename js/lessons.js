@@ -316,7 +316,7 @@
         let misses = 0;
         const spk = speakerBtn(() => sayWord(R.word), 'Hear the word'); spk.classList.add('huge');
         const slotsEl = h('div', { class: 'slots' }); const bankEl = h('div', { class: 'bank' });
-        const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap or drag tiles into the boxes.');
+        const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap tiles into the boxes.');
         const mk = (id, text, kind) => ({ id, text, cls: kind, style: kind === 'chunk' ? 'color:' + CHUNK_COLORS[text] + ';border-color:' + CHUNK_COLORS[text] : '' });
         const tiles = shuffle([mk('o1', R.onset, 'onset'), mk('o2', R.altOnset, 'onset'), mk('c1', R.chunk, 'chunk'), mk('c2', R.altChunk, 'chunk')]);
         const board = IR.TileBoard({

@@ -130,6 +130,22 @@
 .gt-stop.is-done .u11t-stop-face img{animation:gt-glint 5s ease-in-out infinite;animation-delay:calc(var(--i) * .45s)}
 .gt-stoplabel{position:absolute;top:100%;left:50%;transform:translate(-50%,.35rem);white-space:nowrap;padding:.28rem .6rem .32rem;border-radius:.6rem;
   background:#FFF8E7;border:2px solid var(--bell);font:700 .95rem/1.25 Andika,sans-serif;color:#2B2540;pointer-events:none;overflow:visible;line-height:1.25;z-index:5}
+.gt-readcard{display:flex;flex-direction:column;align-items:center;gap:.28rem;min-width:0;max-width:9.5rem}
+.gt-readword{font:700 clamp(1.15rem,2.6vh,1.55rem)/1.1 Andika,sans-serif;color:#2B2540;text-align:center}
+.gt-readpic{width:clamp(3.2rem,8vh,4.6rem);height:clamp(3.2rem,8vh,4.6rem);object-fit:contain;border-radius:.6rem;background:#FFFDF6}
+.gt-readmic{min-width:4.4rem!important;min-height:4.4rem!important;padding:.35rem .5rem!important;border-radius:1.1rem!important}
+.gt-readmic .ra-micicon{width:2rem;height:2rem}
+.gt-readmic .ra-miclabel{font-size:.85rem}
+.gt-readmic.is-listening{background:linear-gradient(#FFB36B,#F58A55);box-shadow:0 0 0 4px rgba(242,118,90,.55), 0 6px 0 #C9532F}
+.gt-hintbtn{min-height:2.4rem;padding:.25rem .7rem;border:2px solid #2B2540;border-radius:999px;background:#FFF8E7;font:700 .95rem/1 Andika,sans-serif;color:#2B2540;cursor:pointer}
+.gt-readnote{margin:0;min-height:2.4em;max-width:100%;font:700 .9rem/1.25 Andika,sans-serif;color:#3B2F2A;text-align:center;overflow-wrap:anywhere}
+.gt-readnote.is-try{color:#B5651D}
+.gt-readnote.is-good{color:#1E7A46}
+.gt-readnote .gt-heard,.gt-readnote .gt-readok{display:block}
+.gt-readnote.is-good .gt-readok::before{content:'✓ ';font-weight:700}
+.gt-hintbit.is-focus{color:#C95A10}
+.gt-hintbit.is-silent{color:#9C7A00}
+.gt-hintbit.is-now{background:#FFF0B8;border-radius:.25rem}
 .gt-end{width:auto;padding:0}
 .gt-end > img{width:3.6rem;height:auto;display:block;transform-origin:50% 6%;filter:drop-shadow(0 3px 2px rgba(43,37,64,.35))}
 .gt-end.is-locked > img{opacity:.8;filter:saturate(.7) drop-shadow(0 3px 2px rgba(43,37,64,.3))}
@@ -160,6 +176,8 @@
 .gt-end.is-won > img{animation:none;filter:drop-shadow(0 0 4px rgba(255,222,130,.7)) drop-shadow(0 3px 2px rgba(43,37,64,.35))}
 /* Painted-into-scene trail finish bells (Units 1-18): transparent clickable hit target right over the painted bell,
    soft warm glow halo when ready to ring (.is-open:not(.is-won)), zero empty gem-slot dot before ringing, gold gem badge only when won. */
+.gt-end.gt-stop{min-width:2.8rem;min-height:2.8rem;flex-direction:column;gap:.1rem}
+.gt-end.gt-stop .u11t-stop-face{position:absolute;left:50%;top:-0.15rem;transform:translate(-50%,-70%);z-index:3}
 .gt-end.is-painted{width:clamp(3.6rem,11vw,4.8rem);height:clamp(4rem,12vw,5.2rem);border:0;border-radius:50%;background:transparent;padding:0;transform:translate(-50%,-50%)}
 .gt-end.is-painted.is-open:not(.is-won)::before{content:'';position:absolute;left:50%;top:50%;width:138%;height:132%;
   transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
@@ -236,6 +254,15 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-bin{min-height:4.4rem;font-size:clamp(1.15rem,4.6vw,2.2rem);flex:1 1 0;min-width:0;max-width:none}
 .gt-sortword{margin:0;font:700 clamp(3rem,10vh,5rem)/1 Andika,sans-serif;color:#2B2540}
 .gt-sortcard{width:min(100%,30rem)}
+.gt-soundword{position:relative;display:inline-flex;align-items:flex-end;gap:.02em}
+.gt-soundvowel{color:#C95A10}
+.gt-sounde{color:#B7A48A}
+.gt-soundlink{position:absolute;left:18%;right:8%;bottom:-.18em;height:.42em;border:3px solid #C9B08A;border-top:0;border-radius:0 0 1.2em 1.2em;pointer-events:none}
+.gt-soundbtn{flex-direction:column;gap:.15rem;min-height:7.2rem!important;padding:.4rem .3rem!important}
+.gt-soundmark{font:700 clamp(2rem,6vh,3rem)/1 Andika,sans-serif;color:#2B2540}
+.gt-soundpic{width:clamp(2.6rem,8vh,4rem);height:clamp(2.6rem,8vh,4rem);object-fit:contain}
+.gt-soundkey{font:700 clamp(.95rem,2.2vh,1.2rem)/1 Andika,sans-serif;color:#5D4B3D}
+.gt-soundbins{gap:.6rem}
 .gt-chainfrom{display:flex;align-items:center;gap:.8rem;font:700 clamp(2.4rem,7vh,3.6rem)/1 Andika,sans-serif}
 .gt-arrow{color:var(--bell)}
 .gt-chainq{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;height:1.3em;border:4px dashed #C9B99A;border-radius:1rem;color:#C9B99A}
@@ -426,9 +453,13 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   }
 }
 @media (max-width:640px){
-  /* Five bells must all stay on the phone card, still clearly bigger than the old shrunk row. */
-  .gt-endcard .gt-bells{gap:.18rem;flex-wrap:nowrap;width:100%;max-width:100%;box-sizing:border-box}
-  .gt-endcard .gt-bell{flex:1 1 0;min-width:0;padding:.12rem .06rem 2.85rem!important}
+  /* Phone word cards wrap so the mic and the status line stay readable under each picture. */
+  .gt-endcard{overflow:auto}
+  .gt-endcard .gt-bells{gap:.45rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:100%;box-sizing:border-box}
+  .gt-endcard .gt-readcard{flex:1 1 42%;max-width:46%;min-width:8.4rem}
+  .gt-endcard .gt-readmic{min-width:3.5rem!important;min-height:3.5rem!important}
+  .gt-endcard .gt-readnote{font-size:.78rem;min-height:2.2em}
+  .gt-endcard .gt-bell{flex:none;width:100%;min-width:0;padding:.12rem .06rem .4rem!important}
   .gt-endcard .gt-bell img{width:100%!important;max-width:3.5rem;height:auto}
   .gt-endcard .gt-bell .u11t-bellword{font-size:clamp(.95rem,4.2vw,1.2rem)}
   .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
@@ -1099,7 +1130,9 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   column-gap:.33em;
   row-gap:.7em;
   max-width:100%;
-  white-space:normal
+  white-space:normal;
+  padding-top:.85em;
+  line-height:1.55
 }
 .gtrail .u11t-storyline .u11t-sentline,
 .u11trail .u11t-storyline .u11t-sentline,

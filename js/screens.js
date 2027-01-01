@@ -100,46 +100,9 @@
     }
     if (opts && opts.highlight) highlightHomeStop(stop);
   }
-  function setupHomeScroll(scr, trail, banner, jumpBtn) {
-    const names = HOME_UNIT_NAMES;
-    const sheet = h('div', { class: 'homejump-sheet', id: 'homejump-sheet', hidden: '', role: 'dialog', 'aria-label': 'Jump to unit' });
-    const closeX = h('button', { class: 'homejump-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
-    const grid = h('div', { class: 'homejump-grid' });
-    const addJump = (n, label) => {
-      const b = h('button', { class: 'homejump-item', type: 'button' }, label);
-      b.addEventListener('click', () => {
-        hideSheet();
-        const stop = stopForUnit(trail, n);
-        if (stop) {
-          rememberHomeUnit(n);
-          scrollHomeToStop(trail, stop, { smooth: true, highlight: true });
-        }
-      });
-      grid.append(b);
-    };
-    addJump(0, 'Foundations');
-    for (let n = 1; n <= 22; n++) addJump(n, 'Unit ' + n + ' \u00b7 ' + (names[n] || ''));
-    sheet.append(h('div', { class: 'homejump-bar' }, h('h2', { class: 'homejump-title' }, 'Jump to unit'), closeX), grid);
+  function setupHomeScroll(scr, trail, banner) {
     const toTop = h('button', { class: 'home-totop', type: 'button', hidden: '', 'aria-label': 'Back to top' }, 'Back to top');
-    scr.append(sheet, toTop);
-
-    let open = false;
-    function hideSheet() {
-      open = false;
-      sheet.hidden = true;
-      jumpBtn.setAttribute('aria-expanded', 'false');
-    }
-    function showSheet() {
-      open = true;
-      sheet.hidden = false;
-      jumpBtn.setAttribute('aria-expanded', 'true');
-      closeX.focus();
-    }
-    jumpBtn.addEventListener('click', () => { if (open) hideSheet(); else showSheet(); });
-    closeX.addEventListener('click', hideSheet);
-    sheet.addEventListener('click', (e) => { if (e.target === sheet) hideSheet(); });
-    const onKey = (e) => { if (e.key === 'Escape' && open) { hideSheet(); jumpBtn.focus(); } };
-    document.addEventListener('keydown', onKey);
+    scr.append(toTop);
 
     let userMoved = false;
     let quietUntil = 0;
@@ -200,7 +163,6 @@
       zero(document.scrollingElement);
     });
     syncChrome();
-    window.addEventListener('hashchange', () => { document.removeEventListener('keydown', onKey); }, { once: true });
   }
 
   /* Standard Home button (house icon + "Home") on the top bar of every unit, lesson, activity and game screen: back to the world map. */
@@ -680,8 +642,8 @@
       ['Prefixes', 'un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2, ['rainbow', 'rainbow']], ['Big Endings', '-tion \u00b7 -ture \u00b7 -ment', 3, ['gold', 'gold', 'gold']]];
     const BUILT = 4, BUILT_ID = 'i3';
     const place = trailPlace();
-    const atFoundations = continueTarget().href.indexOf('#/foundation') === 0;
-    const hereUnit = atFoundations ? 0 : place.here;
+    const atFoundations = place.here === 0;
+    const hereUnit = place.here;
     /* Paint Zip and Frill into the island daylight: drop the studio edge, warm the light, and leave no halo. */
     function paintIntoScene(img, done) {
       const paint = () => {
@@ -1156,16 +1118,15 @@
       trailBtn, booksDrop, songsDrop,
       sightDrop, gamesDrop, tab('#/find', 'Search', TILE.search));
     /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
-    const jumpBtn = h('button', {
+    const soundLab = (IR.soundBoard && IR.soundBoard.entryLabel) ? IR.soundBoard.entryLabel() : 'Sound Wall';
+    const soundBoard = !!(IR.teacherMode && IR.teacherMode.isOn && IR.teacherMode.isOn());
+    const jumpBtn = h('a', {
       class: 'homejump-btn',
-      type: 'button',
-      'aria-haspopup': 'dialog',
-      'aria-expanded': 'false',
-      'aria-controls': 'homejump-sheet',
-      'aria-label': 'Jump to unit'
-    }, icon('map'), h('span', { class: 'homejump-lab' },
-      h('span', { class: 'homejump-l1' }, 'Jump to'),
-      h('span', { class: 'homejump-l2' }, 'unit')));
+      href: '#/soundboard',
+      'aria-label': soundLab
+    }, icon('speaker'), h('span', { class: 'homejump-lab' },
+      h('span', { class: 'homejump-l1' }, 'Sound'),
+      h('span', { class: 'homejump-l2' }, soundBoard ? 'Board' : 'Wall')));
     const grownMenus = homeGrownMenus();
     const corner = h('div', { class: 'home-corner' }, jumpBtn, ...grownMenus);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
@@ -1205,7 +1166,7 @@
       if (drop && drop.openDrop) drop.openDrop();
     } catch (e) { /* storage blocked */ }
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
-    setupHomeScroll(scr, grid, banner, jumpBtn);
+    setupHomeScroll(scr, grid, banner);
     let layoutHome = function () {};
     const pin = () => {
       if (!side || !scr || !side.isConnected) { window.removeEventListener('resize', layoutHome); return; }
@@ -2099,48 +2060,31 @@
         stars && stars.total ? h('div', { class: 'uprog' }, stars.done + ' of ' + stars.total + ' stars') : null,
         h('span', { class: 'obtn' }, item.goLabel || 'Open lesson')));
   }
-  const GAME_ICON = {
-    hear: 'hear.svg', bells: 'bell.svg', build: 'build.svg', chain: 'chain.svg', scramble: 'scramble.svg',
-    feed: 'zip.svg', sentence: 'bridge.svg', story: 'read.svg', read: 'read.svg', check: 'check.svg',
-    fish: 'fish.svg', sort: 'sort.svg', mage: 'magic.svg', ngnk: 'choice.svg', rhyme: 'rhyme.svg',
-    comp: 'storycheck.svg', review: 'review.svg', match: 'matchword.svg', which: 'choice.svg',
-    refresh: 'shortlong.svg'
+  const GAME_THUMB = {
+    hear: 'hear.webp', bells: 'meet.webp', build: 'build.webp', chain: 'chain.webp',
+    feed: 'satchel.webp', sentence: 'fill.webp', story: 'read.webp', read: 'read.webp',
+    fish: 'picmatch.webp', sort: 'sort.webp', match: 'pics.webp', which: 'yesno.webp',
+    refresh: 'shortlong.webp', meet: 'meet.webp', ask: 'ask.webp', fill: 'fill.webp',
+    pics: 'pics.webp', spell: 'spell.webp', listen: 'listen.webp', yesno: 'yesno.webp'
   };
-  const GAME_ICON_TITLE = {
-    'Add the ending': 'addend.svg',
-    'Tap each word that has an ending': 'tapend.svg',
-    'Match the word': 'matchword.svg',
-    'Match the picture': 'matchword.svg',
-    'Short or Long': 'shortlong.svg',
-    'Sort the words': 'sort.svg',
-    'Magic e Boxes': 'magic.svg',
-    'e or no e?': 'choice.svg',
-    've or me?': 'choice.svg',
-    'ng or nk?': 'choice.svg',
-    'Story Check': 'storycheck.svg',
-    'Rhyme Time': 'rhyme.svg',
-    'Rhyme Call': 'rhyme.svg',
-    'Letter review': 'review.svg',
-    'Ring every bell': 'bell.svg',
-    'Ring every bell and learn its sounds': 'bell.svg',
-    'Hear and Pick': 'hear.svg',
-    'Build-a-Word': 'build.svg',
-    'Scrambled Letters': 'scramble.svg',
-    'Scrambled Parts': 'scramble.svg',
-    'Feed Zip': 'zip.svg',
-    'Now You Read It': 'read.svg',
-    'Sentence Bridge': 'bridge.svg',
-    'Fish Pond': 'fish.svg',
-    'Zip\u2019s Check': 'check.svg',
-    'Vowel Refresher': 'shortlong.svg'
+  const GAME_THUMB_TITLE = {
+    'Match the word': 'pics.webp',
+    'Match the picture': 'pics.webp',
+    'Short or Long': 'shortlong.webp',
+    'Sort the words': 'sort.webp',
+    'Story Check': 'ask.webp',
+    'Hear and Pick': 'hear.webp',
+    'Build-a-Word': 'build.webp',
+    'Now You Read It': 'read.webp',
+    'Vowel Refresher': 'shortlong.webp'
   };
   function gamePicture(item) {
     const href = String(item.href || '');
-    if (item.title === 'Word Chains' && href.indexOf('#/u6/') === 0) return 'foundation/img/games/icons/chain-end.svg';
-    const titled = GAME_ICON_TITLE[item.title];
-    if (titled) return 'foundation/img/games/icons/' + titled;
+    if (item.title === 'Word Chains' && href.indexOf('#/u6/') === 0) return 'img/game-thumbs/chain-end.webp';
+    const titled = GAME_THUMB_TITLE[item.title];
+    if (titled) return 'img/game-thumbs/' + titled;
     const id = item.id || String(item.href || '').split('/').filter(Boolean).pop() || '';
-    return GAME_ICON[id] ? 'foundation/img/games/icons/' + GAME_ICON[id] : '';
+    return GAME_THUMB[id] ? 'img/game-thumbs/' + GAME_THUMB[id] : '';
   }
   function itemCard(item, num) {
     if (!num && item.pick) return lessonTab(item);
@@ -2622,7 +2566,7 @@
         h('span', { class: 'ir-unitpick-txt' },
           h('b', null, 'Unit ' + u + ' \u00b7 ' + (T.name || '')),
           h('span', null, 'Games for this unit only' + (T.sounds ? '. ' + T.sounds : ''))));
-      list.append(card);
+        list.append(card);
     });
     app.append(h('div', { class: 'screen home simplepage' },
       h('div', { class: 'mwrap' },
@@ -3269,22 +3213,43 @@
     ['oo \u00b7 ew \u00b7 ui \u00b7 ue', 4], ['au \u00b7 aw \u00b7 augh \u00b7 ea', 2], ['oi \u00b7 oy \u00b7 ou \u00b7 ow', 3], ['ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3],
     ['soft c \u00b7 soft g', 2], ['kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2], ['-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2], ['double \u00b7 drop e \u00b7 y to i', 3],
     ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2], ['-tion \u00b7 -ture \u00b7 -ment', 3]];
+  /* Shared by the Home sky map, the trail map labels, and unitStatus.
+     Finished comes from each unit's own lessons. Here is the first unfinished unit
+     at or after the placement start, or the unit of the most recently played lesson
+     when that unit is later. Foundations stays unit 0. */
   function trailPlace() {
-    const finished = {
-      4: islandDone('i3'),
-      5: !!(IR.isDone('u51_check') && IR.isDone('u53_check') && IR.isDone('u5_review')),
-      6: !!(IR.isDone('u61_check') && IR.isDone('u62_check') && IR.isDone('u63_check'))
-    };
-    let here = 4;
-    if (finished[4] && !finished[5]) here = 5;
-    else if (finished[4] && finished[5] && !finished[6]) here = 6;
-    else if (finished[4] && finished[5] && finished[6]) here = 7;
-    const acts = (IR.S().progress && IR.S().progress.activities) || {};
-    const any = Object.keys(acts).some((k) => acts[k] && acts[k].completed);
-    if (!any && IR.placement && IR.placement.savedStart) {
-      const start = IR.placement.savedStart();
-      if (start) here = start.unit || 1;
+    const finished = {};
+    const gt = IR.gemTrail;
+    const lessonsOf = (u) => (gt && gt.lessonsIn ? gt.lessonsIn(u) : []) || [];
+    const stateOf = (L) => (gt && gt.lessonState ? gt.lessonState(L.key) : { unit: L.unit, done: false, played: false, at: 0 });
+    let recent = null;
+    for (let u = 0; u <= 22; u++) {
+      const lessons = lessonsOf(u);
+      finished[u] = lessons.length > 0 && lessons.every((L) => stateOf(L).done);
+      lessons.forEach((L, i) => {
+        const st = stateOf(L);
+        if (!st.played) return;
+        const order = u * 100 + i;
+        if (!recent || st.at > recent.at || (st.at === recent.at && order > recent.order)) {
+          recent = { unit: u, at: st.at, order: order };
+        }
+      });
     }
+    const start = IR.placement && IR.placement.savedStart ? IR.placement.savedStart() : null;
+    let startUnit = 1;
+    if (start && start.team && !(recent && recent.unit > 0)) {
+      return { finished: finished, here: 0 };
+    }
+    if (start && start.unit) startUnit = start.unit;
+    let here = startUnit;
+    let found = false;
+    for (let u = startUnit; u <= 22; u++) {
+      if (!lessonsOf(u).length) continue;
+      if (!finished[u]) { here = u; found = true; break; }
+    }
+    if (!found) here = 22;
+    if (recent && recent.unit > here) here = recent.unit;
+    if (here < 1 && !(start && start.team)) here = 1;
     return { finished: finished, here: here };
   }
   function unitStatus(n, place) {
@@ -3716,6 +3681,7 @@
     if (pn) { pn.classList.remove('ir-nav-folded'); pn.classList.add('ir-stdnav'); }
     scr.classList.add('has-stdback');
   }
+  IR.trailPlace = trailPlace;
   IR.addUnitBack = addUnitBack;
   const route0 = route; route = function () { route0(); addUnitBack(); setTimeout(addUnitBack, 60); if (IR.install && IR.install.paint) IR.install.paint(); };
   /* Route inside the click that opened the screen, so the first tap can start audio the way Unit 4 does. */

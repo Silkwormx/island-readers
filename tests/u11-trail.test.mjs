@@ -15,7 +15,7 @@ test('short a trail is wired and other units stay on the old route', () => {
   assert.match(html, /u11trail\.css/);
   assert.match(html, /js\/u11trail\.js/);
   assert.match(u123, /L\.key === 'u11' && IR\.u11Trail/);
-  assert.match(sw, /const CACHE = 'ir-20270101nav'/);
+  assert.match(sw, /const CACHE = 'ir-20270101release'/);
   assert.match(sw, /u11-zip-frill-cheer\.png/);
   assert.match(sw, /js\/u11trail\.js/);
   assert.match(screens, /#\/library/);
@@ -54,7 +54,8 @@ test('choices are numbered, misses are calm, and a sitting stays short', () => {
   assert.match(trail, /Great job, see you next time/);
   assert.match(trail, /ir_u11_prog/);
   assert.match(trail, /Warm-up/);
-  assert.match(trail, /beats: \['song', 'where', 'linechant'\]/);
+  assert.match(trail, /beats: \['where', 'linechant'\]/);
+  assert.match(trail, /id: 'song', name: 'Sing the song'/);
   assert.match(trail, /beats: \['buildword', 'reef'\]/);
   assert.match(trail, /beats: \['picsent', 'twist'\]/);
   assert.match(trail, /beats: \['sort'\]/);
@@ -171,7 +172,7 @@ test('short a stories come last, after read and choose', () => {
   const trail = fs.readFileSync(new URL('../js/u11trail.js', import.meta.url), 'utf8');
   const block = trail.slice(trail.indexOf('const STOPS = ['), trail.indexOf('];', trail.indexOf('const STOPS = [')) + 2);
   const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['listen', 'pics', 'sort', 'spell', 'satchel', 'read', 'book-map-pan', 'book-fat-fan', 'book-tap-map']);
+  assert.deepEqual(ids, ['listen', 'song', 'pics', 'sort', 'spell', 'satchel', 'read', 'book-map-pan', 'book-fat-fan']);
   assert.ok(ids.indexOf('read') < ids.indexOf('book-map-pan'));
   assert.match(trail, /beats: \['book', 'ask'\]/);
 });
@@ -179,7 +180,8 @@ test('short a stories come last, after read and choose', () => {
 test('lesson 1.1 starts with the short a song, then a beginning/middle/end game', () => {
   const js = read('js/u11trail.js');
   const css = read('u11trail.css');
-  assert.match(js, /beats: \['song', 'where', 'linechant'\]/);
+  assert.match(js, /beats: \['where', 'linechant'\]/);
+  assert.match(js, /id: 'song', name: 'Sing the song'/);
   assert.match(js, /audio\/songs\/u11_short_a\.mp3/);
   assert.match(js, /foundation\/img\/mouths\/mouth_a\.jpg/);
   assert.match(js, /img\/u11-song-cover\.jpg/);

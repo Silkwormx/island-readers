@@ -11,6 +11,7 @@
     pup: FS + 'single-pup.jpg', pups: FS + 'three-pup.jpg', pen: FS + 'single-pen.jpg', pens: FS + 'three-pen.jpg',
     log: FS + 'single-log.jpg', boxes: 'img/u6pics/boxes.webp', rocks: 'img/u6pics/rocks.webp', shells: 'img/u6pics/shells.webp',
     crab: 'img/u6pics/crab.webp', sand: 'img/u6pics/sand.webp', snacks: 'img/u6pics/snacks.webp', kite: 'img/u5_c_kite.webp',
+    dishes: 'img/sentpics/u61_dishes.webp', dish: 'img/u3pics/dish.webp',
     stick: 'img/u6pics/stick.webp', branch: 'img/u6pics/branch.webp', rope: 'img/u6pics/rope.webp', bell: 'img/u6pics/bell.webp',
     path: 'img/u6pics/path.webp', hill: 'img/u6pics/hill.webp',
     jump: 'img/u6pics/jumped.webp', jumped: 'img/u6pics/jumped.webp', filled: 'img/u6pics/filled.webp'
@@ -110,7 +111,7 @@
       sentences: [sent('Zip packs the cups.'), sent('The bugs hop in the boxes.'), sent('Frill shifts the dishes.'), sent('Six crabs pop up!')],
       heart: [{ w: 'for' }, { w: 'are' }],
       newWords: ['gone', 'lunches'],
-      pics: pickPics(['hats', 'cups', 'bags', 'pans', 'pups', 'pens', 'boxes', 'rocks', 'shells', 'log', 'crab']),
+      pics: pickPics(['hats', 'boxes', 'cups', 'dishes', 'bags', 'pups']),
       practice: [
         { id: 'sort', title: 'Sort s and es', href: '#/u6/u61/practice/sort' }
       ],
