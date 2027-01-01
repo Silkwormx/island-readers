@@ -303,8 +303,6 @@
       window.__irCC = cp;
     });
   };
-  let deferredInstall = null;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
   /* IR-100 v3: the home screen has two separate dropdowns for grown-ups, Slideshows and Printables, and Settings. */
   const TM_UNIT_NAMES = {
     0: 'Learn the letters', 1: 'Short Vowels and Floss', 2: 'Blends', 3: 'Digraphs', 4: 'Glued Sounds',
@@ -420,8 +418,8 @@
     kidsBtn.addEventListener('click', () => openKidReport());
     const growthBtn = h('button', { class: 'gulink', type: 'button' }, 'Growth Report (teacher / parent)');
     growthBtn.addEventListener('click', () => { closeHomeDrops(); location.hash = '#/tracker'; });
-    const inst = h('button', { class: 'gulink', type: 'button' }, 'Install on this device');
-    inst.addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); } else toast('Use your browser menu: Add to Home Screen / Install app.'); });
+    const inst = IR.install && IR.install.settingsButton ? IR.install.settingsButton() : h('button', { class: 'gulink', type: 'button' }, 'Install app');
+    const privacyBtn = h('a', { class: 'gulink', href: 'privacy.html' }, 'Privacy policy');
     const reset = h('button', { class: 'gulink guwarn', type: 'button' }, "Reset this child's progress");
     reset.addEventListener('click', () => {
       if (reset.dataset.sure) { IR.resetAll(); location.hash = '#/home'; route(); toast('Progress cleared.'); }
@@ -431,7 +429,7 @@
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
       IR.teacherMode ? IR.teacherMode.settingsRow() : null,
-      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, growthBtn, inst),
+      h('div', { class: 'gulinks homedrop-links' }, kidsBtn, growthBtn, inst, privacyBtn),
       IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
       h('div', { class: 'gulinks homedrop-links homedrop-reset' }, reset));
@@ -2664,7 +2662,30 @@
     app.append(h('div', { class: 'screen aboutscreen' }, h('div', { class: 'abwrap' },
       h('div', { class: 'abtop' }, pageNav('#/home')),
       h('h1', null, 'About Island Readers'),
-      ...aboutNodes())));
+      ...aboutNodes(),
+      h('p', { class: 'privacy-links' },
+        h('a', { href: 'privacy.html' }, 'Privacy policy'),
+        ' · ',
+        IR.install && IR.install.settingsButton ? IR.install.settingsButton() : null))));
+  }
+  function privacyScreen() {
+    IR.newScreen();
+    const wrap = h('div', { class: 'abwrap' },
+      h('div', { class: 'abtop' }, pageNav('#/home')),
+      h('h1', null, 'Privacy policy'),
+      h('p', null, 'Loading the privacy policy.'));
+    app.append(h('div', { class: 'screen aboutscreen' }, wrap));
+    fetch('privacy.html').then((r) => r.text()).then((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const main = doc.querySelector('.privacy-page');
+      if (!main) return;
+      wrap.innerHTML = '';
+      wrap.append(h('div', { class: 'abtop' }, pageNav('#/home')));
+      Array.from(main.children).forEach((node) => {
+        if (node.tagName === 'P' && node.querySelector('a[href="./index.html"]')) return;
+        wrap.append(document.importNode(node, true));
+      });
+    }).catch(() => { wrap.append(h('p', null, h('a', { href: 'privacy.html' }, 'Open the privacy policy page'))); });
   }
   /* ---------- Teacher materials (grown-up corner): by unit, then lesson ---------- */
   function teachersScreen() {
@@ -3562,6 +3583,7 @@
     else if ((m = /^#\/practice\/(\w+)/.exec(hash))) practiceScreen(m[1]);
     else if (hash.startsWith('#/gems')) gemScreen();
     else if (hash.startsWith('#/about')) aboutScreen();
+    else if (hash.startsWith('#/privacy')) privacyScreen();
     else if (hash.startsWith('#/trail')) islandTrailPage();
     else if (hash.startsWith('#/tracker') && IR.tracker) IR.tracker.render(app);
     else if (hash.startsWith('#/find')) findScreen();
@@ -3661,7 +3683,7 @@
   }
   IR.trailPlace = trailPlace;
   IR.addUnitBack = addUnitBack;
-  const route0 = route; route = function () { route0(); addUnitBack(); setTimeout(addUnitBack, 60); };
+  const route0 = route; route = function () { route0(); addUnitBack(); setTimeout(addUnitBack, 60); if (IR.install && IR.install.paint) IR.install.paint(); };
   /* Route inside the click that opened the screen, so the first tap can start audio the way Unit 4 does. */
   let routeQueued = false;
   document.addEventListener('click', () => { if (routeQueued) return; routeQueued = true; queueMicrotask(() => { routeQueued = false; route(); }); }, true);
