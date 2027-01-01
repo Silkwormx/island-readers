@@ -2,7 +2,7 @@
    Free and private to the device: uses the browser's built-in speech recognition
    (SpeechRecognition / webkitSpeechRecognition) and a Web Audio chime. No paid APIs.
    Appears in Student Mode on Stop 1 example words and on the finish-bell words.
-   Setting: Settings > "Read-Aloud Mic Check (Student Mode)". Default ON in Student Mode, OFF in Teacher Mode. */
+   Setting: Settings > Microphone. Default ON when the browser can listen, OFF when it cannot. The mic never blocks the lesson. */
 (function () {
   'use strict';
   const IR = window.IR;
@@ -16,10 +16,9 @@
   }
   const kidMode = studentMode;
   function enabled() {
-    if (!studentMode()) return false;
     const s = (IR.S() && IR.S().settings) || {};
     if (typeof s.readAloudMic === 'boolean') return s.readAloudMic;
-    return true;
+    return !!SR();
   }
   function setEnabled(on) {
     const S = IR.S();
@@ -29,19 +28,17 @@
   }
 
   /* ---------- matching ---------- */
+  /* True homophones only. Letter names and near-misses such as bun for bone are not accepted. */
   const HOMOPHONES = [
-    ['sea', 'see', 'c'], ['sun', 'son'], ['one', 'won'], ['to', 'too', 'two'], ['for', 'four', 'fore'], ['be', 'bee', 'b'],
-    ['red', 'read'], ['blue', 'blew'], ['by', 'buy', 'bye'], ['no', 'know'], ['hi', 'high'], ['ate', 'eight'],
-    ['tail', 'tale'], ['mail', 'male'], ['sail', 'sale'], ['pail', 'pale'], ['rain', 'reign', 'rein'], ['night', 'knight'],
-    ['right', 'write', 'rite'], ['new', 'knew'], ['hear', 'here'], ['there', 'their', "they're"], ['pair', 'pear', 'pare'],
-    ['bear', 'bare'], ['wear', 'where', 'ware'], ['wood', 'would'], ['made', 'maid'], ['meet', 'meat'], ['week', 'weak'],
-    ['peak', 'peek', 'pique'], ['road', 'rode', 'rowed'], ['toad', 'towed', 'toad'], ['hole', 'whole'], ['sole', 'soul'],
-    ['threw', 'through'], ['flour', 'flower'], ['hour', 'our'], ['ant', 'aunt'], ['cent', 'sent', 'scent'], ['cell', 'sell'],
-    ['plain', 'plane'], ['main', 'mane'], ['wait', 'weight'], ['stare', 'stair'], ['hair', 'hare'], ['deer', 'dear'],
-    ['steal', 'steel'], ['heal', 'heel', "he'll"], ['peace', 'piece'], ['break', 'brake'], ['stake', 'steak'],
-    ['waist', 'waste'], ['wrap', 'rap'], ['ring', 'wring'], ['knot', 'not'], ['eye', 'i'], ['oh', 'o'], ['you', 'u'],
-    ['are', 'r'], ['why', 'y'], ['in', 'inn'], ['or', 'oar', 'ore'], ['so', 'sew', 'sow'], ['way', 'weigh'], ['which', 'witch'],
-    ['some', 'sum'], ['sun', 'son'], ['feet', 'feat'], ['great', 'grate'], ['whale', 'wail'], ['seen', 'scene'], ['die', 'dye']
+    ['sea', 'see'], ['sun', 'son'], ['one', 'won'], ['to', 'too', 'two'], ['for', 'four'],
+    ['be', 'bee'], ['red', 'read'], ['blue', 'blew'], ['by', 'buy', 'bye'], ['no', 'know'],
+    ['hi', 'high'], ['ate', 'eight'], ['tail', 'tale'], ['mail', 'male'], ['sail', 'sale'],
+    ['night', 'knight'], ['right', 'write'], ['new', 'knew'], ['hear', 'here'],
+    ['pair', 'pear'], ['bear', 'bare'], ['wood', 'would'], ['made', 'maid'], ['meet', 'meat'],
+    ['week', 'weak'], ['road', 'rode'], ['hole', 'whole'], ['hour', 'our'],
+    ['flour', 'flower'], ['plain', 'plane'], ['wait', 'weight'], ['hair', 'hare'],
+    ['deer', 'dear'], ['peace', 'piece'], ['break', 'brake'], ['wrap', 'rap'],
+    ['knot', 'not'], ['which', 'witch'], ['some', 'sum'], ['way', 'weigh']
   ];
   const HOMO = {};
   HOMOPHONES.forEach((g, i) => g.forEach((w) => { (HOMO[w] = HOMO[w] || []).push(i); }));
@@ -56,24 +53,30 @@
     /* Plurals and small endings the recognizer sometimes adds or drops are not accepted; keep it exact plus homophones. */
     return false;
   }
-  /* True if the target (or a homophone) is the whole transcript or a standalone word inside a short phrase. */
+  /* Success only when a recognized alternative is the target word, or a true homophone, after case and punctuation are removed. */
   function matches(transcript, target) {
-    const t = norm(target), said = norm(transcript);
+    const t = norm(target);
+    const said = norm(transcript);
     if (!t || !said) return false;
-    if (sameWord(said.replace(/ /g, ''), t)) return true;
-    const words = said.split(' ');
-    if (words.some((w) => sameWord(w, t))) return true;
-    /* Multi-word targets (rare): compare the phrase. */
-    if (t.indexOf(' ') >= 0 && (' ' + said + ' ').indexOf(' ' + t + ' ') >= 0) return true;
-    return false;
+    if (sameWord(said, t)) return true;
+    const words = said.split(' ').filter(Boolean);
+    return words.length === 1 && sameWord(words[0], t);
   }
   function anyMatch(resultList, target) {
+    if (!resultList || !resultList.length) return false;
     for (let i = 0; i < resultList.length; i++) {
       const res = resultList[i];
-      const n = Math.min(res.length, 5);
+      if (!res) continue;
+      const n = Math.min(res.length || 0, 5);
       for (let j = 0; j < n; j++) if (res[j] && matches(res[j].transcript, target)) return true;
     }
     return false;
+  }
+  function finalResults(ev) {
+    const list = (ev && ev.results) || [];
+    const out = [];
+    for (let i = 0; i < list.length; i++) if (list[i] && list[i].isFinal) out.push(list[i]);
+    return out;
   }
 
   /* ---------- chime: warm bright marimba / bell triad (C6, E6, G6, C7) ---------- */
@@ -154,12 +157,11 @@
       mic.addEventListener('click', () => { if (state === 'listening') { stopRec(); draw('idle'); } else listen(); });
       card.append(mic);
       if (kind === 'listening') card.append(h('p', { class: 'ra-msg', role: 'status' }, 'I am listening. Read the word!'));
-      else if (kind === 'retry') card.append(h('p', { class: 'ra-msg ra-try', role: 'status' }, msg || 'Nice try! Tap the mic to try again'));
-      else if (kind === 'denied') card.append(h('p', { class: 'ra-msg', role: 'status' }, 'The mic is turned off, so read it out loud and tap I Read It!'));
+      else if (kind === 'retry') card.append(h('p', { class: 'ra-msg ra-try', role: 'status' }, msg || 'Try again'));
+      else if (kind === 'denied') card.append(h('p', { class: 'ra-msg', role: 'status' }, 'The mic is turned off. Read the word out loud, then tap the bell to check.'));
       else card.append(h('p', { class: 'ra-msg' }, 'Read the word, then tap the mic.'));
       const row = h('div', { class: 'ra-row' });
       if (kind === 'retry' || kind === 'denied') row.append(hearBtn(w));
-      if (kind === 'retry' || kind === 'denied' || tries >= 0) row.append(confirmBtn(kind === 'denied'));
       card.append(row);
     }
     function hearBtn(w) {
@@ -208,10 +210,11 @@
       r.onresult = (ev) => {
         if (rec !== r || got) return;
         const list = ev.results || [];
-        heardAny = heardAny || list.length > 0;
-        if (anyMatch(list, target)) { got = true; success(); return; }
-        const last = list[list.length - 1];
-        if (last && last.isFinal) { got = true; miss(); }
+        const finals = finalResults(ev);
+        heardAny = heardAny || finals.length > 0;
+        if (!finals.length) return;
+        if (anyMatch(finals, target)) { got = true; success(); return; }
+        got = true; miss('Try again');
       };
       r.onerror = (ev) => {
         if (rec !== r || got) return;
@@ -221,7 +224,7 @@
         if (err === 'audio-capture') { stopRec(); draw('nomicsupport'); return; }
         miss();
       };
-      r.onend = () => { if (rec !== r || got) return; got = true; miss(heardAny ? undefined : 'Nice try! Tap the mic to try again'); };
+      r.onend = () => { if (rec !== r || got) return; got = true; miss('Try again'); };
       draw('listening');
       try { r.start(); } catch (e) { miss(); return; }
       timer = setTimeout(() => { if (rec === r && !got) { got = true; miss(); } }, 8000);
@@ -245,7 +248,7 @@
   function settingsToggle() {
     const on = enabled();
     const b = h('button', { class: 'gulink ra-setting' + (on ? ' is-on' : ''), type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false' },
-      h('span', null, 'Read-Aloud Mic Check (Student Mode)'), h('span', { class: 'ra-switch', 'aria-hidden': 'true' }, on ? 'On' : 'Off'));
+      h('span', null, 'Microphone'), h('span', { class: 'ra-switch', 'aria-hidden': 'true' }, on ? 'On' : 'Off'));
     b.addEventListener('click', () => {
       const next = !enabled();
       setEnabled(next);
@@ -256,10 +259,17 @@
     return b;
   }
 
-  /* Overlay used on the finish-bell screen: read the word before the bell rings. */
-  function overlay(word, onDone) {
-    const back = h('div', { class: 'ra-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Say it out loud: ' + word });
+  /* Success praise only. Same star card as the old matched overlay. Never used as the before-reading prompt. */
+  function praise(word, onDone) {
+    const back = h('div', { class: 'ra-overlay ra-praise', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Great reading: ' + word });
+    const card = h('div', { class: 'ra-card', 'data-ra': 'matched' },
+      h('p', { class: 'ra-title' }, 'Say It Out Loud!'),
+      h('p', { class: 'ra-word' }, String(word)),
+      h('div', { class: 'ra-star', 'aria-hidden': 'true' }, '\u2605'),
+      h('p', { class: 'ra-msg ra-good', role: 'status' }, 'Great reading!'));
+    back.append(card);
     document.body.append(back);
+    chime();
     let finished = false;
     const finish = () => {
       if (finished) return;
@@ -268,9 +278,58 @@
       if (onDone) onDone();
     };
     window.addEventListener('hashchange', () => { finished = true; back.remove(); }, { once: true });
-    round(back, { words: [word], onDone: finish });
+    setTimeout(finish, 1400);
     return back;
   }
 
-  IR.readAloud = { overlay, enabled, setEnabled, studentMode, kidMode, matches, round, step, settingsToggle, chime, supported: () => !!SR() };
+  /* One short listen for a single word. The finish-bell card uses this inline before any praise. */
+  function listenOnce(word, hooks) {
+    hooks = hooks || {};
+    const Ctor = SR();
+    if (!Ctor) { if (hooks.onUnavailable) hooks.onUnavailable('unsupported'); return { stop() {} }; }
+    let rec = null, got = false, timer = 0;
+    const stop = () => {
+      clearTimeout(timer);
+      if (!rec) return;
+      const r = rec; rec = null;
+      try { r.onresult = r.onend = r.onerror = null; r.abort(); } catch (e) { /* */ }
+    };
+    let r;
+    try { r = new Ctor(); } catch (e) { if (hooks.onUnavailable) hooks.onUnavailable('unsupported'); return { stop: stop }; }
+    rec = r;
+    r.lang = 'en-US';
+    r.interimResults = true;
+    r.maxAlternatives = 5;
+    r.continuous = false;
+    const heardText = (finals) => {
+      const res = finals[0];
+      const alt = res && res[0];
+      return alt && alt.transcript ? String(alt.transcript).trim() : '';
+    };
+    r.onresult = (ev) => {
+      if (rec !== r || got) return;
+      const finals = finalResults(ev);
+      if (!finals.length) return;
+      const heard = heardText(finals);
+      if (!heard) { got = true; stop(); if (hooks.onSilence) hooks.onSilence(); return; }
+      if (anyMatch(finals, word)) { got = true; stop(); if (hooks.onMatch) hooks.onMatch(heard); return; }
+      got = true; stop(); if (hooks.onRetry) hooks.onRetry(heard);
+    };
+    r.onerror = (ev) => {
+      if (rec !== r || got) return;
+      got = true;
+      const err = ev && ev.error;
+      stop();
+      if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+        if (hooks.onUnavailable) hooks.onUnavailable(err === 'audio-capture' ? 'unsupported' : 'denied');
+        return;
+      }
+      if (hooks.onSilence) hooks.onSilence();
+    };
+    r.onend = () => { if (rec !== r || got) return; got = true; stop(); if (hooks.onSilence) hooks.onSilence(); };
+    try { if (hooks.onListen) hooks.onListen(); r.start(); } catch (e) { if (hooks.onSilence) hooks.onSilence(); return { stop: stop }; }
+    timer = setTimeout(() => { if (rec === r && !got) { got = true; stop(); if (hooks.onSilence) hooks.onSilence(); } }, 6000);
+    return { stop: stop };
+  }
+  IR.readAloud = { praise, enabled, setEnabled, studentMode, kidMode, matches, listenOnce, round, step, settingsToggle, chime, supported: () => !!SR(), homophones: HOMOPHONES };
 })();

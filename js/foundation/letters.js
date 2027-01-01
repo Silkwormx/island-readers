@@ -2408,10 +2408,6 @@
       h('div', { class: 'llkidslots' }, ...slots),
       h('div', { class: 'llkidtiles' }, ...bag.map((ch) => {
         const tile = h('button', { class: 'llkidtile', type: 'button', onclick: () => place(ch, tile) }, ch);
-        tile.addEventListener('pointerdown', (e) => { tile._x = e.clientX; tile._y = e.clientY; });
-        tile.addEventListener('pointerup', (e) => {
-          if (Math.hypot(e.clientX - tile._x, e.clientY - tile._y) > 18) place(ch, tile);
-        });
         return tile;
       })));
   }

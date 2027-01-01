@@ -33,7 +33,7 @@
         const audio = 'audio/b_' + R.n + '.mp3';
         const spk = speakerBtn(() => Snd.play(audio), 'Hear the sentence');
         const slotsEl = h('div', { class: 'slots sent' }); const bankEl = h('div', { class: 'bank' });
-        const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap or drag the words into the boxes.');
+        const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap the words into the boxes.');
         const tiles = shuffle(R.words.map((w, i) => ({ id: 'w' + i, text: w, cls: 'word' })));
         const bridge = h('div', { class: 'bridgebar' }, ...R.words.map(() => h('i')));
         const board = IR.TileBoard({

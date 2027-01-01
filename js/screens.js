@@ -163,7 +163,6 @@
       zero(document.scrollingElement);
     });
     syncChrome();
-    window.addEventListener('hashchange', () => { document.removeEventListener('keydown', onKey); }, { once: true });
   }
 
   /* Standard Home button (house icon + "Home") on the top bar of every unit, lesson, activity and game screen: back to the world map. */

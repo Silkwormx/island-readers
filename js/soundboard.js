@@ -120,7 +120,7 @@
       if (ok !== false) return true;
     }
     if (bare === 'q') return playSound('k');
-    if (/^[bcdfgpst][lr]$|^s[bcdfgklmnptw]$/.test(bare) || bare === 'nk') {
+    if (/^[bcdfgpst][lr]$|^s[bcdfgklmnptw]$/.test(bare) || /^(nd|nt|mp|ft|lt|nk|sk)$/.test(bare)) {
       Snd.manual = true;
       const ok = await Snd.seq(bare.split('').map((c) => 'audio/phonemes/' + c + '.mp3'), 30);
       Snd.manual = false;
@@ -189,9 +189,9 @@
     T('tch', 8, 'match'), T('dge', 8, 'bridge')
   ];
   const WORDS = [
-    [1, 'cat map hat bag pig sit dog log sun cup hen bed jam net rug fox bus cap mop top pot fan nap bug mud hut web van zip kid gum bat dig hot tub'],
+    [1, 'cat map hat bag pig sit dog log sun cup hen bed jam net rug fox bus cap mop top pot fan nap bug mud hut web van zip kid gum bat dig hot tub at an in on up it am ant'],
     [1, 'bell doll hill kiss mess puff jazz'],
-    [2, 'flag frog drum crab lamp hand nest stop swim tent clap sled plum spin trip skip plan glad drop slip grin snack smell dress'],
+    [2, 'flag frog drum crab lamp hand nest stop swim tent clap sled plum spin trip skip plan glad drop slip grin snack smell dress and'],
     [3, 'ship fish shop chin duck sock rock bath moth shell dish wish chop chip path whip thick'],
     [4, 'king ring song sink wing sing long pink bank thank'],
     [5, 'cake bike kite home bone rope cube tube cane cape ride'],
@@ -212,10 +212,15 @@
     let silent = false;
     if (w.length >= 4 && /[aeiou][^aeiou]e$/.test(w)) { silent = true; w = w.slice(0, -1); }
     for (const v of byLen(VOWEL)) {
-      const at = w.indexOf(v.g, 1);
-      if (at < 1) continue;
+      const at = w.indexOf(v.g);
+      if (at < 0) continue;
       const b = w.slice(0, at), e = w.slice(at + v.g.length);
-      if (BEGIN.some((x) => x.g === b) && (!e || END.some((x) => x.g === e))) return { b, v: v.g, e, silent, word };
+      const beginOk = !b || BEGIN.some((x) => x.g === b);
+      let ends = null;
+      if (!e) ends = [];
+      else if (END.some((x) => x.g === e)) ends = [e];
+      else if (e.length === 2 && END.some((x) => x.g === e[0]) && END.some((x) => x.g === e[1])) ends = [e[0], e[1]];
+      if (beginOk && ends && (b || e || silent)) return { b, v: v.g, e, ends, silent, word };
     }
     return null;
   }
@@ -263,22 +268,81 @@
     return top;
   }
   function learnedSound(u) {
+    if (u <= 1) return true;
+    const here = (IR.trailPlace && IR.trailPlace().here) || 1;
+    if (here > 0 && u === here) return true;
     const st = unitState();
-    return u <= 1 || !!(st[u] && (st[u].started || st[u].done));
+    return !!(st[u] && st[u].done);
+  }
+  const UPTO_KEY = 'ir_soundboard_upto';
+  function hereUnit() {
+    try {
+      const here = IR.trailPlace && IR.trailPlace().here;
+      if (typeof here === 'number' && here >= 0 && here <= 22) return here;
+    } catch (e) { /* trailPlace not ready */ }
+    return 1;
+  }
+  function readUpto() {
+    try {
+      const v = localStorage.getItem(UPTO_KEY);
+      if (v === 'all') return 'all';
+      if (v != null && v !== '') {
+        const n = parseInt(v, 10);
+        if (n >= 0 && n <= 22) return n;
+      }
+    } catch (e) { /* storage blocked */ }
+    return hereUnit();
+  }
+  function saveUpto(v) {
+    try { localStorage.setItem(UPTO_KEY, String(v)); } catch (e) { /* storage blocked */ }
+  }
+  function taughtThrough(u, upto) {
+    return upto === 'all' || u <= upto;
+  }
+  function uptoText(upto) {
+    if (upto === 'all') return 'Sounds up to All sounds';
+    if (upto === 0) return 'Sounds up to Foundations';
+    const name = UNIT_NAMES[upto] || '';
+    return 'Sounds up to Unit ' + upto + (name ? ': ' + name : '');
+  }
+  function studentTabs(active) {
+    const tab = (id, label, href) => {
+      const b = h('button', { class: 'sb-tab' + (active === id ? ' is-on' : ''), type: 'button', role: 'tab', 'aria-selected': active === id ? 'true' : 'false' }, label);
+      b.addEventListener('click', () => { if (location.hash !== href) location.hash = href; });
+      return b;
+    };
+    return h('div', { class: 'sb-tabs', role: 'tablist', 'aria-label': 'Sound Wall or Build Words' },
+      tab('wall', 'Sound Wall', '#/soundboard'),
+      tab('build', 'Build Words', '#/soundboard/build'));
   }
 
   /* ======================= Blending Board (Teacher Mode and Student Mode) ======================= */
   function blendingBoard() {
     const student = !isTeacher();
-    const state = { level: student ? studentLevel() : 5, b: null, v: null, e: null, silent: false, showE: false, lastWord: '' };
+    const state = { upto: student ? 'all' : readUpto(), b: null, v: null, ends: [], silent: false, showE: false, lastWord: '' };
     const stage = h('div', { class: 'sb-stage', 'aria-live': 'polite', 'aria-label': 'Word stage' });
     const note = h('p', { class: 'sb-note', 'aria-live': 'polite' }, 'Tap tiles to build a word.');
     const cols = h('div', { class: 'sb-cols' });
+    const uptoHead = student ? null : h('p', { class: 'sb-upto' }, uptoText(state.upto));
 
-    const levelSel = h('select', { class: 'sb-level', 'aria-label': 'Unit level for Random Real Word and tiles' });
-    for (let u = 1; u <= 15; u++) levelSel.append(h('option', { value: String(u) }, 'Up to Unit ' + u + ': ' + UNIT_NAMES[u]));
-    levelSel.value = String(state.level);
-    levelSel.addEventListener('change', () => { state.level = parseInt(levelSel.value, 10); drawCols(); });
+    const levelSel = h('select', { class: 'sb-level', 'aria-label': 'Sounds up to' });
+    levelSel.append(h('option', { value: '0' }, 'Foundations'));
+    for (let u = 1; u <= 22; u++) levelSel.append(h('option', { value: String(u) }, 'Unit ' + u));
+    levelSel.append(h('option', { value: 'all' }, 'All sounds'));
+    levelSel.value = String(state.upto);
+    levelSel.addEventListener('change', () => {
+      state.upto = levelSel.value === 'all' ? 'all' : parseInt(levelSel.value, 10);
+      saveUpto(state.upto);
+      state.b = state.v = null;
+      state.ends = [];
+      state.silent = false;
+      if (uptoHead) uptoHead.textContent = uptoText(state.upto);
+      syncSilentToggle();
+      drawCols(); drawStage();
+    });
+    function boardShows(u) {
+      return student ? learnedSound(u) : taughtThrough(u, state.upto);
+    }
 
     const eToggle = h('button', { class: 'sb-toggle', type: 'button', 'aria-pressed': 'false' }, 'Silent e: off');
     eToggle.addEventListener('click', () => {
@@ -289,26 +353,66 @@
       eToggle.classList.toggle('is-on', state.showE);
       drawCols(); drawStage();
     });
+    function syncSilentToggle() {
+      const open = boardShows(5);
+      eToggle.hidden = !open;
+      if (!open) {
+        state.showE = false;
+        state.silent = false;
+        eToggle.setAttribute('aria-pressed', 'false');
+        eToggle.textContent = 'Silent e: off';
+        eToggle.classList.remove('is-on');
+      }
+    }
 
+    function endingOn(g) { return state.ends.indexOf(g) >= 0; }
+    function tapEnding(item) {
+      const g = item.g;
+      const at = state.ends.indexOf(g);
+      if (at >= 0) state.ends.splice(at, 1);
+      else if (g.length > 1) state.ends = [g];
+      else if (state.ends.length === 1 && state.ends[0].length === 1) state.ends = [state.ends[0], g];
+      else state.ends = [g];
+    }
     function tile(item, col) {
-      const on = state[col] === item.g;
+      const on = col === 'e' ? endingOn(item.g) : state[col] === item.g;
       const learned = student && learnedSound(item.u);
       const b = h('button', { class: 'sb-tile' + (on ? ' is-on' : '') + (learned ? ' is-learned' : ''), 'data-learned': student ? (learned ? '1' : '0') : null, type: 'button', 'data-g': item.g, 'data-col': col,
         'aria-pressed': on ? 'true' : 'false', 'aria-label': item.g + ', as in ' + item.w }, item.g);
       b.addEventListener('click', () => {
-        state[col] = on ? null : item.g;
+        if (col === 'e') tapEnding(item);
+        else state[col] = on ? null : item.g;
         state.lastWord = '';
         playSound(item.s);
         drawCols(); drawStage();
-        note.textContent = 'Tap tiles to build a word.';
+        const built = word();
+        if (student && state.v && built && (state.b || state.ends.length || state.silent)) {
+          note.textContent = built;
+          sayWord(built);
+        } else note.textContent = state.b ? 'Tap tiles to build a word.' : 'Beginning is optional. Tap skip, or tap a beginning sound.';
+      });
+      return b;
+    }
+    function skipTile() {
+      const on = !state.b;
+      const b = h('button', { class: 'sb-tile sb-skip' + (on ? ' is-on' : ''), type: 'button', 'data-g': '', 'data-col': 'b', 'data-skip': '1',
+        'aria-pressed': on ? 'true' : 'false', 'aria-label': 'Skip beginning' }, 'skip');
+      b.addEventListener('click', () => {
+        state.b = null;
+        state.lastWord = '';
+        drawCols(); drawStage();
+        note.textContent = 'Beginning skipped. Tap a vowel to start the word.';
       });
       return b;
     }
     function column(title, list, col, kind) {
-      const shown = list.filter((x) => x.u <= state.level);
+      const shown = list.filter((x) => boardShows(x.u));
+      const tiles = shown.map((x) => tile(x, col));
+      if (col === 'b') tiles.unshift(skipTile());
       return h('section', { class: 'sb-col sb-col-' + kind, 'aria-label': title },
         h('h2', { class: 'sb-col-title' }, title),
-        h('div', { class: 'sb-tiles' }, shown.map((x) => tile(x, col))));
+        col === 'b' ? h('p', { class: 'sb-col-hint' }, 'Optional') : null,
+        h('div', { class: 'sb-tiles' }, tiles));
     }
     function drawCols() {
       cols.innerHTML = '';
@@ -325,7 +429,7 @@
       const p = [];
       if (state.b) p.push({ g: state.b, col: 'b' });
       if (state.v) p.push({ g: state.v, col: 'v' });
-      if (state.e) p.push({ g: state.e, col: 'e' });
+      state.ends.forEach((g) => p.push({ g, col: 'e' }));
       if (state.showE && state.silent) p.push({ g: 'e', col: 'silent' });
       return p;
     }
@@ -342,9 +446,20 @@
       if (!p.length) { stage.append(h('span', { class: 'sb-stage-empty' }, 'Build a word here')); return; }
       p.forEach((x) => {
         const t = h('button', { class: 'sb-gbar' + (x.col === 'silent' ? ' is-silent' : ''), type: 'button', 'data-g': x.g, 'aria-label': x.col === 'silent' ? 'Silent e' : 'Hear ' + x.g }, x.g);
-        t.addEventListener('click', () => { if (x.col !== 'silent') playSound(soundKey(x.g, x.col)); t.classList.add('is-lit'); setTimeout(() => t.classList.remove('is-lit'), 500); });
+        t.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (x.col !== 'silent') playSound(soundKey(x.g, x.col));
+          t.classList.add('is-lit');
+          setTimeout(() => t.classList.remove('is-lit'), 500);
+        });
         stage.append(t);
       });
+      const built = word();
+      if (built) {
+        const say = h('button', { class: 'sb-sayword', type: 'button', 'aria-label': 'Read ' + built }, built);
+        say.addEventListener('click', (ev) => { ev.stopPropagation(); sayWord(built); });
+        stage.append(say);
+      }
     }
 
     let blending = false;
@@ -371,30 +486,56 @@
       blending = false;
     }
     function swap() {
-      const avail = ['b', 'v', 'e'].filter((c) => state[c]);
+      const avail = [];
+      if (state.b) avail.push('b');
+      if (state.v) avail.push('v');
+      if (state.ends.length) avail.push('e');
       if (!avail.length) { note.textContent = 'Tap some tiles first.'; return; }
       const col = avail[Math.floor(Math.random() * avail.length)];
-      const list = (col === 'b' ? BEGIN : col === 'v' ? VOWEL : END).filter((x) => x.u <= state.level && x.g !== state[col]);
-      if (!list.length) return;
-      const pick = list[Math.floor(Math.random() * list.length)];
-      state[col] = pick.g;
-      playSound(pick.s);
+      if (col === 'e') {
+        const cur = state.ends.join('');
+        const list = END.filter((x) => boardShows(x.u) && x.g !== cur);
+        if (!list.length) return;
+        const pick = list[Math.floor(Math.random() * list.length)];
+        state.ends = [pick.g];
+        playSound(pick.s);
+      } else {
+        const list = (col === 'b' ? BEGIN : VOWEL).filter((x) => boardShows(x.u) && x.g !== state[col]);
+        if (!list.length) return;
+        const pick = list[Math.floor(Math.random() * list.length)];
+        state[col] = pick.g;
+        playSound(pick.s);
+      }
       drawCols(); drawStage();
       note.textContent = 'One part changed. Blend it!';
     }
     function randomWord() {
-      const pool = BANK.filter((x) => x.u <= state.level && x.w !== state.lastWord && splitWord(x.w));
+      const shown = (g, list) => list.some((x) => x.g === g && boardShows(x.u));
+      const usable = (w) => {
+        const s = splitWord(w);
+        if (!s) return null;
+        if (s.b && !shown(s.b, BEGIN)) return null;
+        if (!shown(s.v, VOWEL)) return null;
+        let ends = s.ends || [];
+        if (ends.length === 1 && ends[0].length > 1 && !shown(ends[0], END)) {
+          const pair = ends[0];
+          if (pair.length === 2 && shown(pair[0], END) && shown(pair[1], END)) ends = [pair[0], pair[1]];
+          else return null;
+        } else if (!ends.every((g) => shown(g, END))) return null;
+        return { b: s.b, v: s.v, ends, silent: s.silent };
+      };
+      const pool = BANK.filter((x) => boardShows(x.u) && x.w !== state.lastWord && usable(x.w));
       if (!pool.length) { note.textContent = 'No words for this level yet.'; return; }
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      const s = splitWord(pick.w);
-      state.b = s.b; state.v = s.v; state.e = s.e || null; state.silent = s.silent;
+      const s = usable(pick.w);
+      state.b = s.b || null; state.v = s.v; state.ends = s.ends || []; state.silent = s.silent;
       if (s.silent && !state.showE) { state.showE = true; eToggle.setAttribute('aria-pressed', 'true'); eToggle.textContent = 'Silent e: on'; eToggle.classList.add('is-on'); }
       state.lastWord = pick.w;
       drawCols(); drawStage();
       note.textContent = 'Read the word, then tap Blend It!';
     }
     function clear() {
-      state.b = state.v = state.e = null; state.silent = false; state.lastWord = '';
+      state.b = state.v = null; state.ends = []; state.silent = false; state.lastWord = '';
       drawCols(); drawStage();
       note.textContent = 'Tap tiles to build a word.';
     }
@@ -405,14 +546,19 @@
       h('button', { class: 'sb-btn', type: 'button', 'data-act': 'random', onclick: randomWord }, 'Random Real Word'),
       h('button', { class: 'sb-btn sb-clear', type: 'button', 'data-act': 'clear', onclick: clear }, 'Clear'));
 
+    syncSilentToggle();
+    const sandbar = h('div', { class: 'sb-sandbar' }, stage);
+    sandbar.addEventListener('click', () => { const w = word(); if (w) sayWord(w); });
     page('sb-board ' + (student ? 'sb-student-board' : 'sb-teacher'),
       topBar('#/home', 'Home'),
+      student ? studentTabs('build') : null,
       h('header', { class: 'sb-head' },
         h('p', { class: 'sb-kicker' }, student ? 'Build, swap and blend words' : 'Teacher Mode'),
-        h('h1', null, 'Island Blending Board'),
+        h('h1', null, student ? 'Build Words' : 'Island Blending Board'),
+        uptoHead,
         h('img', { class: 'sb-mascot', src: 'img/zipA.webp', alt: '' })),
-      h('div', { class: 'sb-tools' }, h('label', { class: 'sb-level-lab' }, h('span', null, 'Word level'), levelSel), eToggle),
-      h('div', { class: 'sb-sandbar' }, stage),
+      h('div', { class: 'sb-tools' }, student ? null : h('label', { class: 'sb-level-lab' }, h('span', null, 'Sounds up to:'), levelSel), eToggle),
+      sandbar,
       note,
       actions,
       cols);
@@ -437,9 +583,7 @@
   function label(g) { return g.replace('_', ''); }
 
   function soundWall() {
-    const st = unitState();
-    const here = (IR.trailPlace && IR.trailPlace().here) || 1;
-    const unlocked = (u) => u <= 1 || u === here || !!(st[u] && (st[u].started || st[u].done));
+    const unlocked = (u) => learnedSound(u);
     let open = 0, total = 0;
     const cardMsg = (msg) => {
       card.innerHTML = '';
@@ -485,6 +629,7 @@
     });
     page('sb-student',
       topBar('#/home', 'Home'),
+      studentTabs('wall'),
       h('header', { class: 'sb-head' },
         h('p', { class: 'sb-kicker' }, open + ' of ' + total + ' sounds open'),
         h('h1', null, 'Island Sound Wall'),
@@ -495,11 +640,12 @@
   }
 
   function render() {
-    if (isTeacher()) blendingBoard();
+    if (isTeacher()) { blendingBoard(); return; }
+    if (/^#\/soundboard\/build\/?$/.test(location.hash || '')) blendingBoard();
     else soundWall();
   }
   function route(hash) {
-    if (/^#\/soundboard\/?$/.test(hash)) { render(); return true; }
+    if (/^#\/soundboard(?:\/build)?\/?$/.test(hash)) { render(); return true; }
     return false;
   }
   function entryLabel() { return isTeacher() ? 'Sound Board' : 'Sound Wall'; }

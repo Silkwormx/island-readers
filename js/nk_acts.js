@@ -55,7 +55,7 @@
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = ''; let misses = 0;
       const spk = speakerBtn(() => say(R.word), 'Hear the word'); spk.classList.add('huge');
       const slotsEl = h('div', { class: 'slots' }); const bankEl = h('div', { class: 'bank' });
-      const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap or drag tiles into the boxes.');
+      const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap tiles into the boxes.');
       const mk = (id, text, kind) => ({ id, text, cls: kind, style: kind === 'chunk' ? 'color:' + CH[text] + ';border-color:' + CH[text] : '' });
       const tiles = shuffle([mk('o1', R.onset, 'onset'), mk('o2', R.altOnset, 'onset'), mk('c1', R.chunk, 'chunk'), mk('c2', R.altChunk, 'chunk')]);
       IR.TileBoard({ tiles, nSlots: 2, slotsEl, bankEl, onFull: async (texts, b) => {
@@ -130,7 +130,7 @@
       const R = rounds[r]; ctx.progress(r / rounds.length); if (ctx.count) ctx.count(r + 1, rounds.length); stage.innerHTML = ''; let misses = 0; const audio = 'audio/nk_b_' + R.n + '.mp3';
       const spk = speakerBtn(() => Snd.play(audio), 'Hear the sentence');
       const slotsEl = h('div', { class: 'slots sent' }); const bankEl = h('div', { class: 'bank' });
-      const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap or drag the words into the boxes.');
+      const status = h('p', { class: 'status', 'aria-live': 'polite' }, 'Tap the words into the boxes.');
       const tiles = shuffle(R.words.map((w, i) => ({ id: 'w' + i, text: w, cls: 'word' })));
       const bridge = h('div', { class: 'bridgebar' }, ...R.words.map(() => h('i')));
       IR.TileBoard({ tiles, nSlots: R.words.length, slotsEl, bankEl, onTap: (text) => say(String(text).replace(/[^a-z]/gi, '')),

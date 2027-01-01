@@ -20,6 +20,7 @@
     pine: 'img/u5_c_pine.webp', mule: 'img/u5_c_mule.webp', five: 'img/u5_c_five.webp', hive: 'img/u5_c_hive.webp',
     tube: 'img/u5pics/tube.webp', tub: 'img/u5pics/tub.webp', cub: 'img/u5pics/cub.webp', can: 'img/u5pics/can.webp',
     cap: 'img/u1pics/cap.webp', cat: 'img/u1pics/cat.webp', map: 'img/u1pics/map.webp', pin: 'foundation/img/story/single-pin.jpg',
+    gate: 'img/u5pics/gate.webp',
     glove: 'img/u5_c_glove.webp', dove: 'img/u5_c_dove.webp', drum: 'img/u2pics/drum.webp', plum: 'img/u2pics/plum.webp', sun: 'foundation/img/objects/sun.jpg'
   };
   function sent(t) { return { text: t, words: t.split(' ') }; }
@@ -74,7 +75,7 @@
         { word: 'game', a: 'g', b: 'ame', altA: 'h', altB: 'ope' }
       ],
       chains: [['tap', 'tape', 'cape', 'cane', 'cone'], ['kit', 'kite', 'bite']],
-      bins: [{ id: 'a', label: 'a_e' }, { id: 'i', label: 'i_e' }, { id: 'o', label: 'o_e' }, { id: 'u', label: 'u_e' }],
+      bins: [{ id: 'a', label: 'a' }, { id: 'i', label: 'i' }, { id: 'o', label: 'o' }, { id: 'u', label: 'u' }],
       sortPrompt: 'Read the word. Which vowel says its name?',
       sort: [{ word: 'cake', bin: 'a' }, { word: 'ride', bin: 'i' }, { word: 'home', bin: 'o' }, { word: 'mule', bin: 'u' }, { word: 'gate', bin: 'a' }, { word: 'rope', bin: 'o' }],
       fishLabel: 'have silent e', fishYes: ['cake', 'kite', 'bone', 'cube'], fishNo: ['cap', 'kit', 'cub'],
@@ -145,6 +146,15 @@
       bins: [{ id: 'name', label: 'says its name' }, { id: 'tricky', label: 'tricky e' }],
       sortPrompt: 'Read the word. Does the vowel say its name?',
       sort: [{ word: 'kite', bin: 'name' }, { word: 'love', bin: 'tricky' }, { word: 'bone', bin: 'name' }, { word: 'come', bin: 'tricky' }, { word: 'cake', bin: 'name' }, { word: 'give', bin: 'tricky' }],
+      /* Sound buttons for the tricky-e sort. heard is the sound the vowel really makes. */
+      soundSort: {
+        kite: { vowel: 'i', heard: 'long' },
+        love: { vowel: 'o', heard: 'tricky', says: 'u' },
+        bone: { vowel: 'o', heard: 'long' },
+        come: { vowel: 'o', heard: 'tricky', says: 'u' },
+        cake: { vowel: 'a', heard: 'long' },
+        give: { vowel: 'i', heard: 'tricky', says: 'i' }
+      },
       fishLabel: 'have tricky e', fishYes: ['love', 'come', 'give'], fishNo: ['kite', 'cake', 'bone'],
       sentences: [sent('Frill has a glove on.'), sent('The dove grabs the glove.'), sent('Zip has a dove.'), sent('I love this dove!')],
       heart: [],

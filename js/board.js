@@ -1,4 +1,4 @@
-/* Tap-or-drag tile board used by Build-a-Word and Sentence Bridge. */
+/* Tap-to-place tile board used by Build-a-Word and Sentence Bridge. Tap a tile, then tap a box. */
 (function () {
   'use strict';
   const { h, $$ } = window.IR;
@@ -27,7 +27,7 @@
         const slot = h('div', { class: 'slot' + (id != null ? ' filled' : ''), 'data-i': i });
         if (id != null) slot.append(tileEl(board.tiles.find((t) => t.id === id)));
         slot.addEventListener('click', () => {
-          if (!teach() || picked == null || board.locked) return;
+          if (picked == null || board.locked) return;
           const id = picked;
           picked = null;
           dropOn(id, i);
@@ -39,18 +39,10 @@
     }
     function tap(id) {
       if (board.locked) return;
-      if (teach()) {
-        const si = board.slots.indexOf(id);
-        if (si >= 0) { board.slots[si] = null; picked = null; render(); return; }
-        picked = picked === id ? null : id;
-        render();
-        return;
-      }
       const si = board.slots.indexOf(id);
-      const tile = board.tiles.find((t) => t.id === id);
-      if (si >= 0) board.slots[si] = null;
-      else { const e = board.slots.indexOf(null); if (e < 0) return; board.slots[e] = id; if (opts.onTap && tile) opts.onTap(tile.text); }
-      render(); checkFull();
+      if (si >= 0) { board.slots[si] = null; picked = null; render(); return; }
+      picked = picked === id ? null : id;
+      render();
     }
     function dropOn(id, slotIdx) {
       const old = board.slots.indexOf(id);
@@ -69,28 +61,8 @@
       return null;
     }
     function attach(el, id) {
-      el.addEventListener('click', (e) => { if (e.detail === 0) tap(id); }); /* assistive tech / keyboard activation */
+      el.addEventListener('click', () => { tap(id); });
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(id); } });
-      el.addEventListener('pointerdown', (e) => {
-        if (board.locked || e.button > 0) return;
-        const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false;
-        try { el.setPointerCapture(e.pointerId); } catch (err) { /* */ }
-        const move = (ev) => {
-          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 9) {
-            moved = true; ghost = el.cloneNode(true); ghost.classList.add('ghost'); document.body.append(ghost); el.classList.add('dragging');
-          }
-          if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
-        };
-        const up = (ev) => {
-          el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
-          if (!moved) { tap(id); return; }
-          ghost.remove();
-          const tgt = slotAt(ev.clientX, ev.clientY);
-          if (tgt != null) dropOn(id, tgt);
-          else { const si = board.slots.indexOf(id); if (si >= 0) { board.slots[si] = null; } render(); }
-        };
-        el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      });
     }
     render();
     return board;

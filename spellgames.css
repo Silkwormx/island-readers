@@ -8,11 +8,14 @@
 .sg-streak.sg-pop .sg-streakn{animation:sg-pop .45s ease}
 @keyframes sg-pop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
 .sg-pic{width:auto;height:auto;max-height:clamp(6rem,30vh,15rem);max-width:min(100%,clamp(7rem,26vw,15rem));object-fit:contain;border-radius:1rem;border:3px solid #2B2540;background:#FFFDF8;flex:none;align-self:center}
+.sg-picbox{width:clamp(7.2rem,22vw,13rem);height:clamp(7.2rem,22vw,13rem);flex:none;align-self:center;display:flex;align-items:center;justify-content:center;border-radius:1rem;border:3px solid #2B2540;background:#FFFDF8;overflow:hidden;box-sizing:border-box}
+.sg-picbox .sg-pic{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;display:block}
+.sg-picbox.is-speaker{background:#FFFDF8}
+.sg-picspeaker{width:4.4rem;height:4.4rem;border-radius:50%;border:3px solid #2B2540;background:#fff;color:#2B2540;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sg-picspeaker svg{width:2.1rem;height:2.1rem}
 .sg-tideside{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(.6rem,2.5vw,1.6rem);width:100%;flex:1 1 auto;min-height:0}
 .sg-tidecol{display:flex;flex-direction:column;align-items:center;gap:.6rem;flex:1 1 auto;min-width:0}
 .sg-tidecard.has-pic .sg-tideside{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
-.sg-art{display:block;width:100%;height:100%}
-.sg-art svg{display:block;width:100%;height:100%;overflow:visible}
 .sg-frill{display:block;height:100%;width:auto;object-fit:contain}
 
 /* choice tiles with the classroom number badge inside, at the bottom */
@@ -31,25 +34,56 @@
 .sg-pool.is-full .sg-water{transform:scale(1)}
 .sg-pooltxt{position:relative;z-index:2;font:700 clamp(1.7rem,5.2vh,2.9rem)/1 Andika,sans-serif;color:#0B3A40;letter-spacing:.04em;transform:translateY(-.2em);text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .sg-pool:not(.is-full) .sg-pooltxt{opacity:0}
-.sg-creature{position:absolute;z-index:3;right:6%;bottom:4%;width:38%;height:38%;opacity:0;transform:scale(.2) translateY(30%)}
-.sg-pool.is-full .sg-creature{animation:sg-popin .6s .25s cubic-bezier(.2,.9,.3,1.4) forwards}
-@keyframes sg-popin{0%{opacity:0;transform:scale(.2) translateY(30%)}70%{opacity:1;transform:scale(1.12) translateY(-4%)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .sg-tidefrill{position:absolute;z-index:4;bottom:-4%;left:-22%;height:36%;pointer-events:none;opacity:0}
+.gtrail[data-view="spellup"] .u11t-top,
+.u11trail[data-view="spellup"] .u11t-top{display:flex;flex-direction:column;align-items:center;gap:.12rem}
+.sg-spellhint{margin:0;padding:0 .4rem;text-align:center;font:700 clamp(.95rem,2.4vh,1.2rem)/1.2 Andika,sans-serif;color:#3B2F2A}
 .sg-tidescene.is-done .sg-tidefrill{opacity:1;animation:sg-slide 1.6s ease-in-out forwards}
 @keyframes sg-slide{0%{left:-22%}100%{left:100%}}
 
 /* ---------- Reef Spelling Path ---------- */
-.sg-reef{position:relative;width:min(100%,50rem);flex:1 1 auto;min-height:clamp(7.5rem,25vh,13rem);border-radius:1.4rem;overflow:hidden;border:3px solid #BFE3DD;
-  background:linear-gradient(#D8F4F1 0%, #A9E3DF 55%, #7FCFCB 100%)}
-.sg-reefsand{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(#F3DDAA,#E8C98C);border-radius:50% 50% 0 0 / 30% 30% 0 0}
-.sg-gate{position:absolute;bottom:14%;width:clamp(3.4rem,11vw,6rem);height:clamp(4.6rem,16vh,8rem);left:calc((var(--g) + 1) * 100% / (var(--n) + 1));transform:translateX(-50%);transition:transform .5s ease, opacity .5s ease}
-.sg-gateart{transition:transform .6s ease, opacity .6s ease;transform-origin:50% 100%}
-.sg-gate.is-open .sg-gateart{transform:translateY(-18%) scale(.9);opacity:.35}
-.sg-gateword{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:700 clamp(1rem,3vh,1.6rem)/1 Andika,sans-serif;color:#5A2E22;background:rgba(255,253,246,.9);border-radius:.5rem;padding:.1rem .4rem;opacity:0;transition:opacity .4s .2s}
-.sg-gate.is-open .sg-gateword{opacity:1}
-.sg-reefrill{position:absolute;bottom:8%;height:58%;left:calc(var(--at) * 100% / (var(--n) + 1) + 50% / (var(--n) + 1));transform:translateX(-50%);transition:left 1s cubic-bezier(.4,.1,.3,1);z-index:3}
+.sg-reefpath{position:relative;width:min(100%,36rem);height:2.6rem;flex:none;margin:.1rem 0}
+.sg-reefpath svg{display:block;width:100%;height:100%}
+.sg-reefswim{position:absolute;bottom:0;height:2.1rem;left:calc(var(--at) * 100% / (var(--n) + 1));transform:translateX(-20%);transition:left .7s ease;z-index:2}
 .sg-bob{display:block;height:100%;animation:sg-bob 2.4s ease-in-out infinite}
-.sg-reefrill.is-swimming .sg-bob{animation:sg-swim 1s ease-in-out}
+.sg-reefswim.is-swimming .sg-bob{animation:sg-swim 1s ease-in-out}
+.sg-reefbody{display:flex;align-items:center;justify-content:center;gap:clamp(.6rem,2vw,1.2rem);width:100%;flex:none}
+.sg-reefbody.has-pic{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.sg-letterframe{display:inline-flex;align-items:center;justify-content:center;gap:.18em;border:3px solid #2B2540;border-radius:1rem;background:#FFFDF8;box-shadow:0 4px 0 #2B2540;padding:.28rem .7rem;font:700 clamp(2rem,6vh,3.4rem)/1.1 Andika,sans-serif;color:#2B2540;cursor:pointer;flex:none;max-width:100%}
+.sg-known{letter-spacing:.04em}
+.sg-chunkbox{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--chunk, 2) * .72em + .45em);min-height:1.15em;padding:0 .12em;border:3px dashed #D59A45;border-radius:.45rem;background:#FFF8E7;color:#245F50}
+.sg-chunkbox.is-in{border-style:solid;border-color:#3E9C83;background:#E6F4E9}
+.sg-chunkbox.is-pop{animation:sg-pop .4s ease}
+.sg-reefcard{max-height:100%;overflow:hidden}
+.sg-reefcard .sg-pic{max-height:clamp(4.2rem,16vh,8.5rem);max-width:min(38vw,9rem)}
+.sg-bubblerow{display:flex;justify-content:center;align-items:center;gap:clamp(.7rem,2.4vw,1.4rem);width:100%;flex:none;padding:.35rem 0 .15rem;min-height:clamp(5.6rem,16vh,7.4rem)}
+.sg-chunkbubble{
+  position:relative;
+  width:clamp(5.4rem,16vw,7.2rem);
+  height:clamp(5.4rem,16vw,7.2rem);
+  border-radius:50%;
+  border:3px solid rgba(30,110,120,.55);
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.92) 0 18%, rgba(168,226,232,.72) 42%, rgba(86,184,196,.55) 100%);
+  box-shadow:inset 0 -8px 14px rgba(20,90,100,.12), 0 4px 0 rgba(30,90,100,.18);
+  color:#16343A;
+  font:700 clamp(1.45rem,3.6vh,2.1rem)/1 Andika,sans-serif;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 .7rem;
+  animation:sg-bubblebob 3.2s ease-in-out infinite;
+  animation-delay:var(--bob, 0s);
+  touch-action:manipulation;
+}
+.sg-chunkbubble .sg-bubbletxt{position:relative;z-index:1}
+.sg-chunkbubble .irnum{position:absolute;left:50%;bottom:.35rem;transform:translateX(-50%);width:1.5rem;height:1.5rem;font-size:.85rem}
+.sg-chunkbubble.is-held,.sg-chunkbubble.is-flying{animation:none}
+.sg-chunkbubble.is-flying{position:fixed;z-index:30;margin:0;transition:transform .6s ease, opacity .6s ease;pointer-events:none}
+.sg-chunkbubble.is-spent{visibility:hidden}
+.sg-chunkbubble.sg-wobble{animation:sg-wobble .5s ease}
+.sg-chunkbubble.u11t-hint{box-shadow:0 0 0 4px rgba(240,180,60,.55), inset 0 -8px 14px rgba(20,90,100,.12)}
+@keyframes sg-bubblebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes sg-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7%) rotate(2deg)}}
 @keyframes sg-swim{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12%) rotate(6deg)}70%{transform:translateY(4%) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
 .sg-bubble{position:absolute;bottom:20%;width:calc(12px * var(--s,1));height:calc(12px * var(--s,1));border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35);animation:sg-rise 1.4s ease-out forwards;pointer-events:none}
@@ -88,10 +122,8 @@
   .sg-lword{font-size:clamp(.8rem,3.6vw,1.1rem);letter-spacing:0}
   .sg-lantern.is-next .sg-lword{font-size:clamp(.75rem,3.2vw,1rem)}
   .sg-lanternfrill{left:4%;bottom:3%;height:40%}
-  .sg-gate{width:clamp(2.6rem,15vw,3.6rem);height:clamp(3.6rem,13vh,5rem)}
-  .sg-reefrill{height:46%;bottom:6%}
-  .sg-gateword{font-size:.85rem}
-  .sg-pic{align-self:center}
+  .sg-reefbody.has-pic{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .sg-picbox{align-self:center}
 
   .sg-card{gap:.4rem;padding:.45rem .4rem .5rem}
   .gtrail .sg-tile,.u11trail .sg-tile{min-width:4.6rem;padding:.35rem .6rem 2.7rem}
@@ -100,12 +132,17 @@
   .sg-pools{gap:.45rem;padding:.8rem .4rem .7rem}
   .sg-tidecard.has-pic .sg-tideside{grid-template-columns:1fr;gap:.4rem}
   .sg-pic{max-height:clamp(4.5rem,16vh,7rem);max-width:60vw}
+  .sg-picbox{width:clamp(5.6rem,28vw,7.4rem);height:clamp(5.6rem,28vw,7.4rem)}
+  .sg-picbox .sg-pic{max-width:none;max-height:none}
   .sg-tideside{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
-  .sg-card *,.sg-card{animation:none!important;transition:none!important}
-  .sg-pool.is-full .sg-creature{opacity:1;transform:none}
+  .sg-card *,.sg-card,.sg-chunkbubble{animation:none!important;transition:none!important}
   .sg-tidescene.is-done .sg-tidefrill{left:auto;right:2%}
+}
+@media (max-width:600px){
+  .sg-chunkbubble{width:clamp(4.8rem,28vw,6.2rem);height:clamp(4.8rem,28vw,6.2rem)}
+  .sg-reefcard .sg-pic{max-height:clamp(3.6rem,14vh,5.5rem)}
 }
 
 @media (max-width:600px){
