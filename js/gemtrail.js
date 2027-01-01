@@ -314,11 +314,12 @@
   function stopsOf(L) {
     /* IR-35 Foundations: a lesson can list its own stops (id, name, beats). */
     if (L && L.stops) return finishStops(L, withExtraSort(L, L.stops.map((st) => Object.assign({ beats: [st.id] }, st))));
-    if (L && L.key === 'u12') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['meet', 'song', 'where'] }].concat(STOPS.slice(1))));
-    }
-    if (L && L.key === 'u13') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Find the sounds', beats: ['meet', 'song', 'where'] }].concat(STOPS.slice(1))));
+    if (L && (L.key === 'u12' || L.key === 'u13')) {
+      /* Learn the sounds, then the song. Story questions stay with the story so the trail stays nine stops. */
+      return finishStops(L, withExtraSort(L, [
+        { id: 'meet', name: 'Meet the sounds', beats: ['meet'] },
+        { id: 'song', name: 'Find the sounds', beats: ['song', 'where'] }
+      ].concat(STOPS.slice(1, 7)).concat([{ id: 'story', name: 'Story', beats: ['story', 'ask'] }])));
     }
     if (L && L.key === 'u41') {
       /* Lesson 4.1: meet ng, then the song stop with two oral sound games (they replace the plain Hear and tap stop). */
@@ -332,7 +333,10 @@
       return finishStops(L, withExtraSort(L, songStopFor(L, ['hear'], 'Sing and hear')));
     }
     if (L && L.key === 'u14') {
-      return finishStops(L, withExtraSort(L, [{ id: 'listen', name: 'Double it up', beats: ['meet', 'song'] }].concat(STOPS.slice(1))));
+      return finishStops(L, withExtraSort(L, [
+        { id: 'meet', name: 'Meet the sounds', beats: ['meet'] },
+        { id: 'song', name: 'Double it up', beats: ['song'] }
+      ].concat(STOPS.slice(1, 7)).concat([{ id: 'story', name: 'Story', beats: ['story', 'ask'] }])));
     }
     if (L && L.routine) {
       /* IR-30 lesson routine: direct instruction, the song stop with two sound games, word games,
@@ -657,7 +661,15 @@
     if (L && L.unit === 0) {
       if (ids.indexOf('song') >= 0 && ids.indexOf('ears') < 0) ids.push('ears');
       if (ids.indexOf('ask') >= 0 && ids.indexOf('story') < 0) ids.push('story');
+      /* The old Meet stop also held the song. A finished Meet still opens the new Song stop. */
+      if (ids.indexOf('meet') >= 0 && ids.indexOf('song') < 0) ids.push('song');
+      if (ids.indexOf('fill') >= 0 && ids.indexOf('story') < 0) ids.push('story');
     }
+    if (L && (L.key === 'u12' || L.key === 'u13' || L.key === 'u14') && ids.indexOf('listen') >= 0) {
+      if (ids.indexOf('meet') < 0) ids.push('meet');
+      if (ids.indexOf('song') < 0) ids.push('song');
+    }
+    if (L && L.key === 'u11' && ids.indexOf('listen') >= 0 && ids.indexOf('song') < 0) ids.push('song');
     const keep = {};
     trailStops(L).forEach((st) => { keep[st.id] = 1; });
     keep[BELL_ID] = 1;

@@ -23,9 +23,10 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
   assert.equal(L.key, 'u01');
   assert.equal(L.unit, 0);
   assert.equal(L.stops.length, 9, 'nine stops, then the bell self-check (the tenth gem)');
-  assert.equal(JSON.stringify(L.stops.map((s) => s.id)), '["meet","case","ears","pics","sort","build","chain","fill","story"]');
-  assert.equal(JSON.stringify(L.stops[0].beats), '["fmeet","song"]', 'the song rides with meet the letters');
-  assert.equal(JSON.stringify(L.stops[2].beats), '["pa1","pa2"]', 'first sound is its own early stop');
+  assert.equal(JSON.stringify(L.stops.map((s) => s.id)), '["meet","song","case","ears","pics","sort","build","chain","story"]');
+  assert.equal(JSON.stringify(L.stops[0].beats), '["fmeet"]', 'Stop 1 is Meet the letters');
+  assert.equal(L.stops[1].id, 'song', 'Lesson Song is Stop 2');
+  assert.equal(JSON.stringify(L.stops[3].beats), '["pa1","pa2"]', 'first sound is its own early stop');
   assert.equal(L.fmeet.length, 4, 'a m s t');
   const used = new Set();
   const files = [];
@@ -92,7 +93,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20270101thumbs'/);
+  assert.match(sw, /const CACHE = 'ir-20270101song2'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

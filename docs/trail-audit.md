@@ -2,21 +2,21 @@
 
 Report only. Each lesson trail is listed with its stop ids in order. The bell is the tenth gem and is not a stop id.
 
-Lesson Song is Stop 2 on the routine trails. Foundations keeps the song inside Stop 1 Meet the letters. Unit 1 Lessons 1.1 to 1.4 keep the song inside Stop 1 Find the sounds / Double it up.
+Lesson Song is Stop 2 on every lesson trail, including Foundations and Unit 1. Foundations keeps Read and choose on the story stop so the trail stays nine stops. Unit 1.1 keeps two trail books; Pat and a map stays in the library.
 
 | Lesson | Name | Song stop | Stops |
 | --- | --- | --- | --- |
-| u01 | Team 1: a m s t | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u02 | Team 2: p f i n | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u03 | Team 3: o d c u | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u04 | Team 4: g b e k | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u05 | Team 5: h r l w | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u06 | Team 6: j y x q | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u07 | Team 7: v z | none | meet, case, ears, pics, sort, build, chain, fill, story |
-| u11 | Short a | 1 | listen, pics, sort, spell, satchel, read, book-map-pan, book-fat-fan, book-tap-map |
-| u12 | Short i and o | 1 | listen, hear, pics, sort, build, chain, fill, story, ask |
-| u13 | Short u and e | 1 | listen, hear, pics, sort, build, chain, fill, story, ask |
-| u14 | Floss | 1 | listen, hear, pics, sort, build, chain, fill, story, ask |
+| u01 | Team 1: a m s t | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u02 | Team 2: p f i n | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u03 | Team 3: o d c u | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u04 | Team 4: g b e k | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u05 | Team 5: h r l w | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u06 | Team 6: j y x q | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u07 | Team 7: v z | 2 | meet, song, case, ears, pics, sort, build, chain, story |
+| u11 | Short a | 2 | listen, song, pics, sort, spell, satchel, read, book-map-pan, book-fat-fan |
+| u12 | Short i and o | 2 | meet, song, hear, pics, sort, build, chain, fill, story |
+| u13 | Short u and e | 2 | meet, song, hear, pics, sort, build, chain, fill, story |
+| u14 | Floss | 2 | meet, song, hear, pics, sort, build, chain, fill, story |
 | u21 | l-blends | 2 | meet, song, pics, sort, build, chain, fill, story, ask |
 | u22 | r-blends | 2 | meet, song, pics, sort, build, chain, fill, story, ask |
 | u23 | s-blends | 2 | meet, song, pics, sort, build, chain, fill, story, ask |
