@@ -100,46 +100,9 @@
     }
     if (opts && opts.highlight) highlightHomeStop(stop);
   }
-  function setupHomeScroll(scr, trail, banner, jumpBtn) {
-    const names = HOME_UNIT_NAMES;
-    const sheet = h('div', { class: 'homejump-sheet', id: 'homejump-sheet', hidden: '', role: 'dialog', 'aria-label': 'Jump to unit' });
-    const closeX = h('button', { class: 'homejump-x', type: 'button', 'aria-label': 'Close' }, icon('close'));
-    const grid = h('div', { class: 'homejump-grid' });
-    const addJump = (n, label) => {
-      const b = h('button', { class: 'homejump-item', type: 'button' }, label);
-      b.addEventListener('click', () => {
-        hideSheet();
-        const stop = stopForUnit(trail, n);
-        if (stop) {
-          rememberHomeUnit(n);
-          scrollHomeToStop(trail, stop, { smooth: true, highlight: true });
-        }
-      });
-      grid.append(b);
-    };
-    addJump(0, 'Foundations');
-    for (let n = 1; n <= 22; n++) addJump(n, 'Unit ' + n + ' \u00b7 ' + (names[n] || ''));
-    sheet.append(h('div', { class: 'homejump-bar' }, h('h2', { class: 'homejump-title' }, 'Jump to unit'), closeX), grid);
+  function setupHomeScroll(scr, trail, banner) {
     const toTop = h('button', { class: 'home-totop', type: 'button', hidden: '', 'aria-label': 'Back to top' }, 'Back to top');
-    scr.append(sheet, toTop);
-
-    let open = false;
-    function hideSheet() {
-      open = false;
-      sheet.hidden = true;
-      jumpBtn.setAttribute('aria-expanded', 'false');
-    }
-    function showSheet() {
-      open = true;
-      sheet.hidden = false;
-      jumpBtn.setAttribute('aria-expanded', 'true');
-      closeX.focus();
-    }
-    jumpBtn.addEventListener('click', () => { if (open) hideSheet(); else showSheet(); });
-    closeX.addEventListener('click', hideSheet);
-    sheet.addEventListener('click', (e) => { if (e.target === sheet) hideSheet(); });
-    const onKey = (e) => { if (e.key === 'Escape' && open) { hideSheet(); jumpBtn.focus(); } };
-    document.addEventListener('keydown', onKey);
+    scr.append(toTop);
 
     let userMoved = false;
     let quietUntil = 0;
@@ -1158,16 +1121,15 @@
       trailBtn, booksDrop, songsDrop,
       sightDrop, gamesDrop, tab('#/find', 'Search', TILE.search));
     /* About sits as a blue bar above the home picture. The other tiles stay in a square grid under it. */
-    const jumpBtn = h('button', {
+    const soundLab = (IR.soundBoard && IR.soundBoard.entryLabel) ? IR.soundBoard.entryLabel() : 'Sound Wall';
+    const soundBoard = !!(IR.teacherMode && IR.teacherMode.isOn && IR.teacherMode.isOn());
+    const jumpBtn = h('a', {
       class: 'homejump-btn',
-      type: 'button',
-      'aria-haspopup': 'dialog',
-      'aria-expanded': 'false',
-      'aria-controls': 'homejump-sheet',
-      'aria-label': 'Jump to unit'
-    }, icon('map'), h('span', { class: 'homejump-lab' },
-      h('span', { class: 'homejump-l1' }, 'Jump to'),
-      h('span', { class: 'homejump-l2' }, 'unit')));
+      href: '#/soundboard',
+      'aria-label': soundLab
+    }, icon('speaker'), h('span', { class: 'homejump-lab' },
+      h('span', { class: 'homejump-l1' }, 'Sound'),
+      h('span', { class: 'homejump-l2' }, soundBoard ? 'Board' : 'Wall')));
     const grownMenus = homeGrownMenus();
     const corner = h('div', { class: 'home-corner' }, jumpBtn, ...grownMenus);
     const banner = h('header', { class: 'hbanner' }, h('h1', null, 'Island Readers'), kidChip(), corner);
@@ -1207,7 +1169,7 @@
       if (drop && drop.openDrop) drop.openDrop();
     } catch (e) { /* storage blocked */ }
     const side = app.querySelector('.homeside'); const scr = app.querySelector('.screen.home');
-    setupHomeScroll(scr, grid, banner, jumpBtn);
+    setupHomeScroll(scr, grid, banner);
     let layoutHome = function () {};
     const pin = () => {
       if (!side || !scr || !side.isConnected) { window.removeEventListener('resize', layoutHome); return; }
@@ -2624,7 +2586,7 @@
         h('span', { class: 'ir-unitpick-txt' },
           h('b', null, 'Unit ' + u + ' \u00b7 ' + (T.name || '')),
           h('span', null, 'Games for this unit only' + (T.sounds ? '. ' + T.sounds : ''))));
-      list.append(card);
+        list.append(card);
     });
     app.append(h('div', { class: 'screen home simplepage' },
       h('div', { class: 'mwrap' },

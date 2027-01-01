@@ -1420,13 +1420,7 @@
     for (let i = 0; i < ls.length; i++) if (!allGemsIn(ls[i])) return ls[i];
     return ls[0];
   }
-  function opening(app, u) {
-    const L = lessonToOpen(u);
-    if (!L) { unitLandingFor(app, u); return; }
-    const dest = base(L);
-    if (location.hash !== dest) location.replace(dest);
-    else map(app, L);
-  }
+  function opening(app, u) { unitLandingFor(app, u); }
 
   /* ---------- trail map ---------- */
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }

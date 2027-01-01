@@ -438,7 +438,8 @@
 
   function soundWall() {
     const st = unitState();
-    const unlocked = (u) => u <= 1 || !!(st[u] && (st[u].started || st[u].done));
+    const here = (IR.trailPlace && IR.trailPlace().here) || 1;
+    const unlocked = (u) => u <= 1 || u === here || !!(st[u] && (st[u].started || st[u].done));
     let open = 0, total = 0;
     const cardMsg = (msg) => {
       card.innerHTML = '';
@@ -486,63 +487,27 @@
       topBar('#/home', 'Home'),
       h('header', { class: 'sb-head' },
         h('p', { class: 'sb-kicker' }, open + ' of ' + total + ' sounds open'),
-        h('h1', null, 'Island Sound Wall')),
+        h('h1', null, 'Island Sound Wall'),
+        open < total ? h('p', { class: 'sw-more' }, 'More sounds unlock as you finish units') : null),
       card,
       wall);
-    cardMsg('Tap a glowing shell to hear its sound.');
+    cardMsg(open === 0 ? 'More sounds unlock as you finish units' : 'Tap a glowing shell to hear its sound.');
   }
 
-  /* Dec 23 2026: Student Mode and Teacher Mode share the same Island Blending Board. */
   function render() {
-    blendingBoard();
+    if (isTeacher()) blendingBoard();
+    else soundWall();
   }
   function route(hash) {
     if (/^#\/soundboard\/?$/.test(hash)) { render(); return true; }
     return false;
   }
-  IR.soundBoard = { render, route, lessonProgress, unitState, playSound, sayWord, splitWord, BANK, PICS, UNIT_NAMES, isTeacher, FAMILIES };
+  function entryLabel() { return isTeacher() ? 'Sound Board' : 'Sound Wall'; }
+  IR.soundBoard = { render, route, lessonProgress, unitState, playSound, sayWord, splitWord, BANK, PICS, UNIT_NAMES, isTeacher, FAMILIES, entryLabel };
   IR.soundBoardRoute = route;
 
   /* Re-draw if the grown-up switches mode while this page is open. */
   document.addEventListener('click', (e) => {
     if (e.target && e.target.closest && e.target.closest('.tm-switch') && /^#\/soundboard/.test(location.hash)) setTimeout(render, 0);
   }, true);
-
-  /* ---------- entry points: Home Word Games menu and the Word Games page ---------- */
-  function entryLabel() { return 'Sound Board'; }
-  function addMenuCard() {
-    document.querySelectorAll('.sidecards.sidecards-units:not(.sbunits)').forEach((grid) => {
-      const lab = entryLabel();
-      let card = grid.querySelector('.sb-entry-card');
-      if (!card) {
-        card = h('a', { class: 'sidecard sb-entry-card', href: '#/soundboard' },
-          h('span', { class: 'sidecard-pic sb-entry-pic', 'aria-hidden': 'true' }, h('span', { class: 'sb-entry-shells' }, h('i', null, 'sh'), h('i', null, 'o'), h('i', null, 'p'))),
-          h('span', { class: 'sidecard-name sb-entry-name' }, lab),
-          h('span', { class: 'sidecard-sub sb-entry-sub' }, ''));
-        grid.insertBefore(card, grid.firstChild);
-      }
-      card.querySelector('.sb-entry-name').textContent = lab;
-      card.querySelector('.sb-entry-sub').textContent = 'Build and blend words';
-      card.setAttribute('aria-label', lab + '. Open the ' + lab + '.');
-    });
-  }
-  function addPickerCard() {
-    if (!/^#\/practice\/?$/.test(location.hash || '')) return;
-    const first = document.querySelector('#app .ir-unitpick-card');
-    const host = first && first.parentElement;
-    if (!host) return;
-    const lab = entryLabel();
-    let card = host.querySelector('.sb-entry-pick');
-    if (!card) {
-      card = h('a', { class: 'sb-entry-pick', href: '#/soundboard' }, h('span', { class: 'sb-entry-shells', 'aria-hidden': 'true' }, h('i', null, 'sh'), h('i', null, 'o'), h('i', null, 'p')), h('span', { class: 'sb-entry-picktext' }, h('b', null, lab), h('span', null, '')));
-      host.insertBefore(card, host.firstChild);
-    }
-    card.querySelector('b').textContent = lab;
-    card.querySelector('.sb-entry-picktext span').textContent = 'Build, swap and blend words on the island sand bar';
-  }
-  let queued = false;
-  function scan() { queued = false; addMenuCard(); addPickerCard(); }
-  function queue() { if (queued) return; queued = true; requestAnimationFrame(scan); }
-  function start() { new MutationObserver(queue).observe(document.body, { childList: true, subtree: true }); queue(); }
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
