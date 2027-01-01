@@ -22,9 +22,9 @@ function gitShow(path) {
   throw new Error('could not read ' + path + ' from main');
 }
 
-test('service worker cache is ir-20270101app and sw logic stays network-first for code', () => {
+test('service worker cache is ir-20270101nav and sw logic stays network-first for code', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20270101app';/);
+  assert.match(sw, /const CACHE = 'ir-20270101nav';/);
   assert.match(sw, /Code \(HTML\/JS\/CSS\/data\) is network-first/);
   assert.match(sw, /Media \(images\/audio\/video\) is cache-first/);
   assert.ok(sw.includes('./privacy.html'));
@@ -185,4 +185,21 @@ test('assetlinks.json is valid and names the TWA package and upload fingerprint'
   const sw = read('sw.js');
   assert.equal(sw.includes('assetlinks'), false);
   assert.equal(sw.includes('.well-known'), false);
+});
+
+test('service worker caches each navigation by its own URL', () => {
+  const sw = read('sw.js');
+  assert.equal(sw.includes("c.put(req.mode === 'navigate' ? './index.html' : req"), false);
+  assert.ok(sw.includes('isAppRoute'));
+  assert.ok(sw.includes("c.put(req, net.clone())"));
+});
+
+test('offline / returns index.html after visiting privacy.html', () => {
+  const run = spawnSync('python3', ['tests/offline-nav.py'], {
+    cwd: new URL('.', root),
+    encoding: 'utf8',
+    timeout: 90000
+  });
+  if (run.status !== 0) throw new Error((run.stdout || '') + (run.stderr || ''));
+  assert.match(run.stdout, /offline home is index/);
 });

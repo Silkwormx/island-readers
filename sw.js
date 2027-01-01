@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20261231chart';
+const CACHE = 'ir-20270101nav';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -12602,6 +12602,7 @@ const ASSETS = [
 ];
 const CORE = ASSETS.filter((a) => a === './' || /\.(html|js|css|json|webmanifest)$/.test(a));
 const isCode = (u) => u.pathname.endsWith('/') || /\.(html|js|css|json|webmanifest)$/.test(u.pathname);
+const isAppRoute = (u) => u.pathname.endsWith('/') || /\/index\.html$/.test(u.pathname);
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(CORE.map((a) => fetch(a, { cache: 'reload' }).then((r) => { if (r.ok) return c.put(a, r); }))))
     .then(() => self.skipWaiting()));
@@ -12631,11 +12632,21 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       try {
         const net = await fetch(req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
-        if (net && net.ok) { const c = await caches.open(CACHE); c.put(req.mode === 'navigate' ? './index.html' : req, net.clone()); }
+        if (net && net.ok) {
+          const c = await caches.open(CACHE);
+          c.put(req, net.clone());
+          /* Keep the app shell under its own key. Other pages, such as privacy.html, stay on their own URL. */
+          if (req.mode === 'navigate' && isAppRoute(url)) c.put('./index.html', net.clone());
+        }
         return net;
       } catch (err) {
-        const hit = (await caches.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await caches.match('./index.html') : null);
-        if (hit) return hit; return Response.error();
+        const hit = await caches.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        if (req.mode === 'navigate' && isAppRoute(url)) {
+          const home = await caches.match('./index.html');
+          if (home) return home;
+        }
+        return Response.error();
       }
     })());
     return;

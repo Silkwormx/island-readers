@@ -29,7 +29,7 @@ Official pages to keep open:
 3. Package name: com.islandreadersapp.twa. Keep it. It cannot be reused.
 4. Default language: English (United States), unless you want another default.
 5. App, not game.
-6. Free, unless you later decide otherwise. The current web app has no purchases.
+6. Pricing is set in Play Console by Justine.
 7. Add the contact email from listing.md after you fill the placeholder.
 8. Accept the required declarations, including Play App Signing.
 
