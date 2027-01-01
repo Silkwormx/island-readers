@@ -27,7 +27,7 @@ function lessonSlice(file, key) {
 }
 
 test('cache bumped and compound/syllable Stop 1 lessons use join teaching', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20261229compound'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20261231chart'/);
   const src = read('js/stop1_direct.js');
   const css = read('stop1_direct.css');
   assert.match(src, /const joinMode = C\.b1Join/);
