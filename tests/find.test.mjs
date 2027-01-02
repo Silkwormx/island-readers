@@ -21,7 +21,7 @@ test('Find It is a search box and four tabs', () => {
   assert.match(screens, /class: 'bellpath'/);
   assert.match(screens, /class: 'bellgrid'/);
   assert.equal(screens.includes('TRAIL_STAGES'), false);
-  assert.match(sw, /ir-20270102wordpics2/);
+  assert.match(sw, /ir-20270102here/);
   assert.match(screens, /openKey === g\.name/);
   assert.match(screens, /data\[mode\]/);
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');

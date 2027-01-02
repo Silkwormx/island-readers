@@ -274,7 +274,6 @@
     const st = unitState();
     return !!(st[u] && st[u].done);
   }
-  const UPTO_KEY = 'ir_soundboard_upto';
   function hereUnit() {
     try {
       const here = IR.trailPlace && IR.trailPlace().here;
@@ -283,18 +282,11 @@
     return 1;
   }
   function readUpto() {
-    try {
-      const v = localStorage.getItem(UPTO_KEY);
-      if (v === 'all') return 'all';
-      if (v != null && v !== '') {
-        const n = parseInt(v, 10);
-        if (n >= 0 && n <= 22) return n;
-      }
-    } catch (e) { /* storage blocked */ }
+    if (IR.classUnit && IR.classUnit.boardAll()) return 'all';
     return hereUnit();
   }
   function saveUpto(v) {
-    try { localStorage.setItem(UPTO_KEY, String(v)); } catch (e) { /* storage blocked */ }
+    IR.classUnit.set(v);
   }
   function taughtThrough(u, upto) {
     return upto === 'all' || u <= upto;
