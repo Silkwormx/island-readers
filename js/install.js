@@ -72,15 +72,6 @@
     return true;
   }
 
-  function shareIcon() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'ir-install-share');
-    svg.innerHTML = '<path fill="currentColor" d="M12 3.2 8.8 6.4l1.4 1.4L11 6.99V15h2V6.99l.8.81 1.4-1.4L12 3.2zM6 10H4v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9h-2v9H6v-9z"/>';
-    return svg;
-  }
-
   function hideChip() {
     if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
     chip = null;
@@ -136,18 +127,13 @@
     text.className = 'ir-install-text';
     const actions = document.createElement('div');
     actions.className = 'ir-install-actions';
-    if (isIOS() && isSafari()) {
-      chip.classList.add('is-ios');
-      text.append(shareIcon(), document.createTextNode(' Tap Share, then Add to Home Screen'));
-    } else {
-      text.textContent = 'Install Island Readers';
-      const go = document.createElement('button');
-      go.type = 'button';
-      go.className = 'ir-install-go';
-      go.textContent = 'Install';
-      go.addEventListener('click', () => { promptInstall(); });
-      actions.append(go);
-    }
+    text.textContent = 'Install Island Readers';
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'ir-install-go';
+    go.textContent = 'Install';
+    go.addEventListener('click', () => { promptInstall(); });
+    actions.append(go);
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'ir-install-x';
@@ -159,8 +145,147 @@
     if (!mountChip(chip)) hideChip();
   }
 
+  let help = null;
+  let closeHelp = null;
+
+  function installHelp() {
+    const ua = navigator.userAgent || '';
+    if (standalone()) {
+      return { title: 'Already installed', message: 'Island Readers is already installed on this device.' };
+    }
+    const knownApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Twitter|LinkedInApp|Snapchat|Pinterest|GSA\/|Slack|Discord|MicroMessenger|WhatsApp|Grok|; wv\)/i;
+    const ios = isIOS();
+    const iosBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|Ddg\//i.test(ua);
+    const iosWebView = ios && !iosBrowser && !(/Version\//.test(ua) && /Safari/.test(ua));
+    if (knownApp.test(ua) || iosWebView) {
+      return {
+        title: 'Install Island Readers',
+        message: 'Open islandreadersapp.com in Safari first.',
+        steps: [
+          'Open Safari yourself.',
+          'Type islandreadersapp.com into the address bar and go to the site.',
+          'Tap Settings, then Install app.'
+        ]
+      };
+    }
+    if (ios && /CriOS/.test(ua)) {
+      return {
+        title: 'Install Island Readers',
+        steps: [
+          'Tap the Share icon in the address bar.',
+          'Scroll down and tap Add to Home Screen.',
+          'Tap Add.'
+        ]
+      };
+    }
+    if (ios && !iosBrowser) {
+      return {
+        title: 'Install Island Readers',
+        steps: [
+          ['Tap the ••• button at the bottom right next to the address bar, then tap Share.',
+           'Older iOS: skip that and tap the Share button in the bottom bar instead.'],
+          'Scroll down and tap Add to Home Screen.',
+          'Tap Add.'
+        ]
+      };
+    }
+    if (/Android/i.test(ua)) {
+      return {
+        title: 'Install Island Readers',
+        steps: [
+          'In Chrome, tap the three-dot menu (⋮) at the top right.',
+          'Tap Add to Home screen or Install app.',
+          'Follow the steps on the screen.'
+        ],
+        note: 'Using another browser? Open this site in Chrome first.'
+      };
+    }
+    if (ios) {
+      return {
+        title: 'Install Island Readers',
+        message: 'Open islandreadersapp.com in Safari first.',
+        steps: [
+          'Open Safari and go to islandreadersapp.com.',
+          'Tap Settings, then Install app.'
+        ]
+      };
+    }
+    return {
+      title: 'Install Island Readers',
+      steps: [
+        'In Chrome or Edge, click the install icon at the right end of the address bar, or open the browser menu and choose Install Island Readers.'
+      ],
+      note: 'Using Safari on a Mac? Open the File menu and choose Add to Dock.'
+    };
+  }
+
+  function element(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function showInstallHelp() {
+    if (help) return;
+    const trigger = document.activeElement;
+    const info = installHelp();
+    const overlay = element('div', 'ir-install-overlay');
+    const panel = element('div', 'ir-install-panel');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'ir-install-title');
+    const title = element('h2', 'ir-install-title', info.title);
+    title.id = 'ir-install-title';
+    panel.append(title);
+    if (info.message) panel.append(element('p', 'ir-install-message', info.message));
+    if (info.steps) {
+      const list = element('ol', 'ir-install-steps');
+      info.steps.forEach((step) => {
+        const li = element('li');
+        if (Array.isArray(step)) {
+          li.append(document.createTextNode(step[0]), element('span', 'ir-install-detail', step[1]));
+        } else {
+          li.textContent = step;
+        }
+        list.append(li);
+      });
+      panel.append(list);
+    }
+    if (info.note) panel.append(element('p', 'ir-install-note', info.note));
+    const close = element('button', 'ir-install-go ir-install-close', 'Close');
+    close.type = 'button';
+    panel.append(close);
+    overlay.append(panel);
+    help = overlay;
+
+    closeHelp = function (restore) {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey, true);
+      help = null;
+      closeHelp = null;
+      if (restore && trigger && trigger.isConnected && trigger.focus) trigger.focus({ preventScroll: true });
+    };
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') closeHelp(true);
+        else close.focus({ preventScroll: true });
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
+    close.addEventListener('click', () => closeHelp(true));
+    overlay.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (e.target === overlay) closeHelp(true);
+    });
+    document.body.append(overlay);
+    close.focus({ preventScroll: true });
+  }
+
   async function promptInstall() {
-    if (standalone()) return;
+    if (standalone()) { showInstallHelp(); return; }
     if (deferredInstall) {
       deferredInstall.prompt();
       try { await deferredInstall.userChoice; } catch (e) { /* ignore */ }
@@ -169,28 +294,15 @@
       refreshSettings();
       return;
     }
-    const msg = (isIOS() && isSafari())
-      ? 'Tap Share, then Add to Home Screen.'
-      : 'Use your browser menu: Install app.';
-    const note = document.createElement('div');
-    note.className = 'toast';
-    note.setAttribute('role', 'status');
-    note.textContent = msg;
-    document.body.append(note);
-    setTimeout(() => note.remove(), 3200);
+    showInstallHelp();
   }
 
   function settingsButton() {
     const b = document.createElement('button');
     b.className = 'gulink ir-install-settings';
     b.type = 'button';
-    if (standalone()) {
-      b.textContent = 'Island Readers is installed on this device';
-      b.disabled = true;
-    } else {
-      b.textContent = 'Install app';
-      b.addEventListener('click', () => { promptInstall(); });
-    }
+    b.textContent = standalone() ? 'Island Readers is installed on this device' : 'Install app';
+    b.addEventListener('click', () => { promptInstall(); });
     return b;
   }
 
@@ -208,11 +320,12 @@
     refreshSettings();
   });
   window.addEventListener('appinstalled', () => {
+    if (closeHelp) closeHelp(false);
     deferredInstall = null;
     hideChip();
     refreshSettings();
   });
-  window.addEventListener('hashchange', () => { setTimeout(paintChip, 0); });
+  window.addEventListener('hashchange', () => { if (closeHelp) closeHelp(false); setTimeout(paintChip, 0); });
   window.addEventListener('resize', () => { requestAnimationFrame(fitHomeCard); });
   document.addEventListener('play', () => paintChip(), true);
   document.addEventListener('pause', () => paintChip(), true);

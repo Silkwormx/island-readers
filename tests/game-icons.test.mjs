@@ -45,7 +45,7 @@ test('every menu game thumbnail is a real screen crop', () => {
 
 test('service worker caches the game screen thumbnails', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20270102wordpics2'/);
+  assert.match(sw, /const CACHE = 'ir-20270102install'/);
   for (const name of THUMBS) {
     assert.ok(sw.includes('./img/game-thumbs/' + name + '.webp'), name);
   }
