@@ -171,6 +171,7 @@
     if (ios && /CriOS/.test(ua)) {
       return {
         title: 'Install Island Readers',
+        iosIcons: true,
         steps: [
           'Tap the Share icon in the address bar.',
           'Scroll down and tap Add to Home Screen.',
@@ -181,6 +182,7 @@
     if (ios && !iosBrowser) {
       return {
         title: 'Install Island Readers',
+        iosIcons: true,
         steps: [
           'Tap the Share button (the square with an arrow pointing up) in the bar at the bottom. If you don\'t see it, tap the bottom of the screen to show the bar. On newer iPhones, it may be inside the ••• button.',
           'Scroll down and tap Add to Home Screen.',
@@ -225,6 +227,24 @@
     return el;
   }
 
+  function iosIcon(addToHome) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'ir-install-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const paths = addToHome
+      ? ['M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5z', 'M12 8v8M8 12h8']
+      : ['M8.5 9H7A3.5 3.5 0 0 0 3.5 12.5v5A3.5 3.5 0 0 0 7 21h10a3.5 3.5 0 0 0 3.5-3.5v-5A3.5 3.5 0 0 0 17 9h-1.5', 'M12 15V3M7.5 7.5 12 3l4.5 4.5'];
+    paths.forEach((d) => {
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      svg.append(path);
+    });
+    return svg;
+  }
+
   function showInstallHelp() {
     if (help) return;
     const trigger = document.activeElement;
@@ -240,9 +260,23 @@
     if (info.message) panel.append(element('p', 'ir-install-message', info.message));
     if (info.steps) {
       const list = element('ol', 'ir-install-steps');
-      info.steps.forEach((step) => {
+      info.steps.forEach((step, index) => {
         const li = element('li');
         li.textContent = step;
+        if (info.iosIcons && index < 2) {
+          const label = index === 1 ? 'Add to Home Screen' : (step.includes('Share button') ? 'Share button' : 'Share icon');
+          const end = step.indexOf(label) + label.length;
+          const start = step.lastIndexOf(' ', end - 1) + 1;
+          const group = element('span', 'ir-install-icon-label');
+          group.append(document.createTextNode(step.slice(start, end)), iosIcon(index === 1));
+          let rest = end;
+          if (step.slice(rest) === '.') {
+            group.append(document.createTextNode('.'));
+            rest++;
+          }
+          li.textContent = '';
+          li.append(document.createTextNode(step.slice(0, start)), group, document.createTextNode(step.slice(rest)));
+        }
         list.append(li);
       });
       panel.append(list);

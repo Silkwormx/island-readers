@@ -117,6 +117,29 @@ def main():
                 assert part in text, (name, part, text)
             if home_text is not None:
                 assert home_text == text, (name, home_text, text)
+            icons = page.locator('.ir-install-steps svg')
+            if name in ('iphone-390x844', 'chrome-ios', 'ipad'):
+                assert icons.count() == 2, name
+                details = icons.evaluate_all("""els => els.map(e => {
+                  const r = e.getBoundingClientRect();
+                  const li = e.closest('li');
+                  const l = li.getBoundingClientRect();
+                  return {hidden:e.getAttribute('aria-hidden'),
+                    ratio:r.height/parseFloat(getComputedStyle(li).fontSize),
+                    color:getComputedStyle(e).stroke, textColor:getComputedStyle(li).color,
+                    inside:r.left >= l.left && r.right <= l.right && r.top >= l.top && r.bottom <= l.bottom,
+                    preceding:e.previousSibling.textContent};
+                })""")
+                for d in details:
+                    assert d['hidden'] == 'true' and d['inside'], (name, d)
+                    assert 1 <= d['ratio'] <= 1.5, (name, d)
+                    assert d['color'] == d['textColor'], (name, d)
+                assert details[0]['preceding'] in ('button', 'icon'), (name, details)
+                assert details[1]['preceding'] == 'Screen', (name, details)
+                if name == 'chrome-ios':
+                    assert page.locator('.ir-install-steps li').first.text_content() == 'Tap the Share icon in the address bar.'
+            else:
+                assert icons.count() == 0, name
             if SHOTS and name in ('iphone-390x844','desktop-1366x768','android-390x844','smartboard-1920x1080'):
                 Path(SHOTS).mkdir(parents=True, exist_ok=True)
                 page.wait_for_timeout(1000)

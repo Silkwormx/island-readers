@@ -58,3 +58,9 @@
   width:100%;min-height:44px;font-size:1.05rem;font-weight:700;
 }
 .ir-install-panel .ir-install-close:focus-visible{outline:3px solid #2B2540;outline-offset:2px}
+.ir-install-icon-label{white-space:nowrap}
+.ir-install-icon{
+  display:inline-block;width:1.25em;height:1.25em;margin-left:.18em;
+  vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;color:inherit;
+}
