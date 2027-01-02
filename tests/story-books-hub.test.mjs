@@ -10,8 +10,8 @@ const screens = read('js/screens.js');
 const story = read('js/storyread.js');
 const css = read('hometiles.css');
 
-test('cache is ir-20270101release and story clips skip trail gap seeking', () => {
-  assert.match(sw, /const CACHE = 'ir-20270101release'/);
+test('cache is ir-20270102wordpics and story clips skip trail gap seeking', () => {
+  assert.match(sw, /const CACHE = 'ir-20270102wordpics'/);
   assert.match(core, /_s_\\d/);
   assert.match(core, /canSeekTo/);
   assert.match(story, /IR\.storyLessonMark/);

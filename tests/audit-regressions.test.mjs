@@ -62,5 +62,5 @@ test('isolated letter sounds stay on the recorded phoneme clips', () => {
   }
   const voice = read('js/foundation/voice.js');
   assert.match(voice, /audio\/phonemes\//);
-  assert.match(read('sw.js'), /const CACHE = 'ir-20270101release'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20270102wordpics'/);
 });
