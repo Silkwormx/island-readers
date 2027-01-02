@@ -55,7 +55,7 @@ test('My Progress popup keeps the painted trail map and adds two print buttons',
   assert.match(styles, /\.modal\.trailpop \.trailprint/);
   assert.match(html, /js\/stickerchart\.js/);
   assert.match(sw, /"\.\/js\/stickerchart\.js"/);
-  assert.match(sw, /const CACHE = 'ir-20270101release'/);
+  assert.match(sw, /const CACHE = 'ir-20270102wordpics2'/);
   assert.match(sw, /"\.\/img\/print\/chest.webp"/);
   assert.match(chart, /heading: 'Level ' \+ level.level/);
   assert.match(chart, /from: 1, to: 5/);
