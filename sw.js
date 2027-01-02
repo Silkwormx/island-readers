@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20270101release';
+const CACHE = 'ir-20270102u01mast';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -722,6 +722,8 @@ const ASSETS = [
   "./audio/w_made.mp3",
   "./audio/w_man.mp3",
   "./audio/w_map.mp3",
+  "./audio/w_mast.mp3",
+  "./audio/w_masts.mp3",
   "./audio/w_mat.mp3",
   "./audio/w_may.mp3",
   "./audio/w_me.mp3",
@@ -6702,6 +6704,8 @@ const ASSETS = [
   "./audio/fw_mango.mp3",
   "./audio/fw_map.mp3",
   "./audio/fw_maps.mp3",
+  "./audio/fw_mast.mp3",
+  "./audio/fw_masts.mp3",
   "./audio/fw_mat.mp3",
   "./audio/fw_mats.mp3",
   "./audio/fw_me.mp3",
@@ -8276,6 +8280,7 @@ const ASSETS = [
   "./audio/w_peck.mp3",
   "./audio/w_pellet.mp3",
   "./audio/w_perch.mp3",
+  "./audio/w_perk.mp3",
   "./audio/w_picnic.mp3",
   "./audio/w_pigpen.mp3",
   "./audio/w_pilot.mp3",
@@ -11167,7 +11172,18 @@ const ASSETS = [
   "./u1012.css",
   "./audio/gt_a_blank_at_tam.mp3",
   "./audio/gt_a_mat_at_tam.mp3",
+  "./audio/gt_a_blank.mp3",
+  "./audio/gt_a_mast.mp3",
+  "./audio/gt_a_mat.mp3",
   "./audio/gt_add_s.mp3",
+  "./audio/gt_at_a_blank.mp3",
+  "./audio/gt_at_a_mat.mp3",
+  "./audio/gt_mast.mp3",
+  "./audio/gt_masts.mp3",
+  "./audio/gt_tam_sat_at_a_mast.mp3",
+  "./audio/fs_a_mast.mp3",
+  "./audio/fs_sam_sat_at_a_mast.mp3",
+  "./audio/fs_tam_sat_at_a_mast.mp3",
   "./audio/gt_alligator.mp3",
   "./audio/gt_am.mp3",
   "./audio/gt_ant.mp3",

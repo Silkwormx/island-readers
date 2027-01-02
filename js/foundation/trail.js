@@ -201,7 +201,7 @@
       speak(item, first) { return first ? k.sayText('Change one letter.').then(() => k.sayText(item.line)) : k.sayText(item.line); },
       render(item, status, hit, first) {
         return h('div', { class: 'u11t-card ft-chaincard' },
-          k.pic(item.from, 'u11t-pic ft-chainpic'),
+          k.picSrc(item.from) ? k.pic(item.from, 'u11t-pic ft-chainpic') : null,
           h('div', { class: 'gt-chainfrom ft-chainfrom' },
             h('span', { class: 'gt-chainwas' }, k.wordNode(item.from, L)), h('span', { class: 'gt-arrow', 'aria-hidden': 'true' }, '\u2192'), h('span', { class: 'gt-chainq' }, '?')),
           h('div', { class: 'u11t-ask' }, k.speakerBtn(() => k.sayText(item.line), 'Hear it again'), h('p', { class: 'u11t-prompt' }, (first ? 'Change one letter. ' : '') + item.line)),

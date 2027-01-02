@@ -55,7 +55,7 @@ function lessonSlice(file, key) {
 }
 
 test('cache bumped and Units 17-22 plus Foundations Stop 1 use synced teaching', () => {
-  assert.match(read('sw.js'), /const CACHE = 'ir-20270101release'/);
+  assert.match(read('sw.js'), /const CACHE = 'ir-20270102u01mast'/);
   const data = read('js/data_stop1_u17_22.js');
   for (const L of LESSONS) {
     const slice = lessonSlice('js/data_stop1_u17_22.js', L.key);
