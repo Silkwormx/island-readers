@@ -51,7 +51,6 @@
 .ir-install-steps{margin:0 0 1rem;padding-left:1.5rem;list-style:decimal}
 .ir-install-steps li{margin:0 0 .65rem;padding-left:.2rem}
 .ir-install-steps li:last-child{margin-bottom:0}
-.ir-install-detail{display:block;margin-top:.2rem;color:#5b5473;font-size:.98rem}
 .ir-install-message{margin:0 0 1rem}
 .ir-install-note{margin:0 0 1rem;color:#5b5473;font-size:.98rem}
 .ir-install-panel .ir-install-close{

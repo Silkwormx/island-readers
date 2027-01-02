@@ -60,7 +60,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
     cases = [
-        ('iphone-390x844', IPHONE, 390, 844, ['••• button at the bottom right', 'Older iOS', 'Share button in the bottom bar', 'Add to Home Screen'], None),
+        ('iphone-390x844', IPHONE, 390, 844, ["Tap the Share button (the square with an arrow pointing up) in the bar at the bottom. If you don't see it, tap the bottom of the screen to show the bar. On newer iPhones, it may be inside the ••• button.", 'Scroll down and tap Add to Home Screen.', 'Tap Add.'], None),
         ('desktop-1366x768', None, 1366, 768, ['Chrome or Edge', 'install icon'], None),
         ('android-390x844', ANDROID, 390, 844, ['three-dot menu (⋮)', 'Add to Home screen or Install app'], None),
         ('chrome-ios', CHROME_IOS, 390, 844, ['Share icon in the address bar', 'Add to Home Screen'], None),

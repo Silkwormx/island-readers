@@ -182,8 +182,7 @@
       return {
         title: 'Install Island Readers',
         steps: [
-          ['Tap the ••• button at the bottom right next to the address bar, then tap Share.',
-           'Older iOS: skip that and tap the Share button in the bottom bar instead.'],
+          'Tap the Share button (the square with an arrow pointing up) in the bar at the bottom. If you don\'t see it, tap the bottom of the screen to show the bar. On newer iPhones, it may be inside the ••• button.',
           'Scroll down and tap Add to Home Screen.',
           'Tap Add.'
         ]
@@ -243,11 +242,7 @@
       const list = element('ol', 'ir-install-steps');
       info.steps.forEach((step) => {
         const li = element('li');
-        if (Array.isArray(step)) {
-          li.append(document.createTextNode(step[0]), element('span', 'ir-install-detail', step[1]));
-        } else {
-          li.textContent = step;
-        }
+        li.textContent = step;
         list.append(li);
       });
       panel.append(list);
