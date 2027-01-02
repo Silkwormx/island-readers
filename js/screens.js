@@ -413,6 +413,32 @@
     }
     panel.append(list);
   }
+  function classUnitRow() {
+    const sel = h('select', { class: 'tm-class-select', 'aria-label': 'Class current unit' });
+    const chosen = classUnit.get();
+    const current = trailPlace().here;
+    const name = (n) => n === 0 ? 'Foundations' : 'Unit ' + n + ': ' + HOME_UNIT_NAMES[n];
+    sel.append(h('option', { value: 'auto' }, chosen === null ? 'Automatic (now ' + (current === 0 ? 'Foundations' : 'Unit ' + current) + ')' : 'Automatic (follow saved progress)'));
+    for (let n = 0; n <= 22; n++) sel.append(h('option', { value: String(n) }, name(n)));
+    sel.value = chosen === null ? 'auto' : String(chosen);
+    sel.addEventListener('change', () => {
+      if (!classUnit.set(sel.value === 'auto' ? null : sel.value)) {
+        toast('This setting could not be saved on this device.');
+        return;
+      }
+      const here = trailPlace().here;
+      rememberHomeUnit(here);
+      lastRouted = '';
+      route();
+      toast('You are here: ' + (here === 0 ? 'Foundations' : 'Unit ' + here) + '. Your gems and stickers are kept.');
+      const settings = document.querySelector('.homedrop-settings');
+      if (settings) settings.focus({ preventScroll: true });
+    });
+    return h('div', { class: 'tm-class-unit' },
+      h('label', null, h('b', null, 'Class current unit'), sel),
+      h('small', null, 'Sets "You are here" on Home and "Sounds up to" on the Sound Board. Changing it keeps gems, stickers and lesson progress.'));
+  }
+
   function settingsDropPanel(panel) {
     const kidsBtn = h('button', { class: 'gulink', type: 'button' }, 'Student progress report');
     kidsBtn.addEventListener('click', () => openKidReport());
@@ -429,6 +455,7 @@
     if (chestChecks) chestChecks.className = 'guchests';
     panel.append(dropHead(panel, 'Settings'),
       IR.teacherMode ? IR.teacherMode.settingsRow() : null,
+      IR.teacherMode ? classUnitRow() : null,
       h('div', { class: 'gulinks homedrop-links' }, kidsBtn, growthBtn, inst, privacyBtn),
       IR.readAloud ? h('div', { class: 'gulinks homedrop-links ra-settingrow' }, IR.readAloud.settingsToggle()) : null,
       chestChecks ? h('details', { class: 'rdcheck gucheck' }, h('summary', null, 'Treasure chest word checks (optional)'), h('p', { class: 'small' }, 'Tick the words your child reads aloud in each treasure chest.'), chestChecks) : null,
@@ -3213,11 +3240,51 @@
     ['oo \u00b7 ew \u00b7 ui \u00b7 ue', 4], ['au \u00b7 aw \u00b7 augh \u00b7 ea', 2], ['oi \u00b7 oy \u00b7 ou \u00b7 ow', 3], ['ei \u00b7 eigh \u00b7 ew \u00b7 ough', 3],
     ['soft c \u00b7 soft g', 2], ['kn \u00b7 wr \u00b7 mb \u00b7 gn \u00b7 gh', 2], ['-er \u00b7 -est \u00b7 -ly \u00b7 -ful', 2], ['double \u00b7 drop e \u00b7 y to i', 3],
     ['un- \u00b7 pre- \u00b7 re- \u00b7 dis-', 2], ['-tion \u00b7 -ture \u00b7 -ment', 3]];
+  /* One teacher setting for Home, My Progress and the Sound Board.
+     Reuses the Sound Board's saved unit. "All sounds" only changes the Sound Board view. */
+  const CLASS_UNIT_KEY = 'ir_soundboard_upto';
+  const CLASS_UNIT_ALL_KEY = 'ir_class_unit_all_sounds';
+  function parseClassUnit(v) {
+    if (v == null || !/^\d+$/.test(String(v))) return null;
+    const n = Number(v);
+    return n >= 0 && n <= 22 ? n : null;
+  }
+  const classUnit = {
+    get() {
+      try {
+        const v = localStorage.getItem(CLASS_UNIT_KEY);
+        return parseClassUnit(v === 'all' ? localStorage.getItem(CLASS_UNIT_ALL_KEY) : v);
+      } catch (e) { return null; }
+    },
+    boardAll() {
+      try { return localStorage.getItem(CLASS_UNIT_KEY) === 'all'; } catch (e) { return false; }
+    },
+    set(v) {
+      try {
+        const previous = classUnit.get();
+        if (v === 'all') {
+          if (previous !== null) localStorage.setItem(CLASS_UNIT_ALL_KEY, String(previous));
+          else localStorage.removeItem(CLASS_UNIT_ALL_KEY);
+          localStorage.setItem(CLASS_UNIT_KEY, 'all');
+        } else {
+          const n = parseClassUnit(v);
+          if (n !== null) localStorage.setItem(CLASS_UNIT_KEY, String(n));
+          else localStorage.removeItem(CLASS_UNIT_KEY);
+          localStorage.removeItem(CLASS_UNIT_ALL_KEY);
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+  };
+  IR.classUnit = classUnit;
+
   /* Shared by the Home sky map, the trail map labels, and unitStatus.
      Finished comes from each unit's own lessons. Here is the first unfinished unit
      at or after the placement start, or the unit of the most recently played lesson
-     when that unit is later. Foundations stays unit 0. */
+     when that unit is later. Foundations stays unit 0.
+      A unit chosen by the teacher takes priority over this automatic position. */
   function trailPlace() {
+    const chosen = classUnit.get();
     const finished = {};
     const gt = IR.gemTrail;
     const lessonsOf = (u) => (gt && gt.lessonsIn ? gt.lessonsIn(u) : []) || [];
@@ -3238,7 +3305,7 @@
     const start = IR.placement && IR.placement.savedStart ? IR.placement.savedStart() : null;
     let startUnit = 1;
     if (start && start.team && !(recent && recent.unit > 0)) {
-      return { finished: finished, here: 0 };
+      return { finished: finished, here: chosen !== null ? chosen : 0 };
     }
     if (start && start.unit) startUnit = start.unit;
     let here = startUnit;
@@ -3250,7 +3317,7 @@
     if (!found) here = 22;
     if (recent && recent.unit > here) here = recent.unit;
     if (here < 1 && !(start && start.team)) here = 1;
-    return { finished: finished, here: here };
+    return { finished: finished, here: chosen !== null ? chosen : here };
   }
   function unitStatus(n, place) {
     if (place.finished[n]) return 'Done';
