@@ -4903,7 +4903,7 @@
         badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L, { sentence: phrase })));
       const pic = phrase ? '' : picSrc(w);
       const card = h('div', { class: 'gt-readcard' + (phrase ? ' is-phrase' : ''), 'data-word': w },
-        phrase ? null : h('span', { class: 'gt-readword' }, wordNode(w, L)),
+        h('span', { class: 'gt-readword' }, wordNode(w, L, phrase ? { sentence: true } : undefined)),
         pic ? h('img', { class: 'gt-readpic', src: pic, alt: '' }) : null);
       if (micOn && !/\s/.test(w)) {
         const mic = h('button', { class: 'ra-mic gt-readmic', type: 'button', 'aria-label': 'Tap the mic and read ' + w },
