@@ -1,7 +1,7 @@
 /* Island Readers sample service worker.
    Code (HTML/JS/CSS/data) is network-first so a new version always wins; the cache is only an offline fallback.
    Media (images/audio/video) is cache-first. Install never fails because of one file. */
-const CACHE = 'ir-20270102wordpics';
+const CACHE = 'ir-20270102wordpics2';
 const ASSETS = [
   "./img/trail/u192-sunset.webp",
   "./img/trail/u192-sunset-phone.webp",
@@ -4693,6 +4693,23 @@ const ASSETS = [
   "./img/tidepics/down.webp",
   "./img/tidepics/farm.webp",
   "./img/tidepics/fear.webp",
+  "./img/tidepics/near.webp",
+  "./img/tidepics/park.webp",
+  "./img/tidepics/race.webp",
+  "./img/tidepics/road.webp",
+  "./img/tidepics/row.webp",
+  "./img/tidepics/scab.webp",
+  "./img/tidepics/scare.webp",
+  "./img/tidepics/sister.webp",
+  "./img/tidepics/sit.webp",
+  "./img/tidepics/spread.webp",
+  "./img/tidepics/stood.webp",
+  "./img/tidepics/tank.webp",
+  "./img/tidepics/tap.webp",
+  "./img/tidepics/thin.webp",
+  "./img/tidepics/turn.webp",
+  "./img/tidepics/wait.webp",
+  "./img/tidepics/wink.webp",
   "./img/tidepics/bang.webp",
   "./img/tidepics/bank.webp",
   "./img/tidepics/fetch.webp",

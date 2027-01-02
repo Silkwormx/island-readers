@@ -43,6 +43,24 @@
     slow: 'img/u19pics/slowly.webp',
     trail: 'img/u6pics/path.webp',
     waved: 'img/u20pics/waving.webp',
+    near: 'img/tidepics/near.webp',
+    park: 'img/tidepics/park.webp',
+    race: 'img/tidepics/race.webp',
+    road: 'img/tidepics/road.webp',
+    row: 'img/tidepics/row.webp',
+    scab: 'img/tidepics/scab.webp',
+    scare: 'img/tidepics/scare.webp',
+    sister: 'img/tidepics/sister.webp',
+    sit: 'img/tidepics/sit.webp',
+    spread: 'img/tidepics/spread.webp',
+    stood: 'img/tidepics/stood.webp',
+    summer: 'img/f0allit/bears-beach-balls.webp',
+    tank: 'img/tidepics/tank.webp',
+    tap: 'img/tidepics/tap.webp',
+    thin: 'img/tidepics/thin.webp',
+    turn: 'img/tidepics/turn.webp',
+    wait: 'img/tidepics/wait.webp',
+    wink: 'img/tidepics/wink.webp',
     action: 'img/stop1/action.webp',
     blew: 'img/stop1/blew.webp',
     blot: 'img/u2pics/blot.webp',
@@ -83,5 +101,5 @@
     wild: 'img/stop1/wild.webp'
   };
   /* Function words and abstract words with no clear picture. The Tide Pool box stays the same size. */
-  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done', 'near', 'park', 'race', 'road', 'row', 'scab', 'scare', 'sister', 'sit', 'spread', 'stood', 'summer', 'tank', 'tap', 'thin', 'turn', 'wait', 'wink'];
+  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done'];
 })();
