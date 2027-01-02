@@ -22,9 +22,9 @@ function gitShow(path) {
   throw new Error('could not read ' + path + ' from main');
 }
 
-test('service worker cache is ir-20270102wordpics2 and sw logic stays network-first for code', () => {
+test('service worker cache is ir-20270102install and sw logic stays network-first for code', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20270102wordpics2';/);
+  assert.match(sw, /const CACHE = 'ir-20270102install';/);
   assert.match(sw, /Code \(HTML\/JS\/CSS\/data\) is network-first/);
   assert.match(sw, /Media \(images\/audio\/video\) is cache-first/);
   assert.ok(sw.includes('./privacy.html'));
@@ -100,7 +100,7 @@ test('install prompt is limited to Home and menu screens and hidden when standal
   assert.ok(src.includes('beforeinstallprompt'));
   assert.ok(src.includes('display-mode: standalone'));
   assert.ok(src.includes('navigator.standalone'));
-  assert.ok(src.includes('Tap Share, then Add to Home Screen'));
+  assert.ok(src.includes('Add to Home Screen'));
   assert.ok(src.includes("hsh.indexOf('#/about')"));
   const menuFn = src.slice(src.indexOf('function isMenuHash'), src.indexOf('function audioBusy'));
   assert.equal(menuFn.includes('#/u1'), false);
@@ -129,6 +129,17 @@ test('install prompt is limited to Home and menu screens and hidden when standal
   assert.equal(isMenuHash('#/u1/u11/story'), false);
   assert.equal(isMenuHash('#/practice/build'), false);
   assert.equal(isMenuHash('#/chest1'), false);
+});
+
+test('Install app shows an accessible fallback panel when no browser prompt exists', () => {
+  const run = spawnSync('python3', ['tests/install-fallback.py'], {
+    cwd: new URL('.', root),
+    encoding: 'utf8',
+    timeout: 120000
+  });
+  if (run.status !== 0) throw new Error((run.stdout || '') + (run.stderr || '') + (run.error || ''));
+  assert.match(run.stdout, /PASS iphone-390x844/);
+  assert.match(run.stdout, /install fallback checks passed; no console errors/);
 });
 
 test('privacy page is a public file linked from About and Settings', () => {
