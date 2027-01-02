@@ -55,5 +55,5 @@
     wild: 'img/stop1/wild.webp'
   };
   /* Function words and abstract words with no clear picture. The Tide Pool box stays the same size. */
-  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done', 'bang', 'bank', 'fetch', 'funnier', 'fuzz', 'game', 'good', 'hear', 'helped', 'honk', 'hung', 'hurt', 'junk', 'kick', 'kiss', 'lawn', 'ledge', 'long', 'loud', 'miss', 'near', 'park', 'race', 'rang', 'rested', 'road', 'room', 'row', 'scab', 'scare', 'shout', 'sight', 'sister', 'sit', 'slow', 'spread', 'stood', 'summer', 'tank', 'tap', 'thin', 'trail', 'turn', 'wait', 'waved', 'wink'];
+  window.IR_TIDE_NOPIC = ['how', 'when', 'more', 'much', 'done', 'bang', 'bank', 'fetch', 'funnier', 'fuzz', 'game', 'good', 'hear', 'helped', 'honk', 'hung', 'hurt', 'junk', 'kick', 'kiss', 'lawn', 'ledge', 'long', 'loud', 'mast', 'masts', 'miss', 'near', 'park', 'race', 'rang', 'rested', 'road', 'room', 'row', 'scab', 'scare', 'shout', 'sight', 'sister', 'sit', 'slow', 'spread', 'stood', 'summer', 'tank', 'tap', 'thin', 'trail', 'turn', 'wait', 'waved', 'wink'];
 })();
