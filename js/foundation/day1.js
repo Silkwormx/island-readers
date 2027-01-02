@@ -682,6 +682,7 @@
           h('img', { src: word.src, alt: '' })) : h('p', { class: 'llword' }, word.text),
         h('div', { class: 'll1friends' }, ...choices.map((choice, n) => {
           const b = big(choice.text, (e) => { if (choice.good) ok(); else again(e.currentTarget); }, n + 1);
+          if (/\s/.test(choice.text)) b.classList.add('is-phrase');
           b.setAttribute('data-yes', choice.good ? '1' : '0');
           return b;
         })));

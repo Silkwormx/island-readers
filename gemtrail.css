@@ -348,6 +348,9 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-endcard .gt-bell{background:rgba(255,253,246,.96)}
 .gt-bell img{width:clamp(3.6rem,13vh,6.4rem)!important}
 .gt-bell .u11t-bellword{font-size:clamp(1.5rem,4vh,2.3rem)}
+.gt-bell.is-phrase{max-width:11rem}
+.gt-bell.is-phrase .u11t-bellword{font-size:clamp(.85rem,2.4vh,1.15rem);line-height:1.15;white-space:normal;text-align:center}
+.gt-readcard.is-phrase{max-width:11rem}
 @media (min-width:900px){
   .gt-celebrate{background-image:var(--gtWide)!important}
   .gt-endcard{background-image:var(--gtWide)!important}

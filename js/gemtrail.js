@@ -4035,7 +4035,7 @@
     },
     pics(ctx) {
       const L = ctx.L;
-      const pool = (L.choiceWords && L.choiceWords.length) ? L.choiceWords : null;
+      const pool = (L.choiceWords && L.choiceWords.length) ? L.choiceWords : (L.picsList && L.picsList.length ? L.picsList : null);
       const words = dealFrom(L, (L.picsList || Object.keys(L.pics || {})).filter((w) => focusSpan(w, L)), L.picsN || 6, false);
       const items = words.map((w) => ({ answer: w, choices: shuffle([w].concat(others(L, w, 2, pool))) }));
       let shown = 0;
@@ -4898,11 +4898,12 @@
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     const micOn = !!(IR.readAloud && IR.readAloud.enabled() && IR.readAloud.supported && IR.readAloud.supported());
     words.forEach((w, n) => {
-      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
-        badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L, { sentence: /\s/.test(w) })));
-      const pic = /\s/.test(w) ? '' : picSrc(w);
-      const card = h('div', { class: 'gt-readcard', 'data-word': w },
-        h('span', { class: 'gt-readword' }, wordNode(w, L)),
+      const phrase = /\s/.test(w);
+      const b = h('button', { class: 'u11t-bell gt-bell' + (phrase ? ' is-phrase' : ''), type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
+        badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L, { sentence: phrase })));
+      const pic = phrase ? '' : picSrc(w);
+      const card = h('div', { class: 'gt-readcard' + (phrase ? ' is-phrase' : ''), 'data-word': w },
+        phrase ? null : h('span', { class: 'gt-readword' }, wordNode(w, L)),
         pic ? h('img', { class: 'gt-readpic', src: pic, alt: '' }) : null);
       if (micOn && !/\s/.test(w)) {
         const mic = h('button', { class: 'ra-mic gt-readmic', type: 'button', 'aria-label': 'Tap the mic and read ' + w },

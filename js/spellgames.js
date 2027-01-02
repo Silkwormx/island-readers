@@ -78,7 +78,7 @@
 
   function buildList(L) {
     const all = L.build || [];
-    const n = Math.min(L.buildN || 6, 6);
+    const n = L.key === 'u01' ? Math.min(L.buildN || 6, (L.build || []).length || 6) : Math.min(L.buildN || 6, 6);
     if (IR.gemTrail && IR.gemTrail.dealFrom) {
       const words = IR.gemTrail.dealFrom(L, all.map((b) => b.word), n, false);
       return words.map((w) => all.filter((b) => String(b.word).toLowerCase() === String(w).toLowerCase())[0]).filter(Boolean);
