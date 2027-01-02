@@ -22,9 +22,9 @@ function gitShow(path) {
   throw new Error('could not read ' + path + ' from main');
 }
 
-test('service worker cache is ir-20270102u01mast and sw logic stays network-first for code', () => {
+test('service worker cache is ir-20270102u01mast2 and sw logic stays network-first for code', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = 'ir-20270102u01mast';/);
+  assert.match(sw, /const CACHE = 'ir-20270102u01mast2';/);
   assert.match(sw, /Code \(HTML\/JS\/CSS\/data\) is network-first/);
   assert.match(sw, /Media \(images\/audio\/video\) is cache-first/);
   assert.ok(sw.includes('./privacy.html'));
