@@ -963,6 +963,15 @@
         { text: 'sat', src: 'foundation/img/scenes/sat.jpg', parts: IRPhonemes.of('sat'), decoy: art.m },
         { text: 'mats', src: 'foundation/img/scenes/mats.jpg', parts: IRPhonemes.of('mats'), decoy: art.t }
       ],
+      phrases: [
+        { text: 'a mat', src: 'foundation/img/story/single-mat.jpg' },
+        { text: 'a mast', src: '' },
+        { text: 'Sam sat.', src: 'foundation/img/scenes/sat.jpg' },
+        { text: 'Tam sat.', src: 'img/f0pics/tam.webp' },
+        { text: 'at a mat', src: 'foundation/img/scenes/mat.jpg' },
+        { text: 'Sam sat at a mast.', src: 'img/f0pics/sam.webp' },
+        { text: 'Tam sat at a mast.', src: 'img/f0pics/tam.webp' }
+      ],
       onDone(id) {
         IR.recordActivity('ll_g1_d1_' + id, 3);
         IR.touchStreak();

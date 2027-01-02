@@ -34,6 +34,7 @@
     ledge: 'img/tidepics/ledge.webp',
     long: 'img/u19pics/longer.webp',
     loud: 'img/tidepics/loud.webp',
+    mast: 'img/tidepics/mast.webp',
     miss: 'img/tidepics/miss.webp',
     rang: 'img/act/ringing.webp',
     rested: 'img/u20pics/napping.webp',

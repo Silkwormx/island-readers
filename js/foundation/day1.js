@@ -243,6 +243,14 @@
     return el;
   }
   function hearWord(word) {
+    const text = String(word || '').trim();
+    if (/\s/.test(text)) {
+      if (IR.voice && IR.voice.lineSrc && IR.voice.lineSrc(text)) return IR.voice.line(text);
+      const key = text.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const clip = (window.IR_GT_LINES && IR_GT_LINES[key]) || '';
+      if (clip) return Snd.play(clip);
+      if (IR.playStory) return IR.playStory(text);
+    }
     if (IR.playWord) return IR.playWord(word);
     return say(word);
   }
@@ -664,15 +672,17 @@
 
   function match(ctx) {
     ctx.setInstr('Tap the word for the picture.');
-    rounds(ctx, PACK.words, (word, ok, again, i) => {
+    const pool = (PACK.words || []).concat(PACK.phrases || []);
+    rounds(ctx, pool, (word, ok, again, i) => {
       ctx._coachReplay = () => hearWord(word.text);
-      const others = PACK.words.filter((item) => item.text !== word.text).slice(0, i < 6 ? 1 : 2);
+      const others = pool.filter((item) => item.text !== word.text).slice(0, i < 6 ? 1 : 2);
       const choices = shuffle([{ text: word.text, good: true }].concat(others.map((item) => ({ text: item.text, good: false }))));
       ctx.stage.append(
-        h('figure', { class: 'fs-scene ll1pic' },
-          h('img', { src: word.src, alt: '' })),
+        word.src ? h('figure', { class: 'fs-scene ll1pic' },
+          h('img', { src: word.src, alt: '' })) : h('p', { class: 'llword' }, word.text),
         h('div', { class: 'll1friends' }, ...choices.map((choice, n) => {
           const b = big(choice.text, (e) => { if (choice.good) ok(); else again(e.currentTarget); }, n + 1);
+          if (/\s/.test(choice.text)) b.classList.add('is-phrase');
           b.setAttribute('data-yes', choice.good ? '1' : '0');
           return b;
         })));

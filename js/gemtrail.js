@@ -2167,12 +2167,12 @@
   const FILL_SKIP = ['the','a','an','and','or','to','of','is','was','are','am','i','me','my','we','he','she','it','in','on','at','for','with','from','into','that','this','then','them','they','you','your','but','not','as','if','so','do','did','does','be','been','have','has','had','will','can','could','would','should','up','out','off','all','just','how','who','what','when','where','why','yes','no','ok'];
   const FILL_VERBS = { tap:1, taps:1, tapped:1, tapping:1, sit:1, sits:1, sat:1, sitting:1, pat:1, pats:1, mop:1, mops:1, hug:1, hugs:1, fan:1, fans:1, sip:1, sips:1, run:1, runs:1, ran:1, hop:1, hops:1, jump:1, jumps:1, swim:1, swims:1, swam:1, nap:1, naps:1, napping:1, get:1, gets:1, got:1, put:1, puts:1, set:1, sets:1, let:1, mix:1, mixes:1, jog:1, jogs:1, zip:1, zips:1, zap:1, zigzag:1, zigzags:1, lift:1, lifts:1, land:1, lands:1, hug:1, rub:1, rubs:1, tug:1, tugs:1, dig:1, digs:1, digging:1, clap:1, claps:1, clapping:1, slip:1, slips:1, flip:1, grip:1, grab:1, drip:1, drop:1, drops:1, stop:1, spin:1, snap:1, snip:1, skip:1, sniff:1, plug:1, swim:1, wish:1, chop:1, chat:1, shut:1, pick:1, kick:1, pack:1, went:1, camp:1, jump:1, melt:1, felt:1, shop:1, mash:1, chip:1, whip:1, grab:1, grin:1, trim:1, trip:1, crop:1, prop:1, weigh:1, neigh:1, blew:1, drew:1, flew:1, chew:1, threw:1, thought:1, bought:1, cough:1, wrap:1, write:1, knock:1, know:1, knew:1, climb:1, gnaw:1, built:1, hop:1, hopping:1, running:1, clapped:1, stopped:1, bake:1, baking:1, smile:1, smiling:1, ride:1, riding:1, wave:1, waving:1, skate:1, skating:1, dive:1, diving:1, slide:1, sliding:1, hike:1, hiking:1, hope:1, hoping:1, cried:1, carried:1, unzip:1, unzipped:1, unlock:1, unwrap:1, unwrapped:1, disappear:1, disappeared:1, rebuild:1, refill:1, refilled:1, repaint:1, repainted:1, rewrite:1, retie:1, reheat:1, preheat:1, preview:1, found:1, hung:1, came:1, gave:1, kept:1, held:1, left:1, saw:1, tied:1, wrecked:1, hid:1, hid:1, spun:1, danced:1, dance:1, point:1, shout:1, howl:1, join:1, spoil:1, boil:1 };
   const FILL_INTRANS = { sit:1, sits:1, sat:1, nap:1, naps:1, run:1, runs:1, ran:1, hop:1, hops:1, jump:1, jumps:1, swim:1, swims:1, swam:1, jog:1, jogs:1, grin:1, smiled:1, smiling:1, smile:1, wave:1, waving:1, flew:1, fly:1, came:1, went:1, sitting:1, hopping:1, running:1, napping:1, sliding:1, skating:1, hiking:1, diving:1, riding:1 };
-  const FILL_NOUNS = { mat:1, mats:1, map:1, man:1, pan:1, fan:1, nap:1, pin:1, pit:1, tin:1, fin:1, pot:1, mop:1, cat:1, cap:1, cup:1, sun:1, mud:1, cot:1, pup:1, top:1, bed:1, bag:1, bug:1, pig:1, dog:1, pen:1, bat:1, mug:1, egg:1, hat:1, hen:1, rat:1, rug:1, log:1, leg:1, lid:1, web:1, hut:1, wig:1, wind:1, jam:1, jams:1, jet:1, jug:1, yam:1, yak:1, fox:1, ox:1, box:1, quilt:1, van:1, vet:1, vest:1, hill:1, sip:1, sap:1, pat:1, tan:1, cop:1, tip:1, sit:1, bus:1, gum:1, bud:1, tub:1, pet:1, men:1, net:1, nut:1, bell:1, doll:1, mill:1, moss:1, pill:1, flag:1, clip:1, plug:1, slug:1, plum:1, sled:1, lamp:1, plan:1, lap:1, lip:1, lot:1, lug:1, crab:1, drum:1, frog:1, dress:1, brim:1, crib:1, cab:1, rib:1, rim:1, step:1, stem:1, skin:1, scab:1, tent:1, pond:1, camp:1, nest:1, mask:1, desk:1, belt:1, gift:1, raft:1, bun:1, ship:1, shop:1, shed:1, fish:1, dish:1, cash:1, chip:1, chips:1, chin:1, moth:1, path:1, bath:1, math:1, shell:1, duck:1, sock:1, rock:1, neck:1, sack:1, pack:1, deck:1, tick:1, clock:1, kit:1, hip:1, den:1, lamp:1, sand:1, hand:1, land:1, band:1, coin:1, soil:1, boy:1, toy:1, oil:1, boat:1, cloud:1, house:1, mouse:1, mouth:1, couch:1, pot:1, cow:1, owl:1, clown:1, crown:1, flower:1, gown:1, town:1, oak:1, street:1, sleigh:1, freight:1, vein:1, veil:1, crate:1, stew:1, dew:1, plants:1, bird:1, dough:1, cough:1, bough:1, path:1, ice:1, face:1, place:1, mice:1, prince:1, rice:1, gem:1, cage:1, page:1, stage:1, giant:1, knot:1, knee:1, knife:1, wrist:1, wren:1, wrap:1, lamb:1, comb:1, thumb:1, sign:1, gnat:1, gnome:1, ghost:1, crumb:1, limb:1, gate:1, tower:1, crab:1, laugh:1, gull:1, dock:1, hat:1, cake:1, stone:1, flags:1, buckets:1, satchel:1, snack:1, lock:1, box:1, potion:1, station:1, lotion:1, fraction:1, vacation:1, direction:1, collection:1, invention:1, reflection:1, construction:1, action:1, motion:1, picture:1, creature:1, capture:1, mixture:1, vulture:1, furniture:1, sculpture:1, pasture:1, puncture:1, adventure:1, fixture:1, nature:1, equipment:1, payment:1, shipment:1, movement:1, pavement:1, basement:1, treatment:1, excitement:1, agreement:1, amazement:1, thread:1, bread:1, head:1, feather:1, sweater:1, breakfast:1, point:1, noise:1, shout:1, couch:1, house:1 };
+  const FILL_NOUNS = { mat:1, mats:1, mast:1, masts:1, map:1, man:1, pan:1, fan:1, nap:1, pin:1, pit:1, tin:1, fin:1, pot:1, mop:1, cat:1, cap:1, cup:1, sun:1, mud:1, cot:1, pup:1, top:1, bed:1, bag:1, bug:1, pig:1, dog:1, pen:1, bat:1, mug:1, egg:1, hat:1, hen:1, rat:1, rug:1, log:1, leg:1, lid:1, web:1, hut:1, wig:1, wind:1, jam:1, jams:1, jet:1, jug:1, yam:1, yak:1, fox:1, ox:1, box:1, quilt:1, van:1, vet:1, vest:1, hill:1, sip:1, sap:1, pat:1, tan:1, cop:1, tip:1, sit:1, bus:1, gum:1, bud:1, tub:1, pet:1, men:1, net:1, nut:1, bell:1, doll:1, mill:1, moss:1, pill:1, flag:1, clip:1, plug:1, slug:1, plum:1, sled:1, lamp:1, plan:1, lap:1, lip:1, lot:1, lug:1, crab:1, drum:1, frog:1, dress:1, brim:1, crib:1, cab:1, rib:1, rim:1, step:1, stem:1, skin:1, scab:1, tent:1, pond:1, camp:1, nest:1, mask:1, desk:1, belt:1, gift:1, raft:1, bun:1, ship:1, shop:1, shed:1, fish:1, dish:1, cash:1, chip:1, chips:1, chin:1, moth:1, path:1, bath:1, math:1, shell:1, duck:1, sock:1, rock:1, neck:1, sack:1, pack:1, deck:1, tick:1, clock:1, kit:1, hip:1, den:1, lamp:1, sand:1, hand:1, land:1, band:1, coin:1, soil:1, boy:1, toy:1, oil:1, boat:1, cloud:1, house:1, mouse:1, mouth:1, couch:1, pot:1, cow:1, owl:1, clown:1, crown:1, flower:1, gown:1, town:1, oak:1, street:1, sleigh:1, freight:1, vein:1, veil:1, crate:1, stew:1, dew:1, plants:1, bird:1, dough:1, cough:1, bough:1, path:1, ice:1, face:1, place:1, mice:1, prince:1, rice:1, gem:1, cage:1, page:1, stage:1, giant:1, knot:1, knee:1, knife:1, wrist:1, wren:1, wrap:1, lamb:1, comb:1, thumb:1, sign:1, gnat:1, gnome:1, ghost:1, crumb:1, limb:1, gate:1, tower:1, crab:1, laugh:1, gull:1, dock:1, hat:1, cake:1, stone:1, flags:1, buckets:1, satchel:1, snack:1, lock:1, box:1, potion:1, station:1, lotion:1, fraction:1, vacation:1, direction:1, collection:1, invention:1, reflection:1, construction:1, action:1, motion:1, picture:1, creature:1, capture:1, mixture:1, vulture:1, furniture:1, sculpture:1, pasture:1, puncture:1, adventure:1, fixture:1, nature:1, equipment:1, payment:1, shipment:1, movement:1, pavement:1, basement:1, treatment:1, excitement:1, agreement:1, amazement:1, thread:1, bread:1, head:1, feather:1, sweater:1, breakfast:1, point:1, noise:1, shout:1, couch:1, house:1 };
   /* Things a child can be in. Vessels are close to each other (pit/pan/pot) and must not be paired as "also possible" answers. */
   const FILL_VESSELS = { pit:1, pot:1, pan:1, tin:1, can:1, cup:1, box:1, bag:1, tub:1, mug:1, jug:1, cot:1, nest:1, net:1, pen:1, sack:1 };
   const FILL_IN_PLACES = { pit:1, pot:1, pan:1, tin:1, can:1, cup:1, box:1, bag:1, bed:1, van:1, hut:1, tent:1, den:1, tub:1, cot:1, mug:1, jug:1, nest:1, net:1, pen:1, mud:1, house:1, cage:1, shop:1, shed:1, bus:1, boat:1, sack:1, basement:1, station:1 };
   const FILL_ON_PLACES = { mat:1, rug:1, log:1, lid:1, cot:1, bed:1, rock:1, sand:1, desk:1, hill:1, path:1, dock:1, pot:1, pan:1, mop:1, plum:1, sled:1, drum:1, step:1, mask:1, quilt:1, couch:1, ice:1, stage:1, pavement:1, mat:1, log:1 };
-  const FILL_AT_PLACES = { mat:1, map:1, desk:1, dock:1, shop:1, shed:1, tent:1, hill:1, rock:1, sand:1, bed:1, path:1, station:1 };
+  const FILL_AT_PLACES = { mat:1, mast:1, map:1, desk:1, dock:1, shop:1, shed:1, tent:1, hill:1, rock:1, sand:1, bed:1, path:1, station:1 };
   function fillPos(w) {
     w = String(w).toLowerCase();
     const v = !!FILL_VERBS[w], n = !!FILL_NOUNS[w];
@@ -2348,7 +2348,9 @@
      readable sentence that is obviously not the picture or the story (no names, no new heart words,
      and not a second answer that could also fit). Prefer hand-picked distractors when they are set. */
   function fillItems(L) {
-    return L.sentences.map((s) => blankOf(L, s)).filter(Boolean).slice(0, L.fillN || 4).map((x) => {
+    const rows = L.sentences.map((s) => blankOf(L, s)).filter(Boolean);
+    const picked = L.key === 'u01' ? dealFrom(L, rows.map((x) => x.text), L.fillN || 4, false).map((t) => rows.filter((x) => x.text === t)[0]).filter(Boolean) : rows.slice(0, L.fillN || 4);
+    return picked.map((x) => {
       return Object.assign(x, { choices: shuffle([x.answer].concat(pickFillDistractors(L, x, 2))) });
     });
   }
@@ -3960,7 +3962,9 @@
     },
     build(ctx) {
       const L = ctx.L;
-      const list = L.build.slice(0, L.buildN || 6);
+      const list = L.key === 'u01'
+        ? dealFrom(L, (L.build || []).map((b) => b.word), L.buildN || 6, false).map((w) => (L.build || []).filter((b) => String(b.word).toLowerCase() === String(w).toLowerCase())[0]).filter(Boolean)
+        : L.build.slice(0, L.buildN || 6);
       let i = 0;
       function show() {
         if (i >= list.length) { ctx.next(); return; }
@@ -4031,7 +4035,7 @@
     },
     pics(ctx) {
       const L = ctx.L;
-      const pool = (L.choiceWords && L.choiceWords.length) ? L.choiceWords : null;
+      const pool = (L.choiceWords && L.choiceWords.length) ? L.choiceWords : (L.picsList && L.picsList.length ? L.picsList : null);
       const words = dealFrom(L, (L.picsList || Object.keys(L.pics || {})).filter((w) => focusSpan(w, L)), L.picsN || 6, false);
       const items = words.map((w) => ({ answer: w, choices: shuffle([w].concat(others(L, w, 2, pool))) }));
       let shown = 0;
@@ -4740,7 +4744,11 @@
     });
     return out.slice(0, 4);
   }
-  function endWords(L) { return L.key === 'u11' ? ['mat', 'map', 'man', 'pan', 'fan'] : dealFrom(L, realWords(L), 5, true); }
+  function endWords(L) {
+    if (L.key === 'u11') return ['mat', 'map', 'man', 'pan', 'fan'];
+    const pool = realWords(L).concat(L.phrases || []);
+    return dealFrom(L, pool, 5, true);
+  }
   /* Decoding hint for the finish-bell words. Step 1 marks the lesson spelling, step 2 sounds it out, step 3 models the word. */
   function readHintPlan(word, L) {
     const w = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -4890,13 +4898,14 @@
     const bells = h('div', { class: 'u11t-bells u11t-belltap gt-bells' });
     const micOn = !!(IR.readAloud && IR.readAloud.enabled() && IR.readAloud.supported && IR.readAloud.supported());
     words.forEach((w, n) => {
-      const b = h('button', { class: 'u11t-bell gt-bell', type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
-        badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L)));
-      const pic = picSrc(w);
-      const card = h('div', { class: 'gt-readcard', 'data-word': w },
-        h('span', { class: 'gt-readword' }, wordNode(w, L)),
+      const phrase = /\s/.test(w);
+      const b = h('button', { class: 'u11t-bell gt-bell' + (phrase ? ' is-phrase' : ''), type: 'button', 'data-n': String(n + 1), 'aria-label': (n + 1) + '. ' + w + ' ' + shape, style: '--d:' + (n * 0.15) + 's' },
+        badge(n + 1), h('img', { src: T.bellImg, alt: '' }), h('span', { class: 'u11t-bellword' }, wordNode(w, L, { sentence: phrase })));
+      const pic = phrase ? '' : picSrc(w);
+      const card = h('div', { class: 'gt-readcard' + (phrase ? ' is-phrase' : ''), 'data-word': w },
+        h('span', { class: 'gt-readword' }, wordNode(w, L, phrase ? { sentence: true } : undefined)),
         pic ? h('img', { class: 'gt-readpic', src: pic, alt: '' }) : null);
-      if (micOn) {
+      if (micOn && !/\s/.test(w)) {
         const mic = h('button', { class: 'ra-mic gt-readmic', type: 'button', 'aria-label': 'Tap the mic and read ' + w },
           h('span', { class: 'ra-micicon', html: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22a13 13 0 0 0 26 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 35v7M17 42h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>' }),
           h('span', { class: 'ra-miclabel' }, 'Mic'));

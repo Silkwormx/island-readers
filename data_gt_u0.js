@@ -77,8 +77,8 @@
       { id: 'story', name: 'Story', beats: ['fill', 'story', 'ask'] }
     ],
     fmeet: MEET,
-    /* Beginner support: more items than the later units (8 per ear game, 6 build, 7 picture match, 5 read and choose). */
-    buildN: 6, picsN: 7, fillN: 5,
+    /* Beginner support: more items than the later units (8 per ear game, 8 build, 7 picture match, 10 read and choose). */
+    buildN: 8, picsN: 7, fillN: 10,
     pa: [
       {
         type: 'yesno', title: 'First sound: /m/', label: '/m/', pre: 'Does it start with ', post: '?', line: 'Does it start with this sound?',
@@ -100,21 +100,25 @@
         ]
       }
     ],
-    bellWords: ['mat', 'sat', 'Sam', 'Tam', 'mats', 'am', 'at'],
+    bellWords: ['mat', 'sat', 'Sam', 'Tam', 'mats', 'am', 'at', 'mast', 'masts'],
+    phrases: ['a mat', 'a mast', 'Sam sat.', 'Tam sat.', 'at a mat', 'Sam sat at a mast.', 'Tam sat at a mast.'],
     build: [
       { word: 'mat', a: 'm', b: 'at', altA: 's', altB: 'am' },
       { word: 'sat', a: 's', b: 'at', altA: 'm', altB: 'am' },
       { word: 'Sam', a: 'S', b: 'am', altA: 'T', altB: 'at' },
       { word: 'Tam', a: 'T', b: 'am', altA: 'S', altB: 'at' },
       { word: 'am', a: 'a', b: 'm', altA: 's', altB: 't' },
-      { word: 'at', a: 'a', b: 't', altA: 'm', altB: 's' }
+      { word: 'at', a: 'a', b: 't', altA: 'm', altB: 's' },
+      { word: 'mast', a: 'm', b: 'ast', altA: 's', altB: 'at' },
+      { word: 'masts', a: 'm', b: 'asts', altA: 's', altB: 'ast' }
     ],
     picsList: ['mat', 'sat', 'Sam', 'Tam', 'mats', 'at', 'am'],
     chains: [],
-    /* Swap a letter: every question and every answer has a picture. */
+    /* Swap a letter. mast and masts have no picture yet, so those pairs show the words only. */
     swaps: [
       { from: 'mat', to: 'sat', line: 'Change m to s.' }, { from: 'Sam', to: 'Tam', line: 'Change S to T.' },
-      { from: 'sat', to: 'mat', line: 'Change s to m.' }, { from: 'Tam', to: 'Sam', line: 'Change T to S.' }
+      { from: 'sat', to: 'mat', line: 'Change s to m.' }, { from: 'Tam', to: 'Sam', line: 'Change T to S.' },
+      { from: 'mat', to: 'mast', line: 'Add s.' }, { from: 'mast', to: 'masts', line: 'Add s.' }
     ],
     fsort: [
       { word: 'sun', bin: 's' }, { word: 'mango', bin: 'm' }, { word: 'tiger', bin: 't' }, { word: 'apple', bin: 'a' },
@@ -129,9 +133,14 @@
       { text: 'Tam sat at a mat.', words: ['Tam', 'sat', 'at', 'a', 'mat.'], blank: 'mat', img: 'img/f01_p03.webp' },
       { text: 'Sam sat.', words: ['Sam', 'sat.'], blank: 'sat', img: 'img/f01_p01.webp' },
       { text: 'Tam sat.', words: ['Tam', 'sat.'], blank: 'sat', img: 'img/f01_p03.webp' },
-      { text: 'Mats, mats, mats!', words: ['Mats,', 'mats,', 'mats!'], blank: 'mats', img: 'img/f01_p04.webp' }
+      { text: 'Mats, mats, mats!', words: ['Mats,', 'mats,', 'mats!'], blank: 'mats', img: 'img/f01_p04.webp' },
+      { text: 'a mat', words: ['a', 'mat'], blank: 'mat', img: PICS.mat },
+      { text: 'a mast', words: ['a', 'mast'], blank: 'mast' },
+      { text: 'at a mat', words: ['at', 'a', 'mat'], blank: 'mat', img: PICS.mat },
+      { text: 'Sam sat at a mast.', words: ['Sam', 'sat', 'at', 'a', 'mast.'], blank: 'mast' },
+      { text: 'Tam sat at a mast.', words: ['Tam', 'sat', 'at', 'a', 'mast.'], blank: 'mast' }
     ],
-    heart: [], newWords: ['sam', 'tam'], pics: PICS,
+    heart: [{ w: 'a' }], newWords: ['sam', 'tam'], pics: PICS,
     practice: SOUNDS.map((id) => ({ id: 'f' + id, title: OLD_TITLE[id], href: '#/foundation/letters/g1/play/' + id })),
     story: STORY
   };
@@ -143,6 +152,9 @@
   SPOKEN.push('Tap the little letter.');
   LESSON.swaps.forEach((s) => SPOKEN.push(s.line));
   LESSON.fsort.forEach((s) => SPOKEN.push(s.word));
+  (LESSON.phrases || []).forEach((p) => SPOKEN.push(p));
+  LESSON.bellWords.forEach((w) => SPOKEN.push(w));
+  LESSON.sentences.forEach((s) => { if (s && s.text) SPOKEN.push(s.text); });
   Object.keys(PICS).forEach((w) => SPOKEN.push(w));
 
   /* ---------- Teams 2 to 7 (IR-35 overnight build) ----------

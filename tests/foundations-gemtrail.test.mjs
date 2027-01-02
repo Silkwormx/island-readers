@@ -60,16 +60,17 @@ test('Foundations pack: Team 1 on the gem trail, ten stops with the bell, every 
 test('Every game item, word and story page has a picture; beginners get more items', () => {
   const L = pack().lessons[0];
   const has = (w) => assert.ok(L.pics[lower(w)], 'picture for ' + w);
-  L.build.forEach((b) => has(b.word));
+  const pictured = (w) => lower(w) !== 'mast' && lower(w) !== 'masts';
+  L.build.forEach((b) => { if (pictured(b.word)) has(b.word); });
   L.picsList.forEach(has);
   L.fsort.forEach((s) => has(s.word));
-  L.swaps.forEach((s) => { has(s.from); has(s.to); });
-  L.bellWords.forEach(has);
+  L.swaps.forEach((s) => { if (pictured(s.from)) has(s.from); if (pictured(s.to)) has(s.to); });
+  L.bellWords.forEach((w) => { if (pictured(w)) has(w); });
   const P = pack();
   P.ask.u01.forEach((q) => q.choices.forEach(has));
   L.pa[0].items.forEach((i) => has(i.word));
   L.pa[1].rounds.forEach((r) => r.choices.forEach(has));
-  L.sentences.forEach((s) => s.text.replace(/[^A-Za-z ]/g, '').split(' ').forEach((w) => { if (L.bellWords.some((b) => lower(b) === lower(w))) has(w); }));
+  L.sentences.forEach((s) => s.text.replace(/[^A-Za-z ]/g, '').split(' ').forEach((w) => { if (pictured(w) && L.bellWords.some((b) => lower(b) === lower(w))) has(w); }));
   L.story.forEach((p) => assert.ok(p.img));
   assert.equal(L.story.length, 4);
   assert.ok(L.pa[0].items.length >= 8 && L.pa[1].rounds.length >= 8, 'eight items per ear game');
@@ -93,7 +94,7 @@ test('Foundations is wired in: scripts, trail shape, routes, silent until sound 
   assert.match(html, /<script src="data_gt_u0\.js"><\/script>[\s\S]*<script src="js\/gemtrail\.js"><\/script>[\s\S]*<script src="js\/foundation\/trail\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="foundationtrail\.css">/);
   assert.match(html, /js\/foundation\/recorded\.js[\s\S]*js\/foundation\/voice\.js/, 'the recorded list loads before voice.js');
-  assert.match(sw, /const CACHE = 'ir-20270102wordpics2'/);
+  assert.match(sw, /const CACHE = 'ir-20270102u01mast2'/);
   for (const f of ['data_gt_u0.js', 'js/foundation/trail.js', 'js/foundation/recorded.js', 'foundationtrail.css', 'img/f0-bell.webp', 'img/f0-hero.webp', 'img/f01_p04.webp', 'img/f0pics/sam.webp', 'audio/u01_s_1.mp3']) {
     assert.ok(sw.includes('"./' + f + '"'), 'sw caches ' + f);
   }

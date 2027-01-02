@@ -348,6 +348,15 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
 .gt-endcard .gt-bell{background:rgba(255,253,246,.96)}
 .gt-bell img{width:clamp(3.6rem,13vh,6.4rem)!important}
 .gt-bell .u11t-bellword{font-size:clamp(1.5rem,4vh,2.3rem)}
+.gt-bell.is-phrase{max-width:11rem}
+.gt-bell.is-phrase .u11t-bellword{font-size:clamp(.85rem,2.4vh,1.15rem);line-height:1.15;white-space:normal;text-align:center}
+.gt-readcard.is-phrase{max-width:11rem}
+/* Phrase bells have no mic, so the card still shows the phrase and the bell stays level with the others. */
+.gt-endcard .gt-bells{align-items:stretch}
+.gt-endcard .gt-readcard{min-width:0}
+.gt-endcard .gt-readcard .gt-bell{margin-top:auto}
+.gt-endcard .gt-readnote{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:0 .2rem;font-size:.72rem;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.gt-endcard .gt-bell .u11t-bellword{display:block;min-height:1.3em;line-height:1.2;overflow:visible}
 @media (min-width:900px){
   .gt-celebrate{background-image:var(--gtWide)!important}
   .gt-endcard{background-image:var(--gtWide)!important}
@@ -456,12 +465,13 @@ body.calm .gt-end.is-open > img{animation:none!important;transform:none!importan
   /* Phone word cards wrap so the mic and the status line stay readable under each picture. */
   .gt-endcard{overflow:auto}
   .gt-endcard .gt-bells{gap:.45rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:100%;box-sizing:border-box}
-  .gt-endcard .gt-readcard{flex:1 1 42%;max-width:46%;min-width:8.4rem}
+  .gt-endcard .gt-readcard{flex:1 1 42%;max-width:46%;min-width:0}
   .gt-endcard .gt-readmic{min-width:3.5rem!important;min-height:3.5rem!important}
-  .gt-endcard .gt-readnote{font-size:.78rem;min-height:2.2em}
-  .gt-endcard .gt-bell{flex:none;width:100%;min-width:0;padding:.12rem .06rem .4rem!important}
+  .gt-endcard .gt-readnote{font-size:.72rem;min-height:2.2em}
+  .gt-endcard .gt-bell{flex:none;width:100%;min-width:0;padding:.28rem .2rem .45rem!important}
   .gt-endcard .gt-bell img{width:100%!important;max-width:3.5rem;height:auto}
-  .gt-endcard .gt-bell .u11t-bellword{font-size:clamp(.95rem,4.2vw,1.2rem)}
+  .gt-endcard .gt-bell .u11t-bellword{font-size:clamp(.95rem,4.2vw,1.2rem);min-height:1.35em}
+  .gt-endcard .gt-bell.is-phrase .u11t-bellword{font-size:clamp(.8rem,3.6vw,1rem)}
   .gt-endcard.is-allrung .gt-cheerbg{background-position:center 82%;background-size:cover}
 }
 
